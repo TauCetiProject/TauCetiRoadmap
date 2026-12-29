@@ -55,6 +55,8 @@ Define `TauCeti.ComplexProjectiveSpace.fubiniStudyMeasure n := (uniformSphereMea
 - it is invariant under `Matrix.unitaryGroup (Fin (n + 1)) ℂ` (`SMulInvariantMeasure`). A unitary matrix acts on `E_n` as a real linear isometry, `uniformSphereMeasure` is carried to itself by real linear isometries (`LinearIsometryEquiv.map_uniformSphereMeasure`), and `mk n` intertwines the two actions (`smul_mk`);
 - it is invariant under the projective unitary group `TauCeti.ProjectiveUnitaryGroup (Fin (n + 1)) ℂ`, under the permutation matrices, and under the diagonal unitaries.
 
+The natural measure on pure states as the image of the uniform measure on the sphere is [Życzkowski–Sommers 2001, §II.A].
+
 *Needs:* §0.1; StandardDistributions §12.1; Tau Ceti `TauCeti.Topology.ComplexProjectiveSpace.ProjectiveUnitary`.
 
 **Checks.**
@@ -66,6 +68,8 @@ Define `TauCeti.ComplexProjectiveSpace.fubiniStudyMeasure n := (uniformSphereMea
 ### 1.2 Uniqueness and the Haar description
 
 Prove that every s-finite measure `ν` on ℂPⁿ that is invariant under `Matrix.unitaryGroup (Fin (n + 1)) ℂ` equals `ν univ • fubiniStudyMeasure n` (`eq_measure_univ_smul_fubiniStudyMeasure`), and in particular that `fubiniStudyMeasure n` is the only invariant probability measure. Apply Tau Ceti's `MeasureTheory.eq_measure_univ_smul_map_smul_const` with the right-invariant probability measure `TauCeti.haarProb (Matrix.unitaryGroup (Fin (n + 1)) ℂ)`, the transitive action and the joint measurability of §0.1, first to `fubiniStudyMeasure n` and then to `ν`, as `TauCeti.Probability.Distributions.Uniform.Sphere.Rotation` does for the sphere. Deduce that for every `p : ComplexProjectiveSpace n`, `(haarProb (Matrix.unitaryGroup (Fin (n + 1)) ℂ)).map (· • p) = fubiniStudyMeasure n`, independently of `p` (`MeasureTheory.map_smul_const_eq_of_isPretransitive`).
+
+The uniqueness of an invariant measure on a homogeneous space `G/H` up to a scalar is [Knapp 2002, Theorem 8.36] for Lie groups and [Knapp 2017, Theorem 6.18] for locally compact groups; ℂPⁿ is the homogeneous space `U(n+1)/(U(1) × U(n))` (`TauCeti.ComplexProjectiveSpace.unitaryQuotientHomeomorph`).
 
 *Needs:* §1.1; RepresentationTheory/CompactGroups §0.1; Tau Ceti `MeasureTheory.eq_measure_univ_smul_map_smul_const`, `MeasureTheory.map_smul_const_eq_of_isPretransitive`.
 
@@ -80,6 +84,8 @@ Let `γ_n := (properComplexGaussianMeasure (0 : Fin (n + 1) → ℂ) 1).map (Wit
 
 - `γ_n.map (ofVector n) = fubiniStudyMeasure n`. `γ_n` gives the origin measure zero, it is invariant under every unitary matrix (`map_affine_properComplexGaussianMeasure` with covariance `U · 1 · Uᴴ = 1`), and `ofVector n` is equivariant off the origin; conclude by §1.2;
 - `(ProbabilityTheory.stdGaussian E_n).map (ofVector n) = fubiniStudyMeasure n`. The direction of a standard Gaussian vector is uniform on the sphere (`TauCeti.Probability.stdGaussian_map_sphereDirection`), and `ofVector n` factors through the direction.
+
+The construction of a random pure state from a normalized complex Gaussian vector is [Życzkowski–Sommers 2001, §II.A and Appendix A].
 
 *Needs:* §§0.1–1.2; StandardDistributions §11.3, §12.1; Tau Ceti `TauCeti.Probability.properComplexGaussianMeasure_zero_one_eq_pi`.
 
@@ -120,6 +126,8 @@ Prove `(fubiniStudyMeasure n).map (momentMap n) = dirichletMeasure (fun _ ↦ 1)
 - in the chart deleting one coordinate, the law has the constant density `n!` on the open simplex (`dirichletMeasure_eq_map_withDensity_dirichletChartPDF`);
 - for `n ≥ 1` and Haar-distributed `A`, `‖A₀₀‖²` has law Beta(1, n), by the orbit description of §1.2.
 
+That the squared moduli of a random pure state, equivalently of a column of a Haar unitary, are uniform on the simplex is [Życzkowski 1999, Appendix A, Lemma 2] and [Życzkowski–Sommers 2001, §II.C, Eqs. (2.8)–(2.9)]; the Gaussian route is [Życzkowski–Sommers 2001, Appendix A, Eqs. (A1)–(A5)]. Archimedes' hat-box theorem is the case `n = 1` [Kuperberg 2006, §1], and its statement for the map ℂPⁿ → Δⁿ is [Kuperberg 2006, §2].
+
 *Needs:* §1.2, §1.3, §2.1; StandardDistributions §1.6, §1.7, §5.6, §11.3; Tau Ceti `TauCeti.Probability.Distributions.Gaussian.ProperComplex.Modulus`; Mathlib `ProbabilityTheory.expMeasure`, `MeasureTheory.Measure.pi_map_pi`.
 
 **Checks.**
@@ -146,6 +154,8 @@ Route for the cell measure:
 - For the cover and the null intersections: a point `t` of the simplex lies in the cell of an index minimizing `tᵢ / bᵢ` over the `i` with `bᵢ > 0`; ties lie on hyperplanes, which are null (`MeasureTheory.Measure.addHaar_affineSubspace`), and cells with `b i = 0` are null.
 - The `n = 0` case is the single point, of measure `1 = b 0`.
 
+That barycentric coordinates are the ratios of the contents of the simplexes into which a point divides the fundamental simplex is [Sommerville 1929, Ch. VI, §4, p. 74], and the determinant formula for the content of a simplex is [Sommerville 1929, Ch. VIII, §4, Eqs. (4·4)–(4·5), p. 124]; the plane and space cases go back to [Möbius 1827, §§23 and 25].
+
 *Needs:* §2.2; Tau Ceti `TauCeti.Probability.map_coords_dirichletMeasure_eq_withDensity`; Mathlib `convexHull`, `MeasureTheory.Measure.addHaar_image_linearMap`, `MeasureTheory.Measure.addHaar_affineSubspace`, `Convex.addHaar_frontier`, `Matrix.cramer`.
 
 **Checks.**
@@ -165,6 +175,8 @@ Route for the cell measure:
 
 For a unit vector `ψ : E_n`, define `TauCeti.ComplexProjectiveSpace.fidelity n ψ : ComplexProjectiveSpace n → ℝ`, descending `x ↦ ‖⟪ψ, x⟫‖²` through `lift`, with `fidelity n ψ (mk n x) = ‖⟪ψ, x⟫‖²`. Prove that for `n ≥ 1` its law under `μ_FS` is `ProbabilityTheory.betaMeasure 1 n`: choose a unitary `A` with `A • basePoint n = [ψ]` (`instIsPretransitiveUnitaryGroup`); since the fidelity depends only on `[ψ]` up to a unit scalar, invariance (§1.1) reduces to `ψ = e₀`, where the fidelity is the coordinate `‖x₀‖²` of §2.2. Deduce that for `n ≥ 1` and `0 ≤ ε ≤ 1`, `μ_FS {[x] : ‖⟪ψ, x⟫‖² ≥ 1 − ε} = ε ^ n`. For `n = 0` the fidelity is identically `1`.
 
+The law of one squared component of a random complex unit vector of `ℂᴺ`, the circular unitary ensemble case, is [Bäcker–Haque–Khaymovich 2019, §III.B, Eq. (25)], written there for the rescaled variable `N‖cᵢ‖²` and attributed to [Kuś–Mostowski–Haake 1988]; with `N = n + 1` and `t = ‖cᵢ‖²` it is the Beta(1, n) density `n(1 − t)^(n−1)`.
+
 *Needs:* §1.1, §2.2; StandardDistributions §1.7.
 
 **Checks.**
@@ -180,6 +192,8 @@ Let `P_x = x x*` be the rank-one projector of a unit vector, which depends only 
 - for all `φ, ψ : E_n`, `∫ ‖⟪φ, x⟫‖² ‖⟪ψ, x⟫‖² dμ_FS = (‖φ‖² ‖ψ‖² + ‖⟪φ, ψ⟫‖²) / ((n + 1)(n + 2))`.
 
 Route: expand in coordinates and average over the diagonal unitaries `diag(e^{iθ₀}, …, e^{iθₙ})`, which preserve `μ_FS` (§1.1). A monomial `xᵢ x̄ⱼ` with `i ≠ j` is multiplied by `e^{i(θᵢ − θⱼ)}`. A monomial `xᵢ xⱼ x̄ₖ x̄ₗ` with `{i, j} ≠ {k, l}` as multisets has some coordinate with net exponent `m ∈ {±1, ±2}`, and the phase `θ = π/2` in that coordinate multiplies it by `e^{imπ/2} ≠ 1`. So both kinds integrate to zero. The surviving terms, `‖xᵢ‖²`, `‖xᵢ‖⁴` and `‖xᵢ‖² ‖xⱼ‖²` (`i ≠ j`), have the Dirichlet moments of §2.2.
+
+The identity `∫ (x x*)^⊗t dμ_FS = binom(N + t − 1, t)⁻¹ Π_sym` for `N = n + 1` is [Scott 2006, §II, Lemma 1, Eq. (2)]; the case `t = 2` written as `(1 + SWAP)/(N(N+1))`, and its partial-trace form, are [Scott 2006, Eqs. (6)–(8)], and the same constant is [Renes–Blume-Kohout–Scott–Caves 2004, §II, Eq. (13)]. The second statement above follows from `t = 2` and `2 Tr(Π_sym (A ⊗ B)) = Tr A Tr B + Tr(AB)` with `A = φφ*`, `B = ψψ*`.
 
 *Needs:* §1.1, §2.2; Tau Ceti `TauCeti.Topology.ComplexProjectiveSpace.HermitianProjector`.
 
@@ -230,7 +244,18 @@ A Lean 4 development of Layers 1 and 2 on Mathlib's `Projectivization` carrier i
 
 ## References
 
-- I. Bengtsson and K. Życzkowski, *Geometry of Quantum States*, 2nd ed., Cambridge University Press, 2017, §4.7.
-- J. J. Duistermaat and G. J. Heckman, "On the variation in the cohomology of the symplectic form of the reduced phase space", *Invent. Math.* 69 (1982), 259–268.
-- K. Życzkowski and H.-J. Sommers, "Induced measures in the space of mixed quantum states", *J. Phys. A* 34 (2001), 7111–7125, Section II and Appendix A.
-- G. Kuperberg, "Numerical cubature from Archimedes' hat-box theorem", *SIAM J. Numer. Anal.* 44 (2006), 908–935.
+Locators for arXiv preprints refer to the version named.
+
+- [Bäcker–Haque–Khaymovich 2019] A. Bäcker, M. Haque and I. M. Khaymovich, "Multifractal dimensions for random matrices, chaotic quantum maps, and many-body systems", *Phys. Rev. E* 100 (2019) 032117; arXiv:1905.03099v2.
+- [Bengtsson–Życzkowski 2017] I. Bengtsson and K. Życzkowski, *Geometry of Quantum States*, 2nd ed., Cambridge University Press, 2017, §4.7 "Symplectic geometry and the Fubini–Study measure" and §7.6 "Random pure states", for background.
+- [Duistermaat–Heckman 1982] J. J. Duistermaat and G. J. Heckman, "On the variation in the cohomology of the symplectic form of the reduced phase space", *Invent. Math.* 69 (1982) 259–268, for the symplectic meaning of the moment map, which this roadmap does not use.
+- [Knapp 2002] A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser, 2002, Ch. VIII, §3.
+- [Knapp 2017] A. W. Knapp, *Advanced Real Analysis*, digital second edition, corrected 2017 (first edition Birkhäuser, 2005), Ch. VI, §4.
+- [Kuperberg 2006] G. Kuperberg, "Numerical cubature from Archimedes' hat-box theorem", *SIAM J. Numer. Anal.* 44 (2006) 908–935; arXiv:math/0405366v2.
+- [Kuś–Mostowski–Haake 1988] M. Kuś, J. Mostowski and F. Haake, "Universality of eigenvector statistics of kicked tops of different symmetries", *J. Phys. A* 21 (1988) L1073–L1077.
+- [Möbius 1827] A. F. Möbius, *Der barycentrische Calcul*, Barth, Leipzig, 1827.
+- [Renes–Blume-Kohout–Scott–Caves 2004] J. M. Renes, R. Blume-Kohout, A. J. Scott and C. M. Caves, "Symmetric informationally complete quantum measurements", *J. Math. Phys.* 45 (2004) 2171; arXiv:quant-ph/0310075v1.
+- [Scott 2006] A. J. Scott, "Tight informationally complete quantum measurements", *J. Phys. A* 39 (2006) 13507; arXiv:quant-ph/0604049v6.
+- [Sommerville 1929] D. M. Y. Sommerville, *An Introduction to the Geometry of N Dimensions*, Methuen, London, 1929.
+- [Życzkowski 1999] K. Życzkowski, "Volume of the set of mixed entangled states II", *Phys. Rev. A* 60 (1999) 3496; arXiv:quant-ph/9902050v2.
+- [Życzkowski–Sommers 2001] K. Życzkowski and H.-J. Sommers, "Induced measures in the space of mixed quantum states", *J. Phys. A* 34 (2001) 7111–7125; arXiv:quant-ph/0012101v3.
