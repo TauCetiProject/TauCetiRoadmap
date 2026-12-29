@@ -9554,6 +9554,8 @@ Mathlib `differentIdeal`, `IsKrasner.krasner`,
 - **SmallRamificationAndAbelianVarietyBaseCasesPartII** uses the weight-zero, rank-one and
   splitting statements of Fontaine–Laffaille theory (§§R07.3.20–R07.3.22) in its §§2.3, 2.5 and 2.6,
   and the bound of §R07.6.11 in its §1.7.
+- **CrystalsAndSyntomicWindowsPartV** uses the order of a finite group scheme of height one
+  (§R07.1.45) in its §1.1 (b).
 
 ## Provenance: existing Lean work
 
