@@ -6,9 +6,15 @@ public import Mathlib
 # Standard Turing machines, universal machines, and Busy Beaver theory: target signatures
 
 The roadmap is `README.md` in this folder; this file is not the roadmap. It states the roadmap's
-principal definitions and headline theorems against the pinned Mathlib, each with `sorry`. Every
-definition has a real body. Every other target, with its API and its Checks, is specified in
-`README.md` only.
+principal definitions and headline theorems directly over Mathlib's `StateTransition` API, each
+with `sorry`. Every definition has a real body.
+
+Headlines left to `README.md` only:
+- Undecidability of standard Turing machine halting (§1.2) awaits the `Primcodable` encoding of
+  finite `StdTM` tables defined in §1.2.
+- Symmetry invariance (§0.2) and the per-machine metric bound `marks ≤ space ≤ steps` and full
+  configuration bisimulation (§0.1) are specified in `README.md` (with `zipHalts_iff_intHalts`
+  below recording the blank-tape `EvalsToInTime` specialization).
 -/
 
 @[expose] public section
@@ -17,28 +23,9 @@ namespace TauCetiRoadmap.TuringMachines
 
 /-! ## Layer 0: standard 5-tuple Turing machines `TM(n, m)`, bisimulation, and macro-bisimulation -/
 
-/-- Total fuel-indexed execution of a deterministic single-step transition `step : α → Option α`;
-`none` denotes halting (README Conventions, 0.1). -/
-def evalN {α : Type*} (step : α → Option α) : ℕ → α → Option α
-  | 0, x => some x
-  | k + 1, x => (evalN step k x).bind step
-
-/-- The transition system `step` halts from `x` within `k` steps (README Conventions, 0.1). -/
-def HaltsIn {α : Type*} (step : α → Option α) (k : ℕ) (x : α) : Prop :=
-  evalN step k x = none
-
-/-- The transition system `step` halts from `x` (README Conventions, 0.1). -/
-def Halts {α : Type*} (step : α → Option α) (x : α) : Prop :=
-  ∃ k : ℕ, HaltsIn step k x
-
-/-- The transition system `step` runs forever from `x` (README Conventions, 0.1). -/
-def Diverges {α : Type*} (step : α → Option α) (x : α) : Prop :=
-  ∀ k : ℕ, (evalN step k x).isSome
-
-/-- A standard 5-tuple 1-tape Turing machine over state type `Q` and symbol alphabet `Γ` in Radó /
-`bbchallenge` convention: one atomic step writes a symbol, moves `left` or `right`, and enters
-either `some q'` or the dedicated halt state `Z` (`none`). Does NOT use Mathlib's Post–Turing
-`Turing.TM0` (README Conventions, 0.1). -/
+/-- A standard 5-tuple 1-tape Turing machine over state type `Q` and symbol alphabet `Γ`: one atomic
+step writes a symbol, moves `left` or `right`, and enters either `some q'` or the dedicated halt
+state `Z` (`none`). Distinct from Mathlib's Post–Turing `Turing.TM0` (README Conventions, 0.1). -/
 abbrev StdTM (Q Γ : Type*) := Q → Γ → Γ × Turing.Dir × Option Q
 
 /-- Zipper-tape configuration built on Mathlib's `Turing.Tape Γ` (README 0.1). -/
@@ -76,31 +63,32 @@ def StdTM.intStep {Q Γ : Type*} (M : StdTM Q Γ) (cfg : IntTapeCfg Q Γ) :
     let head' := match dir with | .left => cfg.head - 1 | .right => cfg.head + 1
     some ⟨q', head', Function.update cfg.tape cfg.head sym⟩
 
-/-- Exact step-for-step halting bisimulation between zipper tapes and `ℤ`-indexed tapes on the
-blank tape (README 0.1). -/
+/-- Blank-tape `EvalsToInTime` specialization of the step-for-step bisimulation between zipper
+tapes and `ℤ`-indexed tapes (README 0.1). -/
 theorem zipHalts_iff_intHalts {Q Γ : Type*} [Inhabited Γ] (M : StdTM Q Γ) (q₀ : Q) (k : ℕ) :
-    HaltsIn M.zipStep k (q₀, default) ↔ HaltsIn M.intStep k ⟨q₀, 0, fun _ ↦ default⟩ :=
+    Nonempty (StateTransition.EvalsToInTime M.zipStep (q₀, default) none k) ↔
+      Nonempty (StateTransition.EvalsToInTime M.intStep ⟨q₀, 0, fun _ ↦ default⟩ none k) :=
   sorry
 
-/-- **General stuttering macro-bisimulation theorem** for deterministic step systems
+/-- **Delayed-halting stuttering macro-bisimulation**, extending Mathlib's
+`StateTransition.tr_eval_dom` to allow finitely many micro-steps when `step₂ y = none`
 (README 0.2). -/
 theorem halts_iff_of_macroBisim {α β : Type*}
     (step₁ : α → Option α) (step₂ : β → Option β) (enc : β → α)
-    (hhalt : ∀ y, step₂ y = none → Halts step₁ (enc y))
-    (hstep : ∀ y y', step₂ y = some y' →
-      ∃ k : ℕ, 0 < k ∧ evalN step₁ k (enc y) = some (enc y'))
+    (hhalt : ∀ y, step₂ y = none → (StateTransition.eval step₁ (enc y)).Dom)
+    (hstep : ∀ y y', step₂ y = some y' → StateTransition.Reaches₁ step₁ (enc y) (enc y'))
     (y : β) :
-    Halts step₁ (enc y) ↔ Halts step₂ y :=
+    (StateTransition.eval step₁ (enc y)).Dom ↔ (StateTransition.eval step₂ y).Dom :=
   sorry
 
 /-! ## Layer 1: model equivalences, multi-tape simulation, and Universal Turing Machine -/
 
 /-- Compilation from standard 5-tuple `StdTM` to Mathlib's Post–Turing `Turing.TM0` (README 1.1). -/
 theorem exists_tm0_simulating_stdTM {Q Γ : Type*} [Inhabited Q] [Inhabited Γ] (M : StdTM Q Γ) :
-    letI : Inhabited (Q ⊕ (Turing.Dir × Q)) := ⟨Sum.inl default⟩
     ∃ M₀ : Turing.TM0.Machine Γ (Q ⊕ (Turing.Dir × Q)),
       ∀ (q : Q) (T : Turing.Tape Γ),
-        Halts (Turing.TM0.step M₀) ⟨Sum.inl q, T⟩ ↔ Halts M.zipStep (q, T) :=
+        (StateTransition.eval (Turing.TM0.step M₀) ⟨Sum.inl q, T⟩).Dom ↔
+          (StateTransition.eval M.zipStep (q, T)).Dom :=
   sorry
 
 /-- Compilation from Mathlib's Post–Turing `Turing.TM0` to standard 5-tuple `StdTM` (README 1.1). -/
@@ -108,7 +96,8 @@ theorem exists_stdTM_simulating_tm0 {Γ Λ : Type*} [Inhabited Γ] [Inhabited Λ
     (M₀ : Turing.TM0.Machine Γ Λ) :
     ∃ M : StdTM (Λ ⊕ Λ) Γ,
       ∀ (q : Λ) (T : Turing.Tape Γ),
-        Halts M.zipStep (Sum.inl q, T) ↔ Halts (Turing.TM0.step M₀) ⟨q, T⟩ :=
+        (StateTransition.eval M.zipStep (Sum.inl q, T)).Dom ↔
+          (StateTransition.eval (Turing.TM0.step M₀) ⟨q, T⟩).Dom :=
   sorry
 
 /-- A deterministic `k`-tape Turing machine over state type `Q` and alphabet `Γ` (README 1.1). -/
@@ -140,26 +129,25 @@ def MultiTapeTM.stepWithTape {k : ℕ} {Q Γ : Type*} [Inhabited Γ] (M : MultiT
 machine compiles to a 1-tape `StdTM` with blank-preserving injective symbol embedding `embed` and
 tape-0 projection `proj₀`, preserving halting and final tape-0 contents with quadratic time
 overhead (README 1.1). -/
-theorem exists_stdTM_simulating_multiTape {k n m : ℕ} (hk : 0 < k) (hn : 0 < n) (hm : 0 < m)
+theorem exists_stdTM_simulating_multiTape {k n m : ℕ} [NeZero k] [NeZero n] [NeZero m]
     (M : MultiTapeTM k (Fin n) (Fin m)) :
-    letI : Inhabited (Fin m) := ⟨⟨0, hm⟩⟩
-    ∃ (n' m' : ℕ) (hn' : 0 < n') (hm' : 0 < m'),
-      letI : Inhabited (Fin m') := ⟨⟨0, hm'⟩⟩
-      ∃ (M₁ : StdTM (Fin n') (Fin m')) (embed : Fin m → Fin m') (proj₀ : Fin m' → Fin m) (C : ℕ),
-        Function.Injective embed ∧ embed ⟨0, hm⟩ = ⟨0, hm'⟩ ∧ proj₀ ⟨0, hm'⟩ = ⟨0, hm⟩ ∧
-        (∀ a : Fin m, proj₀ (embed a) = a) ∧
-        ∀ (w : List (Fin m)),
-          let initTapes : Fin k → Turing.Tape (Fin m) :=
-            fun i ↦ if i.1 = 0 then Turing.Tape.mk₁ w else default
-          let initK : MultiTapeCfg k (Fin n) (Fin m) := (⟨0, hn⟩, initTapes)
-          let init₁ : ZipTapeCfg (Fin n') (Fin m') := (⟨0, hn'⟩, Turing.Tape.mk₁ (w.map embed))
-          (Halts M₁.zipStep init₁ ↔ Halts M.step initK) ∧
-          (∀ t : ℕ, (M.stepWithTape^[t] (some ⟨0, hn⟩, initTapes)).1 = none →
-            ∃ t' ≤ C * (t + w.length + 1) ^ 2,
-              (M₁.zipStepWithTape^[t'] (some ⟨0, hn'⟩, init₁.2)).1 = none ∧
-              ∀ i : ℤ,
-                proj₀ ((M₁.zipStepWithTape^[t'] (some ⟨0, hn'⟩, init₁.2)).2.nth i) =
-                  ((M.stepWithTape^[t] (some ⟨0, hn⟩, initTapes)).2 ⟨0, hk⟩).nth i) :=
+    ∃ (n' m' : ℕ) (_ : NeZero n') (_ : NeZero m')
+      (M₁ : StdTM (Fin n') (Fin m')) (embed : Fin m → Fin m') (proj₀ : Fin m' → Fin m) (C : ℕ),
+      Function.Injective embed ∧ embed 0 = 0 ∧ proj₀ 0 = 0 ∧
+      (∀ a : Fin m, proj₀ (embed a) = a) ∧
+      ∀ (w : List (Fin m)),
+        let initTapes : Fin k → Turing.Tape (Fin m) :=
+          fun i ↦ if i.1 = 0 then Turing.Tape.mk₁ w else default
+        let initK : MultiTapeCfg k (Fin n) (Fin m) := (0, initTapes)
+        let init₁ : ZipTapeCfg (Fin n') (Fin m') := (0, Turing.Tape.mk₁ (w.map embed))
+        ((StateTransition.eval M₁.zipStep init₁).Dom ↔
+          (StateTransition.eval M.step initK).Dom) ∧
+        (∀ t : ℕ, (M.stepWithTape^[t] (some (0 : Fin n), initTapes)).1 = none →
+          ∃ t' ≤ C * (t + w.length + 1) ^ 2,
+            (M₁.zipStepWithTape^[t'] (some (0 : Fin n'), init₁.2)).1 = none ∧
+            ∀ i : ℤ,
+              proj₀ ((M₁.zipStepWithTape^[t'] (some (0 : Fin n'), init₁.2)).2.nth i) =
+                ((M.stepWithTape^[t] (some (0 : Fin n), initTapes)).2 0).nth i) :=
   sorry
 
 /-- **Turing completeness of `StdTM`**: every `Nat.Partrec.Code` is simulated by a 2-symbol
@@ -167,7 +155,8 @@ standard Turing machine on unary input, leaving unary output upon halting (READM
 theorem exists_stdTM_simulating_partrec (c : Nat.Partrec.Code) :
     ∃ (n : ℕ) (hn : 0 < n) (M : StdTM (Fin n) Bool),
       ∀ x : ℕ,
-        (Halts M.zipStep (⟨0, hn⟩, Turing.Tape.mk₁ (List.replicate x true)) ↔ (c.eval x).Dom) ∧
+        ((StateTransition.eval M.zipStep (⟨0, hn⟩, Turing.Tape.mk₁ (List.replicate x true))).Dom ↔
+          (c.eval x).Dom) ∧
         (∀ y : ℕ, y ∈ c.eval x →
           ∃ t : ℕ,
             (M.zipStepWithTape^[t] (some ⟨0, hn⟩, Turing.Tape.mk₁ (List.replicate x true))).1 = none ∧
@@ -176,14 +165,16 @@ theorem exists_stdTM_simulating_partrec (c : Nat.Partrec.Code) :
                 true} = y) :=
   sorry
 
-/-- **Universal 2-symbol standard Turing machine (Turing 1936)**: a single fixed 2-symbol `StdTM`
-simulates every `Nat.Partrec.Code` and input via a computable binary tape encoding (README 1.2). -/
+/-- **Universal 2-symbol standard Turing machine (Turing 1936; Shannon 1956)**: a single fixed
+2-symbol `StdTM` (started in state `0`) simulates every `Nat.Partrec.Code` and input via a
+computable binary tape encoding (README 1.2). -/
 theorem exists_universal_stdTM :
     ∃ (n_U : ℕ) (hn : 0 < n_U) (U : StdTM (Fin n_U) Bool)
       (enc : Nat.Partrec.Code → ℕ → List Bool),
       Computable₂ enc ∧
       ∀ (c : Nat.Partrec.Code) (x : ℕ),
-        Halts U.zipStep (⟨0, hn⟩, Turing.Tape.mk₁ (enc c x)) ↔ (c.eval x).Dom :=
+        (StateTransition.eval U.zipStep (⟨0, hn⟩, Turing.Tape.mk₁ (enc c x))).Dom ↔
+          (c.eval x).Dom :=
   sorry
 
 /-! ## Layer 2: Busy Beaver theory, Radó's uncomputability theorem, and theory independence -/
@@ -193,43 +184,45 @@ over all `n`-state, `m`-symbol standard Turing machines started on the blank tap
 transition counted as 1 step (README 2.1). -/
 noncomputable def busyBeaverSteps (n m : ℕ) : ℕ :=
   if h : 0 < n ∧ 0 < m then
-    letI : Inhabited (Fin m) := ⟨⟨0, h.2⟩⟩
+    haveI : NeZero m := ⟨Nat.ne_of_gt h.2⟩
     sSup {t : ℕ | ∃ M : StdTM (Fin n) (Fin m),
-      HaltsIn M.zipStep t (⟨0, h.1⟩, default) ∧
-      ∀ s < t, ¬ HaltsIn M.zipStep s (⟨0, h.1⟩, default)}
+      Nonempty (StateTransition.EvalsToInTime M.zipStep (⟨0, h.1⟩, default) none t) ∧
+      ∀ s < t, ¬ Nonempty (StateTransition.EvalsToInTime M.zipStep (⟨0, h.1⟩, default) none s)}
   else 0
 
 /-- **Maximum non-blank score function `Σ(n, m)`**: maximum number of non-zero symbols left on the
 tape upon halting over all `n`-state, `m`-symbol standard Turing machines (README 2.1). -/
 noncomputable def busyBeaverMarks (n m : ℕ) : ℕ :=
   if h : 0 < n ∧ 0 < m then
-    letI : Inhabited (Fin m) := ⟨⟨0, h.2⟩⟩
+    haveI : NeZero m := ⟨Nat.ne_of_gt h.2⟩
     sSup {c : ℕ | ∃ (M : StdTM (Fin n) (Fin m)) (t : ℕ),
       (M.zipStepWithTape^[t] (some ⟨0, h.1⟩, default)).1 = none ∧
       Set.ncard {i : ℤ |
         (M.zipStepWithTape^[t] (some ⟨0, h.1⟩, default)).2.nth i ≠ (⟨0, h.2⟩ : Fin m)} = c}
   else 0
 
-/-- **Maximum space function `BB_space(n, m)`** (`bbchallenge` / Ben-Amram convention): maximum
-number of distinct tape cells read at steps `0, …, t - 1` prior to halting (excluding the cell
-stepped onto during the final halting transition) (README Conventions, 2.1). -/
+/-- **Maximum space function `BB_space(n, m)`** (read-cell convention): maximum number of distinct
+tape cells read at steps `0, …, t - 1` prior to halting (excluding the cell stepped onto during
+the final halting transition) (README Conventions, 2.1). -/
 noncomputable def busyBeaverSpace (n m : ℕ) : ℕ :=
   if h : 0 < n ∧ 0 < m then
     let blank : Fin m := ⟨0, h.2⟩
     let init : IntTapeCfg (Fin n) (Fin m) := ⟨⟨0, h.1⟩, 0, fun _ ↦ blank⟩
     sSup {c : ℕ | ∃ (M : StdTM (Fin n) (Fin m)) (t : ℕ),
-      HaltsIn M.intStep t init ∧
-      (∀ s < t, ¬ HaltsIn M.intStep s init) ∧
-      Set.ncard {i : ℤ | ∃ s < t, ∃ cfg, evalN M.intStep s init = some cfg ∧ cfg.head = i} = c}
+      Nonempty (StateTransition.EvalsToInTime M.intStep init none t) ∧
+      (∀ s < t, ¬ Nonempty (StateTransition.EvalsToInTime M.intStep init none s)) ∧
+      Set.ncard {i : ℤ | ∃ s < t, ∃ cfg,
+        (flip Option.bind M.intStep)^[s] (some init) = some cfg ∧ cfg.head = i} = c}
   else 0
 
-/-- Ordering and strict growth of the Busy Beaver functions (README 2.1). -/
+/-- Ordering and monotonicity of the Busy Beaver functions in `n` and `m` (README 2.1). -/
 theorem busyBeaver_ordering_and_mono {n m : ℕ} (hn : 0 < n) (hm : 0 < m) :
     busyBeaverMarks n m ≤ busyBeaverSpace n m ∧
     busyBeaverSpace n m ≤ busyBeaverSteps n m ∧
     busyBeaverMarks n m ≤ busyBeaverMarks (n + 1) m ∧
     busyBeaverSpace n m ≤ busyBeaverSpace (n + 1) m ∧
-    busyBeaverSteps n m < busyBeaverSteps (n + 1) m :=
+    busyBeaverSteps n m < busyBeaverSteps (n + 1) m ∧
+    busyBeaverSteps n m ≤ busyBeaverSteps n (m + 1) :=
   sorry
 
 /-- **Radó's Busy Beaver domination theorem (1962)**: `Σ(n, 2)`, `BB_space(n, 2)`, and `BB(n, 2)`

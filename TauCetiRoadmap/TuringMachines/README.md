@@ -5,14 +5,14 @@ symbol under the head, writes a symbol, shifts left or right, and enters a next 
 dedicated halt state `Z`—form the canonical operational foundation for computability, universal
 machines, and Radó's Busy Beaver game. Because Mathlib's Post–Turing machine splits writes and head
 moves into separate steps and existing multi-stack models target register/stack complexity, neither
-provides the textbook `n`-state, `m`-symbol machine space `TM(n, m)`. This roadmap builds the
-standard 5-tuple Turing machine model from first principles as a self-contained foundational layer:
-exact bisimulation between zipper tapes and `ℤ`-indexed tapes, halting metrics, Standard Text
-Format and symmetry invariance, stuttering macro-bisimulation, bidirectional simulation with
-Post–Turing machines and multi-tape machines (with quadratic time overhead), Turing completeness
-and a fixed 2-symbol Universal Turing Machine with halting undecidability, and the conceptual core
-of Busy Beaver theory—Radó's domination and uncomputability theorem and formal theory independence
-for `BB(n)`.
+provides the textbook `n`-state, `m`-symbol machine space `TM(n, m)`. Built directly on Mathlib's
+state-transition and tape libraries, this roadmap specifies the standard 5-tuple Turing machine
+model: exact bisimulation between zipper tapes and `ℤ`-indexed tapes, halting metrics, symmetry
+invariance, delayed-halting macro-bisimulation extending Mathlib's refinement theorem, bidirectional
+simulation with Post–Turing machines and multi-tape machines (with quadratic time overhead), Turing
+completeness and a fixed 2-symbol Universal Turing Machine with halting undecidability, and the
+conceptual core of Busy Beaver theory—Radó's domination and uncomputability theorem and formal
+theory independence for `BB(n)`.
 
 The headline theorems are these.
 
@@ -21,32 +21,37 @@ The headline theorems are these.
   bisimilar between zipper tapes and textbook `ℤ`-indexed tapes, preserving halting step count,
   final non-blank mark count, and distinct read-cell count (satisfying `marks ≤ space ≤ steps`).
   State permutations fixing the start state, non-blank symbol permutations, and left–right
-  reflections preserve all three halting metrics, and stuttering macro-bisimulation transfers
-  halting across multi-step encodings.
+  reflections preserve all three halting metrics, and stuttering macro-bisimulation (extending
+  Mathlib's step-refinement theorem with delayed halting) transfers halting across multi-step
+  encodings.
 - **Model equivalences, multi-tape simulation, Turing completeness, and Universal Turing Machine.**
   Standard 5-tuple Turing machines are step-for-step inter-simulable with Post–Turing machines
   (constant factor `2` overhead in either direction), simulate arbitrary `k`-tape Turing machines
-  with quadratic time overhead `O((T + |w| + 1)²)` (Hartmanis–Stearns 1965), and compute every
-  partial recursive function (leaving exact unary output upon halting). There exists a single fixed
-  2-symbol Universal Turing Machine simulating arbitrary encoded partial recursive functions and
-  standard Turing machines (Turing 1936), making standard Turing machine halting undecidable.
+  with quadratic time overhead `O((t + |w| + 1)²)` (Hartmanis–Stearns 1965, Theorem 2;
+  Hopcroft–Ullman 1979, Theorem 7.8), and compute every partial recursive function (leaving exact
+  unary output upon halting). There exists a single fixed 2-symbol Universal Turing Machine
+  simulating arbitrary encoded partial recursive functions (Turing 1936, §§6–7; Shannon 1956),
+  making standard Turing machine halting undecidable.
 - **Busy Beaver functions, Radó's uncomputability theorem, and theory independence.** For all
   `n ≥ 1` and `m ≥ 1`, the maximum halting runtime `BB(n, m)`, non-blank tape score `Σ(n, m)`, and
   visited tape span `BB_space(n, m)` are well-defined and attained, satisfy
-  `Σ(n, m) ≤ BB_space(n, m) ≤ BB(n, m)`, and grow strictly in `n` (`BB(n, m) < BB(n + 1, m)`).
-  Radó's theorem (1962) proves that `Σ(n, 2)`, `BB_space(n, 2)`, and `BB(n, 2)` eventually dominate
-  every total computable function and are uncomputable. Consequently, every `Π⁰₁`-sound recursively
-  enumerable arithmetical theory (including every consistent r.e. extension of `PA` or `ZFC`) hits
-  a state threshold `N_T` beyond which it can prove no upper bound `BB(n) ≤ B`.
+  `Σ(n, m) ≤ BB_space(n, m) ≤ BB(n, m)`, grow strictly in `n` (`BB(n, m) < BB(n + 1, m)`), and are
+  monotone in `m` (`BB(n, m) ≤ BB(n, m + 1)`). Radó's theorem (1962, §3) proves that `Σ(n, 2)`,
+  `BB_space(n, 2)`, and `BB(n, 2)` eventually dominate every total computable function and are
+  uncomputable. Consequently, every `Π⁰₁`-sound recursively enumerable arithmetical theory
+  (including every consistent r.e. extension of `PA` or `ZFC`) hits a state threshold `N_T` beyond
+  which it can prove no upper bound `BB(n) ≤ B` (generalizing the `ZFC` instance of
+  Yedidia–Aaronson 2016, §1.3).
 
-This roadmap rests solely on Mathlib's Turing tape, Post–Turing / stack Turing machine, and partial
-recursive function APIs. It supplies the standard 5-tuple Turing machine model and stuttering
-macro-bisimulation consumed by GeneralizedCollatzMaps (for the Antihydra TM reduction), and sits
-independently alongside CounterMachinesAndTagSystems and ComputabilityTheory.
+This roadmap rests solely on Mathlib's state-transition, Turing tape, Post–Turing / stack Turing
+machine, and partial recursive function APIs. It stands independently of
+CounterMachinesAndTagSystems (the only shared transition layer between them is Mathlib's own
+state-transition API) and ComputabilityTheory, and supplies the standard 5-tuple Turing machine
+model for planned downstream roadmaps such as generalized Collatz / Turing-machine reductions.
 
-Layer 0 defines standard 5-tuple Turing machines `TM(n, m)` and fuel-indexed execution, proves
-zipper-tape vs. `ℤ`-tape bisimulation and halting metric bounds, defines Standard Text Format and
-symmetry invariance, and establishes stuttering macro-bisimulation. Layer 1 proves bidirectional
+Layer 0 defines standard 5-tuple Turing machines `TM(n, m)` over Mathlib's state-transition
+semantics, proves zipper-tape vs. `ℤ`-tape bisimulation and halting metric bounds, proves symmetry
+invariance, and establishes delayed-halting macro-bisimulation. Layer 1 proves bidirectional
 equivalence with Post–Turing machines, quadratic-time `k`-tape-to-1-tape simulation, Turing
 completeness, existence of a fixed 2-symbol Universal Turing Machine, and halting undecidability.
 Layer 2 defines the Busy Beaver functions `BB(n, m)`, `Σ(n, m)`, and `BB_space(n, m)` and proves
@@ -55,32 +60,32 @@ independence.
 
 ## Conventions
 
-- **Standard 5-tuple Turing machines `TM(n, m)` (`wiki.bbchallenge.org`), NOT Mathlib `Turing.TM0`
-  or `FinTM2`.** Mathlib's `Turing.TM0` (`Mathlib/Computability/TuringMachine/PostTuringMachine.lean`)
-  is a Post–Turing machine whose transitions execute *either* a symbol write *or* a head move per
-  step, and Tau Ceti's `TauCeti/Computability/TuringMachine/` targets Mathlib's multi-stack
-  `FinTM2` model for polynomial-time complexity. We therefore define the textbook 5-tuple model
+- **Standard 5-tuple Turing machines `TM(n, m)`, NOT Mathlib `Turing.TM0` or `FinTM2`.** Mathlib's
+  `Turing.TM0` (`Mathlib/Computability/TuringMachine/PostTuringMachine.lean`) is a Post–Turing
+  machine whose transitions execute *either* a symbol write *or* a head move per step, and Tau
+  Ceti's `TauCeti/Computability/TuringMachine/` targets Mathlib's multi-stack `FinTM2` model for
+  polynomial-time complexity. We therefore define the textbook 5-tuple model
   `StdTM Q Γ := Q → Γ → Γ × Turing.Dir × Option Q` directly, reusing Mathlib's `Turing.Tape Γ` and
   `Turing.Dir`: in a single atomic step from state `q : Q` reading `a : Γ`, the machine writes
   `sym : Γ`, moves `dir : Turing.Dir` (`left` or `right`, no stay-in-place), and enters either
   `some q'` or the dedicated halt state `Z` (`none`). Layer 1 proves exact bidirectional simulation
   between `StdTM` and `Turing.TM0`.
-- **Halting and metric conventions (`wiki.bbchallenge.org`).** Blank-tape execution starts in state
-  `0` (`A`) on the all-blank tape (`0` / `default : Γ`). A halting transition `(_, _, none)` (`1RZ`
-  in Standard Text Format) counts as **1 step** (the final halting step), executes its write onto
-  the final tape (counted by `Σ(n, m)`), and does **not** count its post-halt landing cell as
-  visited for `BB_space(n, m)` (only distinct cells *read* at steps `0, …, t - 1` prior to halting
-  count, matching `wiki.bbchallenge.org` / Ben-Amram).
-- **Standard Text Format (STF).** For `n ≤ 25` states and `m ≤ 10` symbols, states `Fin n` are
-  written `A, B, …, Y`, halt `none` as `Z`, symbols `Fin m` as `0, 1, …, 9`, and directions as
-  `L, R`; each 3-character transition token `<write><dir><state>` is grouped by symbol `0..m-1`
-  and separated across states by `_` (e.g., `1RB1LB_1LA1RZ`). An undefined/unused holdout
-  transition token `---` denotes a halting transition (conventionally instantiated as `1RZ` when
-  maximizing marks).
-- **Total fuel-indexed execution.** Every deterministic transition `step : α → Option α` (`none`
-  denotes halting) is iterated via `evalN step : ℕ → α → Option α` (`evalN step 0 x = some x`,
-  `evalN step (k + 1) x = (evalN step k x).bind step`), with `HaltsIn step k x := evalN step k x = none`,
-  `Halts step x := ∃ k, HaltsIn step k x`, and `Diverges step x := ∀ k, (evalN step k x).isSome`.
+- **Halting and step-transition semantics.** All operational transitions `step : σ → Option σ`
+  (`none` denotes halting) use Mathlib's `StateTransition` API (`Mathlib/Computability/StateTransition.lean`):
+  halting is `(StateTransition.eval step x).Dom`, bounded halting within `k` steps is
+  `Nonempty (StateTransition.EvalsToInTime step x none k)` (equivalently
+  `(flip Option.bind step)^[k] (some x) = none`), multi-step reachability is
+  `StateTransition.Reaches` / `StateTransition.Reaches₁`, and divergence is
+  `¬ (StateTransition.eval step x).Dom`. No separate generic step-system layer is introduced.
+- **Halting and metric conventions.** Blank-tape execution starts in state `0` (`A`) on the
+  all-blank tape (`0` / `default : Γ`). A halting transition `(_, _, none)` counts as **1 step**
+  (the final halting step), executes its write onto the final tape (counted by `Σ(n, m)`), and
+  counts only distinct tape cells *read* at steps `0, …, t - 1` prior to halting for
+  `BB_space(n, m)` (the `bbchallenge` read-cell convention; compare the cell-visiting space function
+  of Ben-Amram–Petersen 2002, §2, pp. 2–3, which differs by at most `1`). For compact prose
+  examples, states `0, 1, …` are written `A, B, …`, halt `none` as `Z`, symbols as `0, 1, …`,
+  directions as `L, R`, and transitions grouped by symbol and separated across states by `_` (e.g.,
+  `1RZ---` for a 1-state binary machine with `0, 0 ↦ (1, R, none)`).
 - **Homes.** `TauCeti/Computability/StandardTM/` (`Basic.lean`, `Macro.lean`, `EquivTM0.lean`,
   `MultiTape.lean`, `Universal.lean`, `BusyBeaver.lean`, `Rado.lean`), cleanly distinct from
   `TauCeti/Computability/TuringMachine/` (which owns structured `FinTM2` polynomial-time programs).
@@ -91,9 +96,8 @@ independence.
 
 ### 0.1 `StdTM Q Γ`, zipper-tape vs. `ℤ`-tape bisimulation, and halting metrics
 
-Define the generic fuel-indexed step combinators `evalN`, `HaltsIn`, `Halts`, and `Diverges`, the
-standard 5-tuple machine type `StdTM` (`StdTM Q Γ := Q → Γ → Γ × Turing.Dir × Option Q`), and both
-operational semantics:
+Define the standard 5-tuple machine type `StdTM` (`StdTM Q Γ := Q → Γ → Γ × Turing.Dir × Option Q`)
+and both operational semantics over Mathlib's `StateTransition`:
 
 - **zipper-tape semantics** over Mathlib's `Turing.Tape Γ` (`[Inhabited Γ]`):
   `ZipTapeCfg` (`ZipTapeCfg Q Γ := Q × Turing.Tape Γ`), `StdTM.zipStep`
@@ -102,39 +106,37 @@ operational semantics:
   halting transition);
 - **textbook `ℤ`-indexed tape semantics**:
   `IntTapeCfg` (`IntTapeCfg Q Γ`, fields `state : Q`, `head : ℤ`, `tape : ℤ → Γ`), `StdTM.intStep`,
-  and `StdTM.intStepWithTape` (retaining the final tape and head upon halting).
+  and the analogous total `ℤ`-tape transition retaining the final tape and head upon halting.
 
 Prove:
 
-- basic operational identities for `evalN`, `HaltsIn`, `Halts`, and `Diverges` (`evalN_add`,
-  `haltsIn_le_mono`, `diverges_iff_not_halts`);
-- **exact step-for-step bisimulation (`zipHalts_iff_intHalts`):** relating `(q, T)` to
-  `⟨q, h, fun i ↦ T.nth (i - h)⟩` establishes a step-for-step bisimulation between `ZipTapeCfg`
-  and finitely supported `IntTapeCfg` modulo `ℤ`-translation of `head` (bijective at fixed
-  `head = 0`, in particular matching `(q₀, default)` with `⟨q₀, 0, fun _ ↦ default⟩` and
-  `(q₀, Turing.Tape.mk₁ w)` with `⟨q₀, 0, fun i ↦ (Turing.Tape.mk₁ w).nth i⟩`), preserving
-  halting, exact halting step count `t`, final non-blank cell count
-  `Set.ncard {i : ℤ | finalTape i ≠ default}`, and visited (read) cell count
-  `Set.ncard {i : ℤ | ∃ s < t, ∃ cfg, evalN M.intStep s init = some cfg ∧ cfg.head = i}`;
-- **per-machine metric bounds (`marks_le_space_le_steps`):** for every machine `M` started on the
-  **blank tape** that halts at exact step `t ≥ 1`, every non-blank cell on the final tape was read
-  at some step `s < t`, so `marks ≤ space ≤ t`.
+- **exact step-for-step bisimulation (with blank-tape `EvalsToInTime` specialization
+  `zipHalts_iff_intHalts`):** relating `(q, T)` to `⟨q, h, fun i ↦ T.nth (i - h)⟩` establishes a
+  step-for-step bisimulation between `ZipTapeCfg` and finitely supported `IntTapeCfg` modulo
+  `ℤ`-translation of `head` (bijective at fixed `head = 0`, in particular matching `(q₀, default)`
+  with `⟨q₀, 0, fun _ ↦ default⟩` and `(q₀, Turing.Tape.mk₁ w)` with
+  `⟨q₀, 0, fun i ↦ (Turing.Tape.mk₁ w).nth i⟩`), preserving `(StateTransition.eval · ·).Dom`,
+  `Nonempty (StateTransition.EvalsToInTime · · none k)`, exact halting step count `t`, final
+  non-blank cell count `Set.ncard {i : ℤ | finalTape i ≠ default}`, and visited (read) cell count
+  `Set.ncard {i : ℤ | ∃ s < t, ∃ cfg, (flip Option.bind M.intStep)^[s] (some init) = some cfg ∧ cfg.head = i}`;
+- **per-machine metric bounds:** for every machine `M` started on the **blank tape** that halts at
+  exact step `t ≥ 1`, every non-blank cell on the final tape was read at some step `s < t`, so
+  `marks ≤ space ≤ t`.
 
-*Needs:* Mathlib `Turing.Tape`, `Turing.Dir`, `Turing.Tape.nth`, `Turing.Tape.move`,
-`Turing.Tape.write`, `Turing.Tape.mk₁`, `Set.ncard`.
+*Needs:* Mathlib `StateTransition.eval`, `StateTransition.EvalsTo`, `StateTransition.EvalsToInTime`,
+`Turing.Tape`, `Turing.Dir`, `Turing.Tape.nth`, `Turing.Tape.move`, `Turing.Tape.write`,
+`Turing.Tape.mk₁`, `Set.ncard`.
 
 **Checks.**
 
-- Shifting `head` by `k : ℤ` and translating `tape` by `i ↦ tape (i - k)` commutes with `intStep`,
-  matching the shift-invariance of `Turing.Tape`.
+- Shifting `head` by `k : ℤ` and translating `tape` by `i ↦ tape (i - k)` commutes with
+  `StdTM.intStep`, matching the shift-invariance of `Turing.Tape`.
 - For `1RZ---` (`StdTM (Fin 1) (Fin 2)` with `0, 0 ↦ (1, R, none)`), `t = 1`, `marks = 1`, and
   `space = 1` (only cell `0` is read at `s = 0 < 1`; the post-halt landing cell `1` is not read).
 
-### 0.2 Standard Text Format, symmetry invariance, and stuttering macro-bisimulation
+### 0.2 Symmetry invariance and delayed-halting macro-bisimulation
 
-Define Standard Text Format (STF) encoding/decoding for `StdTM (Fin n) (Fin m)` (`n ≤ 25`,
-`m ≤ 10`, reserving `'Z'` for halt and single digits `'0'..'9'` for symbols) and prove round-trip
-fidelity on valid STF tables. Define the three canonical symmetries of `TM(n, m)`:
+Define the three canonical symmetries of `TM(n, m)`:
 
 - **state relabeling** by `σ : Equiv.Perm (Fin n)` with `σ 0 = 0`;
 - **non-blank symbol relabeling** by `τ : Equiv.Perm (Fin m)` with `τ 0 = 0`;
@@ -142,26 +144,30 @@ fidelity on valid STF tables. Define the three canonical symmetries of `TM(n, m)
 
 Prove:
 
-- **symmetry invariance (`stdTM_symmetry_invariance`):** all three symmetries preserve halting,
+- **symmetry invariance:** all three symmetries preserve halting (`(StateTransition.eval · ·).Dom`),
   exact halting step count, final non-blank mark count, and visited read-cell count;
-- **general stuttering macro-bisimulation (`halts_iff_of_macroBisim`):** given deterministic step
+- **delayed-halting stuttering macro-bisimulation (`halts_iff_of_macroBisim`):** extending
+  Mathlib's `StateTransition.tr_eval_dom` (whose `StateTransition.Respects` requires immediate
+  halting `step₁ (enc y) = none` whenever `step₂ y = none`), prove that for deterministic step
   systems `(α, step₁)` and `(β, step₂)` and an encoding `enc : β → α` such that:
-  1. whenever `step₂ y = none`, `(α, step₁)` halts from `enc y` in some positive number of steps;
-  2. whenever `step₂ y = some y'`, `(α, step₁)` transitions from `enc y` to `enc y'` in some
-     positive number of steps (`0 < k`) without halting along the way;
-  then `Halts step₁ (enc y) ↔ Halts step₂ y`;
+  1. whenever `step₂ y = none`, `(StateTransition.eval step₁ (enc y)).Dom` (delayed halting in
+     finitely many steps);
+  2. whenever `step₂ y = some y'`, `StateTransition.Reaches₁ step₁ (enc y) (enc y')` (one or more
+     non-halting micro-steps);
+  we have `(StateTransition.eval step₁ (enc y)).Dom ↔ (StateTransition.eval step₂ y).Dom`;
 - **run-length shift lemmas:** reusable lemmas advancing a `StdTM` across `r` consecutive identical
   symbols `a^r` when `M q a = (b, dir, some q)` in exactly `r` steps.
 
-*Needs:* Mathlib `Equiv.Perm`, `Fin`; §0.1.
+*Needs:* Mathlib `StateTransition.eval`, `StateTransition.Reaches₁`, `StateTransition.Respects`,
+`StateTransition.tr_eval_dom`, `Equiv.Perm`, `Fin`; §0.1.
 
 **Checks.**
 
-- Requiring `σ 0 = 0` and `τ 0 = 0` is essential in `stdTM_symmetry_invariance`: permuting the
-  start state or swapping blank `0` with `1` alters blank-tape execution.
-- Requiring a *positive* (`0 < k`) number of micro-steps per macro-step in `halts_iff_of_macroBisim`
-  is essential: otherwise an infinite loop of macro-steps with `k = 0` could map to a single
-  micro-configuration.
+- Requiring `σ 0 = 0` and `τ 0 = 0` is essential for symmetry invariance: permuting the start
+  state or swapping blank `0` with `1` alters blank-tape execution.
+- Requiring `StateTransition.Reaches₁` (at least one step) rather than `StateTransition.Reaches`
+  (zero or more steps) in `halts_iff_of_macroBisim` is essential: otherwise an infinite loop of
+  macro-steps could map to zero micro-steps at a single halting configuration.
 
 ---
 
@@ -177,45 +183,49 @@ multi-tape Turing machines, and `Nat.Partrec.Code`:
   1. every `M : StdTM Q Γ` (`[Inhabited Q] [Inhabited Γ]`) compiles to a Post–Turing machine
      `M₀ : Turing.TM0.Machine Γ (Q ⊕ (Turing.Dir × Q))` simulating each non-halting `StdTM` step in
      2 `TM0` steps (write, then move), satisfying
-     `Halts (Turing.TM0.step M₀) ⟨Sum.inl q, T⟩ ↔ Halts M.zipStep (q, T)`;
+     `(StateTransition.eval (Turing.TM0.step M₀) ⟨Sum.inl q, T⟩).Dom ↔ (StateTransition.eval M.zipStep (q, T)).Dom`;
   2. every Post–Turing machine `M₀ : Turing.TM0.Machine Γ Λ` (`[Inhabited Λ] [Inhabited Γ]`)
      compiles to a standard 5-tuple machine `M : StdTM (Λ ⊕ Λ) Γ` simulating each `TM0.Stmt.move`
      in 1 step (writing back the read symbol) and each `TM0.Stmt.write b` in 2 steps (write `b` +
      move `right`, then rewrite unchanged + move `left`), satisfying
-     `Halts M.zipStep (Sum.inl q, T) ↔ Halts (Turing.TM0.step M₀) ⟨q, T⟩`;
-- **multi-tape-to-1-tape simulation (`exists_stdTM_simulating_multiTape`):** define `k`-tape
+     `(StateTransition.eval M.zipStep (Sum.inl q, T)).Dom ↔ (StateTransition.eval (Turing.TM0.step M₀) ⟨q, T⟩).Dom`;
+- **multi-tape-to-1-tape simulation (`exists_stdTM_simulating_multiTape`, Hartmanis–Stearns 1965,
+  Theorem 2, pp. 291–293; Hopcroft–Ullman 1979, Theorem 7.8, pp. 161–163):** define `k`-tape
   standard Turing machines `MultiTapeTM`
   (`MultiTapeTM k Q Γ := Q → (Fin k → Γ) → (Fin k → Γ × Turing.Dir) × Option Q`) with
   configurations `MultiTapeCfg` (`MultiTapeCfg k Q Γ := Q × (Fin k → Turing.Tape Γ)`) and step
   functions `MultiTapeTM.step` and `MultiTapeTM.stepWithTape`. Prove that every finite `k`-tape
-  machine `M : MultiTapeTM k (Fin n) (Fin m)` (`0 < k`, `0 < n`, `0 < m`) compiles to a 1-tape
-  `M₁ : StdTM (Fin n') (Fin m')` equipped with a blank-preserving injective symbol embedding
-  `embed : Fin m → Fin m'` (`embed 0 = 0`), a tape-0 projection `proj₀ : Fin m' → Fin m`
-  retracting `embed` (`∀ a, proj₀ (embed a) = a`, hence `proj₀ 0 = 0`), and a constant `C : ℕ`
-  such that on every input `w : List (Fin m)` (placed on tape `0` with tapes `1, …, k - 1` blank,
-  and fed directly as `Turing.Tape.mk₁ (w.map embed)` to `M₁`):
-  1. `Halts M₁.zipStep (0, Turing.Tape.mk₁ (w.map embed)) ↔ Halts M.step initK`;
+  machine `M : MultiTapeTM k (Fin n) (Fin m)` (`[NeZero k] [NeZero n] [NeZero m]`) compiles to a
+  1-tape `M₁ : StdTM (Fin n') (Fin m')` (`[NeZero n'] [NeZero m']`) equipped with a
+  blank-preserving injective symbol embedding `embed : Fin m → Fin m'` (`embed 0 = 0`), a tape-0
+  projection `proj₀ : Fin m' → Fin m` retracting `embed` (`∀ a, proj₀ (embed a) = a`, hence
+  `proj₀ 0 = 0`), and a constant `C : ℕ` such that on every input `w : List (Fin m)` (placed on
+  tape `0` with tapes `1, …, k - 1` blank, and fed directly as `Turing.Tape.mk₁ (w.map embed)` to
+  `M₁`):
+  1. `(StateTransition.eval M₁.zipStep (0, Turing.Tape.mk₁ (w.map embed))).Dom ↔ (StateTransition.eval M.step initK).Dom`;
   2. if `M` halts at step `t` with final tape-0 contents `T₀`, then `M₁` halts within
      `t' ≤ C * (t + w.length + 1) ^ 2` steps with final tape `T₁` projecting cell-for-cell onto
      `T₀` (`∀ i : ℤ, proj₀ (T₁.nth i) = T₀.nth i`)
-  (Hartmanis–Stearns 1965: track-interleaving with virtual head markers initialized on the fly at
-  cell `0`, left–right sweep per simulated step, and final head alignment onto tape-0's virtual
-  head);
-- **Turing completeness (`exists_stdTM_simulating_partrec`):** every `c : Nat.Partrec.Code`
-  compiles to a 2-symbol standard Turing machine `M : StdTM (Fin n) Bool` preserving halting on
-  unary input `Turing.Tape.mk₁ (List.replicate x true)` and leaving exactly `y` `true` symbols on
-  the final tape (via `M.zipStepWithTape`) whenever `y ∈ c.eval x`.
+  (track-interleaving with virtual head markers initialized on the fly at cell `0`, left–right
+  sweep per simulated step, and final head alignment onto tape-0's virtual head);
+- **binary alphabet reduction and Turing completeness (`exists_stdTM_simulating_partrec`,
+  Hopcroft–Ullman 1979, §7.5; Shannon 1956):** every `c : Nat.Partrec.Code` compiles to a 2-symbol
+  standard Turing machine `M : StdTM (Fin n) Bool` (`[NeZero n]`) preserving halting on unary input
+  `Turing.Tape.mk₁ (List.replicate x true)` and leaving exactly `y` `true` symbols on the final
+  tape (via `M.zipStepWithTape`) whenever `y ∈ c.eval x`.
 
 Route for Turing completeness. Compose Mathlib's built-in compilation chain
-`Nat.Partrec.Code → Turing.TM2 → Turing.TM1 → Turing.TM0` (from `ToPartrec.lean`,
-`StackTuringMachine.lean`, and `PostTuringMachine.lean`, whose finite-support theorems restrict
-the reachable state set to a finite type `Fin n₀`) with `exists_stdTM_simulating_tm0`, wrapped by
-finite unary-to-binary input conversion and binary-to-unary output conversion (or directly compile
-`Nat.Partrec.Code` by structural induction into a finite-alphabet `MultiTapeTM` and compress to a
-1-tape 2-symbol `StdTM` via `exists_stdTM_simulating_multiTape` + fixed-width binary symbol coding).
+`Nat.Partrec.Code → Turing.TM2 → Turing.TM1 → Turing.TM1` (over `Bool` via `Turing.TM1to1`,
+using `Turing.TM1to1.exists_enc_dec` and `Turing.TM1to1.tr_respects` for binary symbol coding)
+`→ Turing.TM0` (via `Turing.TM1to0`, whose finite-support theorems restrict the reachable state
+set to `Fin n₀`) with `exists_stdTM_simulating_tm0`, wrapped by finite unary-to-binary input
+conversion and binary-to-unary output conversion (note that `Turing.TM1to1` already handles the
+reduction from an arbitrary finite alphabet to `Bool` via fixed-width binary blocks).
 
-*Needs:* Mathlib `Turing.TM0.Machine`, `Turing.TM0.step`, `Turing.Tape.mk₁`, `Nat.Partrec.Code`,
-`Turing.PartrecToTM2`, `Turing.TM2to1`, `Turing.TM1to0`; §§0.1–0.2.
+*Needs:* Mathlib `StateTransition.eval`, `StateTransition.Respects`, `StateTransition.tr_eval_dom`,
+`Turing.TM0.Machine`, `Turing.TM0.step`, `Turing.Tape.mk₁`, `Nat.Partrec.Code`,
+`Turing.PartrecToTM2`, `Turing.TM2to1`, `Turing.TM1to1`, `Turing.TM1to1.exists_enc_dec`,
+`Turing.TM1to1.tr_respects`, `Turing.TM1to0`; §§0.1–0.2.
 
 **Checks.**
 
@@ -224,28 +234,28 @@ finite unary-to-binary input conversion and binary-to-unary output conversion (o
 - For a 1-tape machine `M : MultiTapeTM 1 (Fin n) (Fin m)`, direct projection gives a 1-to-1
   simulation without quadratic overhead.
 
-### 1.2 Universal 2-symbol Turing machine (Turing 1936) and halting undecidability
+### 1.2 Universal 2-symbol Turing machine and halting undecidability
 
-Define a `Primcodable` finite encoding `StdTMCode` for finite standard Turing machines
-`StdTM (Fin n) (Fin m)` (storing `(n, m)` and the flat transition table). Prove:
+Define a `Primcodable` finite encoding for finite standard Turing machines `StdTM (Fin n) (Fin m)`
+(storing `(n, m)` and the flat transition table). Prove (Turing 1936, §§6–7, pp. 241–246, for the
+universal Turing machine; Shannon 1956, pp. 157–165, and Hopcroft–Ullman 1979, §8.3, for the
+2-symbol reduction and halting undecidability):
 
 - **Universal 2-symbol standard Turing machine (`exists_universal_stdTM`):** there exist a single
-  fixed 2-symbol machine `U : StdTM (Fin n_U) Bool`, a start state `q_U : Fin n_U`, and a
-  computable encoder `enc : Nat.Partrec.Code → ℕ → List Bool` (and analogously
-  `encTM : StdTMCode → List ℕ → List Bool` for encoded `StdTM`s) such that for every
-  `c : Nat.Partrec.Code` and every `x : ℕ`,
-  `Halts U.zipStep (q_U, Turing.Tape.mk₁ (enc c x)) ↔ (c.eval x).Dom` (Turing 1936);
-- **undecidability of standard Turing machine halting (`not_computable_stdTM_halts`):** halting of
-  encoded `StdTMCode` 2-symbol Turing machines on both binary/unary inputs and the blank tape
-  (prepending a finite `|enc c x|`-state initialization chain to `U`) is undecidable (by reduction
-  from Mathlib's `ComputablePred.halting_problem`).
+  fixed 2-symbol machine `U : StdTM (Fin n_U) Bool` (`0 < n_U`, started in state `0`) and a
+  computable encoder `enc : Nat.Partrec.Code → ℕ → List Bool` (`Computable₂ enc`) such that for
+  every `c : Nat.Partrec.Code` and every `x : ℕ`,
+  `(StateTransition.eval U.zipStep (⟨0, hn⟩, Turing.Tape.mk₁ (enc c x))).Dom ↔ (c.eval x).Dom`;
+- **undecidability of standard Turing machine halting:** halting of encoded 2-symbol standard
+  Turing machines—both on binary/unary inputs and on the blank tape (prepending a finite
+  `|enc c x|`-state initialization chain to `U`)—is undecidable (by reduction from Mathlib's
+  `ComputablePred.halting_problem`).
 
-Route. Build `U` first as a 3-tape `MultiTapeTM` (program-table tape, simulated work tape, and
-current-state/symbol scratch tape) interpreting a fixed universal `StdTM` format—or a fixed
-universal `Nat.Partrec.Code` interpreter via `exists_stdTM_simulating_partrec`—and compile to a
-1-tape 2-symbol `StdTM` via §1.1 (track interleaving + fixed-width binary symbol coding).
+Route. Apply `exists_stdTM_simulating_partrec` (§1.1) to a universal `Nat.Partrec.Code` evaluator
+(or construct a 3-tape `MultiTapeTM` interpreter and compress to a 1-tape 2-symbol `StdTM` via
+`exists_stdTM_simulating_multiTape` and binary symbol recoding from `Turing.TM1to1` in §1.1).
 
-*Needs:* Mathlib `Turing.Tape.mk₁`, `Computable`, `Computable₂`,
+*Needs:* Mathlib `StateTransition.eval`, `Turing.Tape.mk₁`, `Computable`, `Computable₂`,
 `ComputablePred.halting_problem`, `Primcodable`; §§0.1, 1.1.
 
 **Checks.**
@@ -269,7 +279,7 @@ all-`0` blank tape:
 - **`busyBeaverSpace`** `(n m : ℕ) : ℕ` (`BB_space(n, m)`): `sSup` of visited (read) cell counts
   `Set.ncard {i : ℤ | ∃ s < t, head(s) = i}` over all halting `M : StdTM (Fin n) (Fin m)`.
 
-Prove (Radó 1962; Ben-Amram–Petersen 2002; `wiki.bbchallenge.org`):
+Prove (Radó 1962, §3, pp. 879–882; Ben-Amram–Petersen 2002, §2, pp. 2–3):
 
 - **finiteness and achievability:** since `StdTM (Fin n) (Fin m)` is finite (`Fintype`), for all
   `0 < n` and `0 < m` the sets of halting steps, marks, and visited cells are finite and nonempty
@@ -282,7 +292,7 @@ Prove (Radó 1962; Ben-Amram–Petersen 2002; `wiki.bbchallenge.org`):
   halting transitions to a fresh `(n + 1)`-st state that halts immediately), and weak monotonicity
   in `m` (`busyBeaverSteps n m ≤ busyBeaverSteps n (m + 1)`).
 
-*Needs:* Mathlib `Fintype`, `Set.ncard`, `sSup`; §0.1.
+*Needs:* Mathlib `StateTransition.EvalsToInTime`, `Fintype`, `Set.ncard`, `sSup`; §0.1.
 
 **Checks.**
 
@@ -293,9 +303,11 @@ Prove (Radó 1962; Ben-Amram–Petersen 2002; `wiki.bbchallenge.org`):
   `busyBeaverSteps 1 2 = 1`, `busyBeaverMarks 1 2 = 1`, and `busyBeaverSpace 1 2 = 1` (witnessed
   by `1RZ---`).
 
-### 2.2 Radó's domination and uncomputability theorem (1962) and theory independence
+### 2.2 Radó's domination and uncomputability theorem and theory independence
 
-Prove (Radó 1962; Yedidia–Aaronson 2016):
+Prove (Radó 1962, §3, pp. 879–882, for domination and uncomputability; Yedidia–Aaronson 2016,
+§1.3, pp. 301–304, for the `ZFC` unprovability instance, with the general threshold form below
+derived directly from Radó domination by dovetailing):
 
 - **Radó's domination theorem (`rado_busyBeaver_dominates_computable`):** for every total
   computable function `f : ℕ → ℕ`, there exists `N : ℕ` such that for all `n ≥ N`,
@@ -314,11 +326,10 @@ Route for Radó's theorem and theory independence. Given a total computable `f :
 `g(n) = max_{m ≤ 2 n + 1} f(m) + 1`, which is total computable and simulated on unary input
 `Turing.Tape.mk₁ (List.replicate n true)` by a fixed `c`-state 2-symbol `StdTM` `M_g` leaving
 exactly `g(n)` `true` cells on the final tape (§1.1). Because `StdTM` has no stay-in-place move,
-an `n`-state left-writing prefix `writeUnary n` places `n` consecutive `1`s on cells
-`-(n - 1), …, 0` with the head on the blank cell `-n`; appending `1` turnaround state
-(`0 ↦ (0, R, q₀)`) positions the head on cell `-(n - 1)` before entering `M_g`, giving an
-`(n + c + 1)`-state machine leaving `g(n)` marks. For all `n ≥ c + 1`, `n + c + 1 ≤ 2 n`, so
-monotonicity of `Σ(·, 2)` yields
+an `n`-state left-writing prefix writes `n` consecutive `1`s on cells `-(n - 1), …, 0` with the
+head on the blank cell `-n`; appending `1` turnaround state (`0 ↦ (0, R, q₀)`) positions the head
+on cell `-(n - 1)` before entering `M_g`, giving an `(n + c + 1)`-state machine leaving `g(n)`
+marks. For all `n ≥ c + 1`, `n + c + 1 ≤ 2 n`, so monotonicity of `Σ(·, 2)` yields
 `f(2 n), f(2 n + 1) < g(n) ≤ Σ(n + c + 1, 2) ≤ Σ(2 n, 2) ≤ Σ(2 n + 1, 2)`, covering all even and
 odd `m ≥ 2 (c + 1)`, and `Σ ≤ BB_space ≤ BB` extends domination to `BB_space` and `BB`. For theory
 independence, if infinitely many `n` admitted some `B` with `provesBound n B`, dovetailing over
@@ -342,9 +353,9 @@ independence, if infinitely many `n` admitted some `B` with `provesBound n B`, d
 
 This roadmap owns:
 
-- standard 5-tuple 1-tape Turing machines `StdTM Q Γ` (`TM(n, m)` in `bbchallenge` convention),
-  fuel-indexed execution, zipper-tape vs. `ℤ`-tape bisimulation, halting metrics, Standard Text
-  Format, symmetry invariance, and stuttering macro-bisimulation (Layer 0);
+- standard 5-tuple 1-tape Turing machines `StdTM Q Γ` (`TM(n, m)`), zipper-tape vs. `ℤ`-tape
+  bisimulation, halting metrics, symmetry invariance, and delayed-halting stuttering
+  macro-bisimulation extending Mathlib's `StateTransition.tr_eval_dom` (Layer 0);
 - bidirectional equivalence with Mathlib's Post–Turing `Turing.TM0`, multi-tape-to-1-tape
   quadratic-time simulation, Turing completeness with respect to `Nat.Partrec.Code`, a fixed
   2-symbol Universal Turing Machine, and halting undecidability (Layer 1);
@@ -354,26 +365,32 @@ This roadmap owns:
 
 The following belong elsewhere:
 
+- Generic state-transition execution (`StateTransition.eval`, `Reaches`, `Reaches₁`, `EvalsTo`,
+  `EvalsToInTime`, `Respects`, `tr_eval_dom`) belongs to Mathlib; neither this roadmap nor
+  CounterMachinesAndTagSystems owns a separate generic step-system layer.
 - Multi-stack `FinTM2` machines and polynomial-time complexity belong to
   `TauCeti/Computability/TuringMachine/`.
 - Minsky counter machines, Post `2`-tag systems, cyclic tag systems, and FRACTRAN belong to
   CounterMachinesAndTagSystems (an independent roadmap).
-- Generalized Collatz maps, coupled counter maps, and the `BB(6)` Antihydra TM-to-counter-map
-  reduction belong to GeneralizedCollatzMaps (which consumes Layer 0 here).
+- Generalized Collatz maps, coupled counter maps, and concrete Turing-machine-to-Collatz
+  reductions are outside this roadmap and belong to a planned roadmap on generalized Collatz maps.
 - Exhaustive numerical determinations of Busy Beaver values (such as `BB(3) = 21`, `BB(2, 3) = 38`,
   `BB(4) = 107`, and `BB(5) = 47,176,870`) and large-scale non-halting search/decider suites
   (Tree Normal Form enumeration, Cyclers, Translated Cyclers, Backward Reasoning, Closed Tape
-  Languages, and `Coq-BB5` certificates) are large computational projects outside this roadmap,
-  remaining in `bbchallenge`.
+  Languages, and `Coq-BB5` certificates) are large computational projects outside this roadmap.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
+- `Mathlib/Computability/StateTransition.lean`: `StateTransition.eval`, `StateTransition.Reaches`,
+  `StateTransition.Reaches₁`, `StateTransition.EvalsTo`, `StateTransition.EvalsToInTime`,
+  `StateTransition.Respects`, `StateTransition.tr_eval_dom`.
 - `Mathlib/Computability/TuringMachine/Tape.lean`, `PostTuringMachine.lean`,
   `StackTuringMachine.lean`, `ToPartrec.lean`: `Turing.Tape`, `Turing.Dir`, `Turing.Tape.nth`,
   `Turing.Tape.move`, `Turing.Tape.write`, `Turing.Tape.mk₁`, `Turing.TM0.Machine`,
-  `Turing.TM0.step`, `Turing.PartrecToTM2`, `Turing.TM2to1`, `Turing.TM1to0`.
+  `Turing.TM0.step`, `Turing.PartrecToTM2`, `Turing.TM2to1`, `Turing.TM1to1`,
+  `Turing.TM1to1.exists_enc_dec`, `Turing.TM1to1.tr_respects`, `Turing.TM1to0`.
 - `Mathlib/Computability/PartrecCode.lean`, `Partrec.lean`, `Halting.lean`, `RE.lean`,
   `Primrec/Basic.lean`, `Primrec/List.lean`: `Nat.Partrec.Code`, `Computable`, `Computable₂`,
   `ComputablePred.halting_problem`, `REPred`, `Primcodable`.
@@ -384,13 +401,16 @@ The following belong elsewhere:
 ## References
 
 - A. M. Turing, "On computable numbers, with an application to the Entscheidungsproblem", *Proc.
-  London Math. Soc.* (2) **42** (1936), 230–265.
-- T. Radó, "On non-computable functions", *Bell System Tech. J.* **41** (1962), 877–884.
+  London Math. Soc.* (2) **42** (1936), 230–265 (§§6–7, pp. 241–246).
+- C. E. Shannon, "A universal Turing machine with two internal states", in *Automata Studies*,
+  Annals of Mathematics Studies **34**, Princeton University Press (1956), pp. 157–165.
+- T. Radó, "On non-computable functions", *Bell System Tech. J.* **41** (1962), 877–884 (§3,
+  pp. 879–882).
 - J. Hartmanis and R. E. Stearns, "On the computational complexity of algorithms", *Trans. Amer.
-  Math. Soc.* **117** (1965), 285–306.
+  Math. Soc.* **117** (1965), 285–306 (Theorem 2, pp. 291–293).
+- J. E. Hopcroft and J. D. Ullman, *Introduction to Automata Theory, Languages, and Computation*,
+  Addison–Wesley (1979), §7.5 (Theorem 7.8, pp. 161–163) and §8.3.
 - A. M. Ben-Amram and H. Petersen, "Improved bounds for functions related to busy beavers", *Theory
-  Comput. Syst.* **35** (2002), 1–11.
+  Comput. Syst.* **35** (2002), 1–11 (§2, pp. 2–3).
 - A. Yedidia and S. Aaronson, "A relatively small Turing machine whose behavior is independent of
-  set theory", *Complex Systems* **25** (2016), 297–327.
-- The Busy Beaver Challenge (`bbchallenge`), *BusyBeaverWiki* (`wiki.bbchallenge.org`, Standard
-  Text Format and `BB` / `Σ` / `BB_space` conventions).
+  set theory", *Complex Systems* **25** (2016), 297–328 (§1.3, pp. 301–304).
