@@ -96,7 +96,7 @@ The work is sequenced in three milestones.
 
 - **Milestone A (semisimple rank one, no canonical bases):** Layers 0–4 with 1.7, then Layers
   7–10, for the data `SL₂`, `PGL₂` and `GL₂`.
-  This needs QuantumEnvelopingAlgebras Layers 0–4 and §§5.3 and 7.1 in rank one only (5.3 for
+  This needs QuantumEnvelopingAlgebras Layers 0–4 and §§5.3, 6.1 and 7.1 in rank one only (5.3 for
   `U̇_A` and, at `q = ±1`, for the sign comparison), 1.8 (from ReductiveGroups §10A.2) for
   `q = ±1`, KacMoodyPartII §§1.2, 1.3 and 1.5 for Layer 3, and its §§0.1 and 7.5 for the
   quasi-R-matrix of 2.1, which uses no crystal bases. It also needs ReductiveGroups §§9B, 9C,
@@ -392,7 +392,7 @@ Chapter 3, and 31.1.3 for the presentation of `U̇` over a ring, as restated in 
   `X⁺ ≃ SimpleClasses (Rep_q(G))`.
 - Over a subfield of `ℂ`, `L(λ)` is QuantumEnvelopingAlgebras 6.1's `L_ζ(λ)`.
 
-*Needs:* 1.3; Tau Ceti `TauCeti.SimpleClasses`.
+*Needs:* 1.3; QuantumEnvelopingAlgebras 6.1; Tau Ceti `TauCeti.SimpleClasses`.
 
 ### 1.5 Highest-weight structure
 
@@ -481,14 +481,17 @@ homomorphism with `ι(αᵢ) = α'ᵢ` and `⟨ι(x), h'ᵢ⟩ = ⟨x, hᵢ⟩` 
 `Y' → Y` sends `h'ᵢ` to `hᵢ`): a map of data in the sense of QuantumEnvelopingAlgebras 0.1, with
 the roles of the two data exchanged.
 
-- Coset decomposition: `Rep_q(G)` is the product of its full subcategories `Rep_q(G)_c` of modules
+- Coset decomposition: `Rep_q(G)` is the direct sum of its full subcategories `Rep_q(G)_c` of modules
   with weights in a coset `c ∈ X/ℤΦ`, since each `Eᵢ^(n)1_λ`, `Fᵢ^(n)1_λ` moves weights within a
-  coset. Every `Hom` and `Ext` between modules in different factors vanishes.
+  coset: every module is the direct sum of its components in the `Rep_q(G)_c`, only finitely many of
+  them nonzero, and every `Hom` and `Ext` between modules in different summands vanishes. When
+  `X/ℤΦ` is infinite, as for `GL₂`, this is not the product of categories, which also contains
+  families with infinitely many nonzero components.
 - The relations of QuantumEnvelopingAlgebras 5.3's presentation of `U̇_A` among the idempotents of
   one coset involve only the `αᵢ` and the integers `⟨λ, hᵢ⟩`. So `ι` identifies the block of
   `U̇_A(G)` on a coset `c` with the block of `U̇_A(G')` on `ι(c)`, and pullback along `ι` is a
   `k`-linear equivalence from `Rep_q(G)` to the full subcategory `Rep_q(G')_X` of modules with
-  weights in `ι(X)`, a sum of coset factors of `Rep_q(G')`.
+  weights in `ι(X)`, a direct sum of coset summands of `Rep_q(G')`.
 - This equivalence is monoidal (the coproducts of the blocks agree), preserves duals and the
   pivotal element (`K_(−2ρ)` acts on weight `μ` by `q^(−(2ρ, μ))` on both sides), and sends `Δ(λ)`,
   `∇(λ)`, `L(λ)` and the `T(λ)` of 8.1 to `Δ(ιλ)`, `∇(ιλ)`, `L(ιλ)`, `T(ιλ)`; it preserves `Ext`
@@ -502,7 +505,7 @@ the roles of the two data exchanged.
   the torus `X̄`. `Rep_q(G̃)` is the category of finitely supported `X̄`-graded objects of
   `Rep_q(G_sc)`, with the graded tensor product and, when braided, the braiding of `G_sc` times the
   bicharacter `q^((x̄, ȳ))` of the form on `X^W_ℚ`.
-- Hence every statement about `Rep_q(G)` that is a statement about each coset factor and does not
+- Hence every statement about `Rep_q(G)` that is a statement about each coset summand and does not
   involve the braiding (characters, filtrations, linkage, tilting multiplicities) follows from the
   same statement for `G_sc`, and conversely each statement below proved directly for `G` specializes
   to `G_sc`.
@@ -696,8 +699,7 @@ let `N` be any object. Define the linear map `τ_A : A ⊗ N → N` by `τ_A(a �
 ### Dependencies
 
 Layer 0 for weights; QuantumEnvelopingAlgebras §§0.1, 1.2, 2.1, 2.3, 3.1, 3.2, 3.3, 4.1, 4.2, 5.3,
-7.1;
-QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Ceti
+6.1, 7.1; QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Ceti
 `TauCeti.FiniteHopfModuleCat`; Mathlib `CategoryTheory.Abelian.Ext`.
 
 ## Layer 2: quasi-R-matrix, braiding and twist (any field containing `s`, any `q`)
@@ -720,7 +722,7 @@ QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Cet
 - The linearity and hexagon identities hold in `U̇_A^(⊗2)` and `U̇_A^(⊗3)`, so they specialize to
   every `k`.
 
-*Needs:* QuantumEnvelopingAlgebras §§1.2, 1.4, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5.
+*Needs:* QuantumEnvelopingAlgebras §§1.2, 1.4, 2.2, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5.
 
 ### 2.2 The braiding
 
@@ -757,7 +759,7 @@ QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Cet
 
 ### Dependencies
 
-Layer 1; QuantumEnvelopingAlgebras §§1.2, 1.4, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5;
+Layer 1; QuantumEnvelopingAlgebras §§1.2, 1.4, 2.2, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5;
 QuantumGroups 8.5; Tau Ceti's pivotal, spherical and balanced categories (supplier contracts).
 
 ## Layer 3: the semisimple case `ℓ = ∞` (`q` not a root of unity, or `q = ±1` in characteristic `0`)

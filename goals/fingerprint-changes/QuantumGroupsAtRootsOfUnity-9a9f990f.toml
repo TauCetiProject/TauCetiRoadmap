@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "QuantumGroupsAtRootsOfUnity"
+kind = "editorial"
+fp_rule = 1
+sections = 80
+digest = "9a9f990fb1301e3c81c0be330ba30a0b35030bbe298d394dfa33b7f0d529bee7"
+note = "1.7 calls the coset decomposition of Rep_q(G) a direct sum of categories, which its proof gives, instead of a product; 1.4, 2.1, the Dependencies of Layers 1 and 2 and Milestone A name QuantumEnvelopingAlgebras 2.2 and 6.1, which the text already used."
