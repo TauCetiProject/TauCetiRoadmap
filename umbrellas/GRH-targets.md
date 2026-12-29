@@ -2682,8 +2682,8 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `PhiGammaModulesAndIwasawaCohomology.7.5` — §7.5 Saturated and strict triangulations (fp: a4e2ee29ef47; needs: PhiGammaModulesAndIwasawaCohomology.7.2, PhiGammaModulesAndIwasawaCohomology.7.4)
 
 ## PivotalSpherical
-- [ ] `PivotalSpherical.2.1` — §2.1 Scalar traces over a commutative ring (fp: d094eba6e442; needs: none)
-- [ ] `PivotalSpherical.10.1` — §10.1 The spherical-to-ribbon converse (fp: fdad24d5bd77; needs: PivotalSpherical.2.1)
+- [ ] `PivotalSpherical.2.1` — §2.1 Scalar traces over a commutative ring (fp: 88096cacf2e0; needs: none)
+- [ ] `PivotalSpherical.10.1` — §10.1 The spherical-to-ribbon converse (fp: 6ffb1495a65b; needs: PivotalSpherical.2.1)
 
 ## ProfiniteCohomology
 - [ ] `ProfiniteCohomology.0.1` — §0.1 Openness (fp: 132521dc7791; needs: none)
