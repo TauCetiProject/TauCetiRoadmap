@@ -373,7 +373,7 @@ SecondOrderArithmetic §0.1 (`omegaModel`, `stdModel`, `L2`); §§0.1, 1.1–1.2
 ### 2.1 Mostowski's absoluteness theorem
 
 Prove, for every transitive class `C ⊨ ZF` and `∀ i, MemReal C (a i)` (Jech 2003, Theorem 25.4;
-compare Mostowski 1955):
+Mostowski 1959):
 
 - **`mostowski_sigma11_absoluteness`:** for every `φ : Sigma11 r n`,
   `φ.RealizeC C a env ↔ φ.RealizeV a env`;
@@ -506,8 +506,8 @@ infinite branch in `C`, whose first coordinate is a real `y' ∈ C` witnessing `
 
 For any uncountable cardinal `κ : Cardinal.{u}` (`ℵ₀ < κ`, regular or singular), let
 `H_κ = hereditarilyLT κ` (TransitiveModelsAndAbsoluteness §0.4). Prove (Lévy 1965, Theorem 36;
-Kanamori 2009, §13; compare Kunen 1980, Chapter IV, §7; and Jech 2003, Lemma 25.25 for the
-`Σ¹₂`-over-`H_{ℵ₁}` equivalence in the third bullet):
+compare Kunen 1980, Chapter IV, §7; and Jech 2003, Lemma 25.25 for the `Σ¹₂`-over-`H_{ℵ₁}`
+equivalence in the third bullet):
 
 - **Lévy's `Σ₁`-absoluteness theorem (`levy_sigma1_absoluteness`):** for every uncountable cardinal
   `κ` (`ℵ₀ < κ`), every `Δ₀` formula `φ : Language.set.Formula (Fin k ⊕ Fin m)` (`φ.IsDeltaZero`),
@@ -582,7 +582,7 @@ Forcing §5.6). Prove:
      forcing the translated formula via `PName.Forces` at those check names;
   2. when `[Countable M]`, for every condition `p : P.Cond` with **`p ≤ o`** (so that every generic
      filter through `p` contains `o` and evaluates `checkCode o` faithfully to the ground parameters;
-     equivalently, for every `p : P.Cond` when `o` is a greatest element of `P.Cond`), `p` forces
+     in particular, for every `p : P.Cond` when `o` is a greatest element of `P.Cond`), `p` forces
      the translated `Σ¹₂` or `Π¹₂` formula at check names if and only if the formula already holds
      in `M` (using `CodedPreorder.exists_mem_isGeneric_codedDenseSets`, Forcing §4.7).
 
@@ -736,8 +736,8 @@ The following belong elsewhere:
 
 ## References
 
-- A. Mostowski, "Contributions to the theory of definable sets and functions", *Fundamenta
-  Mathematicae* **42** (1955), 271–275.
+- A. Mostowski, "A class of models for second order arithmetic", *Bull. Acad. Polon. Sci. Sér.
+  Sci. Math. Astronom. Phys.* **7** (1959), 401–404 (`β`-models and `Σ¹₁`/`Π¹₁` absoluteness).
 - J. R. Shoenfield, "The problem of predicativity", in *Essays on the Foundations of Mathematics*,
   Magnes Press, Hebrew University, Jerusalem (1961), pp. 132–139.
 - A. Lévy, *A Hierarchy of Formulas in Set Theory*, Memoirs of the American Mathematical Society
@@ -749,8 +749,8 @@ The following belong elsewhere:
   Chapter 12 and Chapter 25, "Descriptive Set Theory" (Lemma 25.3; Theorem 25.4, Mostowski
   absoluteness; Theorem 25.20, Shoenfield's absoluteness theorem; Lemma 25.25, `Σ¹₂` as `Σ₁` over
   `H(ω₁)`).
-- A. Kanamori, *The Higher Infinite*, 2nd ed., Springer (2009): §13, "`Π¹₁` Sets and `L`" (in
-  Chapter 2, "Forcing and Sets of Reals": Lévy `Σ₁`-absoluteness and Shoenfield's absoluteness
-  theorem via the `ℵ₁`-Suslin Shoenfield tree).
+- A. Kanamori, *The Higher Infinite*, 2nd ed., Springer (2009): §13, "`Π¹₁` Sets and `Σ¹₂` Sets"
+  (in Chapter 3, "Forcing and Sets of Reals": Kleene trees and Shoenfield's absoluteness theorem
+  via the `ℵ₁`-Suslin Shoenfield tree).
 - Y. N. Moschovakis, *Descriptive Set Theory*, 2nd ed., Mathematical Surveys and Monographs **155**,
   AMS (2009), Chapters 1–2.
