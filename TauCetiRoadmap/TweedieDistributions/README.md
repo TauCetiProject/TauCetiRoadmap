@@ -35,42 +35,37 @@ All claims about μ and φ below assume μ > 0 and φ > 0. Restrict the Gaussian
 mean to this common interval without asserting maximality. A law is a measure,
 and equality of laws means equality of measures.
 
-Suggested Lean interfaces for the concrete family, in the TauCeti.Probability
-namespace with MeasureTheory and Filter open, are
-
-```lean
-def IsTweediePower (p : ℝ) : Prop := p ≤ 0 ∨ 1 ≤ p
-
-def IsPowerLawAt (P : Measure ℝ) (p μ φ : ℝ) : Prop :=
-  IsProbabilityMeasure P ∧ 0 < μ ∧ 0 < φ ∧
-  (∫ x, x ∂P) = μ ∧
-  ∀ᶠ t : ℝ in nhds 0,
-    Integrable (fun x : ℝ => Real.exp (t * x)) P ∧
-    0 < deriv (ProbabilityTheory.cgf id P) t ∧
-    deriv (deriv (ProbabilityTheory.cgf id P)) t =
-      φ * (deriv (ProbabilityTheory.cgf id P) t) ^ p
-```
-
-Use the local predicate to characterize the constructed measures. The model
-quantifies over all positive means and dispersions, including arbitrarily large
-dispersions. The excluded-power theorem below has this model quantifier.
+In [Suggested.lean](Suggested.lean), in namespace
+`TauCetiRoadmap.TweedieDistributions`, `IsTweediePower p` means p ≤ 0 or p ≥ 1.
+`IsPowerLawAt P p μ φ` requires a probability law P with mean μ, positive μ
+and φ, and, throughout some neighborhood of zero, a finite MGF, K′ > 0 and
+K″ = φ(K′)^p. This is a condition on a single law. A model as in §0.2
+requires a common cumulant function for every dispersion. See §4.1 for
+both existence statements.
 
 ## Layer 0: exponential tilting and reproductive models
 
 ### 0.1 Local cumulant calculus
 
-For a probability P with finite M on an open interval containing 0, prove that
-the finite domain for tilt(P,a) is the domain for P translated by −a for a
-in this interval. Prove K_tilt(t) = K_P(a+t) − K_P(a), the inverse tilt
-identity and composition for successive admissible tilts. At an interior a
-identify the first four derivatives of K_P with the mean, variance v, third
-central moment and fourth central moment minus 3v² of tilt(P,a). Supply
-integrability of all polynomial moments there and the required differentiability.
-Derive the fourth identity by differentiating the log transform or expanding
-the centered MGF at zero. Establish equality of real probability measures
-from equality of their finite CGFs near zero via MGF uniqueness.
+Let P be a probability with finite M on an open interval containing zero,
+and let a lie in that interval. Use StandardDistributions §7.8 for translation of
+the finite domain by −a, the ratio of MGFs, K_tilt(t) = K_P(a+t) − K_P(a),
+composition of admissible tilts, all polynomial moments of the tilt and
+the identification of K′ and K″ with its mean and variance. For uniqueness
+from equal finite CGFs near zero, exponentiate and apply
+`TauCeti.Measure.ext_of_mgf`.
 
-*Needs:* StandardDistributions §7.8; Mathlib ProbabilityTheory.mgf, ProbabilityTheory.cgf, ProbabilityTheory.integrableExpSet and real MGF uniqueness.
+Prove the inverse identity tilt(tilt(P,a),−a) = P. With Y equal to x minus
+the tilted mean and v the tilted variance, prove K_P‴(a) = E[Y³] and
+K_P⁽⁴⁾(a) = E[Y⁴] − 3v² under the tilt. For the derivation, the log MGF
+of Y is K_P(a+t) − K_P(a) − t K_P′(a). In the log of its MGF the square
+of the quadratic term contributes −v²t⁴/8. Use MGF analyticity to justify
+coefficient comparison.
+
+*Source.* Dunn and Smyth (2005), §2, first paragraph, for cumulants as
+derivatives. The centered expansion above gives the two identities explicitly.
+
+*Needs:* StandardDistributions §7.8; Tau Ceti `TauCeti.Measure.ext_of_mgf`; Mathlib `ProbabilityTheory.mgf`, `ProbabilityTheory.cgf`, `ProbabilityTheory.integrableExpSet` and MGF analyticity.
 
 **Check.** The fourth cumulant of a Gaussian vanishes even when its fourth
 central moment is positive.
@@ -91,7 +86,12 @@ interval and adding a constant to the correspondingly translated cumulant.
 Show that the average of n independent copies for n ≥ 1 has law P(θ,φ/n)
 by multiplying MGFs. Express this also as a scaled convolution power.
 
-*Needs:* §0.1; StandardDistributions §7.1, §7.5; Mathlib real differential calculus and finite independent sums.
+*Source.* Dunn and Smyth (2005), §2, opening density and moment
+formulas. Multiplying that density by exp(tx) and using normalization at
+θ+φt gives the displayed transform. Here it serves as a measure-level
+definition. Reproduction follows by evaluating nK(t/n).
+
+*Needs:* §0.1; StandardDistributions §§7.1 and 7.5; Mathlib real differential calculus and finite independent sums.
 
 **Check.** Averaging two copies preserves the mean and halves the variance.
 
@@ -116,9 +116,13 @@ Verify the derivatives in both directions. For a single law satisfying
 K(0) = 0. Deduce the formula of §0.2 near zero and hence uniqueness at
 fixed (p,μ,φ). Do not infer global integrability from the local equation.
 
-*Needs:* §0.1, §0.2; Mathlib derivatives of Real.rpow, Real.log and Real.exp and the mean value theorem.
+*Source.* Dunn and Smyth (2005), §2, displays for θ and κ after
+the scaling law. The local uniqueness statement follows by integrating
+the same equation on a neighborhood of zero.
 
-**Check.** At p = 0 the CGF is μt + φt²/2. At p = 2 it is −log(1−φμt).
+*Needs:* §0.1, §0.2; Mathlib derivatives of `Real.rpow`, `Real.log` and `Real.exp` and the mean value theorem.
+
+**Check.** At p = 0 the CGF is μt + φt²/2. At p = 2 it is −log(1−φμt)/φ for t < 1/(φμ).
 
 ### 1.2 The forbidden interval
 
@@ -135,6 +139,10 @@ of Y. For the power law differentiate the local equation twice to obtain
 For 0 < p < 1 take μ = 1 and φ > 2/(p(1−p)). Conclude that no such
 model exists for all positive dispersions. Also exclude a model at any
 fixed positive dispersion covering every positive mean by taking μ small.
+
+*Source.* Nisa et al., Table 1, row for 0 < p < 1, for the excluded
+range. The fourth-moment proof and quantitative bound here are a direct
+derivation independent of that table.
 
 *Needs:* §0.1, §1.1; Mathlib integration of nonnegative functions and real power limits.
 
@@ -153,7 +161,10 @@ on the stated canonical interval, as well as their exact finite MGF domains.
 | 1 | image of Poisson(μ/φ) under n ↦ φn | ℝ |
 | 2 | Gamma(1/φ, 1/(φμ)) | t < 1/(φμ) |
 
-*Needs:* §1.1; StandardDistributions §1.4, §1.6, §1.10, §7.1.
+*Source.* Dunn and Smyth (2005), §1, list of named powers, and §2,
+canonical parameters. Jørgensen (1999), p. 91, specifies the scaled Poisson.
+
+*Needs:* §1.1; StandardDistributions §§1.4, 1.6, 1.10 and 7.1.
 
 **Check.** At p = 1 and φ = 2 the mass at 1 is zero and the mass at 0 is exp(−μ/2).
 
@@ -170,7 +181,10 @@ Show the finite domain is t < r and the CGF there is
 λ((1−t/r)^(−a)−1). Identify this with §0.2 throughout its required domain.
 Prove mass exp(−λ) at zero and almost sure nonnegativity.
 
-*Needs:* §1.1; StandardDistributions §1.6, §7.5.
+*Source.* Dunn and Smyth (2005), §3, first representation and
+parameter formulas. Their −α is our shape a and their γ is 1/r.
+
+*Needs:* §1.1; StandardDistributions §§1.6 and 7.5.
 
 **Check.** At p = 3/2 jumps are exponential with rate 2/(φ√μ) and λ = 2√μ/φ.
 
@@ -193,10 +207,18 @@ S₁ location vanishes and its finite MGF domain is βu ≤ 0. Prove there
 including zero. For βu < 0 identify this with κ(φu)/φ. Show that for
 p > 2 the law is supported on [0,∞) and for p < 0 its support is ℝ.
 
-*Needs:* §1.1; StandardDistributions §15.1, §15.2, §15.4, §15.6; Mathlib trigonometric signs and Real.rpow.
+*Source.* Jørgensen (1999), p. 91, for the index and stable carriers.
+Nolan, Chapter 1, §1.3, p. 9, for the S₀ to S₁ shift and Lemma 1.10 for
+the supports. The scale above matches the coefficient in the transform
+of StandardDistributions §15.6.
+
+*Needs:* §1.1; StandardDistributions §§15.1, 15.2, 15.4 and 15.6; Mathlib trigonometric signs and `Real.rpow`.
 
 **Check.** At p = −1 the index is 3/2 and the finite half-line is u ≥ 0.
-At p = 3 the index is 1/2 and the half-line is u ≤ 0.
+At p = 3 and φ = 1 we have α = 1/2, C = −√2, s = b = 1. Thus
+Q = S₀(1/2,1,1,1) is the Lévy law with location zero and scale one,
+with K_Q(u) = −√(2|u|) for u ≤ 0. Reading those four numbers as S₁
+parameters would shift the lower support endpoint to 1.
 
 ### 3.2 Tilt into the interior
 
@@ -207,7 +229,11 @@ is −K_Q(a). Prove equivalence of the tilted and original measures and
 identify the tilted Lebesgue density by multiplying the stable density by
 exp(ax−K_Q(a)).
 
-*Needs:* §0.1, §3.1; StandardDistributions §7.8, §15.4.
+*Source.* Jørgensen (1999), p. 91, on natural exponential families
+generated by extreme or positive stable laws. The tilt argument is fixed
+by φ(a+t) = θ(μ)+φt.
+
+*Needs:* §0.1, §3.1; StandardDistributions §§7.8 and 15.4.
 
 **Check.** The endpoint is finite even though the derivative calculations
 for the tilted law are made strictly inside the domain.
@@ -216,7 +242,7 @@ for the tilted law are made strictly inside the domain.
 
 ### 4.1 One family of measures
 
-Define `tweedieMeasure p μ φ : Measure ℝ` by the five constructions
+Construct a measure on ℝ for each triple (p,μ,φ) by the five constructions
 (three elementary cases, compound Gamma, tilted stable), returning the zero
 measure for inadmissible powers or nonpositive μ or φ. Prove the branch
 equalities, the exact probability criterion and the MGF domain in every
@@ -224,12 +250,19 @@ valid case. For fixed admissible p prove the model identity of §0.2
 with the coordinates of §1.1 and show that its mean interval is (0,∞).
 For valid parameters prove that a measure satisfies `IsPowerLawAt` exactly
 when it equals this measure. Give integral, variance and random-variable
-versions via `HasLaw`. Prove existence of a model as defined in §0.2
+versions via `ProbabilityTheory.HasLaw`. Prove existence of a model as defined in §0.2
 with m(I) = (0,∞) and V(μ) = μ^p iff p ≤ 0 or p ≥ 1.
+Separately prove the pointwise criterion. For fixed p, the statement
+“for every positive pair (μ,φ) there exists P satisfying
+`IsPowerLawAt P p μ φ`” holds iff p ≤ 0 or p ≥ 1.
 Prove identifiability of μ, φ and p from one valid law using its mean,
 variance v and third cumulant, since p = μκ₃/v².
 
-*Needs:* §0.2, §1.1, §1.2, §2.1, §2.2, §3.2; Mathlib ProbabilityTheory.HasLaw.
+*Source.* Dunn and Smyth (2005), §§1–2, for the admissible powers
+and the power variance function. See also Nisa et al., Table 1. The local
+characterization and identifiability follow from §§1.1–1.2.
+
+*Needs:* §0.2, §1.1, §1.2, §2.1, §2.2, §3.2; Mathlib `ProbabilityTheory.HasLaw`.
 
 **Check.** Equal first two moments at μ = φ = 1 leave p undetermined.
 The third central moment then equals p.
@@ -244,7 +277,11 @@ Give both the finite convolution identity for the scaled laws and the
 independent-sum theorem. Deduce infinite divisibility by constructing an
 n-fold convolution root Tw(p,μ/n,n^(p−1)φ) for each positive integer n.
 
-*Needs:* §0.2, §4.1; StandardDistributions §7.1, §7.5; Mathlib finite products of MGFs for independent sums.
+*Source.* Jørgensen (1999), pp. 91–92, scaling and reproduction
+preceding equation (1). The weighted version follows by summing the CGFs
+at wᵢt/W. Scale each of n copies with dispersion nφ by 1/n for the root.
+
+*Needs:* §0.2, §4.1; StandardDistributions §§7.1 and 7.5; Mathlib finite products of MGFs for independent sums.
 
 **Check.** At p = 2 scaling keeps dispersion fixed. At p = 1 the
 convolution root keeps the same lattice spacing.
@@ -257,14 +294,18 @@ With §2.2 parameters prove equality of measures
 
     Tw(p,μ,φ) = exp(−λ) δ₀ + ∑_{n≥1} exp(−λ) λⁿ/n! Gamma(na,r).
 
-Use the n-fold convolution formula for equal-rate Gamma laws, deriving
-it by MGF uniqueness. Pass the nonnegative series through integration.
+For n ≥ 1 obtain the n-fold convolution by induction from
+`TauCeti.Probability.gammaMeasure_conv_gammaMeasure` in StandardDistributions
+§1.6. Handle n = 0 separately as δ₀. Pass the nonnegative series through integration.
 Prove that the restriction to (0,∞) has Lebesgue density given by the
 same sum of weighted Gamma densities, with integral 1−exp(−λ). Establish
 measurability and almost everywhere finiteness. Give the density relative
 to Lebesgue measure plus δ₀ by assigning exp(−λ) at zero and zero below it.
 
-*Needs:* §0.1, §2.2, §4.1; StandardDistributions §1.6, §7.5; Mathlib MeasureTheory.Measure.withDensity and lintegral_tsum.
+*Source.* Dunn and Smyth (2005), §3, displays for P(Y=0) and the
+positive density series W immediately after the Poisson–Gamma parameters.
+
+*Needs:* §0.1, §2.2, §4.1; StandardDistributions §§1.6 and 7.5; Mathlib `MeasureTheory.Measure.withDensity` and `lintegral_tsum`.
 
 **Check.** The Lebesgue density of positive costs alone integrates to
 strictly less than one for every valid triple in this branch.
@@ -275,6 +316,9 @@ Identify Tw(3,μ,φ) with the inverse Gaussian law of mean μ and shape
 1/φ by comparing the finite CGFs near zero. Transfer its density and
 prove agreement almost everywhere with the tilted stable density.
 
+*Source.* Dunn and Smyth (2005), §1, case p = 3. Match the variance
+μ³/λ of StandardDistributions §10.8 to φμ³ to fix the shape convention.
+
 *Needs:* §0.1, §3.2, §4.1; StandardDistributions §10.8.
 
 **Check.** The CGF is (1−√(1−2φμ²t))/(φμ), with finite right endpoint
@@ -283,8 +327,10 @@ prove agreement almost everywhere with the tilted stable density.
 ## Scope and ownership
 
 This roadmap owns the real one-parameter reproductive model on an open
-canonical interval, its local cumulant calculus and the power variance
-classification. StandardDistributions owns the underlying laws and generic
+canonical interval, the inverse-tilt identity, third and fourth cumulant
+identities, and the power variance classification. The general first and
+second log-partition derivatives belong to MathematicalStatisticsFoundations
+§3.3. Here their scalar tilt versions come from StandardDistributions §7.8. StandardDistributions owns the underlying laws and generic
 operations. Statistical estimation, numerical density evaluation, special
 function expansions and the denoising identity called Tweedie's formula
 are outside this scope.
@@ -293,36 +339,51 @@ are outside this scope.
 
 ### From StandardDistributions
 
-- §§1.4, 1.6, 1.10 and §7.1 supply the Poisson, Gamma and real Gaussian
+- §§1.4, 1.6, 1.10 and 7.1 supply the Poisson, Gamma and real Gaussian
   probability laws, finite MGF domains, transforms and affine pushforwards.
-  Use Gamma rate as in `ProbabilityTheory.gammaMeasure`.
+  Use Gamma rate as in `ProbabilityTheory.gammaMeasure` and §1.6 for equal-rate convolution.
 - §7.5 supplies `TauCeti.Probability.compoundPoissonMeasure`, its expansion
   by convolution powers, random-sum law, exponential domain and CGF.
-- §7.8 supplies the tilt calculus for `MeasureTheory.Measure.tilted`.
+- §7.8 supplies the scalar tilt identities listed below.
 - §10.8 supplies `TauCeti.Probability.inverseGaussianMeasure` and its MGF.
 - §§15.1, 15.2, 15.4 and 15.6 supply `TauCeti.Probability.stableMeasure`,
-  `stableS1Location`, existence, support, density, and the one-sided
+  `TauCeti.Probability.stableS1Location`, existence, support, density, and the one-sided
   `integrableExpSet_id_stableMeasure` and `mgf_id_stableMeasure_of_ne_one`
   in the same namespace.
 
+### From Tau Ceti
+
+- `TauCeti.Probability.Moments.Tilted.Basic` supplies
+  `TauCeti.integrableExpSet_tilted_mul`, `TauCeti.mgf_tilted_mul` and
+  `TauCeti.cgf_tilted_mul`.
+- `TauCeti.Probability.Moments.Determinacy` supplies `TauCeti.Measure.ext_of_mgf`.
+  Use equality of MGFs near zero with zero interior to the first law's finite
+  domain and a finite second measure.
+
 ### From Mathlib
 
-Use Borel measure integration, pushforwards, convolution, exponential
-tilts, probability laws, MGF analyticity and uniqueness, and real calculus.
-The fourth-cumulant formula and the local differential characterization
-are targets of this roadmap.
+Use `MeasureTheory.tilted_tilted` for composition and
+`ProbabilityTheory.integral_tilted_mul_self`, `ProbabilityTheory.variance_tilted_mul`
+and `ProbabilityTheory.memLp_tilted_mul` for the first two derivatives and
+moment bounds. Use Borel integration, pushforwards, convolution, probability
+laws, MGF analyticity and real calculus.
 
 ## References
+
+- B. Jørgensen (1999), [Tweedie Models: a Generalization of Stable Distributions](https://www.maphysto.dk/publications/MPS-misc/1999/11.pdf#page=91),
+  pp. 91–92. Stable carriers, scaling and reproduction.
+- K. Nisa et al., [On Tweedie Family Distributions and Their Extensions](https://repository.lppm.unila.ac.id/8093/1/KN_Tweedie2017.pdf#page=4),
+  Table 1, p. 4. Power ranges.
 
 - B. Jørgensen, [Exponential Dispersion Models](https://academic.oup.com/jrsssb/article/49/2/127/6905366),
   JRSS B 49 (1987), 127–145. Reproductive models and variance functions.
 - B. Jørgensen, *The Theory of Dispersion Models*, Chapman & Hall, 1997.
   Power variance functions and the stable-law construction.
 - P. K. Dunn and G. K. Smyth, [Series evaluation of Tweedie exponential dispersion model densities](https://doi.org/10.1007/s11222-005-4070-y),
-  Statistics and Computing 15 (2005), 267–280. Compound Gamma density series.
+  Statistics and Computing 15 (2005), 267–280. [Author preprint](https://gksmyth.github.io/pubs/tweediepdf-series-preprint.pdf), §§2–3.
 - J. P. Nolan, *Univariate Stable Distributions*, Springer, 2020, Chapter 1.
-  Stable parameter conventions.
+  Locators refer to the [author's chapter](https://edspace.american.edu/jpnolan/wp-content/uploads/sites/1720/2020/09/Chap1.pdf).
 - B. Kjos-Hanssen and contributors, [actlib, Actlib/Tweedie](https://github.com/bjoernkjoshanssen/actlib/tree/main/Actlib/Tweedie).
   Independent Lean work on compound Poisson and stable densities, including
-  AI-assisted material. This is a source for comparison. The statements
-  above stand independently of its implementation.
+  AI-assisted material. No code is imported or copied from this repository.
+  This citation supplies background only and grants no permission to reuse code.
