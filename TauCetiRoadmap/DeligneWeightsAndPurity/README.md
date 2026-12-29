@@ -992,7 +992,7 @@ Prove it from §4.3. The cohomology of `X₀` over the algebraic closure `k̄` o
 
 - No connectedness is assumed, and the top cohomology need not be a line. For `X₀ = Spec 𝔽₄` over `k = 𝔽₂` (`d = 0`), `X` is two points, `H⁰(X, ℚ_ℓ) = ℚ_ℓ²`, and `g^*` exchanges the two factors, so the alternating trace is `0 = #X₀(𝔽₂)`; a single line on which `g^*` is `q^(−d) = 1` would give `1`. For `X₀ = ℙ¹_k ⊔ ℙ¹_k`, `H² = ℚ_ℓ(−1)²` and the alternating trace of `g^*` is `2 + 2/q = #X₀(k)/q`.
 
-*Needs:* §4.3, EtaleCohomologyFoundations §§F.2.2, F.5, F.6, F.10.2 and F.10.2b, InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3.
+*Needs:* §§0.16 and 4.3; EtaleCohomologyFoundations §§F.2.2, F.4.5, F.5, F.6, F.10.2 and F.10.2b; InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3.
 
 ### Examples
 
@@ -1000,7 +1000,7 @@ For `ℙ²`, `H²` is the line `ℚ_ℓ(−1)` with Frobenius `q` and weight `2`
 
 ### Dependencies
 
-DWP.0, DWP.2 and §§5.3, 5.7, 5.9–5.10, 5.20 of DWP.5; FourierDeligneTransform §§3.4, 4.1–4.2, 5.2, 5.5–5.6; EtaleCohomologyFoundations §§F.0–F.6, F.10.1–F.10.5; AlgebraicCurves Layer `12`; §§7.1, 7.12 and 7.15 for §4.3; §§1.10 and 7.10 for the applications of §4.4.
+DWP.0, DWP.2 and §§5.3, 5.7, 5.9–5.10, 5.20 of DWP.5; FourierDeligneTransform §§3.4, 4.1–4.2, 5.2, 5.5–5.6; EtaleCohomologyFoundations §§F.0–F.6, F.10.1–F.10.5; AlgebraicCurves Layer `12`; §§7.1, 7.12 and 7.15 for §4.3; §§1.10 and 7.10 for the applications of §4.4. §4.3 and InverseGaloisAndArithmeticFundamentalGroups §IG.0.T3 for §4.8.
 
 ## Layer DWP.5: Weil coefficients, local monodromy and analytic bounds
 
