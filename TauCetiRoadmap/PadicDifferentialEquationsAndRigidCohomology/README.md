@@ -14085,6 +14085,7 @@ Earlier layers: RD.0, RD.1, RD.3, RD.4, RD.5, RD.6. Other roadmaps: AbelianSchem
 - **PadicDifferentialEquationsAndRigidCohomologyPartII** uses the descent of `(σ,∇)`-submodules from `R^bd` to the bounded disc ring §RD.5.118 in its §MS.1.5.
 - **PotentialAutomorphyDworkMotivesPartII** uses the Drinfeld–Kedlaya bound on consecutive generic slopes §RD.3.55 in its §7.12.
 - **ProetaleCohomologyOfPAdicCurvesAndTowers** uses the crystalline characteristic polynomials of endomorphisms of abelian varieties §RD.7.23 in its §4.6.
+- **AbelianDualityAndLiftingPartII** uses henselianity of rings weakly complete over a subring (§RD.3.56) in its §3.5(d) on henselian surjections from weakly complete rings.
 
 ## Corrections to the sources
 
@@ -14558,6 +14559,7 @@ Each item below is used as stated; the targets that use it are listed after it.
 - `TauCeti.genus`: The genus of an algebraic function field. Used in RD.5.25, RD.6.53.
 - `WeierstrassCurve.frobeniusTrace`: For a Weierstrass model over a finite field with `q` elements, the integer `q + 1 − #W(F)` (projective count); on an elliptic model it is the classical trace `a_q (frobeniusTrace_eq_card_point)`. Used in RD.7.11, RD.7.17.
 - `PowerSeries.HasGaussNorm.subring` (`TauCeti/RingTheory/PowerSeries/Bounded.lean`, at the repository's pin `f98bd9c`): the subring of power series over an ultrametric normed ring whose coefficient norms, weighted by the powers of a radius, are bounded; at radius 1 over `K` it is the bounded disc ring `K[[t]]₀`. Used in RD.5.118.
+- `TauCeti.henselianRing_of_forall_exists_isRoot_X_pow_mul_X_sub_one_add` (`TauCeti/RingTheory/Henselian/RootCriterion.lean`): the root criterion for henselian pairs with an ideal in the Jacobson radical. Used in RD.3.56.
 
 ### From TauCetiRoadmap
 
@@ -14643,6 +14645,7 @@ Section numbers are those of the roadmaps named; each is built before this one.
 - §F1.12 (*The boundary-vanishing (compact-support) logarithmic de Rham complex `Ω^•_X(log D)(−D)`*): used in RD.5.106.
 - §F1.17 (*Weak formal schemes, their reductions and their completions*): used in RD.4.43, RD.4.44.
 - §F1.18 (*The dagger generic fibre of a weak formal scheme*): used in RD.4.44.
+- §F1.19 (*Weak completeness relative to a subring*, including the Jacobson-radical property in (a)): used in RD.3.56.
 - §F1.5 (*The integral subring of a dagger algebra of MW-type is a Monsky–Washnitzer lift*): used in RD.5.29.
 - §F1.2 (*A dagger algebra and its completion: faithful flatness, points, completed local rings, reducedness and regularity, supremum norm*): used in RD.3.38, RD.3.39, RD.5.8b, RD.5.8c.
 
@@ -14814,8 +14817,8 @@ Section numbers are those of the roadmaps named; each is built before this one.
 - §0.20 (*Japanese and Nagata rings, finite normalization in finite function-field extensions*): used in RD.5.71–RD.5.72.
 - §0.29 (*Scheme Frobenius*): absolute and relative Frobenius, their iterates and base-change compatibility; used in RD.3.34a.
 - §0.14 (*Finite etale algebras over a henselian pair*): used in RD.3.39.
-- §0.14 (*Equivalent characterisations of henselian pairs*): used in RD.3.38.
-- §0.14 (*Lifting along smooth algebras over a henselian pair*): used in RD.0.39, RD.3.38.
+- §0.14 (*Equivalent characterisations of henselian pairs*): used in RD.3.38. Also used in RD.3.56.
+- §0.14 (*Lifting along smooth algebras over a henselian pair*): used in RD.0.39, RD.3.38. Also used in RD.3.56.
 - §4.6 (*Deformations of smooth schemes and of line bundles*): used in RD.4.37, RD.5.29.
 - §4.10 (*Algebraization of compatible morphisms on given proper schemes*): used in RD.5.29.
 - §4.12 (Chow's lemma) and AdicSpacesPartIV §F1.5: used in RD.4.6, RD.4.7, RD.4.40, RD.4.44.
