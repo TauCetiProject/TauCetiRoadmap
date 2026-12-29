@@ -148,7 +148,7 @@ Define the explicit polynomial horizon `minsky1HaltingBound`
 (`minsky1HaltingBound (S c₀ : ℕ) : ℕ := c₀ * S + S ^ 3 + 3 * S ^ 2 + 2 * S + 1`, this roadmap's
 constructive upper bound establishing the classic contrast that 2 counters are strictly minimal for
 undecidability; for the classical decidability of 1-counter machines / 1-counter pushdown automata
-compare Minsky 1967, Chapter 14, and Hopcroft–Ullman 1979, Chapter 5):
+compare Minsky 1967, Chapter 14, and Hopcroft–Ullman 1979, Chapters 6–7):
 
 - **positive-segment cycle analysis:** starting from `(q, c)` with `c > 0`, as long as the counter
   remains strictly positive, transitions depend only on the state `q : Fin S`; hence the positive
@@ -404,7 +404,8 @@ The following belong elsewhere:
   15–20.
 - R. Schroeppel, "A two counter machine cannot calculate `2^N`", MIT AI Lab Memo **257** (1972).
 - J. E. Hopcroft and J. D. Ullman, *Introduction to Automata Theory, Languages, and Computation*,
-  Addison-Wesley (1979), Chapter 5 (decidability of 1-counter / pushdown automata).
+  Addison-Wesley (1979), Chapters 6–7 (decision algorithms for context-free languages / pushdown
+  automata in Chapter 6 and counter machines in Chapter 7).
 - J. H. Conway, "Unpredictable iterations", in *Proc. 1972 Number Theory Conference*, University of
   Colorado, Boulder (1972), pp. 49–52; "FRACTRAN: A simple universal programming language for
   arithmetic", in *Open Problems in Communication and Computation*, Springer (1987), pp. 4–26.
