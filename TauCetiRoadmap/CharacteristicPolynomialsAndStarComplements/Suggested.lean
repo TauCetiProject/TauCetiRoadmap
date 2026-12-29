@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.InnerProductSpace.CourantFischer
+public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 
 /-!
 # Characteristic polynomials and star complements: suggested statements

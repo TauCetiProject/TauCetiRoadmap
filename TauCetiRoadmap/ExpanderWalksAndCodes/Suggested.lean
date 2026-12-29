@@ -21,10 +21,14 @@ so that they hold also for empty vertex or port types. A bipartite multigraph is
 `R : V × P → U × P` from right ports to left ports, as in the roadmap ExpanderCodes, whose edges
 `U × P` carry the coordinates of a Tanner code.
 
-Definitions of other roadmaps that the statements mention and that the pinned libraries do not
-have are copied verbatim, each with a docstring naming its owner and section: from
-ExpanderCodes `biadjMatrix`, `secondSingularValue` and `tannerCode`; from IharaZetaFunction
-`IsRamanujan`.
+Definitions of other roadmaps that the statements mention are copied verbatim, each with a
+docstring naming its owner and section: from ExpanderCodes `biadjMatrix`, `secondSingularValue`
+and `tannerCode`; from IharaZetaFunction `IsRamanujan`, which the pinned libraries do not have.
+The pinned Tau Ceti has the other three in modules that this file does not import:
+`TauCeti.biadjMatrix` and `TauCeti.secondSingularValue`
+(`TauCeti/Combinatorics/Expanders/Bipartite/Basic.lean`), defined by the same formulas as the
+copies, and `TauCeti.tannerCode` (`TauCeti/InformationTheory/Coding/Tanner.lean`), which is over
+a semiring where the copy is over a field.
 -/
 
 noncomputable section

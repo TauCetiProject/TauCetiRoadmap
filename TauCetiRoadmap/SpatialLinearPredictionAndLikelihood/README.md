@@ -1107,7 +1107,7 @@ Every result that is not listed in a layer belongs to the
   (`TauCeti/Probability/Distributions/Gaussian/Affine.lean`): affine images.
 - `TauCeti.posSemidef_covMatrix` and
   `TauCeti.integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix`
-  (`TauCeti/Probability/Moments/Covariance.lean`): covariance matrices are positive
+  (`TauCeti/Probability/Moments/Covariance/Basic.lean`): covariance matrices are positive
   semidefinite, and `E⟨B(X − m), X − m⟩ = tr(BΣ)`.
 - `Matrix.PosSemidef.range_toEuclideanLin_toBlocks₂₁_le`
   (`TauCeti/Analysis/Matrix/PosSemidef/Block.lean`): range inclusion in positive semidefinite

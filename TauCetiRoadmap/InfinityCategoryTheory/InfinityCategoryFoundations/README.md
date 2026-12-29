@@ -5065,7 +5065,7 @@ category lemmas for ∞-categories, `SSet.Edge.IsEquivalence`, `SSet.core`, `SSe
 `SSet.leftAnodyneExtensions`, `SSet.rightAnodyneExtensions` with their closure properties, opposites, small object
 argument instances, pushout-product and pullback-hom theorems and cylinder lifting lemmas, `SSet.fiber`, the nerve
 API (`CategoryTheory.nerve.opIso`, `CategoryTheory.nerve.isDiscreteIso`, `SSet.mem_essImage_nerveFunctor_iff`), and
-the files `SimplicialSet/Join/*`, `SimplicialSet/Slice.lean`, `SimplicialSet/Coslice.lean`,
+the files `SimplicialSet/Join/*`, `SimplicialSet/Slice/Basic.lean`, `SimplicialSet/Coslice.lean`,
 `SimplicialSet/Nerve/Coslice.lean`, `SimplicialSet/AnodyneExtensions/LeftRight/{Basic,Slice,Join}.lean`,
 `Quasicategory/Slice.lean`, `SimplicialSet/WeaklyContractible.lean` and `SimplicialSet/WeakHomotopyEquivalence.lean`.
 From ModelCategoryTheory it uses Part WeakFactorizationSystems §2.1.1, §2.1.2, §2.1.4 (the small object argument and
@@ -6195,7 +6195,7 @@ hence conservative by §7.1.12; the composite `C_{/q} ⟶ C ⟶ D` is conservati
 `SSet.coslice.leftFibration_π`.
 
 *Needs:* §5.6 (tag 018F), §7.1.11, §7.1.12; Tau Ceti `SSet.slice`, `SSet.coslice`, `SSet.slice.map`,
-`SSet.slice.rightFibration_π`, `SSet.coslice.leftFibration_π` (`SimplicialSet/Slice.lean`,
+`SSet.slice.rightFibration_π`, `SSet.coslice.leftFibration_π` (`SimplicialSet/Slice/Basic.lean`,
 `SimplicialSet/Coslice.lean`, `Quasicategory/Slice.lean`).
 
 **7.1.14.** Prove the relative form of Joyal's lifting theorem at the last vertex (Kerodon, Prop. 4.4.2.13,
