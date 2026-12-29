@@ -32,8 +32,10 @@ The Euler relation itself comes from RandomTessellations, which owns it for poly
 Euclidean space; here it is carried to the face numbers of polytopes in any finite-dimensional
 normed space. The Eulerian property is stated as `IsEulerian` of EulerianPosetsAndCdIndex, whose
 Dehn–Sommerville theorem for Eulerian posets with Boolean lower intervals gives the simplicial
-case here. Layer 1 builds faces and the face lattice; Layer 2 the Euler relation and angles;
-Layer 3 simplicial and simple polytopes and the upper bound theorem.
+case here. The sides and the cyclic order of the vertices of a convex polygon, behind its angle
+sum, come from DiscreteAndEuclideanGeometryDictionary. Layer 1 builds faces and the face lattice;
+Layer 2 the Euler relation and angles; Layer 3 simplicial and simple polytopes and the upper bound
+theorem.
 
 ## Conventions
 
@@ -162,7 +164,9 @@ and §1.3 uses §§1.1–1.2; both also use Mathlib.
 `IsConvexPolytope.euler_poincare`: for a nonempty polytope `P` with `d = faceDim P`,
 `∑_{k ≤ d} (-1)^k f_k = 1`. This is the Euler relation for polytopes in Euclidean space of
 RandomTessellations §1.3, carried to polytopes in a finite-dimensional real normed space and to
-the count `faceNumber`; 2.2–2.5 take the relation from here. [New.]
+the count `faceNumber`; 2.2, 2.3 and 2.5 take the relation from here. [New in this transported form:
+KitaKen1/kalai-three-pow-five proves the relation for hulls of finite sets in
+`EuclideanSpace ℝ (Fin d)`, not in a normed space or for `faceNumber`; see Prior formalization.]
 
 **Checks.**
 - `d = 0`: a point, `f = (1)`. `d = 1`: a segment, `2 - 1 = 1`.
@@ -246,24 +250,51 @@ PaperLib proves it for polygons with nonempty interior in the Euclidean plane; s
 **Checks.**
 - Equilateral triangle: `3 · π/3 = π`. Square: `4 · π/2 = 2π`. Regular hexagon: `6 · 2π/3 = 4π`.
 
-Route. Work in the plane `aff P`. A polygon has `n ≥ 3` vertices (three affinely independent
-points span it) and `n` edges (2.1). List the vertices `v_0, …, v_{n-1}` by their angle around a
-relative interior point `c` (no two lie on one ray from `c`, as the nearer would not be extreme).
-Consecutive vertices span an edge: a vertex strictly beyond the line through `v_i` and `v_{i+1}`
-would put `v_i` or `v_{i+1}` inside the triangle spanned by `c`, that vertex and the other one of
-the pair, without being a corner, which an extreme point cannot be. So these `n` segments are all
-the edges. Each edge is an exposed face, so `P` lies in the closed half-planes bounded by the lines
-of the two edges at `v_i`, that is, in the cone at `v_i` spanned by `v_{i-1}` and `v_{i+1}`. For
+Route. Transport to a plane. As `faceDim P = 2`, `P` is nonempty; fix `c ∈ P` and let
+`W = vectorSpan ℝ P`, a real inner product space of dimension `2`, hence a Euclidean plane in the
+sense of DiscreteAndEuclideanGeometryDictionary (Conventions). The map `φ : W → V`,
+`φ w = w + c`, is the isometric embedding `Submodule.subtypeₗᵢ` followed by a translation, so an
+injective affine isometry, and `P ⊆ φ '' W` (Mathlib's `vsub_mem_vectorSpan`). Let
+`K = φ⁻¹' P`, so `φ '' K = P`. For a finite `S` with `P = convexHull ℝ S`, `K` is the convex hull
+of the finite set `φ⁻¹' S` (`AffineMap.image_convexHull` and injectivity), and its vector span is
+all of `W`, being carried onto `vectorSpan ℝ P` (`AffineMap.map_vectorSpan`); so `K` has nonempty
+interior in `W` (`AffineSubspace.affineSpan_eq_top_iff_vectorSpan_eq_top_of_nonempty`,
+`Convex.interior_nonempty_iff_affineSpan_eq_top`), and `K` is a convex polygon in the sense of
+DiscreteAndEuclideanGeometryDictionary §1.6. The map `φ` carries the extreme points of `K` onto
+those of `P`, as it carries open segments onto open segments (`image_openSegment`) and `P` lies in
+its image. A set `F ⊆ P` is exposed in `P` exactly when `φ⁻¹' F` is exposed in `K`: a functional
+`l` on `V` gives `l ∘ W.subtype`, and `l (φ w) = l w + l c`; a functional `l'` on `W` gives
+`l' ∘ W.orthogonalProjectionOnto` on `V`, equal to `w ↦ l' w + l' (W.orthogonalProjectionOnto c)`
+at `φ w` (`Submodule.orthogonalProjectionOnto_mem_subspace_eq_self`); a constant does not change
+the set of maximizers. For `G ⊆ K`, the vector span of `φ '' G` is the image of that of `G`
+under the injective map `W.subtype` (`AffineMap.map_vectorSpan`), so `φ` keeps dimensions. So the
+facets of `P` (`IsFacet`) are the images of the exposed faces of `K` of dimension one, the sides of
+`K` in DiscreteAndEuclideanGeometryDictionary §1.6, and `φ` keeps angles
+(`AffineIsometry.angle_map`), so `interiorAngle P (φ v) = interiorAngle K v` for every `v ∈ K`. It
+suffices to prove the claim for `K`, and `n` is its number of vertices.
+
+The polygon `K`. DiscreteAndEuclideanGeometryDictionary §1.6 gives `n ≥ 3` and, listing the
+vertices in their angular order about an interior point, a vertex family `v_0, …, v_{n-1}`
+(indices modulo `n`) whose edges, the segments from `v_i` to `v_{i+1}`, are exactly the `n` sides
+of `K`, with `K` in a closed half-plane of the line of each side. So `K` lies in the closed
+half-planes bounded by the lines of the two sides at `v_i`, that is, in the cone at `v_i` spanned
+by `v_{i-1}` and `v_{i+1}`. For
 `x ≠ v_i` in that cone, `∠ v_{i-1} v_i x + ∠ x v_i v_{i+1} = ∠ v_{i-1} v_i v_{i+1}`; for `u, w` in
 it, the triangle inequality for angles bounds `∠ u v_i w` both by
 `∠ u v_i v_{i-1} + ∠ v_{i-1} v_i w` and by `∠ u v_i v_{i+1} + ∠ v_{i+1} v_i w`, two numbers with sum
-`2 ∠ v_{i-1} v_i v_{i+1}`. Hence `interiorAngle P v_i = ∠ v_{i-1} v_i v_{i+1}`, attained at
+`2 ∠ v_{i-1} v_i v_{i+1}`. Hence `interiorAngle K v_i = ∠ v_{i-1} v_i v_{i+1}`, attained at
 `u = v_{i-1}`, `w = v_{i+1}`. Then fan-triangulate from `v_0`: the triangles `v_0 v_i v_{i+1}`,
 `1 ≤ i ≤ n - 2`, have angle sum `(n - 2) π`; at each `v_i` the angles of the triangles meeting
-there add up to the angle of `P` by the additivity in the cone at `v_i`, which contains all
-vertices, and at `v_0` the rays to `v_1, …, v_{n-1}` occur in this angular order. (Proved here.)
+there add up to the angle of `K` by the additivity in the cone at `v_i`, which contains all
+vertices, and at `v_0` the rays to `v_1, …, v_{n-1}` occur in this angular order. (Proved here,
+with the boundary listing taken from DiscreteAndEuclideanGeometryDictionary §1.6.)
 
-*Needs:* 1.1, 2.1; Mathlib `EuclideanGeometry.angle_add_angle_add_angle_eq_pi`,
+*Needs:* DiscreteAndEuclideanGeometryDictionary §1.6; Mathlib `Submodule.subtypeₗᵢ`,
+`Submodule.orthogonalProjectionOnto`, `Submodule.orthogonalProjectionOnto_mem_subspace_eq_self`,
+`vsub_mem_vectorSpan`, `AffineMap.image_convexHull`, `AffineMap.map_vectorSpan`,
+`AffineSubspace.affineSpan_eq_top_iff_vectorSpan_eq_top_of_nonempty`,
+`Convex.interior_nonempty_iff_affineSpan_eq_top`, `image_openSegment`,
+`AffineIsometry.angle_map`, `EuclideanGeometry.angle_add_angle_add_angle_eq_pi`,
 `EuclideanGeometry.angle_add_angle_eq_of_sbtw_of_sameRay`,
 `EuclideanGeometry.angle_le_angle_add_angle`.
 
@@ -292,9 +323,11 @@ exactly two facets (1.3), `∑_F k_F = 2 f_1`, so the total is `2π (f_0 - f_1 +
 
 ### Dependencies
 
-§2.1 uses Layer 1 and RandomTessellations §1.1, §1.3; §§2.2–2.5 use Layer 1 and earlier
+§2.1 uses Layer 1 and RandomTessellations §1.1, §1.3; §§2.2, 2.3 and 2.5 use Layer 1 and earlier
 sections of this layer, and §2.2 the predicate `IsEulerian` of EulerianPosetsAndCdIndex,
 Conventions (Eulerian), restated in `Suggested.lean` because a roadmap's module is not importable.
+§2.4 uses the convex polygons of DiscreteAndEuclideanGeometryDictionary §1.6, with Mathlib's
+angles, isometric embeddings and orthogonal projections.
 
 ## Layer 3: simplicial and simple polytopes, and the upper bound theorem
 
@@ -526,7 +559,14 @@ target, and its §3.1 averages it for `incidenceNumber_euler`; IntegralGeometryO
 the same relation under "Beyond this roadmap". 2.1 does not prove it again: it carries that
 relation, by a linear equivalence with Euclidean space and the bijection between the faces
 counted by `faceNumber` and the `k`-faces of RandomTessellations §1.1, to hulls of finite sets in
-any finite-dimensional real normed space, and 2.2–2.5 take it from 2.1.
+any finite-dimensional real normed space, and 2.2, 2.3 and 2.5 take it from 2.1.
+
+DiscreteAndEuclideanGeometryDictionary §1.6 owns convex polygons in a Euclidean plane: their sides
+and the boundary polygon listing the vertices in angular order about an interior point, and it
+states that its sides are the facets (`IsFacet`) of a polytope of face dimension two here. 2.4
+carries a polygon in an inner product space to the plane `vectorSpan ℝ P` by an affine isometry,
+takes the cyclic listing and the sides from that section, and proves the identification of the
+interior angles and the angle sum.
 
 OrderAndChainPolytopes §1.1 asks to "prove full dimension `n`; the
 irredundant order facets come from minimal/maximal coordinates and cover relations, and the chain
@@ -691,6 +731,16 @@ Used in 1.1, except where 3.1 is named.
   convex hull `K` of a nonempty finite subset of `Eucl d`, with `j = finrank ℝ (vectorSpan ℝ K)`,
   the alternating sum `∑_{k ≤ j} (-1)^k` of the numbers of elements of `faces K k` is `1`. Used
   in 2.1.
+
+### From TauCetiRoadmap.DiscreteAndEuclideanGeometryDictionary
+
+- §1.6, convex polygons (prose definitions and API there), in a Euclidean plane, an affine space
+  over a real inner product space of dimension `2`: a convex polygon is the convex hull `K` of a
+  finite set with nonempty interior; its vertices are its extreme points, `n ≥ 3` of them; its
+  sides are its exposed faces of dimension one. Sides: there are `n`, each the segment between two
+  vertices, each vertex on exactly two, and `K` lies in one closed half-plane of the line of each
+  side. Boundary polygon: listing the vertices in their angular order about an interior point gives
+  a Mathlib `Polygon` whose edges are the sides. Used in 2.4.
 
 ### From TauCetiRoadmap.EulerianPosetsAndCdIndex
 
