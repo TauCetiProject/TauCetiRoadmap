@@ -1,0 +1,47 @@
+[[section]]
+key = "DeligneWeightsAndPurity.4.3"
+from_fp = "58c8874a77b6"
+to_fp = "7b176ee4dfa1"
+fp_rule = 1
+kind = "editorial"
+note = "Section 4.3 is unchanged from main. The inherited dependency addition applies only to new section 4.8 and changes no hypotheses, conclusions or inputs of 4.3."
+
+[[section]]
+key = "DeligneWeightsAndPurity.4.4"
+from_fp = "d0024d04f62a"
+to_fp = "f895e6b78691"
+fp_rule = 1
+kind = "editorial"
+note = "Section 4.4 and degreeFactorExtraction are unchanged from main. The inherited dependency addition applies only to new section 4.8 and changes no proof requirements of 4.4."
+
+[[section]]
+key = "DeligneWeightsAndPurity.4.5"
+from_fp = "3611fec134e6"
+to_fp = "5773fba2a6b7"
+fp_rule = 1
+kind = "editorial"
+note = "Section 4.5 is unchanged from main. The inherited dependency addition applies only to new section 4.8 and changes no hypotheses, conclusions or inputs of 4.5."
+
+[[section]]
+key = "DeligneWeightsAndPurity.4.6"
+from_fp = "54ccfd6d6ba2"
+to_fp = "79e94064fc19"
+fp_rule = 1
+kind = "editorial"
+note = "Section 4.6 is unchanged from main. The inherited dependency addition applies only to new section 4.8 and changes no hypotheses, conclusions or inputs of 4.6."
+
+[[section]]
+key = "DeligneWeightsAndPurity.4.7"
+from_fp = "4c3ba3e250da"
+to_fp = "7b529b7b4152"
+fp_rule = 1
+kind = "editorial"
+note = "Section 4.7 is unchanged from main. The inherited dependency addition applies only to new section 4.8 and changes no hypotheses, conclusions or inputs of 4.7."
+
+[[section]]
+key = "DeligneWeightsAndPurity.LayerDWP.4"
+from_fp = "da01143a7410"
+to_fp = "4bc418c75b5b"
+fp_rule = 1
+kind = "editorial"
+note = "The layer text only adds dependency references explicitly scoped to new section 4.8; its existing introduction, examples and proof requirements are unchanged."
