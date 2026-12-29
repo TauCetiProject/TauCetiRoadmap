@@ -4226,7 +4226,7 @@ divides both, `P = d·P₁` and `Q = d·Q₁` with `P₁`, `Q₁` monic of the s
 step gives it at every `F`, and induction on the degree gives `P₁ = Q₁`. The first lemma of A6.9 assumes
 equality of the absolute values for every test, and Tau Ceti's
 `Polynomial.Monic.eq_of_forall_valuation_resultant_eq` compares valuations of monic polynomials over `ℤ_p`
-against monic integer tests; neither gives the one-sided form. *Needs:* A6.9; Mathlib `Padic`, `PadicAlgCl`,
+against monic integer tests; neither gives the one-sided form. *Needs:* Mathlib `Padic`, `PadicAlgCl`,
 `Polynomial.resultant`, `Polynomial.resultant_mul_left`, `Polynomial.resultant_eq_prod_eval`, `minpoly`.
 
 **Checks.**
@@ -4758,6 +4758,8 @@ polarizations and Lie exponentials.
 
 ## Downstream consumers
 
+- **CrystalsAndSyntomicWindowsPartV** §0.4 uses the one-sided recognition of a `p`-adic polynomial
+  by integer resultant tests (A6.44).
 - The A0.1 points API supplies **NeronModelsAndSemistableAbelianVarieties** §§1.5, 1.8, 1.10
   with point groups and pullback comparisons of the underlying group schemes, and **ModularCurvesPartII** with
   homomorphisms on relative elliptic-curve points. **RelativeJacobiansAndIntegralCurveModels**
@@ -5113,6 +5115,8 @@ its additional carriers are used in the README statements.
   `LinearMap.IsPerfPair E` from `Mathlib.LinearAlgebra.PerfectPairing.Basic`: both maps to
   the integral dual are bijective. This retains unimodularity rather than only
   nondegeneracy after extending scalars to a field.
+- Polynomial recognition (A6.44): `Polynomial.resultant`, `Polynomial.resultant_eq_prod_eval`,
+  `Polynomial.resultant_mul_left` and `minpoly`.
 - Analysis: complex numbers, finite-dimensional real vector spaces with `IsZLattice` lattices.
   The spectral theorem for a symmetric operator on a finite-dimensional real inner product space,
   `LinearMap.IsSymmetric.eigenvectorBasis` with `LinearMap.IsSymmetric.apply_eigenvectorBasis`
