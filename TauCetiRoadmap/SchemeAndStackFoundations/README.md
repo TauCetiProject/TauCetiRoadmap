@@ -9419,8 +9419,8 @@ free on `Z`).
   obstruction in `H²(Z, T_Z) ⊗ J` to lifting `U` to a flat `B`-scheme. That obstruction is the class
   of Stacks, Lemma 92.23.1 (08V5), part (1), for `U → Spec A ⊂ Spec B` and `G = O_Z ⊗_k J`, read in
   `Ext²(L_(U/A), G) = H²(Z, T_Z) ⊗ J` as in §4.6 (`L_(U/A)` is `Ω_(U/A)` in degree `0`, finite
-  locally free); when `J` is principal, so that `B → A` is a small extension (§4.2), it is the
-  obstruction of §4.6 (*deformations_of_smooth_schemes*).
+  locally free); when `J` is nonzero and principal, so that `B → A` is a small extension (§4.2), it
+  is the obstruction of §4.6 (*deformations_of_smooth_schemes*).
 - (c) Naturality. For a second datum `(Y₂, U₂, Z₂)` over the same `B → A` and a `B`-morphism
   `Y → Y₂` carrying `U` into `U₂`, with induced `h : Z → Z₂`, the map `H¹(Z, N) → H¹(Z, h^*N₂)`
   induced by `N → h^*N₂` sends `ob(U)` to the pullback of `ob(U₂)`; and for `U`, `U₂` smooth and
