@@ -9419,10 +9419,13 @@ class of a torsor in the first cohomology); that cohomology vanishes (§2.6, the
 cohomology of a quasi-coherent module on an affine scheme), so it has a section. The device
 is Jouanolou's (Jouanolou 1973, *Une suite exacte de Mayer–Vietoris en K-théorie algébrique*, LNM 341,
 Lemme 1.5); the form for a family of sections with affine non-vanishing loci is Thomason's (Asok 2009,
-*The Jouanolou–Thomason homotopy lemma*, Proposition 4.3 and Remark 4.4).
+*The Jouanolou–Thomason homotopy lemma*, Proposition 4.3 and Remark 4.4, stated there for separated
+Noetherian schemes; the route above uses neither hypothesis).
 
 *Needs:* §0.1, §0.2, §2.3, §2.6; Mathlib `AlgebraicGeometry.isAffine_of_isAffineOpen_basicOpen`,
-`AlgebraicGeometry.IsAffineOpen`.
+`AlgebraicGeometry.IsAffineOpen`; Tau Ceti `AlgebraicGeometry.Scheme.Modules.nonvanishingLocus`,
+`TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraPullbackHomEquiv`,
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_finset_nonvanishingLocus_eq_of_dvd`.
 
 **Checks.**
 - `X = Spec A`, `m = 0`, `L_0 = O`, `s_0 = 1`: `F = 0` and `X̃ = X`.
