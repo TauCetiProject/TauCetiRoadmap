@@ -96,11 +96,16 @@ The work is sequenced in three milestones.
 
 - **Milestone A (semisimple rank one, no canonical bases):** Layers 0–4 with 1.7, then Layers
   7–10, for the data `SL₂`, `PGL₂` and `GL₂`.
-  This needs QuantumEnvelopingAlgebras Layers 0, 1, 3 and 4 in rank one only, with 5.3's sign
-  comparison and 1.8 (from ReductiveGroups §10A.2) for `q = ±1`, and KacMoodyPartII §7.5 for the
-  quasi-R-matrix of 2.1, which uses no crystal bases. In rank one, 7.1 is a direct
-  computation with `H^•_q` of `B_k(sl₂)` and needs no crystal bases. 10.4–10.7 then need only
-  10.2, 10.3, 1.8 and TemperleyLieb's evaluation functors (its §§8.4–8.6).
+  This needs QuantumEnvelopingAlgebras Layers 0–4 and §§5.3 and 7.1 in rank one only (5.3 for
+  `U̇_A` and, at `q = ±1`, for the sign comparison), 1.8 (from ReductiveGroups §10A.2) for
+  `q = ±1`, KacMoodyPartII §§1.2, 1.3 and 1.5 for Layer 3, and its §§0.1 and 7.5 for the
+  quasi-R-matrix of 2.1, which uses no crystal bases. It also needs ReductiveGroups §§9B, 9C,
+  10B and Layer 6, QuantumGroups 8.5, ArtinAlgebras §0.2 and TemperleyLieb Layers 3 and 7. In
+  rank one, 7.1 is a direct computation with `H^•_q` of `B_k(sl₂)` and needs no crystal bases;
+  at `q = 1` its comparison with the cohomology of line bundles on the flag variety `ℙ¹` needs
+  SchubertGeometry S3.2 and S5.5–S5.6.
+  10.4–10.7 then need only Layers 1, 3, 8 and 10 here and TemperleyLieb §§8.1–8.6, with its
+  §§3.4, 4.2 and 7.4.
 - **Milestone B (type `A`, no canonical bases):** the same route for `SL_n`, `GL_n` and, through
   1.7, `PGL_n` and the intermediate forms, with 4.1's reduction to generators of `X⁺`.
 - **Milestone C (all types):** Layers 5 and 6, then Layers 7–9 in general. Layer 5 takes the PBW lattices,
