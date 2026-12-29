@@ -18,14 +18,17 @@ algebra `R_n = ⊕_(|ν| = n) R(ν)` for a finite vertex set) and parameters `Ta
 A quiver without loops is recorded by its arrow counts `hᵢⱼ` (`LooplessQuiver`); its symmetric
 Cartan datum is `quiverCartan`, and the geometric parameters of the README Conventions are
 `geometricParameters`, with `Qᵢⱼ(u, v) = (−1)^(hᵢⱼ)(u − v)^(hᵢⱼ+hⱼᵢ)` (`geometricParameters_Q`).
-The pinned Tau Ceti has no grading on `QuiverHeckeAlgebra`, so `quiverHeckeGrading` here is the
-span of the products of coloured generators of each degree (`generatorDegree`), as in KLRAlgebras
-§1.2. Tau Ceti main has this grading from 2026-12-08, after the pin:
-`TauCeti.KLR.QuiverHeckeAlgebra.generatorDegree`, `TauCeti.KLR.QuiverHeckeAlgebra.coloredGenerator`
-and `TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`, a `GradedAlgebra` under `Fact P.IsHomogeneous`.
-At the next bump of the Tau Ceti pin, `generatorDegree` and `quiverHeckeGrading` here are to be
-replaced by them, with `isMixedGrading_quiverHeckeGrading` stated on
-`TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`.
+The pinned Tau Ceti has the grading of `QuiverHeckeAlgebra`, in
+`TauCeti/RepresentationTheory/KLR/Grading.lean`: `TauCeti.KLR.QuiverHeckeAlgebra.generatorDegree`,
+`TauCeti.KLR.QuiverHeckeAlgebra.coloredGenerator` and `TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece`,
+the span of words in coloured generators of total degree `d`; for homogeneous parameters the pieces
+grade the algebra (`TauCeti.KLR.QuiverHeckeAlgebra.isInternal_gradedPiece`), a `GradedAlgebra`
+under `Fact P.IsHomogeneous`. This file states `isMixedGrading_quiverHeckeGrading` on its own
+`generatorDegree` and `quiverHeckeGrading`, the span of the products of coloured generators of each
+degree, as in KLRAlgebras §1.2. These are the library's `generatorDegree` and `gradedPiece` under
+local names, with the same degrees and the same spans; the local `generatorDegree A g i` takes the
+generator and the colour sequence as two arguments, with `n` implicit, where the library's
+`generatorDegree A n (g, i)` takes them as a pair, with `n` explicit.
 
 The headline theorems of the README summary:
 
@@ -193,8 +196,8 @@ theorem geometricParameters_Q (Γ : LooplessQuiver ι) (k : Type*) [CommRing k] 
 
 /-- The degree of the coloured generator `g e(𝐢)` of `R_n` (README Conventions; KLRAlgebras §1.2):
 `e(𝐢)` has degree `0`, `y_r e(𝐢)` degree `2 d_(i_r)` and `ψ_r e(𝐢)` degree `−d_(i_r) a_(i_r i_(r+1))`.
-Stands in for `TauCeti.KLR.QuiverHeckeAlgebra.generatorDegree` of Tau Ceti main until the next pin
-bump. -/
+It is `TauCeti.KLR.QuiverHeckeAlgebra.generatorDegree` of the pinned Tau Ceti under a local name,
+taking the generator and the colour sequence as two arguments, with `n` implicit, not as a pair. -/
 def generatorDegree (A : SymmetrizableDatum ι) {n : ℕ} :
     QuiverHeckeAlgebra.Generator ι n → (Fin n → ι) → ℤ
   | .idempotent _, _ => 0
@@ -203,8 +206,9 @@ def generatorDegree (A : SymmetrizableDatum ι) {n : ℕ} :
       A.crossingDegree (i ⟨r, by have := r.isLt; omega⟩) (i ⟨r + 1, by have := r.isLt; omega⟩)
 
 /-- The degree-`d` part of `R_n`: the span of the products of coloured generators `g e(𝐢)` whose
-degrees sum to `d`. For homogeneous parameters this is a grading (KLRAlgebras §1.2). Stands in
-for `TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece` of Tau Ceti main until the next pin bump. -/
+degrees sum to `d`. For homogeneous parameters this is a grading (KLRAlgebras §1.2). It is the
+same span as `TauCeti.KLR.QuiverHeckeAlgebra.gradedPiece P n d` of the pinned Tau Ceti, under a
+local name. -/
 def quiverHeckeGrading [Fintype ι] {A : SymmetrizableDatum ι} {k : Type*} [CommRing k]
     (P : Parameters A k) (n : ℕ) (d : ℤ) : Submodule k (QuiverHeckeAlgebra P n) :=
   Submodule.span k {x | ∃ l : List (QuiverHeckeAlgebra.Generator ι n × (Fin n → ι)),

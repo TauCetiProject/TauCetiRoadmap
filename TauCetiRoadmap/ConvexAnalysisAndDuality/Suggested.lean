@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import TauCeti.Analysis.Convex.Conjugate
 public import TauCeti.Analysis.Convex.Subdifferential.Basic
+public import TauCeti.Analysis.Convex.Subdifferential.Intrinsic
 public import TauCeti.Analysis.Convex.FenchelMoreau
 public import TauCeti.Analysis.Convex.Polyhedron.Basic
 public import TauCeti.Analysis.Convex.Superlinear
@@ -686,7 +687,7 @@ end TauCetiRoadmap.ConvexAnalysisAndDuality
 #check @TauCeti.mem_subdifferential_fenchelConjugate_iff
 #check @TauCeti.mem_subdifferential_coe_iff_isMinOn_sub
 #check @TauCeti.apply_le_apply_of_mem_subdifferential
-#check @TauCeti.nonempty_subdifferential_of_mem_interior
+#check @TauCeti.nonempty_subdifferential_of_mem_intrinsicInterior
 #check @TauCeti.hasFDerivAt_apply_eq_of_mem_subdifferential
 #check @TauCeti.mem_subdifferential_of_hasFDerivAt
 #check @TauCeti.hasGradientAt_toReal_of_continuousAt_subgradient
