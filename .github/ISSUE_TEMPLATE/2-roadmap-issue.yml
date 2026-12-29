@@ -1155,6 +1155,7 @@ body:
         - SecondOrderRandomFields
         - SecondOrderRegularVariation
         - SeibergWittenTheory
+        - SelfDualAutomorphicRepresentationsWithPrescribedRamification
         - SelfSimilarFragmentations
         - SelmerIwasawaCohomology
         - SelmerIwasawaCohomologyPartII
