@@ -1,0 +1,7 @@
+[[section]]
+key = "VectorBundlesAndIsocrystals.Layer5"
+from_fp = "a32c9e4ce26b"
+to_fp = "e5385e1335dd"
+fp_rule = 1
+kind = "strengthened"
+note = "Nonpositive curvature now asks for an embedding into the period Vector Space of a finitely generated module over the positive de Rham period ring. The earlier wording, an embedding into any Vector Space with an action of that ring, held for every object, so the class and the orthogonality that uses it now carry a real condition."

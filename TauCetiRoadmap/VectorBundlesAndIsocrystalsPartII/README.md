@@ -244,22 +244,23 @@ A proof route: use §0.2 and the almost-split resolutions of §1.1 to represent 
 
 ### 1.3 Cyclotomic data and generalized invariants
 
-For finite `K/ℚ_p`, fix compatible primitive `p`-power roots of unity, `χ`, the cyclotomic `ℤ_p`-extension `K_∞/K`, a generator `γ` of its Galois group, and Fontaine's finite-character correction `π_t`. Put `t′ = t/π_t`, a uniformizer fixed by `G_{K_∞}`, with `γ(t′) = χ⁽¹⁾(γ)t′`, where `χ⁽¹⁾(γ) = exp(log χ(γ̃))` for any lift `γ̃` to `G_K`. This removes the finite-order character `ω`, and `χ⁽¹⁾` does not depend on the lift. For a finite-length period representation `W`, define `W_(0)` as the union over `r ≥ 1` of the vectors killed by every product `(g₁ − 1)⋯(g_r − 1)`. Set `W_(1) = t′((t′)^(−1)W)_(0)`, where `(t′)^(−1)W` is the period-twisted module, not an inverse operator on a torsion module. The generalized-invariant spaces are `K`-vector spaces (CN25, §2.2.2 and footnote 3, p. 10; Fontaine03, §2.1, p. 296, §2.3, p. 306, and §2.5, p. 308).
+For finite `K/ℚ_p`, fix compatible primitive `p`-power roots of unity, `χ`, the cyclotomic `ℤ_p`-extension `K_∞/K`, a generator `γ` of its Galois group, and Fontaine's finite-character correction `π_t`. Put `t′ = t/π_t`, a uniformizer fixed by `G_{K_∞}`, with `γ(t′) = χ⁽¹⁾(γ)t′`, where `χ⁽¹⁾(γ) = exp(log χ(γ̃))` for any lift `γ̃` to `G_K`. This removes the finite-order character `ω`, and `χ⁽¹⁾` does not depend on the lift. For a finite-length period representation `W`, the group `Γ_K = Gal(K_∞/K)` acts on the invariants `W^{G_{K_∞}}`. Define `W_(0)` as the union over `r ≥ 1` of the vectors of `W^{G_{K_∞}}` killed by every product `(g₁ − 1)⋯(g_r − 1)` with `g_i ∈ Γ_K`. Equivalently, `W_(0)` is the set of `G_{K_∞}`-fixed vectors of `W` killed by all such products with `g_i ∈ G_K`. The invariants under `G_{K_∞}` are taken first: the vectors of `W` killed by such products over `G_K`, with no invariance asked, form a space that can be strictly larger and on which `γ` need not act (see the Checks). Set `W_(1) = t′((t′)^(−1)W)_(0)`, where `(t′)^(−1)W` is the period-twisted module, not an inverse operator on a torsion module. The generalized-invariant spaces are `K`-vector spaces (CN25, §2.2.2 and footnote 3, p. 10; Fontaine03, §2.1, p. 296, §2.3, p. 306, and §2.5, pp. 308–309). Both sources print the condition for `g ∈ G_K` on all of `W`. The definition here is the one their results use: Fontaine03 §2.5, p. 309, identifies `K_∞ ⊗_K W_(i)` with a characteristic subspace of the union of the finite-dimensional `Γ_K`-stable `K`-subspaces of `W^{G_{K_∞}}`.
 
-A proof route: PadicPeriodRings §§3.1–3.3, 5.1–5.6 give `χ` and `t`. Construct `π_t` and `t′` as in Fontaine03 §2.1, p. 296, and `χ⁽¹⁾` as in its §2.3, p. 306. At `p = 2` keep the sign character. Form the increasing union of simultaneous nilpotence kernels, transport it by the period twist, and verify functoriality and the `Γ`-action.
+A proof route: PadicPeriodRings §§3.1–3.3, 5.1–5.6 give `χ` and `t`. Construct `π_t` and `t′` as in Fontaine03 §2.1, p. 296, and `χ⁽¹⁾` as in its §2.3, p. 306. At `p = 2` keep the sign character. Form, on `W^{G_{K_∞}}` and for `Γ_K`, the increasing union of simultaneous nilpotence kernels, transport it by the period twist, and verify functoriality and the `Γ`-action.
 
 *Needs:* §0.4; §0.5; §0.6; PadicHodgeTheory §4.4; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 7.1–7.4.
 
 API:
 
 - `π_t` and `t′` with their transformation laws under `G_K`.
-- The union of simultaneous nilpotence kernels, functorial in equivariant maps.
+- The generalized invariants of `Γ_K` on `W^{G_{K_∞}}`, as the union of simultaneous nilpotence kernels, functorial in equivariant maps, with the induced action of `γ`.
 - `W_(1) = t′((t′)^(−1)W)_(0)` with the induced operators `t′` and `χ⁽¹⁾(γ)^(−1)γ`.
 
 **Checks.**
 
 - Both spaces vanish for the zero representation.
 - For `W = C`, `W_(0) = K` and `W_(1) = 0`.
+- The invariants under `G_{K_∞}` cannot be dropped. Let `w` be a Witt vector of the residue field of `K̄`, viewed in `C`, with `φ(w) − w = 1` for the Witt vector Frobenius `φ`; one exists because that residue field is algebraically closed. Every `g ∈ G_K` commutes with `φ` on Witt vectors, so `φ` fixes `(g − 1)w`, which therefore lies in `ℤ_p`. Hence `w` is killed by every product of two differences over `G_K`. But an element of `G_{K_∞}` acting on the residue field as a nontrivial power of the Frobenius adds a nonzero integer to `w`, so `w` is not fixed by `G_{K_∞}` and does not lie in `K`.
 - For `W = B₂`, `W_(0) = K` and `W_(1) = Kt′`, and multiplication by `t′` between them is an isomorphism.
 - For `W = C(1) = tB₂`, on which `t′` acts by zero, the period twist `(t′)^(−1)W` is `C` with its untwisted action, so `W_(1) = t′·K = Kt′`, while `W_(0) = 0` since `H⁰(G_K, C(1)) = 0`. Reading `(t′)^(−1)` as an inverse operator on `W` would be meaningless here, since `t′` kills `W`. The values `(0, Kt′)` agree with the complex of §1.4 for `C(1)`, whose cohomology is `0, K, K`.
 - For `K = ℚ₃` two lifts may have `χ`-values `u` and `−u`, but `exp(log u) = exp(log(−u))`, so `χ⁽¹⁾` is unchanged. For odd `p`, `χ = χ⁽¹⁾ω`; at `p = 2`, `ω` is the sign character.
