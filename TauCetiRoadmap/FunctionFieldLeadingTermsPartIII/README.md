@@ -86,9 +86,7 @@ length test) and the class of the sign.
   and the transfer class those of FunctionFieldLeadingTermsPartIV §§4.16(b), 4.17(a) and 4.17(b), and
   3.10 recalls the first two for the window of the line.
 - **Citations on the lines of needs.** Every section a section uses is cited on its line of needs,
-  section by section. On the lines of needs and in the Dependencies paragraphs, a section of
-  AbelianDualityAndLiftingPartII is written as its id after the roadmap's full name, with no sign, the
-  name repeated before each id; the sections of every other roadmap carry the sign.
+  section by section.
 - **Lengths and primary parts.** `ℓ` is a prime. For a group `H`, `len_ℓ(H) = v_ℓ(#H)` if `H` is
   finite and `0` otherwise (Mathlib `Nat.card`, `padicValNat`, with `Nat.card H = 0` for infinite `H`).
   For an abelian group `A`, `A[ℓ^∞]` is its `ℓ`-primary component (Mathlib
@@ -1043,7 +1041,7 @@ DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3;
 FunctionFieldLeadingTerms §§1.1, 1.3, 1.5, 1.26, 1.27, 3.10, 5.16 and 5.20;
 FunctionFieldLeadingTermsPartII §§3.9 and 4.13; CrystalsAndSyntomicWindowsPartVII §§1.1 and 3.7;
 FunctionFieldLeadingTermsPartIV §§4.16 and 4.17;
-AbelianDualityAndLiftingPartII 1.2; AbelianDualityAndLiftingPartII 3.5.
+AbelianDualityAndLiftingPartII §§1.2 and 3.5.
 
 **Checks.**
 
@@ -1110,7 +1108,7 @@ CrystalsAndSyntomicWindowsPartV §2.2; CrystalsAndSyntomicWindowsPartVI §3.7;
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3;
 FunctionFieldLeadingTerms §§1.3, 2.7, 4.23 and 5.20; FunctionFieldLeadingTermsPartII §§3.12 and 4.21;
 CrystalsAndSyntomicWindowsPartVII §3.7; FunctionFieldLeadingTermsPartIV §§4.16 and 4.17;
-AbelianDualityAndLiftingPartII 1.2; AbelianDualityAndLiftingPartII 3.9.
+AbelianDualityAndLiftingPartII §§1.2 and 3.9.
 
 **Checks.**
 
@@ -1133,14 +1131,14 @@ the line of FunctionFieldLeadingTerms §§1.1, 1.3, 1.5, 1.26, 1.27, 3.10, 5.16 
 FunctionFieldLeadingTermsPartII §§3.9 and 4.13, CrystalsAndSyntomicWindows §1.1,
 CrystalsAndSyntomicWindowsPartIV §3.4, CrystalsAndSyntomicWindowsPartV §2.2,
 CrystalsAndSyntomicWindowsPartVI §§1.1, 3.6 and 3.7, CrystalsAndSyntomicWindowsPartVII §§1.1 and 3.7,
-AbelianDualityAndLiftingPartII 1.2 and AbelianDualityAndLiftingPartII 3.5, AbelianDualityOnTori §2.6,
+AbelianDualityAndLiftingPartII §§1.2 and 3.5, AbelianDualityOnTori §2.6,
 NeronModelsAndHeights §§1.1 and 3.4, NeronModelsAndHeightsPartII §§1.1 and 3.3,
 DivisorClassesOnSurfacesOverFiniteFieldsPartIII §§1.2 and 2.3, and the leading-term statement and the
 torus class of FunctionFieldLeadingTermsPartIV §§4.16 and 4.17. 3.12 needs 3.10, the statement and the
 class of FunctionFieldLeadingTermsPartIV §§4.16 and 4.17, the general forms
 CrystalsAndSyntomicWindowsPartIII §1.1, CrystalsAndSyntomicWindowsPartIV §3.4,
 CrystalsAndSyntomicWindowsPartVI §3.7, CrystalsAndSyntomicWindowsPartVII §3.7,
-AbelianDualityAndLiftingPartII 1.2 and AbelianDualityAndLiftingPartII 3.9,
+AbelianDualityAndLiftingPartII §§1.2 and 3.9,
 FunctionFieldLeadingTermsPartII §§3.12 and 4.21, FunctionFieldLeadingTerms §§1.3, 2.7, 4.23 and 5.20
 and DivisorClassesOnSurfacesOverFiniteFieldsPartIII §2.3, and the crystalline trace identity of
 CrystalsAndSyntomicWindowsPartV §2.2.
@@ -1153,10 +1151,11 @@ CrystalsAndSyntomicWindowsPartV §2.2.
   last of which FunctionFieldLeadingTermsPartIV §3.9(c) proves given the resolution statement (R₀) over
   `𝔽_p` for every prime `p`.
 - FunctionFieldLeadingTermsPartIV, a supplier of this roadmap, states `KT(f)`, the torus class and the
-  transfer class (its §§4.16 and 4.17), and names 3.10 only in the provenance of its assembly (its
-  §5.14), which is no prerequisite, as the place where the formal library's closed term of the torus
-  class is derived from twelve classes; it deduces the rank and leading-coefficient formula over every
-  base from the transfer class and five classes of other roadmaps (its §4.10).
+  transfer class (its §§4.16 and 4.17), and names 3.10 only in prose, on no line of needs: in the
+  provenance of its assembly (its §5.14), as the place where the formal library's closed term of the
+  torus class is derived from twelve classes, and in its list of downstream consumers; it deduces the
+  rank and leading-coefficient formula over every base from the transfer class and five classes of
+  other roadmaps (its §4.10).
 - Through FunctionFieldLeadingTermsPartIV the family reaches the formal library's form of the joint of
   DivisorClassesOnSurfacesOverFiniteFields at which the formula follows from one finite primary part of
   `Ш`; that link is prose.
