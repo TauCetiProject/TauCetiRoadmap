@@ -1,0 +1,14 @@
+# Progress log: ControlledPermutationNetworks
+
+An append-only record of what landed on the ControlledPermutationNetworks roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"49d266218507cc802254997e46b8bbbf6c094363","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#22843"],"roadmap":"ControlledPermutationNetworks","to_sha":"58c8fb57844d6e72b242340b412a83c4f991e3bb"}-->
+## ControlledPermutationNetworks: 2026-12-29 to 2026-12-29 (`49d2662` to `58c8fb5`)
+
+The roadmap's first work lands its second headline theorem in its general form: every finite set of at most 2^n points carries a [rearrangeable network of depth 2n − 1](https://taucetiproject.org/docs/TauCeti/Combinatorics/PermutationNetwork/Rearrangeable.html#TauCeti.PermutationNetwork.exists_rearrangeable_length_eq), a fixed sequence of layers of disjoint switches that realises every permutation by setting or skipping each switch, with at most 2^(n−1) switches in each layer. Against it stands [the counting lower bound](https://taucetiproject.org/docs/TauCeti/Combinatorics/PermutationNetwork/Basic.html#TauCeti.PermutationNetwork.Rearrangeable.clog_factorial_le_numSwitches): a rearrangeable network on X has at least ⌈log₂ |X|!⌉ switches, since a network with s switches realises at most 2^s permutations (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/22843).
+
+The engine is [halving a permutation](https://taucetiproject.org/docs/TauCeti/GroupTheory/Perm/Toggle.html#Equiv.Perm.exists_toggle_mul_mul_toggle_mem_fiberSubgroup) of Y × 𝔽₂ by Hall's theorem: [toggles](https://taucetiproject.org/docs/TauCeti/GroupTheory/Perm/Toggle.html#TauCeti.toggle) (y, b) ↦ (y, b + z(y)) before and after it leave a permutation that keeps the second coordinate, so every permutation is a toggle, then a permutation of each copy of Y, then a toggle. Variants let both toggles fix the two points over a fixed point, which the recursion needs when |X| is odd. Around this sit the toggles as the [subgroup keeping the first coordinate](https://taucetiproject.org/docs/TauCeti/GroupTheory/Perm/Toggle.html#TauCeti.range_toggleHom), the settings of a layer (an abelian group of involutions of order 2^k), and layerwise unions over the fibres of a map, which realise exactly the fibre-preserving permutations whose restrictions the pieces realise.
+
+What is not here: the bit-string form of the theorem as 2n − 1 controlled toggles, the normalised count of N log₂ N − N + 1 switches, the factorisations additive in an address and the partition statements of Layer 5, transport of networks along a bijection, and anything from the controlled-gate, borrowed-bit, generation and table layers.
