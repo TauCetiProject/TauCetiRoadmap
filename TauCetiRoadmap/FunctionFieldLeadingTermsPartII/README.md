@@ -1377,8 +1377,7 @@ It leaves to named roadmaps:
   GaloisActionOnEtaleCohomology Layer 2 (the Frobenius fibre sequence over a finite field, of which 1.23
   is the form on frames of Godement complexes), NeronModelsAndSemistableAbelianVarieties Layer 6 (the
   localization description over a Dedekind scheme of finite type over `ℤ`) and SchemeAndStackFoundations
-  Layer 2 (cohomology of henselian local rings with arbitrary coefficients, torsion of cohomology above
-  the non-torsion locus); RankGapsOnThickCrosses: the section on Godement cochains on the small étale
+  Layer 2 (torsion of cohomology above the non-torsion locus); RankGapsOnThickCrosses: the section on Godement cochains on the small étale
   site stated with it in SchemeAndStackFoundations Layer 2.
 - NeronModelsAndSemistableAbelianVarieties: abelian schemes are Néron models (§1.8), the Lie bundle of a
   smooth group scheme (§1.13) and the congruence filtration of a smooth group scheme (§2.11);
@@ -1518,9 +1517,8 @@ identity component and the pairing by local orders), for 2.7(c) and 2.24.
 it: in GaloisActionOnEtaleCohomology Layer 2, *The Frobenius fibre sequence over a finite field and
 rational descent of Picard groups* (its clause (a), for 1.23); in NeronModelsAndSemistableAbelianVarieties
 Layer 6, *The localization description over a Dedekind scheme of finite type over `ℤ`* (on the route of
-§6.16 there); and in SchemeAndStackFoundations Layer 2, *Cohomology of henselian local rings with
-arbitrary coefficients* (on the same route) and *Torsion of cohomology above the non-torsion locus*
-((RE), for 3.12(b)).
+§6.16 there); and in SchemeAndStackFoundations Layer 2, *Torsion of cohomology above the non-torsion
+locus* ((RE), for 3.12(b)).
 
 ### From TauCetiRoadmap.RankGapsOnThickCrosses
 
