@@ -9416,8 +9416,11 @@ free on `Z`).
   `H⁰(Z, N) ⊗_k J`.
 - (b) If `Y` is smooth over `B` and `U` is smooth and proper over `A`, the boundary map
   `H¹(Z, N) ⊗ J → H²(Z, T_Z) ⊗ J` of the sequence `0 → T_Z → T_(Y_k)|_Z → N → 0` sends `ob(U)` to the
-  obstruction in `H²(Z, T_Z) ⊗ J` to lifting `U` to a flat `B`-scheme (§4.6,
-  *deformations_of_smooth_schemes*).
+  obstruction in `H²(Z, T_Z) ⊗ J` to lifting `U` to a flat `B`-scheme. That obstruction is the class
+  of Stacks, Lemma 92.23.1 (08V5), part (1), for `U → Spec A ⊂ Spec B` and `G = O_Z ⊗_k J`, read in
+  `Ext²(L_(U/A), G) = H²(Z, T_Z) ⊗ J` as in §4.6 (`L_(U/A)` is `Ω_(U/A)` in degree `0`, finite
+  locally free); when `J` is principal, so that `B → A` is a small extension (§4.2), it is the
+  obstruction of §4.6 (*deformations_of_smooth_schemes*).
 - (c) Naturality. For a second datum `(Y₂, U₂, Z₂)` over the same `B → A` and a `B`-morphism
   `Y → Y₂` carrying `U` into `U₂`, with induced `h : Z → Z₂`, the map `H¹(Z, N) → H¹(Z, h^*N₂)`
   induced by `N → h^*N₂` sends `ob(U)` to the pullback of `ob(U₂)`; and for `U`, `U₂` smooth and
@@ -9432,8 +9435,9 @@ comparison of Čech and sheaf cohomology of the quasi-coherent sheaf `N ⊗ J`);
 obstruction class of a quotient in an `Ext¹` group (Stacks, Remark 99.7.9 (0CZU)). For (b), the local
 embedded lifts are local flat lifts of `U`; the isomorphisms between them on overlaps, compared with
 the two inclusions into `Y`, give a 1-cochain of `T_(Y_k)|_Z ⊗ J` mapping to the cocycle of `ob(U)`,
-and its coboundary is the 2-cocycle of the Čech route of §4.6. For (c), on each side the cocycles
-differ by the coboundary of the defects of local lifts of the morphism.
+and its coboundary is the 2-cocycle of the Čech route of §4.6, run with `J` in place of the kernel
+there (the lemma it uses, Stacks, Lemma 91.8.1 (0D14), holds for every first-order thickening). For
+(c), on each side the cocycles differ by the coboundary of the defects of local lifts of the morphism.
 *Needs:* §2.6, §4.1, §4.2, §4.6.
 
 **Checks.**
@@ -9451,8 +9455,10 @@ Prove *hilbert_smooth_at_of_lifting* and *hilbert_henselian_lifting*.
   every surjection `B → A` of Artinian local `O_(S,s)`-algebras with residue field `k` whose kernel is
   killed by the maximal ideal of `B`, every closed subscheme of `Y_A` flat over `A` with fibre `Z`
   is the base change of a closed subscheme of `Y_B` flat over `B`. This lifting condition holds when
-  `Z → Y_k` is a regular immersion, `Y` is flat over `S` at the points of `Z` and `H¹(Z, N) = 0`, `N`
-  the normal bundle, by §4.27(a).
+  `Z → Y_k` is a regular immersion with normal bundle `N`, `H¹(Z, N) = 0`, and some open `V ⊆ Y`
+  flat over `S` contains the image of `Z`: the given subscheme lies in `V_A`, and §4.27(a), for
+  `V_B = V ×_S Spec B`, flat and of finite type over `B`, lifts it to a closed subscheme of `V_B` flat
+  over `B` with support `|Z|`; as `|Z|` is closed in `Y_B`, that subscheme is closed in `Y_B`.
 - (b) Let `(R, I)` be a henselian pair with `R` Noetherian, `Y` projective over `R`, and `X₀ ⊆ Y ×_R
   R/I` a closed subscheme flat over `R/I` such that the lifting condition of (a) holds at the point
   of the Hilbert scheme given by the fibre of `X₀` over every point of `Spec R/I`. Then some closed
@@ -9492,6 +9498,9 @@ as listed; StableReduction Layers 0–4, 9; JacobianChallenge Layers C, E.
 Layer 0's §0.14 (henselian pairs) is used by §4.23; Layer 1's §1.13, §1.15 and §1.16 (group
 spaces, torsors and their classes, contracted products) by §4.24, and §1.13 by §4.25; Layer 2's
 §2.9a (fppf cohomology) by §4.25, and §2.11 (the Kummer sequence) by the Checks of §§4.24 and 4.25.
+
+Layer 0's §0.14 (henselian pairs) and Layer 1's §1.31 (lifting over henselian pairs) are also used
+by §4.28.
 
 ## Layer 5: intersection theory and Riemann–Roch
 
@@ -10443,6 +10452,8 @@ quasi-coherent cohomology), §2.20 (duality on surfaces). Layer 3: §3.3–§3.4
 L0B–L2B; StableReduction Layers 2, 4; JacobianChallenge Layer C (proper coherence, for §5.7);
 §0.29 (the `q`-power Frobenius and its iterates; §5.11 uses the finite-field map after base change).
 
+Layer 4's §4.1 (thickenings and the torsors of lifts) is used by §5.14.
+
 ## Downstream consumers
 
 The perfectoid and adic roadmaps import henselian pairs over Tau Ceti's henselization (§§0.12–0.14), the excellence package
@@ -10484,6 +10495,13 @@ WeightedBlowUps §0.3 uses §1.26 (*finiteLocallyFree_quotient_coarse*) for the 
 quotients of affine schemes by finite diagonalizable groups, and through it its §§1.3, 2.2, 2.3,
 4.5 and 6.3; its §§1.5 and 3.5 use §1.27 (*Stacks.GradedQCohAlg*, *GradedQCohAlg.pullback* and
 `O_X[t]`), and through them its §§4.7, 4.8 and 6.5.
+
+AbelianDualityAndLiftingPartII uses henselian pairs and lifting over them (§§0.14 and 1.31), torsors
+and their classes (§§1.15 and 2.3), quasi-coherent cohomology (§§2.6, 2.9 and 2.10), small
+extensions (§4.2) and Hilbert schemes (§4.14); in its §§1.2 and 1.6 the smoothness of torsors under
+smooth group schemes (§1.35), in its §§2.3 and 2.4 the embedded deformations of §4.27 and the
+smoothness and henselian lifting of Hilbert schemes of §4.28, and in its §2.4 the Euler sequence and
+first-order motions of §5.14.
 
 FlatCohomologyOfHenselianAndCompleteRings uses the G-rings of §0.31 in its §2.2; the henselian
 lifting of §1.31 and the henselian torsor and `H²` comparisons of §1.32 in its §§1.2 and 2.2;
