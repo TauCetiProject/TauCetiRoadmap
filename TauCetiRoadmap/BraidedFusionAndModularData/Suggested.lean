@@ -13,7 +13,8 @@ import TauCeti.NumberTheory.Modular.SpecialLinearPresentation
 # Braided fusion and modular data: native matrix targets
 
 The numerical block over ℂ and the GeneralField block over k state
-README §§1–3; the GeneralField block states §3.3 over algebraically closed characteristic-zero k. Both
+README §§1–3; the GeneralField block states §3.3 and the field-general Vafa statement of §4.1 over
+algebraically closed characteristic-zero k. Both
 use the canonical twist of the chosen braided spherical pivotal category. Invertibility of S is an explicit
 modularity hypothesis for the identities that require it. The dual matrix
 is the duality permutation, not the identity. All `sorry` statements are
@@ -27,7 +28,9 @@ provide these. The projective SL₂(ℤ) representation of README 3.2 uses nativ
 converting these numerical matrices
 into its projective action is a separate construction.
 Layer 4 below records finite-order twists and the coprime dichotomy; the latter
-explicitly requires the canonical positive spherical dimension comparison.
+explicitly requires the canonical positive spherical dimension comparison. The
+field-general Vafa exponent of §4.1 is stated in the GeneralField block and the
+complex twist statement is its specialization.
 Section 4.7 owns the categorical cyclotomic-character statement on the native
 `TauCeti.SplitK0`, after the based-ring and modular-data suppliers.
 General fusion-subcategory centralizers and normalized double-dual traces
@@ -184,9 +187,9 @@ theorem cyclotomic_character_values
 
 end TauCetiRoadmap.BraidedFusionAndModularData.CategoricalCharacters
 
-/-! ## General-field acceptance interfaces for README §3.3
+/-! ## General-field acceptance interfaces for README §§3.3 and 4.1
 
-All eight `sorry` declarations below are unproved acceptance targets.
+All nine `sorry` declarations below are unproved acceptance targets.
 They use the same categorical simple representatives, spherical trace,
 duality permutation and inverse twist. The block over k specializes to
 the mathematical statements of the block over ℂ, without transporting
@@ -301,6 +304,16 @@ theorem projective_action [DecidableEq (SimpleClasses C)]
       (∀ g : GL (SimpleClasses C) k,
         (g : Matrix (SimpleClasses C) (SimpleClasses C) k) = tMatrix k C →
         ρ ModularGroup.T = Matrix.ProjGenLinGroup.mk g) := by
+  sorry
+
+/-- README §4.1 over a general field; EGNO Theorem 8.18.1 and Corollary 8.18.2(i).
+Over an algebraically closed field of characteristic zero one positive integer exponent
+kills the twist of every simple class at once, so every simple twist is a root of unity.
+No nondegeneracy, modularity, positivity or unitarity hypothesis is added, and the
+complex statement `TauCetiRoadmap.BraidedFusionAndModularData.twist_pow_eq_one` is its
+specialization at `k = ℂ`. -/
+theorem twist_pow_eq_one :
+    ∃ N : ℕ, 0 < N ∧ ∀ i : SimpleClasses C, tMatrix k C i i ^ N = 1 := by
   sorry
 
 end TauCetiRoadmap.BraidedFusionAndModularData.GeneralField
