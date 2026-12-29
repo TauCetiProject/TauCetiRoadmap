@@ -3,8 +3,7 @@ module
 public import Mathlib
 
 /-!
-# Fractional parts of rational powers, Mahler's 3/2 problem, and the p-adic Mahler method:
-target signatures
+# Fractional parts of rational powers and Mahler's 3/2 problem: target signatures
 
 The roadmap is `README.md` in this folder; this file is not the roadmap. It states the roadmap's
 principal definitions and headline theorems against the pinned Mathlib, each with `sorry`. Every
@@ -18,7 +17,7 @@ namespace TauCetiRoadmap.FractionalPartsOfRationalPowers
 
 open Filter Cardinal MeasureTheory
 
-/-! ## Layer 0: rational-base integer orbits, two-sided expansions, and base-`p/q` numeration -/
+/-! ## Layer 0: rational-base integer orbits, `q`-adic determinism, and base-`p/q` numeration -/
 
 /-- The ceiling integer orbit `G(n + 1) = ⌈p G(n) / q⌉` for coprime `p > q ≥ 2` (README 0.1). -/
 def ratOrbit (p q : ℕ) (a : ℤ) : ℕ → ℤ
@@ -86,7 +85,7 @@ theorem ratBaseVal_ratBaseDigits {p q : ℕ} (hq : 1 ≤ q) (hpq : q < p) (hcop 
         ratBaseVal p q ds = (N : ℚ) → ds = ratBaseDigits p q hpq N) :=
   sorry
 
-/-! ## Layer 1: Flatto–Lagarias–Pollington, Dubickas, Vijayaraghavan, and longer windows -/
+/-! ## Layer 1: Flatto–Lagarias–Pollington, Dubickas, and Vijayaraghavan -/
 
 /-- **Dubickas closed-window exclusion (2009)** for coprime `2 ≤ q < p < q ^ 2` (README 1.1). -/
 theorem exists_pow_not_mem_closed_window {p q : ℕ} (hq : 2 ≤ q) (hpq : q < p) (hpq2 : p < q ^ 2)
@@ -115,22 +114,7 @@ theorem vijayaraghavan_infinite_clusterPoints {p q : ℕ} (hq : 2 ≤ q) (hpq : 
     (clusterPoints p q ξ).Infinite :=
   sorry
 
-/-- The shifted piecewise-linear `3 / 2`-map on a window starting at `s` (README 1.3). -/
-noncomputable def Ts (s r : ℝ) : ℝ :=
-  (3 * r - if r < (2 * s + 1) / 3 then 0 else 1) / 2
-
-/-- Strict orbit-exit criterion for excluding windows longer than `1 / 3` (README 1.3). -/
-theorem window_of_orbit (s δ : ℝ) (hs0 : 0 ≤ s) (hδ : 0 < δ) (ht : 1 / 3 + δ < 1 / 2)
-    (hst : s + 3 * (1 / 3 + δ) ≤ 2) (N : ℕ)
-    (hN : s + (1 / 3 + δ) ≤ (Ts s)^[N] s)
-    (hdig : ∀ k < N, (Ts s)^[k] s < (2 * s + 1) / 3 →
-      (Ts s)^[k] s + (3 / 2 : ℝ) ^ k * δ ≤ (2 * s + 1) / 3)
-    {ξ : ℝ} (hξ : 0 < ξ) :
-    ∃ n : ℕ, ∀ k : ℤ,
-      ¬ (s ≤ ξ * (3 / 2 : ℝ) ^ n - k ∧ ξ * (3 / 2 : ℝ) ^ n - k < s + (1 / 3 + δ)) :=
-  sorry
-
-/-! ## Layer 2: Koksma's metric theorem, Pollington's theorem, and the valuation obstruction -/
+/-! ## Layer 2: Koksma's metric theorem and Pollington's exceptional continuum -/
 
 /-- Uniform distribution modulo `1` via Weyl's exponential-sum criterion (README 2.1). -/
 def IsUniformlyDistributedModOne (u : ℕ → ℝ) : Prop :=
@@ -157,26 +141,6 @@ theorem card_gapAvoiding_eq_continuum_general {p q : ℕ} (hq : 2 ≤ q) (hpq : 
         ¬ (s < ξ * ((p : ℝ) / q) ^ n - k ∧ ξ * ((p : ℝ) / q) ^ n - k < s + ε)} = 𝔠 :=
   sorry
 
-/-- Explicit 20%-gap avoiding real orbit `{ξ (3 / 2)^n} ≤ 4 / 5` (README 2.1). -/
-theorem exists_orbit_le_four_fifths :
-    ∃ ξ : ℝ, 0 < ξ ∧ ∀ n : ℕ, Int.fract (ξ * (3 / 2 : ℝ) ^ n) ≤ 4 / 5 :=
-  sorry
-
-/-- Collatz-type low-valuation predicate: every orbit of `g ↦ ⌈3g/2⌉` contains an odd term `O` with
-`2^(K + 1) ∤ 3O + 1` (README 2.2). -/
-def HitsLowValuation (K : ℕ) : Prop :=
-  ∀ a : ℤ, 1 ≤ a → ∃ n : ℕ,
-    ratOrbit 3 2 a n % 2 = 1 ∧ ¬ ((2 : ℤ) ^ (K + 1) ∣ 3 * ratOrbit 3 2 a n + 1)
-
-/-- Exact equivalence between uniformly improving `1 / 3` at `s = 0` and `∃ K, HitsLowValuation K`
-(README 2.2). -/
-theorem improvement_at_zero_iff :
-    (∃ δ : ℝ, 0 < δ ∧ ∀ ξ : ℝ, 0 < ξ →
-      ∃ n : ℕ, ∀ k : ℤ,
-        ¬ (0 ≤ ξ * (3 / 2 : ℝ) ^ n - k ∧ ξ * (3 / 2 : ℝ) ^ n - k < 1 / 3 + δ)) ↔
-      ∃ K : ℕ, HitsLowValuation K :=
-  sorry
-
 /-! ## Layer 3: generalized Mahler `Z`-sets and `3 / 2` Z-number theory -/
 
 /-- Generalized Mahler `Z`-set for base `p / q` and upper bound `s` (README 3.1). -/
@@ -189,7 +153,7 @@ theorem countable_zSet {p q : ℕ} (hq : 2 ≤ q) (hpq : q < p) (hcop : Nat.Copr
     (ZSet p q s).Countable :=
   sorry
 
-/-- Unconditional infinitude of `ZSet p q s` above the sharp threshold `q − 1 ≤ s (p − q)`
+/-- Unconditional infinitude of `ZSet p q s` above Tijdeman's threshold `q − 1 ≤ s (p − q)`
 (in particular `p ≥ 3 q − 2` at `s = 1 / 2`) (README 3.1). -/
 theorem infinite_zSet_of_threshold {p q : ℕ} (hq : 2 ≤ q) (hpq : q < p) (hcop : Nat.Coprime p q)
     {s : ℝ} (hthresh : ((q : ℝ) - 1) ≤ s * ((p : ℝ) - q)) :
@@ -222,57 +186,6 @@ theorem card_zNumber_floors_le (m t : ℕ) :
 /-- Closed-window equivalence of Mahler's conjecture (README 3.2). -/
 theorem mahlerConjecture_iff_closed :
     MahlerConjecture ↔ ∀ y : ℝ, 0 < y → ¬ ZCondClosed y :=
-  sorry
-
-/-- Sharp odd-density bound on Z-number integer parts (README 3.2). -/
-theorem IsZNumber.three_mul_sum_parity_le {x : ℝ} (hx : IsZNumber x) (N : ℕ) :
-    3 * (∑ n ∈ Finset.range N, ⌊x * (3 / 2 : ℝ) ^ n⌋ % 2) ≤ (N : ℤ) + 3 :=
-  sorry
-
-/-- Mahler's conjecture implies `HitsLowValuation K` for every `K ≥ 2` (README 3.2). -/
-theorem hitsLowValuation_of_mahler (hM : MahlerConjecture) {K : ℕ} (hK : 2 ≤ K) :
-    HitsLowValuation K :=
-  sorry
-
-/-- Explicit 3-cycle of `Ts 0` strictly inside `[0, 1 / 2)` (refuting Strauch 2021 Thm. 9)
-(README 3.2). -/
-theorem cycle_9_19 :
-    Ts 0 (9 / 19) = 4 / 19 ∧ Ts 0 (4 / 19) = 6 / 19 ∧ Ts 0 (6 / 19) = 9 / 19 ∧
-      (0 : ℝ) ≤ 4 / 19 ∧ (9 / 19 : ℝ) < 1 / 2 :=
-  sorry
-
-/-! ## Layer 4: the general `ℓ`-adic Mahler method -/
-
-/-- Evaluation of an integer-coefficient power series in `ℚ_[ℓ]` (README 4.1). -/
-noncomputable def evalSeries (ℓ : ℕ) [Fact ℓ.Prime] (ε : ℕ → ℤ) (z : ℚ_[ℓ]) : ℚ_[ℓ] :=
-  ∑' n : ℕ, (ε n : ℚ_[ℓ]) * z ^ n
-
-/-- **General `ℓ`-adic Mahler irrationality theorem**: for any prime `ℓ` and any nonzero rational
-`w` with `‖(w : ℚ_[ℓ])‖ < 1`, an aperiodic bounded integer sequence satisfying a first-order
-Mahler functional equation has irrational `ℓ`-adic value at `w` (README 4.1). -/
-theorem irrational_of_mahler_eq_padic (ℓ : ℕ) [Fact ℓ.Prime] {w : ℚ} (hw0 : w ≠ 0)
-    (hw : ‖(w : ℚ_[ℓ])‖ < 1) (ε : ℕ → ℤ) (hbd : ∃ B : ℤ, ∀ n, |ε n| ≤ B)
-    (hnp : ¬ ∃ m T : ℕ, 0 < T ∧ ∀ n ≥ m, ε (n + T) = ε n)
-    (M : ℕ) (hM : 2 ≤ M) (c : ℤ) (hc : c ≠ 0) (p_poly : ℕ → ℤ) (d : ℕ)
-    (hp : ∀ n, d < n → p_poly n = 0)
-    (hfe : ∀ n, ε n = p_poly n + if M ∣ n then c * ε (n / M) else 0)
-    (r : ℚ) :
-    evalSeries ℓ ε (w : ℚ_[ℓ]) ≠ (r : ℚ_[ℓ]) :=
-  sorry
-
-/-- For every coprime `p > q ≥ 2`, no positive integer `p / q`-orbit has a digit word of
-first-order Mahler type (README 4.2). -/
-theorem ratDigit_ne_of_mahler_eq {p q : ℕ} (hq : 2 ≤ q) (hpq : q < p) (hcop : Nat.Coprime p q)
-    (M : ℕ) (hM : 2 ≤ M) (c : ℤ) (hc : c ≠ 0) (p_poly : ℕ → ℤ) (d : ℕ)
-    (hp : ∀ n, d < n → p_poly n = 0) {a : ℤ} (ha : 1 ≤ a) :
-    ¬ ∀ n, ratDigit p q a n = p_poly n + if M ∣ n then c * ratDigit p q a (n / M) else 0 :=
-  sorry
-
-/-- No Z-number has a parity word of first-order Mahler type (README 4.2). -/
-theorem IsZNumber.parity_ne_of_mahler_eq {x : ℝ} (hx : IsZNumber x) (M : ℕ) (hM : 2 ≤ M)
-    (c : ℤ) (hc : c ≠ 0) (p_poly : ℕ → ℤ) (d : ℕ) (hp : ∀ n, d < n → p_poly n = 0) :
-    ¬ ∀ n, ⌊x * (3 / 2 : ℝ) ^ n⌋ % 2 =
-      p_poly n + if M ∣ n then c * (⌊x * (3 / 2 : ℝ) ^ (n / M)⌋ % 2) else 0 :=
   sorry
 
 end TauCetiRoadmap.FractionalPartsOfRationalPowers
