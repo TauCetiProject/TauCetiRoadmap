@@ -655,7 +655,8 @@ For a smooth projective `X`, `[X] ∈ Ω_{dim X}(k)` is the class of `X → Spec
   `deg(f)` supported on that fibre. A component of `Z ×_X X'` with this property need not exist:
   for the blow-up `X'` of `ℙ²` at a point `p` and `Z = p`, the fibre product is a line.
 
-*Needs:* §§1.1, 2.1, 2.4; ResolutionOfSingularitiesCharacteristicZero §7.5.
+*Needs:* §§1.1, 2.1, 2.4; ResolutionOfSingularitiesCharacteristicZero §7.5;
+SchemeAndStackFoundations §§5.2 and 5.6.
 
 **Checks.**
 
@@ -843,6 +844,7 @@ fails; it holds for `X₁ × X₂ → X₁ → Spec k` when the conic `X₂` has
 
 Layers 1 and 2; Tau Ceti's Hurewicz homomorphism, indecomposables and Honda law of the Lazard
 ring and its Chow degree map; BordismFormalGroups §§3.1, 3.2, 5.3; SchemeAndStackFoundations
+§§5.2 and 5.6 for the item of §3.1 on degrees prime to `ℓ`; SchemeAndStackFoundations
 §§4.13, 5.4, 5.6, 5.7, 5.8 for the items of §3.2 that hold over every field.
 
 ## Layer 4: Complex realization and group actions
