@@ -236,22 +236,34 @@ of a smooth group over `k` is constant on the connected `G`, equal to `dim_k Lie
 
 (g) *Tangent modules.* For `G` over `S`, a ring `R` and an `R`-point `s` of `S`, let `s_ε` be `s` composed
 with `Spec R[ε] → Spec R`, `R[ε]` the dual numbers (Mathlib `DualNumber`). The *tangent module*
-`Tan(G, s)` is the kernel of the reduction `G(s_ε) → G(s)`. By SchemeAndStackFoundations §3.15 it is a
-group under the group law of `G`, and an `R`-module, `a ∈ R` acting through `ε ↦ aε`, identified with
-`Hom_R(s^*ω_G, R)`; a ring map `R → R′` induces a semilinear map and a homomorphism `f` an `R`-linear
-map, functorially, and a Cartesian arrow induces an `R`-linear isomorphism, these being the naturality
-in `R` and in `G` and the compatibility with base change stated there. Prove: `Tan(f)` is additive in
-the homomorphism `f` between commutative groups, `Tan(f + f′) = Tan(f) + Tan(f′)`; two elements are
-equal as soon as their images over every localisation of `R` at a prime are; `Tan(G, s)` is, `R`-linearly,
-the tangent space of FunctorOfPoints §5.1 of the functor of points of `G ×_S Spec R` at its zero point
-(Tau Ceti `TauCeti.FunctorOfPoints.tangentSpace`), and for `R` a field it is the Lie algebra of
-DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1; for `R` local this is the comparison with the formal
-library's tangent module at the origin. Route: additivity in `f` holds because on `Tan(H, s)` the group
-law of `H` is the addition (SchemeAndStackFoundations §3.15), and `(f + f′)(v)` is the sum of `f(v)` and
-`f′(v)` in that law; the comparison with FunctorOfPoints §5.1 holds because both are the elements of
-`G(s_ε)` over the zero point, the addition of FunctorOfPoints §5.1 being computed through
-`R[ε₁, ε₂] → R[ε]` exactly as the group law is in SchemeAndStackFoundations §3.15; locality is that of
-the module `Hom_R(s^*ω_G, R)`.
+`Tan(G, s)` is the kernel of the reduction `G(s_ε) → G(s)`. By JetSchemesAndArcSpaces §5.2 at order `0`,
+applied to the kernel of `J_1 G → G`, whose points over `s` are the points of `G` over `s_ε` with the group
+law of `G` (JetSchemesAndArcSpaces §5.1), it is a commutative group under the group law of `G`, isomorphic
+to `Hom_R(s^*ω_G, R)`, `ω_G = e^*Ω_(G/S)`, a point corresponding to the derivation at `e ∘ s` with values
+in `εR` that it defines; it is an `R`-module, `a ∈ R` acting through `ε ↦ aε`, which multiplies that
+derivation by `a`. Prove: a homomorphism `f` induces an `R`-linear map `Tan(f)`, with
+`Tan(f′ ∘ f) = Tan(f′) ∘ Tan(f)`; a ring map `R → R′` induces an `R`-semilinear map from `Tan(G, s)` to the
+tangent module at the composite `R′`-point, compatibly with composites of ring maps; a Cartesian arrow
+`G′ → G` along `u : T → S` induces, for every `R`-point `t` of `T`, an `R`-linear isomorphism
+`Tan(G′, t) → Tan(G, u ∘ t)`; `Tan(f)` is additive in the homomorphism `f` between commutative groups,
+`Tan(f + f′) = Tan(f) + Tan(f′)`; two elements are equal as soon as their images over every localisation
+of `R` at a prime are; `Tan(G, s)` is, `R`-linearly, the tangent space of FunctorOfPoints §5.1 of the
+functor of points of `G ×_S Spec R` at its zero point (Tau Ceti `TauCeti.FunctorOfPoints.tangentSpace`),
+and for `R` a field it is the Lie algebra of DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1; for `R`
+local this is the comparison with the formal library's tangent module at the origin. Route: the three maps
+are composition with `f`, precomposition with `Spec R′[ε] → Spec R[ε]` and the bijection of points that
+`G′ ≅ G ×_S T` gives; each is a homomorphism of groups that commutes with the reductions and with the maps
+`ε ↦ aε` (for `R → R′`, `a` going to its image in `R′`), so it is linear, semilinear or a linear
+isomorphism, functorially because composition is (on the tangent spaces of FunctorOfPoints §5.1 the first
+two are Tau Ceti `TauCeti.FunctorOfPoints.tangentMapLinear` and
+`TauCeti.FunctorOfPoints.tangentSpace.baseChangeSemilinearMap`); additivity in `f` holds because on
+`Tan(H, s)` the group law of `H` is the addition, and `(f + f′)(v)` is the sum of `f(v)` and `f′(v)` in
+that law; the comparison with FunctorOfPoints §5.1 holds because both are the elements of `G(s_ε)` over
+the zero point, with the same action `ε ↦ aε`, and the addition there, computed through
+`R[ε₁, ε₂] → R[ε]`, is the group law: for `v`, `w` in the kernel, the product of their images under
+`ε ↦ ε₁` and `ε ↦ ε₂` reduces to `v` modulo `ε₂` and to `w` modulo `ε₁`, so it is the point that the
+infinitesimal linearity of FunctorOfPoints §5.1 attaches to `(v, w)`, and its image under `ε₁, ε₂ ↦ ε` is
+`v·w`; locality is that of the module `Hom_R(s^*ω_G, R)`.
 
 Status. T1 for the definitions, and for (a2) through JacobianChallenge §E.2; (a2) and (c)–(g) are proved
 in the collection's Lean development with no class argument, except the last clause of (e), the
@@ -261,13 +273,14 @@ not in the formal library.
 
 *Needs:* DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.1 and 1.2; DivisorClassesOnSurfacesOverFiniteFields
 §§10.1 and 10.4; AbelianSchemesAndArithmeticModuli §§A0.1, A0.3, A1.2, A2.2 and A2.10;
-JacobianChallenge §§E.2 and E.4; FunctorOfPoints §§4.4 and 5.1; SchemeAndStackFoundations §3.15; Tau Ceti
+JacobianChallenge §§E.2 and E.4; FunctorOfPoints §§4.4 and 5.1; JetSchemesAndArcSpaces §§5.1 and 5.2; Tau Ceti
 `TauCeti.AlgebraicGeometry.AbelianScheme`, `TauCeti.AlgebraicGeometry.AbelianVariety`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.ofGeometricallyIntegral`,
 `TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj`, `TauCeti.AlgebraicGeometry.AbelianVariety.smooth`,
 `TauCeti.AlgebraicGeometry.LineBundleClass`, `TauCeti.AlgebraicGeometry.LineBundleClass.pullback`,
 `TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral_of_section`,
-`TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_eq_dim`, `TauCeti.FunctorOfPoints.tangentSpace`;
+`TauCeti.AlgebraicGeometry.AbelianVariety.finrank_tangentSpace_eq_dim`, `TauCeti.FunctorOfPoints.tangentSpace`,
+`TauCeti.FunctorOfPoints.tangentMapLinear`, `TauCeti.FunctorOfPoints.tangentSpace.baseChangeSemilinearMap`;
 Mathlib `CategoryTheory.Over`, `CategoryTheory.GrpObj`, `CategoryTheory.IsCommMonObj`,
 `CategoryTheory.IsMonHom`, `CategoryTheory.Over.mapPullbackAdj`,
 `AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`, `DualNumber`.
@@ -343,7 +356,7 @@ non-smooth proper group `E × α_p` against the bound of §1.2 (a).
 
 §1.1 uses DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.1 and 1.2, DivisorClassesOnSurfacesOverFiniteFields
 §§10.1 and 10.4, AbelianSchemesAndArithmeticModuli §§A0.1, A0.3, A1.2, A2.2 and A2.10,
-JacobianChallenge §§E.2 and E.4, FunctorOfPoints §§4.4 and 5.1, and SchemeAndStackFoundations §3.15. §1.2 uses
+JacobianChallenge §§E.2 and E.4, FunctorOfPoints §§4.4 and 5.1, and JetSchemesAndArcSpaces §§5.1 and 5.2. §1.2 uses
 §1.1,
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.2, 2.3 and 2.4 and AbelianSchemesAndArithmeticModuli
 §§A2.1 and A2.2.
@@ -887,9 +900,9 @@ Later roadmaps of the same family use the sections above:
   instance arguments, for universal vector extensions and the lifting of an abelian scheme with its dual to
   weakly complete rings;
 - NeronModelsAndHeights and its second part: §§1.1 (a) and (g) and 2.4;
-- TransferToTheTorus: §§1.1 (a) and (g), 2.4 and 3.7, with SchemeAndStackFoundations §3.15;
+- TransferToTheTorus: §§1.1 (a) and (g), 2.4 and 3.7, with FunctorOfPoints §5.1;
 - CrystalsAndSyntomicWindows and its parts: §§1.1 (a), (b), (f) and (g), 2.3, 2.4, 3.5 (a) and (c), 3.6 (a) and
-  (c), and SchemeAndStackFoundations §3.15;
+  (c), with FunctorOfPoints §5.1 and JetSchemesAndArcSpaces §5.2;
 - AbelianDualityOnTori and its second part: §§1.1 (b), 2.3, 2.4, 3.5 (b) and (c), and 3.6 (a)–(e);
 - FunctionFieldLeadingTerms and its parts: §§1.1, 2.4 and 3.6, and
   GroupSchemesOverABase §5.6; its fourth part states the formal library's comparisons of §1.1 (a) and §2.4
@@ -952,9 +965,11 @@ NumberTheory.
   AbelianVarieties/VerschDegree.lean given (Rig), the class of §2.4 and (b), through adjoint degrees and the rank
   of relative Frobenius.
 - §3.6: frames, gaps, the biextension structure and gauges in
-  NumberTheory/Transcendence/PeriodRelations/PadicHeights/Frame.lean, gluing in PadicHeights/Gluing.lean, row
-  extensions in PadicHeights/IntegralFrame.lean; bends in Biextensions/Bend.lean, classes in Biextensions/Pic.lean,
-  the construction of biextensions from classes in Biextensions/Construct.lean, operations on rows in
+  NumberTheory/Transcendence/PeriodRelations/PadicHeights/Frame.lean, gluing in
+  NumberTheory/Transcendence/PeriodRelations/PadicHeights/Gluing.lean, row extensions in
+  NumberTheory/Transcendence/PeriodRelations/PadicHeights/IntegralFrame.lean; bends in Biextensions/Bend.lean,
+  classes in Biextensions/Pic.lean, the construction of biextensions from classes in Biextensions/Construct.lean,
+  operations on rows in
   Biextensions/Skein.lean and SkeinFrame.lean; (e) is the class ExtensionCriteria of
   AbelianVarieties/ExtensionSpec.lean, instance in AbelianVarieties/Extension.lean given (Rig) and the class of
   §2.4, through AbelianVarieties/BendWeil.lean and BendDivide.lean. The library's route for (e): a bend of `B` to
@@ -988,8 +1003,9 @@ own objects, and this roadmap states them for Tau Ceti's.
 ## Scope and ownership
 
 This roadmap owns the notions of §1.1 over a general base (pairings, biadditivity, dual pairs, rows, same rows
-and faithfulness, adjoint pairs, the tangent modules of groups over a base as used here, with their additivity
-in the homomorphism, their locality and their comparisons with FunctorOfPoints §5.1 and the Lie algebra of
+and faithfulness, adjoint pairs, the tangent modules of groups over a base as used here, with their functoriality
+in the group and the ring, their invariance along Cartesian arrows, their additivity in the homomorphism, their
+locality and their comparisons with FunctorOfPoints §5.1 and the Lie algebra of
 DivisorClassesOnSurfacesOverFiniteFieldsPartII §1.1) with the comparison of the formal library's abelian
 schemes with those of AbelianSchemesAndArithmeticModuli §A0.1; the equality `h¹(A, O_A) = dim A` in the two
 inequalities of §1.2; of the isogeny statements of §2.3, the image theorem with a target that is any
@@ -1019,9 +1035,7 @@ It leaves to named roadmaps:
   `Hom(A[n], 𝔾_m) ≅ A^∨[n]` and the splittings of extensions by `𝔾_m`: AbelianSchemesAndArithmeticModuli
   §A7.10; iterated Frobenius and Verschiebung of flat finitely presented commutative group schemes:
   ShimuraCompactifications §6.19; étaleness of multiplication by an invertible integer on a smooth commutative
-  group scheme over any base: GroupSchemesOverABase §5.6; the tangent module of a group scheme over a base, its
-  module structure, functoriality, base change and identification with `Hom_R(s^*ω_G, R)`:
-  SchemeAndStackFoundations §3.15;
+  group scheme over any base: GroupSchemesOverABase §5.6;
 - the representing predicate with its consequences, representability of the Picard variety of a smooth
   projective pointed variety, its tangent space and the splitting of finite homomorphisms of proper groups:
   DivisorClassesOnSurfacesOverFiniteFieldsPartII §§1.1, 1.2, 2.3, 2.4 and 3.6; projectivity, the duality predicate
@@ -1029,8 +1043,10 @@ It leaves to named roadmaps:
   DivisorClassesOnSurfacesOverFiniteFields §§10.1, 10.4, 10.6 and 10.7, the last two named in the section on
   provenance only; the implication from (R) to (R₀): ResolutionInPositiveCharacteristic §8.1, named in the section
   on provenance only;
-- tangent spaces of functors of points through dual numbers: FunctorOfPoints §5.1; invariant differentials,
-  torsors and the infinitesimal lifting criterion: SchemeAndStackFoundations §§1.15, 3.8 and 4.1; quotients and
+- tangent spaces of functors of points through dual numbers: FunctorOfPoints §5.1; the kernel of `J_1 G → G` for a
+  group scheme `G` over a base, commutative and the vector group of `ω_G`: JetSchemesAndArcSpaces §5.2;
+  invariant differentials, torsors and the infinitesimal lifting criterion: SchemeAndStackFoundations §§1.15, 3.8
+  and 4.1; quotients and
   the flat factorisation of homomorphisms over a field: GroupSchemesOverABase §4.9 and ModularCurves §0.10;
   finite locally free groups killed by their rank: ModularCurves §0.2;
 - Frobenius and Verschiebung of flat finitely presented commutative group schemes at level `p`:
@@ -1042,8 +1058,9 @@ It leaves to named roadmaps:
 - the exterior structure of the cohomology of an abelian scheme: AbelianSchemesAndArithmeticModuli §A4.4; coherent
   Künneth: EllipticSurfacesAndUniruledness §0.4, named in the section on provenance and in two Checks of
   §1.2;
-- the clauses carried above as citations: §1.1 (a2) to Tau Ceti and JacobianChallenge §E.2; the module
-  structure, functoriality and base change of tangent modules in §1.1 (g) to SchemeAndStackFoundations §3.15;
+- the clauses carried above as citations: §1.1 (a2) to Tau Ceti and JacobianChallenge §E.2; the group
+  structure of tangent modules in §1.1 (g) and their identification with `Hom_R(s^*ω_G, R)` to
+  JetSchemesAndArcSpaces §5.2;
   (residue degree) and, for abelian varieties, (degree of a composite) of §2.3 to AbelianSchemesAndArithmeticModuli
   §A6.1; (étale multiplication) of §2.3 to GroupSchemesOverABase §5.6; (split) of §2.4 to
   DivisorClassesOnSurfacesOverFiniteFieldsPartII §3.6 (b); (multiplication) of §2.4 to
@@ -1158,9 +1175,13 @@ section asserts an identification of the formal library's objects with Tau Ceti'
   for `n` invertible, the elliptic cases of ShimuraCompactifications §6.19 and GroupSchemesOverABase §5.6.
 - `TauCeti.tangentKer` and `TauCeti.derivationLinearEquivTangentKer` (Algebra/AlgebraicGroup/Tangent/Basic.lean): for a
   commutative Hopf algebra over a ring and an algebra `B`, the kernel of reduction on `B[ε]`-points is `B`-linearly the
-  module of derivations at the identity, the affine case of SchemeAndStackFoundations §3.15;
+  module of derivations at the identity, the affine case of the identification of §1.1 (g) with `Hom_R(s^*ω_G, R)`;
   `TauCeti.FunctorOfPoints.tangentSpace` (FunctorOfPoints/Infinitesimal/TangentSpace.lean): the tangent space of a
-  functor through dual numbers (§1.1 (g)).
+  functor through dual numbers; `TauCeti.FunctorOfPoints.tangentMapLinear`
+  (FunctorOfPoints/Infinitesimal/InfinitesimallyLinear.lean) and
+  `TauCeti.FunctorOfPoints.tangentSpace.baseChangeSemilinearMap` (FunctorOfPoints/Infinitesimal/BaseChange.lean): for
+  infinitesimally linear functors, the differential of a natural transformation is linear and the map of tangent
+  spaces along an algebra map is semilinear (§1.1 (g)).
 - `AlgebraicGeometry.Scheme.Modules.frameTorsor` (LineBundle/FrameTorsor.lean): the `𝔾_m`-torsor of frames of an
   invertible sheaf, with units acting through inverses (§3.6, Checks).
 
@@ -1215,12 +1236,9 @@ AbelianSchemesAndArithmeticModuli §A0.3 (1).
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 §1.15 (torsors), §3.8 (`invariant_differentials`: `Ω¹_(G/S) ≅ π^*e^*Ω¹_(G/S)` for a group scheme), §4.1
-(`smooth_lifting_torsor`, `etale_iff_formallyEtale`), named in the section on scope; and §3.15 (the tangent module of a
-group scheme over a base: the kernel of reduction on dual-number points over an `R`-point, a group under the group law
-and an `R`-module identified with `Hom_R(s^*ω_G, R)`, natural in the group and the ring, compatible with base change,
-and for a smooth group the sections of the pullback of `Lie(G)`), for §1.1 (g); §0.29 (scheme Frobenius, the relative
-Frobenius a universal homeomorphism), for §3.5; the section of Layer 0 on Frobenius on line bundles, thickenings and
-fibres ((a): for a scheme `X` of characteristic `p` and the `e`-fold absolute Frobenius
+(`smooth_lifting_torsor`, `etale_iff_formallyEtale`), named in the section on scope; §0.29 (scheme Frobenius, the
+relative Frobenius a universal homeomorphism), for §3.5; the section of Layer 0 on Frobenius on line bundles,
+thickenings and fibres ((a): for a scheme `X` of characteristic `p` and the `e`-fold absolute Frobenius
 `F_X^e` of §0.29, a canonical isomorphism `(F_X^e)^*L ≅ L^(⊗p^e)` for every line bundle `L`), for §3.5 (b′).
 
 ### From TauCetiRoadmap.GroupSchemesOverABase
@@ -1239,7 +1257,14 @@ field of §5.6, for the route of §2.3 (étale multiplication).
 ### From TauCetiRoadmap.FunctorOfPoints
 
 §4.4 (the functor of points of a scheme is locally representable) and §5.1 (tangent spaces of functors through dual
-numbers, their module structure, and the comparison with differentials), for §1.1 (g).
+numbers, their module structure through infinitesimal linearity, and the comparison with differentials), for §1.1 (g).
+
+### From TauCetiRoadmap.JetSchemesAndArcSpaces
+
+§5.1 (jet group schemes: `J_m G` is a group object with `(J_m G)(T) ≅ G(T_m)` as groups, the projection to `G` a
+homomorphism) and §5.2 (kernels of truncation: at order `0`, for every group scheme `G` over a base, the kernel of
+`J_1 G → G` is commutative and isomorphic to the vector group of `ω_G = e^*Ω_(G/S)`, with points
+`Hom(e^*Ω_G ⊗ O_T, u·O_T)`), for §1.1 (g).
 
 ### From TauCetiRoadmap.ShimuraCompactifications
 
