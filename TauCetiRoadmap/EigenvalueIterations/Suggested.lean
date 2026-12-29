@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Analysis.InnerProductSpace.Projection.Gap
+import TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic
 
 /-!
 # Eigenvalue iterations: target signatures
