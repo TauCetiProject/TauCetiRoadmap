@@ -34,6 +34,7 @@ body:
         - AdicSpacesPartV
         - AdjointFunctorsAndLocalizations
         - AdmissiblePairsAndPadicHodgeStructures
+        - AdvancedTauberianTheory
         - AffineHeckePolynomialRepresentations
         - AffineLieAlgebras
         - AffineMorseLefschetz
@@ -124,6 +125,7 @@ body:
         - BanachAlgebras
         - BanachSpaceTheory
         - BanachValuedMartingales
+        - BastianiCalculus
         - BayesianInverseProblemsAndGaussianPriors
         - BeilinsonFlach
         - BellPolynomialsAndRiordanArrays
@@ -179,6 +181,7 @@ body:
         - CharacteristicPolynomialsAndStarComplements
         - CharacterizationsOfTheNormalLaw
         - ChebyshevSeriesAndRationalApproximation
+        - ChernSimonsMatrixModels
         - ChernoffBoundsForBoundedSums
         - ChevalleyGroups
         - ChromaticHomotopyTheory
@@ -204,6 +207,7 @@ body:
         - ColemanIntegration
         - ColemanIntegrationPartII
         - ColemanPowerSeries
+        - CombinatorialConvexPolytopes
         - CombinatorialDiscrepancy
         - CombinatorialHeegaardFloer
         - CombinatoricsOfWords
@@ -277,6 +281,7 @@ body:
         - DGAInfinity
         - DGFloer
         - DGFloerPartII
+        - DeHaanTheory
         - DeRhamCohomologyAndDuality
         - DecisionTreeComplexity
         - DecisionTreeComplexityPartII
@@ -502,6 +507,7 @@ body:
         - GeneralEllipticBoundaryProblems
         - GeneralTheoryOfProcesses
         - GeneralizedCohomology
+        - GeneralizedInversesOfMatrices
         - GenericDoublePointInterpolation
         - GenericQuantumGroupTensorCategories
         - GenusOneCurvesAndJacobians
@@ -576,6 +582,7 @@ body:
         - HarmonicMapsDictionary
         - HartreeFockTheory
         - HeatEquationOnTheLineAndWidder
+        - HeatKernelsOnCompactLieGroups
         - HeavyTrafficLimitsOfSingleServerQueues
         - HeckeStacksAndLocalShtukas
         - HeckeStacksAndLocalShtukasPartII
@@ -715,6 +722,8 @@ body:
         - LefschetzPencilsAndVanishingCyclesPartII
         - LengthSpacesAndPointedLimitsDictionary
         - LevelOneAutomorphicFormsForClassicalGroups
+        - LevyExponentialFunctionals
+        - LevyFluctuationTheory
         - LevyItoDecomposition
         - LevyProcesses
         - LiCoefficientsArithmeticFormula
@@ -1065,6 +1074,7 @@ body:
         - RandomWalksOnFiniteGroups
         - RandomizedSmoothing
         - Rank24LatticeConstructions
+        - RankGapsOnThickCrosses
         - RankOneConverse
         - RankZeroOneBSDPartII
         - RationalAnalyticPrismatization
@@ -1143,11 +1153,13 @@ body:
         - SecondKindIntegralEquations
         - SecondOrderArithmetic
         - SecondOrderRandomFields
+        - SecondOrderRegularVariation
         - SeibergWittenTheory
         - SelfSimilarFragmentations
         - SelmerIwasawaCohomology
         - SelmerIwasawaCohomologyPartII
         - SemiRiemannianFoundations
+        - SemiclassicalAnalysis
         - SemilinearWaveEquations
         - SemimartingaleIntegration
         - SemiringSchemes
