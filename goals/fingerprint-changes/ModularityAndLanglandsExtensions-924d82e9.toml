@@ -1,15 +1,15 @@
 [[section]]
 key = "ModularityAndLanglandsExtensions.1.2"
 from_fp = "5ce71205af58"
-to_fp = "634ccd7ff461"
+to_fp = "8aab40910f94"
 fp_rule = 1
 kind = "editorial"
-note = "a citation moved to the supplier section that holds the anemic presentation and eigensystems"
+note = "citations only: the eigensystem citation and Needs entry move from §5.8 to §5.8a, which holds the anemic presentation and eigensystems, and the GL2 R16.4.4/R17.5.5 links and Needs entry name those sections by heading; nothing to prove changes"
 
 [[section]]
 key = "ModularityAndLanglandsExtensions.5.7"
 from_fp = "d46cbb5ae184"
-to_fp = "82b601d332df"
+to_fp = "a804d9bd108f"
 fp_rule = 1
 kind = "editorial"
 note = "a citation moved to the supplier sections that hold equivalences, stability and Ind-completion"
@@ -17,7 +17,7 @@ note = "a citation moved to the supplier sections that hold equivalences, stabil
 [[section]]
 key = "ModularityAndLanglandsExtensions.5.8"
 from_fp = "703170c47f02"
-to_fp = "f2cb1acebf1b"
+to_fp = "9d06d01561d9"
 fp_rule = 1
 kind = "editorial"
-note = "a citation moved to the supplier sections that hold stability and Ind-completion"
+note = "Needs line only: EnhancedDerivedSheaves E5 narrowed to §§E0.4 and E5:presentability.1, SchemeAndStackFoundations given §1.21 and SR spelled out; same suppliers, same statement"
