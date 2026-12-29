@@ -950,20 +950,20 @@ theorem jointlyExchangeable_sampleArray {k : ℕ} {W : I × (ProperFace k → I)
       (fun a : ProperFace k => v a.1) ∘ ProperFace.perm π from rfl, h]
   exact jointlyExchangeable_setArray hGm hGs
 
-/-- **Hypergraphon mixtures** (Austin, Theorem 4.1, p. 126, in threshold form). For `1 ≤ k`, every
+/-- **Hypergraphon mixtures** (Austin, Theorem 4.1, p. 126, in threshold form). Every
 exchangeable law on `k`-uniform hypergraphs is the mixture, over a uniform global parameter `t`,
 of the samples of symmetric hypergraphons `W (t, ·)`. -/
-theorem exists_hypergraphon_mixture {k : ℕ} (hk : 1 ≤ k) {ρ : Measure (KSet k → Bool)}
+theorem exists_hypergraphon_mixture {k : ℕ} {ρ : Measure (KSet k → Bool)}
     [IsProbabilityMeasure ρ] (hρ : JointlyExchangeable ρ fun e x => x e) :
     ∃ W : I × (ProperFace k → I) → I, Measurable W ∧
       (∀ t, IsSymmetricHypergraphon fun v => W (t, v)) ∧
       (subsetNoise k).map (fun u e => sampleArray W e u) = ρ := by
   sorry
 
-/-- **Exchangeable dissociated laws are samples of one hypergraphon.** For `1 ≤ k`, an
+/-- **Exchangeable dissociated laws are samples of one hypergraphon.** An
 exchangeable dissociated law on `k`-uniform hypergraphs is the sample of a single symmetric
 hypergraphon, which ignores the global uniform. -/
-theorem IsDissociated.exists_hypergraphon {k : ℕ} (hk : 1 ≤ k) {ρ : Measure (KSet k → Bool)}
+theorem IsDissociated.exists_hypergraphon {k : ℕ} {ρ : Measure (KSet k → Bool)}
     [IsProbabilityMeasure ρ] (hρ : JointlyExchangeable ρ fun e x => x e)
     (hd : IsDissociated ρ) :
     ∃ W : (ProperFace k → I) → I, Measurable W ∧ IsSymmetricHypergraphon W ∧

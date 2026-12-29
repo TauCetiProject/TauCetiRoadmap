@@ -668,7 +668,7 @@ Prove:
 
 ### 5.2 Hypergraphons
 
-Fix `1 ≤ k`. Let `ProperFace k` be the nonempty proper subsets of `Fin k`. Define:
+Let `ProperFace k` be the nonempty proper subsets of `Fin k`. Define:
 
 - a *hypergraphon* of arity `k`: a measurable map `W : (ProperFace k → I) → I`, symmetric under
   permutations of `Fin k` (`IsSymmetricHypergraphon`);
@@ -679,7 +679,7 @@ Fix `1 ≤ k`. Let `ProperFace k` be the nonempty proper subsets of `Fin k`. Def
 Prove:
 
 - the sample is exchangeable (`jointlyExchangeable_sampleArray`), and dissociated for a single
-  hypergraphon;
+  hypergraphon when `1 ≤ k`;
 - **every exchangeable law on `KSet k → Bool` is a hypergraphon mixture.** There is a measurable
   symmetric `W : I × (ProperFace k → I) → I` such that the law is the mixture over `t` uniform of
   the samples of `W (t, ·)`. This is Austin's form of the Elek–Szegedy theorem (Theorem 4.1,
@@ -703,9 +703,12 @@ uniform remains to be integrated out.
 - Exchangeability is needed in the single-hypergraphon statement. At `k = 1` the point mass at
   the array whose only edge is `{0}` is dissociated, but it is not exchangeable, so it is no
   sample.
-- The hypothesis `1 ≤ k` is needed. At `k = 0` the only potential edge is `∅`, and the constant
-  hypergraphon `1/2` samples a fair bit. Both restrictions along disjoint embeddings read that
-  same bit, so the sample is not dissociated. The representation of §3.2 still covers `k = 0`.
+- The hypothesis `1 ≤ k` is needed for samples of a single hypergraphon to be dissociated. At
+  `k = 0` the only potential edge is `∅`, and the constant hypergraphon `1/2` samples a fair bit.
+  Both restrictions along disjoint embeddings read that same bit, so the sample is not dissociated.
+  The two existence statements hold at `k = 0`, where an exchangeable law is that of one bit with
+  some probability `p`: take `W (t, _) = 1` for `t < p` and `0` otherwise, and the constant
+  `p ∈ {0, 1}` when the law is dissociated.
 
 ### 5.3 Graphs and graphon mixtures
 
