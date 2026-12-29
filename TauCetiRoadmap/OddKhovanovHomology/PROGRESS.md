@@ -1,0 +1,12 @@
+# Progress log: OddKhovanovHomology
+
+An append-only record of what landed on the OddKhovanovHomology roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"462039a4cdf5566e27470fbe9e931ea3fb261ac7","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#22939"],"roadmap":"OddKhovanovHomology","to_sha":"58c8fb57844d6e72b242340b412a83c4f991e3bb"}-->
+## OddKhovanovHomology: 2026-12-28 to 2026-12-29 (`462039a` to `58c8fb5`)
+
+The roadmap's first contribution is its coefficient ring. The [covering ring](https://taucetiproject.org/docs/TauCeti/KnotTheory/Khovanov/Odd/CoveringRing.html#TauCeti.Khovanov.CoveringRing) `ℤ_π = ℤ[π]/(π² − 1)`, over which Putyra's unified Khovanov theory is to be built, now exists with its [even](https://taucetiproject.org/docs/TauCeti/KnotTheory/Khovanov/Odd/CoveringRing.html#TauCeti.Khovanov.CoveringRing.toEven) and [odd](https://taucetiproject.org/docs/TauCeti/KnotTheory/Khovanov/Odd/CoveringRing.html#TauCeti.Khovanov.CoveringRing.toOdd) specializations `π ↦ ±1`, and with the Putyra–Shumakovitch pullback description: the [map to pairs of integers](https://taucetiproject.org/docs/TauCeti/KnotTheory/Khovanov/Odd/CoveringRing.html#TauCeti.Khovanov.CoveringRing.equivPullback) is a ring isomorphism onto the pairs congruent mod two (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/22939).
+
+Around it sit the rest of §1.1's checks. The [universal property](https://taucetiproject.org/docs/TauCeti/KnotTheory/Khovanov/Odd/CoveringRing.html#TauCeti.Khovanov.CoveringRing.liftEquiv) identifies ring maps `ℤ_π → R` with square roots of unity in `R`, which is how every later construction will reach a parameter pair `(R, p)`. The [units](https://taucetiproject.org/docs/TauCeti/KnotTheory/Khovanov/Odd/CoveringRing.html#TauCeti.Khovanov.CoveringRing.isUnit_iff) are `±1, ±π`, and the ring is free of rank two over `ℤ` on `1, π`. It is [not a domain](https://taucetiproject.org/docs/TauCeti/KnotTheory/Khovanov/Odd/CoveringRing.html#TauCeti.Khovanov.CoveringRing.not_isDomain), since `1 + π` and `1 − π` annihilate each other, and these two generate the kernels of the two specializations. Nothing yet goes beyond the ring itself: the skew exterior algebra, the merge and split maps and everything after them have not been started.
