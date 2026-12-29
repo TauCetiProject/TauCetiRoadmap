@@ -11,22 +11,20 @@ Stated below:
 
 * the carrier `SikorskiSpace` of a differential space in the sense of Sikorski (Conventions 1,
   §1.1) and its smooth maps, with continuity of smooth maps;
-* the Zariski cotangent space of the cone `ℝ²/ℤ₂` at its vertex is three-dimensional (§1.4 and the
+* the Zariski cotangent space of the cone `ℝ²/ℤ₂` at its vertex is three-dimensional (§1.3 and the
   Worked examples), stated for the algebra of even smooth functions on `ℝ²`;
 * Hilbert's finiteness theorem for a compact group acting linearly on `ℝⁿ` (§3.1);
 * Schwarz's theorem on smooth invariants (§3.4).
 
 The following headline theorems are not stated here. They need the subcartesian carrier, Zariski
 tangent spaces of a general differential space, vector fields with their flows and orbits
-(§§1.2–1.6), and the Poisson differential space structure of Layer 2, none of which is at the
+(§§1.2–1.5), and the Poisson differential space structure of Layer 2, none of which is at the
 pins; the reduced spaces of Layer 4 need, in addition, the orbit-type pieces of
 HamiltonianReduction §R3.2.
 
-* The symplectic leaves of a locally closed subcartesian Poisson differential space (§2.4) and the
-  smoothness criterion (§2.5).
+* The symplectic leaves of a locally closed subcartesian Poisson differential space (§2.4).
 * The orbit space of a proper action as a locally closed subcartesian space (§3.5).
-* Leaves of the singular reduced space are the strata, and its smooth points are the points of
-  open strata (§§4.4, 4.6).
+* Leaves of the singular reduced space are the strata (§4.4).
 -/
 
 noncomputable section
@@ -82,7 +80,7 @@ def evenSmooth : Subalgebra ℝ ((Fin 2 → ℝ) → ℝ) where
 def evalVertex : evenSmooth →ₐ[ℝ] ℝ :=
   (Pi.evalAlgHom ℝ (fun _ : Fin 2 → ℝ ↦ ℝ) 0).comp evenSmooth.val
 
-/-- **The Zariski cotangent space of the cone at its vertex is three-dimensional** (§1.4 and the
+/-- **The Zariski cotangent space of the cone at its vertex is three-dimensional** (§1.3 and the
 Worked examples): `𝔪₀/𝔪₀²` has the basis `x², xy, y²`. Since the cone is two-dimensional away
 from the vertex, it is not a manifold as a differential space, although it is homeomorphic to
 `ℝ²`. -/
