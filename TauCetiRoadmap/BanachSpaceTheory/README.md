@@ -2235,7 +2235,7 @@ layers above. Besides those, the roadmap consumes:
     measures on a normal Borel space), also for B5.LocalHaarDual.
 - `MeasureTheory.Lp.toDual` (`MeasureTheory/Function/Lp/Duality.lean:1241`, an isometry for
   σ-finite measures) and its surjectivity `MeasureTheory.Lp.toDual_surjective`
-  (`MeasureTheory/Function/Lp/Dual.lean:331`, finite predual exponent), for §5.6.
+  (`MeasureTheory/Function/Lp/Dual.lean:351`, finite predual exponent), for §5.6.
 - `PositiveLinearMap.addContentLpTopEquiv` (`MeasureTheory/Function/Lp/AddContent.lean:254`,
   positive functionals on `L∞` as finitely additive contents), for §5.8.
 - `TauCeti.radialRetraction` (`Analysis/Normed/Module/Ball/Retraction.lean:85`), for

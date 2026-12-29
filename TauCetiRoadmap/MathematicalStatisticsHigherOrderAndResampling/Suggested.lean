@@ -7,7 +7,7 @@ public import TauCeti.Probability.Distributions.ChiSquared.Basic
 public import TauCeti.Probability.PopulationSampling.Finite
 public import TauCeti.Analysis.Bochner.CharFun.Inversion
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.BoundedLipschitz
-public import TauCeti.Probability.Moments.Tilted
+public import TauCeti.Probability.Moments.Tilted.Basic
 public import TauCeti.Probability.Cdf
 public import TauCeti.Probability.Quantile
 

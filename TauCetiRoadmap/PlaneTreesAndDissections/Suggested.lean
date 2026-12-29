@@ -25,9 +25,11 @@ specifies (for §4.2 this file states the equality of cardinalities they induce)
 (`wordHeight_append`, `wordHeight_rotate`).
 
 Copies: `PlaneTree.degrees`, `PlaneForest.degrees`, `lukasiewiczPath` and `IsForestCode` copy the
-definitions of BienaymeGaltonWatsonTrees §2.1 in the form Tau Ceti implements them
-(`TauCeti.PlaneTree.degrees`, `List.lukasiewiczPath`, `List.IsForestCode w r`), which the pinned Tau
-Ceti does not contain; `freeHull` and `IsVeryPure`, stated in the README's Conventions and §1.2,
+definitions of BienaymeGaltonWatsonTrees §2.1 in the form Tau Ceti implements them; they are the
+library's `TauCeti.PlaneTree.degrees`, `TauCeti.PlaneForest.degrees`, `List.lukasiewiczPath` and
+`List.IsForestCode` under local names, in a module this file does not import
+(`TauCeti/Combinatorics/Tree/Plane/Lukasiewicz.lean`);
+`freeHull` and `IsVeryPure`, stated in the README's Conventions and §1.2,
 agree with TransferMatrixMethod §§4.1–4.2, without the finiteness of the alphabet that its file
 assumes for its series; `Polygon.IsDiagonal`, `Polygon.Crosses` and `Polygon.IsTriangulation` copy
 SymbolicMethodAndCombinatorialClasses §6.1; `fussCatalan` copies FormalLagrangeInversion §7.1.
