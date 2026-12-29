@@ -15,9 +15,19 @@ public import TauCetiRoadmap.SecondOrderArithmetic.Suggested
 # Mostowski, Shoenfield, and Lévy absoluteness and forcing invariance: target signatures
 
 The roadmap is `README.md` in this folder; this file is not the roadmap. It states the roadmap's
-principal definitions and headline theorems against the pinned Mathlib and Tau Ceti, each with
-`sorry`. Every definition has a real body; every other target, with its API and its Checks, is
-specified in `README.md` only.
+principal definitions and headline theorems against the pinned Mathlib, Tau Ceti,
+`TransitiveModelsAndAbsoluteness`, and `SecondOrderArithmetic`, each with `sorry`. Every
+definition has a real body.
+
+Headlines left to `README.md` only:
+- The `β`-model corollary of Mostowski absoluteness (§2.1) awaits a `β`-model predicate on
+  `SecondOrder.Model ℕ` (beyond `SecondOrderArithmetic.omegaModel`).
+- Relative Mostowski absoluteness for nested transitive classes `C ⊆ D` (§2.1) is an immediate
+  corollary of `mostowski_sigma11_absoluteness` and `mostowski_pi11_absoluteness`.
+- The Truth-lemma and `PName.Forces` check-name forms of Shoenfield forcing invariance (§3.1)
+  await the parameter-free syntactic translation from `ProjectiveFormula` to
+  `FirstOrder.Language.set.Formula` specified in §1.3 (while the direct semantic forcing-invariance
+  theorem `shoenfield_forcing_extension_absoluteness` is stated below).
 -/
 
 @[expose] public section
@@ -187,11 +197,17 @@ abbrev Sigma1 (k r n : ℕ) := ProjectiveFormula .sigma k r n
 /-- `Π¹_k` formulas (README 1.1). -/
 abbrev Pi1 (k r n : ℕ) := ProjectiveFormula .pi k r n
 
+/-- `Σ¹₁` (analytic) formulas (README 1.1). -/
 abbrev Sigma11 (r n : ℕ) := Sigma1 1 r n
+/-- `Π¹₁` (coanalytic) formulas (README 1.1). -/
 abbrev Pi11 (r n : ℕ) := Pi1 1 r n
+/-- `Σ¹₂` formulas (README 1.1). -/
 abbrev Sigma12 (r n : ℕ) := Sigma1 2 r n
+/-- `Π¹₂` formulas (README 1.1). -/
 abbrev Pi12 (r n : ℕ) := Pi1 2 r n
+/-- `Σ¹₃` formulas (README 1.1). -/
 abbrev Sigma13 (r n : ℕ) := Sigma1 3 r n
+/-- `Π¹₃` formulas (README 1.1). -/
 abbrev Pi13 (r n : ℕ) := Pi1 3 r n
 
 /-- Syntactic negation exchanging `Σ¹_k` and `Π¹_k` at every level `k` (README 1.1). -/
@@ -220,17 +236,13 @@ abbrev ProjectiveFormula.RealizeM (M : ZFSet.{u}) {pol : Polarity} {k r n : ℕ}
     (φ : ProjectiveFormula pol k r n) (a : Fin r → ℕ → ℕ) (env : Fin n → ℕ) : Prop :=
   φ.RealizeC (M : Set ZFSet.{u}) a env
 
-/-- Canonical variable assignment in `ZFSet.{u}` for translated projective formulas (README 1.3). -/
-noncomputable def setAssignV {r n : ℕ} (a : Fin r → ℕ → ℕ) (env : Fin n → ℕ) :
-    Fin r ⊕ Fin n → ZFSet.{u} :=
-  Sum.elim (fun i ↦ realGraph.{u} (a i)) (fun j ↦ natToZF.{u} (env j))
-
-/-- Canonical variable assignment inside a class `C` containing `(a i)` and `ω` (README 1.3). -/
-noncomputable def setAssignC {C : ZFClass.{u}} {r n : ℕ}
-    {a : Fin r → ℕ → ℕ} (ha : ∀ i, MemReal C (a i))
-    {env : Fin n → ℕ} (henv : ∀ j, natToZF.{u} (env j) ∈ C) :
-    Fin r ⊕ Fin n → C :=
-  Sum.elim (fun i ↦ ⟨realGraph.{u} (a i), ha i⟩) (fun j ↦ ⟨natToZF.{u} (env j), henv j⟩)
+/-- Uniform negation duality of `ProjectiveFormula.neg` in `V` and in every class `C`
+(README 1.1). -/
+theorem ProjectiveFormula.realize_neg {pol : Polarity} {k r n : ℕ}
+    (φ : ProjectiveFormula pol k r n) (C : ZFClass.{u}) (a : Fin r → ℕ → ℕ) (env : Fin n → ℕ) :
+    (φ.neg.RealizeV a env ↔ ¬ φ.RealizeV a env) ∧
+    (φ.neg.RealizeC C a env ↔ ¬ φ.RealizeC C a env) :=
+  sorry
 
 /-- Boldface `Σ¹₁` subsets of Baire space are precisely the analytic sets (README 1.4). -/
 theorem sigma11_realizeV_iff_analyticSet (A : Set (ℕ → ℕ)) :
@@ -329,39 +341,28 @@ theorem levy_sigma1_absoluteness {κ : Cardinal.{u}} (hunc : ℵ₀ < κ)
       (∃ w : Fin m → hereditarilyLT κ, φ.Realize (Sum.elim v w)) :=
   sorry
 
-/-! ## Layer 3: forcing invariance and sharpness -/
+/-! ## Layer 3: forcing invariance and the `Σ¹₃` / `Π¹₃` boundary -/
 
-/-- Parameter-free translation of the full projective hierarchy into
-`FirstOrder.Language.set.Formula`, faithfully realizing every projective level across all
-transitive classes `C ⊨ ZF` and giving Shoenfield forcing invariance in `PName.extension`
-(README 1.3, 3.1). -/
-theorem exists_projective_toSetFormula_forcing_invariant :
-    ∃ (tr : ∀ {pol : Polarity} {k r n : ℕ},
-        ProjectiveFormula pol k r n → Language.set.Formula (Fin r ⊕ Fin n)),
-      (∀ {C : ZFClass.{u}} (hC : ZFClass.IsTransitive C) [C ⊨ Theory.zf]
-          {pol : Polarity} {k r n : ℕ} (φ : ProjectiveFormula pol k r n)
-          {a : Fin r → ℕ → ℕ} (ha : ∀ i, MemReal C (a i))
-          {env : Fin n → ℕ} (henv : ∀ j, natToZF.{u} (env j) ∈ C),
-        (tr φ).Realize (setAssignC ha henv) ↔ φ.RealizeC C a env) ∧
-      (∀ {M : ZFSet.{u}} (hM : M.IsTransitive) [M ⊨ Theory.zf]
-        (P : CodedPreorder M) (G : PFilter P.Cond) (hG : G.IsGeneric P.codedDenseSets)
-        {r n : ℕ} (φ : Sigma12 r n) {a : Fin r → ℕ → ℕ}
-        (ha : ∀ i, MemReal (M : Set ZFSet.{u}) (a i))
-        {env : Fin n → ℕ} (henv : ∀ j, natToZF.{u} (env j) ∈ (M : Set ZFSet.{u})),
-        ∃ (ext : ZFSet.{u}) (hsub : M ⊆ ext),
-          ext.IsTransitive ∧ ZFSet.rank ext ≤ ZFSet.rank M ∧
-          (∀ x : ZFSet.{u}, x ∈ ext ↔ x ∈ PName.extension P.groundNames G) ∧
-          ((tr φ).Realize (setAssignC (C := (M : Set ZFSet.{u})) ha henv) ↔
-            (tr φ).Realize (setAssignC (C := (ext : Set ZFSet.{u}))
-              (fun i ↦ hsub (ha i)) (fun j ↦ hsub (henv j))))) :=
+/-- **Shoenfield forcing invariance**: for any transitive `M ⊨ ZFC`, coded preorder `P` in `M`,
+and `M`-generic filter `G`, every `Σ¹₂` and `Π¹₂` formula with real parameters in `M` has the exact
+same truth value in `M` and in the material forcing extension `PName.extension P.groundNames G`
+(README 3.1). -/
+theorem shoenfield_forcing_extension_absoluteness {M : ZFSet.{u}} (hM : M.IsTransitive)
+    [M ⊨ Theory.zfc] (P : CodedPreorder M) (G : PFilter P.Cond)
+    (hG : G.IsGeneric P.codedDenseSets) {r n : ℕ} {a : Fin r → ℕ → ℕ}
+    (ha : ∀ i, MemReal (M : Set ZFSet.{u}) (a i)) (env : Fin n → ℕ) :
+    (∀ φ : Sigma12 r n, φ.RealizeM M a env ↔
+      φ.RealizeC (PName.extension P.groundNames G : Set ZFSet.{u}) a env) ∧
+    (∀ ψ : Pi12 r n, ψ.RealizeM M a env ↔
+      ψ.RealizeC (PName.extension P.groundNames G : Set ZFSet.{u}) a env) :=
   sorry
 
-/-- Over any countable transitive `M ⊨ ZF`, Cohen forcing `Fn(ω, 2)` adds a new binary real in a
-same-rank extension while keeping every `Σ¹₂` and `Π¹₂` formula with ground real parameters
+/-- Over any countable transitive `M ⊨ ZFC`, Cohen forcing (Forcing §8.3) adds a new binary real
+in a same-rank extension while keeping every `Σ¹₂` and `Π¹₂` formula with ground real parameters
 invariant (README 3.2). -/
 theorem exists_cohen_extension_adding_real_preserving_sigma12 {M : ZFSet.{u}}
-    (hM : M.IsTransitive) [M ⊨ Theory.zf] [Countable M] :
-    ∃ (N : ZFSet.{u}) (_ : N.IsTransitive) (_ : N ⊨ Theory.zf),
+    (hM : M.IsTransitive) [M ⊨ Theory.zfc] [Countable M] :
+    ∃ (N : ZFSet.{u}) (_ : N.IsTransitive) (_ : N ⊨ Theory.zfc),
       M ⊆ N ∧ ZFSet.rank N ≤ ZFSet.rank M ∧
       (∃ c : ℕ → ℕ, (∀ n, c n < 2) ∧
         MemReal (N : Set ZFSet.{u}) c ∧ ¬ MemReal (M : Set ZFSet.{u}) c) ∧
@@ -371,15 +372,16 @@ theorem exists_cohen_extension_adding_real_preserving_sigma12 {M : ZFSet.{u}}
         (∀ ψ : Pi12 r n, ψ.RealizeM M a env ↔ ψ.RealizeM N a env)) :=
   sorry
 
-/-- Over any countable transitive `M ⊨ ZF`, collapse forcing `Fn(ω, κ)` makes an `M`-uncountable
-nonempty `κ ∈ M` countable in a same-rank extension while keeping every `Σ¹₂` and `Π¹₂` formula
-with ground real parameters invariant (README 3.2). -/
-theorem exists_collapse_extension_flipping_uncountability_preserving_sigma12 {M κ : ZFSet.{u}}
-    (hM : M.IsTransitive) [M ⊨ Theory.zf] [Countable M]
-    (hκ : κ ∈ M) (hne : κ.Nonempty) (huncount : ¬ ∃ f ∈ M, ZFSet.IsSurjFunc ZFSet.omega κ f) :
-    ∃ (N : ZFSet.{u}) (_ : N.IsTransitive) (_ : N ⊨ Theory.zf),
+/-- Over any countable transitive `M ⊨ ZFC`, ordinal collapse forcing (Forcing §8.5) makes an
+`M`-uncountable positive ordinal `l ∈ M` countable in a same-rank extension while keeping every
+`Σ¹₂` and `Π¹₂` formula with ground real parameters invariant (README 3.2). -/
+theorem exists_collapse_extension_flipping_uncountability_preserving_sigma12 {M : ZFSet.{u}}
+    {l : Ordinal.{u}} (hM : M.IsTransitive) [M ⊨ Theory.zfc] [Countable M]
+    (hl : l.toZFSet ∈ M) (hpos : 0 < l)
+    (huncount : ¬ ∃ f ∈ M, ZFSet.IsSurjFunc ZFSet.omega l.toZFSet f) :
+    ∃ (N : ZFSet.{u}) (_ : N.IsTransitive) (_ : N ⊨ Theory.zfc),
       M ⊆ N ∧ ZFSet.rank N ≤ ZFSet.rank M ∧
-      (∃ f ∈ N, ZFSet.IsSurjFunc ZFSet.omega κ f) ∧
+      (∃ f ∈ N, ZFSet.IsSurjFunc ZFSet.omega l.toZFSet f) ∧
       (∀ {r n : ℕ} {a : Fin r → ℕ → ℕ}
         (_ : ∀ i, MemReal (M : Set ZFSet.{u}) (a i)) (env : Fin n → ℕ),
         (∀ φ : Sigma12 r n, φ.RealizeM M a env ↔ φ.RealizeM N a env) ∧
