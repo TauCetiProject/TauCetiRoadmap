@@ -7156,10 +7156,9 @@ algebraically closed coefficient fields of characteristic different from `p` and
 
 ### RG2.5.4 L-homomorphisms
 
-**L-homomorphisms.** (*l-homomorphism*) Let `H` and `G` be connected reductive over `K`, with
-pinned duals `Ĥ` and `Ĝ` and pinned actions `μ̂_H` and `μ̂_G` (RG2.5.1,
-*galois-action-on-dual-group*). Let
-`W` be a topological group with a continuous homomorphism `W → Γ_K`, where `Γ_K` is Mathlib's
+**L-homomorphisms.** (*l-homomorphism*) In this section `K` is any field,
+with no valuation assumed. Let `H` and `G` be connected reductive over `K`, with pinned duals `Ĥ`
+and `Ĝ` and pinned actions `μ̂_H` and `μ̂_G` (RG2.5.1, *galois-action-on-dual-group*). Let `W` be a topological group with a continuous homomorphism `W → Γ_K`, where `Γ_K` is Mathlib's
 `Field.absoluteGaloisGroup K` with its Krull topology: `W = Γ_K` for the Galois form, a Weil group
 for the Weil form. Let `E` be a Hausdorff topological field of coefficients. Examples are
 `E = ℂ` for the complex L-groups of automorphic representations, and `E = ℚ̄_ℓ` with its
@@ -7167,8 +7166,15 @@ for the Weil form. Let `E` be a Hausdorff topological field of coefficients. Exa
 `E` is fixed below. Give `Ĝ(E)` the point topology of RG2.0, and give `^LG(E) = Ĝ(E) ⋊ W`
 (RG2.5.2, *l-group*, with the action pulled back to `W`) the product topology. The action factors through
 the finite image of `μ̂_G`, so it is trivial on an open subgroup of `W` and `^LG(E)` is a
-topological group. This is Tau Ceti's `TauCeti.Langlands.LGroup` with
-`TauCeti.Langlands.LGroup.isTopologicalGroup`.
+topological group.
+
+**Semisimple elements.** Let `E` be perfect. The image `μ̂_G(W)` is a finite group of automorphisms
+of `Ĝ`, so `Ĝ_E ⋊ μ̂_G(W)` is an affine algebraic group over `E`, with `μ̂_G(W)` a constant finite
+group. An element `(g, w)` of `^LG(E)` is *semisimple* if its image `(g, μ̂_G(w))` in the `E`-points
+of this group is semisimple, that is, equal to its semisimple part in the Jordan decomposition of
+ReductiveGroups §4.1. When `E` has characteristic zero there is an equivalent form: for one, hence
+every, `n ≥ 1` such that `w^n` acts trivially on `Ĝ`, the element
+`N = g · μ̂_G(w)(g) ⋯ μ̂_G(w^{n−1})(g)` of `Ĝ(E)`, for which `(g, w)^n = (N, w^n)`, is semisimple.
 
 An *L-homomorphism* `^LH(E) → ^LG(E)` over `W` is a pair `(f, a)` with the following
 components.
@@ -7182,11 +7188,10 @@ continuous group homomorphism `^LH(E) → ^LG(E)` with `pr ∘ ρ = pr`, and the
 written ρ when no confusion arises. Two L-homomorphisms are *equivalent* if they differ by
 conjugation by some `g ∈ Ĝ(E)`, which replaces `(f, a)` by
 `(Int(g) ∘ f, w ↦ g a(w) μ̂_G(w)(g)⁻¹)`. When `E` has characteristic zero, an L-homomorphism is
-*admissible* if `ρ(1, w)` is semisimple for every `w ∈ W`, in the sense of Tau Ceti's
-`TauCeti.Langlands.LGroup.IsSemisimple`. No admissibility condition is defined in positive
-characteristic. There, `(1, w)` is semisimple only when the order of the automorphism by which `w`
-acts is nonzero in `E` (`TauCeti.Langlands.LGroup.isSemisimple_inr_iff`), so even the identity can
-fail the condition.
+*admissible* if `ρ(1, w)` is semisimple for every `w ∈ W`. No admissibility
+condition is defined in positive characteristic. There, `(1, w)` is semisimple only when the order
+of the automorphism by which `w` acts is nonzero in `E`, so even the identity can fail the
+condition.
 
 Let `ι : W' → W` be a continuous homomorphism, with `W'` mapping to `Γ_K` through `W`. The
 *pull-back* `ι^*(f, a) = (f, a ∘ ι)` is an L-homomorphism over `W'`. The pull-back along
@@ -7199,6 +7204,10 @@ where `a_{E'}` is `a` followed by the coefficient map `Ĝ(E) → Ĝ(E')` (Tau Ce
 
 Prove the following.
 
+- Semisimple elements, for `E` perfect. Semisimplicity is invariant under conjugation in `^LG(E)`,
+  and the product of two commuting semisimple elements is semisimple. If `n` is nonzero in `E`,
+  then `x^n` is semisimple exactly when `x` is. The element `(1, w)` is semisimple exactly when the
+  order of `μ̂_G(w)` is nonzero in `E`. In characteristic zero the two descriptions above agree.
 - The identity `(id, 1)` is an L-homomorphism. The composite `(f', a') ∘ (f, a)` is
   `(f' ∘ f, w ↦ f'(a(w)) a'(w))`, whose point homomorphism is the composite of the point
   homomorphisms. Composites and `Ĝ(E)`-conjugates of L-homomorphisms are L-homomorphisms, and pull-back
@@ -7217,37 +7226,35 @@ Prove the following.
   choose `n ≥ 1` such that `w^n` acts trivially on `Ĥ` and on `Ĝ`. Then `x^n = (N, w^n)` with
   `N ∈ Ĥ(E)` semisimple, and `ρ(x)^n = (f(N) a(w^n), w^n)`. Here `f(N)` is semisimple because `f`
   is algebraic, `a(w^n)` is semisimple because `ρ(1, w^n)` is, and the two commute by the
-  compatibility identity. Conclude with `TauCeti.Langlands.LGroup.IsSemisimple.mul_of_commute` and
-  `TauCeti.Langlands.LGroup.isSemisimple_pow_iff`.
+  compatibility identity. Conclude with the first item: products of commuting semisimple
+  elements are semisimple, and `ρ(x)` is semisimple because `ρ(x)^n` is.
 - For `E = ℂ`, every L-homomorphism of Galois forms is admissible, and so is its inflation. Proof
   route: let `U` be an open normal subgroup of `Γ_K` acting trivially on `Ĝ`. On `U`, `a` is a
-  continuous homomorphism from a profinite group to `Ĝ(ℂ)`, so its kernel is open, because a
-  compact totally disconnected subgroup of a complex Lie group is finite. Hence `a` takes finitely
-  many values, and `TauCeti.Langlands.LGroup.isSemisimple_of_finite_image_left` applies. For
-  `E = ℚ̄_ℓ` the statement is false; see the Checks.
+  continuous homomorphism from a profinite group to `Ĝ(ℂ)`, which is a topological subgroup of
+  some `GL_n(ℂ)`. So its kernel is open, by
+  `ContinuousMonoidHom.isOpen_ker_of_compactSpace_of_totallyDisconnectedSpace`, and `a` takes
+  finitely many values. The homomorphism `w ↦ (a(w), μ̂_G(w))` to the `ℂ`-points of
+  `Ĝ_ℂ ⋊ μ̂_G(Γ_K)` therefore has finite image, and elements of finite order are semisimple in
+  characteristic zero. For `E = ℚ̄_ℓ` the statement is false; see the Checks.
 - Inflation is injective when `W_K → Γ_K` has dense image, as it does for the Weil groups of local
   and global fields, because `Ĝ(E)` is Hausdorff.
 
 *Needs:* RG2.5.2 (*l-group*); RG2.5.1 (*galois-action-on-dual-group*); RG2.0 *affine-point-topology*;
-RG2.0 *affine-point-topology-functoriality*; RG2.0 *points-topological-group*; ReductiveGroups §4.1
-(Jordan decomposition); ReductiveGroups §9B.1 (the integral big cell); Tau Ceti
-`TauCeti.Langlands.LGroup`, `TauCeti.Langlands.LGroup.isTopologicalGroup`,
-`TauCeti.Langlands.LGroup.IsSemisimple`, `TauCeti.Langlands.LGroup.isSemisimple_inr_iff`,
-`TauCeti.Langlands.LGroup.IsSemisimple.mul_of_commute`,
-`TauCeti.Langlands.LGroup.isSemisimple_pow_iff`,
-`TauCeti.Langlands.LGroup.isSemisimple_of_finite_image_left`, `AlgHom.mapValue`; Mathlib
+RG2.0 *affine-point-topology-functoriality*; RG2.0 *affine-point-topology-embedding*;
+RG2.0 *points-topological-group*; ReductiveGroups §4.1 (Jordan decomposition); ReductiveGroups §9B.1 (the integral big cell); Tau Ceti `AlgHom.mapValue`,
+`ContinuousMonoidHom.isOpen_ker_of_compactSpace_of_totallyDisconnectedSpace`; Mathlib
 `Field.absoluteGaloisGroup`, `ContinuousMonoidHom`.
 *Lean:* none (README-only).
 
 **Checks.**
 
-- `lHom_GL1_characters`: take `H` trivial and `G = GL₁`. The L-homomorphisms over `W` are the
+- *lHom_GL1_characters*: take `H` trivial and `G = GL₁`. The L-homomorphisms over `W` are the
   pairs `(1, χ)` for the continuous characters `χ : W → Eˣ`, with point homomorphisms
   `w ↦ (χ(w), w)`. When `E` has characteristic zero, all are admissible. Only `χ = 1` comes from
-  RG2.5.2's functoriality (`TauCeti.Langlands.LGroup.map`), so the cocycle `a` is not redundant.
+  RG2.5.2's functoriality, so the cocycle `a` is not redundant.
   In the Galois form with `E = ℂ` these characters have finite order. With `E = ℚ̄_ℓ` they need
   not: the `ℓ`-adic cyclotomic character is one.
-- `lHom_unipotent_not_admissible` (non-example): let `E` have characteristic zero, take `H`
+- *lHom_unipotent_not_admissible* (non-example): let `E` have characteristic zero, take `H`
   trivial, `G = GL₂`, and a nonzero continuous homomorphism `ν : W → E` to the additive group. Then
   `w ↦ (!![1, ν(w); 0, 1], w)` is the point homomorphism of an L-homomorphism that is not
   admissible. For `E = ℂ` and a Weil group, `ν = log‖·‖` is an example; for `E = ℂ` and
@@ -7255,19 +7262,19 @@ RG2.0 *affine-point-topology-functoriality*; RG2.0 *points-topological-group*; R
   `ν = log_ℓ ∘ χ_cyc` is an example, with `χ_cyc` the `ℓ`-adic cyclotomic character and `log_ℓ`
   the `ℓ`-adic logarithm. So with `ℓ`-adic coefficients a Galois-form L-homomorphism need not be
   admissible.
-- `lHom_semisimple_char_two` (non-example): take `K = ℝ`, `G` the norm-one torus of `ℂ/ℝ`,
+- *lHom_semisimple_char_two* (non-example): take `K = ℝ`, `G` the norm-one torus of `ℂ/ℝ`,
   `W = Γ_ℝ` and `E = 𝔽̄₂` with the discrete topology. The nontrivial element c of `W` acts on
-  `Ĝ = G_m` by inversion, an automorphism of order two. So `(1, c)` is not semisimple in
-  `TauCeti.Langlands.LGroup.IsSemisimple`'s sense, and the identity would fail admissibility; this
+  `Ĝ = G_m` by inversion, an automorphism of order two. So `(1, c)` has order two in
+  the points of `Ĝ_E ⋊ C₂`; it is unipotent and not semisimple, and the identity would fail admissibility; this
   is why admissibility is defined only in characteristic zero.
-- `lHom_frobenius_not_determined` (non-example): take `E = 𝔽_q`, trivial `W` and
+- *lHom_frobenius_not_determined* (non-example): take `E = 𝔽_q`, trivial `W` and
   `H = G = GL₁`. The pairs `(id, 1)` and `(t ↦ t^q, 1)` have the same point homomorphism, since
   `t^q = t` on `𝔽_qˣ`, but their base changes to `𝔽_{q²}` differ. So over a finite field `f` is
   not determined by the point homomorphism, and it must be part of the data.
-- `lHom_conj_not_algebraic` (non-example): take `E = ℂ` and `H = G = GL₁`. The map
+- *lHom_conj_not_algebraic* (non-example): take `E = ℂ` and `H = G = GL₁`. The map
   `(z, w) ↦ (z̄, w)` is a continuous homomorphism over `W`. It is the point homomorphism of no
   L-homomorphism, because complex conjugation on `ℂˣ` is not algebraic.
-- `lHom_projection` (non-example): take `H = G = GL₁` and nontrivial `W`. The map
+- *lHom_projection* (non-example): take `H = G = GL₁` and nontrivial `W`. The map
   `(z, w) ↦ (z, 1)` is a continuous homomorphism that is algebraic on `Ĥ(E)`, but it does not lie
   over `W`. It is the point homomorphism of no L-homomorphism: a map of dual groups alone does not
   determine one.
