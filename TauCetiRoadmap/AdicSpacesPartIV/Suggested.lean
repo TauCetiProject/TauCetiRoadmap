@@ -11,6 +11,7 @@ import Mathlib.RingTheory.WittVector.IsPoly
 import Mathlib.Tactic.ENatToNat
 import Mathlib.Topology.UniformSpace.Uniformizable
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Basic
+import TauCeti.RingTheory.Dagger.WeakCompletion.FaithfullyFlat
 import TauCeti.RingTheory.Huber.Pair.InfinitesimalLifting
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Basic
 import TauCeti.RingTheory.Huber.Uniform
@@ -788,5 +789,12 @@ theorem IsMWType.not_dualNumbers (O : Type*) [CommRing O] [IsDomain O] [IsDiscre
     ¬ IsMWType O K A := sorry
 
 end Dagger
+
+/-! ### F1.19 Weak completeness relative to a subring: pinned library inputs -/
+
+#check @TauCeti.Dagger.weakCompletion.algHom_ext
+#check @TauCeti.Dagger.weakCompletion.isUnit_one_sub_algebraMap_mul
+#check @TauCeti.Dagger.weakCompletion.algebraMap_mem_jacobson
+#check @TauCeti.Dagger.weakCompletion.faithfullyFlat_piAdicCompletion
 
 end TauCetiRoadmap.AdicSpacesPartIV
