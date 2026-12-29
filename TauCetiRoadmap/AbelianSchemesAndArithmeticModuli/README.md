@@ -870,15 +870,18 @@ over `R` and `u₀` is an isomorphism, so `𝒥 = 0` likewise. Flatness of `W` i
 an abelian scheme and `Q₀ → T₀` a group scheme. Two `T`-morphisms `f, g : P → Q` that agree on `P₀`
 and along one section `e` of `P → T` are equal. In particular, for abelian schemes `A`, `B` over
 `Spec R`, restriction `Hom_R(A, B) → Hom_(R/I)(A₀, B₀)` is injective, which extends A1.2(4) from
-nilpotent ideals to ideals in the Jacobson radical of a Noetherian ring. The proof shows `f = g`
-modulo `Iⁿ` by induction on `n`: two lifts of `f₀` over `Iⁿ/Iⁿ⁺¹` differ by a homomorphism
-`f₀^*Ω_(Q₀/T₀) → π^*M` with `M = IⁿO_T/Iⁿ⁺¹O_T` (SchemeAndStackFoundations §4.1; `P` is flat over
-`T`); `Ω_(Q₀/T₀)` is the pullback of the invariant differentials `ω` of `Q₀` (SchemeAndStackFoundations
-§3.8), so the difference is a map `π^*ω → π^*M`, determined by its pullback along `e` because
+nilpotent ideals to ideals in the Jacobson radical. This case holds for every ring `R`, Noetherian
+or not: it is A1.9(3) for `Spec(R/I) → Spec R`, whose image `V(I)` contains every maximal ideal and
+so meets every connected component of `Spec R`, each being closed and nonempty. The proof of the
+first statement shows `f = g` modulo `Iⁿ` by induction on `n`: two lifts of `f₀` over `Iⁿ/Iⁿ⁺¹`
+differ by a homomorphism `f₀^*Ω_(Q₀/T₀) → π^*M` with `M = IⁿO_T/Iⁿ⁺¹O_T`
+(SchemeAndStackFoundations §4.1; `P` is flat over `T`); `Ω_(Q₀/T₀)` is the pullback of the
+invariant differentials `ω` of `Q₀` (SchemeAndStackFoundations §3.8), so the difference is a map
+`π^*ω → π^*M`, determined by its pullback along `e` because
 `π_*π^* = id` on quasi-coherent modules (A0.3, applied to square-zero thickenings of the base); that
 pullback is `0`. The ideal of the equaliser of `f` and `g`, a closed subscheme as `Q` is separated,
 therefore lies in every `IⁿO_P`, vanishes at the points over `V(I)` by Krull's intersection theorem,
-and is `0` by (J). `Suggested.lean` states the case of homomorphisms as
+and is `0` by (J). `Suggested.lean` states the case of homomorphisms, over every ring, as
 `AbelianScheme.eq_of_restrict_jacobson`.
 
 (2) Let `X` be smooth and proper over `R` with `X₀` an abelian scheme over `R/I`. (a) If a morphism
@@ -917,7 +920,7 @@ source `A` over `S` with `Γ(V, O_S) → Γ(A_V, O_A)` bijective for every affin
 reduction `Spec R/I → Spec R` has image `V(I)`, so it is surjective only when `I` lies in the
 nilradical of `R` (`Spec 𝔽_p → Spec ℤ_p` misses the generic point), which is why (1) passes through
 (J).
-*Needs:* A0.3, A1.2; SchemeAndStackFoundations §§3.8, 4.1, 4.27 and 4.28; JacobianChallenge §C.2;
+*Needs:* A0.3, A1.2, A1.9; SchemeAndStackFoundations §§3.8, 4.1, 4.27 and 4.28; JacobianChallenge §C.2;
 EllipticSurfacesAndUniruledness §0.4; Mathlib `HenselianRing`, `IsNoetherianRing`,
 `Ideal.iInf_pow_eq_bot_of_isLocalRing`; Tau Ceti
 `TauCeti.AlgebraicGeometry.AbelianScheme.baseChangeFunctor_map_injective_of_isIso_app`.
@@ -940,6 +943,7 @@ sum–difference map pulls `L ⊠ L` back to `L² ⊠ L²`, not to a diagonal pu
 
 A0; JacobianChallenge Layer E; ModularCurves 1C, 1D, 2D; AlgebraicModuliForArithmeticGeometry Layers 1 and 7;
 SchemeAndStackFoundations Layer 3, Layer 4; AlgebraicVectorBundles L0B.
+A1.10 uses JacobianChallenge §C.2 and EllipticSurfacesAndUniruledness §0.4.
 
 
 ## Layer A2: Duality, polarizations and ample classes
@@ -1335,6 +1339,7 @@ principal. For a type-`(1, 2)` polarization of an abelian surface, `deg λ = 4` 
 
 A0, A1; JacobianChallenge Layer E; ModularCurves §2.4; AlgebraicModuliForArithmeticGeometry Layers 1 and 7;
 SchemeAndStackFoundations Layer 1, Layer 5; ComplexComparisonPartII C3.2f.2.
+A2.11 uses SchemeAndStackFoundations §0.9.
 
 
 ## Layer A3: Isogenies, finite-flat quotients, torsion and pairings
@@ -4922,6 +4927,9 @@ polarizations and Lie exponentials.
   Deligne's equivalence, Cartier duality and polarizations, realizations over a complex base,
   symmetric data and analytic quotients of 1-motives (A7.3–A7.9) for the complex boundary charts of
   unitary Shimura varieties.
+- **AbelianDualityAndLiftingPartII** uses rigidity along the Jacobson radical and the lifting of
+  group laws (A1.10) in its 2.4, and the descent of polarized abelian schemes from directed
+  colimits of rings (A2.11) in its 3.7.
 
 ## Scope and ownership
 
@@ -5377,6 +5385,9 @@ are those of Tau Ceti `f98bd9c` (with Mathlib `9a422c5`), the revision at which 
   Layer 2 supplies descent of the scheme, morphisms, sections and group operations
   by relative Proj; the exchange linearization on `N ⊗ [−1]^*N` supplies the line-bundle
   cocycle. No descent of an unpolarized scheme is inferred from this contract.
+- *JacobianChallenge §C.2*: semicontinuity of the dimensions of the cohomology of the fibres;
+  *EllipticSurfacesAndUniruledness §0.4*: the coherent Künneth formula over a field. Both are used
+  by A1.10.
 
 ### From EtaleCohomologyFoundations
 
@@ -5510,6 +5521,11 @@ part of that target. Its C0.3 identifies holomorphic vector bundles with locally
 modules and its C0.4 analytifies coherent sheaves, compatibly with tensor products; A7.5 uses them
 with C1.9 for extensions of abelian varieties by tori, and A7.7 for the Hodge filtration of a
 family over a smooth base.
+
+SchemeAndStackFoundations §4.27 (embedded deformations of regularly immersed subschemes) and
+SchemeAndStackFoundations §4.28 (lifting of flat closed subschemes over henselian pairs) are used by
+A1.10, for the graph of a group law; SchemeAndStackFoundations §0.9 is also used by A2.11, for
+directed colimits of rings.
 
 ### From ComplexTori
 
