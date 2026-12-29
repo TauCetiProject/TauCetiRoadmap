@@ -159,6 +159,21 @@ Theorem 10.2.2, p. 472; Last–Penrose, (9.12), p. 87; Chiu et al., §9.7.1, p. 
 - Negative control: `A = ℤ × {0}` in `ℝ²` is locally finite but its convex hull is a line; its
   cells are unbounded strips, which is why the hypothesis on the convex hull is needed.
 
+### 1.3 The Euler relation for polytopes
+
+Source: Schneider–Weil, (14.63), p. 626.
+
+- **Euler relation for polytopes**: for the convex hull `K` of a nonempty finite subset of
+  `Eucl d`, with `j = finrank ℝ (vectorSpan ℝ K)`, the alternating sum `∑_{k ≤ j} (-1)^k` of the
+  numbers of elements of `faces K k` is `1`; `K` is its own `j`-face, and `∅` is not a face. Owned
+  here as a prose target, since IntegralGeometryOfConvexBodies places it beyond its scope.
+
+*Needs:* 1.1.
+
+**Checks.**
+- A segment: two `0`-faces and one `1`-face, `2 - 1 = 1`. A square, also when it lies in a plane
+  of `ℝ³`: `4 - 4 + 1 = 1`. The cube: `8 - 12 + 6 - 1 = 1`.
+
 ## Layer 2: random tessellations, typical faces and the zero cell
 
 ### 2.1 Random tessellations
@@ -348,8 +363,7 @@ relations, whose alternating sums are taken in `ℝ`, also finite incidence numb
   Schneider–Weil, Theorem 10.1.2, the exchange formula with `f = 1`.
 - **Euler relations for incidences** (`incidenceNumber_euler`): `∑_{k ≤ j} (-1)^k n_jk = 1` and
   `∑_{j ≤ k ≤ d} (-1)^(d-k) n_jk = 1`; Schneider–Weil, (10.14) and (10.17). Route for the first:
-  the Euler relation for polytopes (Schneider–Weil, (14.63), p. 626), owned here as a prose target
-  since IntegralGeometryOfConvexBodies places it beyond its scope, averaged over the typical face.
+  the Euler relation for polytopes (1.3), averaged over the typical face.
 - **Euler relation for intensities** (`euler_faceIntensity`): `∑_i (-1)^i γ^(i) = 0` for
   `d ≥ 1`; Schneider–Weil, (10.21), Chiu et al., (9.8).
 - **Normal tessellations** (`incidenceNumber_of_isNormal`): `n_jk = binom(d + 1 - j, k - j)` for
@@ -361,7 +375,7 @@ relations, whose alternating sums are taken in `ℝ`, also finite incidence numb
   sets is a closed relation, and the count is the product of the face counting measures of 2.1
   evaluated on a measurable set of pairs.
 
-*Needs:* 2.1, 2.2; the Euler relation for polytopes (a prose target of this subsection).
+*Needs:* 1.3, 2.1, 2.2.
 
 **Checks.**
 - The square tessellation `ℤ² + U`: `γ^(0) - γ^(1) + γ^(2) = 1 - 2 + 1 = 0`, `n_20 = 4`,
@@ -782,9 +796,10 @@ Baccelli–Błaszczyszyn–Karray, Theorem 11.2.3, p. 463.
 
 ## Downstream consumers
 
-No roadmap on main and no sibling of the spatial-statistics family consumes this roadmap. Its
-typical-cell calculus (Layer 2) and the Poisson–Voronoi containment probabilities (6.2) are the
-natural inputs for statistics of tessellation data, which are in Beyond.
+CombinatorialConvexPolytopes 2.1 consumes 1.1 and 1.3; no sibling of the spatial-statistics
+family consumes this roadmap. Its typical-cell calculus (Layer 2) and the Poisson–Voronoi
+containment probabilities (6.2) are the natural inputs for statistics of tessellation data, which
+are in Beyond.
 
 ## Scope and ownership
 
@@ -792,7 +807,7 @@ natural inputs for statistics of tessellation data, which are in Beyond.
   faces and zero cells; the mean-value relations of Layer 3; Poisson flat and hyperplane processes
   as Poisson random measures on parameter spaces, their associated zonoids and intersection
   densities; Poisson hyperplane and Poisson–Voronoi tessellations; the Blaschke–Petkantschin
-  formula of 6.3; the Euler relation for polytopes as a prose target (3.1); the Palm inversion
+  formula of 6.3; the Euler relation for polytopes as a prose target (1.3); the Palm inversion
   formula over the Voronoi cell of the origin and the mean volume of that cell (2.4), which
   SpatialPointProcessFoundations places outside its scope.
 - Consumed, not reproved: the Poisson random measure, the Mecke equations, stationarity, the
