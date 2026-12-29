@@ -41,13 +41,14 @@ The headline theorems are these.
   absoluteness via `Σ₁`-definability of countable tree rank over `H_{ℵ₁}`.
 - **Forcing invariance and the `Σ¹₃` / `Π¹₃` boundary.** Every `Σ¹₂` and `Π¹₂` formula with ground
   real parameters is absolute between a transitive ground set model `M ⊨ ZFC` and any set-forcing
-  generic extension `M[G]`, and over a countable ground `M` a condition `p` forces a `Σ¹₂` or `Π¹₂`
-  sentence at check names if and only if the sentence already holds in `M`. Non-vacuity and
-  one-way level-3 absoluteness are established over arbitrary countable transitive `M ⊨ ZFC` via
-  Cohen forcing (adding a new real while preserving all `Σ¹₂`/`Π¹₂` truths), collapse forcing
-  (collapsing an `M`-uncountable ordinal while preserving all `Σ¹₂`/`Π¹₂` truths), and upward
-  `Σ¹₃` / downward `Π¹₃` absoluteness between same-rank models (noting that failure of `Σ¹₃`
-  forcing absoluteness depends on an extra hypothesis on the ground, such as `M ⊨ V = L`).
+  generic extension `M[G]`, and over a countable ground `M` a condition `p ≤ o` below the check-name
+  condition `o` forces a `Σ¹₂` or `Π¹₂` sentence at check names if and only if the sentence already
+  holds in `M`. Non-vacuity and one-way level-3 absoluteness are established over arbitrary
+  countable transitive `M ⊨ ZFC` via Cohen forcing (adding a new real while preserving all
+  `Σ¹₂`/`Π¹₂` truths), collapse forcing (collapsing an `M`-uncountable ordinal while preserving all
+  `Σ¹₂`/`Π¹₂` truths), and upward `Σ¹₃` / downward `Π¹₃` absoluteness between same-rank models
+  (noting that failure of `Σ¹₃` forcing absoluteness depends on an extra hypothesis on the ground,
+  such as `M ⊨ V = L`).
 
 This roadmap builds directly on Tau Ceti's set-theoretic model theory, transitive-class
 infrastructure, coded ordinals and rank recursion, and material forcing extensions, consuming
@@ -123,15 +124,15 @@ non-vacuity (via Cohen and collapse forcing) and one-way absoluteness at the `Σ
 
 Define `natToZF` (`natToZF (n : ℕ) : ZFSet.{u} := (n : Ordinal.{u}).toZFSet`), `realGraph`
 (`realGraph (f : ℕ → ℕ) : ZFSet.{u}`), `MemReal`
-(`MemReal (C : ZFClass.{u}) (f : ℕ → ℕ) : Prop := realGraph f ∈ C`), and finite sequence predicates
-`IsFinSeqOfLen` (`IsFinSeqOfLen X n s`, i.e., `ZFSet.IsFunc (natToZF n) X s`) and `IsFinSeq X s`
-(`∃ n : ℕ, IsFinSeqOfLen X n s`).
+(`MemReal (C : ZFClass.{u}) (f : ℕ → ℕ) : Prop := realGraph f ∈ C`), and the finite-sequence
+predicate `IsFinSeqOfLen` (`IsFinSeqOfLen X n s`, i.e., `ZFSet.IsFunc (natToZF n) X s`, together
+with its existential closure `∃ n : ℕ, IsFinSeqOfLen X n s`).
 Consuming `ZFSet.omega ∈ C` and transitive-class structure from TransitiveModelsAndAbsoluteness
 §§0.1, 2.1, prove for every transitive class `C : ZFClass.{u}` satisfying `Theory.zf` (Kunen 1980,
 Chapter IV, §§3–4; Jech 2003, Chapter 12):
 
 - `natToZF n ∈ C`, and `natToZF` is a bijection from `ℕ` onto `ZFSet.omega` preserving `<`;
-- the set `finSeqs X` of all finite sequences in `X` belongs to `C` whenever `X ∈ C`;
+- the set of all finite sequences in `X` belongs to `C` whenever `X ∈ C`;
 - finite prefix graphs `prefixGraph` (`prefixGraph f n`) belong to `C` whenever `∀ k < n, f k ∈ C`, and
   `MemReal C f` implies `∀ n, prefixGraph (natToZF ∘ f) n ∈ C`;
 - `MemReal C` is closed under constant functions, `id`, pointwise `+`, `*`, Cantor `Nat.pair`,
@@ -164,11 +165,12 @@ Building on bare absoluteness of well-foundedness from TransitiveModelsAndAbsolu
 for every transitive class `C ⊨ ZF` and `A, R ∈ C` (Jech, Chapter 25, before Theorem 25.4; Kunen
 1980, Chapter IV, §5):
 
-- **carrier-indexed well-foundedness and rank-function equivalence (`wellFounded_iff_internal`):**
-  the relation
-  `fun x y : A => ZFSet.pair (x : ZFSet.{u}) y ∈ R` is well-founded in `V` if and only if
-  `IsWellFoundedIn C A R`, if and only if there exist an ordinal `o : Ordinal.{u}` with
-  `o.toZFSet ∈ C` and a rank function `ρ ∈ C` satisfying `IsRankFunc A R o.toZFSet ρ`;
+- **carrier-indexed well-foundedness (`wellFounded_iff_internal`) and rank-function equivalence:**
+  the relation `fun x y : A => ZFSet.pair (x : ZFSet.{u}) y ∈ R` is well-founded in `V` if and only
+  if `IsWellFoundedIn C A R` (stated in `wellFounded_iff_internal`), and equivalently if and only if
+  there exist an ordinal `o : Ordinal.{u}` with `o.toZFSet ∈ C` and a rank function `ρ ∈ C`
+  satisfying `IsRankFunc A R o.toZFSet ρ` (combining `exists_exact_rank_surj` with the direct
+  converse);
 - **exact surjective rank function (`exists_exact_rank_surj`):** when `IsWellFoundedIn C A R`,
   there exist an ordinal `γ : Ordinal.{u}` with `γ.toZFSet ∈ C` and `ρ ∈ C` satisfying both
   `ZFSet.IsSurjFunc A γ.toZFSet ρ` and `IsRankFunc A R γ.toZFSet ρ`. In particular, if `A` is
@@ -254,8 +256,8 @@ class-relativized semantics `ProjectiveFormula.RealizeC`, and set-model speciali
   real quantification (via interleaving two reals `x, y` into `n ↦ if n % 2 = 0 then x (n/2) else y (n/2)`),
   `∧`, and `∨` (both in `V` and in every transitive `C ⊨ ZF`), and under number quantification
   (`∀ n`, `∃ n`) in `V` (using countable choice for reals; inside pure `ZF` classes `C ⊨ ZF`,
-  `Σ¹₁`/`Π¹₁` and `Σ¹₂` number-quantifier contraction holds without Choice via leftmost branches
-  and Kleene trees in §1.2); dually for `Π¹_k`;
+  `Σ¹₁`/`Π¹₁` number-quantifier contraction holds without Choice via leftmost branches of Kleene
+  trees in §1.2); dually for `Π¹_k`;
 - **prenex normal form and least-witness Skolemization:** every `ArithFormula r n` is equivalent
   (in both `V` and `C`) to a prenex formula, and every prenex formula `φ(a, env)` is equivalent to
   `∃ w : ℕ → ℕ, ∀ k : ℕ, ψ(w, a, env, k)` for a quantifier-free `ψ`, where the canonical witness
@@ -370,8 +372,8 @@ SecondOrderArithmetic §0.1 (`omegaModel`, `stdModel`, `L2`); §§0.1, 1.1–1.2
 
 ### 2.1 Mostowski's absoluteness theorem
 
-Prove, for every transitive class `C ⊨ ZF` and `∀ i, MemReal C (a i)` (Mostowski 1959; Jech 2003,
-Theorem 25.4):
+Prove, for every transitive class `C ⊨ ZF` and `∀ i, MemReal C (a i)` (Jech 2003, Theorem 25.4;
+compare Mostowski 1955):
 
 - **`mostowski_sigma11_absoluteness`:** for every `φ : Sigma11 r n`,
   `φ.RealizeC C a env ↔ φ.RealizeV a env`;
@@ -447,9 +449,11 @@ Prove, for every transitive class `C ⊨ ZF`, every `ZFSet`-tree `T ∈ C` on `�
 
 ### 2.3 Shoenfield's absoluteness theorem
 
-Prove Shoenfield's absoluteness theorem (Shoenfield 1961; Jech, Theorem 25.20; Kanamori, §13)
-in its class-vs.-`V`, inner-model, relative-class `C ⊆ D`, same-rank set-model, and
-`Language.set.Formula.Realize` forms, with zero Choice assumed in `C`, `D`, `M`, or `N`:
+Prove Shoenfield's absoluteness theorem (Shoenfield 1961; Jech 2003, Theorem 25.20, which states
+the theorem for inner models with `DC`, whereas the well-ordered-carrier route of §0.3 used here
+requires only pure `ZF`; Kanamori 2009, §13) in its class-vs.-`V`, inner-model, relative-class
+`C ⊆ D`, same-rank set-model, and `Language.set.Formula.Realize` forms, with zero Choice assumed in
+`C`, `D`, `M`, or `N`:
 
 - **tree-level absoluteness:** for a transitive class `C ⊨ ZF`, a `ZFSet`-tree `T ∈ C` on
   `ω × ω`, and `∀ γ : Ordinal.{u}, γ < (Cardinal.aleph 1).ord → γ.toZFSet ∈ C`,
@@ -463,7 +467,9 @@ in its class-vs.-`V`, inner-model, relative-class `C ⊆ D`, same-rank set-model
 - **relative Shoenfield absoluteness (`shoenfield_sigma12_rel`):** for transitive classes `C ⊆ D`
   both satisfying `ZF`, if every ordinal `γ` that is countable in `D`
   (`γ.toZFSet ∈ D ∧ ∃ f ∈ D, ZFSet.IsSurjFunc ZFSet.omega γ.toZFSet f`) belongs to `C`, then every
-  `Σ¹₂` and `Π¹₂` formula with real parameters in `C` has the same truth value in `C` and `D`;
+  `Σ¹₂` formula with real parameters in `C` has the same truth value in `C` and `D` (stated in
+  `shoenfield_sigma12_rel`; the dual `Π¹₂` statement follows immediately via
+  `ProjectiveFormula.realize_neg`);
 - **same-rank transitive set models (`shoenfield_same_rank_models`):** for transitive sets `M ⊆ N`
   both satisfying `ZF` with `ZFSet.rank N ≤ ZFSet.rank M`, every ordinal of `N` already belongs to
   `M`, so every `Σ¹₂` and `Π¹₂` formula with real parameters in `M` is absolute between `M` and `N`
@@ -500,7 +506,7 @@ infinite branch in `C`, whose first coordinate is a real `y' ∈ C` witnessing `
 
 For any uncountable cardinal `κ : Cardinal.{u}` (`ℵ₀ < κ`, regular or singular), let
 `H_κ = hereditarilyLT κ` (TransitiveModelsAndAbsoluteness §0.4). Prove (Lévy 1965, Theorem 36;
-Kunen 1980, Chapter IV, Theorem 7.15; Kanamori 2009, §13; and Jech 2003, Lemma 25.25 for the
+Kanamori 2009, §13; compare Kunen 1980, Chapter IV, §7; and Jech 2003, Lemma 25.25 for the
 `Σ¹₂`-over-`H_{ℵ₁}` equivalence in the third bullet):
 
 - **Lévy's `Σ₁`-absoluteness theorem (`levy_sigma1_absoluteness`):** for every uncountable cardinal
@@ -571,11 +577,14 @@ Forcing §5.6). Prove:
   (directly from `shoenfield_same_rank_models` applied to `M ⊆ ext`);
 - **Truth-lemma and `PName.Forces` check-name forms (via §1.3):** translating `φ, ψ` into
   `Language.set.Formula` (§1.3) and assigning ground check names `checkCode o` to `(a, env)`:
-  1. truth in `M` is equivalent to truth of the translated formula in `PName.extension P.groundNames G`
-     at check names, and to `∃ p ∈ G, PName.Forces P.groundNames tr_φ checkAssign Fin.elim0 p`;
-  2. when `[Countable M]`, for every condition `p : P.Cond`, `p` forces the translated `Σ¹₂` or
-     `Π¹₂` formula at check names if and only if the formula already holds in `M` (using
-     `CodedPreorder.exists_mem_isGeneric_codedDenseSets`, Forcing §4.7).
+  1. when `o ∈ G`, truth in `M` is equivalent to truth of the translated formula in
+     `PName.extension P.groundNames G` at check names, and to the existence of a condition `p ∈ G`
+     forcing the translated formula via `PName.Forces` at those check names;
+  2. when `[Countable M]`, for every condition `p : P.Cond` with **`p ≤ o`** (so that every generic
+     filter through `p` contains `o` and evaluates `checkCode o` faithfully to the ground parameters;
+     equivalently, for every `p : P.Cond` when `o` is a greatest element of `P.Cond`), `p` forces
+     the translated `Σ¹₂` or `Π¹₂` formula at check names if and only if the formula already holds
+     in `M` (using `CodedPreorder.exists_mem_isGeneric_codedDenseSets`, Forcing §4.7).
 
 *Needs:* Tau Ceti `TauCeti.Forcing.CodedPreorder`, `TauCeti.Forcing.CodedPreorder.codedDenseSets`,
 `TauCeti.Forcing.CodedPreorder.exists_mem_isGeneric_codedDenseSets`,
@@ -587,9 +596,14 @@ Forcing §5.6). Prove:
 
 - For the trivial one-element preorder, the material extension coincides with `M` and all three
   equivalences reduce to reflexivity.
-- No condition of any coded preorder over a countable transitive `M ⊨ ZFC` can force a `Σ¹₂` or
-  `Π¹₂` sentence with ground real parameters to take a truth value different from its truth value
+- No condition `p ≤ o` of a coded preorder over a countable transitive `M ⊨ ZFC` can force a `Σ¹₂`
+  or `Π¹₂` sentence at `checkCode o` parameters to take a truth value different from its truth value
   in `M`.
+- The hypothesis `p ≤ o` is necessary because `CodedPreorder` does not assume a greatest element:
+  in the two-element discrete preorder `{o, p}` with `o` and `p` incomparable, `G = {p}` is the
+  unique generic filter containing `p`, and at `G = {p}` every `checkCode o y` evaluates to `∅`, so
+  `p` forces the same truth value for two ground real parameters `a = fun _ => 0` and
+  `a' = fun _ => 1` on `a(0) = 0` even though they disagree in `M`.
 
 ### 3.2 Non-vacuity via Cohen and collapse forcing, and the `Σ¹₃` / `Π¹₃` boundary
 
@@ -722,20 +736,21 @@ The following belong elsewhere:
 
 ## References
 
-- A. Mostowski, "On various degrees of constructibility", *Fundamenta Mathematicae* **46** (1959),
-  259–270.
+- A. Mostowski, "Contributions to the theory of definable sets and functions", *Fundamenta
+  Mathematicae* **42** (1955), 271–275.
 - J. R. Shoenfield, "The problem of predicativity", in *Essays on the Foundations of Mathematics*,
   Magnes Press, Hebrew University, Jerusalem (1961), pp. 132–139.
 - A. Lévy, *A Hierarchy of Formulas in Set Theory*, Memoirs of the American Mathematical Society
   **57** (1965), Theorem 36 (`H_κ ≺_{Σ₁} V`).
 - K. Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980):
-  Chapter IV, §§3–5 and Theorem 7.15 (absoluteness of well-foundedness and Lévy reflection), and
+  Chapter IV, §§3–5 and §7 (absoluteness of well-foundedness and reflection/hereditary sets), and
   Chapter VII (forcing extensions).
 - T. Jech, *Set Theory*, 3rd Millennium Edition, Springer Monographs in Mathematics (2003):
   Chapter 12 and Chapter 25, "Descriptive Set Theory" (Lemma 25.3; Theorem 25.4, Mostowski
   absoluteness; Theorem 25.20, Shoenfield's absoluteness theorem; Lemma 25.25, `Σ¹₂` as `Σ₁` over
   `H(ω₁)`).
-- A. Kanamori, *The Higher Infinite*, 2nd ed., Springer (2009): §13, "Descriptive Set Theory" (Lévy
-  `Σ₁`-absoluteness and Shoenfield's absoluteness theorem via the `ℵ₁`-Suslin Shoenfield tree).
+- A. Kanamori, *The Higher Infinite*, 2nd ed., Springer (2009): §13, "`Π¹₁` Sets and `L`" (in
+  Chapter 2, "Forcing and Sets of Reals": Lévy `Σ₁`-absoluteness and Shoenfield's absoluteness
+  theorem via the `ℵ₁`-Suslin Shoenfield tree).
 - Y. N. Moschovakis, *Descriptive Set Theory*, 2nd ed., Mathematical Surveys and Monographs **155**,
   AMS (2009), Chapters 1–2.

@@ -119,8 +119,8 @@ def IsWellOrderOn (X W : ZFSet.{u}) : Prop :=
 /-- Absoluteness of infinite tree branches on any well-ordered carrier in a transitive class
 `C ⊨ ZF` (README 0.3). -/
 theorem tree_hasBranch_iff_hasBranchIn {C : ZFClass.{u}} {X W T : ZFSet.{u}}
-    (hC : ZFClass.IsTransitive C) [C ⊨ Theory.zf] (hX : X ∈ C) (hW : W ∈ C) (hWO : IsWellOrderOn X W)
-    (hT : T ∈ C) (hTree : IsZFTree X T) :
+    (hC : ZFClass.IsTransitive C) [C ⊨ Theory.zf] (hX : X ∈ C) (hW : W ∈ C)
+    (hWO : IsWellOrderOn X W) (hT : T ∈ C) (hTree : IsZFTree X T) :
     HasBranch X T ↔ HasBranchIn C X T :=
   sorry
 
@@ -261,15 +261,15 @@ def omegaModelOfClass (C : ZFClass.{u})
 /-! ## Layer 2: Mostowski, Shoenfield, and Lévy absoluteness -/
 
 /-- **Mostowski's absoluteness theorem for `Σ¹₁`** on transitive classes `C ⊨ ZF` (README 2.1). -/
-theorem mostowski_sigma11_absoluteness {C : ZFClass.{u}} (hC : ZFClass.IsTransitive C) [C ⊨ Theory.zf]
-    {r n : ℕ} (φ : Sigma11 r n) {a : Fin r → ℕ → ℕ} (ha : ∀ i, MemReal C (a i))
+theorem mostowski_sigma11_absoluteness {C : ZFClass.{u}} (hC : ZFClass.IsTransitive C)
+    [C ⊨ Theory.zf] {r n : ℕ} (φ : Sigma11 r n) {a : Fin r → ℕ → ℕ} (ha : ∀ i, MemReal C (a i))
     (env : Fin n → ℕ) :
     φ.RealizeC C a env ↔ φ.RealizeV a env :=
   sorry
 
 /-- **Mostowski's absoluteness theorem for `Π¹₁`** on transitive classes `C ⊨ ZF` (README 2.1). -/
-theorem mostowski_pi11_absoluteness {C : ZFClass.{u}} (hC : ZFClass.IsTransitive C) [C ⊨ Theory.zf]
-    {r n : ℕ} (φ : Pi11 r n) {a : Fin r → ℕ → ℕ} (ha : ∀ i, MemReal C (a i))
+theorem mostowski_pi11_absoluteness {C : ZFClass.{u}} (hC : ZFClass.IsTransitive C)
+    [C ⊨ Theory.zf] {r n : ℕ} (φ : Pi11 r n) {a : Fin r → ℕ → ℕ} (ha : ∀ i, MemReal C (a i))
     (env : Fin n → ℕ) :
     φ.RealizeC C a env ↔ φ.RealizeV a env :=
   sorry
@@ -291,7 +291,8 @@ theorem sigma12_isAlephOneSuslin {r : ℕ} (φ : Sigma12 (r + 1) 0) (a : Fin r �
 
 /-- **Shoenfield's absoluteness theorem for `Σ¹₂`** between a transitive class `C ⊨ ZF` containing
 all countable ordinals and `V` (README 2.3). -/
-theorem shoenfield_sigma12_absoluteness {C : ZFClass.{u}} (hC : ZFClass.IsTransitive C) [C ⊨ Theory.zf]
+theorem shoenfield_sigma12_absoluteness {C : ZFClass.{u}} (hC : ZFClass.IsTransitive C)
+    [C ⊨ Theory.zf]
     (hω₁ : ∀ γ : Ordinal.{u}, γ < (Cardinal.aleph.{u} 1).ord → γ.toZFSet ∈ C)
     {r n : ℕ} (φ : Sigma12 r n) {a : Fin r → ℕ → ℕ} (ha : ∀ i, MemReal C (a i))
     (env : Fin n → ℕ) :
@@ -300,7 +301,8 @@ theorem shoenfield_sigma12_absoluteness {C : ZFClass.{u}} (hC : ZFClass.IsTransi
 
 /-- **Shoenfield's absoluteness theorem for `Π¹₂`** between a transitive class `C ⊨ ZF` containing
 all countable ordinals and `V` (README 2.3). -/
-theorem shoenfield_pi12_absoluteness {C : ZFClass.{u}} (hC : ZFClass.IsTransitive C) [C ⊨ Theory.zf]
+theorem shoenfield_pi12_absoluteness {C : ZFClass.{u}} (hC : ZFClass.IsTransitive C)
+    [C ⊨ Theory.zf]
     (hω₁ : ∀ γ : Ordinal.{u}, γ < (Cardinal.aleph.{u} 1).ord → γ.toZFSet ∈ C)
     {r n : ℕ} (φ : Pi12 r n) {a : Fin r → ℕ → ℕ} (ha : ∀ i, MemReal C (a i))
     (env : Fin n → ℕ) :
