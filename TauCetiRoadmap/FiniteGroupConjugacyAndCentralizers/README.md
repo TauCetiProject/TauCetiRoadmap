@@ -16,20 +16,21 @@ socle. These models are Frobenius groups, inversion extensions, `PGL(2,7)`,
 a twisted semilinear group `M(9)` of order 720, `SL₂(F₃)` and `GL₂(F₃)`.
 The class lists of `PSL₂(F_q)` and, for odd `q`, of `PGL₂(F_q)` are proved
 for every finite field and specialized to the catalogue. The roadmap also
-proves two general results. For every `K`, the finite groups with at most
-`K` classes form finitely many isomorphism classes. Whenever `G` has at
-least ten classes, `κ(G)≥51`.
+proves three general results. A finite group with at most `K` classes has
+order at most `K^(2^(K−1))` (Landau's bound). For every `K`, the finite
+groups with at most `K` classes form finitely many isomorphism classes.
+Whenever `G` has at least ten classes, `κ(G)≥51`.
 
 The roadmap builds on FiniteGroupInvariants, for minimal normal subgroups
 and socles; on CharacterTheory, for Frobenius kernels and complements and
-for the conjugacy classes of `GL₂(F_q)`; and on Landau's bound in Tau Ceti,
-which bounds the order of a finite group by its class number. It feeds
-HopfBraidingAndDoubles, which consumes κ, the catalogue and the finiteness
-theorem. Complete classifications of all groups with at most nine classes
+for the conjugacy classes of `GL₂(F_q)`. It feeds HopfBraidingAndDoubles,
+which consumes κ, the catalogue and the finiteness theorem, and
+QuasiHopfAlgebrasAndTwists, which uses the order bound. Complete classifications of all groups with at most nine classes
 are literature results cited in References; the roadmap does not state or
 prove them.
 
-Layer 0 proves the finiteness theorem, the bound on κ, and the class and
+Layer 0 proves the order bound and the finiteness theorem, the bound on κ,
+and the class and
 centralizer formulas for products, inversion extensions, fixed-point-free
 semidirect products, and dihedral and generalized quaternion groups. Layer 1
 treats the simple groups, Layer 2 the abelian and nilpotent groups, and
@@ -68,33 +69,50 @@ References as mathematical sources.
 
 ## Layer 0: general class-number tools
 
-### 0.1 Finiteness of the groups with bounded class number
+### 0.1 The class-number order bound and finiteness
 
-Landau's theorem [Landau03] bounds the order of a finite group by its class
-number: `k(G)≤K ⇒ |G|≤B_K:=K^(2^(K−1))`. Tau Ceti proves it as
-`TauCeti.natCard_le_pow_two_pow_sub_one_of_natCard_conjClasses_le`, from
-the class equation `Σ_i 1/d_i=1` over the centralizer orders `d_i` of the
-class representatives; this roadmap uses that theorem and does not prove the
-bound again.
+For every integer `K≥1` prove Landau's bound
+
+`k(G)≤K ⇒ |G|≤B_K:=K^(2^(K−1))`.
+
+Sort the `k=k(G)` centralizer orders of the class representatives as
+`1≤d₁≤⋯≤d_k=|G|`. The class equation and the orbit–centralizer formula give
+`Σ_i 1/d_i=1`. For `P_j=∏_(i<j)d_i` and `q_j=1−Σ_(i<j)1/d_i`, prove that
+`P_j q_j` is a positive integer and `1/P_j≤q_j≤(k−j+1)/d_j`. Thus
+`d_j≤(k−j+1)P_j`; induction gives `d_j≤k^(2^(j−1))`, and monotonicity in `k`
+gives the displayed bound. Include `k=1`, the trivial group.
 
 For every integer `K≥1`, prove that the isomorphism classes of finite groups
 with `k(G)≤K` form a finite set: there is a finite family of pairwise
 nonisomorphic finite groups, each of order at most `B_K`, such that every
-such `G` is isomorphic to exactly one member. This follows from Landau's
+such `G` is isomorphic to exactly one member. This follows from the order
 bound and the finiteness of the group structures on `Fin n`. The theorem
 includes the trivial group and is not an enumeration algorithm.
-*Needs:* Tau Ceti `TauCeti.natCard_le_pow_two_pow_sub_one_of_natCard_conjClasses_le`;
-Mathlib `MulEquiv`, `Fintype.equivFin` and finite types.
+
+Source: [Landau03, printed pp. 674–676] writes the class equation as
+`Σ_i 1/g_i=1` with `g₁=|G|`, bounds the denominators recursively on
+p. 675 and concludes on p. 676 that only finitely many groups have a given
+class number. The closed form `B_K` is the effective form of that
+recursion; it is not printed there. This section is the only place the
+bound is proved; QuasiHopfAlgebrasAndTwists §4.4 and HopfBraidingAndDoubles
+§3.7 apply it.
+*Needs:* Mathlib `sum_conjClasses_card_eq_card` in
+`GroupTheory/ClassEquation.lean`,
+`MulAction.card_orbit_mul_card_stabilizer_eq_card_group`, `MulEquiv`,
+`Fintype.equivFin` and finite types.
 
 **Checks.**
-- `K=1`: the family is the trivial group alone, and `B_1=1`.
+- `K=1`: the family is the trivial group alone, and `B_1=1`
+  ([Landau03, printed p. 674]).
 - `K=2`: the only groups with at most two classes are the trivial group and
   `C₂`, both of order at most `B_2=4`; `C₃`, with three classes, is not in
-  the family.
+  the family ([Landau03, printed p. 674]).
+- The bound is not sharp for `K≥2`: `B_2=4` while `C₂` has order 2, and
+  `B_3=81` while the largest group with three classes is `S₃`, of order 6.
 
 ### 0.2 Reusable class and centralizer families
 
-Prove the following four families of statements once, for arbitrary
+Prove the following five families of statements once, for arbitrary
 parameters; the explicit models of Layers 1–3 specialize them to their
 displayed actions.
 
@@ -130,8 +148,10 @@ displayed actions.
    `⟨a,b | aⁿ=b²=1, bab⁻¹=a⁻¹⟩`, Mathlib's `DihedralGroup n`, the classes
    are `{1}`, `{a^(n/2)}`, the `n/2−1` pairs `{aʲ,a⁻ʲ}` and the two
    reflection classes of `b` and `ab`; the centralizers are `G`, `G`, `⟨a⟩`,
-   `⟨a^(n/2),b⟩` and `⟨a^(n/2),ab⟩`, the last two isomorphic to `V₄`. Hence
-   `k=n/2+3` and `κ=2k+(n/2−1)n+2·4=n²/2+14`. For odd `n` the dihedral
+   `⟨a^(n/2),b⟩` and `⟨a^(n/2),ab⟩`, the last two isomorphic to `V₄`. The
+   class number `k=n/2+3` is Tau Ceti's
+   `TauCeti.card_conjClasses_dihedralGroup_even`, for every even `n≠0`;
+   prove the class list, the centralizers and `κ=2k+(n/2−1)n+2·4=n²/2+14`. For odd `n` the dihedral
    group is case 2 with `H=Cₙ` and `m=2`, so `k=(n+3)/2` and
    `κ=(n²+7)/2`; the class number agrees with Mathlib's
    `DihedralGroup.card_conjClasses_odd`.
@@ -148,8 +168,9 @@ displayed actions.
 Each later model names the case it specializes and proves only its
 model-specific inputs: the presentation, the action, the fixed-point-free
 property and the identification of the socle.
-*Needs:* CharacterTheory §8.1; Tau Ceti `ConjClasses.prodEquiv` and
-`ConjClasses.natCard_prod`; Mathlib `SemidirectProduct`, `DihedralGroup`,
+*Needs:* CharacterTheory §8.1; Tau Ceti `ConjClasses.prodEquiv`,
+`ConjClasses.natCard_prod` and `TauCeti.card_conjClasses_dihedralGroup_even`;
+Mathlib `SemidirectProduct`, `DihedralGroup`,
 `QuaternionGroup`, `ConjClasses` and `Subgroup.centralizer`.
 
 **Checks.**
@@ -1591,7 +1612,8 @@ subgroups. Hence the socle is ⟨a²⟩≅C₆, with classes 1, a⁶,
 This roadmap owns the explicit models above: their presentations or
 matrix and permutation models, orders, socles, exhaustive conjugacy
 classes, centralizer isomorphisms, class numbers of the centralizers and
-the values of κ. It owns the finiteness theorem of §0.1, the reusable
+the values of κ. It owns the class-number order bound and the finiteness
+theorem of §0.1, the reusable
 class families of §0.2, the centred-group order bounds
 and the implication κ(G)≤50 ⇒ k(G)≤9 of §0.3, and the socle-parameter
 bounds of §0.4. It does not own a classification of all finite groups with
@@ -1602,9 +1624,8 @@ FiniteGroupInvariants; Frobenius kernels and complements and the classes
 of GL₂(F_q) belong to CharacterTheory. Characters of these groups and of
 their centralizers, the Drinfeld double and its modular data belong to
 HopfBraidingAndDoubles, which consumes κ as the number of simple modules
-of the double. Landau's order bound is Tau Ceti's
-`TauCeti.natCard_le_pow_two_pow_sub_one_of_natCard_conjClasses_le`, which
-realizes QuasiHopfAlgebrasAndTwists §4.4; this roadmap uses it.
+of the double. QuasiHopfAlgebrasAndTwists §4.4 and HopfBraidingAndDoubles
+§3.7 apply the order bound of §0.1 and do not prove it again.
 
 ## Exact supplier contracts
 
@@ -1621,6 +1642,15 @@ Use `ConjClasses`, `Subgroup.centralizer`, `Subgroup.center`,
 `Matrix.ProjectiveSpecialLinearGroup` with
 `Matrix.ProjectiveSpecialLinearGroup.rank_two_simple`, finite fields and
 `GaloisField`, and `Polynomial.cyclotomic`.
+
+### From Tau Ceti
+
+At the pinned commit, `ConjClasses.prodEquiv` and `ConjClasses.natCard_prod`
+(`TauCeti/Algebra/Group/Conj/Prod.lean`) supply the classes and class number
+of a direct product, used by §0.2 case 1, and
+`TauCeti.card_conjClasses_dihedralGroup_even`
+(`TauCeti/GroupTheory/SpecificGroups/Dihedral/Basic.lean`) supplies the even
+dihedral class number, used by §0.2 case 4.
 
 ### From FiniteGroupInvariants
 
@@ -1640,14 +1670,14 @@ supplies the four class families of `GL₂(F_q)`, with
 
 **Source limitation.** [CGR] Theorem 2 and its proof on printed pp. 13–14,
 [Landauer] printed p. 3 and Table I on printed p. 50, and [PS20] printed
-pp. 1–6 are the source locators read for this roadmap. The full texts of
+pp. 1–6 are the source locators read for this roadmap, as is [Landau03]
+printed pp. 674–676, read in the Göttingen digitization. The full texts of
 [VLnil85], [VLsocle86] and [VLproperties86], and the tables of [VL85, VL86],
 were not read; their theorem and page locators below are reported, and the
-sentences citing them say so. [Landau03] was not read either; it is cited
-for Landau's theorem as Tau Ceti's implementation cites it. No target
-depends on these unread texts: every model, class list and centralizer
-above is derived from its own presentation, and Landau's bound is a Tau
-Ceti theorem.
+sentences citing them say so. No target depends on these unread texts:
+every model, class list and centralizer above is derived from its own
+presentation, and the order bound of §0.1 is proved from the class
+equation.
 
 - [CGR] A. Coste, T. Gannon and P. Ruelle, *Finite Group Modular Data*,
   [hep-th/0001158v2](https://arxiv.org/abs/hep-th/0001158v2),
@@ -1655,9 +1685,13 @@ Ceti theorem.
   `SL₂(F₃)` among its groups; the proof on printed p. 14 states the values
   ℓ(2)=2, ℓ(3)=3, ℓ(4)=4 and ℓ(5)=8 used in §0.3.
 - [Landau03] E. Landau, *Über die Klassenzahl der binären quadratischen
-  Formen von negativer Discriminante*, Math. Ann. 56 (1903), 671–676. The
-  finiteness of the groups with a given class number and the effective
-  bound used in §0.1.
+  Formen von negativer Discriminante*, Math. Ann. 56 (1903), 671–676,
+  [DOI 10.1007/BF01444311](https://doi.org/10.1007/BF01444311),
+  [Göttingen digitization](https://gdz.sub.uni-goettingen.de/id/PPN235181684_0056).
+  Printed p. 674 introduces the class equation `n=ν₁+⋯+ν_h` and treats
+  `h=1,2`; p. 675 rewrites it as `Σ_i 1/g_i=1` with `g₁=n` and bounds the
+  `g_i` recursively; p. 676 concludes that only finitely many groups have
+  a given class number. Used in §0.1.
 - [Landauer] C. A. Landauer, *Simple Groups with 9, 10, and 11 Conjugate
   Classes*, PhD thesis, California Institute of Technology, 1973
   (submitted 11 July 1972),

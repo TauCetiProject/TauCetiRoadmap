@@ -14,7 +14,12 @@ TauCeti.FiniteHopfModuleCat monoidal carrier; the all-module correspondence
 needs the monoidal structure supplied by HopfologicalAlgebra 2.1. The double
 D(H) and its braided centre equivalence lack the double carrier at the pin:
 these are constructed by Layer 3 of the README. No formal double symbol or
-placeholder centre-equivalence proposition is introduced here. The ribbon
+placeholder centre-equivalence proposition is introduced here. For the same
+reason the finite-group results of README 3.3–3.8 are not stated: the
+centralizer-induced simple modules, the comparison of the CGR S and T
+matrices with the categorical trace and twist, and the finiteness of the
+groups whose double has at most R simple modules are all statements about
+modules over D(ℂG), which has no carrier at the pin. The ribbon
 dictionary of README 2.2 needs explicit rigid and braiding instances: the
 native `FiniteHopfModuleCat.rigidCategory` is a definition depending on
 antipode bijectivity, and no braiding is yet attached to each R-matrix.
