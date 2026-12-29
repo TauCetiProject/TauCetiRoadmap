@@ -859,7 +859,7 @@ no second definition of the contour or the bijection.
   and continuous length, target and evaluation. Use these for §§1.1, 1.3 and
   2.5, and `MoorePath.map` with `MoorePath.continuous_map_of_continuous_uncurry`
   for translation in §1.1.
-- `TauCeti.Probability.RandomField.GaussianField` has
+- `TauCeti.Probability.RandomField.GaussianField.Basic` has
   `TauCeti.exists_isGaussianProcess_coord` for a positive semidefinite covariance and
   `TauCeti.map_eq_of_isGaussianProcess` for equality of product laws with equal means
   and covariances. For continuous paths use `TauCeti.Probability.Process.PathLaw.Continuous`,
