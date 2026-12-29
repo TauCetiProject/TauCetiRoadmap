@@ -395,7 +395,8 @@ in `KP⁺` as a relation of `(X, φ, s)`, with formulas coded in `V_ω`.
 For a limit ordinal `α > ω` and `X ⊆ L_α` with `(X, ∈) ≺_{Σ₁} (L_α, ∈)`, prove that the Mostowski
 collapse of `X` is `L_β` for some `β ≤ α` (Gödel's condensation lemma, in the form of Devlin,
 *Constructibility*, Chapter II, §5). Here `≺_{Σ₁}` is Lévy `Σ₁`-elementarity,
-TransitiveModelsAndAbsoluteness §1.2: the inclusion preserves formulas `∃ y₁ ⋯ ∃ yₖ ψ` with `ψ` in
+TransitiveModelsAndAbsoluteness §1.2: the inclusion preserves and reflects formulas
+`∃ y₁ ⋯ ∃ yₖ ψ` with `ψ` in
 `Δ₀` and parameters from `X`. This is weaker than elementarity for the `Σ` formulas of §1.1, which
 allow bounded `∀` in front of `∃`, and it is all the route uses. Full elementarity and admissibility
 of `α` are special cases; this is the generality in which the lemma is used for `L`, so it is stated
