@@ -13403,7 +13403,7 @@ By the trace formula of §RD.6.95, (d) bounds the sum under every `ι`: `|ι(Kl_
 3. Expanding the trace, `tr(θ^d | W_M)` is the sum, over cyclic sequences `(i_r, a_r)`, `r` modulo `d`, of indices of the window, of `∏_r U_(i_r i_(r+1))(k_r)` with `k_r = q·a_r − a_(r+1)`. Expanding the right side of (b), the product of the entries of `U(u_s^(q^(d−1−r)))` along a cycle `(i_r)` is the sum over tuples `(k_r)` in `[−c, c]^n` of `∏_r U_(i_r i_(r+1))(k_r)·u_s^N` with `N = Σ_r k_r·q^(d−1−r)`, so the right side is the sum over cycles and tuples of that product times `Σ_s u_s^N`.
 4. For `k_r = q·a_r − a_(r+1)` the sum telescopes: `N = (q^d − 1)·a_0`. Conversely, a tuple `(k_r)` with `q^d − 1` dividing every component of `N` comes from exactly one cyclic sequence: `a_0 = N/(q^d − 1)` and `a_(r+1) = q·a_r − k_r`, which closes up because `a_d = q^d·a_0 − N = a_0`. Rotating the indices, `a_r = (Σ_j k_(r+j)·q^(d−1−j))/(q^d − 1)`, so `|a_r| ≤ c·(1 + q + ⋯ + q^(d−1))/(q^d − 1) = c/(q − 1) < M` componentwise, and the sequence lies in the window. Tuples whose `N` is not divisible contribute `0`, and the others contribute `(q^d − 1)^n` times the term of their cyclic sequence; this is (b).
 
-*Needs:* §RD.6.6 *Dwork operators*; Mathlib `AddMonoidAlgebra`; Mathlib `Matrix.trace`.
+*Needs:* Mathlib `AddMonoidAlgebra`; Mathlib `Matrix.trace`.
 
 **Checks.**
 
