@@ -274,6 +274,7 @@ body:
         - CubicalHierarchiesAndCombination
         - CurieWeissModel
         - CurvesOverFiniteFields
+        - CutPointsAndDendrites
         - CyclicCoverDescent
         - CyclotomicClassGroupsAndStickelberger
         - CyclotomicHeckeAlgebras

@@ -525,7 +525,7 @@ including the computation of rotation maps and the complexity-theoretic applicat
 
 ### From Tau Ceti
 
-- `TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`:
+- `TauCeti/Analysis/InnerProductSpace/Spectrum.lean`:
   `LinearMap.IsSymmetric.eigenvalues_eq_of_eigenbasis` (an orthonormal basis diagonalizing a
   symmetric operator with a nonincreasing list of values gives the sorted eigenvalues), used in
   1.3.

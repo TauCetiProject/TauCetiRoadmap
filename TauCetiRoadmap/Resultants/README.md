@@ -175,7 +175,12 @@ from sections of the maps from cycles to homology.
 ### 0.2 The Koszul resolution of a split quotient
 
 The first case is a finite free `R`-module `N`. Show that `Sym N ⊗ ⋀^• N` resolves `R` and each
-strand of positive total degree is exact. The pinned Tau Ceti doesn't state this.
+strand of positive total degree is exact. For a finite basis of `N`, the pinned Tau Ceti has the
+graded Koszul resolution of the augmentation module of `Sym N`, over the opposite algebra,
+`TauCeti.SymmetricAlgebra.rightResolution`
+(`TauCeti/RingTheory/GradedAlgebra/Koszul/SymmetricAlgebra.lean`), and the exactness in every
+positive degree of the Koszul complex of the variables of a polynomial ring,
+`TauCeti.koszulComplex.exactAt_X` (`TauCeti/RingTheory/KoszulComplex/MvPolynomial.lean`).
 
 Let `0 → N → M → Q → 0` be a split exact sequence of `R`-modules with `N` flat. The Koszul
 complex `Sym M ⊗ ⋀^• N` of the map `N → M ⊂ Sym M` is a resolution of `Sym Q`, with augmentation

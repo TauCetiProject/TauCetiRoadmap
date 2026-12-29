@@ -1344,7 +1344,7 @@ For the sympathetic-algebra realizations, retain the fixed-C/countability hypoth
 
 #### Curvature
 
-Use five curvature classes for `W∈BC`. Positive curvature means `Hom(W,V₁)=0`; nonnegative curvature means `Hom(W,BdR⁺)=0`. Curvature zero, also called affine, means a finite successive extension of `V₁`. Negative curvature means that W embeds in `BdR^d` for some d, equivalently in `(BdR⁺)^d`. Nonpositive curvature means an embedding into a `B⁺_dR-Module`, interpreted as a period Vector Space with a `B⁺_dR` action. The distinctions between strict and weak signs are part of the definition.
+Use five curvature classes for `W∈BC`. Positive curvature means `Hom(W,V₁)=0`; nonnegative curvature means `Hom(W,BdR⁺)=0`. Curvature zero, also called affine, means a finite successive extension of `V₁`. Negative curvature means that W embeds in `BdR^d` for some d, equivalently in `(BdR⁺)^d`. Nonpositive curvature means an embedding into a `B⁺_dR-Module`, meaning the period Vector Space `Λ↦M⊗_{B⁺_dR}B⁺_dR(Λ)` of a finitely generated `B⁺_dR`-module M with its `B⁺_dR` action. The module M is part of the condition: every W embeds by `w↦1⊗w` into `Λ↦B⁺_dR(Λ)⊗_{ℚ_p}W(Λ)`, on which `B⁺_dR` acts, so an embedding into an arbitrary Vector Space with a `B⁺_dR` action would be no condition. The distinctions between strict and weak signs are part of the definition.
 
 **API.**
 
@@ -1352,7 +1352,7 @@ Use five curvature classes for `W∈BC`. Positive curvature means `Hom(W,V₁)=0
 - Nonnegative curvature means `Hom_VS(W,BdR⁺)=0`.
 - Affine curvature means having a finite filtration with `V₁` quotients.
 - Negative curvature means admitting an injection into `(BdR⁺)^d` for some finite d, equivalently `BdR^d`.
-- Nonpositive curvature means admitting an injection into a VS carrying a `B_dR⁺`-Module structure.
+- Nonpositive curvature means admitting an injection into the period Vector Space `Λ↦M⊗_{B⁺_dR}B⁺_dR(Λ)` of a finitely generated `B⁺_dR`-module M.
 - Every curvature predicate is invariant under BC isomorphism.
 
 Affine curvature is the closure of zero and `V₁` under isomorphisms and successive short exact extensions with quotient `V₁`. It is a finite-filtration condition, rather than a condition on one numerical height. All five curvature predicates use the distinguished additive and period objects in the sympathetic Vector Space category, including the finite powers and the restriction-of-scalars functor for period modules. (CN author copy Definition 3.5, p. 13.)
@@ -1365,7 +1365,7 @@ Affine curvature is the closure of zero and `V₁` under isomorphisms and succes
 - At `x≠∞`, `U₁/ℚ_p t_x` has height zero and positive curvature but not curvature zero.
 - The zero object satisfies all five predicates; strict height inequalities require nonzero objects.
 
-([CN (author copy)][CN-author], Definition 3.5, p. 13.)
+([CN (author copy)][CN-author], Definition 3.5, p. 13; a `B⁺_dR-Module` is there a Vector Space obtained by base change from a `B⁺_dR`-module, as in Definition 4.4(i), p. 21, which takes modules killed by a power of t.)
 
 *Needs:* [Sympathetic Vector Spaces](#sympathetic-vector-spaces); [Finite-Dimensional Banach–Colmez presentations](#finite-dimensional-banachcolmez-presentations); [Completed local period rings](#completed-local-period-rings); PadicHodgeTheory §§0.2–0.5 and 2.2, with the period-functor extension specified in [Sympathetic Vector Spaces](#sympathetic-vector-spaces).
 

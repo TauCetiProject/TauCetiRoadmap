@@ -48,8 +48,8 @@ symmetric powers as composites and the character of a composite at the torus; mu
 Schur coordinates; characteristic polynomials and characters at every element; the ring `Ξₙ`
 with its Schur basis and the determination of rational `SLₙ` representations by their characters
 on the determinant-one torus; and the multiplicities in `Symᵈ(V ⊕ Λ²V)`. The plethystic form of
-the character of a composite is not stated here, plethysm on the symmetric functions not being
-built at the pins.
+the character of a composite is not stated here; Tau Ceti's plethysm of a symmetric function with
+an element of a pre-λ ring is `TauCeti.SymmetricFunction.plethysm`.
 -/
 
 namespace TauCetiRoadmap.RepresentationTheory.ClassicalGroups

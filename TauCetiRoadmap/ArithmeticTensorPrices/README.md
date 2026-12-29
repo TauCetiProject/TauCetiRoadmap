@@ -952,7 +952,7 @@ Stated elsewhere and used here, not restated:
 - `TauCeti/Analysis/AbsoluteValue/ValuationSubring.lean`: `AbsoluteValue.valuationSubring`, `AbsoluteValue.valuationSubring_eq_top_iff`, `AbsoluteValue.mem_maximalIdeal_valuationSubring_iff`, used in 8.3 and 10.1.
 - `TauCeti/Analysis/Matrix/SingularValues.lean`: `Matrix.norm_det_eq_prod_singularValues`; `TauCeti/Analysis/Matrix/EckartYoung.lean`: `Matrix.isLeast_rankApproximation_l2`; `TauCeti/Analysis/InnerProductSpace/Gram/Hadamard.lean`: `Matrix.norm_det_le_prod_norm_toLp`; used in 3.2–3.3, 4.2, 7.2 and 11.2.
 - `TauCeti/LinearAlgebra/Matrix/AbsoluteValue.lean`: `Matrix.abs_det_le_prod_sum_abs`, `Matrix.abv_det_le_prod_of_le` (ultrametric rows), used in 3.3, 10.1 and 11.2.
-- `TauCeti/Analysis/SpecialFunctions/Log/SoftMaximum.lean`: `TauCeti.softMaximum` (log-sum-exp on `EuclideanSpace ℝ ι`, divided by the scale β), `TauCeti.sup'_le_softMaximum` (for β > 0), `TauCeti.softMaximum_le_sup'_add_log_card_div` (for β ≠ 0, nonempty ι); `TauCeti/Analysis/SpecialFunctions/Log/SumExp.lean`: `Finset.log_sum_exp_eq_add_log_sum_exp_sub` (nonempty index set); used in 8.1.
+- `TauCeti/Analysis/SpecialFunctions/Log/SoftMaximum.lean`: `TauCeti.softMaximum` (log-sum-exp on `EuclideanSpace ℝ ι`, divided by the scale β), `TauCeti.sup'_le_softMaximum` (for β > 0), `TauCeti.softMaximum_le_sup'_add_log_card_div` (for β ≠ 0, nonempty ι); `TauCeti/Analysis/SpecialFunctions/Log/SumExp/Basic.lean`: `Finset.log_sum_exp_eq_add_log_sum_exp_sub` (nonempty index set); used in 8.1.
 
 ### From TauCetiRoadmap.SpectralPointsOfPlacedTensors
 

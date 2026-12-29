@@ -774,7 +774,7 @@ complexes and crosscut complexes, shellability and Cohen–Macaulay posets.
 - `TauCeti/RingTheory/Polynomial/GaussianBinomial/Basic.lean`: `TauCeti.gaussianBinomial`,
   `TauCeti.prod_one_add_pow_mul_eq_sum_gaussianBinomial`: §§1.4, 3.4, 4.5.
   `TauCeti/Algebra/Ring/QPochhammer/Basic.lean`: `TauCeti.qFactorial`: §4.5.
-- `TauCeti/Algebra/Module/Submodule/Quotient.lean`: `Submodule.iccOrderIsoQuotientOfMapEq`: §4.2.
+- `TauCeti/Algebra/Module/Submodule/Quotient/Basic.lean`: `Submodule.iccOrderIsoQuotientOfMapEq`: §4.2.
 - `TauCeti/Data/Finset/Inversions.lean`: `Finset.inversions`: §4.5.
 
 ### From TauCetiRoadmap.EulerianPosetsAndCdIndex

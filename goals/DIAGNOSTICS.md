@@ -9,7 +9,7 @@ FILE`.
 
 Marked `[~]` with a `held:` clause in the items files until the README says what the item needs.
 
-- `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:4650): Dependencies line 6180 names sections of the layer in more than one place. Goals: GRH.
+- `ReductiveGroups.9A.1` (TauCetiRoadmap/ReductiveGroups/README.md:4652): Dependencies line 6182 names sections of the layer in more than one place. Goals: GRH.
 
 ## References that do not resolve
 
