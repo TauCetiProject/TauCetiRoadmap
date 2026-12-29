@@ -3,8 +3,11 @@ import TauCeti.KnotTheory.BraidWord.Jones
 import TauCeti.KnotTheory.Homfly.Jones
 import TauCeti.KnotTheory.Homfly.Reduced
 import TauCeti.KnotTheory.TemperleyLieb
+import TauCeti.MeasureTheory.Integral.Determinant.Andreief
 import TauCeti.QuantumGroups.QuantumInteger.Basic
-import TauCetiRoadmap.QuantumGroupModularData.Suggested
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Alternant
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
 
 /-!
 # Chern–Simons matrix integrals and torus-knot invariants: target signatures
@@ -25,10 +28,12 @@ The headlines stated below cover Layers 1–4:
   physical Stokes ray `g_s = -2πi/(k+2)`, `θ = -π/4` (`§2.2`).
 * Layer 3: direct bridge to `TauCeti.MarkovBraid.jonesTrace` and `TauCeti.TemperleyLieb.jonesDelta`
   on positive and mirror torus braids (`§3.1`), the exact Melvin–Morton–Rozansky semiclassical
-  Alexander limit for all `Re(u) > 0` (`§3.2`), and the Hopf-link / `S³` partition bridge to
-  type-`A₁` modular data of `QuantumGroupModularData §4.3` (`§3.3`).
-* Layer 4: closed-form evaluation of the `U(N)` Seifert matrix integral (`§4.1`), general
-  Schur-polynomial Wilson loops `W_{U(N)}^λ` via finite Adams operations with `p ∣ κ_μ` and
+  Alexander limit for all `Re(u) > 0` (`§3.2`), and the Hopf-link / `S³` partition evaluation at
+  physical level `ℓ = k + 2` matching the type-`A₁` modular `(S, T)` formulas of
+  `QuantumGroupModularData §4.3` (`§3.3`).
+* Layer 4: closed-form evaluation of the `U(N)` Seifert matrix integral via Tau Ceti's
+  `MeasureTheory.integral_det_mul_det` (`§4.1`), general Schur-polynomial Wilson loops `W_{U(N)}^λ`
+  via Tau Ceti's `TauCeti.diagramSchurPoly` and finite Adams operations with `p ∣ κ_μ` plus
   all-`n` `U(2) → SU(2)` reduction (`§4.2`), fundamental Weyl-ratio corollary, and comparison with
   `TauCeti.MarkovBraid.reducedHomfly` at `sl_N` specializations (`§4.3`).
 
@@ -258,27 +263,28 @@ theorem su2HopfCan_eq_sinh_ratio (a b : ℕ) {g_s : ℂ} {θ : ℝ}
       Complex.sinh ((((a : ℂ) + 1) * ((b : ℂ) + 1)) * g_s / 2) / Complex.sinh (g_s / 2) := by
   sorry
 
-/-- **Bridge from the `S³` partition integral to type-`A₁` `normalizedS`** (`§3.3`,
-`QuantumGroupModularData §4.3`). -/
+/-- **Bridge from the `S³` partition integral to type-`A₁` `normalizedS`** (`§3.3`, matching
+`QuantumGroupModularData §4.3` at `ℓ = k + 2`). -/
 theorem su2PartitionIntegral_unknot_physicalLevel_eq_normalizedS (k : ℕ) :
-    let ℓ : ℂ := (k : ℂ) + 2
-    su2PartitionIntegral 1 1 (-(2 * Real.pi * Complex.I) / ℓ) (-Real.pi / 4) =
+    let ℓ : ℝ := (k : ℝ) + 2
+    su2PartitionIntegral 1 1 (-(2 * Real.pi * Complex.I) / (ℓ : ℂ)) (-Real.pi / 4) =
       -(4 * Real.pi * Complex.I) * Complex.exp (-Complex.I * Real.pi / 4) *
-        Complex.exp (-Complex.I * Real.pi / ℓ) *
-        QuantumGroupModularData.normalizedS k 0 0 := by
+        Complex.exp (-Complex.I * Real.pi / (ℓ : ℂ)) *
+        ((Real.sqrt (2 / ℓ) * Real.sin (Real.pi / ℓ) : ℝ) : ℂ) := by
   sorry
 
-/-- **Bridge from the Hopf-link integral to type-`A₁` modular `(S, T)` data** (`§3.3`,
-`QuantumGroupModularData §4.3`). -/
-theorem su2HopfIntegral_physicalLevel_eq_modular (k : ℕ)
-    (a b : QuantumGroupModularData.Labels k) :
-    let ℓ : ℂ := (k : ℂ) + 2
-    su2MultiWilsonIntegral 1 1 [a.val + 1, b.val + 1] (-(2 * Real.pi * Complex.I) / ℓ) (-Real.pi / 4) =
+/-- **Bridge from the Hopf-link integral to type-`A₁` modular `(S, T)` data** (`§3.3`, matching
+`QuantumGroupModularData §4.3` `normalizedS` and `inverseTwist` on `Fin (k + 1)`). -/
+theorem su2HopfIntegral_physicalLevel_eq_modular (k : ℕ) (a b : Fin (k + 1)) :
+    let ℓ : ℝ := (k : ℝ) + 2
+    su2MultiWilsonIntegral 1 1 [a.val + 1, b.val + 1]
+        (-(2 * Real.pi * Complex.I) / (ℓ : ℂ)) (-Real.pi / 4) =
       -(4 * Real.pi * Complex.I) * Complex.exp (-Complex.I * Real.pi / 4) *
-        Complex.exp (-Complex.I * Real.pi / ℓ) *
-        QuantumGroupModularData.inverseTwist k a *
-        QuantumGroupModularData.inverseTwist k b *
-        QuantumGroupModularData.normalizedS k a b := by
+        Complex.exp (-Complex.I * Real.pi / (ℓ : ℂ)) *
+        Complex.exp (-Complex.I * Real.pi * ((a.val : ℂ) * ((a.val : ℂ) + 2)) / (2 * (ℓ : ℂ))) *
+        Complex.exp (-Complex.I * Real.pi * ((b.val : ℂ) * ((b.val : ℂ) + 2)) / (2 * (ℓ : ℂ))) *
+        ((Real.sqrt (2 / ℓ) *
+          Real.sin (((a.val : ℝ) + 1) * ((b.val : ℝ) + 1) * Real.pi / ℓ) : ℝ) : ℂ) := by
   sorry
 
 /-! ## Layer 4: U(N) matrix model, general Schur Wilson loops, colored RT, and sl_N HOMFLY -/
@@ -287,23 +293,22 @@ theorem su2HopfIntegral_physicalLevel_eq_modular (k : ℕ)
 def weylRho (N : ℕ) (i : Fin N) : ℂ :=
   ((N : ℂ) - 1) / 2 - (i.val : ℂ)
 
-/-- Size `|λ| = ∑_i λ_i` of a partition `λ : Fin N → ℕ`. -/
-def partitionSize (N : ℕ) (lam : Fin N → ℕ) : ℕ :=
-  ∑ i : Fin N, lam i
+/-- Quadratic Casimir invariant `κ_λ = ∑_i λ_i (λ_i - 2i - 1)` (`0`-indexed) of a Young diagram
+`λ` with at most `N` rows. -/
+def casimirKappa (N : ℕ) (lam : YoungDiagram) : ℤ :=
+  ∑ i : Fin N, (lam.rowLen i : ℤ) * ((lam.rowLen i : ℤ) - 2 * (i.val : ℤ) - 1)
 
-/-- Quadratic Casimir invariant `κ_λ = ∑_i λ_i (λ_i - 2i - 1)` (`0`-indexed) of `λ : Fin N → ℕ`. -/
-def casimirKappa (N : ℕ) (lam : Fin N → ℕ) : ℤ :=
-  ∑ i : Fin N, (lam i : ℤ) * ((lam i : ℤ) - 2 * (i.val : ℤ) - 1)
-
-/-- Bialternant evaluation of the `N`-variable Schur polynomial `s_λ(x_1, …, x_N)`
-(agrees with the true polynomial off the measure-zero diagonal `{x_i = x_j}`). -/
-def schurBialternant (N : ℕ) (lam : Fin N → ℕ) (x : Fin N → ℂ) : ℂ :=
-  (Matrix.of fun i j : Fin N => x j ^ (lam i + (N - 1 - i.val))).det /
-    (Matrix.of fun i j : Fin N => x j ^ (N - 1 - i.val)).det
-
-/-- Fundamental partition `□ = (1, 0, …, 0)` in `Fin N → ℕ`. -/
-def fundPartition (N : ℕ) : Fin N → ℕ :=
-  fun i => if i.val = 0 then 1 else 0
+/-- Single-row Young diagram of length `k` (`(k)` for `k ≥ 1`, empty diagram `⊥` for `k = 0`). -/
+def singleRowDiagram (k : ℕ) : YoungDiagram where
+  cells := (Finset.range k).image (fun j => (0, j))
+  isLowerSet := by
+    rintro ⟨r₁, c₁⟩ ⟨r₂, c₂⟩ hle hmem
+    simp only [Finset.mem_coe, Finset.mem_image, Finset.mem_range] at hmem ⊢
+    rcases hmem with ⟨j, hj, hpair⟩
+    cases hpair
+    rcases hle with ⟨hr, hc⟩
+    have hr0 : r₂ = 0 := Nat.eq_zero_of_le_zero hr
+    exact ⟨c₂, lt_of_le_of_lt hc hj, Prod.ext hr0.symm rfl⟩
 
 /-- Integrand of the `U(N)` Seifert matrix integral on `ℝ^N` with `a_N = e^{2iθ} / (2pq g_s)`. -/
 def uNPartitionIntegrand (N p : ℕ) (q : ℤ) (g_s : ℂ) (θ : ℝ) (y : Fin N → ℝ) : ℂ :=
@@ -319,25 +324,29 @@ def uNPartitionIntegral (N p : ℕ) (q : ℤ) (g_s : ℂ) (θ : ℝ) : ℂ :=
       ((Nat.factorial N : ℂ) * (2 * (Real.pi : ℂ)) ^ N)) *
     ∫ y : Fin N → ℝ, uNPartitionIntegrand N p q g_s θ y
 
-/-- General colored `U(N)` torus-knot Wilson-loop integral inserting `s_λ(e^{e^{iθ} y})`. -/
-def uNWilsonSchurIntegral (N p : ℕ) (q : ℤ) (lam : Fin N → ℕ) (g_s : ℂ) (θ : ℝ) : ℂ :=
+/-- General colored `U(N)` torus-knot Wilson-loop integral inserting Tau Ceti's Schur polynomial
+`TauCeti.diagramSchurPoly N ℂ lam` evaluated at `r ↦ exp(e^{iθ} y_r)`. -/
+def uNWilsonSchurIntegral (N p : ℕ) (q : ℤ) (lam : YoungDiagram) (g_s : ℂ) (θ : ℝ) : ℂ :=
   (Complex.exp (Complex.I * (N : ℂ) * (θ : ℂ)) /
       ((Nat.factorial N : ℂ) * (2 * (Real.pi : ℂ)) ^ N)) *
     ∫ y : Fin N → ℝ, uNPartitionIntegrand N p q g_s θ y *
-      schurBialternant N lam (fun r => Complex.exp (Complex.exp (Complex.I * (θ : ℂ)) * (y r : ℂ)))
+      MvPolynomial.eval
+        (fun r : Fin N => Complex.exp (Complex.exp (Complex.I * (θ : ℂ)) * (y r : ℂ)))
+        (TauCeti.diagramSchurPoly N ℂ lam)
 
 /-- Canonically framed colored `U(N)` Wilson-loop expectation value
 (`C_2^{U(N)}(λ) = (κ_λ + N|λ|) / 2`). -/
-def uNWilsonSchurCan (N p : ℕ) (q : ℤ) (lam : Fin N → ℕ) (g_s : ℂ) (θ : ℝ) : ℂ :=
-  Complex.exp (-(((casimirKappa N lam : ℂ) + (N : ℂ) * (partitionSize N lam : ℂ)) / 2) *
+def uNWilsonSchurCan (N p : ℕ) (q : ℤ) (lam : YoungDiagram) (g_s : ℂ) (θ : ℝ) : ℂ :=
+  Complex.exp (-(((casimirKappa N lam : ℂ) + (N : ℂ) * (lam.card : ℂ)) / 2) *
       ((p : ℂ) * (q : ℂ)) * g_s) *
     (uNWilsonSchurIntegral N p q lam g_s θ / uNPartitionIntegral N p q g_s θ)
 
 /-- Fundamental `U(N)` Wilson-loop expectation value (specialization of `uNWilsonSchurCan` to `□`). -/
 def uNWilsonFundCan (N p : ℕ) (q : ℤ) (g_s : ℂ) (θ : ℝ) : ℂ :=
-  uNWilsonSchurCan N p q (fundPartition N) g_s θ
+  uNWilsonSchurCan N p q (singleRowDiagram 1) g_s θ
 
-/-- **Closed-form Andréief evaluation** of the `U(N)` Seifert partition integral (`§4.1`). -/
+/-- **Closed-form Andréief evaluation** of the `U(N)` Seifert partition integral (`§4.1`,
+consuming Tau Ceti's `MeasureTheory.integral_det_mul_det`). -/
 theorem uNPartitionIntegral_eq {N p : ℕ} {q : ℤ} (hN : 1 ≤ N) (hp : 1 ≤ p) (hq : q ≠ 0)
     {g_s : ℂ} {θ : ℝ} (hg : g_s ≠ 0)
     (hre : 0 < (Complex.exp (2 * Complex.I * (θ : ℂ)) / (((p : ℂ) * (q : ℂ)) * g_s)).re) :
@@ -351,36 +360,38 @@ theorem uNPartitionIntegral_eq {N p : ℕ} {q : ℤ} (hN : 1 ≤ N) (hp : 1 ≤ 
           (2 * Complex.sinh ((((j.val : ℤ) - (i.val : ℤ)) : ℂ) * g_s / 2)) := by
   sorry
 
-/-- **General colored `U(N)` Schur evaluation via finite Adams operations** (`§4.2`):
-proves both `p ∣ κ_μ` for every surviving term (keeping the formula branch-cut-free in `v`) and
-the exact Rosso–Jones / Mariño sum matching `DAHAQuantumInvariants §2.3` (`RT_red`). -/
+/-- **General colored `U(N)` Schur evaluation via finite Adams operations** (`§4.2`, consuming
+Tau Ceti's `TauCeti.diagramSchurPoly` and `TauCeti.diagramSchurPoly_mul_alternant`): proves both
+`p ∣ κ_μ` for every surviving term (keeping the formula branch-cut-free in `v`) and the exact
+Rosso–Jones / Mariño sum matching `DAHAQuantumInvariants §2.3` (`RT_red`). -/
 theorem uNWilsonSchurCan_eq_adamsSum {N p : ℕ} {q : ℤ} (hN : 1 ≤ N) (hp : 1 ≤ p) (hq : q ≠ 0)
-    (lam : Fin N → ℕ) (hlam : Antitone lam)
+    (lam : YoungDiagram) (hlam : lam.colLen 0 ≤ N)
     {g_s : ℂ} {θ : ℝ} (hg : g_s ≠ 0)
     (hre : 0 < (Complex.exp (2 * Complex.I * (θ : ℂ)) / (((p : ℂ) * (q : ℂ)) * g_s)).re)
     (hreg : ∀ m ∈ Finset.Icc 1 (N - 1), Complex.exp ((m : ℂ) * g_s) ≠ 1)
-    (S : Finset (Fin N → ℕ)) (c : (Fin N → ℕ) → ℤ)
-    (hS : ∀ μ ∈ S, Antitone μ ∧ partitionSize N μ = p * partitionSize N lam)
-    (hadams : ∀ x : Fin N → ℂ, (∀ i j : Fin N, i ≠ j → x i ^ p ≠ x j ^ p) →
-      schurBialternant N lam (fun i => x i ^ p) =
-        ∑ μ ∈ S, (c μ : ℂ) * schurBialternant N μ x) :
+    (S : Finset YoungDiagram) (c : YoungDiagram → ℤ)
+    (hS : ∀ μ ∈ S, μ.colLen 0 ≤ N ∧ μ.card = p * lam.card)
+    (hadams : ∀ x : Fin N → ℂ,
+      MvPolynomial.eval (fun i => x i ^ p) (TauCeti.diagramSchurPoly N ℂ lam) =
+        ∑ μ ∈ S, (c μ : ℂ) * MvPolynomial.eval x (TauCeti.diagramSchurPoly N ℂ μ)) :
     (∀ μ ∈ S, c μ ≠ 0 → (p : ℤ) ∣ casimirKappa N μ) ∧
     uNWilsonSchurCan N p q lam g_s θ =
       let v : ℂ := Complex.exp (-g_s / 2)
       v ^ ((p : ℤ) * q * casimirKappa N lam +
-          (N : ℤ) * q * ((p : ℤ) - 1) * (partitionSize N lam : ℤ)) *
+          (N : ℤ) * q * ((p : ℤ) - 1) * (lam.card : ℤ)) *
         ∑ μ ∈ S, (c μ : ℂ) * v ^ (-q * (casimirKappa N μ / (p : ℤ))) *
-          schurBialternant N μ (fun i => Complex.exp (weylRho N i * g_s)) := by
+          MvPolynomial.eval (fun i => Complex.exp (weylRho N i * g_s))
+            (TauCeti.diagramSchurPoly N ℂ μ) := by
   sorry
 
 /-- **All-`n` `U(2)` to `SU(2)` center-of-mass reduction** (`§4.2`): for every color `n ≥ 1`,
-the `U(2)` canonical framing `C_2^{U(2)}((n-1, 0)) = n(n-1)/2` removes the exact `U(1)` shift
+the `U(2)` canonical framing `C_2^{U(2)}((n-1)) = n(n-1)/2` removes the exact `U(1)` shift
 `exp((n-1)²/4 * p * q * g_s)` and reproduces `su2WilsonCan p q n`. -/
 theorem uNWilsonSchurCan_two_eq_su2 {p n : ℕ} {q : ℤ} (hp : 1 ≤ p) (hq : q ≠ 0) (hn : 1 ≤ n)
     {g_s : ℂ} {θ : ℝ} (hg : g_s ≠ 0)
     (hre : 0 < (Complex.exp (2 * Complex.I * (θ : ℂ)) / (((p : ℂ) * (q : ℂ)) * g_s)).re)
     (h1 : Complex.exp g_s ≠ 1) :
-    uNWilsonSchurCan 2 p q ![n - 1, 0] g_s θ = su2WilsonCan p q n g_s θ := by
+    uNWilsonSchurCan 2 p q (singleRowDiagram (n - 1)) g_s θ = su2WilsonCan p q n g_s θ := by
   sorry
 
 /-- **Closed-form Weyl-ratio evaluation** of the fundamental `U(N)` Wilson loop (`§4.2` corollary). -/
