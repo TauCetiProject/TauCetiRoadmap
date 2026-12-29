@@ -60,8 +60,8 @@ lockstep compilation from 2-counter machines, halting undecidability, and Conway
 - **Input/output encoding for 2-counter universality.** Following Minsky (1961, 1967), two-counter
   simulation of a partial recursive code `c : Nat.Partrec.Code` starts at `(q₀, 2 ^ n, 0)` and
   halts with `2 ^ ((c.eval n).get _)` in counter 1. This exponential encoding is mathematically
-  necessary: by Barzdin (1963), Yao (1971), and Schroeppel (1972), no 2-counter machine started on
-  unencoded `(q₀, n, 0)` can compute `2 ^ n` (or any total function with `f(n) / n → ∞`).
+  necessary: by Barzdin (1963) and Schroeppel (1972), no 2-counter machine started on unencoded
+  `(q₀, n, 0)` can compute `2 ^ n` (or any total function with `f(n) / n → ∞`).
 - **Constructive core.** Every construction and theorem in Layers 0–2 admits a purely constructive
   proof using `Fin`, `List`, `Option`, and elementary arithmetic.
 - **Homes.** `TauCeti/Computability/CounterMachine/` (`Minsky.lean`, `Minsky1Decidable.lean`,
@@ -105,7 +105,7 @@ state reindexing, and the computable bounded halting test
 
 ### 0.2 Minsky universality (`k`-to-2 compression, `2^n`-encoded universality, and undecidability)
 
-Prove Minsky's universality theorem (Minsky 1961, Theorem Ia–Ib; Minsky 1967, Chapter 14):
+Prove Minsky's universality theorem (Minsky 1961, Theorem Ia; Minsky 1967, Chapter 14):
 
 - **compression from `k` counters to 2 counters (`exists_minsky2_simulating_minskyK`):** for every
   `M : MinskyKProg k S` and any injective family of `k` primes `p : Fin k → ℕ` (canonically the
@@ -136,8 +136,8 @@ Prove Minsky's universality theorem (Minsky 1961, Theorem Ia–Ib; Minsky 1967, 
 - The identity `Nat.Partrec.Code.id` compiles to a 2-counter machine that halts on every
   `(q₀, 2 ^ n, 0)` with counter 1 equal to `2 ^ n`, while an everywhere-divergent code compiles to
   a machine that diverges on every `(q₀, 2 ^ n, 0)`.
-- Exponential input encoding `2 ^ n` is genuinely required: by Barzdin (1963), Yao (1971), and
-  Schroeppel (1972), no 2-counter machine started at unencoded `(q₀, n, 0)` can compute `f(n) = 2 ^ n`
+- Exponential input encoding `2 ^ n` is genuinely required: by Barzdin (1963) and Schroeppel
+  (1972), no 2-counter machine started at unencoded `(q₀, n, 0)` can compute `f(n) = 2 ^ n`
   (any halting trajectory staying sufficiently above `S` at all of its axis crossings extends to a
   linear output function along an infinite arithmetic progression `n₀ + M ℕ`, ruling out every
   total function with `f(n) / n → ∞`).
@@ -147,7 +147,8 @@ Prove Minsky's universality theorem (Minsky 1961, Theorem Ia–Ib; Minsky 1967, 
 Define the explicit polynomial horizon `minsky1HaltingBound`
 (`minsky1HaltingBound (S c₀ : ℕ) : ℕ := c₀ * S + S ^ 3 + 3 * S ^ 2 + 2 * S + 1`, this roadmap's
 constructive upper bound establishing the classic contrast that 2 counters are strictly minimal for
-undecidability; compare Minsky 1967, Ch. 14):
+undecidability; for the classical decidability of 1-counter machines / 1-counter pushdown automata
+compare Minsky 1967, Chapter 14, and Hopcroft–Ullman 1979, Chapter 5):
 
 - **positive-segment cycle analysis:** starting from `(q, c)` with `c > 0`, as long as the counter
   remains strictly positive, transitions depend only on the state `q : Fin S`; hence the positive
@@ -199,13 +200,14 @@ compilation variant (`exists_twoTag_simulating_minsky2`):
   1. `(StateTransition.eval T.step (enc cfg)).Dom ↔ (StateTransition.eval M.step cfg).Dom`;
   2. every word reachable from `enc cfg` of length `1` consists of an erasing symbol
      (`T.prod a = some []`, ensuring clean composition with cyclic tag systems in §1.2);
-- hence halting of a fixed universal `2`-tag system `T` on initial words `w : List (Fin A)` (and
-  uniformly over flat `Primcodable` `2`-tag production tables paired with initial words) is
-  undecidable. By contrast, halting for finite-alphabet `1`-tag systems (`TagSystem (Fin A)`,
-  `del = 1`) is decidable: one full pass over the word applies the production morphism letterwise,
-  so a starting word `w` halts if and only if some letter of `w` reaches a `none` production in the
-  finite letter-transition graph, or every letter of `w` lies in the finite erasing closure
-  (iterated morphism reaching the empty word).
+- **undecidability (`exists_twoTag_undecidable`) and `1`-tag contrast:** there exists a fixed
+  nonempty finite-alphabet total-production `2`-tag system `T` whose halting predicate on initial
+  words `w : List (Fin A)` is not computable (and uniformly over flat `Primcodable` `2`-tag
+  production tables paired with initial words). By contrast, halting for finite-alphabet `1`-tag
+  systems (`TagSystem (Fin A)`, `del = 1`) is decidable (Wang 1963, §2): one full pass over the word
+  applies the production morphism letterwise, so a starting word `w` halts if and only if some
+  letter of `w` reaches a `none` production in the finite letter-transition graph, or every letter
+  of `w` lies in the finite erasing closure (iterated morphism reaching the empty word).
 
 Route (three-pass two-counter variant). Encode a 2-counter configuration `(q, c₁, c₂)` using the
 doubled even-length representation `[H_q, H_q] ++ [A_q, A_q]^{2^{c₁}} ++ [B_q, B_q]^{2^{c₂}}`
@@ -247,7 +249,8 @@ Define a **binary cyclic tag system** `CyclicTagSystem`: a nonempty list of bina
 - on `(phase, true :: rest)`, return `some (nextPhase phase, rest ++ C.prods[phase])`,
   where `nextPhase phase := ⟨(phase.1 + 1) % C.prods.length, ...⟩`.
 
-Prove **Cook's cyclic tag universality theorem (2004, §2.2, pp. 7–9)**:
+Using **Cook's one-hot cyclic tag construction (2004, §2.2, pp. 7–8)** together with this roadmap's
+empty-word halting convention, length-1 erasing-symbol condition, and two-counter composition, prove:
 
 - **simulation of Post `2`-tag systems:** for every finite-alphabet `2`-tag system
   `T : TagSystem (Fin A)` (`T.del = 2`, `0 < A`) with total productions `∀ a, (T.prod a).isSome`,
@@ -262,9 +265,11 @@ Prove **Cook's cyclic tag universality theorem (2004, §2.2, pp. 7–9)**:
   with the `2`-tag-to-cyclic-tag simulation, every 2-counter Minsky machine `M : Minsky2Prog S`
   compiles to a `CyclicTagSystem` `C` with a computable encoding `enc : Minsky2Config S → List Bool`
   such that `(StateTransition.eval C.step (⟨0, _⟩, enc cfg)).Dom ↔ (StateTransition.eval M.step cfg).Dom`;
-- **undecidability:** there exists a fixed universal `CyclicTagSystem` `C` whose halting predicate
-  `fun w : List Bool ↦ (StateTransition.eval C.step (⟨0, _⟩, w)).Dom` is not computable (and
-  uniformly over `(C.prods, w) : List (List Bool) × List Bool` with `C.prods ≠ []`).
+- **undecidability (`exists_cyclicTag_undecidable`, `not_computable_cyclicTag_halts`):** there
+  exists a fixed universal `CyclicTagSystem` `C` whose halting predicate
+  `fun w : List Bool ↦ (StateTransition.eval C.step (⟨0, _⟩, w)).Dom` is not computable, and
+  uniformly halting is uncomputable over `(C.prods, w) : List (List Bool) × List Bool` with
+  `C.prods ≠ []`.
 
 *Needs:* Mathlib `StateTransition.eval`, `List`, `Computable`, `ComputablePred`, `Primcodable`;
 §§0.2, 1.1.
@@ -292,8 +297,9 @@ divides `n`).
 Construct a `StatePrimeTable` (`StatePrimeTable S`) assigning `S` pairwise distinct primes
 `p_q ≥ 5` to states `q : Fin S` (with `2` and `3` reserved for the two counters), define the
 prime-power configuration encoding `minskyEnc` (`minskyEnc T (q, c₁, c₂) = T.prime q * 2 ^ c₁ * 3 ^ c₂`),
-and compile any `M : Minsky2Prog S` into a valid `FractranProg` (Conway 1987, §§1–3; compare
-Conway 1972 for piecewise-linear register compilation):
+and compile any `M : Minsky2Prog S` into a valid `FractranProg` (Conway 1987, specializing his
+general register-machine compilation to 2-counter machines; compare Conway 1972 and Minsky 1961,
+Theorem Ib):
 
 - `inc1 q'` emits `(2 * p_{q'}, p_q)`;
 - `inc2 q'` emits `(3 * p_{q'}, p_q)`;
@@ -308,7 +314,8 @@ Prove:
   and `(StateTransition.eval (fractranStep P) (minskyEnc T cfg)).Dom ↔ (StateTransition.eval M.step cfg).Dom`;
 - **undecidability of FRACTRAN halting (`not_computable_fractran_halts`):** the halting predicate
   `fun x : FractranProg × ℕ ↦ (StateTransition.eval (fractranStep x.1) x.2).Dom` is not computable
-  (and remains undecidable even for a single fixed valid `FractranProg` on `2 ^ n`, via §0.2);
+  (and remains undecidable even for a single fixed valid `FractranProg` on encoded starting values
+  `minskyEnc T (q0, 2 ^ n, 0) = T.prime q0 * 2 ^ (2 ^ n)`, directly via §0.2);
 - **Conway's `PRIMEGAME` (`primegame_generates_primes`):** defining Conway's 14-fraction program
   `primegame : FractranProg := [(17, 91), (78, 85), (19, 51), (23, 38), (29, 33), (77, 29), (95, 23), (77, 19), (1, 17), (11, 13), (13, 11), (15, 14), (15, 2), (55, 1)]`,
   prove that for every `n : ℕ`,
@@ -386,15 +393,20 @@ The following belong elsewhere:
 ## References
 
 - M. L. Minsky, "Recursive unsolvability of Post's problem of 'tag' and other topics in theory of
-  Turing machines", *Ann. of Math.* (2) **74** (1961), 437–455 (Theorems Ia–Ib); *Computation:
-  Finite and Infinite Machines*, Prentice-Hall (1967), Chapter 14.
+  Turing machines", *Ann. of Math.* (2) **74** (1961), 437–455 (Theorem Ia for 2-counter
+  universality; Theorem Ib for single-register multiply/divide); *Computation: Finite and Infinite
+  Machines*, Prentice-Hall (1967), Chapter 14.
 - Ya. M. Barzdin, "On a class of Turing machines (Minsky machines)", *Algebra i Logika* **1**
   (1963), no. 6, 42–51.
+- H. Wang, "Tag systems and lag systems", *Math. Ann.* **152** (1963), 65–74 (§2, decidability of
+  `1`-tag systems).
 - J. Cocke and M. Minsky, "Universality of tag systems with `P = 2`", *J. ACM* **11** (1964),
   15–20.
 - R. Schroeppel, "A two counter machine cannot calculate `2^N`", MIT AI Lab Memo **257** (1972).
+- J. E. Hopcroft and J. D. Ullman, *Introduction to Automata Theory, Languages, and Computation*,
+  Addison-Wesley (1979), Chapter 5 (decidability of 1-counter / pushdown automata).
 - J. H. Conway, "Unpredictable iterations", in *Proc. 1972 Number Theory Conference*, University of
   Colorado, Boulder (1972), pp. 49–52; "FRACTRAN: A simple universal programming language for
   arithmetic", in *Open Problems in Communication and Computation*, Springer (1987), pp. 4–26.
 - M. Cook, "Universality in elementary cellular automata", *Complex Systems* **15** (2004), 1–40
-  (§§2.1–2.2, pp. 4–9 and note [12], p. 39).
+  (§§2.1–2.2, pp. 4–8 and note [12], p. 39).

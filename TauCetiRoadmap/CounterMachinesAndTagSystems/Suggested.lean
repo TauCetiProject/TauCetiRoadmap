@@ -10,11 +10,12 @@ principal definitions and headline theorems directly over Mathlib's `StateTransi
 with `sorry`. Every definition has a real body.
 
 Headlines left to `README.md` only:
-- Uniform halting undecidability of `2`-tag systems (§1.1), cyclic tag systems (§1.2), and
-  blank-counter 2-counter Minsky machines (§0.2), as well as the computable decider for 1-counter
-  Minsky machines (§0.3), await the flat `Primcodable` program encodings specified in those
-  sections (while the fixed-machine 2-counter undecidability `exists_minsky2_undecidable` and
-  uniform FRACTRAN undecidability `not_computable_fractran_halts` are stated below).
+- Uniform halting undecidability over flat `Primcodable` encodings of `2`-tag production tables
+  (§1.1) and blank-counter 2-counter Minsky programs (§0.2), as well as the computable decider for
+  1-counter Minsky machines (§0.3), await the flat program encodings specified in those sections
+  (while fixed-system halting undecidability for 2-counter machines, `2`-tag systems, and cyclic
+  tag systems, and uniform halting undecidability for cyclic tag systems and FRACTRAN, are all
+  stated below).
 - The direct `2`-tag-to-cyclic-tag simulation in §1.2 is specified in `README.md` (with its
   composition `exists_cyclicTag_simulating_minsky2` stated below).
 -/
@@ -170,6 +171,15 @@ theorem exists_twoTag_simulating_minsky2 {S : ℕ} (M : Minsky2Prog S) :
       (∀ cfg a, StateTransition.Reaches T.step (enc cfg) [a] → T.prod a = some []) :=
   sorry
 
+/-- **Undecidability of `2`-tag halting**: there exists a fixed nonempty finite-alphabet
+total-production `2`-tag system whose halting predicate on initial words is not computable
+(README 1.1). -/
+theorem exists_twoTag_undecidable :
+    ∃ (A : ℕ) (_ : 0 < A) (T : TagSystem (Fin A)),
+      T.del = 2 ∧ (∀ a, (T.prod a).isSome) ∧
+      ¬ ComputablePred fun w : List (Fin A) ↦ (StateTransition.eval T.step w).Dom :=
+  sorry
+
 /-- A binary cyclic tag system with a nonempty list of binary appendants (README 1.2). -/
 structure CyclicTagSystem where
   prods : List (List Bool)
@@ -189,14 +199,33 @@ def CyclicTagSystem.step (C : CyclicTagSystem) (cfg : CyclicTagConfig C) :
   | false :: rest => some (nextPhase, rest)
   | true :: rest => some (nextPhase, rest ++ C.prods[phase])
 
-/-- **Cook's cyclic tag universality (2004)**: every 2-counter Minsky machine compiles to a binary
-cyclic tag system with a computable configuration encoding preserving halting (README 1.2). -/
+/-- **Cyclic tag universality from 2-counter machines** (using Cook's one-hot cyclic tag
+construction, 2004, §2.2, with this roadmap's empty-word halting convention and two-counter
+composition): every 2-counter Minsky machine compiles to a binary cyclic tag system with a
+computable configuration encoding preserving halting (README 1.2). -/
 theorem exists_cyclicTag_simulating_minsky2 {S : ℕ} (M : Minsky2Prog S) :
     ∃ (C : CyclicTagSystem) (enc : Minsky2Config S → List Bool),
       Computable enc ∧
       ∀ cfg,
         (StateTransition.eval C.step (⟨0, List.length_pos_of_ne_nil C.prods_ne⟩, enc cfg)).Dom ↔
           (StateTransition.eval M.step cfg).Dom :=
+  sorry
+
+/-- **Fixed-system undecidability of cyclic tag halting**: there exists a fixed binary cyclic tag
+system whose halting predicate on initial binary words is not computable (README 1.2). -/
+theorem exists_cyclicTag_undecidable :
+    ∃ C : CyclicTagSystem,
+      ¬ ComputablePred fun w : List Bool ↦
+        (StateTransition.eval C.step (⟨0, List.length_pos_of_ne_nil C.prods_ne⟩, w)).Dom :=
+  sorry
+
+/-- **Uniform undecidability of cyclic tag halting** over nonempty appendant lists and initial
+binary words (README 1.2). -/
+theorem not_computable_cyclicTag_halts :
+    ¬ ComputablePred fun x : List (List Bool) × List Bool ↦
+      ∃ h : x.1 ≠ [],
+        (StateTransition.eval (CyclicTagSystem.step ⟨x.1, h⟩)
+          (⟨0, List.length_pos_of_ne_nil h⟩, x.2)).Dom :=
   sorry
 
 /-! ## Layer 2: Conway's FRACTRAN -/
