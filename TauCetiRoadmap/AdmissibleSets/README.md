@@ -421,7 +421,7 @@ this is the upward persistence used below. Conversely, the true witnesses `W(γ)
 - `γ > ω` a limit: then `γ ≥ ω·2`, so by induction `W(ν) ∈ L_γ` for every `ν < γ`, and `Λ` is
   correct over `L_γ` for `ν < γ`. Hence `⟨L_ν : ν < γ⟩` and the satisfaction relations of
   these levels are definable over `L_γ` by `Λ` itself; they lie in `L_{γ+1}`, and
-  `W(γ) ∈ L_{γ+2}`.
+  `W(γ) ∈ L_{γ+n}` for a fixed finite `n`.
 
 Since `α > ω` is a limit, `α ≥ ω·2`, so `L_{max(γ, ω)+n} ⊆ L_α` for every `γ < α`. Then:
 
