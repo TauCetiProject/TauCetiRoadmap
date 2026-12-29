@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 import TauCeti.AlgebraicTopology.UniversalCover.LensSpace.Basic
-import TauCeti.CategoryTheory.Groupoid.Mass
+import TauCeti.CategoryTheory.Groupoid.Mass.Basic
 import TauCeti.Geometry.Manifold.Basic
 import TauCeti.Geometry.Manifold.Irreducible
 import TauCeti.Geometry.Manifold.Orientation.Basic

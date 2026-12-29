@@ -1441,9 +1441,9 @@ by bordism spectra.
   `TauCeti.existsUnique_frobeniusCoalgebra`; `.../Coalgebra/Handle.lean`: `Coalgebra.handleElem`,
   `Coalgebra.iterate_handleOp_one`; `.../Frobenius/Matrix.lean`:
   `Matrix.isSymmetricFrobeniusFunctional_traceLinearMap`; Layers 5–6.
-- `TauCeti/CategoryTheory/Groupoid/Mass.lean`: `TauCeti.groupoidMass`, `groupoidMass_eq_finsum`,
-  `CategoryTheory.Equivalence.groupoidMass_eq`, `groupoidMass_prod`, `groupoidMass_sum`,
-  `groupoidMass_actionCategory`, `groupoidMass_singleObj`; Layer 7.
+- `TauCeti/CategoryTheory/Groupoid/Mass/Basic.lean`: `TauCeti.groupoidMass`,
+  `groupoidMass_eq_finsum`, `CategoryTheory.Equivalence.groupoidMass_eq`, `groupoidMass_prod`,
+  `groupoidMass_sum`, `groupoidMass_actionCategory`, `groupoidMass_singleObj`; Layer 7.
 - `TauCeti/AlgebraicTopology/FundamentalGroupoid/Pushout.lean`:
   `TauCeti.isPushout_fundamentalGroupoid`; §7.3. `TauCeti.isPushout_fundamentalGroup`; §8.5.
 - `TauCeti/AlgebraicTopology/UniversalCover/Classification/Monodromy/Equivalence.lean`:
