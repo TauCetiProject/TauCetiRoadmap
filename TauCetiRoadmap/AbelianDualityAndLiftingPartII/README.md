@@ -805,10 +805,12 @@ has a universal vector extension (1.6), and homomorphisms `i : A → B_k`,
 `r : B_k → A` with `r ∘ i = id_A`. `Suggested.lean` states this as
 `exists_model_of_separatesTorsionOnFibres`. For `k` a field the hypotheses hold for every abelian
 variety `A`, with `D = A^∨` and `P` its Poincaré bundle (AbelianSchemesAndArithmeticModuli §A2.2),
-whose Mumford map on `A × A^∨` is an isomorphism; for a dual pair `(A, D, P)` they hold by 2.4(c1). So
-(Mod) follows, for the Tau Ceti objects, with no named class and without weak completeness,
-dagger-finiteness or regularity of `p`, which enter (Mod) only through 3.5(d) and AdicSpacesPartIV
-§F1.19.
+whose Mumford map on `A × A^∨` is an isomorphism; for a dual pair `(A, D, P)` they hold by 2.4(c1),
+and what (c1) uses, (pair) and (swap) of AbelianDualityAndLifting §2.4 and the faithfulness of
+AbelianDualityAndLifting §1.1 (f), are statements that AbelianDualityAndLifting proves for abelian
+varieties over a field, not named classes. So (Mod) follows, for the Tau Ceti objects, with no named
+class and without weak completeness, dagger-finiteness or regularity of `p`, which enter (Mod) only
+through 3.5(d) and AdicSpacesPartIV §F1.19.
 
 Route. 3.8 for the henselian pair `(R, pR)`, `G = A × D` and `P` gives `B` projective with
 `B_k ≅ A × D`; `i` and `r` are the inclusion and the projection. `H¹(B, O_B)` is the module of global
@@ -863,7 +865,7 @@ AlgebraicModuliForArithmeticGeometry §1.4. 3.9 needs 1.6, 3.8, AbelianSchemesAn
   the models of 3.5(e); its Part III also uses AdicSpacesPartIV §F1.19(b), (c) through
   1.1. Its weak universality on weakly complete test rings is its own.
 - AbelianDualityOnToriPartII uses 1.2(b), (c) and (e).
-- FunctionFieldLeadingTermsPartIII uses 1.2(e) and 3.5(e); FunctionFieldLeadingTermsPartIV uses
+- FunctionFieldLeadingTermsPartIII uses 1.2(e), 3.5(e) and 3.9; FunctionFieldLeadingTermsPartIV uses
   1.2(d), (e), 2.3(c) and 3.5(e), through the closed terms of the formal library's assembly file.
 
 Through them this roadmap reaches DivisorClassesOnSurfacesOverFiniteFields §10.7, where the joints of
