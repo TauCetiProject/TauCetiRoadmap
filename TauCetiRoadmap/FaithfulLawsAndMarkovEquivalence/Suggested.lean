@@ -13,12 +13,9 @@ import TauCeti.Combinatorics.SimpleGraph.Chordal.EliminationOrder
 `sorry` proofs where the roadmap requires new mathematics. The remaining API, closure lemmas,
 checks, examples and boundary conditions in `README.md` are targets of the same standing.
 
-The parameters `DSeparated`, `DagFactorizes`, `IsDirectedLocalMarkov` and
-`IsDirectedGlobalMarkov` below occupy the exact supplier slots of
-GraphicalModelsAndConditionalIndependence §§4.2–4.4. They are parameters rather than local
-replacement definitions because that roadmap owns their eventual declarations. The suggested
-definitions become declarations against those supplied notions without changing their mathematical
-content.
+The local definitions of acyclicity, parents, recursive factorization and d-separation
+follow GraphicalModelsAndConditionalIndependence §§4.1–4.3. The pinned library supplies
+conditional independence by margins. The witness subgraph construction is specified in README §2.1.
 
 The file covers the four connected layers of the roadmap:
 
@@ -35,7 +32,7 @@ open scoped NNReal
 
 namespace TauCetiRoadmap.FaithfulLawsAndMarkovEquivalence
 
-/-! ## Supplier slots and conventions -/
+/-! ## Supplier definitions and conventions -/
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
@@ -43,14 +40,25 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 def IsAcyclic (G : Digraph V) : Prop :=
   ∀ v, ¬Relation.TransGen G.Adj v v
 
-/-- The finite parent set, with the eventual spelling supplied by
-GraphicalModelsAndConditionalIndependence §4.1. -/
+/-- The finite parent set of GraphicalModelsAndConditionalIndependence §4.1. -/
 def parents (G : Digraph V) (v : V) : Finset V := by
   classical
   exact Finset.univ.filter fun u ↦ G.Adj u v
 
-variable
-  (DSeparated : Digraph V → Finset V → Finset V → Finset V → Prop)
+/-- An open simple path has activated colliders and unconditioned noncolliders. -/
+def IsOpenPath (G : Digraph V) (C : Finset V) (path : List V) : Prop :=
+  path.Nodup ∧
+  (∀ left right before after, path = before ++ left :: right :: after →
+    G.Adj left right ∨ G.Adj right left) ∧
+  ∀ left middle right before after, path = before ++ left :: middle :: right :: after →
+    let collider := G.Adj left middle ∧ G.Adj right middle
+    (collider → ∃ target ∈ C, Relation.ReflTransGen G.Adj middle target) ∧
+    (¬collider → middle ∉ C)
+
+/-- No open path connects the two sides given the conditioning set. -/
+def DSeparated (G : Digraph V) (A B C : Finset V) : Prop :=
+  ¬∃ path : List V, IsOpenPath G C path ∧
+    (∃ start ∈ A, path.head? = some start) ∧ (∃ finish ∈ B, path.getLast? = some finish)
 
 /-! ## Layer 1: independence models and faithful laws -/
 
@@ -76,6 +84,8 @@ def swap (S : CIStatement V) : CIStatement V where
   left_condition := S.right_condition
   right_condition := S.left_condition
 
+omit [Fintype V] in
+/-- Exchanging sides is an involution. -/
 @[simp]
 theorem swap_swap (S : CIStatement V) : S.swap.swap = S := by
   cases S
@@ -112,15 +122,24 @@ def IsDMap (M N : IndependenceModel V) : Prop := N ⊆ M
 /-- A perfect map represents exactly the same independence statements. -/
 def IsPerfectMap (M N : IndependenceModel V) : Prop := M = N
 
+omit [Fintype V] in
+/-- Perfection is equivalent to both inclusions. -/
 theorem isPerfectMap_iff_isIMap_and_isDMap (M N : IndependenceModel V) :
     M.IsPerfectMap N ↔ M.IsIMap N ∧ M.IsDMap N := by
-  sorry
+  exact Set.Subset.antisymm_iff
 
 end IndependenceModel
 
 /-! ### 1.2 Independence models of laws and digraphs -/
 
 variable {X : V → Type*} [∀ v, Fintype (X v)] [∀ v, DecidableEq (X v)]
+
+/-- A product of normalized kernels depending only on each vertex and its parents. -/
+def DagFactorizes (G : Digraph V) (p : (∀ v, X v) → ℝ≥0) : Prop :=
+  ∃ kernel : V → (∀ v, X v) → ℝ≥0,
+    (∀ v (x y : ∀ w, X w), (∀ w ∈ insert v (parents G v), x w = y w) → kernel v x = kernel v y) ∧
+    (∀ v x, ∑ value : X v, kernel v (Function.update x v value) = 1) ∧
+    ∀ x, p x = ∏ v, kernel v x
 
 /-- The independence model of a finite law. -/
 def lawIndependenceModel (p : (∀ v, X v) → ℝ≥0) : IndependenceModel V :=
@@ -138,24 +157,25 @@ def IsProbabilityLaw (p : (∀ v, X v) → ℝ≥0) : Prop :=
 
 /-- A digraph displays only conditional independences valid in the law. -/
 def IsIMap (G : Digraph V) (p : (∀ v, X v) → ℝ≥0) : Prop :=
-  IndependenceModel.IsIMap (dSeparationModel DSeparated G) (lawIndependenceModel p)
+  IndependenceModel.IsIMap (dSeparationModel G) (lawIndependenceModel p)
 
 /-- Every conditional independence of the law is displayed by the digraph. -/
 def IsDMap (G : Digraph V) (p : (∀ v, X v) → ℝ≥0) : Prop :=
-  IndependenceModel.IsDMap (dSeparationModel DSeparated G) (lawIndependenceModel p)
+  IndependenceModel.IsDMap (dSeparationModel G) (lawIndependenceModel p)
 
 /-- A digraph is a perfect map of a law when the two independence models agree. -/
 def IsPerfectMap (G : Digraph V) (p : (∀ v, X v) → ℝ≥0) : Prop :=
-  IndependenceModel.IsPerfectMap (dSeparationModel DSeparated G) (lawIndependenceModel p)
+  IndependenceModel.IsPerfectMap (dSeparationModel G) (lawIndependenceModel p)
 
 /-- A law is faithful to a digraph when its conditional independences are exactly the
 d-separations of the digraph. -/
 def IsFaithful (p : (∀ v, X v) → ℝ≥0) (G : Digraph V) : Prop :=
-  lawIndependenceModel p = dSeparationModel DSeparated G
+  lawIndependenceModel p = dSeparationModel G
 
+/-- A perfect graph map is equivalent to faithfulness of the law. -/
 theorem isPerfectMap_iff_isFaithful (G : Digraph V) (p : (∀ v, X v) → ℝ≥0) :
-    IsPerfectMap DSeparated G p ↔ IsFaithful DSeparated p G := by
-  sorry
+    IsPerfectMap G p ↔ IsFaithful p G := by
+  exact eq_comm
 
 /-! ### 1.4 Products of finite laws -/
 
@@ -166,13 +186,15 @@ def prodLaw (p : (∀ v, X v) → ℝ≥0) (q : (∀ v, Y v) → ℝ≥0) :
     (∀ v, X v × Y v) → ℝ≥0 :=
   fun x ↦ p (fun v ↦ (x v).1) * q (fun v ↦ (x v).2)
 
+/-- Products preserve normalization. -/
 theorem isProbabilityLaw_prodLaw {p : (∀ v, X v) → ℝ≥0} {q : (∀ v, Y v) → ℝ≥0}
     (hp : IsProbabilityLaw p) (hq : IsProbabilityLaw q) :
     IsProbabilityLaw (prodLaw p q) := by
   sorry
 
+/-- For factors of nonzero mass the product model is their intersection. -/
 theorem lawIndependenceModel_prodLaw {p : (∀ v, X v) → ℝ≥0}
-    {q : (∀ v, Y v) → ℝ≥0} :
+    {q : (∀ v, Y v) → ℝ≥0} (hp : ∑ x, p x ≠ 0) (hq : ∑ y, q y ≠ 0) :
     lawIndependenceModel (prodLaw p q) =
       lawIndependenceModel p ∩ lawIndependenceModel q := by
   sorry
@@ -195,18 +217,7 @@ structure FiniteLawPackage (V : Type*) [Fintype V] where
   law : (∀ v, X v) → ℝ≥0
   totalMassOne : totalMassFor X fintypeX law = 1
 
-/-! ### 2.1 Minimal open paths and witness subgraphs -/
-
-/-- The carrier of the minimal-open-path witness construction. The supplied d-separation
-development determines the concrete path and openness fields. -/
-structure WitnessSubgraph (G : Digraph V) (A B C : Finset V) where
-  graph : Digraph V
-  subgraph : graph ≤ G
-  acyclic : IsAcyclic graph
-  leftVertex : V
-  leftVertex_mem : leftVertex ∈ A
-  rightVertex : V
-  rightVertex_mem : rightVertex ∈ B
+attribute [local instance] FiniteLawPackage.fintypeX FiniteLawPackage.decidableEqX
 
 /-! ### 2.2 Finite witness laws -/
 
@@ -214,27 +225,20 @@ structure WitnessSubgraph (G : Digraph V) (A B C : Finset V) where
 corresponding conditional independence. `DagFactorizes` is the supplier predicate of
 GraphicalModelsAndConditionalIndependence §4.2. -/
 theorem exists_witnessLaw
-    (DagFactorizes : ∀ {Z : V → Type}, [∀ v, Fintype (Z v)] →
-      [∀ v, DecidableEq (Z v)] → Digraph V → ((∀ v, Z v) → ℝ≥0) → Prop)
     {G : Digraph V} {S : CIStatement V} (hG : IsAcyclic G)
     (hS : ¬DSeparated G S.left S.right S.condition) :
     ∃ P : FiniteLawPackage V,
-      letI : ∀ v, Fintype (P.X v) := P.fintypeX
-      letI : ∀ v, DecidableEq (P.X v) := P.decidableEqX
       DagFactorizes G P.law ∧
         ¬TauCeti.GraphicalModel.CondIndep P.law S.left S.right S.condition := by
   sorry
 
 /-! ### 2.3 Semantic completeness -/
 
+/-- D-separation is complete for finite factorizing probability laws. -/
 theorem dSeparated_iff_forall_factorizingLaw
-    (DagFactorizes : ∀ {Z : V → Type}, [∀ v, Fintype (Z v)] →
-      [∀ v, DecidableEq (Z v)] → Digraph V → ((∀ v, Z v) → ℝ≥0) → Prop)
     {G : Digraph V} (hG : IsAcyclic G) (S : CIStatement V) :
     DSeparated G S.left S.right S.condition ↔
       ∀ (P : FiniteLawPackage V),
-        letI : ∀ v, Fintype (P.X v) := P.fintypeX
-        letI : ∀ v, DecidableEq (P.X v) := P.decidableEqX
         DagFactorizes G P.law →
           TauCeti.GraphicalModel.CondIndep P.law S.left S.right S.condition := by
   sorry
@@ -243,14 +247,11 @@ theorem dSeparated_iff_forall_factorizingLaw
 
 /-- A finite probability law faithful to a fixed digraph. -/
 structure FaithfulLawPackage (G : Digraph V) extends FiniteLawPackage V where
-  faithful :
-    letI : ∀ v, Fintype (toFiniteLawPackage.X v) := toFiniteLawPackage.fintypeX
-    letI : ∀ v, DecidableEq (toFiniteLawPackage.X v) :=
-      toFiniteLawPackage.decidableEqX
-    IsFaithful DSeparated toFiniteLawPackage.law G
+  faithful : IsFaithful toFiniteLawPackage.law G
 
+/-- Every acyclic digraph admits a faithful finite law. -/
 theorem exists_faithfulLaw (G : Digraph V) (hG : IsAcyclic G) :
-    Nonempty (FaithfulLawPackage DSeparated G) := by
+    Nonempty (FaithfulLawPackage G) := by
   sorry
 
 /-! ## Layer 3: Markov equivalence -/
@@ -260,16 +261,19 @@ theorem exists_faithfulLaw (G : Digraph V) (hG : IsAcyclic G) :
 /-- The simple undirected skeleton of a digraph. -/
 def skeleton (G : Digraph V) : SimpleGraph V where
   Adj a b := a ≠ b ∧ (G.Adj a b ∨ G.Adj b a)
-  symm := ⟨fun a b h ↦ ⟨h.1.symm, h.2.symm⟩⟩
-  loopless := ⟨fun a h ↦ h.1 rfl⟩
+  symm := ⟨fun _ _ h ↦ ⟨h.1.symm, h.2.symm⟩⟩
+  loopless := ⟨fun _ h ↦ h.1 rfl⟩
 
 /-- An induced collider whose endpoints are not adjacent. -/
 def IsUnshieldedCollider (G : Digraph V) (a b c : V) : Prop :=
   a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ G.Adj a b ∧ G.Adj c b ∧ ¬(skeleton G).Adj a c
 
+omit [Fintype V] [DecidableEq V] in
+/-- Exchanging the endpoints preserves an unshielded collider. -/
 theorem isUnshieldedCollider_symm {G : Digraph V} {a b c : V} :
     IsUnshieldedCollider G a b c ↔ IsUnshieldedCollider G c b a := by
-  sorry
+  simp only [IsUnshieldedCollider, ne_comm, SimpleGraph.adj_comm]
+  tauto
 
 /-! ### 3.2 Recovering the skeleton and colliders from separation -/
 
@@ -279,9 +283,10 @@ def separatingSets (G : Digraph V) (a b : V) : Finset (Finset V) := by
   exact Finset.univ.filter fun C ↦
     Disjoint C {a, b} ∧ DSeparated G {a} {b} C
 
+/-- Adjacent vertices admit no separating set, and conversely. -/
 theorem skeleton_adj_iff_separatingSets_eq_empty {G : Digraph V} (hG : IsAcyclic G)
     {a b : V} (hab : a ≠ b) :
-    (skeleton G).Adj a b ↔ separatingSets DSeparated G a b = ∅ := by
+    (skeleton G).Adj a b ↔ separatingSets G a b = ∅ := by
   sorry
 
 /-! ### 3.3 Covered arrows and reversals -/
@@ -294,6 +299,7 @@ def IsCoveredArrow (G : Digraph V) (a b : V) : Prop :=
 def reverseArrow (G : Digraph V) (a b : V) : Digraph V where
   Adj x y := if x = a ∧ y = b then False else if x = b ∧ y = a then True else G.Adj x y
 
+/-- Reversing a covered arrow preserves acyclicity. -/
 theorem isAcyclic_reverseArrow_of_covered {G : Digraph V} {a b : V}
     (hG : IsAcyclic G) (hab : IsCoveredArrow G a b) :
     IsAcyclic (reverseArrow G a b) := by
@@ -303,18 +309,24 @@ theorem isAcyclic_reverseArrow_of_covered {G : Digraph V} {a b : V}
 
 /-- Equality of the d-separation independence models. -/
 def MarkovEquivalent (G H : Digraph V) : Prop :=
-  dSeparationModel DSeparated G = dSeparationModel DSeparated H
+  dSeparationModel G = dSeparationModel H
 
+/-- Skeletons and unshielded colliders determine Markov equivalence. -/
 theorem markovEquivalent_iff_skeleton_eq_and_colliders {G H : Digraph V}
     (hG : IsAcyclic G) (hH : IsAcyclic H) :
-    MarkovEquivalent DSeparated G H ↔
+    MarkovEquivalent G H ↔
       skeleton G = skeleton H ∧
         ∀ a b c, IsUnshieldedCollider G a b c ↔ IsUnshieldedCollider H a b c := by
   sorry
 
+/-- Covered reversals preserve acyclicity, the skeleton and the unshielded colliders
+at every step of the transformation in §3.3. -/
 theorem exists_coveredReversalSequence {G H : Digraph V} (hG : IsAcyclic G)
-    (hH : IsAcyclic H) (h : MarkovEquivalent DSeparated G H) :
+    (hH : IsAcyclic H) (hs : skeleton G = skeleton H)
+    (hc : ∀ a b c, IsUnshieldedCollider G a b c ↔ IsUnshieldedCollider H a b c) :
     ∃ L : List (Digraph V), L.head? = some G ∧ L.getLast? = some H ∧
+      (∀ K ∈ L, IsAcyclic K ∧ skeleton K = skeleton G ∧
+        ∀ a b c, IsUnshieldedCollider K a b c ↔ IsUnshieldedCollider G a b c) ∧
       ∀ i (hi : i + 1 < L.length),
         ∃ a b,
           IsCoveredArrow (L.get ⟨i, Nat.lt_of_succ_lt hi⟩) a b ∧
@@ -355,13 +367,18 @@ def IsOrientation (P : PartiallyDirectedGraph V) (G : Digraph V) : Prop :=
     skeleton P = FaithfulLawsAndMarkovEquivalence.skeleton G ∧
     ∀ ⦃a b⦄, P.arrow a b → G.Adj a b
 
-/-- A semi-directed cycle carrier. `README.md` requires the complete path API and the precise
-adjacency condition between successive vertices. -/
+/-- A closed simple traversal with at least one forward arrow and no backward arrow. -/
 structure SemiDirectedCycle (P : PartiallyDirectedGraph V) where
   vertices : List V
-  three_le_length : 3 ≤ vertices.length
+  length_bound : 4 ≤ vertices.length
   closed : vertices.head? = vertices.getLast?
-  hasArrow : ∃ a b, a ∈ vertices ∧ b ∈ vertices ∧ P.arrow a b
+  simple : vertices.dropLast.Nodup
+  steps : ∀ edge ∈ vertices.zip vertices.tail, P.line.Adj edge.1 edge.2 ∨ P.arrow edge.1 edge.2
+  hasArrow : ∃ edge ∈ vertices.zip vertices.tail, P.arrow edge.1 edge.2
+
+/-- The line graph induced on the component of a vertex. -/
+def chainComponentGraph (P : PartiallyDirectedGraph V) (v : V) :=
+  P.line.induce {w | P.line.Reachable v w}
 
 /-- The no-semi-directed-cycle condition. -/
 def IsChainGraph (P : PartiallyDirectedGraph V) : Prop :=
@@ -373,11 +390,34 @@ end PartiallyDirectedGraph
 
 /-- The canonical partially directed representative of a Markov-equivalence class. -/
 def essentialGraph (G : Digraph V) : PartiallyDirectedGraph V := by
-  sorry
+  let compelled : V → V → Prop := fun a b =>
+    IsAcyclic G ∧ G.Adj a b ∧
+      ∀ H : Digraph V, IsAcyclic H → MarkovEquivalent G H → H.Adj a b
+  let reversible : V → V → Prop := fun a b =>
+    IsAcyclic G ∧ (skeleton G).Adj a b ∧
+      ∃ H K : Digraph V, IsAcyclic H ∧ IsAcyclic K ∧ MarkovEquivalent G H ∧
+        MarkovEquivalent G K ∧ H.Adj a b ∧ K.Adj b a
+  refine
+    { arrow := compelled
+      line := { Adj := reversible, symm := ⟨?_⟩, loopless := ⟨?_⟩ }
+      arrow_irrefl := ?_
+      arrow_asymm := ?_
+      arrow_line_disjoint := ?_ }
+  · rintro a b ⟨hG, edge, H, K, hH, hK, equivH, equivK, hab, hba⟩
+    exact ⟨hG, edge.symm, K, H, hK, hH, equivK, equivH, hba, hab⟩
+  · rintro v ⟨_, edge, _⟩
+    exact edge.1 rfl
+  · rintro v ⟨hG, loop, _⟩
+    exact hG v (.single loop)
+  · rintro a b ⟨hG, hab, _⟩ ⟨_, hba, _⟩
+    exact hG a ((Relation.TransGen.single hab).tail hba)
+  · rintro a b ⟨_, _, forced⟩ ⟨_, _, _, K, _, hK, _, equivK, _, hba⟩
+    exact hK a ((Relation.TransGen.single (forced K hK equivK)).tail hba)
 
+/-- Essential graphs classify Markov equivalence. -/
 theorem essentialGraph_eq_iff {G H : Digraph V} (hG : IsAcyclic G) (hH : IsAcyclic H) :
     essentialGraph G = essentialGraph H ↔
-      MarkovEquivalent DSeparated G H := by
+      MarkovEquivalent G H := by
   sorry
 
 /-! ### 4.3 Protected and strongly protected arrows -/
@@ -390,28 +430,29 @@ def IsProtectedArrow (G : Digraph V) (a b : V) : Prop :=
 def PartiallyDirectedGraph.IsStronglyProtected (P : PartiallyDirectedGraph V) (a b : V) : Prop :=
   P.arrow a b ∧
     ((∃ c, P.arrow c a ∧ ¬(P.skeleton.Adj c b)) ∨
-      (∃ c, P.arrow c b ∧ ¬(P.skeleton.Adj c a)) ∨
+      (∃ c, c ≠ a ∧ P.arrow c b ∧ ¬(P.skeleton.Adj c a)) ∨
       (∃ c, P.arrow a c ∧ P.arrow c b) ∨
-      (∃ c d, c ≠ d ∧ P.line.Adj c d ∧ P.arrow c b ∧ P.arrow d b))
+      (∃ c d, c ≠ d ∧ P.line.Adj a c ∧ P.line.Adj a d ∧
+        P.arrow c b ∧ P.arrow d b ∧ ¬P.skeleton.Adj c d))
 
 /-! ### 4.4 Characterization of essential graphs -/
 
 /-- The intrinsic conditions characterizing essential graphs. The chain-component graph is the
 undirected graph induced by one line-connected component, as specified in README §4.1. -/
-def IsEssentialGraphCharacterization (P : PartiallyDirectedGraph V)
-    (chainComponentGraph : V → SimpleGraph V) : Prop :=
+def IsEssentialGraphCharacterization (P : PartiallyDirectedGraph V) : Prop :=
   P.IsChainGraph ∧
-    (∀ v, (chainComponentGraph v).IsChordal) ∧
+    (∀ v, (P.chainComponentGraph v).IsChordal) ∧
     (∀ a b c, P.arrow a b → P.line.Adj b c → ¬P.skeleton.Adj a c → False) ∧
     (∀ ⦃a b⦄, P.arrow a b → P.IsStronglyProtected a b)
 
+/-- The four intrinsic conditions characterize essential graphs. -/
 theorem isEssentialGraph_iff
-    (chainComponentGraph : PartiallyDirectedGraph V → V → SimpleGraph V)
     (P : PartiallyDirectedGraph V) :
     (∃ G : Digraph V, IsAcyclic G ∧ essentialGraph G = P) ↔
-      IsEssentialGraphCharacterization P (chainComponentGraph P) := by
+      IsEssentialGraphCharacterization P := by
   sorry
 
+/-- Essential graphs have no semi-directed cycle. -/
 theorem essentialGraph_isChainGraph {G : Digraph V} (hG : IsAcyclic G) :
     (essentialGraph G).IsChainGraph := by
   sorry

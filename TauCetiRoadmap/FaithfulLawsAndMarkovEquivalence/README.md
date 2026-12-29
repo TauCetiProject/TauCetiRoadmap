@@ -19,7 +19,8 @@ by chain components, chordality and strong protection.
 This roadmap builds directly on **GraphicalModelsAndConditionalIndependence**. That roadmap supplies
 finite laws and conditional independence, acyclic digraphs and their parent and ancestor sets,
 d-separation, recursive factorization, and the equivalence of recursive factorization with the
-directed global Markov property. This roadmap does not redefine any of those notions. It builds on
+directed global Markov property. The Lean prototype repeats the supplier’s graph and kernel
+definitions locally to state the results against the pinned library. The roadmap builds on
 **PerfectAndChordalGraphs** for chordal simple graphs and perfect elimination orderings; these enter
 the characterization and orientation of the undirected components of essential graphs.
 
@@ -62,7 +63,7 @@ input comes from GraphicalModelsAndConditionalIndependence.
 - **Markov equivalence.** Two acyclic digraphs are Markov equivalent when their d-separation
   independence models are equal.
 - **Unshielded colliders.** An ordered triple `(a, b, c)` is an unshielded collider when `a`, `b`,
-  `c` are distinct, the arrows `a → b` and `c → b` occur, and `a` and `c` are not adjacent in
+  `c` are distinct, the arrows $a \to b$ and $c \to b$ occur, and `a` and `c` are not adjacent in
   either direction. Interchanging `a` and `c` gives the same collider.
 - **Partially directed graphs.** A partially directed graph has directed arrows and undirected
   lines, with no loops, no pair carrying both a line and an arrow, and no pair carrying arrows in
@@ -98,13 +99,13 @@ Define symmetry of an independence model and the semigraphoid closure conditions
 symmetry, decomposition, weak union and contraction. Define the intersection property separately.
 Prove that these properties are preserved by equality and transport.
 
+*Needs:* Mathlib `Finset`, `Set`, `Equiv`, finite products and decidable equality.
+
 **Checks.**
 
 - On a vertex type with fewer than two vertices, every statement has an empty left or right side.
 - Exchanging the two sides twice returns the original statement.
 - Transport along the identity equivalence fixes every statement and every independence model.
-
-*Needs:* Mathlib `Finset`, `Set`, `Equiv`, finite products and decidable equality.
 
 ### 1.2 Independence models of laws and digraphs
 
@@ -127,24 +128,24 @@ Prove:
 - Equality of laws gives equality of their independence models.
 - Multiplication of a law by a positive constant does not change its independence model.
 
-The law results are packaging lemmas around GraphicalModelsAndConditionalIndependence §§1.3–1.4.
-The d-separation closure laws may be proved either directly from open paths or by the moralization
-theorem of GraphicalModelsAndConditionalIndependence §4.3 and the separation calculus of its §2.1.
-Choose one route and expose the resulting statements independently of that proof.
+For the law results use GraphicalModelsAndConditionalIndependence §§1.3–1.4 (Dawid 1979, §§2–4).
+Prove the d-separation closure laws directly from open paths. For weak union, if extra
+conditioning activates a collider, follow a directed path from the first such collider to the
+extra conditioning set to obtain a connection to the enlarged right side.
+
+*Needs:* §1.1; GraphicalModelsAndConditionalIndependence §§1.1, 1.3, 1.4, 4.1 and 4.3.
 
 **Checks.**
 
 - The d-separation model of the empty digraph contains every statement.
-- On the chain `a → b → c`, the statement `{a} ⊥ {c} | {b}` belongs to the model, while
-  `{a} ⊥ {c} | ∅` does not.
-- On the collider `a → b ← c`, `{a} ⊥ {c} | ∅` belongs to the model, while
-  `{a} ⊥ {c} | {b}` does not.
-
-*Needs:* §1.1; GraphicalModelsAndConditionalIndependence §§1.1, 1.3, 1.4, 2.1, 4.1 and 4.3.
+- On the chain $a \to b \to c$, the statement $\{a\} \perp \{c\} | \{b\}$ belongs to the model, while
+  $\{a\} \perp \{c\} | \varnothing$ does not.
+- On the collider $a \to b \gets c$, $\{a\} \perp \{c\} | \varnothing$ belongs to the model, while
+  $\{a\} \perp \{c\} | \{b\}$ does not.
 
 ### 1.3 Independence maps, perfect maps and faithfulness
 
-For independence models `M` and `N`, define:
+Use the map conventions of Geiger–Verma–Pearl (1990, p. 512). For models `M` and `N`, define:
 
 - `M.IsIMap N` to mean `M ⊆ N`;
 - `M.IsDMap N` to mean `N ⊆ M`;
@@ -155,24 +156,22 @@ Prove the elementary order theory of these notions: reflexivity and transitivity
 equivalent to being a perfect map; preservation by transport; replacement of either model by an
 equal model; and composition of maps through an intermediate model.
 
-For an acyclic digraph `G` and probability law `p`, define:
+For an acyclic digraph `G` and finite law `p`, define the following model comparisons.
 
-- `G.IsIMap p` to mean `dSeparationModel G ⊆ lawIndependenceModel p`;
-- `G.IsDMap p` to mean the reverse inclusion;
-- `G.IsPerfectMap p` to mean equality;
-- `p.IsFaithful G` as the same equality, with the law as the grammatical subject.
+- `IsIMap G p` to mean `dSeparationModel G ⊆ lawIndependenceModel p`;
+- `IsDMap G p` to mean the reverse inclusion;
+- `IsPerfectMap G p` to mean equality;
+- `IsFaithful p G` as the same equality, with the law as the grammatical subject.
 
-Prove that `G.IsPerfectMap p` is equivalent to `p.IsFaithful G`; a probability law factorizing over
+Prove that `IsPerfectMap G p` is equivalent to `IsFaithful p G`; a probability law factorizing over
 `G` makes `G` an independence map; the directed global Markov property is equivalent to
-`G.IsIMap p`; faithfulness implies both factorization and the directed global Markov property; and
+`IsIMap G p`; a faithful probability law satisfies both factorization and the directed global Markov property; and
 all four notions are preserved by simultaneous relabelling of vertices and state spaces.
 
-Define `G.IsMinimalIMap p` to mean that `G` is an independence map of `p` and deleting any one
-arrow of `G` destroys this property. Define arrow deletion and prove that it preserves acyclicity.
-Prove that a faithful acyclic digraph is a minimal independence map.
+Define minimality (proposed name `IsMinimalIMap G p`) by requiring that `G` is an independence
+map of `p` and deleting any one arrow destroys this property. Define arrow deletion and prove that it preserves acyclicity.
 
-Do not claim uniqueness of a minimal independence map: Markov-equivalent digraphs provide distinct
-minimal independence maps of the same faithful law.
+*Needs:* §§1.1–1.2; GraphicalModelsAndConditionalIndependence §§4.2 and 4.4.
 
 **Checks.**
 
@@ -180,9 +179,7 @@ minimal independence maps of the same faithful law.
   no nontrivial independence.
 - The empty digraph is a perfect map exactly for laws whose coordinate independence model is the
   full d-separation model of the empty digraph.
-- Every perfect map is a minimal independence map, but minimality alone need not imply perfection.
-
-*Needs:* §§1.1–1.2; GraphicalModelsAndConditionalIndependence §§4.2 and 4.4.
+- Both orientations of a single edge are minimal independence maps for two copies of one fair bit.
 
 ### 1.4 Products of finite laws
 
@@ -198,33 +195,36 @@ Prove:
 - the total mass of `prodLaw p q` is the product of the total masses;
 - the product of probability laws is a probability law;
 - margins of the product law are products of margins;
-- a conditional-independence statement holds in the product law if and only if it holds in both
-  factors;
-- consequently,
+- if both laws have nonzero total mass, a statement holds in the product exactly when it holds
+  in both factors. Under the same hypothesis,
   `lawIndependenceModel (prodLaw p q) =
     lawIndependenceModel p ∩ lawIndependenceModel q`;
-- finite iterated products satisfy the analogous intersection theorem;
+- finite iterated products of nonzero-mass laws satisfy the analogous intersection theorem;
 - if every factor recursively factorizes over the same acyclic digraph, their product law
   recursively factorizes over that digraph;
 - the same conclusion holds for the directed global Markov property.
 
-The reverse implication in the conditional-independence theorem is proved by summing the product
-identity over configurations in the other factor. It must not rely on positivity.
+To recover the identity for one factor, sum the product identity over configurations in the
+other factor. The multiplier is the sum of squared conditioning margins of that factor. Nonzero
+total mass makes this sum positive even when individual configurations have zero mass.
+
+*Needs:* §§1.1–1.3; GraphicalModelsAndConditionalIndependence §§1.1 and 4.2; Mathlib finite sums and
+finite dependent products.
 
 **Checks.**
 
 - A product with a one-point probability space has the same independence model as the original
   law.
-- If one factor violates a statement and the other satisfies it, their product violates it.
-- The product of two factorizing laws remains normalized and factorizing.
-
-*Needs:* §§1.1–1.3; GraphicalModelsAndConditionalIndependence §§1.1 and 4.2; Mathlib finite sums and
-finite dependent products.
+- If both factors have nonzero mass and either violates a statement, the product violates it.
+- Two copies of one fair bit are dependent. Multiplying their joint law by a zero law gives
+  the zero law, which satisfies every statement.
+- Over the same acyclic digraph, the product of two factorizing probability laws
+  is normalized and factorizes.
 
 ### Dependencies
 
 §1.1 uses Mathlib only. §§1.2–1.3 use GraphicalModelsAndConditionalIndependence §§1.1, 1.3–1.4,
-2.1 and 4.1–4.4. §1.4 uses §§1.1–1.3 and the finite-law API supplied by
+4.1–4.4. §1.4 uses §§1.1–1.3 and the finite-law API supplied by
 GraphicalModelsAndConditionalIndependence §1.1.
 
 ## Layer 2: completeness of d-separation
@@ -238,38 +238,40 @@ length.
 Develop the structural properties of such a minimal path.
 
 - Every collider on the path has a directed path to some vertex of `C`.
-- These directed paths may be chosen so that their internal vertices avoid the original path and
-  avoid one another except where equality is forced.
-- Segments between successive colliders can be replaced by directed paths without introducing new
-  open paths relevant to the chosen endpoints.
+- Choose a shortest directed path from each collider to the conditioning set, allowing a
+  path of length zero. No internal vertex belongs to the conditioning set.
 - The union of the minimal path and the chosen descendant paths supports an acyclic subgraph
-  `witnessSubgraph G a b C`.
+  on the original vertex set (proposed name `witnessSubgraph G a b C`).
 - Inclusion of this subgraph into `G` preserves the chosen open path.
-- The independence model of `G` is contained in the independence model forced by the recursive
-  basis of the witness subgraph.
+- Every open path in the subgraph remains open in the original graph. Deduce that every
+  d-separation in the original graph holds in the subgraph.
 
 State the construction independently of arbitrary choices: the subsequent theorem may quantify
 over a chosen minimal path and chosen descendant paths rather than selecting them canonically.
 
+*Needs:* §1.2; GraphicalModelsAndConditionalIndependence §§4.1 and 4.3; Mathlib finiteness and minimal
+elements of finite nonempty sets.
+
 **Checks.**
 
 - A collider-free open path has no descendant paths to add.
-- For `a → d ← b` with `d → c` and `C = {c}`, the witness subgraph contains the four vertices and
+- For $a \to d \gets b$ with $d \to c$ and $C = \{c\}$, the witness subgraph contains the four vertices and
   all three arrows.
 - No internal noncollider of the selected path lies in `C`.
 
-*Needs:* GraphicalModelsAndConditionalIndependence §§4.1 and 4.3; Mathlib finiteness and minimal
-elements of finite nonempty sets.
-
 ### 2.2 Finite witness laws
 
-For the witness subgraph of §2.1, construct a finite probability law from independent fair bits and
-deterministic parity relations.
+Construct a parity witness on the subgraph of §2.1 (compare Geiger–Verma–Pearl 1990,
+Theorem 10, pp. 523–525). Use separate bit coordinates for overlapping routes.
 
-- Every source vertex carries an independent fair bit.
-- Every other relevant vertex is the sum modulo two of its relevant parents.
-- Vertices outside the witness subgraph carry one-point state spaces or independent dummy
-  coordinates, with the choice stated uniformly.
+- Cut the open path at its colliders. Give each resulting segment an independent fair bit
+  at its unique source and copy it along the segment up to the colliders.
+- Each collider stores the sum modulo two of the two incoming bits. Copy this parity along
+  its chosen directed path, using a separate coordinate for each collider. All unused vertices
+  have one-point state spaces.
+- Conditioning on all observed parities fixes the sum modulo two of the endpoint bits.
+  Flipping all source bits preserves every parity and complements each endpoint bit.
+  Prove dependence on the positive-mass event where all parities vanish.
 - Give the law by explicit normalized kernels, so recursive factorization is immediate.
 - Prove that the law recursively factorizes over the witness subgraph and over the original
   digraph after adding kernels independent of unused parent coordinates.
@@ -279,7 +281,7 @@ deterministic parity relations.
 - Treat empty `A` or `B` separately: such a statement always holds and therefore cannot witness
   failure.
 
-Obtain the witness theorem:
+Obtain the following witness theorem.
 
 > If `DSeparated G A B C` fails, there are finite nonempty state spaces and a probability law `p`
 > such that `DagFactorizes G p` holds while `CondIndep p A B C` fails.
@@ -287,20 +289,20 @@ Obtain the witness theorem:
 The state spaces in this theorem are supplied by the construction. No fixed binary-state theorem
 is asserted.
 
+*Needs:* §2.1; GraphicalModelsAndConditionalIndependence §§4.2–4.4; Mathlib `ZMod 2`
+together with finite sums.
+
 **Checks.**
 
-- On `a → b`, choose `b = a`; then `{a} ⊥ {b} | ∅` fails.
-- On `a → d ← b`, independent fair bits at `a` and `b` and the parity value at `d` make `a` and
+- On $a \to b$, choose the same fair bit at both vertices; then $\{a\} \perp \{b\} | \varnothing$ fails.
+- On $a \to d \gets b$, independent fair bits at `a` and `b` and the parity value at `d` make `a` and
   `b` independent unconditionally but dependent given `d`.
-- On `a → d ← b` and `d → c`, conditioning on `c` also makes the endpoints dependent.
-
-*Needs:* §2.1; GraphicalModelsAndConditionalIndependence §§4.2–4.4; Mathlib `ZMod 2` or `Bool`
-together with finite sums.
+- On $a \to d \gets b$ and $d \to c$, conditioning on `c` also makes the endpoints dependent.
 
 ### 2.3 Semantic completeness
 
 For an acyclic digraph `G` and a statement `S`, prove the following equivalent forms of
-completeness.
+completeness (Geiger–Verma–Pearl 1990, §3).
 
 1. `S ∈ dSeparationModel G`.
 2. Every finite probability law that recursively factorizes over `G` satisfies `S`.
@@ -309,7 +311,8 @@ completeness.
 4. Every finite probability law satisfying the directed global Markov property for `G` satisfies
    `S`.
 
-The forward implications use GraphicalModelsAndConditionalIndependence §4.4. The reverse implication
+The forward implications use GraphicalModelsAndConditionalIndependence §4.4
+(Kiiveri–Speed–Carlin 1984 and Lauritzen–Dawid–Larsen–Leimer 1990). The reverse implication
 is the witness theorem of §2.2.
 
 Also prove the model-level form: `dSeparationModel G` is the intersection of
@@ -320,15 +323,15 @@ Package the varying state spaces by a structure containing the state family, its
 instances, the law and its normalization proof. Do not quantify over an untyped collection of
 laws.
 
+*Needs:* §§1.2–1.3 and §2.2; GraphicalModelsAndConditionalIndependence §4.4.
+
 **Checks.**
 
-- For the empty digraph, every factorizing law satisfies every d-separation statement.
+- For the empty digraph, every factorizing probability law satisfies every d-separation statement.
 - For a complete acyclic orientation, the completeness theorem produces no nontrivial graphical
   conditional independence.
 - The reverse implication genuinely ranges over varying finite state spaces; it does not assume a
   witness exists on a previously fixed family.
-
-*Needs:* §§1.2–1.3 and §2.2; GraphicalModelsAndConditionalIndependence §4.4.
 
 ### 2.4 Existence of faithful finite laws
 
@@ -345,7 +348,7 @@ Prove:
 - it violates every statement outside `dSeparationModel G`;
 - hence it is faithful to `G`.
 
-State the main theorem:
+Prove finite faithfulness (Meek 1995, Theorem 5).
 
 > Every finite acyclic digraph has a faithful probability law on some family of finite nonempty
 > state spaces.
@@ -357,6 +360,8 @@ relabelling; and if `p` is faithful to `G`, then the d-separation model of `G` c
 
 Do not strengthen this result to prescribed state-space cardinalities or to strict positivity.
 
+*Needs:* §1.4 and §§2.2–2.3; Mathlib finite products, `Fintype` and finite choice.
+
 **Checks.**
 
 - The two orientations of a one-edge graph admit faithful laws and have the same independence
@@ -366,48 +371,45 @@ Do not strengthen this result to prescribed state-space cardinalities or to stri
 - The product construction violates each nongraphical independence because at least one factor
   violates it.
 
-*Needs:* §§1.4 and 2.2–2.3; Mathlib finite products, `Fintype` and finite choice.
-
 ### Dependencies
 
-§2.1 uses GraphicalModelsAndConditionalIndependence §§4.1 and 4.3. §2.2 uses §2.1 and
+§2.1 uses §1.2 and GraphicalModelsAndConditionalIndependence §§4.1 and 4.3. §2.2 uses §2.1 and
 GraphicalModelsAndConditionalIndependence §§4.2–4.4. §§2.3–2.4 use Layer 1 and §§2.1–2.2.
 
 ## Layer 3: Markov equivalence
 
 ### 3.1 Skeletons and unshielded colliders
 
-For a digraph `G`, define its simple undirected skeleton `G.skeleton` by joining distinct vertices
+For a digraph `G`, define its simple undirected skeleton `skeleton G` by joining distinct vertices
 `a` and `b` when either `G.Adj a b` or `G.Adj b a`.
 
-Develop the basic API: adjacency in the skeleton is symmetric; arrows give skeleton edges; for an
+Develop the basic API: adjacency in the skeleton is symmetric; arrows with distinct endpoints give skeleton edges; for an
 acyclic digraph, each skeleton edge has exactly one of its two orientations; skeleton commutes with
 induced subgraphs and vertex relabelling; and equality of digraphs gives equality of skeletons.
 
-Define `G.IsUnshieldedCollider a b c` by:
+Define `IsUnshieldedCollider G a b c` by:
 
 - `a`, `b`, `c` are pairwise distinct;
 - `G.Adj a b`;
 - `G.Adj c b`;
-- `a` and `c` are nonadjacent in `G.skeleton`.
+- `a` and `c` are nonadjacent in `skeleton G`.
 
 Prove symmetry under exchange of `a` and `c`; invariance under relabelling; that every unshielded
-collider gives the three-vertex induced pattern `a → b ← c`; and that reversing either incident
-arrow destroys that collider unless another required equality is impossible by distinctness.
+collider gives the three-vertex induced pattern $a \to b \gets c$; and that reversing either incident
+arrow in an acyclic digraph destroys the collider at the same ordered triple.
 
-Define `G.unshieldedColliders` as the finite set of endpoint-symmetric triples, using either a
-quotient by endpoint exchange or a set of ordered triples closed under that exchange. Choose one
-representation and provide membership lemmas that allow theorem statements without quotient
-manipulation.
+Use the proposed name `unshieldedColliders G` for the finite set of ordered triples satisfying
+`IsUnshieldedCollider G a b c`. Prove the membership equivalence and closure under endpoint
+exchange.
+
+*Needs:* GraphicalModelsAndConditionalIndependence §4.1; Mathlib `SimpleGraph`, `Digraph` and finite
+sets.
 
 **Checks.**
 
 - The chain and fork orientations of a three-vertex path have no unshielded collider.
-- The collider orientation has exactly the collider with middle vertex at the arrowheads.
+- The collider orientation gives exactly two ordered triples, exchanged by swapping endpoints.
 - A triangle has no unshielded collider, regardless of its acyclic orientation.
-
-*Needs:* GraphicalModelsAndConditionalIndependence §4.1; Mathlib `SimpleGraph`, `Digraph` and finite
-sets.
 
 ### 3.2 Recovering the skeleton and colliders from separation
 
@@ -416,77 +418,88 @@ disjoint from `{a, b}` such that `DSeparated G {a} {b} C`.
 
 Prove the adjacency criterion:
 
-> `a` and `b` are adjacent in `G.skeleton` if and only if `separatingSets G a b` is empty.
+> `a` and `b` are adjacent in `skeleton G` if and only if `separatingSets G a b` is empty.
 
-For the reverse direction, construct a separating set for nonadjacent vertices using a topological
-order and the directed local Markov property at the later vertex, or use the moralization theorem
-with an appropriate ancestral set. The proof must produce the actual separating set.
+For nonadjacent vertices take the ancestors of the two endpoints, including the endpoints.
+In the moral graph on this set the two vertices have no edge. A common child in the set
+would be an ancestor of one of its parents, contradicting acyclicity. Condition on all other
+vertices of the set and apply the moralization theorem.
 
-For distinct `a`, `b`, `c` with skeleton edges `a-b` and `b-c` but no edge `a-c`, prove:
+Deduce that every perfect map is a minimal independence map. After deleting one arrow, its
+endpoints admit a separating set. The original edge rules out that separation, so faithfulness
+shows the new statement fails in the law.
 
-- if `a → b ← c`, then no set separating `a` and `c` contains `b`;
-- if `b` is a noncollider on the path `a-b-c`, then every set separating `a` and `c` contains `b`;
+For distinct `a`, `b`, `c` with skeleton edges $a \mathbin{-} b$ and $b \mathbin{-} c$ but no edge $a \mathbin{-} c$, prove:
+
+- if $a \to b \gets c$, then no set separating `a` and `c` contains `b`;
+- if `b` is a noncollider on the path $a \mathbin{-} b \mathbin{-} c$, then every set separating `a` and `c` contains `b`;
 - consequently the d-separation model determines whether the triple is an unshielded collider.
 
 Deduce that equal d-separation models imply equal skeletons and, after identifying the common
 skeleton, equal unshielded colliders.
 
+*Needs:* §1.3 and §3.1; GraphicalModelsAndConditionalIndependence §§2.1, 4.1 and 4.3.
+
 **Checks.**
 
 - Adjacent vertices are joined by an open path of length one for every permitted conditioning set.
-- On `a → b → c`, every separating set for `a` and `c` contains `b`.
-- On `a → b ← c`, no separating set for `a` and `c` contains `b`.
-
-*Needs:* §3.1; GraphicalModelsAndConditionalIndependence §§4.1, 4.3 and 4.4.
+- On $a \to b \to c$, every separating set for `a` and `c` contains `b`.
+- On $a \to b \gets c$, no separating set for `a` and `c` contains `b`.
 
 ### 3.3 Covered arrows and reversals
 
-For an acyclic digraph `G`, define an arrow `a → b` to be covered when
+For an acyclic digraph `G`, use Chickering (1995, Definition 2). An arrow $a \to b$ is covered when
 
 `parents G b = insert a (parents G a)`.
 
-Define `reverseArrow G a b` by replacing `a → b` with `b → a` and leaving every other adjacency
+Define `reverseArrow G a b` by replacing $a \to b$ with $b \to a$ and leaving every other adjacency
 unchanged.
 
-Prove the basic reversal theory.
+Prove the basic reversal theory. For preservation of d-separation, use the ancestral
+moral graphs. When both endpoints occur in both ancestral sets, the moral graphs agree.
+When reversal adds a parent to the ancestral set, show that its neighbors form a clique
+and remove it from paths by shortcutting. Treat a lost parent by reversing the comparison.
 
 - Reversing an arrow preserves the skeleton.
-- If `a → b` is covered, its reversal is acyclic.
+- If $a \to b$ is covered, its reversal is acyclic.
 - A covered reversal preserves all unshielded colliders.
 - A covered reversal preserves the d-separation model.
 - If two acyclic digraphs differ only in the orientation of one skeleton edge and have the same
   unshielded colliders, that edge is covered in both orientations.
-- Coveredness is preserved in the precise form needed after a preceding covered reversal.
+- Reversing a single arrow gives an acyclic Markov-equivalent graph exactly when the arrow
+  is covered (Chickering 1995, Lemma 1).
 
-Prove the transformation theorem:
+Prove the transformation theorem (Chickering 1995, Theorem 2).
 
 > If two acyclic digraphs have the same skeleton and the same unshielded colliders, one can be
 > transformed into the other by a finite sequence of covered arrow reversals, with every
 > intermediate digraph acyclic and having the same skeleton and unshielded colliders.
 
-The proof may induct on the finite set of arrows whose orientations differ, choosing a maximal
-differing vertex in a common topological comparison. The theorem must return a finite list of
-intermediate digraphs and record the property of every consecutive pair.
+Under the theorem's hypotheses, induct on the number of differing orientations. Prove that
+if any differ, some differing arrow is covered in the current graph. Return a finite list
+starting at the first graph and ending at the second. Record the reversal at every consecutive
+pair. When the graphs coincide, use the singleton list.
+
+*Needs:* §§3.1–3.2; GraphicalModelsAndConditionalIndependence §§2.1, 4.1 and 4.3; Mathlib finite
+relations and lists.
 
 **Checks.**
 
 - The arrow in a two-vertex digraph is covered and may be reversed.
-- In `a → b → c`, the arrow `a → b` is covered, while `b → c` is not covered before the first
+- In $a \to b \to c$, the arrow $a \to b$ is covered, while $b \to c$ is not covered before the first
   reversal.
 - Neither arrow entering an unshielded collider is covered.
 
-*Needs:* §§3.1–3.2; GraphicalModelsAndConditionalIndependence §4.1; Mathlib finite relations, lists
-and topological orders supplied by GraphicalModelsAndConditionalIndependence §4.1.
-
 ### 3.4 Characterization of Markov equivalence
 
-Define `G.MarkovEquivalent H` for acyclic digraphs on the same vertex type by
+Define `MarkovEquivalent G H` for acyclic digraphs on the same vertex type by
 
 `dSeparationModel G = dSeparationModel H`.
 
 Prove that it is an equivalence relation and is preserved by simultaneous relabelling.
 
-Prove the main characterization:
+Prove the characterization (Andersson–Madigan–Perlman 1997, Theorem 2.1, and
+Frydenberg 1990, Theorem 5.6).
 
 > Two finite acyclic digraphs are Markov equivalent if and only if they have the same skeleton and
 > the same unshielded colliders.
@@ -496,38 +509,41 @@ The forward direction is §3.2. The reverse direction follows from the covered-r
 
 Prove the following equivalent formulations.
 
-1. `G.MarkovEquivalent H`.
+1. `MarkovEquivalent G H`.
 2. `G` and `H` have the same skeleton and unshielded colliders.
 3. `G` and `H` are connected by a finite sequence of covered reversals.
 4. For every finite state family and every probability law `p`, `DagFactorizes G p` if and only if
    `DagFactorizes H p`.
-5. For every finite state family and probability law `p`, `G.IsIMap p` if and only if
-   `H.IsIMap p`.
+5. For every finite state family and probability law `p`, `IsIMap G p` if and only if
+   `IsIMap H p`.
 6. There is a finite probability law faithful to both `G` and `H`.
 
-For `1 → 6`, use the faithful law supplied by §2.4. For `6 → 1`, use equality with the law's
+For $1 \to 6$, use the faithful law supplied by §2.4. For $6 \to 1$, use equality with the law's
 independence model. For the equivalence with factorization, use
 GraphicalModelsAndConditionalIndependence §4.4 and semantic completeness §2.3.
 
-Deduce that Markov-equivalent digraphs have the same minimal independence maps among acyclic
-digraphs; a law faithful to one member of an equivalence class is faithful to every member; and if
+Deduce that Markov-equivalent digraphs are independence maps of exactly the same probability
+laws; a law faithful to one member of an equivalence class is faithful to every member; and if
 one probability law is faithful to two acyclic digraphs, those digraphs are Markov equivalent.
+
+*Needs:* §§2.3–2.4 and §§3.1–3.3; GraphicalModelsAndConditionalIndependence §§4.2–4.4.
 
 **Checks.**
 
-- The chain `a → b → c`, reverse chain `a ← b ← c`, and fork `a ← b → c` are pairwise Markov
+- The chain $a \to b \to c$, reverse chain $a \gets b \gets c$, and fork $a \gets b \to c$ are pairwise Markov
   equivalent.
-- The collider `a → b ← c` is not equivalent to any of those three.
+- The collider $a \to b \gets c$ is not equivalent to any of those three.
 - Every acyclic orientation of a complete graph is Markov equivalent to every other acyclic
   orientation of that graph.
-
-*Needs:* §2.4 and §§3.1–3.3; GraphicalModelsAndConditionalIndependence §§4.2–4.4.
+- Take a law faithful to the collider $a \to b \gets c$. The complete orientation in order
+  $a,b,c$ is minimal since each deletion asserts a false independence. In order $c,a,b$,
+  deleting $c \to a$ leaves the collider, so minimality differs within this class.
 
 ### Dependencies
 
-§3.1 uses GraphicalModelsAndConditionalIndependence §4.1. §3.2 uses §3.1 and the d-separation
-theory of GraphicalModelsAndConditionalIndependence §§4.3–4.4. §3.3 uses §§3.1–3.2. §3.4 uses
-§2.4, §§3.1–3.3 and GraphicalModelsAndConditionalIndependence §§4.2–4.4.
+§3.1 uses GraphicalModelsAndConditionalIndependence §4.1. §3.2 uses §1.3 and §3.1 and the
+moralization theorem of GraphicalModelsAndConditionalIndependence §4.3. §3.3 uses §§3.1–3.2. §3.4 uses
+§§2.3–2.4, §§3.1–3.3 and GraphicalModelsAndConditionalIndependence §§4.2–4.4.
 
 ## Layer 4: essential graphs
 
@@ -538,29 +554,31 @@ a simple graph `line`, disjointness of directed and undirected adjacency, and as
 
 Define its skeleton, directed part, undirected part, induced subgraphs, transport along a vertex
 equivalence, and an orientation, meaning an acyclic digraph with the same skeleton that preserves
-every arrow and chooses one direction for every line. Define a semi-directed path and
-semi-directed cycle; a chain graph, meaning a partially directed graph with no semi-directed
-cycle; the undirected chain component of a vertex, defined by reachability through lines; and the
-simple graph induced by a chain component.
+every arrow and chooses one direction for every line. A semi-directed path visits distinct vertices, traverses
+each consecutive pair along a line or a forward arrow and uses at least one arrow. A
+semi-directed cycle follows the same traversal rules with at least three distinct vertices
+and repeats only its starting vertex at the end. A chain graph has no such cycle. Define each
+chain component by reachability through lines and induce the line graph on its vertices.
 
-Prove that chain components form an equivalence relation and partition the vertices; every arrow
+Prove that reachability through lines is an equivalence relation whose classes partition the vertices; in a chain graph every arrow
 between two chain components points consistently with the acyclic order of components; every
 finite chain graph has a linear order of its chain components compatible with all arrows; induced
-subgraphs of chain graphs are chain graphs; a digraph viewed as a partially directed graph is a
+subgraphs of chain graphs are chain graphs; a loopless asymmetric digraph viewed as a partially directed graph is a
 chain graph exactly when it is acyclic; and a simple graph viewed as an entirely undirected
 partially directed graph is always a chain graph.
 
 This roadmap does not develop general Markov properties for partially directed graphs.
 
+*Needs:* Mathlib `Digraph`, `SimpleGraph`, reachability and finite quotient orders.
+
 **Checks.**
 
+- A single arrow cannot be traversed back to its tail to form a semi-directed cycle.
 - A directed cycle is a semi-directed cycle.
 - An undirected cycle lies in one chain component but is not a semi-directed cycle.
-- The configuration `a → b-c` is a chain graph.
+- The configuration $a \to b \mathbin{-} c$ is a chain graph.
 - Two vertices lie in the same chain component exactly when they are joined by a path consisting
   only of lines.
-
-*Needs:* Mathlib `Digraph`, `SimpleGraph`, reachability and finite quotient orders.
 
 ### 4.2 Essential graphs of equivalence classes
 
@@ -568,20 +586,20 @@ For an acyclic digraph `G`, define its essential graph `essentialGraph G` on the
 
 For every skeleton edge `{a, b}`:
 
-- put the arrow `a → b` when every acyclic digraph Markov equivalent to `G` contains `a → b`;
-- put the arrow `b → a` under the symmetric condition;
-- put the line `a-b` when the equivalence class contains one member with `a → b` and another with
-  `b → a`.
+- put the arrow $a \to b$ when every acyclic digraph Markov equivalent to `G` contains $a \to b$;
+- put the arrow $b \to a$ under the symmetric condition;
+- put the line $a \mathbin{-} b$ when the equivalence class contains one member with $a \to b$ and another with
+  $b \to a$.
 
 Prove that exactly one of these three alternatives holds.
 
-Develop the essential-graph API:
+Develop the essential-graph API (Andersson–Madigan–Perlman 1997, Propositions 4.1–4.3).
 
 - `essentialGraph G` has the same skeleton as `G`;
 - every arrow of `essentialGraph G` occurs with that orientation in every member of the
   equivalence class;
 - every line admits both orientations among members of the class;
-- `essentialGraph G = essentialGraph H` if and only if `G.MarkovEquivalent H`;
+- `essentialGraph G = essentialGraph H` if and only if `MarkovEquivalent G H`;
 - `essentialGraph` is invariant under vertex relabelling;
 - every member of the equivalence class is an orientation of `essentialGraph G`;
 - an acyclic orientation of `essentialGraph G` belongs to the equivalence class exactly when it
@@ -590,6 +608,8 @@ Develop the essential-graph API:
 Define an arrow to be compelled when it has the same orientation in every member of the class and
 reversible otherwise. Prove that the arrows of the essential graph are exactly the compelled
 adjacencies and its lines are exactly the reversible adjacencies.
+
+*Needs:* §3.4 and §4.1.
 
 **Checks.**
 
@@ -600,38 +620,38 @@ adjacencies and its lines are exactly the reversible adjacencies.
 - An acyclic orientation of an essential graph that introduces a new unshielded collider is not in
   the represented equivalence class.
 
-*Needs:* §3.4 and §4.1.
-
 ### 4.3 Protected and strongly protected arrows
 
-For an arrow `a → b` in an acyclic digraph, define it to be protected when
+For an arrow $a \to b$ in an acyclic digraph, define it to be protected when
 
-`parents G a ≠ parents G b \ {a}`.
+`parents G a ≠ (parents G b).erase a`.
 
-Prove that an arrow is reversible within its Markov-equivalence class if and only if it is
-unprotected; an arrow is compelled if and only if it is protected in every member of the
-equivalence class; and every arrow of an essential graph is protected in every acyclic orientation
-belonging to its class.
+Reversing just this arrow gives an acyclic Markov-equivalent digraph exactly when the arrow
+is unprotected (Chickering 1995, Lemma 1). Prove that an adjacency is compelled exactly when
+its orientation is protected in every member of the class (Andersson–Madigan–Perlman 1997,
+Lemmas 3.1–3.2).
 
-For a partially directed graph, define a strongly protected arrow by the four induced local
-configurations of Andersson–Madigan–Perlman: the configurations in which reversing the arrow would
-create a directed cycle, destroy an existing unshielded collider, or create a new unshielded
-collider. State the configurations explicitly as adjacency and nonadjacency conditions rather than
-only by a diagram.
+In a partially directed graph an arrow $a \to b$ is strongly protected when one of the following
+patterns occurs on distinct vertices (Hauser–Bühlmann 2012, Definition 14).
 
-Prove that every strongly protected arrow is compelled in every acyclic orientation; every arrow
-of an essential graph is strongly protected in the essential graph; in an acyclic digraph, strong
-protection agrees with protection; and protection and strong protection are invariant under
-relabelling.
+1. $c \to a$ and $c,b$ are nonadjacent.
+2. $c \to b$ and $c,a$ are nonadjacent.
+3. $a \to c \to b$.
+4. There are lines $a \mathbin{-} c$ and $a \mathbin{-} d$, arrows $c \to b$ and $d \to b$, and no adjacency
+   between $c$ and $d$.
+
+Prove that every arrow of an essential graph is strongly protected, that strong protection
+agrees with protection in an acyclic digraph, and that both are invariant under relabelling.
+
+*Needs:* §§3.3–3.4 and §§4.1–4.2.
 
 **Checks.**
 
 - Each arrow entering an unshielded collider is strongly protected.
 - The only arrow of a two-vertex digraph is unprotected.
-- An arrow on a directed triangle cannot occur because the digraph is acyclic; the protection
-  configurations must not accidentally accept such a cycle.
-
-*Needs:* §§3.3–3.4 and §§4.1–4.2.
+- In $a \to b \to c$, the second arrow is protected but reverses after reversing the first.
+- In the triangle $a \to b \gets c$ with line $a \mathbin{-} c$, neither arrow is strongly protected.
+- A lone arrow cannot serve as its own second incoming arrow in pattern 2.
 
 ### 4.4 Characterization of essential graphs
 
@@ -641,17 +661,17 @@ For every chain component `τ` of `essentialGraph G`, prove that its induced und
 is chordal. Use PerfectAndChordalGraphs §1.1 for chordality and §1.4 for perfect elimination
 orderings.
 
-Prove that the induced configuration `a → b-c` with no adjacency between `a` and `c` cannot occur
+Prove that the induced configuration $a \to b \mathbin{-} c$ with no adjacency between `a` and `c` cannot occur
 in an essential graph.
 
-Prove the characterization theorem:
+Prove the characterization theorem (Andersson–Madigan–Perlman 1997, Theorem 4.1).
 
 > A finite partially directed graph `P` is the essential graph of an acyclic digraph if and only
 > if:
 >
 > 1. `P` is a chain graph;
 > 2. the undirected graph induced by every chain component is chordal;
-> 3. no induced configuration `a → b-c` occurs with `a` and `c` nonadjacent;
+> 3. no induced configuration $a \to b \mathbin{-} c$ occurs with `a` and `c` nonadjacent;
 > 4. every arrow of `P` is strongly protected.
 
 For the reverse implication, choose a perfect elimination ordering in each chordal chain component;
@@ -661,16 +681,18 @@ arrows of `P` are compelled by strong protection; prove that every line of `P` i
 some member of the resulting equivalence class; and conclude that `P` is the essential graph of
 the constructed digraph.
 
-Also prove the orientation theorem:
+Prove the orientation theorem (Andersson–Madigan–Perlman 1997, Propositions 4.1–4.3).
 
 > The members of the equivalence class of `G` are exactly the digraphs obtained by orienting each
-> chordal chain component of `essentialGraph G` according to a perfect elimination ordering,
+> chordal chain component of `essentialGraph G` in reverse perfect elimination order,
 > without changing its directed arrows.
 
 Deduce that an entirely undirected simple graph is an essential graph exactly when it is chordal;
 an acyclic digraph equals its own essential graph exactly when every arrow is protected; and an
 acyclic digraph has an entirely undirected essential graph exactly when it has no unshielded
 colliders.
+
+*Needs:* §§4.1–4.3; PerfectAndChordalGraphs §§1.1 and 1.4.
 
 **Checks.**
 
@@ -679,8 +701,6 @@ colliders.
   chordal.
 - The essential graph of an unshielded collider satisfies the strong-protection condition.
 - The forbidden induced configuration distinguishes essential graphs from arbitrary chain graphs.
-
-*Needs:* §§4.1–4.3; PerfectAndChordalGraphs §§1.1 and 1.4.
 
 ### Dependencies
 
@@ -691,9 +711,9 @@ uses §§4.1–4.3 and PerfectAndChordalGraphs §§1.1 and 1.4.
 
 ### Chains, forks and colliders
 
-On three vertices with path skeleton `a-b-c`, verify directly that `a → b → c`, `a ← b ← c` and
-`a ← b → c` have the same d-separation model; their essential graph is the undirected path;
-`a → b ← c` has a different d-separation model; and its essential graph is itself.
+On three vertices with path skeleton $a \mathbin{-} b \mathbin{-} c$, verify directly that $a \to b \to c$, $a \gets b \gets c$ and
+$a \gets b \to c$ have the same d-separation model; their essential graph is the undirected path;
+$a \to b \gets c$ has a different d-separation model; and its essential graph is itself.
 
 *Needs:* §§3.4 and 4.2.
 
@@ -737,7 +757,7 @@ forbidden flags and strong protection.
 GraphicalModelsAndConditionalIndependence owns conditional independence by margins, its calculus,
 acyclic digraphs, parents, ancestors and descendants, recursive factorization, directed local and
 global Markov properties, d-separation, moralization and the equivalence of the directed Markov
-properties. This roadmap imports those notions without restating them.
+properties. The prototype follows the definitions in GraphicalModelsAndConditionalIndependence §§4.1–4.3.
 
 PerfectAndChordalGraphs owns chordal simple graphs, simplicial vertices and perfect elimination
 orderings. This roadmap uses those results for the undirected chain components of essential graphs.
@@ -780,11 +800,14 @@ interventions and complexity bounds.
 - `Relation.TransGen` and `Relation.ReflTransGen`.
 - finite minima and finite choice.
 - lists and pairwise relations for paths and reversal sequences.
-- `ZMod 2` or `Bool` for the parity witness laws.
-- quotient or symmetric-set infrastructure if unshielded colliders are represented modulo exchange
-  of their endpoints.
+- `ZMod 2` for the parity witness laws.
+- finite sets of ordered triples for unshielded colliders.
 
 ## References
+
+- D. M. Chickering, [A Transformational Characterization of Equivalent Bayesian Network Structures](https://arxiv.org/abs/1302.4938), UAI 1995, Definition 2, Lemma 1 and Theorem 2.
+- C. Meek, [Strong Completeness and Faithfulness in Bayesian Networks](https://arxiv.org/abs/1302.4973), UAI 1995, Theorem 5.
+- A. Hauser and P. Bühlmann, [Characterization and Greedy Learning of Interventional Markov Equivalence Classes of Directed Acyclic Graphs](https://www.jmlr.org/papers/v13/hauser12a.html), JMLR 13 (2012), Definition 14.
 
 - A. P. Dawid, "Conditional Independence in Statistical Theory," *Journal of the Royal
   Statistical Society, Series B*, 41 (1979), 1–31. Use §§2–4 for the conditional-independence
