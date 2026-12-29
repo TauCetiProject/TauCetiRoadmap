@@ -11,7 +11,8 @@ always of pure type; Erdős (1939) proved that `ν_λ` is singular whenever `λ�
 number (such as the golden ratio); Garsia (1962) constructed explicit algebraic parameters with
 bounded density; and Solomyak (1995) and Peres–Solomyak (1996) proved that `ν_λ` is absolutely
 continuous with an `L²` density for Lebesgue-almost every `λ ∈ (1/2, 1)`. This roadmap builds the
-entire classical and modern structure theory of Bernoulli convolutions in Tau Ceti.
+classical theory of Bernoulli convolutions through Solomyak's almost-everywhere absolute-continuity
+theorem in Tau Ceti.
 
 The headline theorems are these.
 
@@ -63,8 +64,10 @@ a.e. `L²`-density theorem on `(1/2, 1)`, and the `λ = 2 / 3` benchmark propert
 ## Conventions
 
 - **Fair coin space.** The sequence space is `ℕ → Bool` equipped with the product `σ`-algebra and
-  the i.i.d. fair-coin probability measure
-  `bernoulliSeqMeasure := Measure.infinitePi fun _ : ℕ ↦ ((1 / 2 : ℝ≥0∞) • Measure.dirac false + (1 / 2 : ℝ≥0∞) • Measure.dirac true)`.
+  the i.i.d. fair-coin probability measure `bernoulliSeqMeasure := Measure.infinitePi fun _ : ℕ ↦ fairCoin`,
+  where `fairCoin := ProbabilityTheory.bernoulliMeasure true false ⟨1 / 2, _⟩` reuses Mathlib's
+  `ProbabilityTheory.bernoulliMeasure` (closely related to Tau Ceti's
+  `TauCeti.Probability.rademacherMeasure` on `{−1, 1} ⊂ ℝ`).
 - **Symmetric vs. unit-interval normalization.**
   - `bernoulliSeries (λ : ℝ) (ω : ℕ → Bool) : ℝ := ∑' n : ℕ, (if ω n then (1 : ℝ) else -1) * λ ^ n`
     with law `bernoulliConv λ := bernoulliSeqMeasure.map (bernoulliSeries λ)` supported in
@@ -105,15 +108,18 @@ Prove, for every `λ ∈ (0, 1)`:
 - **refinement operator:** on densities `g ∈ L¹(ℝ)`, the pushforward equation corresponds to the
   transfer/refinement operator `(R_λ g)(x) = (2 λ)⁻¹ (g((x + 1) / λ) + g((x − 1) / λ))` (or on
   `[0, 1]`, `(R_λ^{unit} g)(x) = (2 λ)⁻¹ (g(x / λ) + g((x − (1 − λ)) / λ))`);
-- **exact moments (`bernoulliConv_moments`):**
-  - symmetry: `(bernoulliConv λ).map (fun x ↦ -x) = bernoulliConv λ`, so all odd moments vanish;
+- **exact moments (`bernoulliConv_moments`, which formalizes mean zero, variance, and fourth
+  moment, together with symmetry and kurtosis ratio):**
+  - symmetry: `(bernoulliConv λ).map (fun x ↦ -x) = bernoulliConv λ`, so all odd moments (in
+    particular the mean `∫ x, x ∂(bernoulliConv λ) = 0`) vanish;
   - variance: `∫ x, x ^ 2 ∂(bernoulliConv λ) = (1 - λ ^ 2)⁻¹`;
   - fourth moment: `∫ x, x ^ 4 ∂(bernoulliConv λ) = 3 * (1 - λ ^ 2)⁻¹ ^ 2 - 2 * (1 - λ ^ 4)⁻¹`;
   - kurtosis ratio: `(∫ x, x ^ 4 ∂ν_λ) / (∫ x, x ^ 2 ∂ν_λ) ^ 2 = (1 + 5 * λ ^ 2) / (1 + λ ^ 2)`.
 
-*Needs:* Mathlib `MeasureTheory.Measure.infinitePi`, `MeasureTheory.Measure.map`,
-`MeasureTheory.IsProbabilityMeasure`, `MeasureTheory.integral`, `tsum`; Tau Ceti `TauCeti.IFS`,
-`TauCeti.IFS.existsUnique_isSelfSimilarMeasure`; FractalGeometry §§1.4–1.5.
+*Needs:* Mathlib `ProbabilityTheory.bernoulliMeasure`, `MeasureTheory.Measure.infinitePi`,
+`MeasureTheory.Measure.map`, `MeasureTheory.IsProbabilityMeasure`, `MeasureTheory.integral`,
+`tsum`; Tau Ceti `TauCeti.IFS`, `TauCeti.IFS.existsUnique_isSelfSimilarMeasure`;
+FractalGeometry §§1.4–1.5.
 
 **Checks.**
 
@@ -131,7 +137,8 @@ Prove, for every `λ ∈ (0, 1)`:
   infinite product converges absolutely, since `1 − cos(λⁿ t) = O(λ^{2n} t²)`);
 - **continuity / non-atomicity (`bernoulliConv_singleton_eq_zero`):** for every `λ ∈ (0, 1)` and
   every `x : ℝ`, `bernoulliConv λ {x} = 0` (every Bernoulli convolution is continuous, i.e., has no
-  point masses; Kershner–Wintner 1935).
+  point masses; Jessen–Wintner 1935, Theorem 35, and Kershner–Wintner 1935, p. 541; direct
+  self-similar proof below).
 
 Route for continuity. Let `M = ⨆ x : ℝ, (bernoulliConv λ {x}).toReal`. If `M > 0`, the set
 `{x | (bernoulliConv λ {x}).toReal ≥ M / 2}` has cardinality at most `⌊2 / M⌋` (since `ν_λ` is a
@@ -156,7 +163,7 @@ must lie in `S`. Hence `(x₀ + 1) / λ ≤ x₀`, which gives `1 ≤ (λ − 1)
 
 ### 1.1 Support dichotomy, `λ = 1 / 2` Lebesgue law, and Cantor singularity for `λ < 1 / 2`
 
-Prove (Kershner–Wintner 1935; Peres–Schlag–Solomyak 2000, §2):
+Prove (Kershner–Wintner 1935, pp. 541–545; Peres–Schlag–Solomyak 2000, §2):
 
 - **compactness and full-support dichotomy (`support_bernoulliConv_eq_Icc_iff`):** for every
   `λ ∈ (0, 1)`, `(bernoulliConv λ).support` (`Measure.support`) is the unique IFS attractor of
@@ -225,17 +232,18 @@ sequence `ω_n`. By Kolmogorov's 0–1 law (`ProbabilityTheory.measure_zero_or_o
 
 ### 2.2 Decimation identity and smoothness at `λ = 2^{-1/k}` (Wintner 1935)
 
-Prove (Wintner 1935):
+Prove (Wintner 1935, pp. 834–837; Peres–Schlag–Solomyak 2000, §2):
 
-- **decimation / convolution identity (`bernoulliConv_pow_convolution`):** for every `λ ∈ (0, 1)`
-  and every integer `k ≥ 1`, partitioning `n = k m + r` (`0 ≤ r < k`) expresses `bernoulliConv λ` as
-  the `k`-fold convolution (`MeasureTheory.Measure.conv`) of copies of `bernoulliConv (λ ^ k)`
-  scaled by `1, λ, …, λ^{k-1}`;
+- **decimation / convolution identity:** for every `λ ∈ (0, 1)` and every integer `k ≥ 1`,
+  partitioning `n = k m + r` (`0 ≤ r < k`) expresses `bernoulliConv λ` as the `k`-fold convolution
+  (`MeasureTheory.Measure.conv`) of copies of `bernoulliConv (λ ^ k)` scaled by
+  `1, λ, …, λ^{k-1}`;
 - **smoothness at roots of `1 / 2` (`bernoulliConv_absolutelyContinuous_root_half`):** for every
   `k ≥ 1`, setting `λ = (1 / 2 : ℝ) ^ ((1 : ℝ) / k)` gives `λ ^ k = 1 / 2`, so `bernoulliConv λ`
   is the `k`-fold convolution of uniform measures on intervals, hence is absolutely continuous with
-  a compactly supported bounded density (and a `ContDiff ℝ (k - 2)` density for `k ≥ 2`, continuous
-  for `k = 2`).
+  a compactly supported bounded density (`k = 1` is §1.1); for `k ≥ 2`, it admits a
+  `ContDiff ℝ (k - 2)` density (continuous for `k = 2`), which is the statement carried by
+  `bernoulliConv_absolutelyContinuous_root_half`.
 
 *Needs:* Mathlib `MeasureTheory.Measure.conv`, `ContDiff`; §§0.1, 1.1.
 
@@ -252,20 +260,21 @@ Prove (Wintner 1935):
 
 ### 3.1 Singularity at Pisot reciprocals (Erdős 1939)
 
-Use Tau Ceti's `TauCeti.IsPisot` (`TauCeti.NumberTheory.Pisot.Basic`, discharging
-ClassicalArithmeticCompletion §6.1). Prove (Erdős 1939; Peres–Schlag–Solomyak 2000, Theorem 2.1):
+Use Tau Ceti's `TauCeti.IsPisot` (`TauCeti.NumberTheory.Pisot.Basic`, the definition of
+ClassicalArithmeticCompletion §6.1). Prove (Erdős 1939, main theorem, pp. 974–976;
+Peres–Schlag–Solomyak 2000, Theorem 2.1):
 
-- **non-decay of the characteristic function (`charFun_bernoulliConv_not_tendsto_zero_of_isPisot`):**
-  if `λ ∈ (1 / 2, 1)` and `TauCeti.IsPisot λ⁻¹`, then for `θ = λ⁻¹` the sequence
-  `k ↦ MeasureTheory.charFun (bernoulliConv λ) (Real.pi * θ ^ k)` does **not** converge to `0` as
-  `k → ∞` (in fact `0 < liminf_k ‖charFun (bernoulliConv λ) (Real.pi * θ ^ k)‖`);
 - **Erdős's singularity theorem (`erdos_pisot_singular`):** for every `λ ∈ (1 / 2, 1)` with
-  `TauCeti.IsPisot λ⁻¹`, **`MeasureTheory.Measure.MutuallySingular (bernoulliConv λ) volume`**
-  (combining non-vanishing of `charFun` at infinity, the Riemann–Lebesgue lemma for `L¹` densities,
-  and the Jessen–Wintner pure-type dichotomy of §2.1);
-- **golden-ratio benchmark (`bernoulliConv_goldenRatio_singular`):** consuming
-  `TauCeti.isPisot_goldenRatio` and `1 / 2 < (Real.sqrt 5 - 1) / 2 < 1`, prove
-  `bernoulliConv ((Real.sqrt 5 - 1) / 2) ⟂ₘ volume`, even though its support is the full interval
+  `TauCeti.IsPisot λ⁻¹`, writing `θ = λ⁻¹`:
+  1. the sequence `k ↦ MeasureTheory.charFun (bernoulliConv λ) (Real.pi * θ ^ k)` does **not**
+     converge to `0` as `k → ∞` (in fact `0 < liminf_k ‖charFun (bernoulliConv λ) (Real.pi * θ ^ k)‖`);
+  2. **`MeasureTheory.Measure.MutuallySingular (bernoulliConv λ) volume`** (combining non-vanishing
+     of `charFun` at infinity, the Riemann–Lebesgue lemma for `L¹` densities, and the
+     Jessen–Wintner pure-type dichotomy of §2.1);
+- **golden-ratio sanity-check instantiation (`bernoulliConv_goldenRatio_singular`):** instantiating
+  `erdos_pisot_singular` with `TauCeti.isPisot_goldenRatio` and
+  `1 / 2 < (Real.sqrt 5 - 1) / 2 < 1` gives `bernoulliConv ((Real.sqrt 5 - 1) / 2) ⟂ₘ volume`,
+  even though its support is the full interval
   `Icc (-(1 - (Real.sqrt 5 - 1) / 2)⁻¹) ((1 - (Real.sqrt 5 - 1) / 2)⁻¹)`.
 
 Route. Write `θ = λ⁻¹ ∈ (1, 2)` and evaluate
@@ -302,9 +311,9 @@ Define `IsGarsia (β : ℝ) : Prop`: `IsIntegral ℤ β`, `1 < β`, `β < 2`,
 `|(minpoly ℤ β).coeff 0| = 2`, and `∀ z ∈ (minpoly ℤ β).aroots ℂ, 1 < ‖z‖`. Prove (Garsia 1962,
 Theorem 1.8; Peres–Schlag–Solomyak 2000, §3):
 
-- **Garsia's separation lemma (`garsia_separation`):** if `IsGarsia β` and `λ = β⁻¹`, there exists
-  `c > 0` such that for every `n : ℕ` and any two distinct sign prefixes `u, v : Fin n → Bool`,
-  the finite sums `s(u) = ∑_{k < n} (±1) λᵏ` satisfy `|s(u) − s(v)| ≥ c * (1 / 2 : ℝ) ^ n`;
+- **Garsia's separation lemma:** if `IsGarsia β` and `λ = β⁻¹`, there exists `c > 0` such that for
+  every `n : ℕ` and any two distinct sign prefixes `u, v : Fin n → Bool`, the finite sums
+  `s(u) = ∑_{k < n} (±1) λᵏ` satisfy `|s(u) − s(v)| ≥ c * (1 / 2 : ℝ) ^ n`;
 - **Garsia's theorem (`garsia_absolutelyContinuous_bounded_density`):** if `λ ∈ (1 / 2, 1)` and
   `IsGarsia λ⁻¹`, then `bernoulliConv λ` is absolutely continuous with a **measurable bounded**
   density: there exist `f : ℝ → ℝ≥0∞` and `C : ℝ≥0∞` with `Measurable f`, `C < ⊤`,
@@ -336,38 +345,40 @@ yielding a measurable density bounded by `2 / c`.
 
 ### 4.2 Standard and subseries transversality
 
-Define the power-series families `diffSeries (a : ℕ → ℤ) (λ : ℝ) : ℝ := ∑' n : ℕ, (a n : ℝ) * λ ^ n`
-with `a 0 = 1` and `∀ n, |a n| ≤ 1`, and the two "drop every third term" subfamilies (corresponding
+Define the power-series family `g_a(λ) := ∑' n : ℕ, (a n : ℝ) * λ ^ n` for `a : ℕ → ℤ` with
+`a 0 = 1` and `∀ n, |a n| ≤ 1`, and the two "drop every third term" subfamilies (corresponding
 to `X'_λ = ∑_{m ≥ 0} (ε_{3m} λ^{3m} + ε_{3m+1} λ^{3m+1})` in the decomposition `X_λ = X'_λ + X''_λ`)
-where either `∀ j, a (3 * j + 2) = 0` or `∀ j, a (3 * j + 1) = 0`. Prove (Solomyak 1995;
-Peres–Solomyak 1996, §2–§3):
+where either `∀ j, a (3 * j + 2) = 0` or `∀ j, a (3 * j + 1) = 0`. Prove (Solomyak 1995, §§2–3;
+Peres–Solomyak 1996, §§2–3):
 
-- **standard `(*)`-function transversality on `(0, 0.649)` (`transversality_standard`):** using the
-  elementary barrier `1 − λ − λ² − λ³ + c λ⁴ + λ⁵ / (1 − λ)` with `c ∈ [−1, 1]` (`c ≈ 0.08753`,
-  double zero `≈ 0.64914 > 0.649`), for every compact subinterval `[a₀, b₀] ⊂ (0, 649 / 1000)`
-  there exists `δ > 0` such that for every `a` with `a 0 = 1` and `∀ n, |a n| ≤ 1` and every
-  `λ ∈ [a₀, b₀]`, `|diffSeries a λ| < δ → δ ≤ |deriv (diffSeries a) λ|`;
-- **subseries transversality on `(0, 71 / 100)` (`transversality_subseries`):** when every third
-  coefficient vanishes (`∀ j, a (3 * j + 2) = 0`, or `∀ j, a (3 * j + 1) = 0`), the corresponding
-  `m = 6` `(*)`-function barriers (`c ≈ 0.85595`, double zero `≈ 0.71620`, and `c ≈ −0.39512`,
-  double zero `≈ 0.76987`) have double zeros above `0.716 > 2^{-1/2} ≈ 0.7071`, so transversality
-  holds on every compact `[a₀, b₀] ⊂ (0, 71 / 100)`;
-- **transversality measure bound (`volume_abs_diffSeries_le`):** on any compact `[a₀, b₀]`
-  satisfying transversality with constant `δ > 0`, there is a constant `C > 0` (independent of `a`)
-  such that for every `r > 0`, `volume {λ ∈ [a₀, b₀] | |diffSeries a λ| ≤ r} ≤ C * r`.
+- **standard `(*)`-function transversality on `(0, 0.649)`:** using the elementary barrier
+  `1 − λ − λ² − λ³ + c λ⁴ + λ⁵ / (1 − λ)` with `c ∈ [−1, 1]` (`c ≈ 0.08753`, double zero
+  `≈ 0.64914 > 0.649`), for every compact subinterval `[a₀, b₀] ⊂ (0, 649 / 1000)` there exists
+  `δ > 0` such that for every `a` with `a 0 = 1` and `∀ n, |a n| ≤ 1` and every `λ ∈ [a₀, b₀]`,
+  `|g_a(λ)| < δ → δ ≤ |deriv g_a λ|`;
+- **subseries transversality on `(0, 71 / 100)`:** when every third coefficient vanishes
+  (`∀ j, a (3 * j + 2) = 0`, or `∀ j, a (3 * j + 1) = 0`), the corresponding `m = 6` `(*)`-function
+  barriers (`c ≈ 0.85595`, double zero `≈ 0.71620`, and `c ≈ −0.39512`, double zero `≈ 0.76987`)
+  have double zeros above `0.716 > 2^{-1/2} ≈ 0.7071`, so transversality holds on every compact
+  `[a₀, b₀] ⊂ (0, 71 / 100)`;
+- **transversality measure bound:** on any compact `[a₀, b₀]` satisfying transversality with
+  constant `δ > 0`, there is a constant `C > 0` (independent of `a`) such that for every `r > 0`,
+  `volume {λ ∈ [a₀, b₀] | |g_a(λ)| ≤ r} ≤ C * r`.
 
 *Needs:* Mathlib `deriv`, `MeasureTheory.volume`, `tsum`; §0.1.
 
 **Checks.**
 
 - Standard transversality on all `{-1, 0, 1}` series genuinely fails before `2^{-1/2}`: the
-  minimum double zero lies at `≈ 0.6685 < 0.7071` (and `≈ 0.6491` for `[-1, 1]` coefficients),
-  which is why the subseries decomposition on `(2^{-2/3}, 2^{-1/2}) ≈ (0.630, 0.707)` is required
-  to bridge `[0.649, 2^{-1/2}]`.
+  minimum double zero lies at `α₂ ≈ 0.66848 < 0.7071` (Shmerkin–Solomyak 2006, showing
+  `α₂ ∈ (0.6684755, 0.6684757)`, and `≈ 0.64914` for `[-1, 1]` coefficients), which is why the
+  subseries decomposition on `(2^{-2/3}, 2^{-1/2}) ≈ (0.630, 0.707)` is required to bridge
+  `[0.649, 2^{-1/2}]`.
 
 ### 4.3 Solomyak's theorem (1995) on `(1 / 2, 1)` and the `λ = 2 / 3` benchmark
 
-Prove (Solomyak 1995; Peres–Solomyak 1996, Theorem 1.1; Peres–Schlag–Solomyak 2000, §4):
+Prove (Solomyak 1995, main theorem, p. 611 & §4; Peres–Solomyak 1996, Theorem 1.1;
+Peres–Schlag–Solomyak 2000, §4):
 
 - **Peres–Solomyak `L²`-density criterion via differentiation of measures:** for a parametrized
   family of probability measures `μ_λ` whose difference series obey the transversality measure
@@ -396,11 +407,12 @@ Prove (Solomyak 1995; Peres–Solomyak 1996, Theorem 1.1; Peres–Schlag–Solom
   Hence **for Lebesgue-almost every `λ ∈ Set.Ioo (1 / 2) 1`**, `bernoulliConv λ` is absolutely
   continuous with an **`L²` density**:
   `∀ᵐ λ ∂(volume.restrict (Set.Ioo (1 / 2) 1)), ∃ f : ℝ → ℝ, (∀ x, 0 ≤ f x) ∧ MemLp f 2 volume ∧ bernoulliConv λ = volume.withDensity (fun x ↦ ENNReal.ofReal (f x))`;
-- **worked benchmark `λ = 2 / 3` (`bernoulliConv_twoThirds_summary`):** assemble the explicit
-  verified properties of `ν_{2/3}` (`bernoulliConv (2 / 3)` and `bernoulliConvUnit (2 / 3)`):
-  full support `Icc (-3) 3` and `Icc 0 1`, continuity (`∀ x, bernoulliConv (2 / 3) {x} = 0`),
-  exact moments `∫ x² dν_{2/3} = 9 / 5`, `∫ x⁴ dν_{2/3} = 2349 / 325`, kurtosis `29 / 13`,
-  normalized mean `1 / 2` and variance `1 / 20`, and Jessen–Wintner pure type (whether
+- **worked sanity-check instantiation `λ = 2 / 3` (`bernoulliConv_twoThirds_summary`):**
+  instantiate the general support, continuity, and moment theorems at `λ = 2 / 3`
+  (`bernoulliConv (2 / 3)` and `bernoulliConvUnit (2 / 3)`): full support `Icc (-3) 3` and
+  `Icc 0 1`, continuity (`∀ x, bernoulliConv (2 / 3) {x} = 0`), exact moments `∫ x² dν_{2/3} = 9 / 5`,
+  `∫ x⁴ dν_{2/3} = 2349 / 325`, and normalized variance `1 / 20` (immediately implying kurtosis
+  `29 / 13`, normalized mean `1 / 2`, and Jessen–Wintner pure type from §2.1; whether
   `ν_{2/3} ≪ volume` holds at the individual rational `2 / 3` is an open problem).
 
 *Needs:* Mathlib `MeasureTheory.MemLp`, `MeasureTheory.Measure.withDensity`,
@@ -413,8 +425,8 @@ Prove (Solomyak 1995; Peres–Solomyak 1996, Theorem 1.1; Peres–Schlag–Solom
 - Overlap check on the covering of `(1 / 2, 1)`: `2^{-2/3} ≈ 0.62996 < 0.649` and
   `2^{-1/2} ≈ 0.70711 < 0.71`, and `2^{-1/(k+1)} < 2^{-1/(2k)}` for all `k ≥ 2`, so every point
   of `(1 / 2, 1)` lies in an open interval of the cover.
-- Solomyak's theorem places the countable set of Pisot reciprocals in `(1 / 2, 1)` inside the
-  Lebesgue-null exceptional set where `ν_λ` fails to have an `L²` density.
+- The exceptional set of §4.3 is nonempty: by Erdős's theorem (§3.1), it contains the countably
+  many Pisot reciprocals in `(1 / 2, 1)` (a Lebesgue-null set).
 
 ---
 
@@ -454,8 +466,9 @@ The following belong elsewhere:
 
 ### From Mathlib
 
-- `Mathlib/Probability/ProductMeasure.lean`, `Mathlib/Probability/Independence/Basic.lean`,
-  `Mathlib/Probability/Independence/ZeroOne.lean`: `MeasureTheory.Measure.infinitePi`,
+- `Mathlib/Probability/Distributions/Bernoulli.lean`, `Mathlib/Probability/ProductMeasure.lean`,
+  `Mathlib/Probability/Independence/Basic.lean`, `Mathlib/Probability/Independence/ZeroOne.lean`:
+  `ProbabilityTheory.bernoulliMeasure`, `MeasureTheory.Measure.infinitePi`,
   `ProbabilityTheory.iIndepFun`,
   `ProbabilityTheory.measure_zero_or_one_of_measurableSet_limsup_atTop`.
 - `Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean`,
@@ -502,7 +515,8 @@ The following belong elsewhere:
 
 ### From TauCetiRoadmap.ClassicalArithmeticCompletion
 
-- §6.47 (near-integer powers of Pisot numbers `∑ dist(θᵐ, ℤ)² < ∞`).
+- §6.47 (geometric near-integer bound `|θⁿ − Tr(θⁿ)| ≤ (d − 1) ρⁿ` for Pisot numbers, implying
+  `∑ dist(θᵐ, ℤ)² < ∞`).
 
 ## References
 
@@ -521,5 +535,7 @@ The following belong elsewhere:
   *Math. Res. Lett.* **3** (1996), 231–239.
 - Y. Peres, W. Schlag, and B. Solomyak, "Sixty years of Bernoulli convolutions", in *Fractal
   Geometry and Stochastics II*, Progress in Probability **46**, Birkhäuser (2000), pp. 39–65.
+- P. Shmerkin and B. Solomyak, "Zeros of `{-1, 0, 1}` power series and connectedness loci for
+  self-affine sets", *Experiment. Math.* **15** (2006), 499–511 (arXiv:math/0504545).
 - P. P. Varjú, "Recent progress on Bernoulli convolutions", *European Congress of Mathematics*,
   EMS Press (2018), pp. 847–867.

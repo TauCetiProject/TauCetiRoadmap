@@ -21,9 +21,10 @@ open scoped ENNReal NNReal
 
 /-! ## Layer 0: self-similarity, moments, Fourier transform, and continuity -/
 
-/-- The fair-coin probability measure on `Bool` (README Conventions). -/
+/-- The fair-coin probability measure on `Bool`, defined via Mathlib's
+`ProbabilityTheory.bernoulliMeasure` (README Conventions). -/
 noncomputable def fairCoin : Measure Bool :=
-  (1 / 2 : ℝ≥0∞) • Measure.dirac false + (1 / 2 : ℝ≥0∞) • Measure.dirac true
+  ProbabilityTheory.bernoulliMeasure true false ⟨(1 / 2 : ℝ), by constructor <;> norm_num⟩
 
 /-- The i.i.d. fair-coin product measure on `ℕ → Bool` (README Conventions). -/
 noncomputable def bernoulliSeqMeasure : Measure (ℕ → Bool) :=
@@ -123,7 +124,8 @@ theorem erdos_pisot_singular {r : ℝ} (hrhalf : 1 / 2 < r) (hr1 : r < 1)
     (bernoulliConv r).MutuallySingular (volume : Measure ℝ) :=
   sorry
 
-/-- Golden-ratio benchmark: `ν_{(√5 - 1) / 2}` is purely singular despite full support
+/-- Golden-ratio sanity-check instantiation of `erdos_pisot_singular` (via
+`TauCeti.isPisot_goldenRatio`): `ν_{(√5 - 1) / 2}` is purely singular despite full support
 (README 3.1). -/
 theorem bernoulliConv_goldenRatio_singular :
     (bernoulliConv ((Real.sqrt 5 - 1) / 2)).MutuallySingular (volume : Measure ℝ) :=
@@ -154,8 +156,8 @@ theorem solomyak_ae_absolutelyContinuous_L2 :
         bernoulliConv r = (volume : Measure ℝ).withDensity (fun x ↦ ENNReal.ofReal (f x)) :=
   sorry
 
-/-- Worked benchmark `r = 2 / 3`: full support, continuity, and exact rational moments
-(README 4.3). -/
+/-- Worked sanity-check instantiation at `r = 2 / 3` combining the general support dichotomy,
+continuity, and exact moment theorems (README 4.3). -/
 theorem bernoulliConv_twoThirds_summary :
     (bernoulliConv (2 / 3)).support = Icc (-3 : ℝ) 3 ∧
     (bernoulliConvUnit (2 / 3)).support = Icc (0 : ℝ) 1 ∧
