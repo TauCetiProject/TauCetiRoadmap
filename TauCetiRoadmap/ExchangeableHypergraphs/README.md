@@ -78,8 +78,8 @@ mixtures.
 - **Kernels.**
   - A kernel is a measurable map into `ProbabilityMeasure β`.
   - Kernels are sampled with Tau Ceti's `unitIntervalCoding β : ProbabilityMeasure β → I → β`.
-    Its specification is `map_volume_unitIntervalCoding` and joint measurability
-    `measurable_uncurry_unitIntervalCoding`.
+    Its specification is `TauCeti.Probability.map_volume_unitIntervalCoding` and joint measurability
+    `TauCeti.Probability.measurable_uncurry_unitIntervalCoding`.
   - Sampling equal kernel values with the same uniform gives the same point, so a symmetric
     kernel gives a pointwise symmetric coding.
 - **The two halves.**
@@ -292,7 +292,8 @@ Prove:
 - `LayeredExchangeable.map_enrich`: the enrichment of an exchangeable law is exchangeable,
   because a permutation of the even vertices extends to `ℕ` by fixing the reservoir.
 
-*Needs:* §§1.1, 1.3; Tau Ceti `unitIntervalCoding`, `measurable_uncurry_unitIntervalCoding`.
+*Needs:* §§1.1, 1.3; Tau Ceti `unitIntervalCoding`,
+`TauCeti.Probability.measurable_uncurry_unitIntervalCoding`.
 
 **Checks.**
 
@@ -372,19 +373,20 @@ The proof has four steps:
    `condDistrib`), and conclude that it is the conditional law given `𝒯`.
 3. **Transport.** Move the kernel to every other `e` by permutations of the even vertices. This
    gives a kernel on local views that is symmetric almost everywhere.
-4. **Symmetrize and sample.** Average the kernels transported by the finitely many permutations
-   of the positions. The average `P` is a version that is symmetric pointwise, as
-   `IsSymmetricKernel` requires, and measurable as a finite average of measurable kernels. Sample
-   it with the coding of §1.4, which is the sampler the statement prescribes. Tau Ceti's
-   `map_volume_unitIntervalCoding` says that `unitIntervalCoding β (P v)` pushes the uniform law
-   to `P v`. Then `Kernel.map_prod_eq_compProd_of_map`, with base measure `ρ.map enrich`, kernel
-   `y ↦ P (view e y)` and sampler `(y, t) ↦ unitIntervalCoding β (P (view e y)) t`, identifies
-   the sampled pair with `ρ.map enrich ⊗ₘ (y ↦ P (view e y))`. By steps 1–3 this is the joint law
-   of the enrichment and `topEven x e`, so the enrichment is kept as the first coordinate.
+4. **Symmetrize and sample.** Average the kernels transported by the finitely many permutations of
+   the positions. The average `P` is a version that is symmetric pointwise, as `IsSymmetricKernel`
+   requires, and measurable as a finite average of measurable kernels. Sample it with the coding of
+   §1.4, which is the sampler the statement prescribes. Tau Ceti's
+   `TauCeti.Probability.map_volume_unitIntervalCoding` says that `unitIntervalCoding β (P v)` pushes
+   the uniform law to `P v`. Then `Kernel.map_prod_eq_compProd_of_map`, with base measure
+   `ρ.map enrich`, kernel `y ↦ P (view e y)` and sampler
+   `(y, t) ↦ unitIntervalCoding β (P (view e y)) t`, identifies the sampled pair with
+   `ρ.map enrich ⊗ₘ (y ↦ P (view e y))`. By steps 1–3 this is the joint law of the enrichment and
+   `topEven x e`, so the enrichment is kept as the first coordinate.
 
 *Needs:* §§1.4, 2.1; Mathlib `ProbabilityTheory.condDistrib`; Tau Ceti
-`map_volume_unitIntervalCoding`, `measurable_uncurry_unitIntervalCoding`,
-`Kernel.map_prod_eq_compProd_of_map`.
+`TauCeti.Probability.map_volume_unitIntervalCoding`,
+`TauCeti.Probability.measurable_uncurry_unitIntervalCoding`, `Kernel.map_prod_eq_compProd_of_map`.
 
 **Checks.**
 
@@ -521,7 +523,7 @@ at each step:
    at each level and by `unitIntervalCoding_perm`.
 6. **Original colours.** Read them through `Enriched.orig`.
 
-*Needs:* §§1.1–1.2, 2.4; Tau Ceti `map_volume_unitIntervalCoding`.
+*Needs:* §§1.1–1.2, 2.4; Tau Ceti `TauCeti.Probability.map_volume_unitIntervalCoding`.
 
 **Checks.**
 
@@ -565,7 +567,7 @@ Here `ofPair` is the inverse of the explicit arity-two view `v ↦ (v ∅, v {0}
 analogue of `tripleViewEquiv`.
 
 *Needs:* §3.2; Tau Ceti `jointArray`, `noiseMeasure`,
-`jointlyExchangeable_iff_exists_map_jointArray_eq`.
+`TauCeti.Probability.jointlyExchangeable_iff_exists_map_jointArray_eq`.
 
 **Checks.**
 
@@ -690,13 +692,13 @@ Prove:
 - **exchangeable dissociated laws are samples of a single hypergraphon**
   (`IsDissociated.exists_hypergraphon`).
 
-The threshold `W` is the conditional probability of an edge given the lower uniforms. It comes
-from §3.2 by integrating out the top uniform, with Tau Ceti's
-`map_prod_infinitePi_eq_of_ae_map_eq`. Austin's proof first outsources the noise of his kernels
-to uniform variables (Lemma 4.2, p. 127). Here §3.2 has already done that, and only the top
-uniform remains to be integrated out.
+The threshold `W` is the conditional probability of an edge given the lower uniforms. It comes from
+§3.2 by integrating out the top uniform, with Tau Ceti's
+`TauCeti.Probability.map_prod_infinitePi_eq_of_ae_map_eq`. Austin's proof first outsources the noise
+of his kernels to uniform variables (Lemma 4.2, p. 127). Here §3.2 has already done that, and only
+the top uniform remains to be integrated out.
 
-*Needs:* §§3.2, 4.2; Tau Ceti `map_prod_infinitePi_eq_of_ae_map_eq`.
+*Needs:* §§3.2, 4.2; Tau Ceti `TauCeti.Probability.map_prod_infinitePi_eq_of_ae_map_eq`.
 
 **Checks.**
 
@@ -820,10 +822,11 @@ The following are outside this roadmap:
 
 ### From Tau Ceti
 
-- `TauCeti.Probability.unitIntervalCoding`, `measurable_uncurry_unitIntervalCoding`,
-  `map_volume_unitIntervalCoding`, `map_prod_infinitePi_eq_of_ae_map_eq`,
-  `ProbabilityTheory.Kernel.map_prod_eq_compProd_of_map`
-  (`Probability/Kernel/Randomization.lean`).
+- `TauCeti.Probability.unitIntervalCoding`,
+  `TauCeti.Probability.measurable_uncurry_unitIntervalCoding`,
+  `TauCeti.Probability.map_volume_unitIntervalCoding`,
+  `TauCeti.Probability.map_prod_infinitePi_eq_of_ae_map_eq`,
+  `ProbabilityTheory.Kernel.map_prod_eq_compProd_of_map` (`Probability/Kernel/Randomization.lean`).
 - `ProbabilityTheory.iCondIndepFun.map_prod_pi_eq_of_map_prod_eq`
   (`Probability/Kernel/ConditionalRandomization.lean`);
   `TauCeti.MeasureTheory.Measure.ext_prod_pi_of_forall_finset_map_restrict_eq`
@@ -834,7 +837,7 @@ The following are outside this roadmap:
   (`Probability/Exchangeability/Basic.lean`).
 - `AldousHoover.jointArray`, `AldousHoover.noiseMeasure`
   (`Probability/Process/Array/AldousHoover/Basic.lean`);
-  `jointlyExchangeable_iff_exists_map_jointArray_eq`
+  `TauCeti.Probability.jointlyExchangeable_iff_exists_map_jointArray_eq`
   (`Probability/Exchangeability/Arrays/AldousHoover/Joint/Representation.lean`);
   `JointlyDissociated`, `AldousHoover.ae_map_jointArray_eq_of_jointlyDissociated`,
   `TauCeti.Probability.JointlyExchangeable.exists_dissociated_coding`,
@@ -845,6 +848,7 @@ The following are outside this roadmap:
   `InfiniteExchangeableRelationalLaw`, `exchangeableRelationalLawEquivInfinite`
   (`Probability/Exchangeability/RelationalLaw/Basic.lean`).
 - `DenseGraphLimits.Graphon`, `InfiniteExchangeableGraphLaw`, `graphLawOfArray`,
+  `TauCeti.DenseGraphLimits.graphOfArray`, through which `toSimpleGraph` is defined,
   `graphonMixtureLawEquiv`, `infiniteSampleLaw`, `graphonCoding`, `codingGraphon`,
   `graphLawOfArray_map_jointArray_graphonCoding`,
   `graphonMixtureLawEquiv_symm_eq_map_codingGraphon`, `measurable_graphonSpace_mk`
