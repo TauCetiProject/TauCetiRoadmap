@@ -1,0 +1,23 @@
+[[section]]
+key = "ModularityAndLanglandsExtensions.1.2"
+from_fp = "5ce71205af58"
+to_fp = "634ccd7ff461"
+fp_rule = 1
+kind = "editorial"
+note = "a citation moved to the supplier section that holds the anemic presentation and eigensystems"
+
+[[section]]
+key = "ModularityAndLanglandsExtensions.5.7"
+from_fp = "d46cbb5ae184"
+to_fp = "82b601d332df"
+fp_rule = 1
+kind = "editorial"
+note = "a citation moved to the supplier sections that hold equivalences, stability and Ind-completion"
+
+[[section]]
+key = "ModularityAndLanglandsExtensions.5.8"
+from_fp = "703170c47f02"
+to_fp = "f2cb1acebf1b"
+fp_rule = 1
+kind = "editorial"
+note = "a citation moved to the supplier sections that hold stability and Ind-completion"
