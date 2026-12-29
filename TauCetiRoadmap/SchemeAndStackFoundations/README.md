@@ -6893,8 +6893,12 @@ geometric points `p : Spec Ω_p → X`, `Ω_p` separably closed, meeting every p
 site (Mathlib `AlgebraicGeometry.Scheme.pointSmallEtale`) with stalk functor `p^{-1}` left adjoint to the
 skyscraper functor `p_*`. For an abelian sheaf `F` on `C` let `G(F)` be the product over the points of the
 skyscraper sheaves of the stalks of `F` (`∏_x (i_x)_* F_x` on the Zariski site, `∏_(p∈P) p_* p^{-1}F` on the
-étale site), `F → G(F)` its unit, and `G^•(F)` the Godement resolution obtained by iterating it. Its terms
-are acyclic for global sections (flasque on the Zariski site, §2.5; on the étale site, by the section of
+étale site), `F → G(F)` its unit, and `G^•(F)` the Godement resolution obtained by iterating it, in either
+of its two forms (the statements below hold for each): the cosimplicial complex whose terms are the
+iterates `G^{n+1}(F)`, with the alternating sums of the cofaces as differentials, or the iterated-cokernel
+resolution of §2.5, whose next term is `G` of the cokernel of the previous map (on the Zariski site Tau Ceti's
+`TauCeti.Topology.godementResolution`). Its terms are `G` of sheaves, so they are acyclic for global
+sections (flasque on the Zariski site, §2.5; on the étale site, by the section of
 this layer on Godement cochains on the small étale site, for the point system `P`), and `H^n` of
 `Γ(X, G^•(F))` is identified with Mathlib's `Sheaf.H F n` by an isomorphism `γ_n(F)`, the identity in
 degree `0`: on the Zariski site, the isomorphism induced by any map over `F` from `G^•(F)` into an injective
@@ -6940,8 +6944,8 @@ inverse image on `C_Y`, and `γ_n` is an isomorphism of `δ`-functors on both si
 the Zariski site, by the section on Godement cochains on the small étale site on the étale site); the
 second by the compatibility of the pullback of §2.1 with connecting maps (Tau Ceti
 `CategoryTheory.Sheaf.H.pullback_δ`). They agree in degree `0`, where both are the restriction of
-sections; so they are equal. On a topological space, for sheaves of modules over a commutative ring, the
-isomorphism and its naturality in `F` are Tau Ceti's: the inverse of
+sections; so they are equal. On a topological space, for sheaves of modules over a commutative ring and
+the iterated-cokernel form, the isomorphism and its naturality in `F` are Tau Ceti's: the inverse of
 `TauCeti.Topology.rightDerivedΓIsoGodement` after forgetting the module structure, followed by
 `TauCeti.Topology.moduleCohomologyForgetComparison`.
 
@@ -6952,12 +6956,13 @@ isomorphism and its naturality in `F` are Tau Ceti's: the inverse of
 `CategoryTheory.Sheaf.H.pullback`, `CategoryTheory.Sheaf.H.pullback_δ`.
 
 **Checks.**
-- In degree `0`, `H⁰` of `Γ(X, G^•(F))` is the equaliser of the two cofaces `Γ(X, G(F)) ⇉ Γ(X, G²(F))`,
-  which is `Γ(X, F)`, and `γ_0(F)` is the identity of `Γ(X, F) = Sheaf.H F 0`; the first Godement term alone
-  would not do: for `X = Spec 𝔽_p` on the étale site with `P` all geometric points, `Γ(X, G(ℤ))` has one
-  factor `ℤ` for each point of `P`, while `Sheaf.H ℤ 0 = ℤ`.
-- On a one-point space with coefficients `𝔽₂`, `γ_0` is the identity of the two-element group and both
-  sides vanish in positive degrees.
+- In degree `0`, `H⁰` of `Γ(X, G^•(F))` is, in the cosimplicial form, the equaliser of the two cofaces
+  `Γ(X, G(F)) ⇉ Γ(X, G²(F))`, which is `Γ(X, F)`, and `γ_0(F)` is the identity of `Γ(X, F) = Sheaf.H F 0`;
+  the first Godement term alone would not do: for `X = Spec 𝔽_p` on the étale site with `P` all geometric
+  points, `Γ(X, G(ℤ))` has one factor `ℤ` for each point of `P`, while `Sheaf.H ℤ 0 = ℤ`.
+- On a one-point space with coefficients `ℤ`, `γ_0` is the identity of `ℤ` and both sides vanish in
+  positive degrees. In the cosimplicial form every term is `ℤ` and the differentials are `0, id, 0, id, …`;
+  the sum of the cofaces without signs would give multiplication by `2, 3, 4, …` and `H⁰ = 0`.
 - The injection of Godement complexes need not split. On a one-point space `G` is the identity, so for
   `0 → ℤ → ℤ → ℤ/2 → 0`, the first map multiplication by `2`, the injection `G(ℤ) → G(ℤ)` is
   multiplication by `2`, and a retraction would give an integer `m` with `2m = 1`; a map `h` from the source
