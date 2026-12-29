@@ -118,8 +118,13 @@ displayed actions.
 
 1. **Direct products.** The conjugacy classes of `G×H` are the products of
    classes and `k(G×H)=k(G)k(H)`: Tau Ceti's `ConjClasses.prodEquiv` and
-   `ConjClasses.natCard_prod`. Prove `C_(G×H)(g,h)=C_G(g)×C_H(h)` and
-   `κ(G×H)=κ(G)κ(H)`.
+   `ConjClasses.natCard_prod`. The centralizer identity
+   `C_(G×H)(g,h)=C_G(g)×C_H(h)` is an input, not a target: it is the
+   singleton case of Mathlib's `Set.centralizer_prod` (for nonempty sets
+   `S`, `T`, the centralizer of `S ×ˢ T` is the product of the
+   centralizers), and the `Subgroup.centralizer` form follows by
+   `SetLike.coe_injective` together with `Set.singleton_prod_singleton`.
+   Prove `κ(G×H)=κ(G)κ(H)` from these inputs.
 2. **Inversion extensions.** Let `H` be a finite abelian group of odd order
    and `t` of even order `m∈{2,4}` act on `H` by inversion, with `tᵐ=1`, so
    that `G=H⋊⟨t⟩`. Prove that `H⟨t²⟩` is abelian and normal; its classes in
@@ -150,8 +155,11 @@ displayed actions.
    reflection classes of `b` and `ab`; the centralizers are `G`, `G`, `⟨a⟩`,
    `⟨a^(n/2),b⟩` and `⟨a^(n/2),ab⟩`, the last two isomorphic to `V₄`. The
    class number `k=n/2+3` is Tau Ceti's
-   `TauCeti.card_conjClasses_dihedralGroup_even`, for every even `n≠0`;
-   prove the class list, the centralizers and `κ=2k+(n/2−1)n+2·4=n²/2+14`. For odd `n` the dihedral
+   `TauCeti.card_conjClasses_dihedralGroup_even`, for every even `n≠0`, and
+   for `n≠2` the first two centralizers are Mathlib's
+   `DihedralGroup.center_eq_closure_of_even_ne_two` (the center is
+   `⟨a^(n/2)⟩`; at `n=2` the group is abelian). These are inputs;
+   prove the class list, the remaining centralizers and `κ=2k+(n/2−1)n+2·4=n²/2+14`. For odd `n` the dihedral
    group is case 2 with `H=Cₙ` and `m=2`, so `k=(n+3)/2` and
    `κ=(n²+7)/2`; the class number agrees with Mathlib's
    `DihedralGroup.card_conjClasses_odd`.
@@ -170,8 +178,10 @@ model-specific inputs: the presentation, the action, the fixed-point-free
 property and the identification of the socle.
 *Needs:* CharacterTheory §8.1; Tau Ceti `ConjClasses.prodEquiv`,
 `ConjClasses.natCard_prod` and `TauCeti.card_conjClasses_dihedralGroup_even`;
-Mathlib `SemidirectProduct`, `DihedralGroup`,
-`QuaternionGroup`, `ConjClasses` and `Subgroup.centralizer`.
+Mathlib `SemidirectProduct`, `DihedralGroup` (with
+`DihedralGroup.center_eq_closure_of_even_ne_two`),
+`QuaternionGroup`, `ConjClasses`, `Subgroup.centralizer` and
+`Set.centralizer_prod`.
 
 **Checks.**
 - Case 2 at `H=C₃`, `m=2` gives `S₃`: `k=3`, `κ=3+3+2=8`.
@@ -421,7 +431,7 @@ The sizes sum to 504 and κ=9+8+3·7+4·9=74. N³ has order 3 but centralizer C�
 
 Use the ordinary alternating group on {1,…,7}, with permutation composition. The even cycle partitions of 7 are precisely 1⁷,2²1³,3·1⁴,3²1,3·2²,4·2·1,5·1²,7. The symmetric-group centralizer of a permutation is the product of its cyclic-cycle rotations and equal-length cycle permutations, including the symmetric group on fixed points. Intersect this actual permutation subgroup with A₇ by the sign character; do not replace it with an arbitrary group of the same order.
 
-For any even permutation, its S₇-class stays one A₇-class iff its S₇-centralizer contains an odd permutation: an odd centralizer element compensates an odd conjugator. Otherwise the class splits into two equal A₇-classes. All the displayed types except 7 have an odd centralizer: for 3/5 use a swap of fixed points, for 3² use the swap of its two length 3 blocks, and for the other nontrivial types use an odd cycle rotation or a swap within one transposition. A₇ therefore has the seven unsplit types and two 7-cycle classes, for nine classes in total.
+For any even permutation, its S₇-class stays one A₇-class iff its S₇-centralizer contains an odd permutation: an odd centralizer element compensates an odd conjugator. Otherwise the class splits into two equal A₇-classes. All the displayed types except 7 have an odd centralizer: for 3/5 use a swap of fixed points, for 3² use the swap of its two length 3 blocks, and for the other nontrivial types use an odd cycle rotation or a swap within one transposition. This parity test is an input, not a target: Mathlib's `Equiv.Perm.centralizer_le_alternating_iff` says the S₇-centralizer is even exactly when the cycles have distinct odd lengths and there is at most one fixed point, which among the displayed types holds only for 7. For the types with at least two fixed points, Mathlib's `alternatingGroup.isConj_of` gives the non-splitting directly, and `Equiv.Perm.nat_card_centralizer` gives every S₇-centralizer order. A₇ therefore has the seven unsplit types and two 7-cycle classes, for nine classes in total.
 
 For g=(12)(34), the full S₇ centralizer is D₈ on {1,2,3,4} times S₃ on {5,6,7}. Its A₇ centralizer is the **literal parity fiber**
 
@@ -450,7 +460,7 @@ Let z=(1234567). The inverse z⁻¹ is in the other A₇-class: a reversal conju
 | z⁻¹ | 360 | C₇ | 7 |
 
 The class sizes sum to 2520, agreeing with |A₇|=7!/2; exhaustion and splitting were established before this check. The invariant is κ(A₇)=9+9+12+9+12+4+5+7+7=74.
-*Needs:* Mathlib `alternatingGroup`, `Equiv.Perm.cycleType`, `Equiv.Perm.sign` and `Equiv.Perm.card_isConj_eq`.
+*Needs:* Mathlib `alternatingGroup`, `Equiv.Perm.cycleType`, `Equiv.Perm.sign`, `Equiv.Perm.card_isConj_eq`, `Equiv.Perm.nat_card_centralizer`, `Equiv.Perm.centralizer_le_alternating_iff` and `alternatingGroup.isConj_of`.
 
 ### 1.3 The simple subtable and its comparisons
 
@@ -1632,12 +1642,20 @@ of the double. QuasiHopfAlgebrasAndTwists §4.4 and HopfBraidingAndDoubles
 ### From Mathlib
 
 Use `ConjClasses`, `Subgroup.centralizer`, `Subgroup.center`,
+`Set.centralizer_prod` in `Algebra/Group/Center.lean` (the product
+centralizer identity of §0.2 case 1, via its singleton specialization),
 `sum_conjClasses_card_eq_card` in `GroupTheory/ClassEquation.lean`,
 `MulAction.card_orbit_mul_card_stabilizer_eq_card_group`,
 `commGroupOfCyclicCenterQuotient`, `SemidirectProduct`, `DihedralGroup`
-(with `DihedralGroup.card_conjClasses_odd`), `QuaternionGroup`,
-`Equiv.Perm` with `Equiv.Perm.cycleType` and `Equiv.Perm.sign`,
-`alternatingGroup` with `alternatingGroup.isSimpleGroup`,
+(with `DihedralGroup.card_conjClasses_odd` and
+`DihedralGroup.center_eq_closure_of_even_ne_two`), `QuaternionGroup`,
+`Equiv.Perm` with `Equiv.Perm.cycleType`, `Equiv.Perm.sign`,
+`Equiv.Perm.card_isConj_eq` and `Equiv.Perm.nat_card_centralizer` in
+`GroupTheory/Perm/Centralizer.lean` and
+`Equiv.Perm.centralizer_le_alternating_iff` in
+`GroupTheory/SpecificGroups/Alternating/Centralizer.lean`,
+`alternatingGroup` with `alternatingGroup.isSimpleGroup` and
+`alternatingGroup.isConj_of`,
 `Matrix.GeneralLinearGroup`, `Matrix.SpecialLinearGroup`,
 `Matrix.ProjectiveSpecialLinearGroup` with
 `Matrix.ProjectiveSpecialLinearGroup.rank_two_simple`, finite fields and
