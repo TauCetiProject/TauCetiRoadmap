@@ -2402,7 +2402,7 @@ partial law, and a morphism of biextensions identifies the rows with pull-backs 
   Zariski-locally on `X`, hence a scheme, affine and smooth over `X`; and that its formation commutes
   with base change in `S`.
 - (b) *Functoriality.* For a biextension `C` of `(X′, Y′)` with `Y′` smooth, a morphism of biextensions
-  `(1 × g)^*B → (f × 1)^*C` over an adjoint pair `(f : X → X′, g : Y′ → Y)` pulls the row of `B` at `x`
+  `(1 × g)^*B → (f × 1)^*C` over a pair of homomorphisms `(f : X → X′, g : Y′ → Y)` pulls the row of `B` at `x`
   back along `g` to the row of `C` at `f x`, and induces a homomorphism `G_B → G_C` over `f` whose map on
   the vector parts is the transpose of `dg : Lie(Y′) → Lie(Y)`.
 - (c) *Factor sets.* Let `V` be a vector group over `S`, `P → X` a Zariski-locally trivial `V`-torsor and
@@ -2432,7 +2432,8 @@ free; and by the hypothesis `Hom(Lie(Y_T), O_T) = Γ(T, ω_Y ⊗ O_T)`, the poin
 compatibly with base change. The rest of the route of (a) uses no smoothness of `Y`. For an abelian
 scheme `X`, its dual `Y` and the Poincaré biextension, `G_B` and the universal vector extension `E(X)` of
 A4.2 are both extensions of `X` by `V(ω_Y)`, and A4.2 gives a homomorphism of extensions `E(X) → G_B`.
-*Needs:* A4.2, A2.12; SchemeAndStackFoundations §1.15.
+*Needs:* A4.2, A2.12; SchemeAndStackFoundations §§1.15 and 1.16; JetSchemesAndArcSpaces §5.2;
+Tau Ceti `CategoryTheory.ShortComplex.baerSum`, `CategoryTheory.ShortComplex.ShortExact.extClass_baerSum`.
 
 **Checks.**
 
@@ -2463,6 +2464,10 @@ A4.4 uses these geometric contracts on proper `A` over algebraically closed `k`,
 invertible `ℓ` and normalized constant coefficients at all finite levels.
 A4.1 uses EtaleCohomologyFoundations §§F.0.1–F.0.3 and §F.4.1 for finite lisse sheaves,
 monodromy, and the Tate module and Tate twist as lisse adic systems.
+A4.15 uses SchemeAndStackFoundations §§1.15 and 1.16 for torsors and contracted products,
+JetSchemesAndArcSpaces §5.2 at truncation level zero for the Lie functor, and Tau Ceti
+`CategoryTheory.ShortComplex.baerSum`, `CategoryTheory.ShortComplex.ShortExact.extClass_baerSum`
+for addition of extension classes.
 
 
 ## Layer A5: Complex uniformization and families
@@ -5351,6 +5356,12 @@ The exterior structure and freeness of abelian cohomology are A4.4 here.
 | Supplier | Provides / consumer | Convention or hypothesis gap |
 |---|---|---|
 | Supplied by EtaleCohomologyFoundations §F.2 / `VanishingCycles.etaleKunneth` | Ordinary finite-coefficient étale Künneth with cup-product, pullback and base-change compatibility, used by A4.4 exteriorCohomology | A4.4 uses constant bounded constructible finite-Tor `ℤ/ℓ^r`-coefficients on proper `A` over algebraically closed `k`, with `ℓ` invertible, and passes to `ℤ_ℓ` by EtaleCohomologyFoundations §F.4 / `VanishingCycles.classicalAdicRealization`, `VanishingCycles.adicFiniteness` through all compatible finite levels; a compact-support formula alone does not supply this input. |
+
+### From JetSchemesAndArcSpaces
+
+§5.2 at truncation level zero supplies the Lie functor of a group scheme over an arbitrary base,
+including nonsmooth group schemes, as the kernel of the first-jet evaluation at the identity.
+A4.15 uses this functor for the tangent sequences of its row extensions.
 
 ### From CrystallineCohomology and EnhancedDerivedSheaves
 
