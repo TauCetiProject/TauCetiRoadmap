@@ -281,6 +281,15 @@ theorem subsingleton_pivotalCategory [BraidedCategory C]
     Subsingleton (PivotalCategory C) := by
   sorry
 
+/-- Every pivotal structure on a nondegenerate braided fusion category with no nontrivial
+invertible object is spherical. -/
+theorem sphericalCategory_of_nondegenerate [BraidedCategory C] [PivotalCategory C]
+    (hC : ∀ X : C, Simple X → (∀ Y : C, (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 (X ⊗ Y)) →
+      Nonempty (X ≅ 𝟙_ C))
+    (hinv : ∀ Y Z : C, Nonempty (Y ⊗ Z ≅ 𝟙_ C) → Nonempty (Y ≅ 𝟙_ C)) :
+    SphericalCategory C := by
+  sorry
+
 /-- If the Drinfeld centre of a fusion category has no nontrivial invertible object, every pivotal
 structure on the category is spherical. -/
 theorem sphericalCategory_of_center [PivotalCategory C]
