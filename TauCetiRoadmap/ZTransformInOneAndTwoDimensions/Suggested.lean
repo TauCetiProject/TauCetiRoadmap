@@ -189,10 +189,12 @@ theorem hasZTransform_accumulation (x : ℕ → ℂ) {z : ℂ} (hz : 1 < ‖z‖
       (z / (z - 1) * unilateralZTransform x z) :=
   sorry
 
-/-- **2.3** The convolution theorem on `ℤ`. -/
+/-- **2.3** The convolution theorem on `ℤ`: the convolution `x ⋆ᵣ₊ y` exists everywhere and its
+transform is the product. -/
 theorem hasZTransform_addRingConvolution {x y : ℤ → ℂ} {z : ℂ}
     (hx : z ∈ zROC x) (hy : z ∈ zROC y) :
-    HasZTransform (x ⋆ᵣ₊ y) z (bilateralZTransform x z * bilateralZTransform y z) :=
+    DiscreteConvolution.AddConvolutionExists (LinearMap.mul ℂ ℂ) x y ∧
+      HasZTransform (x ⋆ᵣ₊ y) z (bilateralZTransform x z * bilateralZTransform y z) :=
   sorry
 
 /-- **2.4** The initial-value theorem: `x 0` is the limit of the unilateral transform at
@@ -259,10 +261,10 @@ theorem eq_sum_residue {x : ℤ → ℂ} {r : ℝ} (hr : 0 < r)
     x n = ∑ s ∈ S, TauCeti.Contour.residue (fun z ↦ F z * z ^ (n - 1)) s :=
   sorry
 
-/-- **3.3** The Fourier bridge: when the unit circle lies in the region of convergence, `x n` is
-the `(-n)`-th Fourier coefficient of `θ ↦ X (e^{iθ})` on `AddCircle (2π)`. -/
 local instance : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
 
+/-- **3.3** The Fourier bridge: when the unit circle lies in the region of convergence, `x n` is
+the `(-n)`-th Fourier coefficient of `θ ↦ X (e^{iθ})` on `AddCircle (2π)`. -/
 theorem eq_fourierCoeff_comp_toCircle {x : ℤ → ℂ}
     (h : ∀ z : ℂ, ‖z‖ = 1 → z ∈ zROC x) (n : ℤ) :
     x n = AddCircle.fourierCoeff (T := 2 * Real.pi)
@@ -453,10 +455,12 @@ theorem has2DZTransform_shift (x : ℤ × ℤ → ℂ) (k : ℤ × ℤ) {z : ℂ
       Has2DZTransform x z w :=
   sorry
 
-/-- **6.2** The 2D convolution theorem. -/
+/-- **6.2** The 2D convolution theorem: the convolution `x ⋆ᵣ₊ y` exists everywhere on `ℤ × ℤ`
+and its transform is the product. -/
 theorem has2DZTransform_addRingConvolution {x y : ℤ × ℤ → ℂ} {z : ℂ × ℂ}
     (hx : z ∈ zROC2D x) (hy : z ∈ zROC2D y) :
-    Has2DZTransform (x ⋆ᵣ₊ y) z (bilateral2DZTransform x z * bilateral2DZTransform y z) :=
+    DiscreteConvolution.AddConvolutionExists (LinearMap.mul ℂ ℂ) x y ∧
+      Has2DZTransform (x ⋆ᵣ₊ y) z (bilateral2DZTransform x z * bilateral2DZTransform y z) :=
   sorry
 
 /-- **6.3** Inversion by the double contour integral over a torus in the region of

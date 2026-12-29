@@ -261,8 +261,8 @@ one. -/
 def IsSchurStableComplex (A : Matrix n n ℂ) : Prop :=
   ∀ μ ∈ spectrum ℂ A, ‖μ‖ < 1
 
-/-- 5.6 For a real matrix `A`, `IsSchurStable A` is `IsSchurStableComplex` of its
-complexification. -/
+/-- 5.6 Sanity check: for a real matrix `A`, `IsSchurStable A` and
+`IsSchurStableComplex (A.map (algebraMap ℝ ℂ))` agree by unfolding. -/
 theorem isSchurStable_iff_isSchurStableComplex_map (A : Matrix n n ℝ) :
     IsSchurStable A ↔ IsSchurStableComplex (A.map (algebraMap ℝ ℂ)) :=
   Iff.rfl

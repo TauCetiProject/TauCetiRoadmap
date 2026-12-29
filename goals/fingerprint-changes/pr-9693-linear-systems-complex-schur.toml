@@ -1,0 +1,15 @@
+[[section]]
+key = "LinearSystemsAndControl.Layer5"
+from_fp = "1725d7be6076"
+to_fp = "66557b4f507a"
+fp_rule = 1
+kind = "strengthened"
+note = "Add section 5.6 (complex Schur-stable matrices) to Layer 5."
+
+[[roadmap]]
+roadmap = "LinearSystemsAndControl"
+kind = "editorial"
+fp_rule = 1
+sections = 22
+digest = "5bfd7c506b425a2533493dcb6d81e24a018e9028fb9812a626221661db7e6443"
+note = "Conventions/overview wording and Layer 5 Dependencies updated for new section 5.6; statements of Layers 1-4 and sections 1.1-5.5 are unchanged."

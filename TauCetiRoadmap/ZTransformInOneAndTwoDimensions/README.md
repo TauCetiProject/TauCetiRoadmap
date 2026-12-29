@@ -22,8 +22,8 @@ equations, and the transfer function `C (zI − A)⁻¹ B + D` of a state-space 
 and Markov-parameter series. A causal rational filter is bounded-input bounded-output stable
 exactly when every uncancelled pole (when `B ≠ 0`, every root of `A` whose multiplicity in `A`
 strictly exceeds its multiplicity in `B`) lies in the open unit disc. Building on the Schur–Cohn
-reduction of RouthHurwitzAndStablePolynomials 4.1, 4.2, the roadmap develops the Jury table of
-§3.9 and proves the explicit criteria in degrees two, three and four.
+reduction of RouthHurwitzAndStablePolynomials §§4.1 and 4.2, the roadmap develops the Jury table
+of Jury (1964) §3.9 and proves the explicit criteria in degrees two, three and four.
 
 In two dimensions the transform of `x : ℤ × ℤ → ℂ` is `∑∑ x(n₁, n₂) z₁^(−n₁) z₂^(−n₂)`. Its region
 of convergence `zROC2D x` has Reinhardt symmetry and is logarithmically convex; the transform is
@@ -36,7 +36,7 @@ bounded-input bounded-output stability is absolute summability of the impulse re
 Shanks' theorem with Huang's face test, the Strintzis–DeCarlo slice test, and
 Goodman's distinction between `ℓ¹` (BIBO) and `ℓ²` stability.
 
-The roadmap follows Oppenheim and Schafer for the one-dimensional theory, Jury (1964) §3.9 for the
+Locators are to Oppenheim and Schafer for the one-dimensional theory, Jury (1964) §3.9 for the
 stability table, and Poularikas (CRC Handbook, 1999, Chapter 8) together with Jury's 1978 survey
 (UCB/ERL M78/7) for the two-dimensional theory; prior formalizations of the
 unilateral one-dimensional Z-transform, its operational properties and its uniqueness in HOL Light
@@ -46,7 +46,7 @@ bounded-output criterion of
 [SamplingAndDiscreteFourierAnalysis](../SamplingAndDiscreteFourierAnalysis/README.md) §4.1,
 complex matrix Schur stability from
 [LinearSystemsAndControl](../LinearSystemsAndControl/README.md) §5.6, and the Schur–Cohn reduction
-of RouthHurwitzAndStablePolynomials 4.1, 4.2.
+of RouthHurwitzAndStablePolynomials §§4.1 and 4.2.
 
 ## Conventions
 
@@ -85,8 +85,8 @@ of RouthHurwitzAndStablePolynomials 4.1, 4.2.
 - **Convolution** is Mathlib's `DiscreteConvolution.addRingConvolution`, written `⋆ᵣ₊`, and its
   existence is `DiscreteConvolution.AddConvolutionExists`.
 - **Polynomials.** Schur stability of a complex polynomial (`∀ z, p.IsRoot z → ‖z‖ < 1`), the
-  conjugate reciprocal, and the Schur–Cohn reduction are owned by RouthHurwitzAndStablePolynomials
-  4.1, 4.2. The Jury table in 4.5 follows Jury (1964) §3.9: polynomials are written
+  conjugate reciprocal, and the Schur–Cohn reduction are owned by
+  RouthHurwitzAndStablePolynomials §§4.1 and 4.2. The Jury table in 4.5 follows Jury (1964) §3.9: polynomials are written
   constant-first, `F(z) = a_0 + a_1 z + ⋯ + a_n z^n` with `a_n > 0`.
 - **Two dimensions.** Sequences are `x : ℤ × ℤ → ℂ` and the variables are a pair `z : ℂ × ℂ`.
   `Has2DZTransform x z w` says that `z.1 ≠ 0`, `z.2 ≠ 0`, that
@@ -107,7 +107,7 @@ of RouthHurwitzAndStablePolynomials 4.1, 4.2.
 ### 1.1 The bilateral and unilateral transforms
 
 Define `zeroExtend`, `HasZTransform`, `bilateralZTransform`, `unilateralZTransform`,
-`ZTransformConvergent` and `zROC` as in *Conventions* (Oppenheim–Schafer §3.1, Eq. (3.2), p. 100).
+`ZTransformConvergent` and `zROC` as in *Conventions* (Oppenheim–Schafer §3.1, Eqs. (3.2) and (3.5), pp. 99–100).
 Prove the basic API of the predicate: `bilateralZTransform x z = w` when `HasZTransform x z w`;
 uniqueness of the value; `HasZTransform x z w` iff `z ∈ zROC x` and `bilateralZTransform x z = w`;
 congruence under equality of sequences; and linearity,
@@ -132,7 +132,7 @@ Prove the splitting of a bilateral transform into its causal and anticausal part
 
 ### 1.2 Regions of convergence
 
-Define `innerRadius` and `outerRadius` (Oppenheim–Schafer §3.2, pp. 104–112, separating boundary
+Define `innerRadius` and `outerRadius` (Oppenheim–Schafer §§3.1–3.2, pp. 101–115, separating boundary
 convergence from the open interior). Prove `zTransformConvergent_iff_norm`: convergence depends
 only on `‖z‖`. Prove `interior_zROC_eq`:
 `interior (zROC x) = {z ≠ 0 | innerRadius x < ‖z‖₊ ∧ ‖z‖₊ < outerRadius x}` in `ℝ≥0∞`. Prove
@@ -184,7 +184,7 @@ of `∞` in the variable `w = z⁻¹`, with value `x 0` at `w = 0`.
 
 ### 1.4 Elementary pairs and the probability generating function
 
-Prove the pairs, each with its region of convergence (Oppenheim–Schafer §3.1, Table 3.1, p. 104):
+Prove the pairs, each with its region of convergence (Oppenheim–Schafer §3.1, Table 3.1, p. 110):
 `bilateralZTransform_delta` (`δ₀`, transform `1`, `z ≠ 0`); the shifted impulse `δ_k`, transform
 `z^(−k)`; `hasZTransform_geometric` (`aⁿ u(n)`, transform `z / (z − a)`, `‖a‖ < ‖z‖`);
 `hasZTransform_unitStep` (`1 < ‖z‖`); `hasZTransform_natCast_mul_geometric` (`n aⁿ u(n)`, transform
@@ -218,10 +218,11 @@ one summand and a nonzero coefficient for the other). Prove `hasZTransform_shift
 shift rule `Z[x(n − k)](z) = z^(−k) X(z)` for every `k : ℤ` as an equivalence of convergence
 (Oppenheim–Schafer §3.4.2, p. 125); in particular the bilateral advance by `k` has transform
 `z^k X(z)` with no initial-data correction. Prove `hasZTransform_advance`, the unilateral advance
-rule with the initial terms `x 0, …, x (k − 1)` (Oppenheim–Schafer §3.6, Eq. (3.75), p. 136). Prove
+rule with the initial terms `x 0, …, x (k − 1)` (Oppenheim–Schafer §3.6, p. 136; the advance
+rule is the inverse of the delay properties Eqs. (3.75)–(3.76)). Prove
 `hasZTransform_modulation` (`aⁿ x n`, with `a ≠ 0`, evaluated at `z / a`; §3.4.3, p. 126),
-`hasZTransform_reversal` (`x (−n)` evaluated at `z⁻¹`; §3.4.5, p. 128), scaling of the argument,
-and conjugation `conj (x n)`.
+`hasZTransform_reversal` (`x (−n)` evaluated at `z⁻¹`; §3.4.6, p. 129), scaling of the argument,
+and conjugation `conj (x n)` (§3.4.5, p. 129).
 
 *Needs:* 1.1, 1.2; Mathlib `Summable.of_norm_bounded`, `Equiv.tsum_eq`, `zpow_add₀`.
 
@@ -249,8 +250,8 @@ a convergent sum of partial sums. Prove the rule for the finite difference `x n 
 - The interior hypothesis is needed: for `x n = 1 / (n + 1)²` (`n ≥ 0`), `1 ∈ zROC x`, but
   `n * x n = n / (n + 1)²` diverges at `z = 1`.
 - The accumulation of `δ₀` is the unit step, and `z/(z−1) · 1 = z/(z−1)`.
-- The hypothesis `1 < ‖z‖` is needed: the partial sums of `(−1)ⁿ u(n)` are bounded, and the
-  transform converges for `‖z‖ > 1` only.
+- The hypothesis `1 < ‖z‖` is needed: `x = δ₀` converges at every `z ≠ 0`, while its accumulation
+  is the unit step, which diverges at `z = 1/2`.
 
 ### 2.3 Convolution
 
@@ -261,7 +262,7 @@ convolution is the finite sum `∑_{k=0}^{n} x k * y (n − k)`, and the `ℓ¹`
 summability of both sequences gives convergence on the unit circle.
 
 *Needs:* 1.1, 1.2; Tau Ceti `DiscreteConvolution.addConvolutionExists_of_memℓp`; Mathlib
-`DiscreteConvolution.addRingConvolution`, `Summable.tsum_mul_tsum_of_summable_norm`.
+`DiscreteConvolution.addRingConvolution`, `tsum_mul_tsum_of_summable_norm`.
 
 **Checks.**
 - `δ_k ⋆ᵣ₊ x` is the shift of `x` by `k`, and the product of transforms is `z^(−k) X(z)`, in
@@ -270,7 +271,7 @@ summability of both sequences gives convergence on the unit circle.
 
 ### 2.4 Initial-value and final-value theorems
 
-Prove `tendsto_unilateralZTransform_cocompact` (Oppenheim–Schafer §3.4.8, p. 131): if
+Prove `tendsto_unilateralZTransform_cocompact` (Oppenheim–Schafer Problem 3.57, p. 151): if
 `zROC (zeroExtend x)` is nonempty, then `unilateralZTransform x` tends to `x 0` as `z → ∞`. Prove
 the iterated form recovering `x k` from the transform minus its first `k` terms. Prove
 `tendsto_finalValue`: if `zROC (zeroExtend x)` is nonempty and `(z − 1) X(z)` extends
@@ -292,7 +293,7 @@ form for rational transforms whose poles other than a simple pole at `1` lie in 
 
 Prove `eq_circleLaurentCoeff_neg`: for any `r > 0` such that the circle `‖z‖ = r` lies in
 `zROC x`, `x n = TauCeti.circleLaurentCoeff (bilateralZTransform x) 0 r (−n)`. Prove the explicit
-contour-integral inversion formula `eq_circleIntegral` (Oppenheim–Schafer §3.3.1, Eq. (3.36),
+contour-integral inversion formula `eq_circleIntegral` (Oppenheim–Schafer §3.3, Eq. (3.36),
 p. 116): `x n = (2πi)⁻¹ ∮_{‖z‖ = r} X(z) z^(n−1) dz` (written with Mathlib's `circleIntegral`),
 and note that the integral is independent of `r` in `zROC x` (and, by Cauchy's theorem, agrees with
 the integral over any positively oriented simple closed contour in `interior (zROC x)` winding once
@@ -311,7 +312,7 @@ Mathlib `circleIntegral`.
 
 ### 3.2 Inversion by residues
 
-Prove `eq_sum_residue` (Oppenheim–Schafer §3.3.1, pp. 116–117): if the circle `‖z‖ = r` lies in
+Prove `eq_sum_residue` (Oppenheim–Schafer §3.3, Eq. (3.36), p. 116, for the underlying contour integral): if the circle `‖z‖ = r` lies in
 `zROC x`, `F : ℂ → ℂ` agrees with `bilateralZTransform x` on `‖z‖ = r`, and `z ↦ F(z) z^(n−1)` is
 meromorphic on the closed disc of radius `r` with all poles (points where `meromorphicOrderAt` is
 strictly negative) in a finite set `S` inside the open disc, then `x n` is the sum over `s ∈ S` of
@@ -325,7 +326,7 @@ circle, together with the residue at infinity for `n < 0`.
 
 **Checks.**
 - For `X(z) = z/(z − a)`, `‖a‖ < r`, and `n ≥ 0`, taking `F(z) = z/(z − a)` gives residue `aⁿ` at
-  `a` (whereas the total `tsum` is `0` inside `‖z‖ ≤ ‖a‖` and not meromorphic across `‖z‖ = ‖a‖`).
+  `a` (whereas the total `tsum` is `0` on `0 < ‖z‖ ≤ ‖a‖` and not meromorphic across `‖z‖ = ‖a‖`).
 - For `n = 0` the integrand is `F(z)/z`. For the unit step, `F(z)/z = 1/(z − 1)` has a single
   pole at `z = 1` with residue `1` and no pole at `0`, so `x 0 = 1`.
 - Using `meromorphicOrderAt < 0` rather than `≠ 0` handles the zero sequence (`F = 0`, `S = ∅`,
@@ -333,7 +334,7 @@ circle, together with the residue at infinity for `n < 0`.
 
 ### 3.3 The Fourier bridge and Parseval's identity
 
-Prove `eq_fourierCoeff_comp_toCircle` (Oppenheim–Schafer §3.1, Eq. (3.3), p. 101): if the unit
+Prove `eq_fourierCoeff_comp_toCircle` (Oppenheim–Schafer §3.1, p. 100): if the unit
 circle lies in `zROC x`, then `x n` is the `(−n)`-th Fourier coefficient of `θ ↦ X(e^{iθ})` on
 `AddCircle (2π)`, so that `X(e^{iθ})` is the discrete-time Fourier transform of `x`. Prove
 `hasSum_parseval` on a circle of radius `r` in `zROC x`, and the polarization form for two
@@ -381,10 +382,11 @@ each causal inverse by one step (`c/(z − a)` in `X(z)` inverts to `c a^(n − 
 
 Define `SatisfiesRecurrence d a g x` with `a 0 ≠ 0`:
 `∑_{j=0}^{d} a_j x(n + d − j) = g(n + d)` for all `n`. Prove `unilateralZTransform_recurrence`
-(Oppenheim–Schafer §3.6, Eqs. (3.75)–(3.78), pp. 136–137):
+(Oppenheim–Schafer §3.6, pp. 135–137):
 `(∑_{j=0}^{d} a_j z^(−j)) X(z) = G(z) − ∑_{j=0}^{d−1} g(j) z^(−j) + ∑_{j=0}^{d−1} ∑_{k=0}^{j} a_k x(j − k) z^(−j)`,
 so the transform of a solution is rational in the transform of the forcing and the initial data
-`x 0, …, x (d − 1)`. Prove existence and uniqueness of the solution for given initial data
+`x 0, …, x (d − 1)` (the hypothesis `a 0 ≠ 0` is kept as the natural recurrence setting, though
+the algebraic identity itself does not divide by `a 0`). Prove existence and uniqueness of the solution for given initial data
 (using `a 0 ≠ 0` to solve for `x (n + d)`), its agreement with Mathlib's `LinearRecurrence.mkSol`,
 and the closed form of the solution through 4.1. Prove the impulse response of the recursion and
 that it is causal.
@@ -422,12 +424,13 @@ Define `IsBIBOStable h` as in `Suggested.lean`. Prove that `IsBIBOStable h` iff 
 summable, by the criterion of SamplingAndDiscreteFourierAnalysis §4.1. Prove
 `isBIBOStable_iff_poles_in_unitDisc`: a causal sequence whose transform is `B(z)/A(z)` outside the
 disc through the outermost root of `A` is BIBO stable iff, when `B ≠ 0`, every root of `A` whose
-multiplicity in `A` strictly exceeds its multiplicity in `B` lies in `‖z‖ < 1`. Prove that for a
-state-space realization with no unreachable or unobservable modes, BIBO stability is equivalent to
-complex Schur stability of `A`, in the sense of `IsSchurStableComplex` defined in
-LinearSystemsAndControl §5.6.
+multiplicity in `A` strictly exceeds its multiplicity in `B` lies in `‖z‖ < 1`. Prove that for a state-space realization `(A, B, C, D)` with `(A, B)` controllable and `(A, C)`
+observable in the sense of LinearSystemsAndControl §§1.1 and 2.1 (`IsControllable`,
+`IsObservable`), BIBO stability of the realization — meaning `IsBIBOStable` of every entry of the
+Markov-parameter sequence of 4.3 — is equivalent to complex Schur stability of `A`, in the sense
+of `IsSchurStableComplex` defined in LinearSystemsAndControl §5.6.
 
-*Needs:* 2.3, 4.1, 4.3, SamplingAndDiscreteFourierAnalysis §4.1, LinearSystemsAndControl §5.6;
+*Needs:* 2.3, 4.1, 4.3, SamplingAndDiscreteFourierAnalysis §4.1, LinearSystemsAndControl §§1.1, 2.1 and 5.6;
 Mathlib `summable_geometric_of_lt_one`, `Polynomial.rootMultiplicity`, `analyticOrderNatAt`.
 
 **Checks.**
@@ -441,14 +444,14 @@ Mathlib `summable_geometric_of_lt_one`, `Polynomial.rootMultiplicity`, `analytic
 
 The table form of the unit-circle test is Jury (1964), §3.9, pp. 97–99, eqs. (3.76)–(3.78),
 building on Rouché, Cohn and Marden (as Jury names them there). Using `IsSchurStablePoly`,
-`conjReciprocal` and `schurCohnReduce` from RouthHurwitzAndStablePolynomials 4.1, 4.2, adopt
+`conjReciprocal` and `schurCohnReduce` from RouthHurwitzAndStablePolynomials §§4.1 and 4.2, adopt
 Jury's constant-first indexing. For a real polynomial of degree `n ≥ 1`,
 `F(z) = a_0 + a_1 z + ⋯ + a_n z^n` with `a_n > 0` (eq. (3.76)), the table (3.77) has row 1
 `(a_0, a_1, …, a_n)` (columns `z^0, …, z^n`) and row 2 the reverse `(a_n, …, a_0)`. From an odd
 row of length `N + 1` with entries `r_0, …, r_N`, the next odd row has length `N` and entries
 `b_k = det !![r_0, r_(N−k); r_N, r_k] = r_0 r_k − r_N r_(N−k)` for `0 ≤ k < N` (so
 `b_k = det !![a_0, a_(n−k); a_n, a_k]` from row 1), and the following even row is that row
-reversed. The table ends at row `2n − 3`, which has three entries `(r_0, r_1, r_2)`; the middle
+reversed. For `n ≥ 2`, the table ends at row `2n − 3`, which has three entries `(r_0, r_1, r_2)`; the middle
 entry `r_1` is not used (p. 99). Optional division of an odd row by its first entry is not part
 of (3.77).
 
@@ -457,8 +460,8 @@ Prove that each odd row is, up to global sign and reversing, the coefficient vec
 comparisons below are the Schur–Cohn conditions. Prove the Jury criterion (3.78): for `n ≥ 1`
 and `a_n > 0`, every root of `F` lies in `‖z‖ < 1` iff `F(1) > 0`, `(−1)ⁿ F(−1) > 0`,
 `|a_0| < a_n`, and, on each later odd row, `|first| > |last|` (`|b_0| > |b_(n−1)|`,
-`|c_0| > |c_(n−2)|`, …, and `|r_0| > |r_2|` on row `2n − 3`). There are `n − 1` such
-first-versus-last inequalities, counting `|a_0| < a_n`. The root-counting products `P_k` in (3.79)–(3.80) (p. 99,
+`|c_0| > |c_(n−2)|`, …, and `|r_0| > |r_2|` on row `2n − 3`). For `n ≥ 2`, there are `n − 1` such first-versus-last inequalities, counting `|a_0| < a_n` (for
+`n = 1`, no table rows are formed and `F(1) > 0`, `−F(−1) > 0` already reduce to `|a_0| < a_1`). The root-counting products `P_k` in (3.79)–(3.80) (p. 99,
 valid when none of the preceding constraints becomes equal) and the singular cases of Appendix 2
 (p. 128) are not targets. Nonzero constants (`n = 0`) are Schur
 stable vacuously as a separate base case; `F = 0` is not Schur stable.
@@ -470,13 +473,13 @@ isolate these coefficient lists). For the monic quartic `X⁴ + a X³ + b X² + 
 constant-first 2×2 determinants, and row 5 has `c_0 = b_0² − b_3²`, `c_2 = b_0 b_2 − b_3 b_1`;
 the tests `|b_3| < |b_0|` and `|c_2| < |c_0|` are `|b_0| > |b_3|` and `|c_0| > |c_2|`.
 
-*Needs:* RouthHurwitzAndStablePolynomials 4.1, 4.2; Mathlib `Polynomial.reverse`,
+*Needs:* RouthHurwitzAndStablePolynomials §§4.1 and 4.2; Mathlib `Polynomial.reverse`,
 `Polynomial.map`, `Matrix.det_fin_two`.
 
 **Checks.**
 - Degree two: `X² − 1/4` is Schur stable (`|c| = 1/4 < 1` and `|b| = 0 < 1 + c`); `X² − 1` has
-  `|c| = 1`, not `< 1`, and is not Schur stable. For `n = 2` the table is rows 1–2 only
-  (`2n − 3 = 1`).
+  `|c| = 1`, not `< 1`, and is not Schur stable. For `n = 2` the table is rows 1–2 only; the
+  only first-versus-last inequality is `|a_0| < a_2`.
 - Degree one: `X − 2` is not Schur stable, and `|a_0| = 2 > 1 = a_n`.
 - Degree three, Jury (1964) eq. (3.81): `F(z) = 3 − 2z − (3/2) z² + z³` has `F(−1) > 0`, so
   `(−1)³ F(−1) > 0` fails and the polynomial is not Schur stable.
@@ -504,17 +507,16 @@ Prove `mem_zROC2D_iff_norm`: `zROC2D x` is invariant under `(z₁, z₂) ↦ (e^
 (Reinhardt symmetry in `(ℂ \ {0})²`), which is the absolute-convergence definition of the ROC in
 Poularikas §8.1.3. Prove `logConvex_zROC2D`: if `z` and `w` lie in `zROC2D x`,
 so does every `v` with `log ‖vᵢ‖ = t log ‖zᵢ‖ + (1 − t) log ‖wᵢ‖` (Hölder on the absolutely
-summable terms; not a named Poularikas theorem). Prove that for a first-quadrant
-sequence, the interior of the domain of convergence of the delay power series
-`∑ x(n₁, n₂) w₁^n₁ w₂^n₂` in `ℂ²` — obtained from the image of `interior (zROC2D x)` under
-`(z₁, z₂) ↦ (z₁⁻¹, z₂⁻¹)` by adjoining the coordinate axes where the delay series converges — is a
-complete Reinhardt domain (Poularikas §8.1.3: if `(z_{01}, z_{02})` lies in the ROC of a first-
-quadrant sequence, so does every `(z₁, z₂)` with `‖z₁‖ ≥ ‖z_{01}‖` and `‖z₂‖ ≥ ‖z_{02}‖`), and
-describe the regions of separable sequences as products of annuli (Poularikas Table 8.1, item 3).
-Wedge- and half-plane supports (Poularikas §§8.1.5–8.1.6, after Dudgeon–Mersereau) are out of
-scope.
+summable terms; not a named Poularikas theorem). Poularikas §8.1.3 records that if
+`(z_{01}, z_{02})` lies in the ROC of a first-quadrant sequence, so does every `(z₁, z₂)` with
+`‖z₁‖ ≥ ‖z_{01}‖` and `‖z₂‖ ≥ ‖z_{02}‖`. Prove that for a first-quadrant sequence, the interior in
+`ℂ²` of the set where the delay power series `∑ x(n₁, n₂) w₁^n₁ w₂^n₂` converges absolutely is a
+complete Reinhardt domain, and that its points with both coordinates nonzero equal the image of
+`interior (zROC2D x)` under `(z₁, z₂) ↦ (z₁⁻¹, z₂⁻¹)`. Describe the
+regions of separable sequences as products of annuli (Poularikas Table 8.1, item 3). Wedge- and
+half-plane supports (Poularikas §§8.1.5–8.1.6, after Dudgeon–Mersereau) are out of scope.
 
-*Needs:* 1.2, 5.1; Mathlib `Real.convexOn_exp`, `NNReal`.
+*Needs:* 1.2, 5.1; Mathlib `convexOn_exp`, `NNReal`.
 
 **Checks.**
 - For `x (n₁, n₂) = a^n₁ b^n₂` on the first quadrant, `interior (zROC2D x)` is `‖a‖ < ‖z₁‖` and
@@ -612,13 +614,12 @@ square-summable impulse response (Jury 1978, eqs. (13)–(14); not in Poularikas
 
 Layers 5–6 use Poularikas (1999), Chapter 8, §§8.1–8.4 (definition, ROC, operational table,
 inversion, system function). The locators in this section are to Jury's 1978 survey (UCB/ERL M78/7,
-a legal open copy of the Proceedings of the IEEE article), which writes first-quadrant filters in
+the technical-report version of the Proceedings of the IEEE article), which writes first-quadrant filters in
 the generating-function convention `G(z₁, z₂) = P/Q` with `P = ∑ p(k,ℓ) z₁ᵏ z₂^ℓ` and `Q(0,0) = 1`
 (eqs. (8)–(10), memo pp. 11–12). That `Q` is this roadmap's delay polynomial `A`. Poularikas
 §§8.5.1.1–8.5.1.4 restates the same tests in the engineering convention `H = 1/A` with zeros
-forbidden for `‖zᵢ‖ ≥ 1` (so `wᵢ = zᵢ⁻¹` converts them to this roadmap's `‖wᵢ‖ ≤ 1`). IEEE page
-numbers of Huang (1972), Shanks–Treitel–Justice (1972) and Goodman (1977) remain those of the
-published articles; their full texts were not used here. Poularikas Thm 8.5.1.1 writes Shanks'
+forbidden for `‖zᵢ‖ ≥ 1` (so `wᵢ = zᵢ⁻¹` converts them to this roadmap's `‖wᵢ‖ ≤ 1`). IEEE citations of Huang (1972), Shanks–Treitel–Justice (1972) and Goodman (1977) identify the
+original published articles, while the equation locators below are to Jury (1978) UCB/ERL M78/7. Poularikas Thm 8.5.1.1 writes Shanks'
 region with `or`; the statement proved here is Jury 1978, eq. (16) (no zeros in the closed unit
 bidisc), not that `or`.
 
@@ -641,7 +642,9 @@ variables, taking the 1D slice at infinity, which is the face `w₂ = 0`, not `w
 `strintzis_decarlo_criterion`: `A ≠ 0` on the closed unit bidisc iff `A` has no zero on the
 distinguished boundary `‖w₁‖ = ‖w₂‖ = 1`, `A(w₁, 1) ≠ 0` for `‖w₁‖ ≤ 1`, and `A(1, w₂) ≠ 0`
 for `‖w₂‖ ≤ 1` (the case `a = b = 1` of Strintzis and of DeCarlo–Murray–Saeks, Jury 1978,
-eqs. (18)–(19), memo pp. 17–18; Poularikas Thm 8.5.1.4). This slice test is not Goodman (1977).
+eqs. (18)–(19), memo pp. 17–18; Poularikas Thm 8.5.1.4). This slice test is not Goodman (1977). The hypothesis `A(0, 0) ≠ 0` in `huang_criterion` and
+`strintzis_decarlo_criterion` is kept as the natural filter setting, though both equivalences
+continue to hold without it.
 
 *Needs:* 4.4, 6.3, 7.1, SamplingAndDiscreteFourierAnalysis §4.1; Mathlib `MvPolynomial`,
 `Summable`.
@@ -708,13 +711,13 @@ and Goodman (7.1–7.2).
   [SamplingAndDiscreteFourierAnalysis](../SamplingAndDiscreteFourierAnalysis/README.md) §4.1, and
   the gain of a stable system is its §4.2. This roadmap uses §4.1 in 4.4 and proves the
   two-dimensional analogue in 7.2.
-- Complex matrix Schur stability is
-  [LinearSystemsAndControl](../LinearSystemsAndControl/README.md) §5.6 (`IsSchurStableComplex`),
-  used in 4.4.
+- Controllability, observability, and complex matrix Schur stability are
+  [LinearSystemsAndControl](../LinearSystemsAndControl/README.md) §§1.1, 2.1, and 5.6
+  (`IsControllable`, `IsObservable`, `IsSchurStableComplex`), used in 4.4.
 - Schur-stable complex polynomials (`IsSchurStablePoly`), the conjugate reciprocal
   (`conjReciprocal`), and the Schur–Cohn reduction (`schurCohnReduce`,
-  `isSchurStablePoly_iff_schurCohnReduce`) are owned by RouthHurwitzAndStablePolynomials (an open
-  roadmap, not yet on `main`), §§4.1–4.2; 4.5 builds the Jury table of (1964) §3.9 on top of them.
+  `isSchurStablePoly_iff_schurCohnReduce`) are owned by RouthHurwitzAndStablePolynomials
+  §§4.1 and 4.2; 4.5 builds the Jury table of Jury (1964) §3.9 on top of them.
 - Wedge- and half-plane regions of convergence (Poularikas §§8.1.5–8.1.6, after Dudgeon–Mersereau)
   are not owned here.
 - Rationality of generating series of linear systems is
@@ -722,8 +725,6 @@ and Goodman (7.1–7.2).
   transfer functions as rational functions and their poles are owned here (4.3).
 - Probability generating functions are Tau Ceti's `TauCeti.Probability.pgf`
   (`∫ ω, t ^ X ω ∂μ` for `ℕ`-valued `X`); 1.4 states only the relation with the sequence transform.
-  Mathlib does not currently declare a probability generating function or a probabilistic
-  `zTransform`.
 - The Laplace transform is
   [LaplaceTransformConditionalConvergenceAndAbscissae](../LaplaceTransformConditionalConvergenceAndAbscissae/README.md).
   The continuous-time stability tests (Routh–Hurwitz) are outside this roadmap.
@@ -766,12 +767,13 @@ and Goodman (7.1–7.2).
 
 ### From [LinearSystemsAndControl](../LinearSystemsAndControl/README.md)
 
+- §1.1, §2.1: `IsControllable` and `IsObservable` (4.4).
 - §5.6: `IsSchurStableComplex`, `isSchurStableComplex_iff_spectralRadius_lt_one` and
   `isSchurStable_iff_isSchurStableComplex_map` (4.4).
 
 ### From TauCetiRoadmap.RouthHurwitzAndStablePolynomials
 
-- 4.1, 4.2: `IsSchurStablePoly`, `conjReciprocal`, `schurCohnReduce`, and
+- §§4.1 and 4.2: `IsSchurStablePoly`, `conjReciprocal`, `schurCohnReduce`, and
   `isSchurStablePoly_iff_schurCohnReduce` (4.5).
 
 ## Prior formalization
@@ -789,9 +791,9 @@ and Goodman (7.1–7.2).
 
 ## References
 
-Source texts used for locators are Oppenheim–Schafer Chapter 3, Jury (1964) §3.9, Poularikas
-Chapter 8, and Jury UCB/ERL M78/7. The IEEE articles below are named as the originals of the
-two-dimensional tests; their full texts were not used.
+Locators above are to Oppenheim–Schafer Chapter 3, Jury (1964) §3.9, Poularikas Chapter 8, and
+Jury UCB/ERL M78/7; the IEEE articles below are the original publications of the two-dimensional
+stability tests.
 
 - A. V. Oppenheim and R. W. Schafer, *Discrete-Time Signal Processing*, 3rd ed., Pearson, 2010,
   Chapter 3.

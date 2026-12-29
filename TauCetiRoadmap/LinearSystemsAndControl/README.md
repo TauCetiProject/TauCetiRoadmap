@@ -613,16 +613,19 @@ the coordinates of 1.6 makes `A + B F` Hurwitz.
 ### 5.6 Complex Schur-stable matrices
 
 Define `IsSchurStableComplex`: for `A : Matrix n n ℂ`, `IsSchurStableComplex A` means that every
-`μ ∈ spectrum ℂ A` has `‖μ‖ < 1`.
+`μ ∈ spectrum ℂ A` has `‖μ‖ < 1` (Sontag, Definition C.5.2, p. 492, stated there for complex
+matrices).
 
 - `isSchurStableComplex_iff_spectralRadius_lt_one`: a complex square matrix `A` is Schur stable
-  if and only if `spectralRadius ℂ A < 1`.
-- `isSchurStable_iff_isSchurStableComplex_map`: for `A : Matrix n n ℝ`, `IsSchurStable A` holds if
-  and only if `IsSchurStableComplex (A.map (algebraMap ℝ ℂ))`, by unfolding the definitions in 5.1.
+  if and only if `spectralRadius ℂ A < 1` (proved here).
+- `isSchurStable_iff_isSchurStableComplex_map`: a sanity check: for `A : Matrix n n ℝ`,
+  `IsSchurStable A ↔ IsSchurStableComplex (A.map (algebraMap ℝ ℂ))` — the two definitions agree by
+  unfolding.
 
 Route: `spectrum ℂ A` is finite by `Matrix.mem_spectrum_iff_isRoot_charpoly` and the finiteness of
-roots of `A.charpoly`, so the supremum `spectralRadius ℂ A = ⨆ μ ∈ spectrum ℂ A, (‖μ‖₊ : ℝ≥0∞)`
-is strictly less than `1` if and only if every `μ ∈ spectrum ℂ A` satisfies `‖μ‖ < 1`.
+roots of `A.charpoly`, and by `spectralRadius_eq_of_unital` the spectral radius is
+`spectralRadius ℂ A = ⨆ μ ∈ spectrum ℂ A, (‖μ‖₊ : ℝ≥0∞)`, which is strictly less than `1` if and
+only if every `μ ∈ spectrum ℂ A` satisfies `‖μ‖ < 1`.
 
 **Checks.**
 - The one-state complex matrix `[[i / 2]]` has spectrum `{i / 2}`, spectral radius `1/2 < 1`, and
@@ -631,11 +634,11 @@ is strictly less than `1` if and only if every `μ ∈ spectrum ℂ A` satisfies
   `IsSchurStableComplex`.
 - With no states every complex matrix has empty spectrum and spectral radius `0 < 1`, so it is
   `IsSchurStableComplex`.
-- For a real matrix, `IsSchurStable A` iff `IsSchurStableComplex (A.map (algebraMap ℝ ℂ))`: the
-  matrix `[[0, 2], [0, 0]]` of 5.1 is Schur stable in both senses.
+- The nilpotent matrix `[[0, 2], [0, 0]]` of 5.1 has complex spectrum `{0}` and is Schur stable in
+  both senses.
 
-*Needs:* 5.1; Mathlib `spectrum`, `spectralRadius`, `Matrix.mem_spectrum_iff_isRoot_charpoly`.
-(Proved here.)
+*Needs:* 5.1; Mathlib `spectrum`, `spectralRadius`, `spectralRadius_eq_of_unital`,
+`Matrix.mem_spectrum_iff_isRoot_charpoly`.
 
 ### Examples
 
@@ -647,7 +650,7 @@ one-state complex matrices `[[i / 2]]` and `[[i]]`.
 ### Dependencies
 
 Layers 1 (1.4, 1.5, 1.6), 2 (2.2) and 3 (3.3), as stated in 5.3 and 5.5;
-IterativeMethodsForLinearSystems 1.2; Mathlib `spectrum`, `spectralRadius`,
+IterativeMethodsForLinearSystems 1.2; Mathlib `spectrum`, `spectralRadius`, `spectralRadius_eq_of_unital`,
 `Matrix.mem_spectrum_iff_isRoot_charpoly`, `NormedSpace.exp`, `NormedSpace.exp_eq_tsum`,
 `Matrix.exp_add_of_commute`, `Matrix.exp_transpose`, `hasDerivAt_exp_smul_const`,
 `Module.End.exists_isNilpotent_isSemisimple`, `Module.End.exists_eigenvalue`,
@@ -702,8 +705,8 @@ Already in the libraries and therefore not targets:
 
 Left to other roadmaps:
 
-- IterativeMethodsForLinearSystems (an open roadmap, not on main, on which this one depends for
-  one statement) defines in its 4.1 the Krylov subspaces of a matrix and a vector; for one
+- IterativeMethodsForLinearSystems, on which this roadmap depends for one statement, defines in
+  its 4.1 the Krylov subspaces of a matrix and a vector; for one
   input `b` the reachable subspace of 1.1 is their union, the span of all `A ^ k b`. Nothing
   about them is consumed. It owns, in its 1.2, the equivalence between the powers of a real matrix tending to
   zero and the complex spectral radius being less than one. Schur stability is defined in 5.1,
