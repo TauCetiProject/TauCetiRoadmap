@@ -1295,8 +1295,8 @@ class GenUmbrellaTest(unittest.TestCase):
         return root
 
     def items_of(self, root: pathlib.Path) -> dict[str, dict]:
-        """`items` of another tree. It reads `root` itself and leaves `self.root` alone: `run_pairs` calls
-        it from several threads, and a swap of the shared attribute let one call read another call's tree."""
+        """`items` of another tree. It reads only `root` and never touches `self.root`, so the tests that
+        call it from worker threads each read their own tree."""
         return self.items(root)
 
     def test_needs_are_written_in_full(self) -> None:
@@ -1329,11 +1329,7 @@ class GenUmbrellaTest(unittest.TestCase):
 """})
         code, output = self.run_script("--fix", root=reduced)
         assert code == 0, output
-        self.root, saved = reduced, self.root
-        try:
-            items = self.items()
-        finally:
-            self.root = saved
+        items = self.items(reduced)
         # every stated need is written, the one another need implies too
         assert items["Fam.1.1"]["needs"] == ["Fam.1.2", "Fam.1.3"], items["Fam.1.1"]
         assert items["Fam.2.1"]["needs"] == ["Fam.2.2", "Fam.2.3", "Fam.2.4"], items["Fam.2.1"]
@@ -1494,12 +1490,8 @@ Delta §1.1; 1.5; Layer 2.
 """})
         code, output = self.run_script("--fix", root=colon)
         assert code == 0, output
-        self.root, saved = colon, self.root
-        try:
-            items = self.items()
-            umbrella = tomllib.loads((colon / "umbrellas" / "GRH.toml").read_text(encoding="utf-8"))
-        finally:
-            self.root = saved
+        items = self.items(colon)
+        umbrella = tomllib.loads((colon / "umbrellas" / "GRH.toml").read_text(encoding="utf-8"))
         assert sorted(s for s in items if s.startswith("Colon.")) == [
             "Colon.X.0-alpha.1", "Colon.X.0-alpha.2", "Colon.X.0-beta.1", "Colon.X.0-beta.2"], sorted(items)
         assert items["Colon.X.0-alpha.1"]["desc"] == "§X.0:alpha.1 First", items["Colon.X.0-alpha.1"]
