@@ -215,8 +215,12 @@ preprint p. 4). For `b : Y ⟶ Yᘁᘁ`, `doubleDualTrace b := η_ Y Yᘁ ≫ (b
 `a : X ≅ Xᘁᘁ`, `squaredNorm a := doubleDualTrace a.hom ≫ doubleDualTrace (a.inv)ᘁ`. For `X` with
 scalar endomorphisms it does not depend on `a`, `doubleDualTrace a.hom` is a unit when `X` is simple,
 and it equals `leftDim X ≫ rightDim X` for the component of any pivotal structure. For other `X`
-it depends on `a`. Lean: `doubleDualTrace`, `squaredNorm`, `squaredNorm_congr`,
-`squaredNorm_pivotalIsoApp`. *Needs:* Layer 2.
+it depends on `a`. *Needs:* Layer 2.
+
+*In Tau Ceti:* `TauCeti.doubleDualTrace`, `TauCeti.squaredNorm`, `TauCeti.squaredNorm_congr`
+(independence of `a` for scalar endomorphisms), `TauCeti.isIso_doubleDualTrace` (for `X` simple in a
+finite semisimple category with simple unit over an algebraically closed field) and
+`TauCeti.squaredNorm_pivotalIsoApp`.
 
 ### 6.2 Global dimension without a pivotal structure
 
@@ -224,9 +228,12 @@ For a fusion category over `k` (the
 hypotheses of `TauCeti.globalDim_ne_zero` without `[PivotalCategory C]` and without `[CharZero k]`),
 `dim C` is the sum of the squared norms of the simple representatives, for any isomorphisms
 `a_S : S ≅ Sᘁᘁ`, which exist by `TauCeti.nonempty_iso_rightDual_rightDual`, named
-`normGlobalDim C a` ([ENO] Definition 2.2, preprint p. 4; [EGNO] Definition 7.21.3, p. 179); by 6.1 it does not depend on `a`. `normGlobalDim_eq_globalDim`: it equals `TauCeti.globalDim C` for
+`normGlobalDim C a` ([ENO] Definition 2.2, preprint p. 4; [EGNO] Definition 7.21.3, p. 179); by 6.1 it does not depend on `a`. It equals `TauCeti.globalDim C` for
 every pivotal structure, so it is nonzero in characteristic zero when `C` admits a pivotal
 structure, by `TauCeti.globalDim_ne_zero`. The general case is 6.9. *Needs:* 6.1.
+
+*In Tau Ceti:* `TauCeti.normGlobalDim`, `TauCeti.normGlobalDim_congr` (independence of `a`) and
+`TauCeti.normGlobalDim_eq_globalDim`.
 
 ### 6.3 Pseudo-unitarity without a pivotal structure
 
@@ -739,6 +746,14 @@ total of `3` instead. In `Vec_G` the two scalars agree, so `Vec_G` does not dist
 *Needs:* Layer 3 (3.3, 3.4); 6.1; Tau Ceti
 `CategoryTheory.Center.instAbelian`, `CategoryTheory.Center.rigidCategory`.
 
+*In Tau Ceti:* `CategoryTheory.Center.induction`, with the half-braiding
+`CategoryTheory.Center.inductionHalfBraiding`; the adjunctions
+`CategoryTheory.Center.forgetInductionAdjunction` (`forget ⊣ I`) and
+`CategoryTheory.Center.inductionForgetAdjunction` (`I ⊣ forget`), from which exactness follows; and
+`CategoryTheory.Center.induction_faithful`. The counit of `I ⊣ forget` is written with the
+normalized `a_S`, for which `doubleDualTrace (a_S.inv)ᘁ = 𝟙` (`TauCeti.normalizedDoubleDualIso`).
+The comparison of `I` with the coend `⨁_S S ⊗ X ⊗ ᘁS` by the formula above is not included.
+
 ### 11.2 The averaging identity
 
 With the counit of `forget ⊣ I` the projection onto the
@@ -746,6 +761,14 @@ With the counit of `forget ⊣ I` the projection onto the
 `dim C · 𝟙 Z`, with `dim C` the squared-norm global dimension of 6.2. A deduction: each summand `S`
 of `I (forget Z)` contributes the squared norm of `S`. *Needs:*
 11.1, 6.2.
+
+*In Tau Ceti:*
+`CategoryTheory.Center.forgetInductionAdjunction_unit_app_comp_inductionForgetAdjunction_counit_app`
+(in `Center C`) and
+`CategoryTheory.Center.forgetInductionAdjunction_unit_app_comp_inductionForgetAdjunction_counit_app_f`
+(on underlying morphisms), with the unit and counit computed by
+`CategoryTheory.Center.inductionForgetAdjunction_unit_app` and
+`CategoryTheory.Center.forgetInductionAdjunction_counit_app`.
 
 ### 11.3 Semisimplicity and finiteness
 
@@ -893,6 +916,10 @@ Frobenius–Schur exponent are treated in
 `CategoryTheory.Center.forgetInductionAdjunction`,
 `CategoryTheory.Center.inductionForgetAdjunction`,
 `CategoryTheory.Center.pivotalCategory`, `CategoryTheory.Center.leftTrace_f`.
+
+*In Tau Ceti:* the case `h = 𝟙` of step 2, `dim I V = dim C · dim V`, is
+`CategoryTheory.Center.leftDim_induction_obj_f` and `CategoryTheory.Center.rightDim_induction_obj_f`.
+The two formulas of this section are not included.
 
 **Checks.** For `Vec^ω_G` with `G` finite cyclic, a simple object of the centre over `δ_g` is a
 function `β : G → kˣ` with `β(hl) = β(h) β(l) ω(h,g,l) / (ω(g,h,l) ω(h,l,g))`. With the pivotal
@@ -1188,7 +1215,7 @@ Each item is implemented at the pin and is consumed, not rebuilt.
   (and its braided form), additivity `TauCeti.leftTrace_biproduct`; `TauCeti.SphericalCategory`,
   `TauCeti.trace`, `TauCeti.quantumDim`; the field forms on simple objects
   `TauCeti.leftTrace_eq_smul_leftDim`, `TauCeti.leftDim_comp_rightDim_eq`; nondegeneracy
-  `TauCeti.leftDim_ne_zero_of_simple`.
+  `TauCeti.leftDim_ne_zero_of_surjective`.
 - **Finite semisimple categories** (Layer 3): `TauCeti.IsFiniteSemisimpleCategory`,
   `TauCeti.SimpleClasses` with `classOf`, `repr`, `homOrthogonal_repr`;
   `TauCeti.simpleMultiplicities` and `TauCeti.finrank_hom_simple_eq_simpleMultiplicities`;

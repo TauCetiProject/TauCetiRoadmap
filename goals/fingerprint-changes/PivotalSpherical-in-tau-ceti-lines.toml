@@ -1,0 +1,183 @@
+[[section]]
+key = "CategoricalOperatorAlgebras.2"
+from_fp = "20e451b4dcf5"
+to_fp = "dbdae9fd71e0"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA1"
+from_fp = "c2cd92b06aaf"
+to_fp = "ccf78321af34"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA10"
+from_fp = "4e196a2f3109"
+to_fp = "142aa4490aa7"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA1a"
+from_fp = "699c4673d76a"
+to_fp = "1a9504ddbcdd"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA1b"
+from_fp = "8a1acb52e1ef"
+to_fp = "2b6950699ddf"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA2"
+from_fp = "0d8b4ed75606"
+to_fp = "e06cbc0d473b"
+fp_rule = 1
+kind = "editorial"
+note = "Dependencies add the Tau Ceti C*-category, positivity, splitting and dagger monoidal names CA2e uses, label Layers 8 and 10 as PivotalSpherical's (already meant) and Subfactors items as sections; overview sentence on Tau Ceti's dagger/C*-categories changed; no requirement changed"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA2a"
+from_fp = "3bb54837ef49"
+to_fp = "77f796f94841"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA2b"
+from_fp = "0bfd97b03024"
+to_fp = "27d3501d1d37"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA2e"
+from_fp = "2a66c96e4c1c"
+to_fp = "1c2bb4c8ee8a"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA3"
+from_fp = "62d0cf622e2c"
+to_fp = "c75f7ad83531"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA4"
+from_fp = "e599d879c1ed"
+to_fp = "9ca9b41e6590"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA5"
+from_fp = "be98ac0a550d"
+to_fp = "97bd30cdf8f3"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA6"
+from_fp = "7ee1f3885814"
+to_fp = "fbb927d11ae8"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA7"
+from_fp = "845a3b04667d"
+to_fp = "a83f5e6760c6"
+fp_rule = 1
+kind = "editorial"
+note = "OperatorKTheory K2.3 becomes §2.3, the same section (continuity and Morita invariance), and the overview's sentence on Tau Ceti's dagger and C*-categories changed; what must be proved is unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA8"
+from_fp = "700e89db54f0"
+to_fp = "79dbc5ddf59d"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "CategoricalOperatorAlgebras.CA9"
+from_fp = "b2a8c1186a18"
+to_fp = "6607802c2aa3"
+fp_rule = 1
+kind = "editorial"
+note = "only the overview's sentence on what Tau Ceti has changed (it now names Tau Ceti's dagger, dagger monoidal and C*-categories); this unit's own text and what it requires are unchanged"
+
+[[section]]
+key = "PivotalSpherical.11.1"
+from_fp = "e7b39c0a0fe3"
+to_fp = "2bde64be97c2"
+fp_rule = 1
+kind = "editorial"
+note = "adds lines naming the Tau Ceti declarations that realise 6.1, 6.2, 11.1, 11.2 and part of 11.7; what must be proved is unchanged"
+
+[[section]]
+key = "PivotalSpherical.11.2"
+from_fp = "4cafab8c8856"
+to_fp = "459af168abb9"
+fp_rule = 1
+kind = "editorial"
+note = "adds lines naming the Tau Ceti declarations that realise 6.1, 6.2, 11.1, 11.2 and part of 11.7; what must be proved is unchanged"
+
+[[section]]
+key = "PivotalSpherical.11.7"
+from_fp = "9beaec451b2c"
+to_fp = "bf0e959cba30"
+fp_rule = 1
+kind = "editorial"
+note = "adds an In Tau Ceti paragraph naming CategoryTheory.Center.leftDim_induction_obj_f and rightDim_induction_obj_f (the case h = 1 of step 2) and saying the two formulas are not included; the statement is unchanged"
+
+[[section]]
+key = "PivotalSpherical.11.7.5"
+from_fp = "68376fa7c307"
+to_fp = "104e4e0b76e5"
+fp_rule = 1
+kind = "editorial"
+note = "adds an In Tau Ceti paragraph naming CategoryTheory.Center.leftDim_induction_obj_f and rightDim_induction_obj_f (the case h = 1 of step 2) and saying the two formulas are not included; the statement is unchanged"
+
+[[section]]
+key = "PivotalSpherical.6.1"
+from_fp = "742962f12535"
+to_fp = "d23beafadf45"
+fp_rule = 1
+kind = "editorial"
+note = "prose unchanged; the Lean statements leave Suggested.lean for TauCeti's at the pin: doubleDualTrace and squaredNorm with the same bodies, squaredNorm_pivotalIsoApp identical, squaredNorm_congr more general (CommSemiring, surjective); nothing more to prove"
+
+[[section]]
+key = "PivotalSpherical.6.2"
+from_fp = "fec393722650"
+to_fp = "95c50c9cedcc"
+fp_rule = 1
+kind = "editorial"
+note = "prose unchanged; normGlobalDim and normGlobalDim_eq_globalDim leave Suggested.lean for TauCeti's at the pin: the same sum, and the comparison under weaker hypotheses than the fusion ones; nothing more to prove"
+
+[[section]]
+key = "PivotalSpherical.6.7"
+from_fp = "2cbeae512e67"
+to_fp = "55f6fae9c38e"
+fp_rule = 1
+kind = "editorial"
+note = "README text and exists_radfordIso unchanged; doubleDualTrace in it now resolves to TauCeti.doubleDualTrace, whose body is that of the removed local definition, so dropping that signature changes nothing to prove"

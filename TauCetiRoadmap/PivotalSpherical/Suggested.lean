@@ -3,6 +3,7 @@ import TauCeti.CategoryTheory.Monoidal.Pivotal.Trace
 import TauCeti.CategoryTheory.Monoidal.Pivotal.Spherical
 import TauCeti.CategoryTheory.Monoidal.Pivotal.Balanced
 import TauCeti.CategoryTheory.Monoidal.Pivotal.GlobalDim
+import TauCeti.CategoryTheory.Monoidal.Pivotal.SquaredNorm
 import TauCeti.CategoryTheory.Monoidal.Braided.Ribbon
 import TauCeti.CategoryTheory.Monoidal.Center.Abelian
 import TauCeti.CategoryTheory.Monoidal.Center.Induction.Basic
@@ -43,8 +44,11 @@ Not stated here, because the carrier is a construction that does not exist at th
   (PresentationsOfMonoidalCategories §1.2); the pinned `TauCeti.FSymbols.Model P` is a linear
   category without one.
 
-Not restated either, because Tau Ceti has them at the pin: the two adjunctions of the induction
-functor `C ⥤ Center C` (`CategoryTheory.Center.forgetInductionAdjunction` and
+Not restated either, because Tau Ceti has them at the pin: the squared norms and the global
+dimension without a pivotal structure of 6.1 and 6.2, with their comparison with a pivotal
+structure (`TauCeti.squaredNorm`, `TauCeti.normGlobalDim` and the statements on them); the two
+adjunctions of the induction functor `C ⥤ Center C`
+(`CategoryTheory.Center.forgetInductionAdjunction` and
 `CategoryTheory.Center.inductionForgetAdjunction`) and the averaging identity of Layer 11.
 -/
 
@@ -126,34 +130,6 @@ theorem Matrix.IsPrimitive.norm_lt_of_hasEigenvalue {n : Type*} [Fintype n] [Dec
       ∀ μ : ℂ, Module.End.HasEigenvalue (Matrix.toLin' (A.map ((↑) : ℝ → ℂ))) μ →
         μ ≠ (r : ℂ) → ‖μ‖ < r := sorry
 
-/-! ## Layer 6: squared norms, without a pivotal structure -/
-
-section SquaredNorm
-
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RigidCategory C]
-
-/-- The trace of a morphism `X ⟶ Xᘁᘁ`, closed with the evaluation of `Xᘁ`. -/
-noncomputable def doubleDualTrace {X : C} (a : X ⟶ (Xᘁ : C)ᘁ) : 𝟙_ C ⟶ 𝟙_ C :=
-  η_ X (Xᘁ : C) ≫ a ▷ (Xᘁ : C) ≫ ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C)
-
-/-- **The squared norm** of `X` with respect to an isomorphism `a : X ≅ Xᘁᘁ`
-(Etingof–Nikshych–Ostrik, *On fusion categories*, §2.1): `Tr(a) · Tr((a⁻¹)ᘁ)`. -/
-noncomputable def squaredNorm {X : C} (a : X ≅ (Xᘁ : C)ᘁ) : 𝟙_ C ⟶ 𝟙_ C :=
-  doubleDualTrace a.hom ≫ doubleDualTrace (rightAdjointMate a.inv)
-
-/-- **Independence of the isomorphism**, for an object with scalar endomorphisms. -/
-theorem squaredNorm_congr (R : Type w) [CommRing R] [Preadditive C] [Linear R C]
-    [MonoidalPreadditive C] [MonoidalLinear R C] {X : C}
-    (hX : Function.Bijective (algebraMap R (End X))) (a b : X ≅ (Xᘁ : C)ᘁ) :
-    squaredNorm a = squaredNorm b := sorry
-
-/-- **Comparison with a pivotal structure**: the squared norm is `dim_L X ≫ dim_R X`, the
-summand of the pinned `TauCeti.globalDim`. -/
-theorem squaredNorm_pivotalIsoApp [PivotalCategory C] (X : C) :
-    squaredNorm (pivotalIsoApp X) = leftDim X ≫ rightDim X := sorry
-
-end SquaredNorm
-
 /-! ## Layer 6: global dimension, the Radford isomorphism and nonvanishing -/
 
 section Radford
@@ -162,14 +138,6 @@ variable (k : Type w) [Field k] [IsAlgClosed k] (C : Type u) [Category.{v} C]
   [MonoidalCategory C] [RigidCategory C] [Abelian C] [MonoidalPreadditive C] [Linear k C]
   [MonoidalLinear k C] [IsFiniteSemisimpleCategory C] [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
   [Simple (𝟙_ C)] [Fintype (SimpleClasses C)]
-
-/-- **The global dimension without a pivotal structure** (6.2): the sum of the squared norms of
-the simple representatives, for a family of isomorphisms to their double duals. Over a field with
-split simples the value does not depend on the family (`squaredNorm_congr`), and families exist by
-`TauCeti.nonempty_iso_rightDual_rightDual`. -/
-noncomputable def normGlobalDim (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) :
-    𝟙_ C ⟶ 𝟙_ C :=
-  ∑ S : SimpleClasses C, squaredNorm (a S)
 
 include k in
 /-- **The Radford isomorphism** (6.7; EGNO, Theorem 7.19.1 and Corollary 7.19.3): in a fusion
@@ -187,11 +155,6 @@ theorem exists_radfordIso :
 pivotal structure. -/
 theorem normGlobalDim_ne_zero [CharZero k] (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) :
     normGlobalDim C a ≠ 0 := sorry
-
-include k in
-/-- **Comparison with the pivotal global dimension** (6.2). -/
-theorem normGlobalDim_eq_globalDim [PivotalCategory C]
-    (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) : normGlobalDim C a = globalDim C := sorry
 
 end Radford
 
