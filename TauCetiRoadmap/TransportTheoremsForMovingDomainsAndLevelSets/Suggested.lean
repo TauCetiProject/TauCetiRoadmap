@@ -5,10 +5,11 @@ import TauCeti.Analysis.Calculus.FDeriv.Adjugate
 # Transport theorems for moving domains and level sets: suggested statements
 
 The roadmap is `README.md`, and it is definitive. This file gives suggested Lean forms of the
-statements that carry a Lean name there. It is not an exhaustive checklist: the other statements
-of the README are targets as well. The one declaration with a proof is the form of Tau Ceti's
-identity that §1.1 uses. The `#check` lines after a theorem name the Mathlib results that its proof
-route uses; the results of Tau Ceti are named by module in the README.
+statements that carry a Lean name there. It is not an exhaustive checklist: the other statements of
+the README are targets as well. Two declarations have a proof: the form of Tau Ceti's identity that
+§1.1 uses, and `det_jacobian_pos`, which follows from `det_jacobian_eq_mul_exp`. The `#check` lines
+after a theorem name the Mathlib results that its proof route uses; the results of Tau Ceti are
+named by module in the README.
 -/
 
 noncomputable section
@@ -73,14 +74,16 @@ theorem dv_adjugate_mulVec {X a : (ι → ℝ) → ι → ℝ} {z : ι → ℝ} 
 
 #check @Matrix.mul_adjugate
 
-/-- §1.2 -/
+/-- §1.2. The derivative of the determinant for a motion of class `C²`:
+`∂ₜ det DX = div (adj(DX) Ẋ)`. -/
 theorem hasDerivAt_det_jacobian {X : ℝ → (ι → ℝ) → ι → ℝ} {t : ℝ} {z : ι → ℝ}
     (hX : ContDiffAt ℝ 2 (Function.uncurry X) (t, z)) :
     HasDerivAt (fun t ↦ (jacobian (X t) z).det)
       (dv (fun z ↦ (jacobian (X t) z).adjugate *ᵥ deriv (fun s ↦ X s z) t) z) t := by
   sorry
 
-/-- §1.2 -/
+/-- §1.2. The conservation form of a balance law in moving coordinates:
+`∂ₜ(J ρ∘X) = J (∂ₜρ + div Γ)∘X − div (adj(DX) (Γ − ρẊ)∘X)` with `J = det DX`. -/
 theorem hasDerivAt_det_mul_comp {X : ℝ → (ι → ℝ) → ι → ℝ} {t : ℝ} {z : ι → ℝ}
     (hX : ContDiffAt ℝ 2 (Function.uncurry X) (t, z)) {ρ : ℝ → (ι → ℝ) → ℝ}
     {Γ : ℝ → (ι → ℝ) → ι → ℝ} (hρ : DifferentiableAt ℝ (Function.uncurry ρ) (t, X t z))
@@ -92,6 +95,50 @@ theorem hasDerivAt_det_mul_comp {X : ℝ → (ι → ℝ) → ι → ℝ} {t : �
   sorry
 
 /-! ## Layer 2: moving domains -/
+
+section Determinant
+
+variable {X u : ℝ → (ι → ℝ) → ι → ℝ} {S : Set ℝ} {U : Set (ι → ℝ)} {W : Set (ℝ × (ι → ℝ))}
+
+/-- §2.1. The derivative of the determinant along a motion of class `C¹` with the velocity `u`:
+`∂ₜ det DX = det DX · (div u)(t, X)`. -/
+theorem hasDerivAt_det_jacobian_of_velocity (hS : IsOpen S) (hU : IsOpen U) (hW : IsOpen W)
+    (hXW : ∀ t ∈ S, ∀ z ∈ U, (t, X t z) ∈ W)
+    (hX : ContDiffOn ℝ 1 (Function.uncurry X) (S ×ˢ U)) (hu : ContDiffOn ℝ 1 (Function.uncurry u) W)
+    (hXu : ∀ t ∈ S, ∀ z ∈ U, HasDerivAt (fun s ↦ X s z) (u t (X t z)) t) {t : ℝ} (ht : t ∈ S)
+    {z : ι → ℝ} (hz : z ∈ U) :
+    HasDerivAt (fun s ↦ (jacobian (X s) z).det)
+      ((jacobian (X t) z).det * dv (u t) (X t z)) t := by
+  sorry
+
+/-- §2.1. The determinant at the time `t` is the determinant at the time `t₀` times the exponential
+of the integral of `div u` along the orbit. -/
+theorem det_jacobian_eq_mul_exp (hS : IsOpen S) (hU : IsOpen U) (hW : IsOpen W)
+    (hXW : ∀ t ∈ S, ∀ z ∈ U, (t, X t z) ∈ W)
+    (hX : ContDiffOn ℝ 1 (Function.uncurry X) (S ×ˢ U)) (hu : ContDiffOn ℝ 1 (Function.uncurry u) W)
+    (hXu : ∀ t ∈ S, ∀ z ∈ U, HasDerivAt (fun s ↦ X s z) (u t (X t z)) t) {t₀ t : ℝ}
+    (ht : uIcc t₀ t ⊆ S) {z : ι → ℝ} (hz : z ∈ U) :
+    (jacobian (X t) z).det =
+      (jacobian (X t₀) z).det * Real.exp (∫ τ in t₀..t, dv (u τ) (X τ z)) := by
+  sorry
+
+/-- §2.1. If the motion starts from the identity at the time `t₀`, the determinant is positive. -/
+theorem det_jacobian_pos (hS : IsOpen S) (hU : IsOpen U) (hW : IsOpen W)
+    (hXW : ∀ t ∈ S, ∀ z ∈ U, (t, X t z) ∈ W)
+    (hX : ContDiffOn ℝ 1 (Function.uncurry X) (S ×ˢ U)) (hu : ContDiffOn ℝ 1 (Function.uncurry u) W)
+    (hXu : ∀ t ∈ S, ∀ z ∈ U, HasDerivAt (fun s ↦ X s z) (u t (X t z)) t) {t₀ t : ℝ}
+    (ht : uIcc t₀ t ⊆ S) (hX₀ : ∀ z ∈ U, X t₀ z = z) {z : ι → ℝ} (hz : z ∈ U) :
+    0 < (jacobian (X t) z).det := by
+  have h : fderiv ℝ (X t₀) z = ContinuousLinearMap.id ℝ _ := by
+    rw [Filter.EventuallyEq.fderiv_eq (f₁ := X t₀) (f := id)
+      (Filter.eventually_of_mem (hU.mem_nhds hz) hX₀), fderiv_id]
+  have h₁ : jacobian (X t₀) z = 1 := by
+    ext i j
+    simp [jacobian, h, Matrix.one_apply, Pi.single_apply]
+  rw [det_jacobian_eq_mul_exp hS hU hW hXW hX hu hXu ht hz, h₁, Matrix.det_one, one_mul]
+  exact Real.exp_pos _
+
+end Determinant
 
 /-- §2.1. `S` is an open set of times, `U` a neighbourhood of `K` and `W` an open set of space and
 time in which the motion takes place. -/
@@ -161,7 +208,8 @@ theorem hasDerivAt_integral_pullback (hS : IsOpen S) (hW : IsOpen W) (hX : IsMot
 
 end Forms
 
-/-- §3.2 -/
+/-- §3.2. The derivative of the flux of `a` through a moving closed hypersurface is the flux of
+`∂ₜa + (div a) V`. -/
 theorem hasDerivAt_integral_fluxDensity {X V : ℝ → (Fin n → ℝ) → Fin (n + 1) → ℝ} {S : Set ℝ}
     {W : Set (ℝ × (Fin (n + 1) → ℝ))} (hS : IsOpen S) (hW : IsOpen W) (hX : IsMotion X V S)
     (hper : ∀ t ∈ S, IsPeriodic (X t)) (hXW : ∀ t ∈ S, ∀ z, (t, X t z) ∈ W)
@@ -172,7 +220,7 @@ theorem hasDerivAt_integral_fluxDensity {X V : ℝ → (Fin n → ℝ) → Fin (
         (deriv (fun s ↦ a s (X t z)) t + dv (a t) (X t z) • V t z)) t := by
   sorry
 
-/-- §3.2 -/
+/-- §3.2. The derivative of the circulation of `A` along a moving closed curve. -/
 theorem hasDerivAt_circulation {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {γ V : ℝ → ℝ → E} {S : Set ℝ} {W : Set (ℝ × E)} (hS : IsOpen S) (hW : IsOpen W)
     (hγ : IsMotion γ V S) (hper : ∀ t ∈ S, ∀ s, γ t (s + 1) = γ t s)
@@ -186,7 +234,8 @@ theorem hasDerivAt_circulation {E : Type*} [NormedAddCommGroup E] [InnerProductS
 
 #check @intervalIntegral.integral_eq_sub_of_hasDerivAt
 
-/-- §3.3 -/
+/-- §3.3. The field `a` is carried by the flow, `det DX · a(t, X) = DX · a(0, z)`, if and only if
+`∂ₜa + (u · ∇)a = (a · ∇)u − (div u) a` along the flow. -/
 theorem det_smul_eq_jacobian_mulVec {X u a : ℝ → (ι → ℝ) → ι → ℝ} {S : Set ℝ} {U : Set (ι → ℝ)}
     {W : Set (ℝ × (ι → ℝ))} (hS : IsOpen S) (hS' : S.OrdConnected) (h0 : 0 ∈ S) (hU : IsOpen U)
     (hW : IsOpen W) (hXW : ∀ t ∈ S, ∀ z ∈ U, (t, X t z) ∈ W)
@@ -201,7 +250,8 @@ theorem det_smul_eq_jacobian_mulVec {X u a : ℝ → (ι → ℝ) → ι → ℝ
 
 #check @ODE_solution_unique_of_mem_Ioo
 
-/-- §3.3 -/
+/-- §3.3. If `det DY · v' = DY · v` with `det DY ≠ 0`, the flux density of `v'` through `Y ∘ Z` is
+that of `v` through `Z`. For `Y = X(t, ·)` the determinant is positive by `det_jacobian_pos`. -/
 theorem fluxDensity_comp_eq {Y : (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ}
     {Z : (Fin n → ℝ) → Fin (n + 1) → ℝ} {y : Fin n → ℝ} (hY : DifferentiableAt ℝ Y (Z y))
     (hZ : DifferentiableAt ℝ Z y) (hdet : (jacobian Y (Z y)).det ≠ 0) {v v' : Fin (n + 1) → ℝ}
@@ -227,7 +277,8 @@ def levelIntegral (Φ f : E → ℝ) (c : ℝ) : ℝ :=
 /-- The divergence of a vector field on `E`. -/
 def dvE (a : E → E) (x : E) : ℝ := LinearMap.trace ℝ E (fderiv ℝ a x : E →ₗ[ℝ] E)
 
-/-- §4.1 -/
+/-- §4.1. The integral of `f / |∇Φ|` over a regular level set is continuous in the time and the
+level. -/
 theorem continuousAt_levelIntegral [Nontrivial E] {Φ f : ℝ → E → ℝ} {S : Set ℝ} {K : Set E}
     {Ω : Set (ℝ × E)} {α β : ℝ} (hS : IsOpen S) (hK : IsCompact K) (hΩ : IsOpen Ω)
     (hcl : ∃ C, IsClosed C ∧ {p : ℝ × E | p.1 ∈ S ∧ Φ p.1 p.2 ∈ Icc α β} = C ∩ S ×ˢ univ)
@@ -244,21 +295,24 @@ section Fixed
 
 variable {Φ : E → ℝ} {Ω : Set E} {α β c : ℝ}
 
-/-- §4.1 -/
+/-- §4.1. The derivative in `c` of the integral of `f` over `{α < Φ < c}` is `levelIntegral Φ f c`.
+-/
 theorem hasDerivAt_integral_sublevel [Nontrivial E] (hΩ : IsOpen Ω) (hΦ : ContDiffOn ℝ 1 Φ Ω)
     (hK : IsCompact (Φ ⁻¹' Icc α β)) (hKΩ : Φ ⁻¹' Icc α β ⊆ Ω) (hc : c ∈ Ioo α β)
     (hreg : ∀ x, Φ x = c → gradient Φ x ≠ 0) {f : E → ℝ} (hf : ContinuousOn f Ω) :
     HasDerivAt (fun c ↦ ∫ x in Φ ⁻¹' Ioo α c, f x) (levelIntegral Φ f c) c := by
   sorry
 
-/-- §4.2 -/
+/-- §4.2. The derivative in the level of the flux of `a` through the level set is
+`levelIntegral Φ (div a)`. -/
 theorem hasDerivAt_levelIntegral_inner [Nontrivial E] (hΩ : IsOpen Ω) (hΦ : ContDiffOn ℝ 1 Φ Ω)
     (hK : IsCompact (Φ ⁻¹' Icc α β)) (hKΩ : Φ ⁻¹' Icc α β ⊆ Ω) (hc : c ∈ Ioo α β)
     (hreg : ∀ x, Φ x = c → gradient Φ x ≠ 0) {a : E → E} (ha : ContDiffOn ℝ 1 a Ω) :
     HasDerivAt (levelIntegral Φ fun x ↦ ⟪a x, gradient Φ x⟫) (levelIntegral Φ (dvE a) c) c := by
   sorry
 
-/-- §4.2 -/
+/-- §4.2. For a field `b` without divergence that is tangent to the level sets, the integral of
+`b · ∇h / |∇Φ|` over a regular level set is zero. -/
 theorem levelIntegral_inner_gradient_eq_zero [Nontrivial E] (hΩ : IsOpen Ω)
     (hΦ : ContDiffOn ℝ 1 Φ Ω) (hK : IsCompact (Φ ⁻¹' Icc α β)) (hKΩ : Φ ⁻¹' Icc α β ⊆ Ω)
     (hc : c ∈ Ioo α β) (hreg : ∀ x, Φ x = c → gradient Φ x ≠ 0) {b : E → E}
@@ -274,7 +328,7 @@ section Moving
 
 variable {Φ ρ : ℝ → E → ℝ} {Γ : ℝ → E → E} {S : Set ℝ} {K : Set E} {Ω : Set (ℝ × E)}
 
-/-- §4.3 -/
+/-- §4.3. The balance law for the moving sublevel set `{Φ(t, ·) < c}`. -/
 theorem hasDerivAt_integral_moving_sublevel [Nontrivial E] {β : ℝ} (hS : IsOpen S)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hΦ : ContinuousOn (Function.uncurry Φ) (S ×ˢ univ))
     (hKΩ : ∀ t ∈ S, ∀ x, Φ t x ≤ β → x ∈ K ∧ (t, x) ∈ Ω)
@@ -287,7 +341,7 @@ theorem hasDerivAt_integral_moving_sublevel [Nontrivial E] {β : ℝ} (hS : IsOp
           ρ t x * deriv (fun s ↦ Φ s x) t) c) t := by
   sorry
 
-/-- §4.3 -/
+/-- §4.3. The balance law between two moving level sets. -/
 theorem hasDerivAt_integral_moving_shell [Nontrivial E] {α β : ℝ} (hS : IsOpen S)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hΦ : ContinuousOn (Function.uncurry Φ) (S ×ˢ univ))
     (hKΩ : ∀ t ∈ S, ∀ x, Φ t x ∈ Icc α β → x ∈ K ∧ (t, x) ∈ Ω)
@@ -313,7 +367,8 @@ end LevelSets
 def shellJacobian (X : ℝ → (Fin n → ℝ) → Fin (n + 1) → ℝ) (r : ℝ) (z : Fin n → ℝ) : ℝ :=
   fluxDensity (X r) z (deriv (fun s ↦ X s z) r)
 
-/-- §5.1 -/
+/-- §5.1. The derivative of the volume between the surfaces `r₀` and `r` is the integral of the
+Jacobian determinant over the surface `r`. -/
 theorem hasDerivAt_volume_shell {X : ℝ → (Fin n → ℝ) → Fin (n + 1) → ℝ} {I : Set ℝ} (hI : IsOpen I)
     (hI' : I.OrdConnected) (hX : ContDiffOn ℝ 1 (Function.uncurry X) (I ×ˢ univ))
     (hJ : ∀ r ∈ I, ∀ z, 0 ≤ shellJacobian X r z)
@@ -323,7 +378,8 @@ theorem hasDerivAt_volume_shell {X : ℝ → (Fin n → ℝ) → Fin (n + 1) →
       (Ioc r₀ r ×ˢ univ.pi fun _ ↦ Ico 0 1))) (∫ z in cube n, shellJacobian X r z) r := by
   sorry
 
-/-- §5.1 -/
+/-- §5.1. The derivative in `r` of the flux of `a` through the surfaces is the integral of `J div
+a`. -/
 theorem hasDerivAt_flux_shell {X V : ℝ → (Fin n → ℝ) → Fin (n + 1) → ℝ} {I : Set ℝ}
     {W : Set (Fin (n + 1) → ℝ)} (hI : IsOpen I) (hW : IsOpen W) (hX : IsMotion X V I)
     (hper : ∀ r ∈ I, IsPeriodic (X r)) (hXW : ∀ r ∈ I, ∀ z, X r z ∈ W)

@@ -114,39 +114,52 @@ product rule with §1.1 for `Γ` and the first formula for `ρẊ`.
 
 ### 2.1 Reynolds' transport theorem
 
-- **Transport theorem** (`hasDerivAt_integral_image`): let `K` be compact and `U` an open
-  neighbourhood of `K`. Let `X` be of class `C¹` on `S × U` with `Ẋ = u(t, X)`, where `u` is of
-  class `C¹`, and for `t ∈ S` let `X(t, ·)` be injective on `K`. Let `f` be
-  of class `C¹`. Then for `t ∈ S` the derivative of `∫_{X(t, K)} f(t, x) dx` is
-  `∫_{X(t, K)} (∂ₜf + div(fu)) dx`.
+Let `U` be an open set of space, and let `X` be of class `C¹` on `S × U` with `Ẋ = u(t, X)`, where
+`u` is of class `C¹` on an open set that contains the points `(t, X(t, z))`. Put
+`J(t, z) = det DX(t, z)`.
+
+- **Derivative of the determinant** (`hasDerivAt_det_jacobian_of_velocity`): for `t ∈ S` and
+  `z ∈ U`, `∂ₜJ(t, z) = J(t, z) (div u)(t, X(t, z))`.
+- **The determinant along an orbit** (`det_jacobian_eq_mul_exp`): if `S` contains the interval
+  between `t₀` and `t`, then `J(t, z) = J(t₀, z) exp ∫_{t₀}^t (div u)(τ, X(τ, z)) dτ`.
+- **Positive determinant** (`det_jacobian_pos`): if moreover `X(t₀, z) = z` for all `z ∈ U`, then
+  `J(t, z) > 0`.
+- **Transport theorem** (`hasDerivAt_integral_image`): let `K ⊆ U` be compact, and for `t ∈ S` let
+  `X(t, ·)` be injective on `K`. Let `f` be of class `C¹`. Then for `t ∈ S` the derivative of
+  `∫_{X(t, K)} f(t, x) dx` is `∫_{X(t, K)} (∂ₜf + div(fu)) dx`.
 - **Volume** (prose): for `f = 1` the derivative of the volume is the integral of `div u`. So if
   `div u = 0`, the volume of `X(t, K)` is constant on each connected component of `S`. It may differ
   between components.
 
-No condition on the boundary of `K` is needed, and none on the sign of `det DX`, which may vanish.
-The theorem is in Chorin–Marsden, p. 10, and Majda–Bertozzi, Proposition 1.3, p. 5.
+The transport theorem needs no condition on the boundary of `K`, and none on the sign of `J`, which
+may vanish. The derivative of the determinant is in Chorin–Marsden, pp. 8–9. Here `X` is only of
+class `C¹`, so the first target of §1.2 does not apply. The transport theorem is in Chorin–Marsden,
+p. 10, and Majda–Bertozzi, Proposition 1.3, p. 5.
 
-*Proof route.* The change of variables gives `∫_K |J| f(t, X) dz`, with `J = det DX`. The velocity
-`u(t, X(t, z))` is of class `C¹` in `(t, z)`, so `∂ₜDX = Du(t, X) DX` by Tau Ceti's
-`TauCeti.hasDerivAt_fderiv_slice_of_contDiffAt_velocity`, although `X` is only of class `C¹`. So
-`∂ₜJ = J (div u)(t, X)` by Jacobi's formula. This is a linear differential equation in `t` for fixed
-`z`, so near a given time `J` keeps its sign or is zero, and `∂ₜ|J| = |J| (div u)(t, X)`.
-Differentiate under the integral.
+*Proof route.* The velocity `u(t, X(t, z))` is of class `C¹` in `(t, z)`, so `∂ₜDX = Du(t, X) DX` by
+Tau Ceti's `TauCeti.hasDerivAt_fderiv_slice_of_contDiffAt_velocity`, although `X` is only of class
+`C¹`. Jacobi's formula gives the first target. So the product of `J(t, z)` and
+`exp(−∫_{t₀}^t (div u)(τ, X(τ, z)) dτ)` has the derivative zero, which is the second target. The
+third is the case `DX(t₀, z) = 1`. For the transport theorem the change of variables gives
+`∫_K |J| f(t, X) dz`. By the second target `J(·, z)` keeps its sign near a given time or is zero
+there, so `∂ₜ|J| = |J| (div u)(t, X)`. Differentiate under the integral.
 
 *Needs:* Mathlib `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`,
-`hasDerivAt_integral_of_dominated_loc_of_deriv_le`; Tau Ceti
-`Analysis/Calculus/ParametricFDeriv/Velocity`, `Analysis/Calculus/FDeriv/Det/Basic`.
+`hasDerivAt_integral_of_dominated_loc_of_deriv_le`, `intervalIntegral.integral_hasDerivAt_right`;
+Tau Ceti `Analysis/Calculus/ParametricFDeriv/Velocity`, `Analysis/Calculus/FDeriv/Det/Basic`.
 
 **Checks.**
 - `X = tz` for `t > 0`, with the unit ball of volume `cₙ`: `u = x/t`, and both sides are `n cₙ tⁿ⁻¹`
   for `f = 1`. At `t = 0` the map is not injective and `u` is not defined.
-- A rotation of the plane: `div u = 0`, and areas are constant.
-- `X = z³e^t` on `K = [−1, 1]`: `u = x`, the determinant `3z²e^t` is zero at `z = 0`, and the length
-  `2e^t` of `[−e^t, e^t]` is its own derivative. For `X = −ze^t` the determinant is negative, and
-  the result is the same.
+- A rotation of the plane: `div u = 0`, `J = 1`, and areas are constant.
+- `X = e^t z`: `u = x`, `div u = n` and `J = e^{nt}`, which is `exp ∫_0^t n dτ`.
+- `X = z³e^t` on `K = [−1, 1]`: `u = x`, the determinant `3z²e^t` is its own derivative and is zero
+  at `z = 0` for every `t`, and the length `2e^t` of `[−e^t, e^t]` is its own derivative. For
+  `X = −ze^t` the determinant is negative, and the result is the same.
 - `S = (0, 1) ∪ (2, 3)`, `X(t, z) = z` for `t < 1` and `X(t, z) = 2z` for `t > 2`: all hypotheses
   hold with `u = 0`, and the volume of `X(t, K)` is `|K|` on the first interval and `2ⁿ|K|` on the
-  second.
+  second. So the second target needs the interval between `t₀` and `t` in `S`: here `J` is `1` and
+  then `2ⁿ`, and the exponential is `1`.
 - With `∂ₜf` alone the first example would give zero. The term `div(fu)` contains the motion of the
   boundary.
 
@@ -233,26 +246,28 @@ complete: differentiate under the integral, use `∂ₜ∂ₛγ = ∂ₛV`, and 
 
 ### 3.3 Fields transported by a flow
 
-- **Transported fields** (`det_smul_eq_jacobian_mulVec`): let `S` be an interval with `0 ∈ S`, and
-  let `Ẋ = u(t, X)` with `X(0, z) = z`, where `X`, `u` and `a` are of class `C¹`. Then
-  `det DX · a(t, X) = DX · a(0, z)` for all `t` and `z` if and only if
-  `∂ₜa + (u · ∇)a = (a · ∇)u − (div u) a` along the flow.
+- **Transported fields** (`det_smul_eq_jacobian_mulVec`): let `S` be an open interval with `0 ∈ S`,
+  and let `X`, `U` and `u` be as in §2.1, with `X(0, z) = z` for `z ∈ U`. Let `a` be of class `C¹`
+  on an open set that contains the points `(t, X(t, z))`. Then `det DX · a(t, X) = DX · a(0, z)` for
+  all `t ∈ S` and `z ∈ U` if and only if `∂ₜa + (u · ∇)a = (a · ∇)u − (div u) a` at the points
+  `(t, X(t, z))`, `t ∈ S` and `z ∈ U`.
 - **Conservation of flux** (`fluxDensity_comp_eq`): if `det DY · a′ = DY · a` at a point `Z(y)` with
   `det DY ≠ 0`, then the flux density of `a′` through the hypersurface `Y ∘ Z` at `y` is that of `a`
-  through `Z`.
+  through `Z`. For `Y = X(t, ·)`, `a = a(0, ·)`, `a′ = a(t, ·)` and `Z(y) ∈ U`, the first hypothesis
+  of the second target is the first target, and `det DX(t, z) > 0` is the third target of §2.1. So
+  the flux through a hypersurface in `U` that moves with the flow is constant. The equation is
+  `∂ₜa = curl(u × a)` if `n = 3` and `div a = 0`. For incompressible flow the first target is
+  Majda–Bertozzi, Lemma 1.4, pp. 21–22. The present form has no condition on the divergence of `u`
+  or `a`. In magnetohydrodynamics such a field is called frozen into the fluid, and the second
+  target is the conservation of magnetic flux (Freidberg, §3.5, pp. 51–53).
 
-The equation is `∂ₜa = curl(u × a)` if `n = 3` and `div a = 0`. For incompressible flow the first
-target is Majda–Bertozzi, Lemma 1.4, pp. 21–22. The present form has no condition on the divergence
-of `u` or `a`. In magnetohydrodynamics such a field is called frozen into the fluid, and the second
-target is the conservation of magnetic flux (Freidberg, §3.5, pp. 51–53).
+*Proof route.* By §2.1, `∂ₜJ = J div u` and `J > 0`, and `∂ₜDX = Du · DX` as in its proof. Both
+sides of the first formula, as functions of `t`, solve the linear equation `y' = Du(t, X) y` if the
+differential equation holds, and are equal at `t = 0`. Conversely differentiate the formula and
+divide by `J`. The second target is the multiplicativity of the determinant.
 
-*Proof route.* As in §2.1, `∂ₜDX = Du · DX` and `∂ₜJ = J div u`. So `J = exp ∫ div u dt` along each
-orbit, which is not zero. Both sides of the first formula, as functions of `t`, solve the linear
-equation `y' = Du(t, X) y` if the differential equation holds, and are equal at `t = 0`. Conversely
-differentiate the formula and divide by `J`. The second target is the multiplicativity of the
-determinant.
-
-*Needs:* §2.1; Mathlib `ODE_solution_unique_of_mem_Ioo`, `Matrix.det_mul`.
+*Needs:* §2.1; Mathlib `ODE_solution_unique_of_mem_Ioo`, `Matrix.det_mul`; Tau Ceti
+`Analysis/Calculus/ParametricFDeriv/Velocity`.
 
 **Checks.**
 - The linear flow `X = (z₁ + tz₂, z₂)` with `a(0) = (0, 1)`: `a = (t, 1)`, and
@@ -315,8 +330,9 @@ level; the continuity in the first target gives it at the given regular level.
 - **Flux through level sets** (`hasDerivAt_levelIntegral_inner`): if `a` is of class `C¹` on `Ω` and
   `c` is a regular level, the derivative of `c ↦ levelIntegral Φ (a · ∇Φ) c` is
   `levelIntegral Φ (div a) c`.
-- **Tangential fields** (`levelIntegral_inner_gradient_eq_zero`): if `div b = 0` and `b · ∇Φ = 0` on
-  `Ω`, then `levelIntegral Φ (b · ∇h) c = 0` for every `h` of class `C¹`.
+- **Tangential fields** (`levelIntegral_inner_gradient_eq_zero`): if `b` is of class `C¹` on `Ω`
+  with `div b = 0` and `b · ∇Φ = 0` there, and `c` is a regular level, then
+  `levelIntegral Φ (b · ∇h) c = 0` for every `h` of class `C¹` on `Ω`.
 
 With `V' = levelIntegral Φ 1` and `⟨f⟩ = levelIntegral Φ f / V'` the first target is
 `⟨div a⟩ = (1/V') d/dc (V' ⟨a · ∇Φ⟩)` (D'haeseleer et al., (4.9.24)–(4.9.26), p. 90). The second
@@ -480,9 +496,10 @@ following.
   integrals of a continuous function, and about continuity in the level and the time.
 - The coarea formula, the perimeter of regular superlevel sets of `C¹` functions, and the divergence
   theorem on Lipschitz domains are GeometricMeasureTheory §§2.4, 4.3 and 6.2.
-- Liouville's formula and the continuity equation for a density are FlowMatching §§1.2–1.4. Theorem
-  §2.1 is for one integrand and one moving set. Tau Ceti has Liouville's formula for the flow of a
-  Lipschitz field on the whole space (`Dynamics/Flow/Volume`).
+- Liouville's formula and the continuity equation for a density are FlowMatching §§1.2–1.4. Tau Ceti
+  has Liouville's formula for the flow of a Lipschitz field on the whole space
+  (`Dynamics/Flow/Volume`). In §2.1 the motion is given on open sets, need not be a flow, and may
+  have a determinant that vanishes, and the theorem is for one integrand and one moving set.
 - The Lie derivative of forms along flows and Stokes' theorem on manifolds are DifferentialGeometry,
   Layers 3 and 5. The targets here are for parametrized sets in a normed space, for motions that
   need not be flows and fields of class `C¹`.
@@ -517,7 +534,7 @@ following.
   `Matrix.fderiv_det_apply_adjugate` (§§1.2, 2.1).
 - `Analysis/Calculus/ParametricFDeriv/Velocity`: the time derivative of the spatial derivative of a
   family with a velocity of class `C¹`, `TauCeti.hasDerivAt_fderiv_slice_of_contDiffAt_velocity`
-  (§2.1).
+  (§§2.1, 3.3).
 - `Analysis/InnerProductSpace/NormDet/Basic`: the Jacobian of a real function in the coarea formula,
   `ContinuousLinearMap.normDet_adjoint_eq_norm` (§4.1).
 - `MeasureTheory/Function/AreaFormula/Graph`: the area formula for graphs (§4.1).
