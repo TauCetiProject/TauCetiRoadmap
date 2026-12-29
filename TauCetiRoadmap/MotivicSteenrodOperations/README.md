@@ -1742,9 +1742,9 @@ proof of Theorem 15.38 cites Voevodsky for this). Route.
   to the classical `βP^n` on `H^{2n+1}(-, ℤ)`, which is nonzero on the fundamental class of
   `K(ℤ, 2n+1)`: for `n = 1` the classes `ι`, `P^1 ι`, `βP^1 ι`, of degrees `3`, `2ℓ+1`, `2ℓ+2`, are
   the first generators of `H^*(K(ℤ, 3), ℤ/ℓ)`.
-- In weight zero the analogous statement is §0.2: operations
-  `H̃^{2a+1,0}(-, ℤ/ℓ) → H̃^{2aℓ+2,0}(-, ℤ/ℓ)` vanishing on suspensions form a line spanned by
-  `βP^a`.
+- In weight zero the analogous statement is §0.2: operations `φ` from `H̃^{2a+1,0}(-, ℤ/ℓ)` to
+  `H̃^{2aℓ+2,0}(-, ℤ/ℓ)` that vanish on suspensions and satisfy the scaling condition
+  `φ(cx) = c φ(x)` for all `c ∈ ℤ/ℓ` form a line spanned by `βP^a`.
 - `γ` is `((α ⊗ 1 + 1 ⊗ α)^ℓ - α^ℓ ⊗ 1 - 1 ⊗ α^ℓ)/ℓ`; for `ℓ = 2` it is `α ∧ α`, for `ℓ = 3` it is
   `α² ∧ α + α ∧ α²`.
 - `D_2` has dimension `ℓ - 1` and the relevant quotient of `D_3` dimension `ℓ - 2`, which is how

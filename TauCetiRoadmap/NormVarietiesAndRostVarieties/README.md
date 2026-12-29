@@ -419,9 +419,17 @@ NormResidueIsomorphism §0.5.
      so that the strict transform `W′ → X′` is finite and flat, applies the first item to it,
      and lifts smooth `F`-points of `X` to `X′` through a tower of blow-ups in smooth centres
      that dominates `X′`.
-  2. `f_* : A₀(W, K₁) → A₀(X, K₁)` is surjective. Every closed point of `X` is joined by a chain
-     of curves to a closed point of a dense open set over which `f` is finite and flat, so the
-     classes supported there generate, and they lift by (1).
+  2. If `X` is smooth, `f_* : A₀(W, K₁) → A₀(X, K₁)` is surjective. Let `U` be a dense open
+     subset of `X` over which `f` is finite and flat. A closed point `x` of `X` outside `U` lies
+     on an integral curve `C ⊆ X` that is regular at `x` and meets `U`. For `α ∈ k(x)ˣ` choose
+     `π` and `a` in `k(C)ˣ` such that `π` is a uniformizer at `x` and a unit at the other points
+     of the normalization of `C` lying over `C ∖ U`, and `a` is a unit at all these points whose
+     residue at `x` makes the tame symbol of `{π, a}` at `x` equal to `α`. The tame symbol of
+     `{π, a}` at the other points over `C ∖ U` is `1`, since both entries are units there. So
+     the boundary of `{π, a}` is `[x, α]` plus a class supported in `U`, and the classes
+     supported in `U` generate `A₀(X, K₁)`. Such a class `[u, β]` is `f_*[w, β]` for a point `w`
+     over `u` with `k(w) = k(u)`, which exists by (1) with `F = k(u)`. (HW Theorem 7.5(b) states
+     this for all projective `X`; the last Check shows that smoothness cannot be dropped.)
   3. If `W` and `X` are smooth, `f_* : Ā₀(W, K₁) → Ā₀(X, K₁)` is an isomorphism. Injectivity
      uses the pull-back of §1.2: `f^* f_* z = deg(f) z` on classes supported over the open set,
      and the kernel of `f_*` is also killed by a power of `ℓ`.
@@ -444,6 +452,12 @@ ResolutionOfSingularitiesCharacteristicZero §§5.2, 7.5.
   exactly one real point.
 * In (1) "smooth locus" is needed: for the normalization `W → X` of a nodal cubic with
   non-split node over `ℝ`, of degree `1`, the node is a real point with no real preimage.
+* In (2) smoothness of `X` is needed, for the same map `ℙ¹ → X` with `ℓ = 2`. The point of `ℙ¹`
+  over the node `p` has residue field `ℂ`, so the coordinate at `p` of the boundary of every
+  symbol on `X` is a norm from `ℂ`, hence positive, and so is the coordinate at `p` of `f_* z`
+  for every zero-cycle `z` with coefficients on `ℙ¹`. The sign of the coordinate at `p` is
+  therefore a homomorphism `A₀(X, K₁) → {±1}` that is trivial on the image of `f_*` and equal
+  to `−1` on `[p, −1]`.
 
 ### 1.4 The exact sequence of a norm variety
 

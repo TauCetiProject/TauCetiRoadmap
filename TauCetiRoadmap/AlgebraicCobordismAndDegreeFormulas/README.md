@@ -646,8 +646,14 @@ For a smooth projective `X`, `[X] ∈ Ω_{dim X}(k)` is the class of `X → Spec
   smooth projective irreducible varieties of the same dimension with `deg(f)` prime to `ℓ`, then
   `I(X') ⊗ ℤ_{(ℓ)} = I(X) ⊗ ℤ_{(ℓ)}` as ideals of `Ω_*(k) ⊗ ℤ_{(ℓ)}`. The inclusion `⊆` is clear;
   for
-  `⊇`, induct on `dim Z` for a generator `[Z]` of `I(X)`, choosing a component of `Z ×_X X'` of
-  degree prime to `ℓ` over `Z`, resolving it, and applying the general degree formula.
+  `⊇`, induct on `dim Z` for a generator `[Z]` of `I(X)`, choosing a closed subvariety `Z'` of
+  `Z ×_X X'` that is generically finite of degree prime to `ℓ` over `Z`, resolving it, and
+  applying the general degree formula to the resolution over `Z`. Such a `Z'` is the closure of a
+  closed point of degree prime to `ℓ` on the generic fibre of `Z ×_X X' → Z`. That point exists
+  because the generic point of `Z` is a `k(Z)`-point of `X_{k(Z)}`, and its pull-back along the
+  base change of `f` to `k(Z)`, a morphism of smooth projective varieties, is a 0-cycle of degree
+  `deg(f)` supported on that fibre. A component of `Z ×_X X'` with this property need not exist:
+  for the blow-up `X'` of `ℙ²` at a point `p` and `Z = p`, the fibre product is a line.
 
 *Needs:* §§1.1, 2.1, 2.4; ResolutionOfSingularitiesCharacteristicZero §7.5.
 

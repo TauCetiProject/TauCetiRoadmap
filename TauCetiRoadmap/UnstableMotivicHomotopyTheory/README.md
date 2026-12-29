@@ -130,7 +130,8 @@ Targets.
    pullback* if it is one objectwise. For a projectively fibrant `F` and a pushout square
    `A → B`, `A → A′`, `B → B′`, `A′ → B′` in which `A → B` is a projective cofibration between
    projectively cofibrant objects, the square of mapping spaces `Map(−, F)` is a homotopy pullback
-   of Kan complexes.
+   of simplicial sets: it is a pullback and `Map(B, F) → Map(A, F)` is a Kan fibration. Its
+   corners are Kan complexes when `A′` is also projectively cofibrant.
 
 *Needs:* ModelCategories §6.1, ModelCategories §6.2, ModelCategories §3.2, ModelCategories §3.3,
 ModelCategories §4.1; GeneralizedCohomology §2.1, GeneralizedCohomology §2.12; Mathlib
