@@ -117,14 +117,24 @@ end Fp
 """
 
 
+def markers(text: str) -> list[str]:
+    """The format each target-list marker of `text` names, found by the worker's rule: anywhere in the text, with
+    any white space inside."""
+    return re.findall(r"<!--\s*tauceti-targets:v([^\s>]+)\s*-->", text)
+
+
 def worker_read(text: str, version: int = 1) -> tuple[dict[str, tuple[str, list[str], list[str]]], list[str]]:
-    """A target list of format `version` read by the worker's rules: slug -> (area, needs, other clauses) of the items it loads, and
-    what makes it refuse the file. Areas are `## <name>` headings with a name of `[A-Za-z0-9_-]`; the items under
-    any other heading are not loaded. An item is `- [ ] `slug` — text (clause; ...)`, the clauses being the last
-    parenthesis of the line, with exactly one `needs:` clause, `none` or slugs of the file."""
+    """A target list read by the rules of a worker for format `version`: slug -> (area, needs, other clauses) of the
+    items it loads, and what makes it refuse the file. The worker looks for its marker anywhere in the text
+    (`markers`); one for format 1 looks for no other, and one for format 2 refuses markers of two formats. Areas
+    are `## <name>` headings with a name of `[A-Za-z0-9_-]`; the items under any other heading are not loaded. An
+    item is `- [ ] `slug` — text (clause; ...)`, the clauses being the last parenthesis of the line, with exactly
+    one `needs:` clause, `none` or slugs of the file."""
     problems, items, area, started = [], {}, None, False
-    if f"<!-- tauceti-targets:v{version} -->" not in text.splitlines():
+    if str(version) not in markers(text):
         problems.append("no target-list marker")
+    elif version > 1 and len(set(markers(text))) > 1:
+        problems.append("markers of several formats")
     for n, line in enumerate(text.splitlines(), 1):
         heading = re.match(r"^##\s+(.*?)\s*$", line)
         if heading:
@@ -1494,6 +1504,116 @@ public theorem same (n : Nat) : n = n := rfl
                                                       "recorded for it is dropped"), 1, output)
                 self.assertEqual(list(self.items(items_path.read_text(encoding="utf-8"))), ["Alpha.1.1"])
                 self.assertEqual(run("--fix"), (0, ""))
+
+    def test_a_mark_recorded_before_archival_is_named(self) -> None:
+        # Alpha is archived in the regeneration that also changes the format: its items become `[x]` by archival, and
+        # the marks a list had saved for them are named all the same; once the generator wrote the `[x]`, it is not
+        root = self.tree("archived-mark", {"Alpha": SUPPLIERS["Alpha"]}, goals={"G": goal(("Alpha", None))})
+        run = self.command(root)
+        self.assertEqual(run("--fix")[0], 0)
+        items_path = root / "goals" / "G-items.md"
+        text = items_path.read_text(encoding="utf-8")
+        for was, now in (("[ ] `Alpha.1.1`", "[~] `Alpha.1.1`"), ("[ ] `Alpha.1.2`", "[x] `Alpha.1.2`")):
+            self.assertIn(was, text)
+            text = text.replace(was, now)
+        items_path.write_text(text, encoding="utf-8")
+        self.assertEqual(run()[0], 0)
+        (root / "Completed").mkdir()
+        shutil.move(root / "TauCetiRoadmap" / "Alpha", root / "Completed" / "Alpha")
+        script = root / ".github" / "scripts" / "gen_goals.py"
+        script.write_text(script.read_text(encoding="utf-8").replace("\nLIST_FORMAT = 1\n", "\nLIST_FORMAT = 2\n"),
+                          encoding="utf-8")
+        for args, status in (((), 1), (("--fix",), 0)):
+            code, output = run(*args)
+            self.assertEqual(code, status, output)
+            for dropped in ("Alpha.1.1 [~]", "Alpha.1.2 [x]"):
+                self.assertEqual(output.count(f"goals/G-items.md: {dropped} is saved state, which list format 2 does not "
+                                              "have; it is dropped"), 1, output)
+            self.assertNotIn("Alpha.9.1", output)                    # nothing was recorded for it
+        self.assertEqual({(i["mark"], i["clauses"].get("archived")) for i in
+                          self.items(items_path.read_text(encoding="utf-8")).values()}, {("x", "Completed/Alpha")})
+        self.assertEqual(run(), (0, "Goals in sync: G (3 items).\n"))
+        self.assertEqual(run("--fix"), (0, ""))
+
+    def test_the_marker_line_is_the_only_marker_a_worker_finds(self) -> None:
+        # a worker looks for a marker anywhere in the file: one that a goal's description or a recorded clause
+        # holds, whatever its spacing or its line breaks, is written without its delimiters (a title loses it whole)
+        v1, v2 = "<!-- tauceti-targets:v1 -->", "<!--tauceti-targets:v2-->"
+        nested = "<!-- <!-- tauceti-targets:v1 --> -->"
+        about = f"This goal used to carry {v1}, then {v2}, <!--\\n  tauceti-targets:v1\\n--> or {nested}."
+        title = f"### 1.1 First {v1}\n"
+        alpha = SUPPLIERS["Alpha"].replace("### 1.1 First\n", title)
+        for fmt in gg.LIST_MARKERS:
+            with self.subTest(list_format=fmt):
+                other = 3 - fmt
+                work = goal(("Alpha", None), description=about, assignable=True)
+                root = self.tree(f"markers{fmt}", {"Alpha": alpha}, goals={
+                    "Work": work, "Read": goal(("Alpha", ["1.2"]), description=about)})
+                (root / "umbrellas").mkdir()
+                (root / "umbrellas" / "U.toml").write_text(f'description = "About {v2}."\nroot = "Alpha"\n',
+                                                           encoding="utf-8")
+                run = self.command(root)
+                scripts = root / ".github" / "scripts"
+                script = scripts / "gen_goals.py"
+                script.write_text(script.read_text(encoding="utf-8").replace(
+                    "\nLIST_FORMAT = 1\n", f"\nLIST_FORMAT = {fmt}\n"), encoding="utf-8")
+
+                def umbrella(*args: str) -> int:
+                    return subprocess.run([sys.executable, "-B", str(scripts / "gen_umbrella.py"), *args],
+                                          capture_output=True).returncode
+                work_items, read_items = (root / "goals" / f"{g}-items.md" for g in ("Work", "Read"))
+                targets = root / "umbrellas" / "U-targets.md"
+                self.assertEqual(umbrella("--fix"), 0)
+                note = targets.read_text(encoding="utf-8")
+                self.assertEqual(note.count("§1.2 Base (fp: "), 1)
+                targets.write_text(note.replace("§1.2 Base (fp: ", f"§1.2 Base (note: was {v1}; fp: "), encoding="utf-8")
+                # what publish_lists.sh runs: the lists agree on the clause, and a second run changes nothing
+                self.assertEqual((umbrella("--fix"), run("--fix")[0], umbrella(), run()[0]), (0, 0, 0, 0))
+                text = work_items.read_text(encoding="utf-8")
+                self.assertEqual(text.splitlines()[1:3], [gg.LIST_MARKERS[fmt], "<!-- fingerprint-rule: 1 -->"])
+                self.assertEqual(markers(text), [str(fmt)])
+                loaded, problems = worker_read(text, fmt)
+                self.assertEqual((sorted(loaded), problems), (["Alpha.1.1", "Alpha.1.2", "Alpha.9.1"], []))
+                self.assertEqual(worker_read(text, other)[1], ["no target-list marker"])
+                self.assertIn("Goal: This goal used to carry tauceti-targets:v1, then tauceti-targets:v2, "
+                              "tauceti-targets:v1 or tauceti-targets:v1.", " ".join(text.split()))
+                self.assertIn("`Alpha.1.1` — §1.1 First (fp: ", text)
+                self.assertIn("(note: was tauceti-targets:v1; fp: ", text)
+                self.assertEqual(markers(read_items.read_text(encoding="utf-8")), [])
+                self.assertEqual(markers(targets.read_text(encoding="utf-8")), ["1"])
+                self.assertIn("(note: was tauceti-targets:v1; fp: ", targets.read_text(encoding="utf-8"))
+
+                # a goal that is refused is written with no marker
+                readme = root / "TauCetiRoadmap" / "Alpha" / "README.md"
+                readme.write_text(alpha.replace(title, title + "\n*Needs:* 1.2.\n"), encoding="utf-8")
+                code, output = run("--fix")
+                self.assertEqual(code, gg.PROBLEMS_ONLY, output)
+                self.assertIn("refused while the goal has a cycle nothing sets aside", output)
+                self.assertEqual(markers(work_items.read_text(encoding="utf-8")), [])
+                readme.write_text(alpha, encoding="utf-8")
+                self.assertEqual(run("--fix")[0], 0)
+                self.assertEqual(markers(work_items.read_text(encoding="utf-8")), [str(fmt)])
+
+                # a goal that no longer resolves loses every marker its list has, one in the text of a list that
+                # another generator or a hand wrote included
+                written = work_items.read_text(encoding="utf-8")
+                (root / "goals" / "Work.toml").write_text(work.replace('"Alpha"', '"Omega"'), encoding="utf-8")
+                for held in (v1, v2, "<!--\ntauceti-targets:v1 -->", nested):
+                    for line in (gg.LIST_MARKERS[fmt] + "\n", ""):
+                        work_items.write_text(written.replace(gg.LIST_MARKERS[fmt] + "\n", line).replace(
+                            "This goal used to carry tauceti-targets:v1,", f"This goal used to carry {held},"),
+                            encoding="utf-8")
+                        code, output = run("--fix")
+                        self.assertEqual(code, gg.PROBLEMS_ONLY, output)
+                        self.assertIn("goals/Work-items.md loses its target-list marker", output)
+                        text = work_items.read_text(encoding="utf-8")
+                        self.assertEqual(markers(text), [])
+                        self.assertEqual([worker_read(text, v)[1] for v in (1, 2)], [["no target-list marker"]] * 2)
+                        self.assertIn("This goal used to carry tauceti-targets:v", text)
+                        self.assertEqual(list(self.items(text)), list(self.items(written)))
+                        code, output = run("--fix")
+                        self.assertEqual((code, "wrote" in output, "loses its" in output),
+                                         (gg.PROBLEMS_ONLY, False, False), output)
 
     def test_an_umbrella_s_saved_state_is_not_shown_in_format_2(self) -> None:
         # the umbrella's list keeps format 1 and what it saves, which the goal's list does not take

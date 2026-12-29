@@ -137,16 +137,17 @@ an umbrella's included, starts a slug with the roadmap's id, which archival keep
 `LIST_FORMAT` in `.github/scripts/gen_goals.py` is the format of every items file, and is 1. Set to 2, the
 generator writes the same lists with no completion saved in them:
 
-- a work list's marker line is `<!-- tauceti-targets:v2 -->` in place of the `v1` line, so a worker that
-  reads only format 1 refuses the file instead of missing what an assessment has reopened;
+- a work list's marker line is `<!-- tauceti-targets:v2 -->` in place of the `v1` line, and the only marker
+  in the file, so a worker that reads only format 1 refuses the file instead of missing what an assessment
+  has reopened;
 - an item is `[ ]`; it is `[~]` only with a `held:` clause and `[x]` only with an `archived:` clause;
 - there is no `partial:` clause. Any other clause the generator does not write is still kept by slug.
 
 The `fingerprint-rule` line and each item's `fp:` are there as in format 1, and are what a section's state
 is computed from: the evidence recorded for that fingerprint, by the one calculation every reader shares
 (`tauceti_tools/section_state.py`). An `[x]`, `[~]` or `partial:` that a file of format 1 had saved is
-dropped, and the check and `--fix` name each one. The umbrellas' target lists, which `gen_umbrella.py`
-writes, keep format 1 and what is saved in them.
+dropped, and the check and `--fix` name each one, that of an item archived since it was saved included.
+The umbrellas' target lists, which `gen_umbrella.py` writes, keep format 1 and what is saved in them.
 
 `LIST_FORMAT` becomes 2, in a pull request of its own that regenerates the files, only when all of these
 hold:
@@ -457,3 +458,7 @@ A goal whose root no longer resolves fails the check, and its items file loses t
 Because the files on `main` are regenerated even when the check reports a problem, a list never
 carries the marker while one of these holds. Set `assignable` only on a goal whose check passes; the
 list is then something anyone running workers can point them at.
+
+A worker looks for the marker anywhere in the file, so the marker line is the only one a list has: a
+comment of that form in the goal's `description` or in a clause of an item is written without its
+`<!--` and `-->`, and a list that loses its marker keeps none in its text.

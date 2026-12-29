@@ -35,8 +35,10 @@ citation).
 The file carries no target-list marker, so the worker refuses it as a target list: it is published
 to be read and checked, not to be worked from. A goal file that sets `assignable = true` makes it a
 work list: the file then carries the `<!-- tauceti-targets:v1 -->` marker (that of `LIST_FORMAT`), and
-`tauceti work --goal NAME` takes items from it. The check refuses that, and writes the file without
-the marker, while the goal has a cycle nothing sets aside, an edge of `cycle-exceptions.toml` it
+`tauceti work --goal NAME` takes items from it. That line is the only marker in the file: a worker
+looks for one anywhere in the text, so a comment of that form in the description or a clause is written
+without its delimiters (`gen_umbrella.list_text`). The check refuses `assignable = true`, and writes the
+file without the marker, while the goal has a cycle nothing sets aside, an edge of `cycle-exceptions.toml` it
 does not state, a worker key that names two sections across the lists or a section the lists key
 differently, conflicting recorded state, or an exclusion the reader does not read; a goal that no
 longer resolves, or whose items file cannot be written (an item whose clauses would not read back),
@@ -869,6 +871,9 @@ class GoalFile:
                 exclude.append((rm, e["layer"]))
             self.items_path = path.with_name(self.stem + ITEMS_SUFFIX)
             self.recorded = read_state(self.items_path)
+            # the items whose `[x]` this generator wrote for an archived roadmap
+            self.archival = {slug for slug, (mark, kept) in gu.read_state(self.items_path).items()
+                             if mark == "x" and "archived" in map(clause_key, kept)}
             state = {slug: shown_state(saved) for slug, saved in self.recorded.items()}
             self.closure = Closure(tree, roots, exclude, path, state, exceptions)
             live = set(self.closure.slug.values())
@@ -889,15 +894,17 @@ class GoalFile:
 
 
 def unsaved(g: GoalFile) -> list[str]:
-    """What the goal's items file records of an item that `LIST_FORMAT` does not show, one line per item: an
-    archived item's `[x]` is the generator's own."""
+    """What the goal's items file records of an item that `LIST_FORMAT` does not show, one line per item. The
+    `[x]` the generator wrote for an archived item is no such record; a mark recorded before the item was
+    archived is one, though the item is now `[x]`."""
     out = []
     for u in g.closure.units:
         slug = g.closure.slug[u]
         mark, kept = saved = g.recorded.get(slug, (" ", []))
         shown_mark, shown = shown_state(saved)
         clauses = [c for c in kept if c not in shown]
-        if mark != shown_mark and not u.roadmap.completed or clauses:
+        own = u.roadmap.completed and slug in g.archival
+        if mark != shown_mark and not own or clauses:
             out.append(f"{GOAL_DIR}/{g.items_path.name}: {slug} [{mark}]"
                        + (f" ({'; '.join(clauses)})" if clauses else "")
                        + f" is saved state, which list format {LIST_FORMAT} does not have; it is dropped")
@@ -915,7 +922,7 @@ def items_text(closure: Closure, name: str, config: dict, assignable: bool = Fal
         roots.append(f"{ident} ({'all of it' if sections is None else ', '.join(sections)})"
                      + (f", archived in {rm.rel}" if rm.completed else ""))
     paragraphs = [
-        f"Goal: {config['description']}",
+        f"Goal: {gu.unmarked(config['description'])}",
         f"Roots: {'; '.join(roots)}."
         + (" Outside the goal unless it needs them: " + "; ".join(
             f"{tree.id_of[rm]} Layer {i}" for rm in sorted(closure.excluded_spans, key=lambda r: r.rel)
@@ -955,7 +962,7 @@ def items_text(closure: Closure, name: str, config: dict, assignable: bool = Fal
         f"aside to order the work; the item it names stays in the goal. `{GOAL_DIR}/{DIAGNOSTICS}` lists "
         "what the reader could not settle.",
     ]
-    out = [f"# {name}: items"] + ([LIST_MARKERS[LIST_FORMAT]] if assignable else []) + [FP_RULE_LINE]
+    out = [f"# {name}: items", FP_RULE_LINE]
     for p in paragraphs:
         out += [""] + textwrap.wrap(p, gu.WRAP, break_long_words=False, break_on_hyphens=False)
     by_area: dict[str, list[Unit]] = collections.defaultdict(list)
@@ -969,7 +976,7 @@ def items_text(closure: Closure, name: str, config: dict, assignable: bool = Fal
         out += ["", f"## {area}"]
         out += [closure.item(u) for u in by_area[area]]
         out += dropped[area]
-    return "\n".join(out) + "\n"
+    return gu.list_text(out, LIST_MARKERS[LIST_FORMAT] if assignable else None)
 
 
 def located(tree: GoalTree, where: str) -> str:
@@ -1333,16 +1340,16 @@ def shared_state(lists: list[tuple[str, gu.Goal, object]], concerns: dict[str, l
 
 def withdraw_marker(path: pathlib.Path, why: str, problems: list[str],
                     withdrawn: list[tuple[pathlib.Path, str]]) -> None:
-    """The items file of the goal file `path`, if it carries the target-list marker, less the marker, in
-    `withdrawn`, and the refusal, `why` the goal is refused, in `problems`."""
+    """The items file of the goal file `path`, if a worker finds a target-list marker in it, less its marker
+    line and any other (`gen_umbrella.unmarked`), in `withdrawn`, and the refusal, `why` the goal is refused, in
+    `problems`."""
     items = path.with_name(path.stem + ITEMS_SUFFIX)
     old = items.read_text(encoding="utf-8") if items.is_file() else ""
-    markers = set(LIST_MARKERS.values())
-    if markers & set(old.splitlines()):
+    if gu.READ_MARKER.search(old):
         problems.append(f"{GOAL_DIR}/{path.name}: `assignable = true` is refused while {why}; "
                         f"{GOAL_DIR}/{items.name} loses its target-list marker")
-        withdrawn.append((items, "".join(line for line in old.splitlines(keepends=True)
-                                         if line.rstrip("\n") not in markers)))
+        withdrawn.append((items, gu.unmarked("".join(line for line in old.splitlines(keepends=True)
+                                                     if not gu.READ_MARKER.fullmatch(line.strip())))))
 
 
 def assess(root: pathlib.Path, tree: GoalTree, exceptions: frozenset, extra: pathlib.Path | None = None):
