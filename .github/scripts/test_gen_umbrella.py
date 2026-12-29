@@ -1125,10 +1125,11 @@ class GenUmbrellaTest(unittest.TestCase):
         code, output = self.run_script("--fix")
         assert code == 0, output
 
-    def items(self) -> dict[str, dict]:
-        """slug -> {area, desc, serves, needs} of the generated target list."""
+    def items(self, root: pathlib.Path | None = None) -> dict[str, dict]:
+        """slug -> {area, desc, serves, needs} of the generated target list of `root` (this test's tree
+        when none is given)."""
         out, area = {}, None
-        text = (self.root / "umbrellas" / "GRH-targets.md").read_text(encoding="utf-8")
+        text = ((root or self.root) / "umbrellas" / "GRH-targets.md").read_text(encoding="utf-8")
         for line in text.splitlines():
             if line.startswith("## "):
                 area = line[3:]
@@ -1294,11 +1295,9 @@ class GenUmbrellaTest(unittest.TestCase):
         return root
 
     def items_of(self, root: pathlib.Path) -> dict[str, dict]:
-        self.root, saved = root, self.root
-        try:
-            return self.items()
-        finally:
-            self.root = saved
+        """`items` of another tree. It reads `root` itself and leaves `self.root` alone: `run_pairs` calls
+        it from several threads, and a swap of the shared attribute let one call read another call's tree."""
+        return self.items(root)
 
     def test_needs_are_written_in_full(self) -> None:
         reduced = self.root / "reduced"
