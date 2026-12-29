@@ -6950,28 +6950,45 @@ the finite image of `μ̂_G`, so it is trivial on an open subgroup of `W` and `^
 topological group. This is Tau Ceti's `TauCeti.Langlands.LGroup` with
 `TauCeti.Langlands.LGroup.isTopologicalGroup`.
 
-An *L-homomorphism* `ρ : ^LH(E) → ^LG(E)` over `W` is a continuous group homomorphism with
-`pr ∘ ρ = pr`, whose restriction to `Ĥ(E)` is the map on `E`-points of a homomorphism of
-`E`-group schemes `Ĥ_E → Ĝ_E`. That restriction lands in `Ĝ(E)`, the kernel of `pr`. Write `f` for
-it and `ρ(h, w) = (f(h) a(w), w)`. Then `a : W → Ĝ(E)` is a continuous 1-cocycle,
-`a(ww') = a(w) μ̂_G(w)(a(w'))`, and `a(w) μ̂_G(w)(f(h)) a(w)⁻¹ = f(μ̂_H(w)(h))`. Conversely, every
-such pair `(f, a)` with `f` algebraic and `a` continuous defines an L-homomorphism. Two
-L-homomorphisms are *equivalent* if they differ by conjugation by an element of `Ĝ(E)`. An
-L-homomorphism is *admissible* if `ρ(1, w)` is semisimple for every `w ∈ W`, in the sense of Tau
-Ceti's `TauCeti.Langlands.LGroup.IsSemisimple`.
+An *L-homomorphism* `^LH(E) → ^LG(E)` over `W` is a pair `(f, a)` with the following
+components.
+
+- `f : Ĥ_E → Ĝ_E` is a homomorphism of `E`-group schemes.
+- `a : W → Ĝ(E)` is a continuous 1-cocycle, `a(ww') = a(w) μ̂_G(w)(a(w'))`.
+
+They must satisfy `Int(a(w)) ∘ μ̂_G(w) ∘ f = f ∘ μ̂_H(w)` as morphisms of `E`-group schemes, for
+every `w ∈ W`. The *point homomorphism* of `(f, a)` is `ρ(h, w) = (f(h) a(w), w)`. It is a
+continuous group homomorphism `^LH(E) → ^LG(E)` with `pr ∘ ρ = pr`, and the L-homomorphism is
+written ρ when no confusion arises. Two L-homomorphisms are *equivalent* if they differ by
+conjugation by some `g ∈ Ĝ(E)`, which replaces `(f, a)` by
+`(Int(g) ∘ f, w ↦ g a(w) μ̂_G(w)(g)⁻¹)`. When `E` has characteristic zero, an L-homomorphism is
+*admissible* if `ρ(1, w)` is semisimple for every `w ∈ W`, in the sense of Tau Ceti's
+`TauCeti.Langlands.LGroup.IsSemisimple`. No admissibility condition is defined in positive
+characteristic. There, `(1, w)` is semisimple only when the order of the automorphism by which `w`
+acts is nonzero in `E` (`TauCeti.Langlands.LGroup.isSemisimple_inr_iff`), so even the identity can
+fail the condition.
 
 Let `ι : W' → W` be a continuous homomorphism, with `W'` mapping to `Γ_K` through `W`. The
-*pull-back* `ι^*ρ` is the L-homomorphism `(h, w') ↦ (f(h) a(ι w'), w')` over `W'`. The pull-back
-along `W_K → Γ_K` of an L-homomorphism of Galois forms is its *inflation* to the Weil form, and the
+*pull-back* `ι^*(f, a) = (f, a ∘ ι)` is an L-homomorphism over `W'`. The pull-back along
+`W_K → Γ_K` of an L-homomorphism of Galois forms is its *inflation* to the Weil form, and the
 pull-back along a local Weil map is its *restriction* to that place. For a continuous field
-homomorphism `E → E'`, the *base change* of `ρ = (f, a)` is `(f_{E'}, mapCoeff ∘ a)` over `E'`.
+homomorphism `E → E'`, the *base change* of `(f, a)` is `(f_{E'}, mapCoeff ∘ a)` over `E'`.
 ([Borel], §15.1, p. 54, for `E = ℂ` and `W = Γ_K`; [Arthur 2003], §4, p. 44.)
 
 Prove the following.
 
-- The identity of `^LG(E)` is an admissible L-homomorphism. Composites and `Ĝ(E)`-conjugates of
-  L-homomorphisms are L-homomorphisms, and the same holds for admissible ones. Pull-back and base
-  change preserve both properties and are compatible with composition and with conjugation.
+- The identity `(id, 1)` is an L-homomorphism. The composite `(f', a') ∘ (f, a)` is
+  `(f' ∘ f, w ↦ f'(a(w)) a'(w))`, whose point homomorphism is the composite of the point
+  homomorphisms. Composites and `Ĝ(E)`-conjugates of L-homomorphisms are L-homomorphisms, and pull-back
+  and base change are compatible with composition and conjugation. When `E` has characteristic
+  zero, the identity is admissible, and composites, conjugates, pull-backs and base changes to
+  fields of characteristic zero preserve admissibility.
+- If `E` is infinite, `(f, a)` is determined by its point homomorphism. Every continuous
+  homomorphism `^LH(E) → ^LG(E)` with `pr ∘ ρ = pr`, whose restriction to `Ĥ(E)` is the map on
+  `E`-points of a homomorphism `Ĥ_E → Ĝ_E`, is the point homomorphism of a unique L-homomorphism.
+  Proof route: `Ĥ(E)` is Zariski dense in `Ĥ_E`, because the big cell of the split group is an
+  open subscheme isomorphic to a product of copies of `G_a` and `G_m`. Hence the compatibility
+  identity on `E`-points holds as an identity of morphisms.
 - If `E` has characteristic zero, an admissible L-homomorphism maps semisimple elements of
   `^LH(E)` to semisimple elements of `^LG(E)`. It therefore maps semisimple `Ĥ(E)`-conjugacy
   classes to semisimple `Ĝ(E)`-conjugacy classes. Proof route: for a semisimple `x = (h, w)`,
@@ -6991,8 +7008,9 @@ Prove the following.
 
 *Needs:* *l-group*; *galois-action-on-dual-group*; RG2.0 *affine-point-topology*;
 RG2.0 *affine-point-topology-functoriality*; RG2.0 *points-topological-group*; ReductiveGroups §4.1
-(Jordan decomposition); Tau Ceti `TauCeti.Langlands.LGroup`,
-`TauCeti.Langlands.LGroup.isTopologicalGroup`, `TauCeti.Langlands.LGroup.IsSemisimple`,
+(Jordan decomposition); ReductiveGroups §9B.1 (the integral big cell); Tau Ceti
+`TauCeti.Langlands.LGroup`, `TauCeti.Langlands.LGroup.isTopologicalGroup`,
+`TauCeti.Langlands.LGroup.IsSemisimple`, `TauCeti.Langlands.LGroup.isSemisimple_inr_iff`,
 `TauCeti.Langlands.LGroup.IsSemisimple.mul_of_commute`,
 `TauCeti.Langlands.LGroup.isSemisimple_pow_iff`,
 `TauCeti.Langlands.LGroup.isSemisimple_of_finite_image_left`; Mathlib
@@ -7001,24 +7019,36 @@ RG2.0 *affine-point-topology-functoriality*; RG2.0 *points-topological-group*; R
 
 **Checks.**
 
-- `lHom_GL1_characters`: take `H` trivial and `G = GL₁`. The L-homomorphisms over `W` are
-  `w ↦ (χ(w), w)` for the continuous characters `χ : W → Eˣ`, and all are admissible. Only `χ = 1`
-  comes from *l-group* functoriality (`TauCeti.Langlands.LGroup.map`), so the cocycle `a` is not
-  redundant. In the Galois form with `E = ℂ` these characters have finite order. With
-  `E = ℚ̄_ℓ` they need not: the `ℓ`-adic cyclotomic character is one.
-- `lHom_unipotent_not_admissible` (non-example): take `H` trivial, `G = GL₂` and a nonzero
-  continuous homomorphism `ν : W → E` to the additive group. Then
-  `w ↦ (!![1, ν(w); 0, 1], w)` is an L-homomorphism that is not admissible. For `E = ℂ` and a
-  Weil group, `ν = log‖·‖` is an example; for `E = ℂ` and `W = Γ_K` there is none, since `Γ_K` is
-  profinite. For `K = ℚ`, `W = Γ_ℚ` and `E = ℚ̄_ℓ`, `ν = log_ℓ ∘ χ_cyc` is an example, with `χ_cyc`
-  the `ℓ`-adic cyclotomic character and `log_ℓ` the `ℓ`-adic logarithm. So with `ℓ`-adic coefficients
-  a Galois-form L-homomorphism need not be admissible.
+- `lHom_GL1_characters`: take `H` trivial and `G = GL₁`. The L-homomorphisms over `W` are the
+  pairs `(1, χ)` for the continuous characters `χ : W → Eˣ`, with point homomorphisms
+  `w ↦ (χ(w), w)`. When `E` has characteristic zero, all are admissible. Only `χ = 1` comes from
+  *l-group* functoriality (`TauCeti.Langlands.LGroup.map`), so the cocycle `a` is not redundant.
+  In the Galois form with `E = ℂ` these characters have finite order. With `E = ℚ̄_ℓ` they need
+  not: the `ℓ`-adic cyclotomic character is one.
+- `lHom_unipotent_not_admissible` (non-example): let `E` have characteristic zero, take `H`
+  trivial, `G = GL₂`, and a nonzero continuous homomorphism `ν : W → E` to the additive group. Then
+  `w ↦ (!![1, ν(w); 0, 1], w)` is the point homomorphism of an L-homomorphism that is not
+  admissible. For `E = ℂ` and a Weil group, `ν = log‖·‖` is an example; for `E = ℂ` and
+  `W = Γ_K` there is none, since `Γ_K` is profinite. For `K = ℚ`, `W = Γ_ℚ` and `E = ℚ̄_ℓ`,
+  `ν = log_ℓ ∘ χ_cyc` is an example, with `χ_cyc` the `ℓ`-adic cyclotomic character and `log_ℓ`
+  the `ℓ`-adic logarithm. So with `ℓ`-adic coefficients a Galois-form L-homomorphism need not be
+  admissible.
+- `lHom_semisimple_char_two` (non-example): take `K = ℝ`, `G` the norm-one torus of `ℂ/ℝ`,
+  `W = Γ_ℝ` and `E = 𝔽̄₂` with the discrete topology. The nontrivial element c of `W` acts on
+  `Ĝ = G_m` by inversion, an automorphism of order two. So `(1, c)` is not semisimple in
+  `TauCeti.Langlands.LGroup.IsSemisimple`'s sense, and the identity would fail admissibility; this
+  is why admissibility is defined only in characteristic zero.
+- `lHom_frobenius_not_determined` (non-example): take `E = 𝔽_q`, trivial `W` and
+  `H = G = GL₁`. The pairs `(id, 1)` and `(t ↦ t^q, 1)` have the same point homomorphism, since
+  `t^q = t` on `𝔽_qˣ`, but their base changes to `𝔽_{q²}` differ. So over a finite field `f` is
+  not determined by the point homomorphism, and it must be part of the data.
 - `lHom_conj_not_algebraic` (non-example): take `E = ℂ` and `H = G = GL₁`. The map
-  `(z, w) ↦ (z̄, w)` is a continuous homomorphism over `W`. It is not an L-homomorphism, because
-  complex conjugation on `ℂˣ` is not algebraic.
+  `(z, w) ↦ (z̄, w)` is a continuous homomorphism over `W`. It is the point homomorphism of no
+  L-homomorphism, because complex conjugation on `ℂˣ` is not algebraic.
 - `lHom_projection` (non-example): take `H = G = GL₁` and nontrivial `W`. The map
   `(z, w) ↦ (z, 1)` is a continuous homomorphism that is algebraic on `Ĥ(E)`, but it does not lie
-  over `W`. A map of dual groups alone does not determine an L-homomorphism.
+  over `W`. It is the point homomorphism of no L-homomorphism: a map of dual groups alone does not
+  determine one.
 
 ### RG2.5.3 twisting elements, the canonical G_m-extension and the C-group
 

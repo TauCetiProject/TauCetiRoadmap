@@ -8,6 +8,6 @@ kind = "strengthened"
 [[section]]
 key = "ReductiveGroupsPartII.RG2.5.2"
 from_fp = "e1b7e9ea8f50"
-to_fp = "606e857eebf6"
+to_fp = "82fcb78e5500"
 fp_rule = 1
 kind = "strengthened"
