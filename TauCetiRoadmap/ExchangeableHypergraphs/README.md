@@ -617,7 +617,8 @@ almost every component of its own decomposition.
 
 ### 4.3 Ergodicity and extremality
 
-For an exchangeable law `ρ` on `KSet k → α`, prove that the following are equivalent:
+For an exchangeable law `ρ` on `KSet k → α`, prove that the following are equivalent
+(`tfae_isDissociated`):
 
 - `ρ` is dissociated;
 - `ρ` is ergodic for the relabelling action of `FinitaryPerm` (Mathlib's `ErgodicSMul`);
@@ -680,12 +681,14 @@ Prove:
 
 - the sample is exchangeable (`jointlyExchangeable_sampleArray`), and dissociated for a single
   hypergraphon when `1 ≤ k`;
-- **every exchangeable law on `KSet k → Bool` is a hypergraphon mixture.** There is a measurable
+- **every exchangeable law on `KSet k → Bool` is a hypergraphon mixture**
+  (`exists_hypergraphon_mixture`). There is a measurable
   symmetric `W : I × (ProperFace k → I) → I` such that the law is the mixture over `t` uniform of
   the samples of `W (t, ·)`. This is Austin's form of the Elek–Szegedy theorem (Theorem 4.1,
   p. 126), stated there through cylinder probabilities and without symmetry; the symmetry comes
   from the coding of §3.2;
-- **exchangeable dissociated laws are samples of a single hypergraphon.**
+- **exchangeable dissociated laws are samples of a single hypergraphon**
+  (`IsDissociated.exists_hypergraphon`).
 
 The threshold `W` is the conditional probability of an edge given the lower uniforms. It comes
 from §3.2 by integrating out the top uniform, with Tau Ceti's
@@ -718,18 +721,18 @@ At `k = 2` the proper faces are `{0}` and `{1}`, and `pairFace x y` gives them t
 
 Prove, through the graph encoding `toSimpleGraph x` (adjacency `i ≠ j ∧ x {i, j}`):
 
-- **the graph law is exchangeable:** for an exchangeable law `ρ` on `KSet 2 → Bool`, the law
-  `ρ.map toSimpleGraph` is invariant under `SimpleGraph.comap τ` for every `τ : Equiv.Perm ℕ`,
-  because `toSimpleGraph` commutes with relabelling. It is therefore an
+- **the graph law is exchangeable** (`map_comap_map_toSimpleGraph`): for an exchangeable law `ρ` on
+  `KSet 2 → Bool`, the law `ρ.map toSimpleGraph` is invariant under `SimpleGraph.comap τ` for every
+  `τ : Equiv.Perm ℕ`, because `toSimpleGraph` commutes with relabelling. It is therefore an
   `InfiniteExchangeableGraphLaw`.
-- **integrating out the pair uniform:** the graph law of the sample of `W` is
-  `infiniteSampleLaw G`. Through §3.3 the threshold coding of `W` is Tau Ceti's
+- **integrating out the pair uniform** (`map_toSimpleGraph_sampleArray`): the graph law of the
+  sample of `W` is `infiniteSampleLaw G`. Through §3.3 the threshold coding of `W` is Tau Ceti's
   `graphonCoding`, and `graphLawOfArray_map_jointArray_graphonCoding` applies.
-- **the mixing measure:** let `ρ` be an exchangeable law on `KSet 2 → Bool` and `F` a
-  measurable *symmetric* coding of `ρ`, as §3.2 provides, and let
-  `F' (g, x, y, c) := F (ofPair (g, x, y, c))`. Then `graphonMixtureLawEquiv.symm` of the graph
-  law of `ρ` is the law of the class of the frozen coding graphon `codingGraphon (F' (t, ·))`,
-  for `t` uniform. By §3.3 the graph law of `ρ` is
+- **the mixing measure** (`graphonMixtureLawEquiv_symm_graphLaw`): let `ρ` be an exchangeable law on
+  `KSet 2 → Bool` and `F` a measurable *symmetric* coding of `ρ`, as §3.2 provides, and let
+  `F' (g, x, y, c) := F (ofPair (g, x, y, c))`. Then `graphonMixtureLawEquiv.symm` of the graph law
+  of `ρ` is the law of the class of the frozen coding graphon `codingGraphon (F' (t, ·))`, for `t`
+  uniform. By §3.3 the graph law of `ρ` is
   `graphLawOfArray ((noiseMeasure Unit (Sym2 ℕ)).map fun u p => jointArray F' p u)`, which is the
   hypothesis of Tau Ceti's `graphonMixtureLawEquiv_symm_eq_map_codingGraphon`.
 
