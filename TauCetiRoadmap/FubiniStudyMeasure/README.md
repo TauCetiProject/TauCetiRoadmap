@@ -7,7 +7,7 @@
 - **Squared moduli are volumes.** For a unit vector `ψ` with `b = Φ[ψ]`, coning the simplex from `b` splits it into `n + 1` cells, the cell opposite vertex `i` replacing the vertex `eᵢ` by `b`. The set of `[x]` with `Φ[x]` in that cell has `μ_FS`-measure `|ψᵢ|²`. In quantum information `|ψᵢ|²` is the Born weight of outcome `i` for the pure state `ψ`; nothing here is a statement about physics.
 - **The fidelity law and moments.** For `n ≥ 1` and a fixed unit `ψ`, the fidelity `|⟨ψ, x⟩|²` has the Beta(1, n) law. For every `n`, the mean of `x x*` is `I/(n+1)`, and the second moments are those of a complex projective 2-design.
 
-The roadmap works on Tau Ceti's sphere-quotient model of ℂPⁿ, whose continuous transitive unitary action it uses as it stands, and on Tau Ceti's uniqueness theorem for invariant measures on transitive spaces. Its suppliers are RepresentationTheory/CompactGroups, for the Haar probability measure, and StandardDistributions, for the uniform law on the sphere, the proper complex Gaussian and the Dirichlet, Gamma and Beta laws. The map `Φ` is the moment map of the torus action on ℂPⁿ; its symplectic meaning, including the Duistermaat–Heckman measure, belongs to SymplecticGeometry/ConvexityToric and TensorProductCombinatorics, and this roadmap uses only `Φ` as a function and its law. QuantumFoundations owns the outcome laws of quantum measurements; this roadmap supplies the measure theory of random pure states and makes no use of them.
+The roadmap works on Tau Ceti's sphere-quotient model of ℂPⁿ, whose continuous transitive unitary action it uses as it stands, and on Tau Ceti's uniqueness theorem for invariant measures on transitive spaces. Its suppliers are RepresentationTheory/CompactGroups, for the Haar probability measure, and StandardDistributions, for the uniform law on the sphere, the proper complex Gaussian and the Dirichlet, Gamma and Beta laws. The map `Φ` is the standard squared-moduli form of the moment map of the torus action on ℂPⁿ; its symplectic meaning, with the sign and scale of the Hamiltonian, including the Duistermaat–Heckman measure, belongs to SymplecticGeometry/ConvexityToric and TensorProductCombinatorics, and this roadmap uses only `Φ` as a function and its law. QuantumFoundations owns the outcome laws of quantum measurements; this roadmap supplies the measure theory of random pure states and makes no use of them.
 
 Layer 0 puts the Borel structure on ℂPⁿ. Layer 1 defines `μ_FS` and proves its uniqueness and its sphere, Haar and Gaussian descriptions. Layer 2 builds `Φ`, computes its law, and proves the cell theorem. Layer 3 derives the fidelity law and the first and second moments of a random pure state.
 
@@ -69,7 +69,7 @@ That the map `S²ⁿ⁺¹ → ℂPⁿ` taking a unit vector to its line preserve
 
 Prove that every s-finite measure `ν` on ℂPⁿ that is invariant under `Matrix.unitaryGroup (Fin (n + 1)) ℂ` equals `ν univ • fubiniStudyMeasure n` (`eq_measure_univ_smul_fubiniStudyMeasure`), and in particular that `fubiniStudyMeasure n` is the only invariant probability measure. Apply Tau Ceti's `MeasureTheory.eq_measure_univ_smul_map_smul_const` with the right-invariant probability measure `TauCeti.haarProb (Matrix.unitaryGroup (Fin (n + 1)) ℂ)`, the transitive action and the joint measurability of §0.1, first to `fubiniStudyMeasure n` and then to `ν`, as `TauCeti.Probability.Distributions.Uniform.Sphere.Rotation` does for the sphere. Deduce that for every `p : ComplexProjectiveSpace n`, `(haarProb (Matrix.unitaryGroup (Fin (n + 1)) ℂ)).map (· • p) = fubiniStudyMeasure n`, independently of `p` (`MeasureTheory.map_smul_const_eq_of_isPretransitive`).
 
-The uniqueness of an invariant measure on a homogeneous space `G/H` up to a scalar is [Knapp 2002, Theorem 8.36] for Lie groups and [Knapp 2017, Theorem 6.18] for locally compact groups; ℂPⁿ is the homogeneous space `U(n+1)/(U(1) × U(n))` (`TauCeti.ComplexProjectiveSpace.unitaryQuotientHomeomorph`). The description of the natural measure on pure states as the law of a column of a Haar unitary is [Życzkowski–Sommers 2001, §II.A].
+Classically, a nonzero invariant Borel measure on a homogeneous space `G/H` is unique up to a scalar when it exists: [Knapp 2002, Theorem 8.36] for Lie groups, and [Knapp 2017, Theorem 6.18] for regular Borel measures and locally compact groups. The s-finite form above is Tau Ceti's theorem; ℂPⁿ is the homogeneous space `U(n+1)/(U(1) × U(n))` (`TauCeti.ComplexProjectiveSpace.unitaryQuotientHomeomorph`). The description of the natural measure on pure states as the law of a column of a Haar unitary is [Życzkowski–Sommers 2001, §§I and II.A].
 
 *Needs:* §1.1; RepresentationTheory/CompactGroups §0.1; Tau Ceti `MeasureTheory.eq_measure_univ_smul_map_smul_const`, `MeasureTheory.map_smul_const_eq_of_isPretransitive`.
 
@@ -82,7 +82,7 @@ The uniqueness of an invariant measure on a homogeneous space `G/H` up to a scal
 
 Let `γ_n := (properComplexGaussianMeasure (0 : Fin (n + 1) → ℂ) 1).map (WithLp.toLp 2)`, the law on `E_n` of independent standard complex Gaussian coordinates (`TauCeti.Probability.properComplexGaussianMeasure_zero_one_eq_pi`). Prove:
 
-- `γ_n.map (ofVector n) = fubiniStudyMeasure n`. `γ_n` gives the origin measure zero, it is invariant under every unitary matrix (`map_affine_properComplexGaussianMeasure` with covariance `U · 1 · Uᴴ = 1`), and `ofVector n` is equivariant off the origin; conclude by §1.2;
+- `γ_n.map (ofVector n) = fubiniStudyMeasure n`. `γ_n` gives the origin measure zero because it has a density (`properComplexGaussianMeasure_eq_withDensity`), it is invariant under every unitary matrix (`map_affine_properComplexGaussianMeasure` with covariance `U · 1 · Uᴴ = 1`), and `ofVector n` is equivariant off the origin; conclude by §1.2;
 - `(ProbabilityTheory.stdGaussian E_n).map (ofVector n) = fubiniStudyMeasure n`. The direction of a standard Gaussian vector is uniform on the sphere (`TauCeti.Probability.stdGaussian_map_sphereDirection`), and `ofVector n` factors through the direction.
 
 The construction of a random pure state from a normalized complex Gaussian vector is [Życzkowski–Sommers 2001, §II.A and Appendix A].
@@ -109,6 +109,8 @@ Define `TauCeti.ComplexProjectiveSpace.momentMap n : ComplexProjectiveSpace n �
 - `momentMap n (ofVector n v) = (‖vᵢ‖² / ‖v‖²)ᵢ` for `v ≠ 0`;
 - for every point `b` of the simplex, boundary points included, the fibre over `b` is the orbit of `[(√bᵢ)ᵢ]` under the diagonal unitaries.
 
+This is the projection `ℂPⁿ → Δⁿ` of [Kuperberg 2006, §2].
+
 *Needs:* §0.1; Tau Ceti `TauCeti.Topology.ComplexProjectiveSpace.Basic`; Mathlib `Matrix.permMatrix_mulVec`.
 
 **Checks.**
@@ -124,7 +126,8 @@ Prove `(fubiniStudyMeasure n).map (momentMap n) = dirichletMeasure (fun _ ↦ 1)
 - for `n ≥ 1`, each `‖xᵢ‖²` has law Beta(1, n) (`map_eval_dirichletMeasure`);
 - for `n = 1`, `‖x₀‖²` is uniform on `[0, 1]`;
 - in the chart deleting one coordinate, the law has the constant density `n!` on the open simplex (`dirichletMeasure_eq_map_withDensity_dirichletChartPDF`);
-- for `n ≥ 1` and Haar-distributed `A`, `‖A₀₀‖²` has law Beta(1, n), by the orbit description of §1.2.
+- for `n ≥ 1` and Haar-distributed `A`, `‖A₀₀‖²` has law Beta(1, n), by the orbit description of §1.2;
+- the coordinate moments, with `N = n + 1`: `∫ ‖xᵢ‖² dμ_FS = 1/N`, `∫ ‖xᵢ‖⁴ dμ_FS = 2/(N(N+1))`, and `∫ ‖xᵢ‖² ‖xⱼ‖² dμ_FS = 1/(N(N+1))` for `i ≠ j` (`integral_eval_dirichletMeasure`, and `integral_mul_eval_dirichletMeasure` with the variance and covariance of StandardDistributions §5.6).
 
 That the squared moduli of a random pure state, equivalently of a column of a Haar unitary, are uniform on the simplex is [Życzkowski 1999, Appendix A, Lemma 2] and [Życzkowski–Sommers 2001, §II.C, Eqs. (2.8)–(2.9)]; the Gaussian route is [Życzkowski–Sommers 2001, Appendix A, Eqs. (A1)–(A5)]. Archimedes' hat-box theorem is the case `n = 1` [Kuperberg 2006, §1], and its statement for the map ℂPⁿ → Δⁿ is [Kuperberg 2006, §2].
 
@@ -132,10 +135,9 @@ That the squared moduli of a random pure state, equivalently of a column of a Ha
 
 **Checks.**
 
-- `∫ ‖x₀‖² dμ_FS = 1/(n+1)`, the Dirichlet mean `aᵢ/A` with `A = n + 1`.
-- For `n ≥ 1`, `∫ ‖x₀‖⁴ dμ_FS = 2/((n+1)(n+2))` and `∫ ‖x₀‖² ‖x₁‖² dμ_FS = 1/((n+1)(n+2))`, from the Dirichlet variance and covariance.
+- The moments are consistent with `∑ᵢ ‖xᵢ‖² = 1`: `N · 1/N = 1`, and `N · 2/(N(N+1)) + N(N−1) · 1/(N(N+1)) = 1`.
 - Invariance, not Gaussianity, is what §1.3 uses: for the centered proper complex Gaussian on `ℂ²` with covariance `diag(1, 2)`, the image law has `E[‖x₀‖²] = E[X/(X + 2Y)] = ∫₀¹ t/(2 − t) dt = 2 log 2 − 1 ≈ 0.386` for independent rate-one exponentials `X, Y`, not `1/2`.
-- The real analogue fails: for a uniform unit vector of `ℝ²`, `x₀²` has the arcsine law Beta(1/2, 1/2), not the uniform law.
+- The real analogue fails: for a uniform unit vector of `ℝ²`, `x₀²` has the arcsine law Beta(1/2, 1/2) (`TauCeti.Probability.map_sq_eval_uniformSphereMeasure`), not the uniform law.
 
 ### 2.3 Cells and squared moduli
 
@@ -154,7 +156,7 @@ Route for the cell measure:
 - For the cover and the null intersections: a point `t` of the simplex lies in the cell of an index minimizing `tᵢ / bᵢ` over the `i` with `bᵢ > 0`; ties lie on hyperplanes, which are null (`MeasureTheory.Measure.addHaar_affineSubspace`), and cells with `b i = 0` are null.
 - The `n = 0` case is the single point, of measure `1 = b 0`.
 
-That barycentric coordinates are proportional to the contents of the simplexes into which a point divides the fundamental simplex is [Sommerville 1929, Ch. VI, §4, p. 74], and the determinant formula for the content of a simplex is [Sommerville 1929, Ch. VIII, §4, Eqs. (4·4)–(4·5), p. 124]; the plane and space cases go back to [Möbius 1827, §§23 and 25].
+That barycentric coordinates are proportional to the contents of the simplexes into which a point divides the fundamental simplex is [Sommerville 1929, Ch. VI, §4, p. 74], and the determinant formula for the content of a simplex is [Sommerville 1929, Ch. VIII, §4, Eqs. (4·4)–(4·5), p. 124]; the plane and space cases go back to [Möbius 1827, §§23 and 25]. The same replacement cells, taken with relative interiors, and the computation that the preimage of the `k`-th cell under the squared-moduli map has normalized measure `‖ψ k‖²` on the unit sphere of `ℂᴺ`, are [Aerts 2005, §§3–4, Theorem 1 and Lemma 1]. Here the statement is on ℂPⁿ, with closed cells and boundary points included; the paper's account of measurement is not used.
 
 *Needs:* §2.2; Tau Ceti `TauCeti.Probability.map_coords_dirichletMeasure_eq_withDensity`; Mathlib `convexHull`, `MeasureTheory.Measure.addHaar_image_linearMap`, `MeasureTheory.Measure.addHaar_affineSubspace`, `Convex.addHaar_frontier`, `Matrix.cramer`.
 
@@ -177,7 +179,7 @@ For a unit vector `ψ : E_n`, define `TauCeti.ComplexProjectiveSpace.fidelity n 
 
 The law of one squared component of a random complex unit vector of `ℂᴺ`, the circular unitary ensemble case, is [Bäcker–Haque–Khaymovich 2019, §III.B, Eq. (25)], written there for the rescaled variable `N‖cᵢ‖²` and attributed to [Kuś–Mostowski–Haake 1988]; with `N = n + 1` and `t = ‖cᵢ‖²` it is the Beta(1, n) density `n(1 − t)^(n−1)`.
 
-*Needs:* §1.1, §2.2; StandardDistributions §1.7.
+*Needs:* §1.1, §2.2; StandardDistributions §1.7; Tau Ceti `TauCeti.Topology.ComplexProjectiveSpace.Sphere2`.
 
 **Checks.**
 
@@ -195,7 +197,7 @@ Route: expand in coordinates and average over the diagonal unitaries `diag(e^{i�
 
 The identity `∫ (x x*)^⊗t dμ_FS = binom(N + t − 1, t)⁻¹ Π_sym` for `N = n + 1` is [Scott 2006, §II, Lemma 1, Eq. (2)]; the right-hand side for `t = 2` is written out as `(1 + SWAP)/(N(N+1))`, with its partial-trace form, in [Scott 2006, §II, Eqs. (6)–(8)], there for weighted 2-designs, and the same constant is [Renes–Blume-Kohout–Scott–Caves 2004, §II, Eq. (13)]. The second statement above follows from `t = 2` and `2 Tr(Π_sym (A ⊗ B)) = Tr A Tr B + Tr(AB)` with `A = φφ*`, `B = ψψ*`.
 
-*Needs:* §1.1, §2.2; Tau Ceti `TauCeti.Topology.ComplexProjectiveSpace.HermitianProjector`.
+*Needs:* §1.1, §2.2; StandardDistributions §5.6; Tau Ceti `TauCeti.Topology.ComplexProjectiveSpace.HermitianProjector`.
 
 **Checks.**
 
@@ -205,7 +207,7 @@ The identity `∫ (x x*)^⊗t dμ_FS = binom(N + t − 1, t)⁻¹ Π_sym` for `N
 
 ### Dependencies
 
-Layer 3 uses Layers 1 and 2 and StandardDistributions §1.7.
+§3.1 uses §§1.1 and 2.2 and StandardDistributions §1.7; §3.2 uses §§1.1 and 2.2 and StandardDistributions §5.6.
 
 ## Scope and ownership
 
@@ -224,8 +226,8 @@ Outside it: the Fubini–Study form and its normalization (ComplexKahlerGeometry
 ### From StandardDistributions
 
 - §1.6 and §1.7: `ProbabilityTheory.gammaMeasure`, `ProbabilityTheory.betaMeasure`.
-- §5.6: `TauCeti.Probability.dirichletMeasure`, `dirichletMeasure_of_pos`, `dirichletNormalize`, `map_eval_dirichletMeasure`, `dirichletMeasure_eq_map_withDensity_dirichletChartPDF`.
-- §11.3: `properComplexGaussianMeasure`, `map_affine_properComplexGaussianMeasure`.
+- §5.6: `TauCeti.Probability.dirichletMeasure`, `dirichletMeasure_of_pos`, `dirichletNormalize`, `map_eval_dirichletMeasure`, `dirichletMeasure_eq_map_withDensity_dirichletChartPDF`, `integral_eval_dirichletMeasure`, `variance_eval_dirichletMeasure`, `covariance_eval_dirichletMeasure_of_ne`.
+- §11.3: `properComplexGaussianMeasure`, `map_affine_properComplexGaussianMeasure`, `properComplexGaussianMeasure_eq_withDensity`.
 - §12.1: `uniformSphereMeasure`, `LinearIsometryEquiv.map_uniformSphereMeasure`, `stdGaussian_map_sphereDirection`, `TauCeti.sphereDirection`.
 
 ### From the Tau Ceti library
@@ -236,16 +238,19 @@ Outside it: the Fubini–Study form and its normalization (ComplexKahlerGeometry
 - `TauCeti.Probability.Distributions.Gaussian.ProperComplex.Basic`: `properComplexGaussianScalar`.
 - `TauCeti.Probability.Distributions.Gaussian.ProperComplex.Modulus`: `map_norm_sq_properComplexGaussianScalar`.
 - `TauCeti.Probability.Distributions.Uniform.Sphere.Basic`: `support_uniformSphereMeasure`.
+- `TauCeti.Probability.Distributions.Uniform.Sphere.Dirichlet`: `map_sq_eval_uniformSphereMeasure`.
 - `TauCeti.Probability.Distributions.Dirichlet.Density`: `map_coords_dirichletMeasure_eq_withDensity`.
+- `TauCeti.Probability.Distributions.Dirichlet.Moments`: `integral_mul_eval_dirichletMeasure`.
 
 ## Provenance
 
-A Lean 4 development of Layers 1 and 2 on Mathlib's `Projectivization` carrier is in [`zblore/born-volume-lean`](https://github.com/zblore/born-volume-lean/tree/f010a36) at commit `f010a36`. It defines the measure through Haar measure, proves uniqueness and the Gaussian description, proves the law of the squared moduli by a direct change of variables, and proves the cell theorem by vertex-replacement determinants. That development was first written in [`zblore/csd-lean4`](https://github.com/zblore/csd-lean4/commit/9d3ab329c51cb6e960a49a51cb1b92105795c098), where the law of the squared moduli first appears in commit `9d3ab329`. This roadmap specifies the mathematics afresh on Tau Ceti's carrier and suppliers; these repositories are cited sources, not the specification.
+An earlier Lean 4 formalization of the main measure, pushforward and cell results of Layers 1 and 2, on Mathlib's `Projectivization` carrier, is in [`zblore/born-volume-lean`](https://github.com/zblore/born-volume-lean/tree/f010a36) at commit `f010a36`. It defines the measure through Haar measure, proves uniqueness among invariant probability measures and the Gaussian description, proves the law of the squared moduli in free coordinates as a constant density on the open simplex, and proves the cell theorem for images of the open simplex by vertex-replacement determinants. The s-finite uniqueness, the Dirichlet form of the law, the closed cells with their cover and null intersections, and the fibres of `momentMap` are not in it. That development was first written in [`zblore/csd-lean4`](https://github.com/zblore/csd-lean4/commit/9d3ab329c51cb6e960a49a51cb1b92105795c098), where the law of the squared moduli first appears in commit `9d3ab329`. This roadmap specifies the mathematics afresh on Tau Ceti's carrier and suppliers; these repositories are cited sources, not the specification.
 
 ## References
 
 Locators for arXiv preprints refer to the version named.
 
+- [Aerts 2005] S. Aerts, "The Born rule from a consistency requirement on hidden measurements in complex Hilbert space", *Int. J. Theor. Phys.* 44 (2005) 999–1009; arXiv:quant-ph/0212151v1.
 - [Bäcker–Haque–Khaymovich 2019] A. Bäcker, M. Haque and I. M. Khaymovich, "Multifractal dimensions for random matrices, chaotic quantum maps, and many-body systems", *Phys. Rev. E* 100 (2019) 032117; arXiv:1905.03099v2.
 - [Bengtsson–Życzkowski 2017] I. Bengtsson and K. Życzkowski, *Geometry of Quantum States*, 2nd ed., Cambridge University Press, 2017, §4.7 "Symplectic geometry and the Fubini–Study measure" and §7.6 "Random pure states", for background.
 - [Duistermaat–Heckman 1982] J. J. Duistermaat and G. J. Heckman, "On the variation in the cohomology of the symplectic form of the reduced phase space", *Invent. Math.* 69 (1982) 259–268, for the symplectic meaning of the moment map, which this roadmap does not use.
@@ -257,5 +262,5 @@ Locators for arXiv preprints refer to the version named.
 - [Renes–Blume-Kohout–Scott–Caves 2004] J. M. Renes, R. Blume-Kohout, A. J. Scott and C. M. Caves, "Symmetric informationally complete quantum measurements", *J. Math. Phys.* 45 (2004) 2171; arXiv:quant-ph/0310075v1.
 - [Scott 2006] A. J. Scott, "Tight informationally complete quantum measurements", *J. Phys. A* 39 (2006) 13507; arXiv:quant-ph/0604049v6.
 - [Sommerville 1929] D. M. Y. Sommerville, *An Introduction to the Geometry of N Dimensions*, Methuen, London, 1929.
-- [Życzkowski 1999] K. Życzkowski, "Volume of the set of mixed entangled states II", *Phys. Rev. A* 60 (1999) 3496; arXiv:quant-ph/9902050v2.
+- [Życzkowski 1999] K. Życzkowski, "Volume of the set of separable states. II", *Phys. Rev. A* 60 (1999) 3496–3507; arXiv:quant-ph/9902050v2, there titled "Volume of the set of mixed entangled states II".
 - [Życzkowski–Sommers 2001] K. Życzkowski and H.-J. Sommers, "Induced measures in the space of mixed quantum states", *J. Phys. A* 34 (2001) 7111–7125; arXiv:quant-ph/0012101v3.
