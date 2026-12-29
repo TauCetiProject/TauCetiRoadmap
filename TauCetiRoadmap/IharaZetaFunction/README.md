@@ -586,7 +586,7 @@ loops or multiple edges.
 
 ### From Tau Ceti
 
-- `TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Positive.lean`: `Matrix.norm_le_of_mulVec_le_smul`
+- `TauCeti/LinearAlgebra/Matrix/PerronFrobenius/CollatzWielandt.lean`: `Matrix.norm_le_of_mulVec_le_smul`
   (for `A : Matrix n n ℝ` with nonnegative entries, `v` with positive entries and
   `A *ᵥ v ≤ r • v`, every complex eigenvalue `μ` of `A.map (↑)` has `‖μ‖ ≤ r`), used in 5.3.
 
