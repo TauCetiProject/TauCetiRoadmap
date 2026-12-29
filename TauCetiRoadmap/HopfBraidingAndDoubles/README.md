@@ -434,9 +434,9 @@ R≥1 prove the effective bound
 
 `r(G)≤R ⇒ |G|≤R^(2^(R−1))`,
 
-by applying the class-number order bound of
-FiniteGroupConjugacyAndCentralizers §0.1 at K=R. Since r≥1, there is
-nothing to prove at R=0.
+by applying Landau's bound, Tau Ceti's
+`TauCeti.natCard_le_pow_two_pow_sub_one_of_natCard_conjClasses_le`, with
+Q=R. Since r≥1, there is nothing to prove at R=0.
 
 For every integer R≥1, prove that the isomorphism classes of finite groups
 G with `r(G)≤R` form a finite set: there is a finite family of pairwise
@@ -453,7 +453,8 @@ r and both displayed CGR S and T matrices. This transport theorem asserts
 preservation under group isomorphism; it supplies no converse outside the
 finite list of §3.8. The rank uses all simple labels, including those with
 coincident twist eigenvalues.
-*Needs:* §§3.4–3.5; FiniteGroupConjugacyAndCentralizers §0.1.
+*Needs:* §§3.4–3.5; FiniteGroupConjugacyAndCentralizers §0.1; Tau Ceti
+`TauCeti.natCard_le_pow_two_pow_sub_one_of_natCard_conjClasses_le`.
 
 ### 3.8 The 33 explicit models: ranks and finite-list S-separation
 
@@ -548,8 +549,9 @@ model and S/T comparison, the exact order of T and the finite-level
 SL₂(ℤ/mℤ) factorization, the identity r(G)=κ(G) and its rank consequences,
 and the ranks and S-separation of the 33 explicit models.
 FiniteGroupConjugacyAndCentralizers owns the explicit groups, their
-conjugacy classes, centralizers and κ, the class-number order bound and the
-implication κ≤50 ⇒ k≤9; it does not depend on this roadmap.
+conjugacy classes, centralizers and κ, the finiteness of the groups with
+bounded class number and the implication κ≤50 ⇒ k≤9; it does not depend on
+this roadmap.
 QuasiHopfAlgebrasAndTwists §§4.3–4.4 own the extensions to a nontrivial
 3-cocycle; their trivial-cocycle specializations recover these statements.
 The supply direction is from this roadmap to those sections, so there is no
@@ -613,8 +615,9 @@ This supplier does not depend on Layer 3 here.
 
 ### From FiniteGroupConjugacyAndCentralizers
 
-Section 0.1 supplies the class-number order bound and the finiteness of
-the groups with a bounded class number, used in §3.7; §0.3 supplies the
+Section 0.1 supplies the finiteness of the groups with a bounded class
+number, used in §3.7, where Landau's order bound is Tau Ceti's
+`TauCeti.natCard_le_pow_two_pow_sub_one_of_natCard_conjClasses_le`; §0.3 supplies the
 implication κ≤50 ⇒ k≤9, used in §3.8. Sections 1.1, 1.3, 2.1, 2.2, 3.1–3.4
 and 3.7 supply the presentations, conjugacy classes, centralizer
 isomorphisms and values of κ of the 33 models of §3.8.

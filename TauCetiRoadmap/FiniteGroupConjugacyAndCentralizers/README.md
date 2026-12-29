@@ -1,39 +1,44 @@
 # Roadmap: Explicit finite groups, conjugacy classes and centralizers
 
-**Summary.** This roadmap gives a catalogue of explicitly presented finite
-groups with few conjugacy classes. For every group in it, it proves the
-group's order, its complete list of conjugacy classes, the isomorphism type
-of every centralizer and the class number of that centralizer. The catalogue
-contains the seven nonabelian simple groups with at most nine classes, `A₅`,
+**Summary.** This roadmap supplies the explicit finite groups with few
+conjugacy classes that HopfBraidingAndDoubles needs in order to count the
+simple modules of finite-group Drinfeld doubles. For every group in its
+catalogue it proves the group's order, its complete list of conjugacy
+classes, the isomorphism type of every centralizer and the class number of
+that centralizer, and hence the integer `κ(G)=Σ_[g] k(C_G(g))`, summed over
+the conjugacy classes of `G`, which is the number of simple modules of the
+Drinfeld double of the complex group algebra. The catalogue contains the
+seven nonabelian simple groups with at most nine classes, `A₅`,
 `PSL(2,7)`, `A₆`, `PSL(2,11)`, `PSL(2,8)`, `PSL(2,13)` and `A₇`; the
 abelian and nonabelian nilpotent groups with at most nine classes; and
 nonsimple models sorted by the number α of conjugacy classes outside the
 socle. These models are Frobenius groups, inversion extensions, `PGL(2,7)`,
 a twisted semilinear group `M(9)` of order 720, `SL₂(F₃)` and `GL₂(F₃)`.
-The roadmap also proves two general inequalities. A finite group with at most
-`K` classes has order at most `K^(2^(K−1))`. The integer
-`κ(G)=Σ_[g] k(C_G(g))`, summed over the conjugacy classes of `G`, satisfies
-`κ(G)≥51` whenever `G` has at least ten classes.
+The class lists of `PSL₂(F_q)` and, for odd `q`, of `PGL₂(F_q)` are proved
+for every finite field and specialized to the catalogue. The roadmap also
+proves two general results. For every `K`, the finite groups with at most
+`K` classes form finitely many isomorphism classes. Whenever `G` has at
+least ten classes, `κ(G)≥51`.
 
 The roadmap builds on FiniteGroupInvariants, for minimal normal subgroups
-and socles, and on CharacterTheory, for Frobenius kernels and complements
-and for the conjugacy classes of `GL₂(F_q)`. It feeds HopfBraidingAndDoubles,
-where `κ(G)` is the number of simple modules of the Drinfeld double of the
-complex group algebra, and QuasiHopfAlgebrasAndTwists, which uses the order
-bound. Complete classifications of all groups with at most nine classes are
-literature results cited in References; the roadmap does not state or prove
-them.
+and socles; on CharacterTheory, for Frobenius kernels and complements and
+for the conjugacy classes of `GL₂(F_q)`; and on Landau's bound in Tau Ceti,
+which bounds the order of a finite group by its class number. It feeds
+HopfBraidingAndDoubles, which consumes κ, the catalogue and the finiteness
+theorem. Complete classifications of all groups with at most nine classes
+are literature results cited in References; the roadmap does not state or
+prove them.
 
-Layer 0 proves the general class-number inequalities and the class and
-centralizer formulas for products, inversion extensions and fixed-point-free
-semidirect products. Layer 1 treats the simple groups, Layer 2 the abelian
-and nilpotent groups, and Layer 3 the nonsimple models by socle type.
+Layer 0 proves the finiteness theorem, the bound on κ, and the class and
+centralizer formulas for products, inversion extensions, fixed-point-free
+semidirect products, and dihedral and generalized quaternion groups. Layer 1
+treats the simple groups, Layer 2 the abelian and nilpotent groups, and
+Layer 3 the nonsimple models by socle type.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
-and authorized publication. The material was drafted with **sol 6.1** as part
-of HopfBraidingAndDoubles, and reorganized into this roadmap with the
-assistance of Muse Spark, Codex and Claude, using the papers and thesis cited
-in References as mathematical sources.
+and authorized publication. The roadmap was written with the assistance of
+sol 6.1, Muse Spark, Codex and Claude, using the papers and thesis cited in
+References as mathematical sources.
 
 ## Conventions
 
@@ -63,28 +68,29 @@ in References as mathematical sources.
 
 ## Layer 0: general class-number tools
 
-### 0.1 The class-number order bound and finiteness
+### 0.1 Finiteness of the groups with bounded class number
 
-For every integer `K≥1` prove
-
-`k(G)≤K ⇒ |G|≤B_K:=K^(2^(K−1))`.
-
-Sort the `k=k(G)` centralizer orders of the class representatives as
-`1≤d₁≤⋯≤d_k=|G|`. The class equation and the orbit–centralizer formula give
-`Σ_i 1/d_i=1`. For `P_j=∏_(i<j)d_i` and `q_j=1−Σ_(i<j)1/d_i`, prove that
-`P_j q_j` is a positive integer and `1/P_j≤q_j≤(k−j+1)/d_j`. Thus
-`d_j≤(k−j+1)P_j`; induction gives `d_j≤k^(2^(j−1))`, and monotonicity in `k`
-gives the displayed bound. Include `k=1`, the trivial group.
+Landau's theorem [Landau03] bounds the order of a finite group by its class
+number: `k(G)≤K ⇒ |G|≤B_K:=K^(2^(K−1))`. Tau Ceti proves it as
+`TauCeti.natCard_le_pow_two_pow_sub_one_of_natCard_conjClasses_le`, from
+the class equation `Σ_i 1/d_i=1` over the centralizer orders `d_i` of the
+class representatives; this roadmap uses that theorem and does not prove the
+bound again.
 
 For every integer `K≥1`, prove that the isomorphism classes of finite groups
 with `k(G)≤K` form a finite set: there is a finite family of pairwise
 nonisomorphic finite groups, each of order at most `B_K`, such that every
-such `G` is isomorphic to exactly one member. This follows from the order
+such `G` is isomorphic to exactly one member. This follows from Landau's
 bound and the finiteness of the group structures on `Fin n`. The theorem
 includes the trivial group and is not an enumeration algorithm.
-*Needs:* Mathlib `sum_conjClasses_card_eq_card` in
-`GroupTheory/ClassEquation.lean`, `MulAction.card_orbit_mul_card_stabilizer_eq_card_group`
-and finite types.
+*Needs:* Tau Ceti `TauCeti.natCard_le_pow_two_pow_sub_one_of_natCard_conjClasses_le`;
+Mathlib `MulEquiv`, `Fintype.equivFin` and finite types.
+
+**Checks.**
+- `K=1`: the family is the trivial group alone, and `B_1=1`.
+- `K=2`: the only groups with at most two classes are the trivial group and
+  `C₂`, both of order at most `B_2=4`; `C₃`, with three classes, is not in
+  the family.
 
 ### 0.2 Reusable class and centralizer families
 
@@ -93,7 +99,8 @@ parameters; the explicit models of Layers 1–3 specialize them to their
 displayed actions.
 
 1. **Direct products.** The conjugacy classes of `G×H` are the products of
-   classes, `C_(G×H)(g,h)=C_G(g)×C_H(h)`, `k(G×H)=k(G)k(H)` and
+   classes and `k(G×H)=k(G)k(H)`: Tau Ceti's `ConjClasses.prodEquiv` and
+   `ConjClasses.natCard_prod`. Prove `C_(G×H)(g,h)=C_G(g)×C_H(h)` and
    `κ(G×H)=κ(G)κ(H)`.
 2. **Inversion extensions.** Let `H` be a finite abelian group of odd order
    and `t` of even order `m∈{2,4}` act on `H` by inversion, with `tᵐ=1`, so
@@ -106,9 +113,12 @@ displayed actions.
    `κ(G)=(m/2)k(G)+(m/2)((|H|−1)/2)(m/2)|H|+(m/2)m`.
 3. **Fixed-point-free semidirect products.** Let `K` be a finite abelian
    group and `C` a finite group acting on `K` so that every nonidentity
-   element of `C` fixes only `1`, and put `G=K⋊C`. Prove that `C` is a
-   Frobenius complement in `G` with Frobenius kernel `K`, in the sense of
-   CharacterTheory §8.1. The classes of `G` are: the identity; the
+   element of `C` fixes only `1`, and put `G=K⋊C`. If moreover `K` and `C`
+   are nontrivial, prove that `C` is a Frobenius complement in `G` with
+   Frobenius kernel `K`, in the sense of CharacterTheory §8.1
+   (`TauCeti.IsFrobeniusComplement`); without that hypothesis `C` can be all
+   of `G` or trivial. For all such `K` and `C`, the classes of `G` are: the
+   identity; the
    `C`-orbits on `K∖{1}`, each of size `|C|` and with centralizer `K`; and,
    for each nonidentity class `[c]` of `C`, the union `K[c]`, with
    centralizer `C_C(c)`. Each coset `Kc` lies in one class because `1−c` is
@@ -116,24 +126,42 @@ displayed actions.
    nonidentity complement element. Hence
    `k(G)=k(C)+(|K|−1)/|C|` and
    `κ(G)=k(G)+((|K|−1)/|C|)|K|+Σ_([c]≠1) k(C_C(c))`.
-4. **Dihedral groups of order 2n, n even.** In
-   `⟨a,b | aⁿ=b²=1, bab⁻¹=a⁻¹⟩` the classes are `{1}`, `{a^(n/2)}`, the
-   `n/2−1` pairs `{aʲ,a⁻ʲ}` and the two reflection classes of `b` and
-   `ab`; the centralizers are `G`, `G`, `⟨a⟩`, `⟨a^(n/2),b⟩` and
-   `⟨a^(n/2),ab⟩`, the last two isomorphic to `V₄`. Hence `k=n/2+3`. For odd
-   `n` the dihedral group is case 2 with `H=Cₙ` and `m=2`, and its class
-   number agrees with Mathlib's `DihedralGroup.card_conjClasses_odd`.
+4. **Dihedral groups of order 2n, n≥2 even.** In
+   `⟨a,b | aⁿ=b²=1, bab⁻¹=a⁻¹⟩`, Mathlib's `DihedralGroup n`, the classes
+   are `{1}`, `{a^(n/2)}`, the `n/2−1` pairs `{aʲ,a⁻ʲ}` and the two
+   reflection classes of `b` and `ab`; the centralizers are `G`, `G`, `⟨a⟩`,
+   `⟨a^(n/2),b⟩` and `⟨a^(n/2),ab⟩`, the last two isomorphic to `V₄`. Hence
+   `k=n/2+3` and `κ=2k+(n/2−1)n+2·4=n²/2+14`. For odd `n` the dihedral
+   group is case 2 with `H=Cₙ` and `m=2`, so `k=(n+3)/2` and
+   `κ=(n²+7)/2`; the class number agrees with Mathlib's
+   `DihedralGroup.card_conjClasses_odd`.
+5. **Generalized quaternion groups of order 4n, n≥1.** In
+   `⟨a,t | a²ⁿ=1, t²=aⁿ, tat⁻¹=a⁻¹⟩`, Mathlib's `QuaternionGroup n`, the
+   classes are `{1}`, `{aⁿ}`, the `n−1` pairs `{aʲ,a⁻ʲ}` and the two classes
+   `{a^(2i)t}` and `{a^(2i+1)t}`; the centralizers are `G`, `G`, `⟨a⟩`,
+   `⟨t⟩` and `⟨at⟩`, the last two cyclic of order 4. Conjugation by `a`
+   sends `aⁱt` to `a^(i+2)t` and conjugation by `t` sends it to `a^(−i)t`;
+   both preserve the parity of `i`, so the two outside classes, of `n`
+   elements each, are distinct. Hence `k=n+3` and
+   `κ=2k+(n−1)·2n+2·4=2n²+14`. At `n=1` the group is `C₄`.
 
 Each later model names the case it specializes and proves only its
 model-specific inputs: the presentation, the action, the fixed-point-free
 property and the identification of the socle.
-*Needs:* CharacterTheory §8.1; Mathlib `SemidirectProduct`,
-`DihedralGroup`, `ConjClasses` and `Subgroup.centralizer`.
+*Needs:* CharacterTheory §8.1; Tau Ceti `ConjClasses.prodEquiv` and
+`ConjClasses.natCard_prod`; Mathlib `SemidirectProduct`, `DihedralGroup`,
+`QuaternionGroup`, `ConjClasses` and `Subgroup.centralizer`.
 
 **Checks.**
 - Case 2 at `H=C₃`, `m=2` gives `S₃`: `k=3`, `κ=3+3+2=8`.
 - Case 3 at `K=C₂²`, `C=C₃` gives `A₄`: `k=3+1=4`, `κ=4+4+3+3=14`.
-- Case 4 at `n=4` gives `D₈`: `k=5`, `κ=5+5+4+4+4=22`.
+- Case 3 at `K=1`, `C=C₃`: `G=C` is not a Frobenius complement, being all
+  of `G`, while the class formulas still give `k=3` and `κ=9`.
+- Case 4 at `n=4` gives `D₈`: `k=5`, `κ=5+5+4+4+4=22=4²/2+14`.
+- Case 4 at odd `n=9` gives the dihedral group of order 18: `k=6`,
+  `κ=(81+7)/2=44`.
+- Case 5 at `n=2` gives `Q₈`: `k=5`, `κ=5+5+4+4+4=22=2·2²+14`; at `n=1`,
+  `C₄`: `k=4`, `κ=16`.
 
 ### 0.3 Centred groups of small class number and the bound κ(G)≥51
 
@@ -225,21 +253,38 @@ explicit members of some of these rows; no row is classified here.
 
 ## Layer 1: the nonabelian simple groups with at most nine classes
 
-### 1.1 The groups PSL₂(F_q) for q=5,7,8,9,11,13
+### 1.1 The groups PSL₂(F_q)
 
-For each of these six fields, give explicit class representatives, the
-exhaustive class argument, the centralizer isotypes and their class numbers.
+For every finite field F_q, prove the following description of
+G_q=PSL₂(F_q): explicit class representatives, the exhaustive class
+argument, the centralizer of every representative up to isomorphism, and
+its class number. With e=gcd(2,q−1), n_s=(q−1)/e, n_n=(q+1)/e, and U_b,
+D and N the matrices of the model below:
+
+- odd q: k(G_q)=(q+5)/2, with two unipotent classes, centralizer (F_q,+);
+  the classes of Dʲ, j≢0 modulo n_s up to j↔−j, with centralizer C_(n_s);
+  and the classes of Nʲ, j≢0 modulo n_n up to j↔−j, with centralizer
+  C_(n_n); except that the unique involution class, split when q≡1 mod 4
+  and nonsplit when q≡3 mod 4, has the dihedral centralizer of order
+  q−1 or q+1 respectively, with class number (q∓1)/4+3;
+- even q: k(G_q)=q+1, with one unipotent class, centralizer (F_q,+), and
+  the classes of Dʲ and Nʲ as above, with cyclic centralizers C_(q−1) and
+  C_(q+1) and no involution among them.
+
+The six tables below, at q=5,7,8,9,11,13, are the specializations used by
+the catalogue.
 
 #### One PSL₂ model and complete matrix-class argument
 
 Use G_q=SL₂(F_q)/Z with Z={cI:c²=1}, Mathlib's
-`Matrix.ProjectiveSpecialLinearGroup (Fin 2) F_q`. Take q=5,7,9,11,13,8; these give respectively A₅,PSL(2,7),A₆,PSL(2,11),PSL(2,13),PSL(2,8). Put e=gcd(2,q−1), n_s=(q−1)/e, n_n=(q+1)/e. Then |G_q|=q(q²−1)/e.
+`Matrix.ProjectiveSpecialLinearGroup (Fin 2) F_q`, for an arbitrary prime
+power q. At q=5,7,9,11,13,8 it gives respectively A₅,PSL(2,7),A₆,PSL(2,11),PSL(2,13),PSL(2,8). Then |G_q|=q(q²−1)/e.
 
 Fix a primitive ρ in F_q^×, and a primitive ω in F_(q²)^×. Put η=ω^(q−1), of order q+1, and t=η+η⁻¹ in F_q, since η^q=η⁻¹. Define projective classes of determinant-one matrices
 
 `U_b=[[1,b],[0,1]], D=[[ρ,0],[0,ρ⁻¹]], N=[[0,−1],[1,t]]`.
 
-N has eigenvalues η,η⁻¹, so its characteristic polynomial is X²−tX+1 and its determinant is 1. It is an F_q-rational matrix, not a matrix with entries outside F_q. D and N have projective orders n_s and n_n. For odd q one may choose ρ=2,3,1+i,2,2 at q=5,7,9,11,13 respectively, with F₉=F₃[i], i²=−1. These are primitive: at q=5,7,11 their half-order powers are −1; at q=13, 2⁶=−1 and 2⁴≠1; at q=9, (1+i)²=−i,(1+i)⁴=−1. For q=8 use F₂[a]/(a³+a+1), ρ=a: the polynomial has no F₂ root, and every nonidentity element of its order 7 multiplicative group has order 7. The choice of ω specifies all nonsplit representatives; no group enumeration or numerical eigenvalue search is needed.
+N has eigenvalues η,η⁻¹, so its characteristic polynomial is X²−tX+1 and its determinant is 1. It is an F_q-rational matrix, not a matrix with entries outside F_q. D and N have projective orders n_s and n_n. For the six tables, with odd q one may choose ρ=2,3,1+i,2,2 at q=5,7,9,11,13 respectively, with F₉=F₃[i], i²=−1. These are primitive: at q=5,7,11 their half-order powers are −1; at q=13, 2⁶=−1 and 2⁴≠1; at q=9, (1+i)²=−i,(1+i)⁴=−1. For q=8 use F₂[a]/(a³+a+1), ρ=a: the polynomial has no F₂ root, and every nonidentity element of its order 7 multiplicative group has order 7. The choice of ω specifies all nonsplit representatives; no group enumeration or numerical eigenvalue search is needed.
 
 Every determinant-one 2×2 matrix is scalar, nontrivial Jordan with repeated eigenvalue, regular split semisimple or regular nonsplit semisimple; these are the four GL₂ class families of CharacterTheory §9.1, restricted to determinant one, and their GL₂-representatives and centralizer sizes are specialized from that section. Repeated eigenvalues are ±1 in odd characteristic and 1 in characteristic 2. Scalars disappear in the quotient; Jordan classes have representatives U_b, b≠0. For regular semisimple matrices, unordered eigenvalues determine the GL₂-class. Any GL₂-conjugator can be adjusted to determinant 1 by multiplying it by an element of the target's ordinary matrix centralizer: the split centralizer has arbitrary nonzero diagonal determinant, while the nonsplit centralizer is the multiplicative group of the quadratic field and its determinant is the surjective norm. Thus no extra SL₂ splitting occurs for regular semisimple classes.
 
@@ -251,7 +296,12 @@ For a regular semisimple A, the ordinary SL₂ centralizer is the norm-one/split
 
 These normalizers have explicit inversion lifts. In the split case use `W=[[0,−1],[1,0]]`, with W²=−I and det W=1. In the nonsplit field model let z↦z̄ be the q-Frobenius, whose determinant as an F_q-linear map is −1, and choose b with norm(b)=−1. The linear map B(z)=b z̄ has determinant 1, B²=−I, and inverts the norm-one torus. Norm surjectivity provides b; in characteristic 2 b=1 works. After quotienting Z each lift has order 2 and lies outside the torus. The normalizer is therefore the explicit dihedral group `C_n ⋊ C₂` with inversion, of order 2n. There are no further centralizers, because a projective centralizer preserves or interchanges the two eigenlines. For odd q, exactly one of n_s,n_n is even, giving exactly one involution class: split when q≡1 mod 4, with centralizer of order q−1; nonsplit when q≡3 mod 4, with centralizer of order q+1.
 
-For even n, this dihedral centralizer has k=n/2+3, from its two central classes, n/2−1 rotation pairs and two reflection classes. At n=2 it is V₄ with k=4; at n=4 it is D₈ with k=5; at n=6 it is D₁₂ with k=6. All other displayed centralizers are abelian and their class number equals their order. The identity centralizer contributes the complete class number of G_q, obtained from the class argument itself and checked against Landauer. Odd q has two Jordan classes and the two inverse-pair torus families, yielding k=(q+5)/2; even q has one Jordan class and gives k=q+1.
+For even n, this dihedral centralizer has k=n/2+3 by §0.2 case 4: its two central classes, n/2−1 rotation pairs and two reflection classes. At n=2 it is V₄ with k=4; at n=4 it is D₈ with k=5; at n=6 it is D₁₂ with k=6. All other centralizers are abelian and their class number equals their order. Odd q has two Jordan classes and the two inverse-pair torus families. Exactly one of n_s,n_n is even and n_s+n_n=q, so the torus families contribute (q−1)/2 classes and k=(q+5)/2. Even q has one Jordan class, n_s and n_n are odd, the torus families contribute (q−2)/2+q/2 classes, and k=q+1.
+
+**Checks.**
+- q=2: G_2≅S₃, of order 6, with k=2+1=3: one unipotent class with centralizer C₂ and the class of N, of order 3, with centralizer C₃.
+- q=3: G_3≅A₄, of order 12, with k=(3+5)/2=4: two unipotent classes with centralizer C₃, no split torus class since n_s=1, and the nonsplit involution N, with q≡3 mod 4 and dihedral centralizer of order 4, which is V₄.
+- q=17 is outside the catalogue: k=(17+5)/2=11.
 
 #### Complete PSL₂ tables
 
@@ -342,7 +392,7 @@ The sizes sum to 1092 and κ=9+13+13+6+6+6+7+7+7=74. D² has order 3 but central
 | N⁴ | 56 | C₉ | 9 |
 
 The sizes sum to 504 and κ=9+8+3·7+4·9=74. N³ has order 3 but centralizer C₉. The unipotent centralizer is elementary abelian C₂³, not cyclic C₈.
-*Needs:* CharacterTheory §9.1; Mathlib `Matrix.ProjectiveSpecialLinearGroup`, finite fields, `GaloisField` and `Algebra.norm`.
+*Needs:* §0.2; CharacterTheory §9.1; Mathlib `Matrix.ProjectiveSpecialLinearGroup`, finite fields, `GaloisField` and `Algebra.norm`.
 
 ### 1.2 The alternating group A₇
 
@@ -360,7 +410,7 @@ of order 24. The even subgroup of that D₈ is V₄={1,(12)(34),(13)(24),(14)(23
 
 `K=(V₄×C₃) ⋊ ⟨τ⟩`,
 
-with this exact action. The fixed subgroup fixed subgroup of τ in H₀ has order 2. Inside H₀, its two fixed elements are singleton K-classes and the remaining ten elements form five pairs, giving seven classes. Conjugating an outside element hτ by H₀ changes h by an element of (1−τ)H₀, which has order 12/2=6. The two cosets of that image give two outside classes; τ acts trivially on H₀/(1−τ)H₀, so it does not fuse them. Thus k(K)=7+2=9. This is not S₄ (whose class number is 5), and not D₂₄: elements of H₀ have order at most 6, while (hτ)²=hτ(h) lies in V₄, so outside elements have order at most 4; K has no order 12 element. Use the parity fiber/action model as its isotype.
+with this exact action. The fixed subgroup of τ in H₀ has order 2. Inside H₀, its two fixed elements are singleton K-classes and the remaining ten elements form five pairs, giving seven classes. Conjugating an outside element hτ by H₀ changes h by an element of (1−τ)H₀, which has order 12/2=6. The two cosets of that image give two outside classes; τ acts trivially on H₀/(1−τ)H₀, so it does not fuse them. Thus k(K)=7+2=9. This is not S₄ (whose class number is 5), and not D₂₄: elements of H₀ have order at most 6, while (hτ)²=hτ(h) lies in V₄, so outside elements have order at most 4; K has no order 12 element. Use the parity fiber/action model as its isotype.
 
 For (123), intersecting C₃×S₄ with A₇ gives C₃×A₄, order 36 and k=3·4=12. A₄ has four classes: identity, its three double transpositions, and two classes of 3-cycles. For (123)(456), its C₃² base is even and the equal-block swap (14)(25)(36) is odd; the A₇ centralizer is exactly C₃², order 9. For (123)(45)(67), the C₃ factor is even and the even part of the two-transposition D₈ factor is V₄, giving C₃×V₄, order 12. For (1234)(56), the S₇ centralizer C₄×C₂ has parity a+b mod 2 on powers of its two generators; its even kernel is generated by (1234)(56) itself and is C₄. For (12345), the fixed-point transposition is odd, so the A₇ centralizer is C₅. A₇’s 7-cycle centralizer is C₇ and entirely even.
 
@@ -452,7 +502,8 @@ entry, by the invariant factors of FiniteGroupInvariants §0.9.
 
 The following five explicit nonabelian nilpotent models have k≤9.
 Here the subscripts denote group orders, and V₄ means Z₂×Z₂. The two
-dihedral entries specialize §0.2 case 4 at n=4 and n=8.
+dihedral entries specialize §0.2 case 4 at n=4 and n=8, and the two
+quaternion entries §0.2 case 5 at n=2 and n=4.
 
 | Group | Presentation | k(G) | κ(G) |
 |---|---|---|---|
@@ -741,8 +792,12 @@ subgroups of H and the inversion action.
 
 #### Case (b): only the trivial auxiliary factor fits
 
-The reported case is (A₅×H)⋊C₂, with A₅ extended to S₅ and H inverted, and
-k=6+(5h−3)/2. The bound k≤9 implies h≤9/5. Every nontrivial H of this type
+The reported case is (A₅×H)⋊C₂, with A₅ extended to S₅ and H inverted. Its
+class number is k=6+(5h−3)/2, h=|H|. The involution permutes the 5h classes
+of A₅×H and fixes exactly the three classes (c,1) with c the class of 1,
+(12)(34) or (123), so A₅×H contains 3+(5h−3)/2 classes of G; by Brauer's
+permutation lemma the outer coset contains one class for each of the three
+fixed classes. The bound k≤9 implies h≤9/5. Every nontrivial H of this type
 has h≥3 and k≥12, so there are no bounded nontrivial-H entries.
 
 For the trivial auxiliary factor h=1 the group is S₅, with k=7. This is
@@ -1030,7 +1085,7 @@ satisfies the solvability hypothesis of this section; nonsolvable socles
 are the subject of §3.5. Prove the stated module-degree exclusions, the
 quaternion algebra comparison and the exact class-centralizer
 descriptions.
-*Needs:* §§0.2, 2.1, 3.2; CharacterTheory §8.1; FiniteGroupInvariants
+*Needs:* §§0.2, 2.1, 3.1, 3.2; CharacterTheory §8.1; FiniteGroupInvariants
 §§0.3, 0.7; Mathlib `DihedralGroup`, `Polynomial.cyclotomic` and
 `Matrix`.
 
@@ -1045,8 +1100,8 @@ the reported theorem.
 
 The minimal-normal-subgroup count β(G), the class number k(G), the number
 α(G) of classes outside S(G) and the defect d(G)=k(G)−β(G) are four
-different counts. Theorem 2 is reported to give d≥1+3(β−1)+α when S(G) is
-nonsolvable, and its Corollary to concern S(G) nonsolvable with d≤8.
+different counts. The Corollary is reported to concern S(G) nonsolvable
+with d≤8.
 
 Prove the following reduction. If S(G) is nonsolvable and k≤9, then G is
 nontrivial and has at least one minimal normal subgroup, so β≥1 and
@@ -1123,9 +1178,39 @@ Corollary calls M₉. This identification is a remark resting on the
 reported theorem, not a target. The model has socle PSL₂(F₉), not an A₅
 socle, so it is not in the A₅-extension case of §3.3.
 
+#### The groups PGL₂(F_q) for odd q
+
+For every odd prime power q, let PGL₂(F_q)=GL₂(F_q)/{cI | c∈F_q nonzero},
+of order q(q²−1). Prove its class list:
+
+- the identity;
+- one unipotent class, represented by U=[[1,1],[0,1]], with centralizer
+  (F_q,+);
+- the split regular classes, one for each eigenvalue ratio c∈F_q^×∖{1} up
+  to c↔c⁻¹, represented by diag(c,1), with centralizer the split torus
+  C_(q−1), except c=−1, whose centralizer is the dihedral normalizer of
+  that torus, of order 2(q−1);
+- the nonsplit classes, one for each nonidentity element of the quotient
+  torus T_n=F_(q²)^×/F_q^× up to inversion, with centralizer T_n≅C_(q+1),
+  except the involution of T_n, whose centralizer is the dihedral
+  normalizer of T_n, of order 2(q+1).
+
+Hence k(PGL₂(F_q))=1+1+(q−1)/2+(q+1)/2=q+2, and by §0.2 case 4 the two
+dihedral centralizers have class numbers (q−1)/2+3 and (q+1)/2+3. The proof
+is the eigenratio argument written out below at q=7, which does not use the
+value of q: a projective centralizer preserves or swaps the two eigenlines,
+a swap centralizes diag(c,1) exactly when c=c⁻¹, and the q-Frobenius
+inverts T_n because η^q=norm(η)/η with norm(η) scalar.
+
+**Checks.**
+- q=3: k=5, the class number of S₄ (§3.3); the split involution has
+  centralizer V₄, dihedral of order 4.
+- q=5: k=7, the class number of S₅ (§3.3).
+- q=7: k=9, the table below.
+
 #### The group PGL(2,7)
 
-Use the actual model G=GL₂(F₇)/{cI | c∈F₇ nonzero}, with matrix
+This is the case q=7 of the preceding theorem. Use the actual model G=GL₂(F₇)/{cI | c∈F₇ nonzero}, with matrix
 multiplication and the scalar quotient. This defines the group
 independently of its order or class number. Its order is
 ((7²−1)(7²−7))/(7−1)=2016/6=336. The determinant modulo squares is
@@ -1234,11 +1319,11 @@ determinants; the reported printed p. 30 gives the same k and α.
 
 The explicit centralizer table gives κ=9+7+2·6+6+3·8+7=65.
 
-Prove the defect reduction, the projective matrix and field models, the
-simplicity input, the torus normalizers, the full eigenratio
-classification and the exact centralizers for both groups of this
-section.
-*Needs:* §§0.4, 1.1, 1.3, 2.2; CharacterTheory §9.1; FiniteGroupInvariants
+Prove the defect reduction, the class theorem for PGL₂(F_q) at every odd
+q, the projective matrix and field models, the simplicity input, the torus
+normalizers, the full eigenratio classification at q=7 and the exact
+centralizers for both groups of this section.
+*Needs:* §§0.2, 0.4, 1.1, 1.3, 2.2; CharacterTheory §9.1; FiniteGroupInvariants
 §§0.3, 0.7; Mathlib `Matrix.ProjectiveSpecialLinearGroup.rank_two_simple`,
 `GaloisField` and `Matrix.GeneralLinearGroup`.
 
@@ -1506,8 +1591,8 @@ subgroups. Hence the socle is ⟨a²⟩≅C₆, with classes 1, a⁶,
 This roadmap owns the explicit models above: their presentations or
 matrix and permutation models, orders, socles, exhaustive conjugacy
 classes, centralizer isomorphisms, class numbers of the centralizers and
-the values of κ. It owns the class-number order bound and finiteness of
-§0.1, the reusable class families of §0.2, the centred-group order bounds
+the values of κ. It owns the finiteness theorem of §0.1, the reusable
+class families of §0.2, the centred-group order bounds
 and the implication κ(G)≤50 ⇒ k(G)≤9 of §0.3, and the socle-parameter
 bounds of §0.4. It does not own a classification of all finite groups with
 at most nine classes, or of any socle slice: those are the literature
@@ -1517,8 +1602,9 @@ FiniteGroupInvariants; Frobenius kernels and complements and the classes
 of GL₂(F_q) belong to CharacterTheory. Characters of these groups and of
 their centralizers, the Drinfeld double and its modular data belong to
 HopfBraidingAndDoubles, which consumes κ as the number of simple modules
-of the double; the twisted-double enumeration belongs to
-QuasiHopfAlgebrasAndTwists, which consumes §0.1.
+of the double. Landau's order bound is Tau Ceti's
+`TauCeti.natCard_le_pow_two_pow_sub_one_of_natCard_conjClasses_le`, which
+realizes QuasiHopfAlgebrasAndTwists §4.4; this roadmap uses it.
 
 ## Exact supplier contracts
 
@@ -1545,7 +1631,7 @@ factors used for the abelian list of §2.1.
 
 ### From CharacterTheory
 
-Sections 8.1–8.2 supply `TauCeti.IsFrobeniusComplement`, the Frobenius
+Section 8.1 supplies `TauCeti.IsFrobeniusComplement`, the Frobenius
 kernel and its complement property, used by §0.2 case 3. Section 9.1
 supplies the four class families of `GL₂(F_q)`, with
 `TauCeti.card_conjClasses_GL2`, specialized in §§1.1, 3.5 and 3.8.
@@ -1557,14 +1643,21 @@ supplies the four class families of `GL₂(F_q)`, with
 pp. 1–6 are the source locators read for this roadmap. The full texts of
 [VLnil85], [VLsocle86] and [VLproperties86], and the tables of [VL85, VL86],
 were not read; their theorem and page locators below are reported, and the
-sentences citing them say so. No target depends on them: every model,
-class list and centralizer above is derived from its own presentation.
+sentences citing them say so. [Landau03] was not read either; it is cited
+for Landau's theorem as Tau Ceti's implementation cites it. No target
+depends on these unread texts: every model, class list and centralizer
+above is derived from its own presentation, and Landau's bound is a Tau
+Ceti theorem.
 
 - [CGR] A. Coste, T. Gannon and P. Ruelle, *Finite Group Modular Data*,
   [hep-th/0001158v2](https://arxiv.org/abs/hep-th/0001158v2),
   18 February 2000. Theorem 2 on printed p. 13 lists `Z₇⋊Z₆` and
   `SL₂(F₃)` among its groups; the proof on printed p. 14 states the values
   ℓ(2)=2, ℓ(3)=3, ℓ(4)=4 and ℓ(5)=8 used in §0.3.
+- [Landau03] E. Landau, *Über die Klassenzahl der binären quadratischen
+  Formen von negativer Discriminante*, Math. Ann. 56 (1903), 671–676. The
+  finiteness of the groups with a given class number and the effective
+  bound used in §0.1.
 - [Landauer] C. A. Landauer, *Simple Groups with 9, 10, and 11 Conjugate
   Classes*, PhD thesis, California Institute of Technology, 1973
   (submitted 11 July 1972),
