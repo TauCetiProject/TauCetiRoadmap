@@ -101,7 +101,9 @@ The work is sequenced in three milestones.
   `q = ±1`, KacMoodyPartII §§1.2, 1.3 and 1.5 for Layer 3, and its §§0.1 and 7.5 for the
   quasi-R-matrix of 2.1, which uses no crystal bases. It also needs ReductiveGroups §§9B, 9C,
   10B and Layer 6, QuantumGroups 8.5, ArtinAlgebras §0.2 and TemperleyLieb Layers 3 and 7. In
-  rank one, 7.1 is a direct computation with `H^•_q` of `B_k(sl₂)` and needs no crystal bases.
+  rank one, 7.1 is a direct computation with `H^•_q` of `B_k(sl₂)` and needs no crystal bases;
+  at `q = 1` its comparison with the cohomology of line bundles on the flag variety `ℙ¹` needs
+  SchubertGeometry S3.2 and S5.5–S5.6.
   10.4–10.7 then need only Layers 1, 3, 8 and 10 here and TemperleyLieb §§8.1–8.6, with its
   §§3.4, 4.2 and 7.4.
 - **Milestone B (type `A`, no canonical bases):** the same route for `SL_n`, `GL_n` and, through
