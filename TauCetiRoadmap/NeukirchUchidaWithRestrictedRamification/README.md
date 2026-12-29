@@ -19,6 +19,8 @@ full local Galois groups at two rational primes from Chenevier–Clozel. The hea
   density. If `G_{K₁,S₁}` and `G_{K₂,S₂}` are isomorphic as topological groups, then `K₁` and `K₂`
   are isomorphic. The same holds under Shimizu's weaker hypotheses (a)–(c) of §9.3, and when
   `δ_sup(S₁) + δ_inf(S₂) > 2 − 1/[K̃₁K̃₂ : ℚ]`, with `K̃_i` the Galois closure of `K_i` (§9.5).
+  It holds as well under the hypotheses of [Shimizu 2022, Thms. 5.5 and 5.7, Cor. 5.6] when the
+  totally real subfield there is `ℚ` (§9.6).
 
 With `S` all primes and `M = K` this is the weak form of Neukirch–Uchida. Some hypothesis on `S` is
 needed: for `S = ∅`, `G_{ℚ,∅}` and `G_{ℚ(√5),∅}` are both trivial. The sets `S` allowed by Theorem A
@@ -1181,9 +1183,11 @@ Proof. §§7.6 and 8.4 give `σ_*`. §8.2(ii) gives distinct decomposition group
 hypotheses persist: `P_{S_i(L_i)} = P_{S_i}`, and `(⋆_l)` passes to `L_i` by Lemma 1.17 (§7.6). Then
 §8.2(ii) over `L_i` and §2.1 give the restriction.
 
-Shimizu's totally-real clause makes the correspondence good between `T₁` and `T₂` when `T_i` comes
-from a totally real subfield of `K_i`, using [Shimizu 2022, Prop. 2.2] over totally real fields. It
-is not a target (Scope); §9.2 gives goodness above `P_{T_i}`, which suffices for §§9.3–9.5.
+Shimizu's totally-real clause makes the correspondence good between `T₁` and `T₂` when
+`T_i = T_{i,0}(K_i)` for a set `T_{i,0}` of primes of a totally real subfield `K_{i,0}` of `K_i`,
+using [Shimizu 2022, Prop. 2.2] over totally real fields. For `K_{i,0} ≠ ℚ` it is not a target
+(Scope). For `K_{i,0} = ℚ`, `T_{i,0}(K_i) ⊆ S_i` says `T_{i,0} ⊆ P_{S_i}`, and §9.2 gives goodness
+above `P_{S_i}`, which suffices for §§9.3–9.6.
 
 *Needs:* §§2.1, 7.6, 8.2, 8.4.
 
@@ -1326,6 +1330,37 @@ Proof.
   is `1/2 + 1 = 3/2`, which equals `2 − 1/[ℚ(i) : ℚ]`. So the strict inequality fails, as it must,
   since `ℚ ≇ ℚ(i)`.
 
+### 9.6 Totally real subfields equal to `ℚ`
+
+[Shimizu 2022, Thms. 5.5 and 5.7 and Cor. 5.6, with `K_{i,0} = ℚ`.] For `i = 1, 2` let `K_i` be a
+number field, `S_i` a set of primes of `K_i`, and `σ : G_{K₁,S₁} ≃ₜ* G_{K₂,S₂}`. Assume (a)
+`#P_{S_i} ≥ 2` for `i = 1, 2`, and, for one `i`, a set `T₀` of rational primes with `T₀(K_i) ⊆ S_i`
+and (c) some `l ∈ P_{S₁} ∩ P_{S₂}` with `S_{3−i}` satisfying `(⋆_l)`. Then `K₁ ≅ K₂` if any one of
+the following holds:
+
+- (Thm. 5.5) `T₀(K̃₁K̃₂)` has a nonzero Dirichlet density, and `K_j` has a complex place for one `j`;
+- (Cor. 5.6) `T₀(K_i)` has a nonzero Dirichlet density, `K₁/ℚ` and `K₂/ℚ` are Galois, and `K_j` is
+  totally imaginary for one `j`;
+- (Thm. 5.7) `δ_sup(T₀(K_i)) > 1/2`, and `K₁/ℚ` and `K₂/ℚ` are Galois.
+
+Proof. All primes of `K_i` above `T₀` lie in `S_i`, so `T₀ ⊆ P_{S_i}`. Let `N` be `K̃₁K̃₂` in the
+first case and `K_i` in the other two; it is Galois over `ℚ`, and in each case
+`δ_sup(T₀(N)) > 0`. The primes of `N` of degree at least `2` over `ℚ` have density `0`
+(Tau Ceti `TauCeti.hasDirichletDensity_higherDegreePrimes`), and those of degree one lie over
+`cs(N/ℚ)`, so `δ_sup(T₀(N)) = [N : ℚ] δ_sup(T₀ ∩ cs(N/ℚ))` by StableSetsOfPrimes §0.3. As
+`cs(N/ℚ) ⊆ cs(K_i/ℚ)`, `δ_sup(P_{S_i} ∩ cs(K_i/ℚ)) ≥ δ_sup(T₀ ∩ cs(N/ℚ)) > 0`, which is (b) of
+§9.3. Its (a) and (c) are those assumed, so §9.3 gives `K₁ ≅ K₂`. The conditions on complex places
+and on Galois closures are not used. Shimizu proves these theorems through the totally-real clause
+of his Thm. 2.6 and, for Thm. 5.7, his Prop. 4.3 (§2.5); for `K_{i,0} = ℚ` their hypotheses already
+contain those of Thm. 5.1.
+
+*Needs:* §9.3; StableSetsOfPrimes §0.3; Tau Ceti `TauCeti.hasDirichletDensity_higherDegreePrimes`.
+
+**Check.** The reduction uses `K_{i,0} = ℚ`. For `K₁ = K_{1,0} = ℚ(√2)` and `T_{1,0}` one of the two
+primes above each rational prime `≡ ±1 mod 8`, `T_{1,0}` has density `1/2` as a set of primes of
+`ℚ(√2)`, but contains no whole fibre, so `P_{T_{1,0}} = ∅`; fullness at `T_{1,0}` is then the
+totally real case of [Shimizu 2022, Prop. 2.2], which is not planned here (Scope).
+
 ## Scope and ownership
 
 This roadmap owns:
@@ -1347,7 +1382,8 @@ This roadmap owns:
   inertia modules of NSW Thm. 11.3.5 for possibly infinite `S` (Layer 7);
 - Ivanov's recognition of decomposition groups from the cyclotomic character, for possibly infinite
   `S` (Layer 8);
-- Shimizu's local correspondence, Thm. 5.1, Cor. 5.2 and Thm. 5.8 (Layer 9).
+- Shimizu's local correspondence, Thm. 5.1, Cor. 5.2 and Thm. 5.8, and his Thms. 5.5 and 5.7 and
+  Cor. 5.6 when the totally real subfield `K_{i,0}` is `ℚ` (Layer 9).
 
 It does not own:
 
@@ -1368,9 +1404,10 @@ It does not own:
   SelfDualAutomorphicRepresentationsWithPrescribedRamification §7.5.
 - **Fullness over totally real fields** [Chenevier–Clozel 2009, Rem. 5.3(i)], in the form
   [Shimizu 2022, Prop. 2.2], and what rests on it: the totally-real clause of [Shimizu 2022,
-  Thm. 2.6], and [Shimizu 2022, Thms. 5.5 and 5.7, Cor. 5.6]. Their proofs need fullness at primes
-  of `S` not above `P_S`, coming from a totally real subfield; the supplier plans only the case
-  over `ℚ`. Not targets here.
+  Thm. 2.6], and [Shimizu 2022, Thms. 5.5 and 5.7, Cor. 5.6] when the totally real subfield
+  `K_{i,0}` is not `ℚ`. Their proofs then need fullness at primes of `S` not above `P_S`, coming
+  from `K_{i,0}`; the supplier plans only the case over `ℚ`, and §9.6 treats `K_{i,0} = ℚ`. Not
+  targets here.
 - **Results assuming the Leopoldt conjecture** [Shimizu 2022, Rems. 5.4 and 5.9; Ivanov 2014,
   Prop. 1.3 and Cor. 1.4], and the converse direction of [Shimizu 2022, Lemma 1.2] for infinite `S`
   (§7.1): not targets.
@@ -1486,11 +1523,12 @@ Cors. 2.6–2.7, Lemma 3.4, Prop. 3.5, Rem. 3.6 and §3.4 for possibly infinite 
 Def. 2.1 and Lemma 2.2 for every `p`, but at `p = 2` they need Demushkin invariant `q ≠ 2` (§0.2,
 Checks; §8.1).
 
-[Shimizu 2022] was read in the published version. Two departures from it are made. The converse
+[Shimizu 2022] was read in the published version. Three departures from it are made. The converse
 direction of its Lemma 1.2, for infinite `S`, would give the weak Leopoldt conjecture for every
 `ℤ_l`-extension (§7.1), so Layer 7 replaces weak Leopoldt in Props. 1.1 and 1.15 and Lemma 1.3 by
 the finite generation of the kernel of `J → X_S`. Its Lemma 2.3 is proved with the `2`-Sylow case
-treated separately (§9.2). [Chenevier–Clozel 2009] was read in arXiv:0706.3336v2 for Thm. 5.1 and
+treated separately (§9.2). Its Thms. 5.5 and 5.7 and Cor. 5.6 with `K_{i,0} = ℚ` are reduced to its
+Thm. 5.1 (§9.6) instead of following its proofs. [Chenevier–Clozel 2009] was read in arXiv:0706.3336v2 for Thm. 5.1 and
 Rem. 5.3, which the supplier owns.
 
 ## References
