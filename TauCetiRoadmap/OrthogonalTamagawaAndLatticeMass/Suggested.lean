@@ -5,6 +5,7 @@ import TauCeti.LinearAlgebra.IntegralLattice.Signature
 import TauCeti.LinearAlgebra.IntegralLattice.Even
 import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
 import TauCeti.LinearAlgebra.IntegralLattice.PosDef.EvenUnimodular
+import TauCeti.NumberTheory.DirichletCharacter.GeneralizedBernoulli
 import TauCeti.NumberTheory.IntegralLattice.ClassNumber
 import TauCeti.NumberTheory.IntegralLattice.Mass
 import TauCeti.NumberTheory.IntegralLattice.LocalDensity.Basic
@@ -17,7 +18,8 @@ and Tau Ceti, the class finiteness of indefinite lattices of rank at least three
 Eichler's theorem (0.3), and the headline theorems of the positive-definite branch: the numerical
 mass formula for an arbitrary positive definite integral lattice of rank at least three (1.3), its
 rank-two form with the product over the primes taken in increasing order (1.3, through 1.4), the
-even-unimodular mass formula (3.1), the odd-unimodular mass formula (3.3) and the unconditional class counts in ranks 16, 24, 32 and 40.
+even-unimodular mass formula (3.1), the odd-unimodular mass formula (3.3) and the unconditional
+class counts in ranks 16, 24, 32 and 40.
 They are stated on Tau Ceti's native integral lattices, with Tau Ceti's class set
 `IntegralLattice.genusClasses`, mass `IntegralLattice.mass`, class number
 `IntegralLattice.classNumber`, Gram matrix `IntegralLattice.gramMatrix`, determinant
@@ -126,10 +128,13 @@ theorem evenUnimodularMass_eq {V : Type*} [AddCommGroup V] [Module ℚ V] (L : I
     L.mass = bernoulliFullMass (Module.finrank ℤ L / 2) := by
   sorry
 
-/-- `4^(m−1) · (B_m(1/4) − B_m(3/4))`, the generalized Bernoulli number `B_{m,χ}` of the nontrivial
-character `χ` modulo 4, with Mathlib's Bernoulli polynomials `Polynomial.bernoulli`. -/
-def chiFourBernoulli (m : ℕ) : ℚ :=
-  4 ^ (m - 1) * ((Polynomial.bernoulli m).eval (1 / 4) - (Polynomial.bernoulli m).eval (3 / 4))
+/-- The generalized Bernoulli number `B_{m,χ}` of the nontrivial character `χ` modulo 4 is
+`4^(m−1) · (B_m(1/4) − B_m(3/4))`, with Mathlib's Bernoulli polynomials `Polynomial.bernoulli`. -/
+theorem generalizedBernoulli_chiFour (m : ℕ) :
+    DirichletCharacter.generalizedBernoulli (ZMod.χ₄.ringHomComp (Int.castRingHom ℚ)) m =
+      4 ^ (m - 1) *
+        ((Polynomial.bernoulli m).eval (1 / 4) - (Polynomial.bernoulli m).eval (3 / 4)) := by
+  sorry
 
 /-- The full mass of the genus of `ℤⁿ` for `n > 0`, as a product of Bernoulli numbers, and `0` at
 `n = 0`. With `m = n / 2` and `P r = ∏_{j=1}^{r} |B_{2j}/(4j)|` it is `1/2` for `n = 1`,
@@ -144,7 +149,8 @@ def oddUnimodularFullMass (n : ℕ) : ℚ :=
     (2 ^ (n / 2) + if n % 8 = 1 ∨ n % 8 = 7 then 1 else -1) / 2 *
       ∏ j ∈ Finset.Icc 1 (n / 2), |bernoulli (2 * j) / (4 * (j : ℚ))|
   else if n % 4 = 2 then
-    |chiFourBernoulli (n / 2)| / (2 * (n : ℚ)) *
+    |DirichletCharacter.generalizedBernoulli (ZMod.χ₄.ringHomComp (Int.castRingHom ℚ)) (n / 2)| /
+        (2 * (n : ℚ)) *
       ∏ j ∈ Finset.Ico 1 (n / 2), |bernoulli (2 * j) / (4 * (j : ℚ))|
   else
     (2 ^ (n / 2) - 1) * (2 ^ (n / 2 - 1) + if n % 8 = 0 then 1 else -1) / (2 * (n : ℚ)) *

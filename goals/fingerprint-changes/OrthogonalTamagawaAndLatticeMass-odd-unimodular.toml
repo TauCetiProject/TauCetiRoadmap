@@ -1,7 +1,7 @@
 [[section]]
 key = "OrthogonalTamagawaAndLatticeMass.Layer3"
 from_fp = "8bb5edaa9366"
-to_fp = "cfea4e38e956"
+to_fp = "3d704bed14ec"
 fp_rule = 1
 kind = "strengthened"
 note = "The layer gains §3.3, the mass of the odd unimodular lattices of every positive rank."
@@ -11,5 +11,5 @@ roadmap = "OrthogonalTamagawaAndLatticeMass"
 kind = "editorial"
 fp_rule = 1
 sections = 26
-digest = "279f5f50f99f04178bbdd04a21a91b841a1fe6bde4b4c1aae793fcef3231a8c3"
-note = "The scope and reading guide now name the odd unimodular evaluation of §3.3; what each existing section asks to be proved is unchanged."
+digest = "0c882bc93b1545d9bce70b1b3e7a7a8a9232cd6892edd4f61e43fe4400c2afbd"
+note = "The scope, the reading guide and the lists of suppliers now name the odd unimodular evaluation of §3.3 and what it uses, and an anchor keeps the old link to Layer 3; what each existing section asks to be proved is unchanged."
