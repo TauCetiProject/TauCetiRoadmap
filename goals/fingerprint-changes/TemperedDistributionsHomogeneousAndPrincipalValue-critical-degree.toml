@@ -1,0 +1,15 @@
+[[section]]
+key = "TemperedDistributionsHomogeneousAndPrincipalValue.Layer2"
+from_fp = "ec9572d375c6"
+to_fp = "cec267bd48ff"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 2.4–2.8"
+
+[[roadmap]]
+roadmap = "TemperedDistributionsHomogeneousAndPrincipalValue"
+kind = "editorial"
+fp_rule = 1
+sections = 20
+digest = "d85c5bcb11e38a08730865ed064bbfb10687d6e82911f174081bb68b53d68342"
+note = "Only the opening material changed: the Summary and the guide to the layers now mention 2.4–2.8. The text, the Conventions and the Lean signatures of these sections are unchanged."
