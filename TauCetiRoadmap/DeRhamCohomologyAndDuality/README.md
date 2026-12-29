@@ -261,7 +261,7 @@ form `d(|x|^(3/2))` lies outside the closed `C¹` theory and inside this layer.
 ### Dependencies
 
 Tau Ceti local primitives and their covering space
-(`Geometry/Manifold/DifferentialForm/LocalPrimitive.lean`) and smooth path integrals; Mathlib
+(`Geometry/Manifold/DifferentialForm/LocalPrimitive/Basic.lean`) and smooth path integrals; Mathlib
 covering maps with path and homotopy lifting.
 
 ## Layer 2: smooth chains over manifolds with boundary and corners
@@ -1268,7 +1268,7 @@ smooth chains.
   `TauCeti.PrimitiveSpace.translate`, and, for a closed `C^r` form (`r ≥ 1`) with complete
   coefficients on a finite-dimensional Hausdorff smooth manifold,
   `TauCeti.exists_contMDiff_isPrimitiveOn` and `TauCeti.PrimitiveSpace.isCoveringMap_proj`
-  (`Geometry/Manifold/DifferentialForm/LocalPrimitive.lean`) and
+  (`Geometry/Manifold/DifferentialForm/LocalPrimitive/Basic.lean`) and
   `TauCeti.exists_mextDeriv_eq_of_simplyConnectedSpace`
   (`Geometry/Manifold/DeRham/SimplyConnected.lean`);
   `ModelWithCorners.locallyPathConnectedSpace` (`Geometry/Manifold/Topology.lean`).

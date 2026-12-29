@@ -1203,9 +1203,10 @@ integral of §5.1, under the name `eintegral`. This roadmap does not wait for th
 - `TauCeti/MeasureTheory/Integral/EReal/Basic.lean`: `erealIntegral`, its values `⊥` and `⊤`,
   monotonicity, negation and monotone convergence.
 
-The version of Tau Ceti that `Suggested.lean` is compiled against does not have `erealIntegral`,
-`chiSqDiv` and `convexOn_log_toReal_hellingerIntegral`. `Suggested.lean` writes out the definition of
-the first and does not use the other two.
+The version of Tau Ceti that `Suggested.lean` is compiled against has `chiSqDiv`
+(`TauCeti/InformationTheory/ChiSquaredDivergence/Basic.lean`) and does not have `erealIntegral` and
+`convexOn_log_toReal_hellingerIntegral`. `Suggested.lean` writes out the definition of
+`erealIntegral` and does not use the other two.
 
 ### From RenyiDivergenceAndPrivacy
 

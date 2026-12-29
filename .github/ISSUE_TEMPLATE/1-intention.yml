@@ -46,6 +46,7 @@ body:
         - AgeingClassesAndCoherentSystems
         - AlgebraicCircuitsAndValiantsClasses
         - AlgebraicCurves
+        - AlgebraicFoliations
         - AlgebraicKTheory
         - AlgebraicModularFormsAndSerreWeights
         - AlgebraicModularFormsAndSerreWeightsPartII
@@ -249,6 +250,7 @@ body:
         - ConsumerTheoryDuality
         - ContinuousTimeMarkovChains
         - ContinuumRandomTrees
+        - ControlledPermutationNetworks
         - ConvexAnalysisAndDuality
         - ConvexLifting
         - ConvolutionLayersAdjointsAndSpectra
@@ -333,6 +335,7 @@ body:
         - DynamicalDegreesOfRationalMaps
         - DysonBrownianMotion
         - ECM
+        - EValues
         - EdgeSeparatorsOfMinorSparseGraphs
         - EffectiveBoundsPartII
         - EffectiveClassNumbers
@@ -451,6 +454,7 @@ body:
         - FloatingPointArithmetic
         - FlowMatching
         - FluidInterfacesAndBoundaryLayersDictionary
+        - FluidMechanicsAndKineticTheoryDictionary
         - Foams
         - FoliationCStarAlgebras
         - Forcing
@@ -506,6 +510,7 @@ body:
         - GenericDoublePointInterpolation
         - GenericQuantumGroupTensorCategories
         - GenusOneCurvesAndJacobians
+        - GeometricCalculusOfVariationsDictionary
         - GeometricCurrents
         - GeometricFreyMazur
         - GeometricKLRAlgebras
@@ -617,6 +622,7 @@ body:
         - HostKraSeminormsAndCubeMeasures
         - HyperbolicDynamicsAndThermodynamicFormalism
         - HyperbolicSystemsOfConservationLaws
+        - HyperbolizationOfHakenManifolds
         - HyperellipticCurves
         - Hyperfunctions
         - HypergeometricMotives
@@ -814,6 +820,7 @@ body:
         - MetastabilityAndCapacitiesOfMarkovChains
         - MetricPoincareInequalities
         - MinimalConesAndBernsteinProblem
+        - MinimalModelProgramDictionary
         - MinimalRealizationsOfLinearSystems
         - MinimumCostFlowsAndWeightedBipartiteMatching
         - MixedAndNonconformingFiniteElements
@@ -963,6 +970,7 @@ body:
         - PoissonApproximation
         - PolicyGradientMethods
         - PolyaUrnsAndExchangeableSequences
+        - PolyhedralAndCubicalComplexesDictionary
         - PolylogarithmFunctions
         - Polylogarithms
         - PolynomialDecompositionAndRittTheory
@@ -1084,7 +1092,9 @@ body:
         - RefinedTraceMethodsPartII
         - ReflectionInvariantTheory
         - RegretMinimizationAndEquilibria
+        - RegularCellComplexes
         - RegularSplittingsAndMMatrices
+        - RegularSturmLiouvilleProblems
         - Regularity
         - RegularizationOfLinearIllPosedProblems
         - RelativeFarguesFontaine
@@ -1129,6 +1139,7 @@ body:
         - SchemeAndStackFoundations
         - SchemeKTheoryOperations
         - SchemeKTheoryOperationsPartII
+        - SchnirelmannDensityAndAdditiveBases
         - ScholzeFunctorAndModpCohomologyOfTheLubinTateTower
         - SchrodingerOperatorsAndSpectralTypes
         - SchubertGeometry
@@ -1239,6 +1250,7 @@ body:
         - StableReduction
         - StableReductionPartII
         - StableRegularity
+        - StableSetsOfPrimes
         - StableSupremumLadder
         - StackPointsAndResidualGerbes
         - StandardDistributions
@@ -1309,6 +1321,7 @@ body:
         - TopologicalQuantumOrderAndSpectralStability
         - TopologicalSheafCohomology
         - ToricIdealsAndMarkovBases
+        - ToricLogarithmicAndTropicalGeometryDictionary
         - ToricWeakFactorization
         - ToroidalEmbeddings
         - ToroidalSemistableReduction
@@ -1320,6 +1333,7 @@ body:
         - TransitiveModelsAndAbsoluteness
         - TriangulineVarietyAndItsLocalModel
         - TropicalAndBerkovichArithmetic
+        - Trusses
         - TurningPointsAndUniformAiryExpansions
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
@@ -1347,6 +1361,7 @@ body:
         - VertexOperatorAlgebrasAndTensorCategories
         - VirtualFundamentalClass
         - VirtualFundamentalClassPartII
+        - VirtualPropertiesOfThreeManifoldGroups
         - VonNeumannAlgebras
         - WaveEquationsOnLorentzianManifolds
         - WeakFactorizationOfBirationalMaps
