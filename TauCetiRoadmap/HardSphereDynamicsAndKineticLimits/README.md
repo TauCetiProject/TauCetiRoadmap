@@ -821,6 +821,35 @@ Prove: for `0 < ε < ρ`, `μ > 0` and a measurable `f⁰` with `∫ f⁰ < ∞`
 
 *Needs:* §1.1, §3.1, §9.3, §9.5, Mathlib `EuclideanSpace.volume_ball`.
 
+### 9.7 Maxwellians of every mass
+
+For a mass `ρ ≥ 0`, an inverse temperature `β > 0` and a mean velocity `u ∈ E`, define the Maxwellian of mass
+ρ as `ρ M_{β,u}`, with `M_{β,u}` the probability density of §9.1. A local Maxwellian is
+`(t, x, v) ↦ ρ(t, x) M_{β(t,x), u(t,x)}(v)` for measurable fields `ρ ≥ 0`, `β > 0` and `u` on `ℝ × X`; it is
+measurable on `ℝ × X × E` and is a Maxwellian of mass `ρ(t, x)` at each `(t, x)`.
+
+API:
+
+- Moments: `∫ ρM_{β,u}(v) dv = ρ`, `∫ v ρM_{β,u}(v) dv = ρu` and `∫ |v|² ρM_{β,u}(v) dv = ρ(|u|² + d/β)`, from
+  the mean `u` and the covariance `β⁻¹ • 1` of the Gaussian law of §9.1.
+- Galilean shift: `ρM_{β,u}(v) = ρM_{β,0}(v − u)`.
+- Collision invariance: `ρM(v') ρM(w') = ρM(v) ρM(w)` for `(v', w') = σ_ω(v, w)` and every unit vector ω,
+  both sides being `ρ²` times the two sides of the collision invariance of §9.1; for `ρ > 0` the logarithm
+  of `ρM_{β,u}` lies in `span{1, v_1, …, v_d, |v|²}`.
+
+**Checks.**
+
+- d = 1, ρ = 2, β = 1, u = 0: the value at 0 is `2/√(2π) ≈ 0.797885`, twice that of §9.1, and the mass is 2.
+- `ρ = 0` gives the zero function, which is a local Maxwellian with every β and u.
+- A sum of Maxwellians is not collision invariant: in d = 2, `f = M_{1,0} + M_{2,0}` at `v = (1, 0)`, `w = 0`
+  and `ω = (1, 1)/√2` has `σ_ω(v, w) = ((1/2, −1/2), (1/2, 1/2))`, and
+  `f(v) f(w) ≈ 0.213632 × 0.477465 ≈ 0.102002` before the collision against
+  `f(v') f(w') ≈ 0.317015² ≈ 0.100498` after it.
+- Second moment, d = 3, ρ = 2, β = 2, `u = (1, 0, 0)`: `ρ(|u|² + d/β) = 2(1 + 3/2) = 5`; the formula with
+  `d β` in place of `d/β` would give 14.
+
+*Needs:* §2.1, §9.1.
+
 ### Examples
 
 On the unit torus, the Maxwellian grand canonical measure is the hard-sphere gas at equilibrium; its correlation functions are time independent and converge to products of Maxwellians in the Boltzmann–Grad limit by §9.6.
@@ -922,6 +951,52 @@ Prove `HardSphere.tendsto_empirical_of_correlation`: on a flat position space, l
 
 *Needs:* §1.1, §1.3, §9.3, §9.5, §10.1, §10.3, §10.4, Mathlib `ProbabilityTheory.meas_ge_le_variance_div_sq`, `GaussianFourier.integral_rexp_neg_mul_sq_norm`.
 
+### 10.6 Collision increments and the collision measure
+
+For `ψ : X × E → ℝ`, phase-space points `z_i = (x_i, v_i)` and a unit vector ω, define the collision increment
+`Δψ(z_1, z_2, ω) = ψ(x_1, v_1') + ψ(x_2, v_2') − ψ(z_1) − ψ(z_2)` with `(v_1', v_2') = σ_ω(v_1, v_2)`; for a
+function ψ of the velocity alone it is `Δψ(v, w, ω) = ψ(v') + ψ(w') − ψ(v) − ψ(w)` with `(v', w') = σ_ω(v, w)`.
+Define the collision measure μ on `(X × E)² × S^{d−1}` as the image of `μ_X ⊗ vol ⊗ vol ⊗ ⟨v_2 − v_1, ω⟩_+ σ_S`
+under `(x, v_1, v_2, ω) ↦ ((x, v_1), (x, v_2), ω)`, written
+`dμ(z_1, z_2, ω) = δ_{x_1−x_2} ⟨v_2 − v_1, ω⟩_+ dσ_S(ω) dv_1 dv_2 dx_1`: two particles at the same position,
+weighted by the hard-sphere kernel `⟨w − v, ω⟩_+` of §10.2. Its disintegration at `z_1` is `dμ_{z_1}(z_2, ω) = δ_{x_2−x_1} ⟨v_2 − v_1, ω⟩_+ dσ_S(ω) dv_2 dx_2`, so
+that `∫ F dμ = ∫ (∫ F(z_1, z_2, ω) dμ_{z_1}(z_2, ω)) dz_1` for every nonnegative measurable F. BGSS2023 (1.2.2)
+writes the disintegration in this sign, and BGSS2023 (1.3.6) writes the image of μ under `ω ↦ −ω`, with
+`⟨v_1 − v_2, ω⟩_+`.
+
+API:
+
+- Collision invariants: `Δψ = 0` for every function ψ of the velocity in `span{1, v_1, …, v_d, |v|²}`, by the
+  conservation laws of §2.1, and μ-almost everywhere for `ψ(x, v) = a(x) + b(x)·v + c(x)|v|²`, since
+  `x_1 = x_2` on the support of μ.
+- Symmetries: Δψ is invariant under `ω ↦ −ω` (`σ_{−ω} = σ_ω`) and under the swap `(z_1, z_2, ω) ↦ (z_2, z_1, −ω)`,
+  and changes sign under the involution Θ of §2.2 applied to the velocities at fixed positions; μ is invariant
+  under the swap and under Θ, by §2.2. So the measures with `⟨v_1 − v_2, ω⟩_+` and with `⟨v_2 − v_1, ω⟩_+`
+  integrate Δψ, and every product of Δψ with a function even in ω, to the same value.
+- The weak form of §10.2 in increments: for g and ψ as there,
+  `∫ Q(g, g) ψ dv = ½ ∫∫∫ ⟨w − v, ω⟩_+ g(v) g(w) Δψ(v, w, ω) dσ_S(ω) dw dv`. Route: in the form with `¼` of §10.2
+  the gain part `−¼ ∫ ⟨w − v, ω⟩_+ g(v') g(w') Δψ` becomes `+¼ ∫ ⟨w − v, ω⟩_+ g(v) g(w) Δψ` under Θ, which
+  preserves the kernel and the measure and reverses Δψ.
+- The loss rate: by the total cross-section formula of §2.2, for every measurable `h ≥ 0`,
+  `∫ h(z_2) dμ_{z_1}(z_2, ω) = ω_{d−1} ∫ |w − v_1| h(x_1, w) dw`; for `h = g`, `g(z_1)` times it is the loss
+  term of §10.2.
+
+**Checks.**
+
+- d = 2, `v = (1, 0)`, `w = 0`, `ω = (1, 1)/√2`: `σ_ω(v, w) = ((1/2, −1/2), (1/2, 1/2))`. For `ψ(v) = |v|²`,
+  `Δψ = 1/2 + 1/2 − 1 − 0 = 0`; for `ψ(v) = v_1²`, `Δψ = 1/4 + 1/4 − 1 − 0 = −1/2`, so a single squared
+  component is not a collision invariant; at the image `((1/2, −1/2), (1/2, 1/2), −ω)` under Θ the increment
+  of `v_1²` is `+1/2`.
+- The sign matters only for functions that are not even in ω: for `F(z_1, z_2, ω) = ⟨v_2 − v_1, ω⟩ h(z_1, z_2)`
+  with h bounded, nonnegative, compactly supported and `∫ h dμ > 0`, `∫ F dμ > 0`, since F is positive where
+  the density `⟨v_2 − v_1, ω⟩_+` of μ is, and the image of μ under `ω ↦ −ω` gives `−∫ F dμ`, while the two
+  measures agree on `|F|`.
+- Dimension 1: `σ_ω(v, w) = (w, v)` for `ω = ±1`, so `Δψ ≡ 0` for every function of the velocity, and for every
+  ψ on phase space μ-almost everywhere; both sides of the weak form vanish, in agreement with `Q ≡ 0` there,
+  since `g(v') g(w') = g(w) g(v)`.
+
+*Needs:* §2.1, §2.2, §10.2, Mathlib `MeasureTheory.Measure.map`, `MeasureTheory.Measure.toSphere`.
+
 ### Examples
 
 In dimension `d ≥ 2` the stationary Maxwellian gas on the unit torus satisfies the law of large numbers with no further hypothesis (§9.4–9.6 and §10.5); in dimension 1 the Boltzmann–Grad scaling keeps `μ_ε = 1`, the particle number converges in law to `ProbabilityTheory.poissonMeasure 1`, and the law of large numbers fails (Checks of §10.5). Out of equilibrium, for `d ≥ 2`, the law of large numbers holds under `HardSphere.LanfordStatement d` on the interval `[0, T₀]` that the proposition provides for the constants `C₀`, β₀ of the datum, with the mild solution it provides as the limit (§10.5).
@@ -938,6 +1013,7 @@ Layers 1–2, 7 and 9; Mathlib (the sphere measure, Gaussian integrals, dominate
 - A roadmap on the Boltzmann equation (Cauchy problem, H theorem, characterisation of collision invariants; GST2013 §2.2–2.3) consumes §2.2, §9.1 and §10.2–10.3.
 - Roadmaps on infinite hard-sphere systems (Alexander1976), on short-range potentials (GST2013 Part III) and on uniform bounds for the number of collisions reuse the two-body problem (Layer 4) and Alexander's theorem (Layer 6).
 - A roadmap on dispersing billiards and the ergodicity of hard-sphere systems consumes the two-body problem as the billiard outside a ball (Layer 4) and the flat torus (§1.3).
+- FluidMechanicsAndKineticTheoryDictionary takes its Maxwellians of every mass from §9.7 (its Conventions and §§6.1, 6.2 and 6.8) and the collision increments and the hard-sphere collision measure from §10.6 (its §§6.1 and 6.5–6.7); it also uses §§1.1–1.3, 2.1, 2.2, 3.4, 8.1, 9.1, 10.2 and 10.3.
 
 ## Worked examples
 

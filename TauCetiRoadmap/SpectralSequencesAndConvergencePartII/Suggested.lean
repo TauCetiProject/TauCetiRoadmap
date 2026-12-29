@@ -53,10 +53,13 @@ Headline theorems that are not statable at the pins, and what each lacks:
   of a double complex, with the augmentations they inherit, be injective resolutions;
 * the pairings of exact couples satisfying Massey's conditions, the multiplicativity of the
   spectral sequences of filtered and double complexes (5.1–5.3), and the Bockstein spectral
-  sequence with its higher Bocksteins, limit page and convergence (6.1, 6.2): neither library has
-  bigraded exact couples (StableHomotopyKTheory §7.22) or the spectral sequence of an exact couple
-  (SpectralSequencesAndConvergence §6.1), and the limit-page and convergence statements need the
-  limit page and convergence structures of SpectralSequencesAndConvergence §§1.4 and 3.2.
+  sequence with its higher Bocksteins, limit page and convergence (6.1, 6.2): the pinned Tau Ceti
+  has bigraded exact couples (StableHomotopyKTheory §7.22) and the spectral sequence of an exact
+  couple (SpectralSequencesAndConvergence §6.1), as `TauCeti.ExactCouple` and
+  `TauCeti.ExactCouple.spectralSequence`
+  (`TauCeti/Algebra/Homology/SpectralSequence/ExactCouple.lean`), but neither library has
+  morphisms of exact couples, and the limit-page and convergence statements need the limit page
+  and convergence structures of SpectralSequencesAndConvergence §§1.4 and 3.2.
 -/
 
 noncomputable section

@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Probability.Moments.Covariance
+import TauCeti.Probability.Moments.Covariance.Basic
 
 /-!
 # Stochastic approximation with averaging: target signatures

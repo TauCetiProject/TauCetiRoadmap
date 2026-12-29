@@ -4,7 +4,7 @@ public import Mathlib
 public import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Positive
 public import TauCeti.MeasureTheory.Measure.ProjectiveLimit.Countable
 public import TauCeti.Probability.Distributions.ChiSquared.Basic
-public import TauCeti.Probability.Moments.Covariance
+public import TauCeti.Probability.Moments.Covariance.Basic
 public import TauCeti.Probability.Process.MarkovChain
 
 /-!
