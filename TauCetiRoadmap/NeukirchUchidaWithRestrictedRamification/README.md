@@ -1593,7 +1593,9 @@ Rem. 5.3, which the supplier owns.
   surfaces and the Grothendieck conjecture*, arXiv:2511.06725; cited for scope only.
 - [Chenevier–Clozel 2009] G. Chenevier, L. Clozel, *Corps de nombres peu ramifiés et formes
   automorphes autoduales*, J. Amer. Math. Soc. **22** (2009), 467–519; read in arXiv:0706.3336v2 —
-  Thm. 5.1, Rem. 5.3(i)–(iii). Owned by SelfDualAutomorphicRepresentationsWithPrescribedRamification.
+  Thm. 5.1, Rem. 5.3(i)–(iii). Thm. 5.1 is owned by
+  SelfDualAutomorphicRepresentationsWithPrescribedRamification (§7.5); Rem. 5.3(i) over totally real
+  fields other than `ℚ` is a target of neither roadmap (Scope).
 - [Saïdi–Tamagawa 2019] M. Saïdi, A. Tamagawa, *The `m`-step solvable anabelian geometry of number
   fields*, arXiv:1909.08829 — Lemma 4.3, cited by [Shimizu 2022, Lemma 1.6]. **Not read**; §7.3
   proves the lemma directly.
