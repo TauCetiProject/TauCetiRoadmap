@@ -55,7 +55,7 @@ Define `TauCeti.ComplexProjectiveSpace.fubiniStudyMeasure n := (uniformSphereMea
 - it is invariant under `Matrix.unitaryGroup (Fin (n + 1)) ℂ` (`SMulInvariantMeasure`). A unitary matrix acts on `E_n` as a real linear isometry, `uniformSphereMeasure` is carried to itself by real linear isometries (`LinearIsometryEquiv.map_uniformSphereMeasure`), and `mk n` intertwines the two actions (`smul_mk`);
 - it is invariant under the projective unitary group `TauCeti.ProjectiveUnitaryGroup (Fin (n + 1)) ℂ`, under the permutation matrices, and under the diagonal unitaries.
 
-The natural measure on pure states as the image of the uniform measure on the sphere is [Życzkowski–Sommers 2001, §II.A].
+That the map `S²ⁿ⁺¹ → ℂPⁿ` taking a unit vector to its line preserves volume is [Kuperberg 2006, §2], where it is the generalized Hopf fibration.
 
 *Needs:* §0.1; StandardDistributions §12.1; Tau Ceti `TauCeti.Topology.ComplexProjectiveSpace.ProjectiveUnitary`.
 
@@ -69,7 +69,7 @@ The natural measure on pure states as the image of the uniform measure on the sp
 
 Prove that every s-finite measure `ν` on ℂPⁿ that is invariant under `Matrix.unitaryGroup (Fin (n + 1)) ℂ` equals `ν univ • fubiniStudyMeasure n` (`eq_measure_univ_smul_fubiniStudyMeasure`), and in particular that `fubiniStudyMeasure n` is the only invariant probability measure. Apply Tau Ceti's `MeasureTheory.eq_measure_univ_smul_map_smul_const` with the right-invariant probability measure `TauCeti.haarProb (Matrix.unitaryGroup (Fin (n + 1)) ℂ)`, the transitive action and the joint measurability of §0.1, first to `fubiniStudyMeasure n` and then to `ν`, as `TauCeti.Probability.Distributions.Uniform.Sphere.Rotation` does for the sphere. Deduce that for every `p : ComplexProjectiveSpace n`, `(haarProb (Matrix.unitaryGroup (Fin (n + 1)) ℂ)).map (· • p) = fubiniStudyMeasure n`, independently of `p` (`MeasureTheory.map_smul_const_eq_of_isPretransitive`).
 
-The uniqueness of an invariant measure on a homogeneous space `G/H` up to a scalar is [Knapp 2002, Theorem 8.36] for Lie groups and [Knapp 2017, Theorem 6.18] for locally compact groups; ℂPⁿ is the homogeneous space `U(n+1)/(U(1) × U(n))` (`TauCeti.ComplexProjectiveSpace.unitaryQuotientHomeomorph`).
+The uniqueness of an invariant measure on a homogeneous space `G/H` up to a scalar is [Knapp 2002, Theorem 8.36] for Lie groups and [Knapp 2017, Theorem 6.18] for locally compact groups; ℂPⁿ is the homogeneous space `U(n+1)/(U(1) × U(n))` (`TauCeti.ComplexProjectiveSpace.unitaryQuotientHomeomorph`). The description of the natural measure on pure states as the law of a column of a Haar unitary is [Życzkowski–Sommers 2001, §II.A].
 
 *Needs:* §1.1; RepresentationTheory/CompactGroups §0.1; Tau Ceti `MeasureTheory.eq_measure_univ_smul_map_smul_const`, `MeasureTheory.map_smul_const_eq_of_isPretransitive`.
 
@@ -154,7 +154,7 @@ Route for the cell measure:
 - For the cover and the null intersections: a point `t` of the simplex lies in the cell of an index minimizing `tᵢ / bᵢ` over the `i` with `bᵢ > 0`; ties lie on hyperplanes, which are null (`MeasureTheory.Measure.addHaar_affineSubspace`), and cells with `b i = 0` are null.
 - The `n = 0` case is the single point, of measure `1 = b 0`.
 
-That barycentric coordinates are the ratios of the contents of the simplexes into which a point divides the fundamental simplex is [Sommerville 1929, Ch. VI, §4, p. 74], and the determinant formula for the content of a simplex is [Sommerville 1929, Ch. VIII, §4, Eqs. (4·4)–(4·5), p. 124]; the plane and space cases go back to [Möbius 1827, §§23 and 25].
+That barycentric coordinates are proportional to the contents of the simplexes into which a point divides the fundamental simplex is [Sommerville 1929, Ch. VI, §4, p. 74], and the determinant formula for the content of a simplex is [Sommerville 1929, Ch. VIII, §4, Eqs. (4·4)–(4·5), p. 124]; the plane and space cases go back to [Möbius 1827, §§23 and 25].
 
 *Needs:* §2.2; Tau Ceti `TauCeti.Probability.map_coords_dirichletMeasure_eq_withDensity`; Mathlib `convexHull`, `MeasureTheory.Measure.addHaar_image_linearMap`, `MeasureTheory.Measure.addHaar_affineSubspace`, `Convex.addHaar_frontier`, `Matrix.cramer`.
 
@@ -193,7 +193,7 @@ Let `P_x = x x*` be the rank-one projector of a unit vector, which depends only 
 
 Route: expand in coordinates and average over the diagonal unitaries `diag(e^{iθ₀}, …, e^{iθₙ})`, which preserve `μ_FS` (§1.1). A monomial `xᵢ x̄ⱼ` with `i ≠ j` is multiplied by `e^{i(θᵢ − θⱼ)}`. A monomial `xᵢ xⱼ x̄ₖ x̄ₗ` with `{i, j} ≠ {k, l}` as multisets has some coordinate with net exponent `m ∈ {±1, ±2}`, and the phase `θ = π/2` in that coordinate multiplies it by `e^{imπ/2} ≠ 1`. So both kinds integrate to zero. The surviving terms, `‖xᵢ‖²`, `‖xᵢ‖⁴` and `‖xᵢ‖² ‖xⱼ‖²` (`i ≠ j`), have the Dirichlet moments of §2.2.
 
-The identity `∫ (x x*)^⊗t dμ_FS = binom(N + t − 1, t)⁻¹ Π_sym` for `N = n + 1` is [Scott 2006, §II, Lemma 1, Eq. (2)]; the case `t = 2` written as `(1 + SWAP)/(N(N+1))`, and its partial-trace form, are [Scott 2006, Eqs. (6)–(8)], and the same constant is [Renes–Blume-Kohout–Scott–Caves 2004, §II, Eq. (13)]. The second statement above follows from `t = 2` and `2 Tr(Π_sym (A ⊗ B)) = Tr A Tr B + Tr(AB)` with `A = φφ*`, `B = ψψ*`.
+The identity `∫ (x x*)^⊗t dμ_FS = binom(N + t − 1, t)⁻¹ Π_sym` for `N = n + 1` is [Scott 2006, §II, Lemma 1, Eq. (2)]; the right-hand side for `t = 2` is written out as `(1 + SWAP)/(N(N+1))`, with its partial-trace form, in [Scott 2006, §II, Eqs. (6)–(8)], there for weighted 2-designs, and the same constant is [Renes–Blume-Kohout–Scott–Caves 2004, §II, Eq. (13)]. The second statement above follows from `t = 2` and `2 Tr(Π_sym (A ⊗ B)) = Tr A Tr B + Tr(AB)` with `A = φφ*`, `B = ψψ*`.
 
 *Needs:* §1.1, §2.2; Tau Ceti `TauCeti.Topology.ComplexProjectiveSpace.HermitianProjector`.
 
@@ -240,7 +240,7 @@ Outside it: the Fubini–Study form and its normalization (ComplexKahlerGeometry
 
 ## Provenance
 
-A Lean 4 development of Layers 1 and 2 on Mathlib's `Projectivization` carrier is in [`zblore/born-volume-lean`](https://github.com/zblore/born-volume-lean/tree/f010a36) at commit `f010a36`. It defines the measure through Haar measure, proves uniqueness and the Gaussian description, proves the law of the squared moduli by a direct change of variables, and proves the cell theorem by vertex-replacement determinants. That development was first written in [`zblore/csd-lean4`](https://github.com/zblore/csd-lean4/commit/9d3ab329c51cb6e960a49a51cb1b92105795c098), where the pushforward first appears in commit `9d3ab329`. This roadmap specifies the mathematics afresh on Tau Ceti's carrier and suppliers; the repository is a cited source, not the specification.
+A Lean 4 development of Layers 1 and 2 on Mathlib's `Projectivization` carrier is in [`zblore/born-volume-lean`](https://github.com/zblore/born-volume-lean/tree/f010a36) at commit `f010a36`. It defines the measure through Haar measure, proves uniqueness and the Gaussian description, proves the law of the squared moduli by a direct change of variables, and proves the cell theorem by vertex-replacement determinants. That development was first written in [`zblore/csd-lean4`](https://github.com/zblore/csd-lean4/commit/9d3ab329c51cb6e960a49a51cb1b92105795c098), where the law of the squared moduli first appears in commit `9d3ab329`. This roadmap specifies the mathematics afresh on Tau Ceti's carrier and suppliers; these repositories are cited sources, not the specification.
 
 ## References
 
