@@ -446,7 +446,7 @@ connected fibres. On points it is a direct summand of the fppf sheaf `Aⁿ`, pro
 assertion without changing its values by sheafification. (Conrad, *Gross–Zagier revisited*, §7,
 Theorem 7.2 and its proof, pp. 101–102, and Theorem 7.5, p. 103; Chai–Conrad–Oort, §1.7.4.)
 *Needs:* A0.1, A1.1–A1.2; finite projective modules and their splittings; Tau Ceti
-`GroupScheme/Kernel`; Mathlib's subcanonical fppf topology; A1.9(1) and (4) for the ring
+`GroupScheme/Kernel/Basic`; Mathlib's subcanonical fppf topology; A1.9(1) and (4) for the ring
 `End_S(A)` and its action on points.
 
 **Checks.**
@@ -618,7 +618,7 @@ scheme-theoretic kernel of `[n]`, the fibre product of `[n]` with the zero secti
 `TauCeti.GroupScheme.isPullback_kernel_left` identifies with Tau Ceti's kernel of a group-scheme
 homomorphism; the statement does not need its finite flatness, which is A3.2, and it holds for
 every integer `n` (`A[0] = A` with exponent `0`, and `A[−n] = A[n]`). *Needs:* A1.5; Tau Ceti
-`GroupScheme/Kernel`.
+`GroupScheme/Kernel/Basic`.
 
 **Checks.**
 
@@ -790,7 +790,7 @@ for all abelian schemes, with no commutativity hypothesis. Prove:
 5. *Kernels of ideals.* For a left ideal `𝔞 ⊆ O`, `A[𝔞]` is the subfunctor
    `T ↦ {x ∈ A(T) : a · x = 0 for all a ∈ 𝔞}`. It is represented by the closed subgroup scheme
    `⋂_{a ∈ 𝔞} ker ι(a)`, cut out by the sum of the ideal sheaves of the scheme-theoretic kernels
-   (Tau Ceti `GroupScheme/Kernel`); if `a₁, …, a_r` generate `𝔞` as a left ideal, it is
+   (Tau Ceti `GroupScheme/Kernel/Basic`); if `a₁, …, a_r` generate `𝔞` as a left ideal, it is
    `ker ι(a₁) ∩ ⋯ ∩ ker ι(a_r)`. Its formation commutes with base change, `𝔞 ⊆ 𝔟` gives
    `A[𝔟] ⊆ A[𝔞]`, and `A[𝔞 + 𝔟] = A[𝔞] ∩ A[𝔟]`. If `𝔞` is two-sided, `A[𝔞]` is stable under
    `ι(O)` and its point groups are `O/𝔞`-modules. For `n ∈ ℤ`, `A[nO] = A[n]`, the kernel of `[n]`
@@ -826,7 +826,7 @@ RingAction.baseChange, AbelianScheme.idealKernel with idealKernel_baseChange and
 idealKernel_intCast, and AbelianScheme.invariantDifferentialAction.
 
 *Needs:* A0.1, A0.2, A0.3, A1.1, A1.2, A1.3, A1.7; Mathlib `yonedaGrpFullyFaithful`; Tau Ceti
-`GroupScheme/Kernel`, `CategoryTheory.CommGrp.instPreadditive`, `AbelianScheme.baseChangeFunctor`,
+`GroupScheme/Kernel/Basic`, `CategoryTheory.CommGrp.instPreadditive`, `AbelianScheme.baseChangeFunctor`,
 `AbelianScheme.endBaseChange`, `AbelianScheme.eq_of_baseChange_eq_on_connectedComponents`,
 `AbelianScheme.injective_baseChange_map_of_field`,
 `AbelianScheme.baseChangeFunctor_map_injective_of_isIso_app`, `AbelianScheme.identityIsTerminal`,
@@ -1230,7 +1230,7 @@ IsAbelianIsogeny.baseChange; multiplicativity of ranks under composition; and
 the field comparison (over `Spec K` it is equivalent to Tau Ceti's `IsIsogeny`, finite and
 surjective: surjectiveHom_flat below supplies flatness). The
 proof uses that a finite locally free surjection is an fppf cover; translation identifies
-`A ×_B A` with `A × ker f`. *Needs:* A0.1, A1.2; Tau Ceti `IsIsogeny`, `GroupScheme.IsIsogeny`, `GroupScheme/Kernel`
+`A ×_B A` with `A × ker f`. *Needs:* A0.1, A1.2; Tau Ceti `IsIsogeny`, `GroupScheme.IsIsogeny`, `GroupScheme/Kernel/Basic`
 ; SchemeAndStackFoundations §1.15 (torsors).
 
 **Checks.**
@@ -4914,7 +4914,7 @@ algebra. These targets use no cohomological trace formula. The abelian cohomolog
   `rigidifiedPicardFunctor` and `RigidifiedLineBundle`; the Tate module of an abelian group
   `TauCeti.TateModule p A`
   with its `ℤ_p`-module structure and `TateModule.free_of_natCard`; kernels of homomorphisms of
-  group schemes over a base with their base change (`TauCeti/AlgebraicGeometry/GroupScheme/Kernel`);
+  group schemes over a base with their base change (`TauCeti/AlgebraicGeometry/GroupScheme/Kernel/Basic`);
   over a field, `isMonHom_of_one_hom` (a pointed morphism of abelian varieties is a homomorphism)
   and `AbelianVariety.Hom.equivPointed`; the Albanese predicate `AbelianVariety.IsAlbanese`; Riemann
   forms `TauCeti.AlmostComplexStructure.IsRiemannForm`, with the weight-one Hodge structure
@@ -5145,7 +5145,7 @@ The field carrier, additive endomorphism ring, multiplication and products are i
 and the tangent-dimension comparison in `.TangentSpace`. Relative kernels use
 `TauCeti.GroupScheme.kernelBaseChangeSchemeIso` and
 `TauCeti.GroupScheme.isPullback_kernel_left` from
-`TauCeti.AlgebraicGeometry.GroupScheme.Kernel`, on `Grp (Over S)` over any scheme `S`. The affine-base
+`TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic`, on `Grp (Over S)` over any scheme `S`. The affine-base
 isogeny predicate is in `TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Basic`.
 Rigidified line bundles and their classes are in
 `TauCeti.AlgebraicGeometry.LineBundle.Rigidified.Basic`, and their presheaf is
