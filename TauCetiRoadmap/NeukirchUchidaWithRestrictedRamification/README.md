@@ -248,7 +248,7 @@ Let `κ` be an `ℓ`-adic field and `p ≠ ℓ` an odd prime.
 
 *Lean:* `isOfDecompositionType_of_isProPSylow` ((a)).
 
-*Needs:* §0.2; LocalFieldsRamification (the tame frame); ProfiniteProPGroups Layer 2; Tau Ceti
+*Needs:* §0.2; ProfiniteProPGroups Layer 2; Tau Ceti
 `TauCeti.isProP_wildInertiaSubgroup`, `TauCeti.tameQuotientEquiv`, `TauCeti.exists_isProPSylow`.
 
 **Checks.**
@@ -296,7 +296,7 @@ maps to the `n`-th power of the Frobenius of `κ` in the torsion-free `(Gal(κ'/
 Under fullness, DecompositionGroupsOfNumberFields §4.2 gives more (the whole set of Frobenius lifts),
 and Layers 2–5 use that instead.
 
-*Needs:* §§0.2–0.3; LocalFieldsRamification (the tame frame).
+*Needs:* §§0.2–0.3; Tau Ceti `TauCeti.tameQuotientEquiv`.
 
 **Check.** `κ = ℚ_p`, `κ'` the maximal unramified extension: no open subgroup of `Ẑ` has a maximal
 pro-`l` quotient of `l`-decomposition type, and indeed `ℚ_p(μ_l)(l)` is ramified.
@@ -782,8 +782,8 @@ and (W′) drops the vanishing of `H²(Gal(K_S/K_∞), ℚ_l/ℤ_l)` from `(†�
 
 ### 7.1 The inertia modules
 
-[Shimizu 2022, Prop. 1.1; NSW, Thm. 11.3.5 and Cor. 10.5.4, for possibly infinite `S` and without
-the weak Leopoldt conjecture.] Let `J_𝔭 = Ind_{Γ_𝔭}^{Γ}(I(K_𝔭(l)/K_𝔭)_{G_{K_∞,𝔭}})`, the compactly
+[Shimizu 2022, Prop. 1.1; NSW, Thm. 11.3.5, for possibly infinite `S` and without the weak
+Leopoldt conjecture.] Let `J_𝔭 = Ind_{Γ_𝔭}^{Γ}(I(K_𝔭(l)/K_𝔭)_{G_{K_∞,𝔭}})`, the compactly
 induced module of the coinvariants of the inertia group of the maximal pro-`l` extension of `K_𝔭`,
 and `J = ∏_{𝔭 ∈ S ∖ S_l} J_𝔭`. There is a canonical exact sequence of `Λ`-modules
 `J → X_S → X_{S_l} → 0` whose kernel `J⁰` is finitely generated over `Λ`, and `J⁰ = 0` for the
@@ -792,25 +792,13 @@ finitely decomposed, `J_𝔭 ≅ Λ/l^{t_𝔭}` with `l^{t_𝔭} = #μ(K_𝔭)(l
 completely decomposed, and `J_𝔭 = 0` if `μ_l ⊄ K_𝔭`. `X_{S_l}` is finitely generated over `Λ` [NSW,
 Prop. 11.3.1].
 
-**Riemann's existence theorem** [NSW, Thm. 10.5.1 and Cor. 10.5.4, which allow any, possibly
-infinite, `T ⊇ S ⊇ S_l ∪ S_∞`]. Let `S ⊇ S_l` be any set of primes of `K`, `F ⊆ K_S` a Galois
-extension of `K` with no nontrivial `l`-extension unramified outside `S_l` (`F` is
-`l`-`S_l`-closed), and `A` an `l`-primary abelian group with trivial action. Then
-`H^i(Gal(K_S/F), A) = 0` for `i ≥ 2`, and there is an isomorphism of `Gal(F/K)`-modules
-`H¹(Gal(K_S/F), A) ≅ ⊕'_{𝔭 ∈ (S ∖ S_l)(F)} H¹(F_𝔭, A)`. Here `(S ∖ S_l)(F)` is the profinite space
-of primes of ArithmeticGaloisDuality §R02.7.1, and `⊕'` is the colimit, over the finite
-`K ⊆ K' ⊆ F`, of `⊕_{𝔭 ∈ (S ∖ S_l)(K')} H¹(K'_𝔭, A)` [NSW, remark after Cor. 10.5.4]. No roadmap
-states it, so it is a target here, proved as in [NSW, §10.5]: `Gal(K_S(l)/F)` is free pro-`l` by
-Neumann's theorem (ArithmeticGaloisDuality §R02.7.2), and the comparison of abelianizations is
-local and global class field theory (ClassFieldTheory Layers 7 and 13), in the limit over `K'`.
-
 Proof sketch. Write `F = K_{S_l}(l)` and `N = Gal(K_S(l)/F)`, normal in `H = Gal(K_S(l)/K_∞)` with
 quotient `H' = Gal(F/K_∞)`; `X_S = H^{ab}` and `X_{S_l} = H'^{ab}`.
 
 - *`N` and its inertia.* `F` is `l`-`S_l`-closed, so every prime of `F` not above `l` has local
   degree divisible by `l^∞` (ArithmeticGaloisDuality §R02.7.2, first step of the proof). By Neumann's
   theorem (ArithmeticGaloisDuality §R02.7.2) `H^i(N, ℤ/l) = 0` for `i ≥ 2`. Riemann's existence
-  theorem above gives `H¹(N, ℚ_l/ℤ_l) ≅ ⊕'_{𝔭 ∈ (S ∖ S_l)(F)} H¹(F_𝔭, ℚ_l/ℤ_l)`; the maximal
+  theorem (§7.8) gives `H¹(N, ℚ_l/ℤ_l) ≅ ⊕'_{𝔭 ∈ (S ∖ S_l)(F)} H¹(F_𝔭, ℚ_l/ℤ_l)`; the maximal
   abelian pro-`l` extension of `F` unramified outside `S` lies in `K_S(l)`, so `N` and
   `Gal(K_S/F)` have the same `H¹`. As `F_𝔭` is the maximal unramified pro-`l` extension of `K_𝔭`,
   `H¹(F_𝔭, ℚ_l/ℤ_l) = H¹(I_𝔭(l), ℚ_l/ℤ_l)`, with `I_𝔭(l)` the inertia group of `K_𝔭(l)/K_𝔭`.
@@ -840,8 +828,8 @@ used here, and is not available. For `S` all primes, the group vanishes for ever
 conjecture for every `ℤ_l`-extension, which is open. The finite generation of `J⁰` takes the
 converse's place in §§7.2 and 7.5.
 
-*Needs:* ArithmeticGaloisDuality §§R02.3.1, R02.4.4, R02.7.1–R02.7.2; IntegralIwasawaTheory §§2.3,
-2.4a, 2.6; PadicMeasuresIwasawaAlgebras §5.2; ClassFieldTheory Layers 7 and 13.
+*Needs:* §7.8; ArithmeticGaloisDuality §§R02.3.1, R02.4.4, R02.7.2; IntegralIwasawaTheory §§2.3,
+2.4a, 2.6; PadicMeasuresIwasawaAlgebras §5.2.
 
 **Checks.**
 
@@ -1043,6 +1031,30 @@ open.
 density zero. `ℚ` has only the cyclotomic `ℤ_l`-extension, and (F) for it only asks that `S ∖ {l}`
 be infinite (§7.5).
 
+### 7.8 Riemann's existence theorem
+
+[NSW, Thm. 10.5.1 and Cor. 10.5.4, which allow any, possibly infinite, `T ⊇ S ⊇ S_l ∪ S_∞`.] Let
+`S ⊇ S_l` be any set of primes of `K`, `F ⊆ K_S` a Galois extension of `K` with no nontrivial
+`l`-extension unramified outside `S_l` (`F` is `l`-`S_l`-closed), and `A` an `l`-primary abelian
+group with trivial action. Then `H^i(Gal(K_S/F), A) = 0` for `i ≥ 2`, and there is an isomorphism
+of `Gal(F/K)`-modules `H¹(Gal(K_S/F), A) ≅ ⊕'_{𝔭 ∈ (S ∖ S_l)(F)} H¹(F_𝔭, A)`. Here `(S ∖ S_l)(F)`
+is the profinite space of primes of ArithmeticGaloisDuality §R02.7.1, and `⊕'` is the colimit,
+over the finite `K ⊆ K' ⊆ F`, of `⊕_{𝔭 ∈ (S ∖ S_l)(K')} H¹(K'_𝔭, A)` [NSW, remark after
+Cor. 10.5.4].
+
+Proof, as in [NSW, §10.5]: `Gal(K_S(l)/F)` is free pro-`l` by Neumann's theorem
+(ArithmeticGaloisDuality §R02.7.2), and the comparison of abelianizations is local and global class
+field theory (ClassFieldTheory Layers 7 and 13), in the limit over `K'`.
+
+By subject the theorem sits beside Neumann's theorem in ArithmeticGaloisDuality Layer R02.7, which
+does not state it; no roadmap on `main` does, so it is a target here.
+
+*Needs:* ArithmeticGaloisDuality §§R02.3.1, R02.7.1–R02.7.2; ClassFieldTheory Layers 7 and 13.
+
+**Check.** `S = S_l`: then `(S ∖ S_l)(F)` is empty, and the theorem says `H¹(Gal(K_{S_l}/F), A) = 0`.
+This holds because `F` has no `l`-extension unramified outside `S_l`, so `Gal(K_{S_l}/F)` has no
+nontrivial `l`-primary abelian quotient.
+
 ## Layer 8: decomposition groups from the cyclotomic character
 
 ### 8.1 Tame inertia and non-open intersections
@@ -1080,7 +1092,8 @@ procyclic subgroup would be both `I_{𝔓,p} ∩ D_{𝔔,p}` and `D_{𝔓,p} ∩
 `I_{𝔓,p} ∩ I_{𝔔,p} = 1`, against `≅ ℤ_p`. For the second statement, a `p`-Sylow subgroup of
 `D_𝔓 ∩ D_𝔔` lies in one of `D_𝔔`.
 
-*Needs:* §§0.1–0.3; ProfiniteProPGroups Layer 9; ClassFieldTheory §13.1.
+*Needs:* §§0.1–0.4; ProfiniteProPGroups Layer 9; ClassFieldTheory §13.1;
+DecompositionGroupsOfNumberFields §2.2.
 
 **Check.** Without `μ_4 ⊆ K` the invariant `q = 2` occurs. For `ℓ ≡ 3 mod 4` the `2`-Sylow subgroup
 of `G_{ℚ_ℓ}` is `ℤ_2(1) ⋊ ℤ_2` with `u = ℓ`, and its abelianization `ℤ_2/(ℓ − 1) × ℤ_2` has torsion
@@ -1108,7 +1121,7 @@ subgroup of `D_𝔓` contains pro-`p` subgroups with `dim H¹(−, 𝔽_p)` arbi
 `p`-Sylow subgroup, an extension of `ℤ_p` by `ℤ_p` or smaller (§0.3), so it is generated by two
 elements.
 
-*Needs:* §§6.1, 8.1; DecompositionGroupsOfNumberFields §2.2.
+*Needs:* §§0.3, 6.1, 8.1; DecompositionGroupsOfNumberFields §2.2.
 
 **Check.** Two primes in `P_S` are needed as soon as one of `𝔓, 𝔔` lies over a prime of `P_S`: if
 `P_S = {p}` and both lie over `p`, §8.1 applies with no prime. For `K = ℚ` and `S = {2, 3}`, `𝔓`
@@ -1253,8 +1266,7 @@ Proof. Lemma 2.3:
    subgroups in a group of order at most `2`, trivial since `G_{κ₁}` is torsion-free. So `N` is
    pro-`p` and lies in the wild inertia, the maximal normal pro-`p` subgroup [NSW, Cor. 7.5.7].
 4. The tame quotients are therefore isomorphic. They determine the residue cardinality and the
-   Frobenius lifts [Shimizu 2022, proof of Lemma 2.3] (LocalFieldsRamification,
-   `TauCeti.tameQuotientEquiv`).
+   Frobenius lifts [Shimizu 2022, proof of Lemma 2.3] (Tau Ceti `TauCeti.tameQuotientEquiv`).
 5. Inflation `H¹(G_{κ₂}, ℤ/p^n) ↪ H¹(G_{κ₁}, ℤ/p^n)`, with
    `#H¹(G_κ, ℤ/p^n) = #Hom((κ^×)^∧, ℤ/p^n) = p^{n([κ:ℚ_p]+1)} #μ_{p^n}(κ)`, gives the degree
    inequality as `n → ∞`.
@@ -1267,7 +1279,8 @@ over `ℓ₁` and that `[K_{1,𝔭₁} : ℚ_{ℓ₁}] ≤ [K_{2,σ_*𝔭₁} : 
 are now full there, and §§2.2–2.3 for `P_{T_i}(K_i)` give goodness and the equality of split
 primes.
 
-*Needs:* §§0.2–0.3, 2.2–2.3, 6.1, 8.1; ClassFieldTheory Layer 7; LocalFieldsRamification.
+*Needs:* §§0.2–0.3, 2.2–2.3, 6.1, 8.1; ClassFieldTheory Layer 7; Tau Ceti
+`TauCeti.tameQuotientEquiv`.
 
 **Check.** For `Ω₁ = κ̄₁`, Lemma 2.3 applies to `α` and to `α⁻¹`, and gives `[κ₁ : ℚ_p] = [κ₂ : ℚ_p]`,
 as DecompositionGroupsOfNumberFields §4.2 does for isomorphisms of full local Galois groups.
@@ -1339,10 +1352,16 @@ Proof.
 - *Lemma 4.5.* Let `n = [K : ℚ]` and `C = cs(K̃/ℚ)`, of density `1/[K̃ : ℚ]` (Tau Ceti
   `NumberField.Chebotarev.hasDirichletDensity_splitCompletely`), so that `C(K)` has density
   `n/[K̃ : ℚ]` (StableSetsOfPrimes §0.3). The primes of `S` outside `C(K)` contribute at most
-  `1 − n/[K̃ : ℚ]`. Those inside lie in `S^{s,ff}`, of upper density `n δ_sup(P_{S^s})`, or above
-  `C ∖ P_{S^s}`, where at most `n − 1` of the `n` primes above each rational prime lie in `S`. These
-  contribute at most `(n − 1)(1/[K̃ : ℚ] − δ_sup(P_{S^s}))`. Adding up, with
-  `δ_sup(S^{s,ff}) = n δ_sup(P_{S^s})`, gives the bound; `δ_inf` is the same.
+  `1 − n/[K̃ : ℚ]`. Bound the rest for each `s > 1` before taking limits. Let `f(s)` and `g(s)` be
+  the normalized prime sums over `P_{S^s} ⊆ C` and over `C ∖ P_{S^s}`; the normalizing sums of `ℚ`
+  and of `K` have ratio tending to `1`, which does not affect the limits. Above each rational prime of
+  `P_{S^s}` all `n` primes lie in `S`, and above each one of `C ∖ P_{S^s}` at most `n − 1` do, all of
+  norm `ℓ`. So the primes of `S` inside `C(K)` contribute at most
+  `n f(s) + (n − 1) g(s) = f(s) + (n − 1)(f(s) + g(s))`, and `f(s) + g(s) → 1/[K̃ : ℚ]`. Taking
+  `lim sup` gives `δ_sup(P_{S^s}) + (n − 1)/[K̃ : ℚ]`, and `δ_sup(S^{s,ff}) = n δ_sup(P_{S^s})`; with
+  the first term this is the bound. For `δ_inf` take `lim inf` instead, the other terms converging.
+  The upper densities of the two pieces cannot be added: the piece above `C ∖ P_{S^s}` is large
+  exactly where `f(s)` is small.
 - *Lemma 4.6.* Along any sequence `s_n → 1⁺` realizing `δ_inf(T)`, the normalized sums over `T` and
   over `S ∖ T` add up to those over `S`, which converge to `δ(S)`.
 - *Thm. 5.8.* By StableSetsOfPrimes §0.3 and Lemma 4.5,
@@ -1384,8 +1403,9 @@ first case and `K_i` in the other two; it is Galois over `ℚ`, and in each case
 (Tau Ceti `TauCeti.hasDirichletDensity_higherDegreePrimes`), and those of degree one lie over
 `cs(N/ℚ)`, so `δ_sup(T₀(N)) = [N : ℚ] δ_sup(T₀ ∩ cs(N/ℚ))` by StableSetsOfPrimes §0.3. As
 `cs(N/ℚ) ⊆ cs(K_i/ℚ)`, `δ_sup(P_{S_i} ∩ cs(K_i/ℚ)) ≥ δ_sup(T₀ ∩ cs(N/ℚ)) > 0`, which is (b) of
-§9.3. Its (a) and (c) are those assumed, so §9.3 gives `K₁ ≅ K₂`. The conditions on complex places
-and on Galois closures are not used. Shimizu proves these theorems through the totally-real clause
+§9.3. Its (a) and (c) are those assumed, so §9.3 gives `K₁ ≅ K₂`. The conditions on complex places, the
+total imaginarity in Cor. 5.6, and the Galois condition on `K_{3−i}` are not used; that `K_i/ℚ` is
+Galois is used, for `N = K_i`. Shimizu proves these theorems through the totally-real clause
 of his Thm. 2.6 and, for Thm. 5.7, his Prop. 4.3 (§2.5); for `K_{i,0} = ℚ` their hypotheses already
 contain those of Thm. 5.1.
 
@@ -1414,7 +1434,8 @@ This roadmap owns:
 - full decomposition groups above two rational primes in `S`, as a consequence of the supplier's
   theorem over `ℚ` (Layer 6);
 - Shimizu's recovery of the cyclotomic `ℤ_l`-extension and its character from `G_{K,S}`, with the
-  inertia modules of NSW Thm. 11.3.5 for possibly infinite `S` (Layer 7);
+  inertia modules of NSW Thm. 11.3.5 and Riemann's existence theorem [NSW, Thm. 10.5.1], both for
+  possibly infinite `S` (Layer 7);
 - Ivanov's recognition of decomposition groups from the cyclotomic character, for possibly infinite
   `S` (Layer 8);
 - Shimizu's local correspondence, Thm. 5.1, Cor. 5.2 and Thm. 5.8, and his Thms. 5.5 and 5.7 and
@@ -1497,7 +1518,7 @@ It does not own:
   of order invertible in `R_{K,S}` (§8.3); §R02.4.4: finiteness of `H^i(G_{K,S}, ℤ/l)` for finite
   `S` (§7.1).
 - §R02.7.2: Neumann's theorem, the local degrees of `p`-`S_p`-closed fields, and inflation from
-  maximal pro-`p` quotients [NSW, Thm. 10.4.2, Cors. 10.4.4, 10.4.8] (§7.1).
+  maximal pro-`p` quotients [NSW, Thm. 10.4.2, Cors. 10.4.4, 10.4.8] (§§7.1, 7.8).
 
 ### From IntegralIwasawaTheory
 
@@ -1518,17 +1539,16 @@ It does not own:
 
 ### From ClassFieldTheory
 
-- Layer 7: the local Artin map `κ^× → G_κ^{ab}` (§9.2); Layer 13, §13.1: the Hilbert class field and
-  the principal ideal theorem `isPrincipal_map_hilbertClassField` (§8.1), and ray class fields
-  (§7.1).
+- Layer 7: the local Artin map `κ^× → G_κ^{ab}` (§§7.8, 9.2); Layer 13, §13.1: the Hilbert class
+  field and the principal ideal theorem `isPrincipal_map_hilbertClassField` (§8.1), and ray class
+  fields (§7.8).
 
-### From ProfiniteProPGroups, LocalGaloisGroups, LocalFieldsRamification and ProfiniteCohomology
+### From ProfiniteProPGroups, LocalGaloisGroups and ProfiniteCohomology
 
 - ProfiniteProPGroups Layer 2 (existence and conjugacy of Sylow subgroups), Layer 7 (`IsDemushkin`,
   open subgroups), Layer 9 (`isDemushkin_marked_of_q_ne_two`).
 - LocalGaloisGroups Layers 1, 2 and 4: `H²(G_κ, 𝔽_p)`, inflation from `G_κ(p)`, the free/Demushkin
   dichotomy for `G_κ(p)`.
-- LocalFieldsRamification: the tame quotient and wild inertia.
 - ProfiniteCohomology Layers 5 and 11: inflation–restriction and cohomological dimension.
 
 ### From Mathlib and the rest of Tau Ceti

@@ -38,8 +38,10 @@ Not stated here: the technical condition and Ivanov's Theorem 3.5 and Corollary 
 need `⟨⟨H⟩⟩_U` and supernatural indices of the cohomological argument; the local correspondence
 and its invariants (Layer 2), which need DecompositionGroupsOfNumberFields §4.2, not declared at the
 pin; the `ℤ_l`-ranks of Layers 3–4, which need IntegralIwasawaTheory §2.7a, not declared at the
-pin; Layers 7–8 and the form (9.3) of Theorem B, whose condition `(⋆_l)` quantifies over the
-`ℤ_l`-extensions of `K` and needs the modules of IntegralIwasawaTheory §2.3; and the density form
+pin; Layers 7–8, and the forms 9.3 and 9.6 of Theorem B, whose hypothesis `(⋆_l)` asks, for
+every `ℤ_l`-extension `K_∞/K`, that Frobenius elements generate an open subgroup of
+`Gal(K_∞K_{∞,0}/K)`; the pin has Tau Ceti's `ZpExtension` but not the cyclotomic `ℤ_l`-extension of
+a number field, nor Frobenius elements in an infinite abelian extension; and the density form
 (9.5), which needs the Galois closures of `K₁` and `K₂` in a common algebraic closure of `ℚ`.
 
 Suggested home: `TauCeti/NumberTheory/NumberField/Anabelian/RestrictedRamification/`.
