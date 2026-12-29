@@ -26,8 +26,6 @@ The headline theorems are `fourier_translate`, `fourier_smulLeftCLM_exp_inner`,
 `isHomogeneous_ofIntegrableWeighted`, `isHomogeneous_fourier_iff`, `isHomogeneous_delta_zero`,
 `rieszDistribution_apply`, `differentiable_rieszDistribution_apply`,
 `isHomogeneous_rieszDistribution`, `fourier_rieszDistribution`, `rieszDistribution_neg_finrank`,
-`integrable_prod_mul_kernel_mul`, `integral_mul_integral_kernel_comm`,
-`contDiff_integral_kernel_mul`, `integral_fderiv_mul_integral_kernel`,
 `smulLeftCLM_norm_sq_rieszDistribution`, `lineDerivOp_rieszDistribution`,
 `laplacian_rieszDistribution`, `sphericalFinitePart_apply`,
 `tendsto_integral_sphericalFinitePart`, `dilate_sphericalFinitePart`,
@@ -55,8 +53,7 @@ reflection and dilation rules.
 The prose headlines of the README, and why each is prose: the transform of `|x|^{−α}` for
 complex `0 < Re α < n` and the value `u₀` (one instance each of `fourier_rieszDistribution` and of
 the definition); the residues of `∫ |x|^z φ` (a corollary of `rieszDistribution_apply` and
-`differentiable_rieszDistribution_apply` with the poles of `Γ`); polynomial and logarithmic
-factors (elementary bounds that give the hypotheses of the theorems of §2.4); the powers of the
+`differentiable_rieszDistribution_apply` with the poles of `Γ`); the powers of the
 Laplacian and the logarithm (iteration and the derivative in `z` of
 `laplacian_rieszDistribution`); the radius of subtraction, the first pole of `|x|^z` and convolution
 with a principal value (corollaries of `sphericalFinitePart_apply` and
@@ -301,72 +298,19 @@ theorem rieszDistribution_neg_finrank :
         delta (0 : V) := by
   sorry
 
-/-! ### 2.4 Integrals against two densities -/
-
-section Paired
-
-variable {𝕜 : Type*} [RCLike 𝕜] {K f g : V → 𝕜} {k : ℕ}
-
-/-- **Absolute convergence** (README §2.4): a kernel integrable against `(1 + |x|²)^{−k}`, a
-density bounded by a multiple of `(1 + |x|²)^{−k}` and a density integrable against
-`(1 + |x|²)^k` have an absolutely convergent double integral, with the constant `2^k`. -/
-theorem integrable_prod_mul_kernel_mul {A : ℝ}
-    (hK : Integrable (fun x => ((1 + ‖x‖ ^ 2) ^ k)⁻¹ • K x))
-    (hf : AEStronglyMeasurable f) (hfA : ∀ x, ‖f x‖ ≤ A * ((1 + ‖x‖ ^ 2) ^ k)⁻¹)
-    (hg : Integrable (fun x => (1 + ‖x‖ ^ 2) ^ k • g x)) :
-    Integrable (fun p : V × V => f p.1 * K (p.1 - p.2) * g p.2) (volume.prod volume) ∧
-      ∫ p : V × V, ‖f p.1 * K (p.1 - p.2) * g p.2‖ ∂(volume.prod volume) ≤
-        2 ^ k * A * (∫ x, ‖((1 + ‖x‖ ^ 2) ^ k)⁻¹ • K x‖) *
-          ∫ x, ‖(1 + ‖x‖ ^ 2) ^ k • g x‖ := by
-  sorry
-
-/-- **Exchange** (README §2.4): the two densities may be exchanged when the kernel is reflected. -/
-theorem integral_mul_integral_kernel_comm {A : ℝ}
-    (hK : Integrable (fun x => ((1 + ‖x‖ ^ 2) ^ k)⁻¹ • K x))
-    (hf : AEStronglyMeasurable f) (hfA : ∀ x, ‖f x‖ ≤ A * ((1 + ‖x‖ ^ 2) ^ k)⁻¹)
-    (hg : Integrable (fun x => (1 + ‖x‖ ^ 2) ^ k • g x)) :
-    ∫ x, f x * ∫ y, K (x - y) * g y = ∫ y, g y * ∫ x, K (-(y - x)) * f x := by
-  sorry
-
-/-- **Differentiation** (README §2.4): for `f` of class `C¹` bounded with its derivative by a
-multiple of `(1 + |x|²)^{−k}`, the derivative of `K ∗ f` falls on `f`. -/
-theorem contDiff_integral_kernel_mul {A : ℝ} {f K : V → 𝕜}
-    (hK : Integrable (fun x => ((1 + ‖x‖ ^ 2) ^ k)⁻¹ • K x))
-    (hf : ContDiff ℝ 1 f) (hfA : ∀ x, ‖f x‖ ≤ A * ((1 + ‖x‖ ^ 2) ^ k)⁻¹)
-    (hfA' : ∀ x, ‖fderiv ℝ f x‖ ≤ A * ((1 + ‖x‖ ^ 2) ^ k)⁻¹) :
-    ContDiff ℝ 1 (fun x => ∫ y, K (x - y) * f y) ∧
-      ∀ x v, fderiv ℝ (fun x => ∫ y, K (x - y) * f y) x v =
-        ∫ y, K (x - y) * fderiv ℝ f y v := by
-  sorry
-
-/-- **Integration by parts** (README §2.4): a derivative moves from one density to the other, with
-the opposite sign, across a kernel that depends only on the difference. -/
-theorem integral_fderiv_mul_integral_kernel {A : ℝ} {m : ℕ} {f g K : V → 𝕜}
-    (hK : Integrable (fun x => ((1 + ‖x‖ ^ 2) ^ k)⁻¹ • K x))
-    (hm : k + (finrank ℝ V : ℝ) / 2 < m) (hf : ContDiff ℝ 1 f) (hg : ContDiff ℝ 1 g)
-    (hfA : ∀ x, ‖f x‖ ≤ A * ((1 + ‖x‖ ^ 2) ^ m)⁻¹)
-    (hfA' : ∀ x, ‖fderiv ℝ f x‖ ≤ A * ((1 + ‖x‖ ^ 2) ^ m)⁻¹)
-    (hgA : ∀ x, ‖g x‖ ≤ A * ((1 + ‖x‖ ^ 2) ^ m)⁻¹)
-    (hgA' : ∀ x, ‖fderiv ℝ g x‖ ≤ A * ((1 + ‖x‖ ^ 2) ^ m)⁻¹) (v : V) :
-    ∫ x, fderiv ℝ f x v * ∫ y, K (x - y) * g y =
-      -∫ x, f x * ∫ y, K (x - y) * fderiv ℝ g y v := by
-  sorry
-
-end Paired
-
-/-! ### 2.5 Derivatives of the Riesz family -/
+/-! ### 2.4 Derivatives of the Riesz family -/
 
 section RieszDerivatives
 
 open scoped LineDeriv Laplacian
 
-/-- **Multiplication by `|x|²`** (README §2.5): `|x|² u_z = (z + n)/(2π) u_{z+2}`. -/
+/-- **Multiplication by `|x|²`** (README §2.4): `|x|² u_z = (z + n)/(2π) u_{z+2}`. -/
 theorem smulLeftCLM_norm_sq_rieszDistribution (z : ℂ) :
     smulLeftCLM ℂ (fun x : V => ((‖x‖ ^ 2 : ℝ) : ℂ)) (rieszDistribution V z) =
       ((z + finrank ℝ V) / (2 * π)) • rieszDistribution V (z + 2) := by
   sorry
 
-/-- **The gradient of the Riesz family** (README §2.5):
+/-- **The gradient of the Riesz family** (README §2.4):
 `(z + n − 2) ∂_v u_z = 2π z ⟨x, v⟩ u_{z−2}`. -/
 theorem lineDerivOp_rieszDistribution (z : ℂ) (v : V) :
     (z + finrank ℝ V - 2) • ∂_{v} (rieszDistribution V z) =
@@ -374,14 +318,14 @@ theorem lineDerivOp_rieszDistribution (z : ℂ) (v : V) :
         smulLeftCLM ℂ (fun x : V => ((⟪x, v⟫_ℝ : ℝ) : ℂ)) (rieszDistribution V (z - 2)) := by
   sorry
 
-/-- **The Laplacian of the Riesz family** (README §2.5): `Δ u_z = 2π z u_{z−2}`. -/
+/-- **The Laplacian of the Riesz family** (README §2.4): `Δ u_z = 2π z u_{z−2}`. -/
 theorem laplacian_rieszDistribution (z : ℂ) :
     Δ (rieszDistribution V z) = (2 * π * z) • rieszDistribution V (z - 2) := by
   sorry
 
 end RieszDerivatives
 
-/-! ### 2.6 Principal values and finite parts of degree `−n` -/
+/-! ### 2.5 Principal values and finite parts of degree `−n` -/
 
 section Degree
 
@@ -389,7 +333,7 @@ open scoped LineDeriv
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
-/-- **The finite part of `Ω(x/|x|) |x|^{−n}`** (README §2.6), defined as the divergence of the
+/-- **The finite part of `Ω(x/|x|) |x|^{−n}`** (README §2.5), defined as the divergence of the
 field `log |x| |x|^{−n} Ω(x/|x|) x`, whose components are integrable against `(1 + |x|²)⁻¹`. Only
 the values of `Ω` on the unit sphere matter. If `Ω` has integral `0` over the sphere it is the
 principal value. -/
@@ -398,7 +342,7 @@ def sphericalFinitePart (Ω : V → F) : 𝓢'(V, F) :=
     (fun x : V => ((⟪stdOrthonormalBasis ℝ V i, x⟫_ℝ * Real.log ‖x‖ / ‖x‖ ^ finrank ℝ V : ℝ) : ℂ) •
       Ω (‖x‖⁻¹ • x)) 1)
 
-/-- The kernel `Ω(x/|x|) |x|^{−n}` (README §2.6). -/
+/-- The kernel `Ω(x/|x|) |x|^{−n}` (README §2.5). -/
 def sphericalKernel (Ω : V → F) (x : V) : F :=
   (((‖x‖ ^ finrank ℝ V)⁻¹ : ℝ) : ℂ) • Ω (‖x‖⁻¹ • x)
 
@@ -407,14 +351,14 @@ variable {Ω : V → F}
 
 include hΩ
 
-/-- **The integral form** (README §2.6). -/
+/-- **The integral form** (README §2.5). -/
 theorem sphericalFinitePart_apply (φ : 𝓢(V, ℂ)) :
     sphericalFinitePart Ω φ =
       (∫ x in Metric.ball (0 : V) 1, (φ x - φ 0) • sphericalKernel Ω x) +
         ∫ x in (Metric.ball (0 : V) 1)ᶜ, φ x • sphericalKernel Ω x := by
   sorry
 
-/-- **The truncated integrals** (README §2.6); if `Ω` has integral `0` the logarithm drops out. -/
+/-- **The truncated integrals** (README §2.5); if `Ω` has integral `0` the logarithm drops out. -/
 theorem tendsto_integral_sphericalFinitePart (φ : 𝓢(V, ℂ)) :
     Tendsto (fun ε : ℝ => (∫ x in (Metric.ball (0 : V) ε)ᶜ, φ x • sphericalKernel Ω x) +
         ((Real.log ε : ℂ) * φ 0) •
@@ -422,7 +366,7 @@ theorem tendsto_integral_sphericalFinitePart (φ : 𝓢(V, ℂ)) :
       (𝓝[>] 0) (𝓝 (sphericalFinitePart Ω φ)) := by
   sorry
 
-/-- **The dilation law** (README §2.6): `W(a ·) = a^{−n} (W + log a (∫ Ω) δ₀)` for `a > 0`. -/
+/-- **The dilation law** (README §2.5): `W(a ·) = a^{−n} (W + log a (∫ Ω) δ₀)` for `a > 0`. -/
 theorem dilate_sphericalFinitePart {a : ℝ} (ha : 0 < a) (φ : 𝓢(V, ℂ)) :
     dilate F ha.ne' (sphericalFinitePart Ω) φ =
       ((a : ℂ) ^ (-(finrank ℝ V : ℂ))) • (sphericalFinitePart Ω φ +
@@ -430,7 +374,7 @@ theorem dilate_sphericalFinitePart {a : ℝ} (ha : 0 < a) (φ : 𝓢(V, ℂ)) :
           ∫ θ : Metric.sphere (0 : V) 1, Ω θ ∂(volume : Measure V).toSphere) := by
   sorry
 
-/-- **Homogeneity** (README §2.6): the finite part is homogeneous of degree `−n` exactly when `Ω`
+/-- **Homogeneity** (README §2.5): the finite part is homogeneous of degree `−n` exactly when `Ω`
 has integral `0` over the sphere. -/
 theorem isHomogeneous_sphericalFinitePart_iff :
     IsHomogeneous (sphericalFinitePart Ω) (-(finrank ℝ V : ℂ)) ↔
@@ -439,9 +383,9 @@ theorem isHomogeneous_sphericalFinitePart_iff :
 
 omit hΩ
 
-/-! ### 2.7 Derivatives of functions of degree `1 − n` -/
+/-! ### 2.6 Derivatives of functions of degree `1 − n` -/
 
-/-- **The derivative has mean zero** (README §2.7): the derivatives of a function homogeneous of
+/-- **The derivative has mean zero** (README §2.6): the derivatives of a function homogeneous of
 degree `1 − n` and `C¹` off the origin have integral `0` over the unit sphere. -/
 theorem integral_toSphere_fderiv_eq_zero {K : V → F} (hK : ContDiffOn ℝ 1 K {0}ᶜ)
     (hhom : ∀ a : ℝ, 0 < a → ∀ x ≠ 0, K (a • x) = ((a : ℂ) ^ (1 - (finrank ℝ V : ℂ))) • K x)
@@ -449,7 +393,7 @@ theorem integral_toSphere_fderiv_eq_zero {K : V → F} (hK : ContDiffOn ℝ 1 K 
     ∫ θ : Metric.sphere (0 : V) 1, fderiv ℝ K θ v ∂(volume : Measure V).toSphere = 0 := by
   sorry
 
-/-- **The jump formula** (README §2.7): the distributional derivative of such a function is the
+/-- **The jump formula** (README §2.6): the distributional derivative of such a function is the
 principal value of its classical derivative plus a multiple of `δ₀`. -/
 theorem lineDerivOp_ofIntegrableWeighted_of_homogeneous {K : V → F}
     (hK : ContDiffOn ℝ 1 K {0}ᶜ)
@@ -461,7 +405,7 @@ theorem lineDerivOp_ofIntegrableWeighted_of_homogeneous {K : V → F}
           ∂(volume : Measure V).toSphere := by
   sorry
 
-/-- **Second derivatives of the Newtonian kernel** (README §2.7): in every dimension `n ≥ 1`,
+/-- **Second derivatives of the Newtonian kernel** (README §2.6): in every dimension `n ≥ 1`,
 `∂_v (⟨x, w⟩ |x|^{−n})` is the principal value of `(⟨v, w⟩ − n ⟨θ, v⟩⟨θ, w⟩) |x|^{−n}` plus
 `ω_n ⟨v, w⟩ δ₀`, `ω_n` the volume of the unit ball. -/
 theorem lineDerivOp_inner_div_norm_pow (v w : V) :
@@ -472,17 +416,17 @@ theorem lineDerivOp_inner_div_norm_pow (v w : V) :
         (((volume (Metric.ball (0 : V) 1)).toReal * ⟪v, w⟫_ℝ : ℝ) : ℂ) • delta (0 : V) := by
   sorry
 
-/-! ### 2.8 Fourier transforms of the distributions of degree `−n` -/
+/-! ### 2.7 Fourier transforms of the distributions of degree `−n` -/
 
 variable (Ω) in
-/-- The transform of the finite part as a function (README §2.8). -/
+/-- The transform of the finite part as a function (README §2.7). -/
 def sphericalSymbol (ξ : V) : F :=
   ∫ θ : Metric.sphere (0 : V) 1,
     (-(Real.eulerMascheroniConstant + Real.log (2 * π * |⟪ξ, (θ : V)⟫_ℝ|) : ℝ) -
       (π / 2 * SignType.sign ⟪ξ, (θ : V)⟫_ℝ : ℝ) * I : ℂ) • Ω θ ∂(volume : Measure V).toSphere
 
 include hΩ in
-/-- **The transform** (README §2.8): the integral that defines `sphericalSymbol Ω ξ` converges
+/-- **The transform** (README §2.7): the integral that defines `sphericalSymbol Ω ξ` converges
 absolutely for almost every `ξ`, the function `sphericalSymbol Ω` is integrable against
 `(1 + |ξ|²)^{−(n+1)}`, and its distribution is `𝓕` of the finite part. -/
 theorem fourier_sphericalFinitePart :
@@ -493,7 +437,7 @@ theorem fourier_sphericalFinitePart :
         ofIntegrableWeighted (sphericalSymbol Ω) (finrank ℝ V + 1) := by
   sorry
 
-/-- **Smoothness of the transform** (README §2.8): the Fourier transform of a homogeneous
+/-- **Smoothness of the transform** (README §2.7): the Fourier transform of a homogeneous
 distribution that is smooth off the origin is smooth off the origin. -/
 theorem IsHomogeneous.singularSupport_fourier_subset {u : 𝓢'(V, ℂ)} {γ : ℂ}
     (hu : IsHomogeneous u γ)
@@ -501,7 +445,7 @@ theorem IsHomogeneous.singularSupport_fourier_subset {u : 𝓢'(V, ℂ)} {γ : �
     (TemperedDistribution.toDistribution ⊤ (𝓕 u)).singularSupport ⊆ {0} := by
   sorry
 
-/-- **Multipliers of degree zero** (README §2.8): the inverse transform of a function homogeneous
+/-- **Multipliers of degree zero** (README §2.7): the inverse transform of a function homogeneous
 of degree `0` and smooth off the origin is its mean over the sphere times `δ₀` plus the principal
 value of a smooth `Ω` with integral `0`. -/
 theorem exists_fourierInv_eq_add_sphericalFinitePart (hn : 0 < finrank ℝ V) {m : V → ℂ}
@@ -680,9 +624,6 @@ end Comb
 #check @TemperedDistribution.laplacian_apply_apply
 #check @TemperedDistribution.laplacian_eq_fourierMultiplierCLM
 #check @Complex.Gamma_add_one
-#check @MeasureTheory.integral_integral_swap
-#check @hasFDerivAt_integral_of_dominated_of_fderiv_le
-#check @integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable
 #check @MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd
 #check @Real.eulerMascheroniConstant_eq_neg_deriv
 #check @Real.hasDerivAt_Gamma_one_half
@@ -690,7 +631,6 @@ end Comb
 #check @Distribution.singularSupport
 #check @Distribution.exists_contDiffOn_apply_eq_integral
 #check @TemperedDistribution.toDistribution
-#check @TemperedDistribution.integral_smul_schwartzConvolution
 #check @TemperedDistribution.fderiv_schwartzConvolution_apply
 #check @TemperedDistribution.schwartzConvolution_lineDerivOp_left
 #check @TemperedDistribution.fourier_apply
