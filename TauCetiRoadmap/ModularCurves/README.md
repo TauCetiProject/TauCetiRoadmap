@@ -639,14 +639,44 @@ Prove the remaining forms:
 
 Do not assert effectivity for an arbitrary projective scheme without descended polarisation data.
 For spreading out, prove finite-presentation models for a polarised relative curve, section, group
-law, subgroup, and level data; prove that morphisms and equalities descend to a common model; and
-prove that the agreement locus for two finitely presented morphisms is representable and contains
-the original base after enlargement. Equality on geometric fibres is not used as a substitute for
-equality over a nonreduced base. The elliptic application using `𝒪_E(3[0])` is §1.5, after that
-line bundle has been constructed.
+law, subgroup, and level data, and prove that morphisms and equalities descend to a common model.
+The agreement of two morphisms is used in two forms, each with its hypotheses:
+
+- *Agreement locus.* Let `f : X ⟶ S` be finite locally free, or more generally affine with
+  `Γ(X, f⁻¹ U)` projective over `Γ(S, U)` for every affine open `U` of `S`, and let
+  `a, b : X ⟶ Y` be morphisms which agree after composition with a separated morphism `Y ⟶ Z`
+  (for instance two `S`-morphisms to a separated `S`-scheme). Then there is a closed subscheme of
+  `S` through which `t : T ⟶ S` factors exactly when `a` and `b` agree on `X ×_S T`, and its
+  formation commutes with base change. It is the Weil restriction along `f` of the equaliser of
+  `a` and `b`, which is a closed subscheme of `X` because `Y ⟶ Z` is separated
+  (`isClosedImmersion_equalizer_ι`); a finite locally free `f` is affine with projective sections
+  (`Scheme.Hom.projective_app`), and the Weil restriction is Tau Ceti's
+  `IdealSheafData.weilRestriction`, with its universal property `weilRestriction_le_ker_iff` and
+  its base change `weilRestriction_comap`.
+- *Enlargement.* Let `S = lim S_i` be the limit of a cofiltered system of quasi-compact schemes
+  over a base `B`, with affine transition maps, and let `Y ⟶ B` be locally of finite type. Two
+  `B`-morphisms `S_i ⟶ Y` which agree over `S` agree over some `S_j`, `j ⟶ i` (Mathlib
+  `Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType`). In the situation of the first form
+  over `S_i`, with `Y ⟶ Z` also locally of finite type, if `a` and `b` agree on `X ×_{S_i} S`, then
+  some `S_j ⟶ S_i` factors through the agreement locus: apply the first sentence over the base `Z`
+  to the schemes `X ×_{S_i} S_j`, which are quasi-compact because `f` is affine. No
+  representability is used here.
+
+**Check.** The agreement locus is not representable for a source which is only flat of finite
+presentation. For the open immersion `Spec ℤ[1/2] ⟶ Spec ℤ` and the two components of
+`Spec (ℤ × ℤ)`, the two maps agree over `T` exactly when `2` is locally nilpotent on `T`. A scheme
+representing this condition would have a single point, so it would be `Spec A` with `2ᵐ = 0` in
+`A` for some `m`; but `Spec ℤ/2ᵐ⁺¹` satisfies the condition, and a ring map `A ⟶ ℤ/2ᵐ⁺¹` would
+send `2ᵐ` to zero.
+
+Equality on geometric fibres is not used as a substitute for equality over a nonreduced base. The
+elliptic application using `𝒪_E(3[0])` is §1.5, after that line bundle has been constructed.
 
 *Needs:* §0.2 for the group-scheme cases; Mathlib `Scheme.fpqcTopology` with its subcanonicity and
-effective-epimorphism instances, and Mathlib's limits of schemes and finite presentation; Tau Ceti
+effective-epimorphism instances, Mathlib's limits of schemes and finite presentation, and
+`Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType`; Tau Ceti
+`IdealSheafData.weilRestriction` with `weilRestriction_le_ker_iff` and `weilRestriction_comap`,
+`isClosedImmersion_equalizer_ι`, `Scheme.Hom.projective_app`,
 `TauCeti.DescentDatum`, `TauCeti.sectionDescentEquiv`, `TauCeti.homDescentEquiv`,
 `DescentDatum.baseChangeHomEquiv`, `DescentDatum.descended`,
 `DescentDatum.isIso_toBaseChangeDescended_hom`, `DescentDatum.isPullback_toDescended`,
@@ -5628,7 +5658,8 @@ The following are consumed as they stand.
   and `comap_equalityLocus` (for `V(J)` finite locally free over `S`); and the closed-subgroup
   criterion `TauCeti.GroupScheme.exists_grpObj_isMonHom_iff_ker_le` (file
   `GroupScheme/ClosedSubgroup/Criterion.lean`).
-- *Quotients and Hom-schemes over an affine base* (§§0.2, 0.3, 0.6, 0.10): `TauCeti.GroupScheme.isColimitKernelCofork`
+- *Quotients and Hom-schemes over an affine base* (§§0.2, 0.3, 0.5, 0.6, 0.10):
+  `TauCeti.GroupScheme.isColimitKernelCofork`
   (a quasi-compact, flat and surjective homomorphism of group schemes is the cokernel of its
   kernel, file `GroupScheme/Cokernel.lean`); `Scheme.Hom.affineCoequalizerπ` with
   `isKernelPair_affineCoequalizerπ`, the instances `isFinite_affineCoequalizerπ`,
@@ -5651,7 +5682,11 @@ The following are consumed as they stand.
   `TauCeti.Algebra.WeilRestriction` with `WeilRestriction.homEquiv` and
   `WeilRestriction.baseChangeAlgEquiv`, `TauCeti.Bialgebra.HomAlgebra`, and the closed loci
   `IdealSheafData.weilRestriction` with `weilRestriction_le_ker_iff` (Weil restriction along a finite
-  projective algebra over an affine base).
+  projective algebra over an affine base); for the agreement locus of §0.5, `weilRestriction_comap`
+  (the Weil restriction commutes with base change), `isClosedImmersion_equalizer_ι` (file
+  `Morphisms/Separated.lean`: two morphisms which agree after composition with a separated morphism
+  have a closed equaliser) and `Scheme.Hom.projective_app` (file `Morphisms/Finite/Basic.lean`: a
+  finite locally free morphism has projective sections over every affine open of the base).
 - *Finite étale schemes* (§0.4): `Scheme.Hom.natCard_eq_finrank_of_etale` (over a separably closed
   field, the points of a finite étale scheme number its rank).
 - *Graded algebras, `Proj` and determinants* (§0.7): the relative `Proj`
