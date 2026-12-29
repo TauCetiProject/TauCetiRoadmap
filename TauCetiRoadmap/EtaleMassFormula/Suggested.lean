@@ -35,10 +35,21 @@ refinements by splitting type (`etaleMass_splittingSymbol`) and by ramification 
 (`etaleMass_ramificationPartition`).
 
 Layer 4, the wreath-product masses of Kedlaya (`wreathMass_two`, for `W(B_n)`) and Wood
-(`exists_wreathMass_eq_aeval`, for `S_m ≀ S_n`), is not in the pinned Tau Ceti. Its definitions —
-the subgroup orbit weight, the Galois sets `RelativeGaloisSet` over a finite subextension, the
-wreath carrier `WreathGaloisSet` with its counting function, and the wreath mass — are stated here
-on Tau Ceti's Layer 0–3 objects, and its theorems are open.
+(`exists_wreathMass_eq_aeval`, for `S_m ≀ S_n`), is in part in the pinned Tau Ceti. It has the
+layer's definitions of 4.1 and 4.2, the same as those below: `TauCeti.RelativeGaloisSet`, and
+`TauCeti.WreathGaloisSet` with `TauCeti.WreathGaloisSet.mulAction` (`Relative.lean` and
+`Wreath.lean` under `TauCeti/FieldTheory/Galois/GaloisSet/`), and, under
+`TauCeti/NumberTheory/LocalField/EtaleMassFormula/`, `TauCeti.subgroupOrbitDiscriminantExponent`
+(`OrbitWeight.lean`), `TauCeti.RelativeGaloisSet.discriminantExponent` (`Relative.lean`),
+`TauCeti.WreathGaloisSet.conductor` and `TauCeti.wreathMass` (`WreathMass.lean`), with the base
+Galois set `TauCeti.WreathGaloisSet.base` (`Wreath.lean`), which acts on `Fin n` in the same way,
+in place of `WreathGaloisSet.baseMulAction`. Of the theorems it has `tsum_relativeGaloisSet` as
+stated (`TauCeti.tsum_relativeGaloisSet`, `EtaleMassFormula/Relative.lean`) and `wreathMass_one` as
+stated, under the name `TauCeti.wreathMass_one_left` (`WreathMass.lean`); it has neither
+`WreathGaloisSet.IsBaseTransitive` nor `wreathTransitiveMass`, and none of `natCard_base_fibre`,
+`wreathTransitiveMass_eq`, `wreathMass_recursion`, `wreathMass_two` and
+`exists_wreathMass_eq_aeval`. This file states every definition of the layer on Tau Ceti's
+Layer 0–3 objects and every theorem of the layer with `sorry`.
 
 Suggested home: `TauCeti/NumberTheory/LocalField/EtaleMassFormula/`.
 -/

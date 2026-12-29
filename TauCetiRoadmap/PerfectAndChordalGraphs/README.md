@@ -485,8 +485,12 @@ Already in the libraries and therefore not targets:
   `SimpleGraph.IsIndContained` with its transitivity), cycle graphs, cliques, the clique number,
   the independence number with `SimpleGraph.cliqueNum_compl`, colourings and the chromatic number,
   and the bound `SimpleGraph.cliqueNum_le_chromaticNumber`. Mathlib has no chordal graphs, perfect
-  graphs, comparability graphs or interval graphs. Tau Ceti has no interval graphs; it realises
-  1.1–1.4, 2.1, 3.1, 3.2 and 4.1 above, which name its declarations on their *In Tau Ceti:* lines.
+  graphs, comparability graphs or interval graphs. Tau Ceti realises 1.1–1.4, 2.1, 3.1, 3.2 and
+  4.1 above, which name its declarations on their *In Tau Ceti:* lines, and has the intersection
+  graph of 3.3 with its two statements as `SimpleGraph.intersectionGraph`,
+  `SimpleGraph.isChordal_intersectionGraph` and
+  `SimpleGraph.isComparabilityGraph_compl_intersectionGraph`
+  (`TauCeti/Combinatorics/SimpleGraph/IntervalGraph.lean`).
 - Tau Ceti's Menger theorem for simple graphs
   (`TauCeti/Combinatorics/SimpleGraph/Connectivity/Menger.lean`) phrases separation by deleting a
   set of vertices and asking for non-reachability in the induced graph, as `IsSeparator` does here.
