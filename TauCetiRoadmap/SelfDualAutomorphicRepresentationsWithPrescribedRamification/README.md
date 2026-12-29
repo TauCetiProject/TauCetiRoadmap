@@ -472,14 +472,14 @@ ArithmeticLocallySymmetricSpaces §ALS.F.7.
 
 ### 2.6 Elliptic twisted orbital integrals of pseudo-coefficients
 
-**Theorem 2.12 of [CC09].** Let `γ ∈ G(ℝ)` be `θ`-semisimple.
+The first statement is [CC09, Thm. 2.12]. Let `γ ∈ G(ℝ)` be `θ`-semisimple.
 
 - (i) If `γ` is not `θ`-elliptic, `TO_γ(f_π) = STO_γ(f_π) = 0`.
 - (ii) If `γ` is `θ`-elliptic, then `TO_γ(f_π) = e(γ)Θ_{π_H}(Nγ)` for a choice of positive measures
   on `G(ℝ)` and `I_γ(ℝ)` independent of `π`, with `e(γ) = ±1` independent of `π`. In particular
   these integrals are stable.
 
-**Corollary 2.13 of [CC09].** For `κ ≠ 1` in the dual of `D(T, G, ℝ) = H¹(ℝ, T)`, the
+The second is [CC09, Cor. 2.13]. For `κ ≠ 1` in the dual of `D(T, G, ℝ) = H¹(ℝ, T)`, the
 `κ`-orbital integral `TO_{δ,κ}(f_π) = Σ_d ⟨κ, d⟩ TO_{dδ}(f_π)` vanishes. By descent the same holds
 at every `δ` of elliptic norm, so `f_π` is stabilizing in Labesse's sense.
 
