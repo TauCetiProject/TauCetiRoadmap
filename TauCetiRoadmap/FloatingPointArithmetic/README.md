@@ -507,7 +507,7 @@ four radices and Priest's in radix 2.
 - The constant `2` fails under correct rounding: in binary with `p = 12`, for a suitable choice at
   each tie, Kahan's algorithm returns `65568` for the terms `2049, 4098, 8192, 16384, 32768, 2032`,
   whose sum is `65523`. The error is `45`, while `2u ∑ |xᵢ| < 32` and `3u ∑ |xᵢ| > 47`. No `C`
-  repairs this: for `p` bits the terms `2 ^ (p - 1) + 1`, `2 ^ p + 2`, `2 ^ (p + 1)`,
+  repairs this: for `p ≥ 5` bits the terms `2 ^ (p - 1) + 1`, `2 ^ p + 2`, `2 ^ (p + 1)`,
   `2 ^ (p + 2)`, `2 ^ (p + 3)`, `2 ^ (p - 1) - 16` again give the error `45` for a suitable choice
   at each tie, and `45 / (u ∑ |xᵢ|)` tends to `45/16 > 2` while `n = 6` is fixed.
 - Negative control (the constant `2` also fails in the standard model): under the standard model
