@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "MatrixFactorizationsAndSparseElimination"
+kind = "editorial"
+fp_rule = 1
+sections = 27
+digest = "f6db7ca0c7f5c67b67b0a42e650b43964f4dc2f424c386aceedfd3754d0463c3"
+note = "Use the existing pinned QR and matrix least-squares API."
