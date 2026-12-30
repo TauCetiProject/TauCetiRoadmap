@@ -470,14 +470,14 @@ Route of `lovaszTheta_mem_asymptoticSpectrum`.
 
 ### 2.3 The fractional clique cover number
 
-Define `fracCliqueCover G`: the infimum of `∑ C, x C` over `x : Finset V → ℝ` that are fractional
+In this roadmap `fracCliqueCover G` stands for `χ_f(Gᶜ)`, that is, for
+`Gᶜ.fractionalChromaticNumber` with Tau Ceti's `SimpleGraph.fractionalChromaticNumber`.
+`Suggested.lean` states the results of 2.3 and 2.4 for `Gᶜ.fractionalChromaticNumber`; do not add a
+second definition. It is the infimum of `∑ C, x C` over `x : Finset V → ℝ` that are fractional
 covers of the system of all finite sets (`IsFractionalCover`, copied verbatim from
-ApproximationGuarantees 1.1) and vanish off the cliques of `G`. It is `0` on the empty vertex
-type, where the only set is `∅`. In the usual notation `fracCliqueCover G = χ_f(Gᶜ)`, and Tau Ceti
-has the fractional chromatic number, `SimpleGraph.fractionalChromaticNumber`: the fractional
-colourings of `Gᶜ` are exactly these covers of the vertices of `G`. So `fracCliqueCover G` stands
-for `Gᶜ.fractionalChromaticNumber` here, in 2.4 and in `Suggested.lean`; state the results for that
-and do not add a second definition.
+ApproximationGuarantees 1.1) and vanish off the cliques of `G`: the fractional colourings of `Gᶜ`
+are exactly these covers of the vertices of `G`. It is `0` on the empty vertex type, where the only
+set is `∅`.
 
 Prove `fracCliqueCover_spec`: the infimum is attained, and it equals the largest `∑ v, y v` over
 `y ≥ 0` with `∑ v ∈ C, y v ≤ 1` for every clique `C`. (Proved here.)
