@@ -1002,7 +1002,8 @@ FunctionFieldArithmetic §6.6. Prove the following.
 - *Matching.* Let π be an irreducible admissible representation of `G(𝔸)` with nonzero invariants under the
   level subgroup `K_N` of N. If the module `ι^{−1}(π^{K_N})` over the Hecke algebra of level `K_N` is
   isomorphic to a subquotient of `H_σ`, then π matches `σ_W`.
-- *Stronger relations.* Two relations in GlobalShtukasAndFunctionFieldLanglandsPartII imply matching. If a
+- *Stronger relations.* Two relations in GlobalShtukasAndFunctionFieldLanglandsPartII imply matching. Here the
+  square root of q fixed there is taken to be the one that corresponds to the positive square root in ℂ. If a
   cuspidal representation belongs to σ in the sense of §2.1 there, then its transport to ℂ by ι matches
   `σ_W`. Let σ be a compatible global parameter of a discrete representation π over `ℚ̄`, in the sense of
   §7.3 there, for embeddings of `ℚ̄` in ℂ and `ℚ̄_ℓ` that are compatible with ι. Then the transport of π to
@@ -1075,7 +1076,7 @@ not ask for a cuspidal weak lift.
 Three roadmaps prove cases of reciprocity, and can state them with these definitions.
 GlobalShtukasAndFunctionFieldLanglands §§5.9–5.10 attaches Galois parameters to spaces of cusp forms on a
 connected reductive group, and §4.6 is the comparison with matching.
-GlobalShtukasAndFunctionFieldLanglandsPartII §§2.1–2.2 and 7.3–7.6 studies the resulting relation for
+GlobalShtukasAndFunctionFieldLanglandsPartII §§2.1–2.2 and 7.3 studies the resulting relation for
 cuspidal representations and stronger relations for discrete ones, with algebraic Satake parameters.
 AutomorphicLFunctionsAndLocalFactors §AL.3.10.13 proves the correspondence for `GL_r`, for cuspidal
 representations with central character of finite order. The form of matching for `GL_n` in §4.4, by
