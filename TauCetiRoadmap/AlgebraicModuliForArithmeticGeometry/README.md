@@ -47,7 +47,7 @@ ModularCurvesPartII uses rigidification, finite correspondences and normalizatio
 Deligne–Mumford stacks. AbelianSchemesAndArithmeticModuli uses the Picard sheaves, framed
 deformations and rigid level structures.
 
-The nine layers follow the order of construction. Layer 1 builds projective bundles, Grassmannians
+The nine layers follow the order of construction. Layer 1 develops projective bundle comparisons, Grassmannians
 and flag bundles, with Hilbert polynomials and Castelnuovo–Mumford regularity. Layer 2 constructs
 Hom, Isom and automorphism schemes and proves coherent dévissage on Noetherian schemes. Layer 3
 treats descent and Weil restriction. Layer 4 develops gerbes and proves that every injective map of
@@ -122,7 +122,7 @@ history; local-isomorphism comparisons omit precisely the steps with empty centr
 
 ### 1.1 Projective quotients and all integer twists
 
-Define `ProjectiveBundles.projectiveBundle`. For a quasi-coherent module E on S, form `P_S(E)=Proj_S Sym(E)`, using the quotient convention: a T-point over S is an invertible quotient `f*E→L`, modulo isomorphism of its line target. The tautological quotient `π*E→O(1)` is surjective and commutes with arbitrary base change. For E finite type the projection is projective locally on S, and for E finitely presented it is finitely presented. Construct it as SchemeAndStackFoundations §0.3's `relativeProj` of the symmetric algebra `Sym E`, a graded quasi-coherent algebra generated in degree one (AlgebraicVectorBundles L0C). When `Sym E` is finitely generated this is StableReduction Layer 2's relative Proj, by §0.3's `relativeProj_eq_stableReduction`; for finite locally free `E` it is SchemeAndStackFoundations §5.4's `projectiveBundle` of `E^∨`, by `projectiveBundle_dual_convention`.
+For a quasi-coherent module E on S, use Tau Ceti's `TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle` for `P_S(E)=Proj_S Sym(E)`, using the quotient convention: a T-point over S is an invertible quotient `f*E→L`, modulo isomorphism of its line target. Tau Ceti also supplies `projectiveBundle.projection`, `projectiveBundle.twistingSheaf`, `projectiveBundle.universalQuotient` and `projectiveBundle.epi_universalQuotient`. Prove that the tautological quotient `π*E→O(1)` commutes with arbitrary base change. For E finite type the projection is projective locally on S, and for E finitely presented it is finitely presented. The supplied carrier is the `relativeProj` of the symmetric algebra `Sym E`, a graded quasi-coherent algebra generated in degree one (AlgebraicVectorBundles L0C). When `Sym E` is finitely generated this is StableReduction Layer 2's relative Proj, by §0.3's `relativeProj_eq_stableReduction`; for finite locally free `E` it is SchemeAndStackFoundations §5.4's `projectiveBundle` of `E^∨`, by `projectiveBundle_dual_convention`.
 
 Here S arbitrary; E quasi-coherent. Projectivity and finite presentation have the finiteness hypotheses in the statement.
 
@@ -185,8 +185,10 @@ For the proof, both constructions represent invertible quotients of `f*E`, modul
 The intended carrier `ProjectiveBundles.LineQuotient f E` records an invertible module `line` on
 `T`, a morphism `quotient : f^*E → line` and the proof `surjective` that it is an epimorphism. It retains
 the quotient map, not only the isomorphism class of the line, and is the data of a `T`-point of
-`P(E)` over `f`. The projective bundle itself, its structure map, universal quotient, classifying
-maps, base change and rank-one comparison (§1.1), the integer twists with their unit, tensor and
+`P(E)` over `f`. The carrier, structure map, twisting sheaf and universal quotient are supplied by
+`TauCeti.AlgebraicGeometry.ProjectiveBundles` in
+[`ProjectiveBundle/Basic.lean`](https://github.com/TauCetiProject/TauCeti/blob/9843f4fa61c9aac863f258e8f4542716b8e7bc39/TauCeti/AlgebraicGeometry/ProjectiveBundle/Basic.lean#L71-L115).
+The classifying maps, base change and rank-one comparison (§1.1), the integer twists with their unit, tensor and
 pullback comparisons, the cup products (§1.2), relative very ampleness and its evaluation map
 (§1.4), regularity (§1.5) and the comparison of `P^n` with the Laurent basis (§1.2) are targets with
 the following intended signatures. `ProjectiveBundles.projectiveSpace S n` is the projective bundle
@@ -200,22 +202,14 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Scheme.Modules
 
 open TauCeti.AlgebraicGeometry TauCeti.AlgebraicGeometry.Scheme.Modules
 
+open TauCeti.AlgebraicGeometry.ProjectiveBundles
 open scoped TensorProduct ZeroObject
 
 noncomputable section
 
-def projectiveBundle (S : Scheme.{u}) (E : S.Modules) [E.IsQuasicoherent] : Scheme.{u}
-
 namespace projectiveBundle
 
 variable (S : Scheme.{u}) (E : S.Modules) [E.IsQuasicoherent]
-
-def projection : projectiveBundle S E ⟶ S
-
-def twistingSheaf (m : ℤ) : InvertibleSheaf (projectiveBundle S E)
-
-def universalQuotient :
-    (Scheme.Modules.pullback (projection S E)).obj E ⟶ (twistingSheaf S E 1).obj
 
 def fromQuotient {T : Scheme.{u}} (f : T ⟶ S) (q : LineQuotient f E) :
     T ⟶ projectiveBundle S E
@@ -10631,8 +10625,8 @@ RankGapsOnThickCrosses uses regularity for an ample line bundle with uniform con
 
 ## Scope and ownership
 
-**This roadmap owns** the projective bundle `P(E) = Proj Sym E` of an arbitrary quasi-coherent
-module with its twists, cup products and direct images; coherent Grassmannians of finite-type
+**This roadmap owns** the comparison theorems, twist operations, cup products and direct images
+for Tau Ceti's projective bundle `P(E) = Proj Sym E` of an arbitrary quasi-coherent module; coherent Grassmannians of finite-type
 modules, the Plücker embedding, partial and complete flag bundles, and smoothness and tangent spaces
 of the Grassmannians of locally free modules; relative very ampleness over an arbitrary base;
 Hilbert–Serre, Hilbert polynomials, Castelnuovo–Mumford regularity, Chow parameters,
