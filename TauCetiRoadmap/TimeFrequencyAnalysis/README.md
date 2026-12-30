@@ -13,6 +13,17 @@ Integrability of the transform against a Gaussian defines Feichtinger’s algebr
 to any nonzero window in the algebra gives an equivalent norm. On phase space this supplies
 a class of Weyl symbols for which the operator is trace class and the trace is the symbol integral.
 
+For a nonzero window the image is a reproducing kernel space. The magnitudes determine
+every signal up to global phase if the window ambiguity function is nonzero on a dense
+set. For a Gaussian, Hermite functions diagonalize localization on disks. In the other
+direction, a single Hermite eigenfunction forces a bounded nonempty regular open planar
+region with connected exterior to be a centered disk. For arbitrary unit windows the
+spectral counts on dilates of a measurable finite-volume region recover its volume.
+Finite perimeter and a finite first moment of the window spectrogram give boundary-order
+error estimates.
+
+SpecialFunctionsAffineHeisenbergGroups supplies Hermite matrix elements and Fock coordinates.
+GeometricMeasureTheory supplies the finite-perimeter framework.
 MetaplecticAutomorphicForms supplies the polarized Schrödinger representation for the shifts.
 SchattenClassesAndSchurMultipliers supplies the Hilbert–Schmidt kernel correspondence.
 HeisenbergImprimitivity can use continuous orthogonality in its Euclidean specialization.
@@ -21,6 +32,9 @@ Layer 1 develops the continuous transform and reconstruction. Layer 2 relates am
 Wigner distributions by symplectic Fourier transform. Layer 3 identifies Weyl symbols with
 operators. Layer 4 develops localization directly from Layer 1, with one section connecting
 it to Weyl quantization. Layer 5 develops Feichtinger’s algebra and applies it to Layer 3.
+Layer 6 characterizes the image and recovers phase. Layer 7 identifies the Gaussian and
+Hermite models used for the spectra in Layer 8. Layer 9 starts directly from Layer 4
+for eigenvalue counts and recovery of regions by accumulated spectrograms.
 
 ## Conventions
 
@@ -560,6 +574,405 @@ trace and the symbol integral through synthesis, using the L¹ embedding of §5.
 Checks. `Op(Φ)` is the orthogonal projection onto the unit Gaussian. Its trace and
 `∫ Φ` are both one.
 
+## Layer 6: The STFT image and phase retrieval
+
+### 6.1 The projection and its reproducing kernel
+
+For nonzero `g ∈ H` write `c = ‖g‖²`. Use the closed range of `A_g` in `K` with the
+inherited norm. Show that `A_g / √c` is a unitary onto that range. Each class there
+has a unique continuous representative of the form `V_g f`. Give this range the
+Mathlib `RKHS` structure on `Z` with values in `ℂ` using those representatives.
+Construct the evaluation maps and prove
+
+    P_g = A_g A_g* / c,
+    K_g(z,w) = ⟪π(z)g, π(w)g⟫ / c,
+    (P_g F)(z) = ∫ K_g(z,w) F(w) dw.
+
+Here `P_g` is the orthogonal projection. The last formula defines its continuous
+representative at every `z` for every `F ∈ K`, independently of the chosen input
+representative. Prove absolute convergence by Cauchy–Schwarz, and characterize
+range membership by this equality almost everywhere with `F` on the left.
+For a continuous L² input it holds everywhere exactly on the range.
+
+Identify `RKHS.kernel` with multiplication by `K_g(z,w)`. Show that the kernel is
+jointly continuous, Hermitian and positive semidefinite, its columns have dense span,
+`F(w) = ⟪K_g(·,w), F⟫` on the range, and
+`∫ K_g(z,u) K_g(u,w) du = K_g(z,w)`. In particular, for `z=(x,ω)`, `w=(y,η)`, derive
+`K_g(z,w) = e(−y·(ω−η)) V_g g(z−w)/c` from §1.2. Compare Abreu–Gröchenig–Romero, *On accumulated
+spectrograms*, (10) and (12), p. 8, for projection and reproduction with a unit
+window. The phase printed in (11) would fail the diagonal check `K_g(z,z) = 1`.
+
+*Needs:* §§1.1–1.4; Mathlib `RKHS.eval`, `RKHS.kerFun`, `RKHS.kernel`, closed subspace projections and equality of continuous functions from almost-everywhere equality.
+
+Checks. `K_g(z,z) = 1`. A nonzero scalar multiple of the window gives the same
+kernel. For `g = 0` the range and projection are zero.
+
+### 6.2 Mixed spectrograms
+
+For `f,h,g,k ∈ H` prove the product below is in L¹ and L² and establish the
+pointwise integral identity `symplecticFourier_mul_stft_conj_stft` for every `z`.
+
+    Fσ(V_g f · conj(V_k h))(z) = A(f,h)(z) conj(A(g,k)(z)).
+
+Use Cauchy–Schwarz and boundedness of the coefficients. The simultaneous shift
+of signal and window multiplies `V_k h(w)` by `e(σ(z,w))`. Apply mixed Moyal
+with that shifted pair in the conjugated factor. The two centering phases cancel.
+Identify the result in `K` as well. Specialize to the spectrogram `|V_g f|²`.
+Compare Bartusel, Theorem 2.2.3, pp. 7–8, at ordinary Fourier argument `(ω,−x)`.
+The mixed version follows by the same computation.
+
+*Needs:* §§1.1–1.3, §2.1, §2.3.
+
+Checks. At zero the right side is `⟪h,f⟫ ⟪g,k⟫`. Replacing `k` by `ik` multiplies
+both sides by `i`.
+
+### 6.3 What the magnitude determines
+
+Define equality up to phase by `h = c • f` for some complex `c` of modulus one,
+including the pair of zero signals. Prove this is an equivalence relation. Prove
+`ambiguity_self_eq_iff` by passing from equal auto-ambiguities to equal Wigner
+classes and hence equal rank-one operators. For nonzero `f` apply the operators to
+`f` and compare norms. Handle zero separately. The converse follows by sesquilinearity.
+
+For any window `g`, prove `norm_stft_eq_ae_iff` stating that `|V_g f| = |V_g h|` almost everywhere iff
+`A(f,f) = A(h,h)` on `U_g = {z | A(g,g)(z) ≠ 0}`. Use §6.2 and injectivity
+in `K` in the reverse direction. Continuity upgrades magnitude equality to every
+point. Deduce `phaseRetrieval_of_dense` when `U_g` is dense, then specialize to
+the unit Gaussian using its coefficient formula. See Bartusel, Lemma 2.2.2 and
+Theorem 2.2.4, pp. 6–9. Density suffices here by continuity.
+
+*Needs:* §6.2, §§2.1–2.3, §3.2, §5.1.
+
+Checks. On the line let `g = u = 𝟙_[0,1]` and `v = 𝟙_[3,4]`. Prove `u+v` and
+`u−v` have identical magnitudes at every point but are inequivalent. No translated
+window sees both pieces in positive measure. More generally construct such a pair
+for every essentially compactly supported window on the line by separating the
+two unit intervals by more than the diameter of a compact support.
+
+## Layer 7: Gaussian and Hermite coefficients
+
+### 7.1 Euclidean Fock coordinates
+
+Use an orthonormal basis to work on `E = ℝᵈ`, with `d ≥ 1` and
+`ζ = √π (x − iω) ∈ ℂᵈ`. Write `|ζ|² = Σⱼ |ζⱼ|²`. Transport product volume to
+`π^(−d) dζ` and prove that the following change of variables is a unitary from
+`K` onto L² for `dμ(ζ) = π^(−d) exp(−|ζ|²) dζ`.
+
+    (U F)(ζ) = exp(πi x·ω + |ζ|²/2) F(x,ω).
+
+Use Tau Ceti's `Fock.bargmannSpace` of entire representatives in this weighted
+L² space. Write `B` for `Fock.bargmannTransform` with all signs positive. Prove
+that the unitary `D f(u) = π^(−d/4) f(−u/√π)` sends `γ` to the Schrödinger
+vacuum and intertwines `e(−x·ω/2) π(x,ω)` with the Fock model's Schrödinger
+action at `√π (x+iω)`. Deduce `U A_γ = B D` after inclusion and the pointwise formula
+
+    V_γ f(x,ω) = exp(−πi x·ω − |ζ|²/2) (B D f)(ζ).
+
+Use the coefficient identity on the dense precompletion image and continuity of
+evaluation for every `ζ`. The reflection in `D` accounts for translation by
+`+s` in the supplier. Prove that the result transports under a change of real
+orthonormal basis. Compare Abreu–Gröchenig–Romero, *Finite ensembles*, (2.5)–(2.6),
+p. 15, reflecting the frequency and scaling the complex coordinate by `√π`.
+
+*Needs:* §6.1, §5.1; SpecialFunctionsAffineHeisenbergGroups §3.4; Tau Ceti `Fock.bargmannTransform`, `Fock.coeFn_schroedingerRep`, `Fock.BargmannSpace.evalCLM`.
+
+Checks. `U V_γ γ = 1`. The modulus squared of the ground-state coefficient is
+`exp(−π(‖x‖² + ‖ω‖²))`.
+
+### 7.2 Hermite coefficients and their phases
+
+In dimension one put `h_n = twoPiHermiteFunctionLp ℂ n`. Identify `h₀ = γ`.
+For `m,n ≥ 0` define the polynomial in `ζ, conj ζ`
+
+    P_mn(ζ) = √(n!/m!) ζ^(m−n) L_n^(m−n)(|ζ|²)                if m ≥ n,
+              √(m!/n!) (−conj ζ)^(n−m) L_m^(n−m)(|ζ|²)       if m < n.
+
+Use the supplier’s generalized Laguerre normalization `L_n^a(0) = binom(n+a,n)`.
+Identify `V_{h_n} h_m(x,ω)` with `hermiteMatrixElement m n (−√(2π)x) (−√(2π)ω) 0`
+by the normalized change of variables. Deduce
+
+    V_{h_n} h_m(x,ω) = exp(−πi xω − |ζ|²/2) P_mn(ζ),
+    |V_{h_n} h_m|² = exp(−|ζ|²) |P_mn(ζ)|²,
+    W(h_m,h_n)(x,ω) = 2(−1)^n exp(−2|ζ|²) P_mn(2ζ).
+
+Use the reflection parity of `h_n` and §2.2 for the last identity. Form the
+orthonormal basis `h_α = ⊗ⱼ h_{αⱼ}` on `ℝᵈ` by product measure transport.
+Prove the three product formulas by Fubini, and deduce that `B D h_α` has
+representative `ζ^α/√(α!)`, where `α! = ∏ⱼ αⱼ!`. Compare *Finite ensembles*,
+(1.4)–(1.5), p. 3 and (2.7)–(2.9), p. 15.
+
+*Needs:* §§1.2–1.3, §2.2, §7.1; SpecialFunctionsAffineHeisenbergGroups §3.1; Tau Ceti `twoPiHermiteHilbertBasis`, `piHilbertBasis`, `hermiteMatrixElement_eq_integral`.
+
+Checks. `P_10 = ζ`, `P_01 = −conj ζ`, `P_11 = 1 − |ζ|²`. In particular
+`W(h₁,h₁)(0,0) = −2`.
+
+### 7.3 Toeplitz compression
+
+For an essentially bounded complex mask `m` define `a(ζ) = m(x,ω)` via §7.1.
+On the holomorphic space prove the unitary identity
+
+    (B D) L_m^{γ,γ} (B D)⁻¹ = P M_a | range P,
+
+where `P` is the weighted orthogonal projection onto that space. Show that
+`U M_m = M_a U` on the ambient L² spaces. Give the matrix entries
+in the basis of §7.2, the norm bound by `‖m‖∞`, the adjoint for the conjugate
+mask and positivity for real nonnegative masks.
+
+*Needs:* §4.1, §6.1, §§7.1–7.2.
+
+Checks. The constant mask one gives the identity on the holomorphic space.
+
+### 7.4 True and full polyanalytic spaces
+
+On the complex line define `F_N` by the weighted L² classes having a representative
+`Σ_{j<N} conj(ζ)^j Fⱼ(ζ)` with each `Fⱼ` entire. Require integrability of the
+sum squared. Prove uniqueness of the continuous representative and of its coefficients
+by repeated differentiation with respect to `conj ζ`. Prove `F₀ = 0`,
+`F₁ = bargmannSpace`, closedness, and
+
+    F_N = ⨁_{n<N} U(range A_{h_n}),     F_{n+1} ∩ F_nᗮ = U(range A_{h_n}).
+
+For the proof identify the orthonormal basis `P_mn` of weighted L² by transporting
+the two-index STFT basis. For each angular frequency `k`, integration over circles
+leaves only monomials `ζ^(k+j) conj(ζ)^j` with `j<N` and `k+j≥0`. Show these
+span precisely the corresponding finite triangular block of `P_{k+j,j}`. Use
+angular orthogonality to exclude coefficients with `n≥N`. Conversely prove that
+an L² limit of these finite-level polynomials still has such a representative.
+For example, at fixed `n` use the displayed Laguerre formula to bound the squared
+sum over `m` of each coefficient of `conj(ζ)^j` uniformly on compact disks,
+by a factorial series. Apply Cauchy–Schwarz and locally uniform convergence.
+Give the range projection and reproducing kernel at each level by transporting
+§6.1. Sum them for `F_N`. Compare Abreu, Theorem 2, pp. 11–12, and
+*Finite ensembles*, Appendix A.6, pp. 32–33.
+
+Extend §7.3 to each true level via `U A_{h_n}`, giving the compression
+identity, matrix entries in the basis `P_mn` and the same operator bounds.
+
+*Needs:* §6.1, §§7.1–7.3; Tau Ceti `HilbertBasis.stft`; Mathlib holomorphic power series, polar integration and locally uniform convergence of holomorphic functions.
+
+Checks. `P_01` belongs to the true level one and is orthogonal to every entire
+monomial. Full order two contains both constants and this level.
+
+## Layer 8: Exact spectra and inverse localization
+
+### 8.1 Radial multipliers
+
+In `ℝᵈ`, `d ≥ 1`, take the Gaussian window and `m(z) = a(π|z|²)` for a bounded
+Borel function `a : [0,∞) → ℂ`. Throughout Layers 8 and 9 use the Euclidean norm
+`|z| = ‖WithLp.toLp 2 z‖`. For every multi-index `α` of total degree `n` prove
+
+    L_m h_α = λ_n h_α,
+    λ_n = (∫₀^∞ a(t) exp(−t) t^(n+d−1) dt) / (n+d−1)!.
+
+Separate the coordinate rotations in §7.3 to kill off-diagonal terms. In the
+diagonal terms use polar coordinates in each plane. The independent variables
+`tⱼ = |ζⱼ|²` have gamma densities of shapes `αⱼ+1` and rate one under the
+squared monomial density. Sum their shapes. Compare Dewage–Ólafsson,
+Theorem 2.12 and Corollary 2.15, pp. 6–7, with one radial block.
+
+Give the unitary diagonal form, operator norm `sup_n |λ_n|`, spectrum equal to
+the closure of the values, and compactness iff `λ_n → 0`. The eigenspace for a
+value is the closed sum of **all** degree blocks attaining it. Count the
+dimension of block `n` as `binom(n+d−1,d−1)`.
+
+*Needs:* §§7.2–7.3; Tau Ceti `Probability.map_sum_pi_gammaMeasure` and `lp.spectrum_diagonalCLM`; Mathlib polar coordinates and compactness of norm limits of finite-rank maps.
+
+Checks. `a = 1` gives a single eigenvalue of infinite multiplicity. For
+`a(t) = exp(−s t)`, `s > 0`, obtain `(1+s)^(−n−d)`.
+
+### 8.2 Disks, balls and shells
+
+For the ball `B_R` centered at zero, `R > 0`, write `s = πR²`. Prove the
+Daubechies formula in every dimension of §8.1.
+
+    λ_n(R) = regularizedGamma (n+d) s
+           = 1 − exp(−s) Σ_{j=0}^{n+d−1} s^j/j!.
+
+Here the gamma function is the lower regularized one. Show these values decrease
+strictly to zero, identify their exact multiplicities by §8.1, and show zero
+belongs to the spectrum but is not an eigenvalue. Sum with multiplicities to
+obtain `s^d/d!`. For `0 ≤ r < R` the shell eigenvalues are the differences
+`λ_n(R) − λ_n(r)`, with `λ_n(0) = 0`. Treat spherical boundaries by nullity.
+For `d = 1` compare Daubechies, §IV.A–B, pp. 608–610. Her squared radius divided
+by two becomes `s` in cycles.
+
+*Needs:* §8.1, §4.5; Tau Ceti `Probability.cdf_gammaMeasure_eq`, `regularizedGamma_natCast`; Mathlib volume of Euclidean balls.
+
+Checks. The disk ground state has eigenvalue `1−exp(−s)`. A planar annulus
+with `πr² > 1` has a larger degree-one than degree-zero eigenvalue.
+
+### 8.3 Ellipses with the transformed window
+
+In one dimension prove covariance for the area-preserving map and unitary
+
+    S(x,ω) = (x/a, aω + b x/a),      U f(t) = √a e(b t²/2) f(at),
+
+where `a > 0` and `b ∈ ℝ`. Compute `U π(z) U⁻¹ = e(−b(x/a)²/2) π(Sz)`.
+For bounded masks and arbitrary windows show that conjugating localization by
+`π(u) U` sends the mask to `w ↦ m(S⁻¹(w−u))` and the windows to `Ug, Uh`.
+Both phases cancel in the weak pairing. Show every nondegenerate open ellipse
+is `u + S B_R` by factoring its positive definite shape matrix after removing
+the area scale. Deduce the disk eigenvalues and eigenbasis `π(u) U h_n` for
+the window `Uγ`. Compare Daubechies, §V.B, pp. 611–612, using chirps and
+dilations to implement the required symplectic maps.
+
+*Needs:* §§1.1–1.2, §4.1, §8.2; Mathlib linear changes of volume and the positive square root of a positive real number.
+
+Checks. Pure translation of the disk leaves the window unchanged. Taking
+`b = 0` stretches the axes reciprocally.
+
+### 8.4 Recovering a disk from one Hermite eigenfunction
+
+On the line identify the phase plane with `ℂ` by `w = x−iω`. Let `Ω` be bounded,
+nonempty and regular open (`Ω = interior (closure Ω)`), with connected exterior
+`ℂ ∖ closure Ω`. For the Gaussian window prove that if **one** `h_m` is an
+eigenfunction of the indicator localization, then `Ω` is a disk centered at zero.
+Prove the converse by §8.2. Compare Abreu–Dörfler, Theorem 1, p. 3, Proposition 2,
+pp. 6–7 and §3.3, pp. 9–10. Use the following explicit boundary hypotheses and
+moment argument for literal set equality.
+
+Pair against `h_{m+k}` and conjugate to get `∫_Ω z^k ρ(z) dz = 0` for `k ≥ 1`,
+`ρ(z) = |z|^(2m) exp(−π|z|²)`. Prove that these moments suffice. The function
+
+    F(w) = ∫_Ω ρ(z) z/(z−w) dz
+
+is continuous everywhere and holomorphic off the closure by the Cauchy transform
+of a bounded compactly supported density. Its series at infinity vanishes.
+Use connectedness, the identity theorem and regular openness to extend vanishing
+to the complement. Since `F(0) > 0`, the origin lies inside. Choose `w₀ ∈ Ωᶜ` minimizing `|w₀|`.
+It lies on the boundary. Subtract the vanishing integral at `w₀` for the inscribed
+open disk of radius `|w₀|`, using rotation invariance of its moments. On the
+excess `Re(z/(z−w₀)) > 0` away from `w₀`. Openness excludes any excess.
+
+*Needs:* §§7.2–7.3, §8.2; Tau Ceti `continuous_cauchyTransform_of_norm_le` and `differentiableOn_cauchyTransform_compl_tsupport`; Mathlib identity theorem and distance to a closed set.
+
+Checks. Removing the radius `[0,R)` from a disk preserves the operator and
+simple connectivity but destroys regular openness. An annulus fails the exterior
+hypothesis and has all the Hermite eigenfunctions.
+
+## Layer 9: Spectral asymptotics and accumulated spectrograms
+
+### 9.1 Counting by the trace defect
+
+Use the concentration operator of §4.5 for any unit window `g`, measurable
+`Ω` with finite volume `v` and any orthonormal eigenbasis `(e_j)` with eigenvalues
+`λ_j`. Write `D = D_g(Ω)` for §4.6's defect. For `0 < t < 1` prove finiteness
+of both superlevel counts with multiplicity and
+
+    |#{j | λ_j > t} − v| ≤ D / min(t,1−t).
+
+Prove the same for `≥ t`. Bound the absolute error per term by `λ_j(1−λ_j)`
+divided by the appropriate endpoint distance. Use the same argument for the
+inclusive transition interval of §4.6. Compare Abreu–Gröchenig–Romero,
+*On accumulated spectrograms*, Lemma 3.3, p. 12.
+
+*Needs:* §§4.5–4.6.
+
+Checks. A threshold equal to an eigenvalue distinguishes the two counts by
+its multiplicity.
+
+### 9.2 Leakage under dilation
+
+Put `κ(u) = |V_g g(u)|²`. Define `leakage` by the double integral of §4.6
+for arbitrary windows, writing `D_g` for this integral. For unit windows it
+is the trace defect. For `R > 0` define `RΩ` by scalar multiplication
+on both phase coordinates. Prove
+
+    2 D_g(RΩ) / R^(2d) = ∫ κ(u) |Ω △ (Ω + u/R)| du,
+
+where the vertical bars on sets denote volume. Apply Tonelli to the leakage
+integral, use equality of the two one-sided differences in volume and scale
+back to `Ω`. Use L¹ continuity of translations of the indicator and domination
+by `2vκ` to prove the right side tends to zero. Deduce for every fixed
+`0 < t < 1` that both counts in §9.1 divided by `R^(2d)` tend to `v`. For
+`0 < δ ≤ 1/2` the number in `[δ,1−δ]` divided by the same power tends to zero.
+This extends *On accumulated spectrograms*, Proposition 1.1, p. 3, to measurable
+finite-volume sets. The limit for leakage alone holds for all windows.
+
+*Needs:* §1.3, §4.6, §9.1; Tau Ceti `MeasureTheory.Measure.continuous_translateLp`; Mathlib Haar scaling and dominated convergence.
+
+Checks. For a unit window in dimension zero the operator is either zero or the identity and the
+defect vanishes identically.
+
+### 9.3 Finite perimeter and rates
+
+On the Hilbert product pull the region back by `WithLp.ofLp`. Let `P(Ω)` be
+its perimeter in the whole space. Assume finite perimeter and integrability of
+`u ↦ |u| κ(u)`, and write `M₁(g) = ∫ |u| κ(u) du`. Derive from the BV translation
+bound `|Ω △ (Ω + h)| ≤ |h| P(Ω)` that
+
+    2 D_g(RΩ) ≤ R^(2d−1) P(Ω) M₁(g).
+
+The leakage estimate holds for all windows. For unit windows give the explicit
+bounds for both counting errors and the transition
+count by §§9.1 and 4.6. Prove that every unit Schwartz window meets the moment
+condition by Schwartz decay. Compare *On accumulated spectrograms*, Lemmas 3.2–3.3,
+pp. 11–12. Use the Euclidean norm for both the moment and the perimeter.
+
+*Needs:* §9.2, §2.2; Tau Ceti `perimeter_def`, `lintegral_enorm_comp_add_sub_le_mul_totalVariationOn`; Mathlib Schwartz integrability with polynomial weights.
+
+Checks. For a unit Gaussian `κ(u) = exp(−π|u|²)`. For `g = 𝟙_[0,1]` on the line,
+the first moment diverges. At each shift `|x| < 1`, use the squared sinc tail
+with interval length `1−|x|` and integrate first in frequency.
+
+### 9.4 Accumulated spectrograms
+
+Set `N = ⌈v⌉` and choose a finite set `J` of `N` indices with
+`λ_i ≥ λ_j` whenever `i ∈ J`, `j ∉ J`. Prove existence. There are at least
+`N` positive entries by the trace and contraction bound, and finite positive
+superlevels allow successive maxima. Define
+
+    ρ_J(z) = Σ_{j∈J} |V_g e_j(z)|².
+
+Identify this with the squared norm of the projection of `π(z)g` onto the
+selected span. It is independent of the basis of that span. Allow arbitrary
+choices inside a tie. Prove continuity, `0 ≤ ρ_J ≤ 1`, `∫ ρ_J = N` and
+
+    D ≤ ‖ρ_J − 𝟙_Ω‖₁ = N − v + 2 Σ_{j∉J} λ_j ≤ N − v + 2D.
+
+The two error integrals are `Σ_{j∈J}(1−λ_j)` and `Σ_{j∉J} λ_j`. These dominate
+the corresponding defect terms. For the upper bound prove
+`Σ_j λ_j² ≤ Σ_{j∈J} λ_j` using `a = min_{i∈J} λ_i` for `N > 0` and
+`v ≤ N`. Indeed
+
+    Σ_{j∉J} λ_j² ≤ a Σ_{j∉J} λ_j ≤ a Σ_{i∈J}(1−λ_i) ≤ Σ_{i∈J} λ_i(1−λ_i).
+
+Treat `N = 0` separately.
+See Abreu–Pereira–Romero, (4.5)–(4.7) and (5.1), pp. 10–11.
+
+For `d ≥ 1`, any such choices for `RΩ` give `ρ_{J_R}(R ·) → 𝟙_Ω` in L¹ as
+`R → ∞`. Under §9.3 bound this rescaled error by
+`R^(−2d) + P(Ω) M₁(g)/R`. Compare *On accumulated spectrograms*, Theorem 1.3,
+p. 4, and Abreu–Pereira–Romero, Theorem 1.5, p. 5. The explicit rounding term
+allows arbitrary finite perimeter, including perimeter smaller than one.
+
+*Needs:* §§4.5–4.6, §§9.2–9.3; Mathlib Bessel inequality and orthogonal projections.
+
+Checks. A null set selects no vectors. For `0 < v < 1` the error is at least
+`1−v` even if the defect is small.
+
+### 9.5 Sharpness on large balls
+
+For `d ≥ 1`, `R ≥ 1` and every unit window prove
+
+    D_g(B_R) ≥ (|B₁|/3) R^(2d−1) ∫_{|u|≤R} |u| κ(u) du.
+
+For `0 < |u| ≤ R` take `n = ⌈2R/|u|⌉`. The open ball and its translate by
+`nu` are disjoint. Telescope their indicators along the `n` translations and use
+`n ≤ 3R/|u|` in §9.2. Continuity and `κ(0)=1` give a positive lower constant.
+By monotone convergence and §§9.3–9.4, integrability of
+`u ↦ |u| κ(u)` is equivalent
+to a uniform bound by a constant times `R^(2d−1)` for the defect, and also to
+such a bound for the accumulated error uniformly over the allowed choices.
+This proves the criterion directly. Compare Abreu–Pereira–Romero, Theorem 1.6,
+p. 6 and (5.2), p. 11. Require the moment for the upper bound and restrict the
+comparison to large balls because of rounding.
+
+*Needs:* §§9.2–9.4; Tau Ceti `perimeter_ball`; Mathlib monotone convergence and Haar translation invariance.
+
+Checks. For a Gaussian the rescaled accumulated error has order `1/R`.
+For the interval window of §9.3 no uniform bound of that order holds.
+
 ## Worked examples
 
 For the indicators in §1.2, conjugate-linearity in the shifted window changes
@@ -600,7 +1013,15 @@ and
 Kohn–Nirenberg quantization with angular frequency. Here the symbol uses the midpoint
 and frequency in cycles. [SchattenClassesAndSchurMultipliers](../SchattenClassesAndSchurMultipliers/README.md)
 §2.1 covers general Hilbert–Schmidt kernels. Here §3.3 supplies the symbol-to-kernel map.
-The scope here is continuous Euclidean analysis, localization with a pair of windows and the
+
+[SpecialFunctionsAffineHeisenbergGroups](../SpecialFunctionsAffineHeisenbergGroups/README.md)
+owns the abstract matrix elements, Bargmann isometry and one-variable Fock normalization.
+[QuantumHarmonicOscillator](../QuantumHarmonicOscillator/README.md) owns the oscillator
+dynamics. Here §§7.1–7.4 identify concrete coefficient spaces and their compressions.
+§8.3 uses only the triangular symplectic action needed for ellipses.
+[SemiclassicalAnalysis](../SemiclassicalAnalysis/README.md) treats semiclassical
+symbols and energy-level counts. Layer 9 counts the eigenvalues of fixed-window
+compressions under spatial and frequency dilation. The scope here is continuous Euclidean analysis, localization with a pair of windows and the
 modulation space `M¹ = S₀`. General modulation spaces, lattice frame theory, mixed-state
 localization and general operator convolutions are outside this roadmap.
 
@@ -668,11 +1089,38 @@ Hilbert basis. For a compact self-adjoint operator,
 `ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector` supplies the basis.
 §4.5 converts the eigenvalues to reals and proves the order bounds.
 
+### From the Heisenberg and Hermite models
+
+Use [SpecialFunctionsAffineHeisenbergGroups](../SpecialFunctionsAffineHeisenbergGroups/README.md)
+§3.1 for the matrix elements and §3.4 for the Bargmann correspondence. The finite-dimensional
+Fock model belongs to [ThetaKernelsForUnitaryDualPairs](../RiemannHypothesisForDirichletLFunctions/ThetaKernelsForUnitaryDualPairs/README.md)
+§3.45. Use the positive sign vector in `TauCeti.Fock`. Pass from
+`inner_schroedingerRep_schroedingerEquiv_symm` on the dense image to all inputs
+by `denseRange_bargmannL2` and continuity of evaluation. For §7.2 use
+`TauCeti.twoPiHermiteFunctionLp` with the Fourier normalization in cycles.
+For §7.4 use `HilbertBasis.stft` for two Hermite bases.
+
+### From volume, probability and complex analysis
+
+Use the whole-space perimeter of [GeometricMeasureTheory](../GeometricMeasureTheory/README.md)
+Convention 7 in the form `TauCeti.perimeter volume ⊤`. Apply
+`TauCeti.lintegral_enorm_comp_add_sub_le_mul_totalVariationOn` to the indicator.
+For §§8.1–8.2 identify the shape-rate convention before applying
+`TauCeti.Probability.map_sum_pi_gammaMeasure` and `TauCeti.Probability.cdf_gammaMeasure_eq`.
+For §8.4 use the Cauchy transform in `TauCeti.Analysis.Complex.Pompeiu.Pointwise`
+on the zero extension of `z ρ(z)`, multiplying by `−π` to obtain `F`.
+
 ## References
 
 - Karlheinz Gröchenig, [*Foundations of Time-Frequency Analysis*, Chapter 3](https://doi.org/10.1007/978-1-4612-0003-1_4), 2001, pp. 37–58. Fourier convention and continuous STFT, orthogonality (Theorem 3.2.1), and inversion.
 - Luís Daniel Abreu, Karlheinz Gröchenig, and José Luis Romero, [*Harmonic analysis in phase space and finite Weyl–Heisenberg ensembles*](https://arxiv.org/pdf/1704.03042v3). Coefficients, shift composition, orthogonality, localization, the Weyl correspondence and the trace-class estimate.
-- Luís Daniel Abreu, Karlheinz Gröchenig and José Luis Romero, [*On accumulated spectrograms*](https://arxiv.org/pdf/1404.7713v2), Lemma 2.1. Traces for compact regions.
+- Luís Daniel Abreu, Karlheinz Gröchenig and José Luis Romero, [*On accumulated spectrograms*](https://arxiv.org/pdf/1404.7713v2), §2, Proposition 1.1, Theorem 1.3 and Lemmas 3.2–3.3. Projection, traces and spectral estimates for compact regions.
 - Markus Faulhuber, [*Time-Frequency Analysis*, lecture notes](https://arxiv.org/pdf/2204.01596v1), Chapters 3, 7 and 8. Ambiguity, Wigner, symplectic Fourier transform, Feichtinger’s algebra and Wiener amalgams.
 - Franz Luef and Eirik Skrettingland, [*Convolutions for localization operators*](https://arxiv.org/pdf/1705.03253v2), §§2–3 and 5–6. Weyl quantization, mixed windows and Berezin transforms.
 - Mads S. Jakobsen, [*On a (no longer) new Segal algebra*](https://arxiv.org/pdf/1608.04566v2), §§4–5. Equivalent norms, embeddings, operations and invariances of Feichtinger’s algebra.
+- David Bartusel, [*Injectivity conditions for STFT phase retrieval on ℤ, ℤ_d and ℝᵈ*](https://arxiv.org/pdf/2206.06729v1), §2.2.
+- Luís Daniel Abreu, [*Sampling and interpolation in Bargmann–Fock spaces of polyanalytic functions*](https://arxiv.org/pdf/0901.4386v5), Theorem 2.
+- Ingrid Daubechies, [*Time-frequency localization operators: a geometric phase space approach*](https://sites.math.duke.edu/~ingrid/publications/ieee34-1988.pdf), §§IV–V.
+- Vishwa Dewage and Gestur Ólafsson, [*Toeplitz operators on the Fock space with quasi-radial symbols*](https://arxiv.org/pdf/2107.01465v3), §2.
+- Luís Daniel Abreu and Monika Dörfler, [*An inverse problem for localization operators*](https://arxiv.org/pdf/1202.5841v2), §§2–3.
+- Luís Daniel Abreu, João Pereira and José Luis Romero, [*Sharp rates of convergence for accumulated spectrograms*](https://arxiv.org/pdf/1704.02266), §§1, 4–5.
