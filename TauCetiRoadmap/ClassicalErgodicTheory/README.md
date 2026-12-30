@@ -1331,11 +1331,19 @@ defined only off a null set. Work with a standard Borel space `X` and a σ-finit
    maps with `T 0 = id` almost everywhere and, for each `s` and `t`,
    `T (s + t) = T s ∘ T t` almost everywhere (the exceptional set may depend on `s, t`), prove that
    there is a conull flow `Φ` with `Φ t = T t` almost everywhere for every `t`
-   (`exists_conullFlow_realization`; Mackey's point realization theorem for `ℝ`). Route: by Fubini, the set of `x` for which
-   `T (s + t) x = T s (T t x)` holds for almost every `(s, t)` is conull; on it define `Φ t x` by
-   the almost-everywhere constant value of `T (t - u) (T u x)` in `u`, and take for `X₀` the
-   points where this value is defined for every `t` and invariant. Prove uniqueness of `Φ` up to
-   null sets.
+   (`exists_conullFlow_realization`; Mackey's point realization theorem for `ℝ`). Route: encode `x`
+   by the curve `t ↦ T t x`, up to equality almost everywhere, as a point of a standard Borel space
+   on which `ℝ` acts by translation of curves; by Fubini this encoding is equivariant almost
+   everywhere and injective on a conull set, and the action is transported to a conull subset of `X`
+   after a modification on a null set. It is not enough to define `Φ t x` as the almost-everywhere
+   constant value of `T (t - u) (T u x)` in `u`: on `X = ℝ \ {0}` let `T t x = x + t`, except that
+   `T (-x) x = 1`; then that value is `T t x` for all `t` and `x`, and
+   `T 1 (T (-x) x) = 2 ≠ 1 = T (1 - x) x` for every `x`. Prove uniqueness of `Φ` in this form: if
+   the time-`t` maps of two conull flows agree almost everywhere for each `t`, then the flows
+   restrict to invariant measurable conull sets between which a measurable equivalence intertwines
+   them and fixes almost every point. The two flows need not agree for all times on a conull set:
+   exchanging the points `0` and `1` in the translation flow of `ℝ` changes it at some time at every
+   point.
 3. **Disjoint unions.** For countably many conull flows on `(X_N, μ_N)`, the sigma-type
    `Σ N, X_N` with the sum measure carries the componentwise conull flow; prove measurability,
    invariance, and that a measure on the union is invariant iff each component restriction is.
@@ -1348,8 +1356,8 @@ defined only off a null set. Work with a standard Borel space `X` and a σ-finit
 **Checks.**
 
 - On `ℝ` with Lebesgue measure, the family `T t x = x + t` for `x ≠ 0`, `T t 0 = 0`, satisfies the
-  hypotheses of item 2, and its realization is translation on all of `ℝ`, differing from `T` on a
-  null set.
+  hypotheses of item 2, and translation on all of `ℝ`, which differs from `T` on a null set, is a
+  realization.
 - For translation on `ℝ` and `W` the indicator of `[0, 1]`, item 4 gives density the indicator of
   `[t, t + 1]` at time `t`.
 - Translation on `ℝ` is a single orbit, so `ℝ` is its only nonempty invariant set: the irrationals
