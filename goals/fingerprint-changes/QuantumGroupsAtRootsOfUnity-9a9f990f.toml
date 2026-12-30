@@ -1,7 +1,639 @@
-[[roadmap]]
-roadmap = "QuantumGroupsAtRootsOfUnity"
-kind = "editorial"
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.0.1"
+from_fp = "07bb276824df"
+to_fp = "29af90830384"
 fp_rule = 1
-sections = 80
-digest = "9a9f990fb1301e3c81c0be330ba30a0b35030bbe298d394dfa33b7f0d529bee7"
-note = "1.7 calls the coset decomposition of Rep_q(G) a direct sum of categories, which its proof gives, instead of a product; 1.4, 2.1, the Dependencies of Layers 1 and 2 and Milestone A name QuantumEnvelopingAlgebras 2.2 and 6.1, which the text already used."
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.0.2"
+from_fp = "91d8c797d20e"
+to_fp = "d2a686829911"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.0.3"
+from_fp = "20b9d49ec246"
+to_fp = "7a73f834d417"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.0.4"
+from_fp = "e1d46dbe39d0"
+to_fp = "dd7818cd65db"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.0C_"
+from_fp = "51dbee511a87"
+to_fp = "7379d1d9cb97"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.1.1"
+from_fp = "43761dd5f4a1"
+to_fp = "9b386c7f4176"
+fp_rule = 1
+kind = "editorial"
+note = "Besides the opening material (finitely supported graded objects in the Summary; 6.1 in Milestone A and the Scope), only the Layer 1 Dependencies changed, naming QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.1.10"
+from_fp = "0d1a0493b34a"
+to_fp = "cf639b8d191b"
+fp_rule = 1
+kind = "editorial"
+note = "Besides the opening material (finitely supported graded objects in the Summary; 6.1 in Milestone A and the Scope), only the Layer 1 Dependencies changed, naming QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.1.2"
+from_fp = "8ac4b2bfb80b"
+to_fp = "7b3202d6efe3"
+fp_rule = 1
+kind = "editorial"
+note = "Besides the opening material (finitely supported graded objects in the Summary; 6.1 in Milestone A and the Scope), only the Layer 1 Dependencies changed, naming QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.1.3"
+from_fp = "045daee177a3"
+to_fp = "ad4b1390dfe6"
+fp_rule = 1
+kind = "editorial"
+note = "Besides the opening material (finitely supported graded objects in the Summary; 6.1 in Milestone A and the Scope), only the Layer 1 Dependencies changed, naming QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.1.4"
+from_fp = "3a5a8d92736b"
+to_fp = "23c00ee4bd68"
+fp_rule = 1
+kind = "editorial"
+note = "1.4's Needs and the Layer 1 Dependencies now name QuantumEnvelopingAlgebras 6.1, whose L_ζ(λ) 1.4 already compared with L(λ); the opening material adds the same citation and finitely supported graded objects in the Summary. The statements are unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.1.5"
+from_fp = "6e3370a3d9f0"
+to_fp = "ca8f1e968054"
+fp_rule = 1
+kind = "editorial"
+note = "Besides the opening material (finitely supported graded objects in the Summary; 6.1 in Milestone A and the Scope), only the Layer 1 Dependencies changed, naming QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.1.6"
+from_fp = "170521217178"
+to_fp = "6090766e2863"
+fp_rule = 1
+kind = "editorial"
+note = "Besides the opening material (finitely supported graded objects in the Summary; 6.1 in Milestone A and the Scope), only the Layer 1 Dependencies changed, naming QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.1.7"
+from_fp = "aef1171f16d8"
+to_fp = "7d9800d07763"
+fp_rule = 1
+kind = "strengthened"
+note = "Main's 1.7 claimed Rep_q(G) is the product of its coset subcategories, false for GL₂ since X/ℤΦ is infinite and modules are finite-dimensional; it now claims a direct sum with finitely many nonzero components per module, a corrected conclusion."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.1.8"
+from_fp = "bea062d6196f"
+to_fp = "3f018bb5097d"
+fp_rule = 1
+kind = "editorial"
+note = "Besides the opening material (finitely supported graded objects in the Summary; 6.1 in Milestone A and the Scope), only the Layer 1 Dependencies changed, naming QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.1.9"
+from_fp = "cc56f1f8e21a"
+to_fp = "7c9b5e522d8d"
+fp_rule = 1
+kind = "editorial"
+note = "Besides the opening material (finitely supported graded objects in the Summary; 6.1 in Milestone A and the Scope), only the Layer 1 Dependencies changed, naming QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.1"
+from_fp = "4a4e9da5bec8"
+to_fp = "1838b173221a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.2"
+from_fp = "fbb18229ec6c"
+to_fp = "3af2492f0abc"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.3"
+from_fp = "3beb3274a4c7"
+to_fp = "f9005063feda"
+fp_rule = 1
+kind = "strengthened"
+note = "Main's 10.3 identified Rep_q(GL₂) and Tilt_q(GL₂) with all parity-matched ℤ-graded objects of Rep_q(SL₂), false since those include infinitely supported ones; it now says finitely supported, a corrected conclusion (the Summary is corrected the same way)."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.4"
+from_fp = "dc3cb109d28d"
+to_fp = "551bfb21bc48"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.5"
+from_fp = "9df830339aa5"
+to_fp = "ca82085eed21"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.6"
+from_fp = "7a93ca867494"
+to_fp = "5d0a850abe0a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10.7"
+from_fp = "06ab2d5798bd"
+to_fp = "933a86234041"
+fp_rule = 1
+kind = "editorial"
+note = "The statement Karoubi (Mat_ (TLDetCat k (−[2]_q))) ≌ Tilt_q(GL₂) is unchanged; only its Route now quotes 10.3 with finitely supported graded objects, and the opening material adds that and 6.1 in Milestone A and the Scope."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.10B"
+from_fp = "47e00df6fb1d"
+to_fp = "7acbab7cd7f9"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.2.1"
+from_fp = "92d9472755d2"
+to_fp = "953f4ae9e200"
+fp_rule = 1
+kind = "editorial"
+note = "2.1's Needs and the Layer 2 Dependencies now name QuantumEnvelopingAlgebras 2.2, whose root vectors 2.1's integrality route already used; the opening material adds 6.1 and finitely supported graded objects in the Summary. The statements are unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.2.2"
+from_fp = "1de47a8cef89"
+to_fp = "427f1b5f25de"
+fp_rule = 1
+kind = "editorial"
+note = "Besides the opening material (finitely supported graded objects in the Summary; 6.1 in Milestone A and the Scope), only the Layer 2 Dependencies changed, naming QuantumEnvelopingAlgebras 2.2, whose root vectors 2.1 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.2.3"
+from_fp = "83c185e7541b"
+to_fp = "dd38a0bf351d"
+fp_rule = 1
+kind = "editorial"
+note = "Besides the opening material (finitely supported graded objects in the Summary; 6.1 in Milestone A and the Scope), only the Layer 2 Dependencies changed, naming QuantumEnvelopingAlgebras 2.2, whose root vectors 2.1 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.3.1"
+from_fp = "d7b55a769aef"
+to_fp = "92b7b1fc2fd8"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.3.2"
+from_fp = "db1d5274fcee"
+to_fp = "357dc67a2224"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.3.3"
+from_fp = "a3b3418a4a25"
+to_fp = "5589ef59e191"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.3.4"
+from_fp = "f2bbfe7e3aac"
+to_fp = "223f78413076"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.3.5"
+from_fp = "cd4262c3ed8a"
+to_fp = "10d6a938600e"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.3.6"
+from_fp = "bbec179ec2b8"
+to_fp = "2f3ebe477fa5"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.4.1"
+from_fp = "d55b3f37b92e"
+to_fp = "63a42bb7b72c"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.4.2"
+from_fp = "821b439b3a29"
+to_fp = "008943cbc2d3"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.4.3"
+from_fp = "6993f76bd527"
+to_fp = "d522de7064b2"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.4.4"
+from_fp = "5a916386c8cf"
+to_fp = "882b765b0f82"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.5.1"
+from_fp = "109b38fc1e58"
+to_fp = "5f6ec3207227"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.5.2"
+from_fp = "d3fe42df56de"
+to_fp = "8ec54c10ab04"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.5.3"
+from_fp = "9fc55b35069c"
+to_fp = "fd133777ae6f"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.5.4"
+from_fp = "ab9914fd8928"
+to_fp = "304af4958d90"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.5.5"
+from_fp = "0d3c04e2a7f1"
+to_fp = "38d9770337f1"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.6.1"
+from_fp = "a137c09a3e60"
+to_fp = "ddc08a93e468"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.6.2"
+from_fp = "96aedfe0b9ad"
+to_fp = "9601279dbd7c"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.6.3"
+from_fp = "5fbf40ac0c88"
+to_fp = "4cd5f0f5ce1e"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.6.4"
+from_fp = "f3f19226f54d"
+to_fp = "1725abea6afa"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.7.1"
+from_fp = "358e7f9fd0e3"
+to_fp = "854f323ab116"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.7.2"
+from_fp = "7887f84b18c7"
+to_fp = "62be5b44547a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.7.3"
+from_fp = "e0600042afd8"
+to_fp = "3ea0c13dda90"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.7.4"
+from_fp = "c8c6bf164148"
+to_fp = "2f341368ec6b"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.7.5"
+from_fp = "d39e89942f6e"
+to_fp = "8673466b71fa"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.7.8"
+from_fp = "95df0f6f8ba5"
+to_fp = "5a036bcdee21"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.8.1"
+from_fp = "72ba0918cd7f"
+to_fp = "46564adf03c6"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.8.2"
+from_fp = "24c29f41c210"
+to_fp = "9a9ba16fbc6a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.8.3"
+from_fp = "4d7187cc9868"
+to_fp = "5587a1cfb451"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.8.4"
+from_fp = "f4e8e79d0235"
+to_fp = "42c304477bc6"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.8.5"
+from_fp = "4f1b46d9560a"
+to_fp = "6b3ce92f9185"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.8.6"
+from_fp = "ed306c4e166e"
+to_fp = "275d49dbe0e5"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.9.1"
+from_fp = "f78357444d52"
+to_fp = "05524255c78d"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.9.2"
+from_fp = "02641bdd4f86"
+to_fp = "403e042448a7"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.9.3"
+from_fp = "dedfd4e766eb"
+to_fp = "e4e3af9330be"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.9.4"
+from_fp = "415b727338b9"
+to_fp = "292c4e1acbd4"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.9.5"
+from_fp = "cf0792e4e778"
+to_fp = "cb11964d504e"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.9.6"
+from_fp = "0ed49a38cc6f"
+to_fp = "59414fd58027"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.9.7"
+from_fp = "14f11bab9751"
+to_fp = "69c6323066d1"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.9.8"
+from_fp = "887234758792"
+to_fp = "d53030071f10"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.9B"
+from_fp = "5b4afd3d747b"
+to_fp = "fc3d925acb95"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Layer0"
+from_fp = "8be4189795b5"
+to_fp = "2336191ac951"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Layer1"
+from_fp = "2746a1bd63c7"
+to_fp = "49e0ef6e75d9"
+fp_rule = 1
+kind = "editorial"
+note = "Besides the opening material (finitely supported graded objects in the Summary; 6.1 in Milestone A and the Scope), only the Layer 1 Dependencies changed, naming QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Layer10"
+from_fp = "32e5b01b9ab1"
+to_fp = "2dcfd9c9f51f"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Layer2"
+from_fp = "eedcc9505478"
+to_fp = "2ccd4232bb22"
+fp_rule = 1
+kind = "editorial"
+note = "Besides the opening material (finitely supported graded objects in the Summary; 6.1 in Milestone A and the Scope), only the Layer 2 Dependencies changed, naming QuantumEnvelopingAlgebras 2.2, whose root vectors 2.1 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Layer3"
+from_fp = "7346ceed2a26"
+to_fp = "79d7796fb87d"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Layer4"
+from_fp = "7e0e9cd31726"
+to_fp = "adbee3f23d19"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Layer5"
+from_fp = "032f3538070a"
+to_fp = "58067b7a533d"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Layer6"
+from_fp = "a1d408861b56"
+to_fp = "e27761e4c43e"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Layer7"
+from_fp = "17623838c511"
+to_fp = "561d2a5ccd66"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Layer8"
+from_fp = "db372e123b0a"
+to_fp = "5180257ba684"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Layer9"
+from_fp = "527ce1a5fbdf"
+to_fp = "f23e75eef126"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.Ryom-Hansen25"
+from_fp = "e72e8f4b24be"
+to_fp = "c945996a2449"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.S3.2"
+from_fp = "6a891be1e697"
+to_fp = "20adda5c74b5"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
+
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.uniforminqJantzen1987PartII6.156.16andAndersen20033"
+from_fp = "8d36738f186f"
+to_fp = "8456687faa6b"
+fp_rule = 1
+kind = "editorial"
+note = "Only the opening material changed: the Summary now says finitely supported graded objects for GL₂ in 10.3, and Milestone A and the Scope list QuantumEnvelopingAlgebras 6.1, which 1.4 already used. What this unit must prove is unchanged."
