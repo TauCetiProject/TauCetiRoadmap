@@ -1,6 +1,13 @@
 module
 
-public import Mathlib
+public import Mathlib.Algebra.Group.Indicator
+public import Mathlib.Data.Countable.Defs
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Mathlib.SetTheory.Cardinal.Aleph
+public import Mathlib.SetTheory.ZFC.Ordinal
+public import Mathlib.SetTheory.ZFC.Rank
 public import TauCeti.ModelTheory.SetTheory.DeltaZero
 public import TauCeti.ModelTheory.SetTheory.Function
 public import TauCeti.ModelTheory.SetTheory.ZFC
