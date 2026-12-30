@@ -3,5 +3,5 @@ key = "CompactQuantumMetricSpaces.3.2"
 from_fp = "5025a56755ab"
 to_fp = "7339a3e46a68"
 fp_rule = 1
-kind = "editorial"
-note = "Correct the sqrt approximation example for small slopes. The density target is unchanged."
+kind = "strengthened"
+note = "The check for the square root was false for slopes below 1/2: the uniform error there is 1 - r, attained at 1, not 1/(4r). It now states both ranges, including r = 0. The density theorem is unchanged."
