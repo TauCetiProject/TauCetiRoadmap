@@ -9,7 +9,7 @@ The headline theorems:
 - *Dimension modules.* The points of a dimension module over R form a finite-mass system of mass one of ContinuousRankLatticesAndFiltrations, whose rank is the dimension. Conversely, a finite-mass system of positive mass m, with the value rank/m, is a dimension module, and every finite-mass system is, by a rank-preserving isomorphism, the system of points of the strict calculus it defines with the value rank. So the dimension modules are exactly the finite-mass systems of mass one, up to this isomorphism.
 - *Clearing denominators.* Let R be a localisation of O at a submonoid, N a strict calculus over R with least and greatest subspaces, and (U_a) subspaces of arity one of N among which are ⊥, ⊤ and every member of a set 𝒰. Every subspace that the two operations build from 𝒰, ⊥ and ⊤ is p((∏_v U_(λ(v))) ∩ ker k) for a labelling λ and matrices k, p over O with [k; p] surjective.
 
-ContinuousRankLatticesAndFiltrations supplies submodule systems, measured and finite-mass systems and continuous rank lattices; through the bridge below its theorems apply to dimension modules, and its rank-preserving and lax morphisms are the exact maps and reductions here. ContinuousRankLatticesAndFiltrationsPartIII supplies relative ranks, the rank metric and completeness for positive valuations on lattices, which apply to the subspace lattices of every strict calculus. RealisationOfMatrixRankFunctionals supplies the normal forms of lattice words, which are labelled formulas over a single ring. The lattices of a lattice system of LatticeSystemsWithRealScalingAndPlaces form a strict calculus without least or greatest subspaces of arity one.
+ContinuousRankLatticesAndFiltrations supplies submodule systems, measured and finite-mass systems and continuous rank lattices; through the bridge below its theorems apply to dimension modules, and its rank-preserving and lax morphisms are the exact maps and reductions here. ContinuousRankLatticesAndFiltrationsPartIII supplies relative ranks, the rank metric and completeness for positive valuations on lattices, which apply to the subspace lattices of every strict calculus. RealisationOfMatrixRankFunctionals supplies the normal forms of lattice words, which are labelled formulas over a single ring.
 
 ## How to read the build
 
@@ -42,7 +42,7 @@ ContinuousRankLatticesAndFiltrations supplies submodule systems, measured and fi
   - The *dyadic calculus* of a field K: the direct limit of the normalised field calculi of K^(2^N) along A ↦ A × A, the map that doubles W = K^(2^N) to K^(2^(N+1)).
 - **Values.** val, rel and d are real. The relative sizes of ContinuousRankLatticesAndFiltrations take values in [0, ∞].
 - **Routes.** Every route below is complete from Mathlib, the cited sections of ContinuousRankLatticesAndFiltrations and ContinuousRankLatticesAndFiltrationsPartIII, and earlier sections.
-- **Sources.** LSABC26 locates the statements, by file under its folder src/ at commit 6b1a33c and by declaration, with RM = New/Foundations/RankModule. Its structure names are not used. Its premodules are submodule calculi here, its valued modules strict calculi, its rank modules dimension modules, its positive primitive formulas labelled formulas, its maps of valued modules exact maps, and its carrier the module of points. Its reductions are "reductions along σ", since a bare "reduction" names another object in LatticeSystemsWithRealScalingAndPlaces. With full names, no declaration name of the companion Lean file is a declaration name of LSABC26; two field names of `LabelledFormula`, those of its type of variables and of the finiteness of that type, are also field names of the formula structure of LSABC26. Li21 is a classical comparison. The statements here are self-contained.
+- **Sources.** LSABC26 locates the statements, by file under its folder src/ at commit 6b1a33c and by declaration, with RM = New/Foundations/RankModule. Its structure names are not used. Its premodules are submodule calculi here, its valued modules strict calculi, its rank modules dimension modules, its positive primitive formulas labelled formulas, its maps of valued modules exact maps, and its carrier the module of points. Its reductions are "reductions along σ". With full names, no declaration name of the companion Lean file is a declaration name of LSABC26; two field names of `LabelledFormula`, those of its type of variables and of the finiteness of that type, are also field names of the formula structure of LSABC26. Li21 is a classical comparison. The statements here are self-contained.
 - **Formal statements.** The companion Lean file states the headline theorems, and each of its declarations is named at its section below.
   - The data of a calculus (`CalculusData`: the objects, hom, the two operations and val) and its axioms (`CalculusData.IsSubmoduleCalculus`) are separate, so that the calculus of a submodule system (5.3) is a definition, `systemCalculus`, whose axioms are a theorem. hom(A, B) is a set of matrices, which the axioms make a submodule. Objects are indexed by every type, and the axioms speak of finite arities only, as the submodule systems of ContinuousRankLatticesAndFiltrations do. Arity one is the one-element type.
   - The module of points (2.3) is a construction, not a definition of the Lean file. The representation theorem is stated in existence form, a module and maps with the properties (b)–(e) of 2.4 (`CalculusData.IsRepresentation`); 6.2(a) in the same form; and the codimension count for the points of every representation, as 4.3 allows.
@@ -173,7 +173,6 @@ Route:
 
 - *Strictness is a condition.* The two-object calculus is not strict: a ≤ b and val b ≤ val a, but a ≠ b. The field calculus of K^n, the ℤ/4 calculus and the lattice calculus are strict.
 - *Covers in the model.* In the field calculus of K^n, (Y, p) is a cover of X exactly when pY = X. If pY = X, the cover property is clear. Conversely, u = 1 with D = X and with D = pY gives pY ⊆ X ⊆ pY.
-- *Lattice systems.* For a lattice system of LatticeSystemsWithRealScalingAndPlaces §3.1, its lattices L(ι), with hom(A, B) = {t : tA ⊆ B}, the two operations of submodules and val = ind of LatticeSystemsWithRealScalingAndPlaces §3.2, form a strict calculus over R. The operations stay in L(ι) by axiom (L3) of LatticeSystemsWithRealScalingAndPlaces §3.1. (P6) is axiom (iv) of a measured system (ContinuousRankLatticesAndFiltrations §10.1), rewritten with the formula of LatticeSystemsWithRealScalingAndPlaces §3.2(a). Strictness is the strict increase of ind in LatticeSystemsWithRealScalingAndPlaces §3.2(b). As in the lattice calculus, arity one has no least or greatest subspace: by LatticeSystemsWithRealScalingAndPlaces §3.2(b), the shifts of the unit lattice o take every real value of ind.
 
 (LSABC26, RM/Premodule.lean, the structure of valued modules; RM/Points.lean: Cover, exists_cover_directSum and exists_cover_sub_mem.)
 
@@ -261,11 +260,11 @@ Route:
 
 ### Examples
 
-Covers in the field calculi; the lattice systems of LatticeSystemsWithRealScalingAndPlaces as strict calculi; the filter of almost all chains against the filter of tails; the trivial and two-object calculi, whose modules of points are 0.
+Covers in the field calculi; the filter of almost all chains against the filter of tails; the trivial and two-object calculi, whose modules of points are 0.
 
 ### Dependencies
 
-2.1 uses 1.1 and 1.3. 2.2 uses 1.1 and 2.1. 2.3 uses 1.1, 2.1 and 2.2. 2.4 uses 1.1 and 2.1–2.3. The third Check of 2.1 also uses LatticeSystemsWithRealScalingAndPlaces §§3.1 and 3.2 and ContinuousRankLatticesAndFiltrations §10.1.
+2.1 uses 1.1 and 1.3. 2.2 uses 1.1 and 2.1. 2.3 uses 1.1, 2.1 and 2.2. 2.4 uses 1.1 and 2.1–2.3.
 
 ## Layer 3: Subspaces and the rules of calculation
 
@@ -551,7 +550,7 @@ Route: 0 = points(⊥) and W^ι = points(⊤) (3.4(a)). Closure under ∩ and + 
 **Checks.**
 
 - The trivial calculus gives the system on W = 0, with D(ι) = {0}.
-- *Without ⊥ there is no system.* The lattice calculus, or the calculus of a lattice system (2.1, Checks), has no least subspace of arity one, and the family of its points contains no 0 in arity one.
+- *Without ⊥ there is no system.* The lattice calculus has no least subspace of arity one, and the family of its points contains no 0 in arity one.
 
 (The statement is this roadmap's. LSABC26 describes its rank modules as modules with chosen submodules of the powers, RM/Defs.lean, module docstring.)
 
@@ -645,7 +644,7 @@ Route:
 - The normalised field calculi of K^n and the ℤ/4 calculus are dimension modules; in the ℤ/4 calculus the dimensions in arity one are 0, 1/2 and 1.
 - *Each axiom is needed.* The field calculus of K^n with val = dim fails (R4) for n ≥ 2, since dim W = n. The trivial calculus fails (R4) in arity one. The dyadic calculus satisfies (R1), (R3) and (R4) and fails only (R2). The lattice calculus fails (R1).
 - *(R3) cannot be asked in arity one only.* The normalised field calculus of K with val + c_ι, where c_ι = 0 when #ι ≤ 1 and c_ι = 1 otherwise, satisfies (R1), (R2), and (R3) and (R4) in arity one, but neither (R3) nor (R4) in arity two.
-- *Sylvester rank functions.* In a dimension module, rk(t) = dim(t⊤) is a Sylvester matrix rank function in the sense of Li21, Definition 2.2. rk(0) = dim ⊥ = 0 and rk(1) = dim W = 1. rk(st) ≤ min(rk s, rk t) by monotonicity and rank–nullity. rk is additive on block-diagonal matrices by (b). It is superadditive on block-triangular matrices, by rank–nullity for the projection to one block. In the ℤ/4 calculus, rk((2)) = 1/2. In the normalised field calculus of K^n, rk(t) is the matrix rank of t. Through the measured system of 5.2 on the module of points, of mass 1, this is the one-label case of RealisationOfMatrixRankFunctionals §§6.3 and 6.4(a), with every label sent to W.
+- *Sylvester rank functions.* In a dimension module, rk(t) = dim(t⊤) is a Sylvester matrix rank function in the sense of Li21, Definition 2.2. rk(0) = dim ⊥ = 0 and rk(1) = dim W = 1. rk(st) ≤ min(rk s, rk t) by monotonicity and rank–nullity. rk is additive on block-diagonal matrices by (b). It is superadditive on block-triangular matrices, by rank–nullity for the projection to one block. In the ℤ/4 calculus, rk((2)) = 1/2. In the normalised field calculus of K^n, rk(t) is the matrix rank of t.
 
 (LSABC26, RM/Defs.lean, the structure of rank modules and the complete-metric-lattice instance; RM/Dimension.lean, from dim_bot to dim_inf_add_dim_inf_le. Parts (a) and (c) are this roadmap's.)
 
@@ -655,7 +654,7 @@ Prove:
 
 - (a) If M is a dimension module over R, the measured system of 5.2 on its module of points is a finite-mass system of mass 1 (ContinuousRankLatticesAndFiltrations §10.1), and its rank is dim.
 - (b) Conversely, let (D, rel) be a finite-mass system over R of positive mass m. The strict calculus of 5.3, with val = rank/m, is a dimension module. Its subspace lattices are the D(ι), and its dimension is rank/m.
-- (c) *Back to the system.* Let (D, rel) be a finite-mass system over R on a module W, M its strict calculus of 5.3 (with val = rank), and W′ the module of points of M. Then A ↦ points(A) is a rank-preserving isomorphism (ContinuousRankLatticesAndFiltrations §§9.3 and 12.1) from (D, rel) onto the system of 5.2 of M. With (a) and (b): up to this isomorphism, the dimension modules are exactly the finite-mass systems of mass one.
+- (c) *Back to the system.* Let (D, rel) be a finite-mass system over R on a module W, M its strict calculus of 5.3 (with val = rank), and W′ the module of points of M. Then A ↦ points(A) is a rank-preserving isomorphism (ContinuousRankLatticesAndFiltrations §§9.3 and 11.1) from (D, rel) onto the system of 5.2 of M. With (a) and (b): up to this isomorphism, the dimension modules are exactly the finite-mass systems of mass one.
 
 Lean: `CalculusData.IsDimensionModule.exists_isFiniteMassSystem` for (a), in existence form (a representation whose families of points form a finite-mass system of mass one, with rank the dimension), and `IsFiniteMassSystem.isDimensionModule_systemCalculus` for (b).
 
@@ -671,11 +670,11 @@ Route:
 - (b) Scaling val by 1/m keeps (P0)–(P6) and strictness, and it scales d by 1/m, which keeps completeness. (R1) holds with 0 and W^ι, (R2) is 5.3(c), (R3) is rank 0 = 0, and (R4) is 5.3(a).
 - (c) M is complete, with ⊥ = 0 and ⊤ = W^ι (5.3(b) and (c)), so 5.1 and 5.2 apply to it: the points of its subspaces form a finite-mass system, and points commutes with ⊓, ⊔, images and preimages and sends 0 and W^ι to 0 and W′^ι (5.1). So A ↦ points(A) is a morphism (ContinuousRankLatticesAndFiltrations §9.3), injective by 2.4(c) and onto by the definition of the system of 5.2. Its rank is val₀(A) = rank(A) − rank(0) = rank(A) (5.2(a)), so it is rank-preserving, and its inverse is again a morphism.
 
-*Needs:* §§1.1, 2.4, 5.1, 5.2, 5.3 and 6.1; ContinuousRankLatticesAndFiltrations §§1.3, 9.3, 10.1, 10.2, 10.3 and 12.1.
+*Needs:* §§1.1, 2.4, 5.1, 5.2, 5.3 and 6.1; ContinuousRankLatticesAndFiltrations §§1.3, 9.3, 10.1, 10.2, 10.3 and 11.1.
 
 **Checks.**
 
-- *General linear groups.* For a nonzero finite-dimensional space V over K, the system of all subspaces of the V^ι with rank dim/dim V (ContinuousRankLatticesAndFiltrations §12.1, Checks) is, by (b), the normalised field calculus of V = K^n.
+- *General linear groups.* For a nonzero finite-dimensional space V over K, the system of all subspaces of the V^ι with rank dim/dim V (ContinuousRankLatticesAndFiltrations §11.1, Checks) is, by (b), the normalised field calculus of V = K^n.
 - *Modules of finite length.* For a module E of finite positive length over R, with all submodules of all E^ι and rel(A, B) the length of A/(A ∩ B) (ContinuousRankLatticesAndFiltrations §10.3, Checks), (b) gives a dimension module with dimension length/length(E). For E = ℤ/4 over ℤ it is the ℤ/4 calculus.
 - *Positive mass is needed in (b).* The system on W = 0 has mass 0, and no dimension module has it as its system.
 
@@ -687,7 +686,7 @@ The normalised field calculi and the ℤ/4 calculus as dimension modules; module
 
 ### Dependencies
 
-6.1 uses 1.1, 1.2, 3.4, 4.2 and 4.6. The fourth Check of 6.1 also uses 5.2 and RealisationOfMatrixRankFunctionals §§6.3 and 6.4. 6.2 uses 1.1, 2.4, 5.1–5.3, 6.1 and ContinuousRankLatticesAndFiltrations §§1.3, 9.3, 10.1–10.3 and 12.1. The first Check of 6.2 rests on a Check of ContinuousRankLatticesAndFiltrations §12.1.
+6.1 uses 1.1, 1.2, 3.4, 4.2 and 4.6. 6.2 uses 1.1, 2.4, 5.1–5.3, 6.1 and ContinuousRankLatticesAndFiltrations §§1.3, 9.3, 10.1–10.3 and 11.1. The first Check of 6.2 rests on a Check of ContinuousRankLatticesAndFiltrations §11.1.
 
 ## Layer 7: Maps along a ring map
 
@@ -769,7 +768,7 @@ Suppose M and N have least and greatest subspaces in arity one, with masses m_M 
 
 - (a) For a reduction r of M to N along σ, m_M ≤ m_N, and for t over O: r(t⁻¹B) ≤ σ(t)⁻¹rB and σ(t)(rA) ≤ r(tA). If m_M = m_N, then r⊥ = ⊥, r⊤ = ⊤, val₀(rA) = val₀(A) and r(A ∩ ker t) ≤ rA ∩ ker σ(t).
 - (b) An exact map φ with φ⊥ = ⊥ commutes with images and kernels; if also φ⊤ = ⊤, it commutes with preimages. By (a), both hold when m_M = m_N.
-- (c) Let M and N be dimension modules over R, with the finite-mass systems of 6.2. Then the reductions of M to N along the identity of R are exactly the lax morphisms of these systems (ContinuousRankLatticesAndFiltrations §12.4(a)). The exact maps M → N are exactly the rank-preserving morphisms (ContinuousRankLatticesAndFiltrations §§9.3 and 12.1).
+- (c) Let M and N be dimension modules over R, with the finite-mass systems of 6.2. Then the reductions of M to N along the identity of R are exactly the lax morphisms of these systems (ContinuousRankLatticesAndFiltrations §11.2). The exact maps M → N are exactly the rank-preserving morphisms (ContinuousRankLatticesAndFiltrations §§9.3 and 11.1).
 
 Route:
 
@@ -777,7 +776,7 @@ Route:
 - (b) The definition and 7.3(b), with φ⊥ = ⊥ and φ⊤ = ⊤.
 - (c) A reduction along the identity keeps dim by (a), sends ⊤ to ⊤, satisfies the inclusions for images and preimages by (a), and commutes with direct sums (7.1(b)). Conversely, a lax morphism φ is lax: if tA ⊆ B, then t(φA) ⊆ φ(tA) ⊆ φB; and it keeps differences of ranks. An exact map commutes with ⊓, ⊔, images and preimages and fixes ⊥ and ⊤, by (a), (b) and 7.3(b), and keeps dim. Conversely, a rank-preserving morphism has φ(A ∩ t⁻¹B) = φ(A ⊓ t⁻¹B) = φA ⊓ t⁻¹φB.
 
-*Needs:* §§3.4, 4.6, 6.2 and 7.1–7.3; ContinuousRankLatticesAndFiltrations §§9.3, 12.1 and 12.4.
+*Needs:* §§3.4, 4.6, 6.2 and 7.1–7.3; ContinuousRankLatticesAndFiltrations §§9.3, 11.1 and 11.2.
 
 **Checks.**
 
@@ -792,7 +791,7 @@ Reduction modulo a uniformiser; doubling A ↦ A × A; scaling of lattices; A �
 
 ### Dependencies
 
-7.1 uses 1.1, 3.2 and 3.3. 7.2 uses 1.1, 4.1 and 7.1. 7.3 uses 3.3, 4.1, 7.1 and 7.2. 7.4 uses 3.4, 4.6, 6.2, 7.1–7.3 and ContinuousRankLatticesAndFiltrations §§9.3, 12.1 and 12.4.
+7.1 uses 1.1, 3.2 and 3.3. 7.2 uses 1.1, 4.1 and 7.1. 7.3 uses 3.3, 4.1, 7.1 and 7.2. 7.4 uses 3.4, 4.6, 6.2, 7.1–7.3 and ContinuousRankLatticesAndFiltrations §§9.3, 11.1 and 11.2.
 
 ## Layer 8: Labelled formulas and definable subspaces
 
@@ -938,16 +937,14 @@ This roadmap owns:
 
 Stated elsewhere and used here, not restated:
 
-- ContinuousRankLatticesAndFiltrations: real-valued and continuous rank lattices and their completeness and complete-lattice structure (§§1.1 and 1.3); submodule systems, their constructions, morphisms and generated families (§§9.1–9.4); measured and finite-mass systems with their rules, rank–nullity, rank formulas and distinguished lattices (§§10.1–10.3); rank-preserving morphisms (§12.1) and lax morphisms (§12.4(a)). Above, 4.1(e) shows that complete strict calculi give real-valued lattices. 4.6 states for every strict calculus with ⊥ and ⊤ the rank formulas that its §10.2 states for finite-mass systems; completeness is not used there, and 6.2 identifies the two for dimension modules.
+- ContinuousRankLatticesAndFiltrations: real-valued and continuous rank lattices and their completeness and complete-lattice structure (§§1.1 and 1.3); submodule systems, their constructions, morphisms and generated families (§§9.1–9.4); measured and finite-mass systems with their rules, rank–nullity, rank formulas and distinguished lattices (§§10.1–10.3); rank-preserving morphisms (§11.1) and lax morphisms (§11.2). Above, 4.1(e) shows that complete strict calculi give real-valued lattices. 4.6 states for every strict calculus with ⊥ and ⊤ the rank formulas that its §10.2 states for finite-mass systems; completeness is not used there, and 6.2 identifies the two for dimension modules.
 - ContinuousRankLatticesAndFiltrationsPartIII: isotone and positive valuations on lattices (its Conventions), the rules of relative rank (§2.1), the rank pseudometric with the contraction of monotone maps (§2.2), metric lattices (§3.1), and the equivalence of real-valued lattices with metric lattices whose metric is complete (§4.1). Above, 4.1 shows that val is a positive valuation on the subspaces of each arity whose rank distance is d, and applies these sections; the rules of rel, the metric, the contraction of monotone maps and the completeness criterion are stated there and not here.
-- RealisationOfMatrixRankFunctionals: lattice words and their normal forms (§§2.1 and 2.3), compared with labelled formulas in a Check of 8.2; ranks of column spans and Sylvester matrix rank functions (§§6.3 and 6.4(a)), compared with the dimension of images in a Check of 6.1. Its normal forms are labelled formulas over a single ring, valued in a submodule system; 8.2 values formulas along a ring map in any strict calculus with ⊥.
-- LatticeSystemsWithRealScalingAndPlaces: lattice systems (§§3.1 and 3.2), whose lattices form a strict calculus (2.1, Checks).
+- RealisationOfMatrixRankFunctionals: lattice words and their normal forms (§§2.1 and 2.3), compared with labelled formulas in a Check of 8.2. Its normal forms are labelled formulas over a single ring, valued in a submodule system; 8.2 values formulas along a ring map in any strict calculus with ⊥.
 - Mathlib: submodules, their images, preimages and quotients, matrices and their block forms, filters, pseudometric spaces and completeness, Lipschitz maps, Galois connections, well-founded relations and localisations.
 
 Outside this roadmap:
 
-- the completion of a calculus, extension from formula values, reductions from generators, subquotients and log-volume functions, which belong to DimensionModulesAndDefinableSubspacesPartII. ContinuousRankLatticesAndFiltrations §§11.6 and 12.3 own the completion and the sub-quotients of measured systems with an ambient module;
-- places of lattice systems, which belong to LatticeSystemsWithRealScalingAndPlaces (Layer 12); here its lattices are only an example of a strict calculus (2.1, Checks).
+- the completion of a calculus, extension from formula values, reductions from generators, subquotients and log-volume functions, which belong to DimensionModulesAndDefinableSubspacesPartII.
 
 Roadmaps and libraries that use nearby words own other objects:
 
@@ -989,11 +986,11 @@ Nothing. The pinned Tau Ceti has no submodule calculus, submodule system, rank f
 - §9.2: direct sums, products of factors of one arity, and powers of distinguished subspaces, used in 5.1.
 - §9.3: morphisms of submodule systems, used in 6.2(c) and 7.4(c).
 - §9.4: the family generated by a set of one-coordinate distinguished subspaces, which is a submodule system, and its normal form, used in 8.3.
-- §10.1: measured systems with axioms (i)–(iv), completeness, strictness, finite-mass systems, the triangle inequality of rel, rel(tA, tB) ≤ rel(A, B), rel(t⁻¹A′, t⁻¹B′) ≤ rel(A′, B′), and completeness of δ in a strict complete measured system; used in 5.2, 5.3 and 6.2, and in the third Check of 2.1.
+- §10.1: measured systems with axioms (i)–(iv), completeness, strictness, finite-mass systems, the triangle inequality of rel, rel(tA, tB) ≤ rel(A, B), rel(t⁻¹A′, t⁻¹B′) ≤ rel(A′, B′), and completeness of δ in a strict complete measured system; used in 5.2, 5.3 and 6.2.
 - §10.2: rank–nullity in every measured system, and the rank formulas of finite-mass systems, used in 5.3 and 6.2.
 - §10.3: the distinguished lattices of a finite-mass system as continuous rank lattices, with images commuting with joins and preimages with meets, used in 6.2.
-- §12.1: rank-preserving morphisms, used in 6.2(c) and 7.4(c), and in a Check of 6.2.
-- §12.4: part (a), lax morphisms of finite-mass systems, used in 7.4(c).
+- §11.1: rank-preserving morphisms, used in 6.2(c) and 7.4(c), and in a Check of 6.2.
+- §11.2: lax morphisms of finite-mass systems, used in 7.4(c).
 - The companion Lean file restates the definitions of the matrix action, of §9.1 and of §10.1 with identical bodies, as `matrixAct`, `IsSubmoduleSystem`, `IsMeasuredSystem` and `IsFiniteMassSystem`.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrationsPartIII
@@ -1007,11 +1004,6 @@ Nothing. The pinned Tau Ceti has no submodule calculus, submodule system, rank f
 ### From TauCetiRoadmap.RealisationOfMatrixRankFunctionals
 
 - §§2.1 and 2.3: lattice words, their values and their normal-form data (g; k; p) with [k; p] right-invertible, used in a Check of 8.2.
-- §§6.3 and 6.4(a): in a measured system with rel(W, 0) < ∞, the ranks of column spans form a one-sided labelled functional, which with one label and value 1 at (1) is a Sylvester matrix rank function; used in a Check of 6.1.
-
-### From TauCetiRoadmap.LatticeSystemsWithRealScalingAndPlaces
-
-- §§3.1 and 3.2: lattice systems, their axioms (L1)–(L7), the log index ind, its strict increase, its values ind(shift_s A) = ind(A) + s·#ι on shifts with ind(o^ι) = 0, and the formula ind(A) − ind(B) = rel(A, B) − rel(B, A), used in a Check of 2.1.
 
 ## References
 
