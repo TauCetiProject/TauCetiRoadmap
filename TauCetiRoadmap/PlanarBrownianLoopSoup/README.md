@@ -9,6 +9,12 @@ $\Lambda_D$ and prove conformal invariance. A holomorphic bijection
 $\phi:D\to V$ sends $\Lambda_D$ to $\Lambda_V$ when the image of a
 path $\ell$ runs on the clock $\int_0^s|\phi'(\ell(r))|^2\,dr$.
 
+There is a corresponding measure on paths between prescribed points.
+For any $x,y\in D$, integrate the bridge from $x$ to $y$ against the
+free heat kernel $p_t(x,y)\,dt$ over all positive durations and keep
+the paths in $D$. The same time change sends this measure to its
+counterpart from $\phi(x)$ to $\phi(y)$ in $V$, even when $x=y$.
+
 For each finite $\theta\ge0$, construct the Poisson collection of loops
 of intensity $\theta\Lambda_D$. It obeys the same conformal invariance.
 Keeping just the loops contained in a fixed open $U\subseteq D$ gives
@@ -19,12 +25,13 @@ nonempty open subset of $D$ contains infinitely many loops almost surely.
 
 Tau Ceti supplies the real bridge, Wiener measure, Poisson laws and
 measurable enumeration of points. StochasticCalculus supplies the
-planar Brownian change of clock. The resulting collection, with
-measurable traces and finite cutoffs, gives the input for studying
-clusters of intersecting loops. Layer 1 builds the space of loops
+fixed-horizon bridge law and planar Brownian change of clock. The
+collection, with measurable traces and finite cutoffs, gives the input
+for studying clusters of intersecting loops. Layer 1 builds the space of loops
 and deterministic time changes. Layer 2 builds the measures from
-bridges. Layer 3 marks two times on a loop to prove conformal
-invariance. Layer 4 constructs and transports the soup.
+bridges. Layer 3 proves transport between prescribed points and
+uses two marked times to prove loop invariance. Layer 4 constructs
+and transports the soup.
 
 ## Conventions
 
@@ -87,9 +94,11 @@ structure. The underlying set is `trace` (`coe_compactTrace`). Uniform
 convergence of rooted paths gives Hausdorff convergence of their images.
 For occupation use invariance of Lebesgue measure under a cyclic shift.
 The arbitrary `rep` in orbit-invariant formulas needs no measurability
-assumption. Prove $A_1=T$ and the formulas on every representative.
+assumption. For every root $r=(T,p)$ prove that its loop has duration
+$T$, trace $p(I)$ and occupation $T\int_I g(p(u))\,du$
+(`duration_unroot`, `trace_unroot`, `occupation_unroot`). In particular $A_1=T$.
 
-*Needs:* Tau Ceti Borel structure on nonempty compact sets, Mathlib continuous maps, Polish and standard Borel spaces, compact sets with the Hausdorff metric, measurable limits and parameter integrals.
+*Needs:* Tau Ceti `TauCeti.compactsMeasurableSpace` and `TauCeti.borelSpace_nonemptyCompacts`, Mathlib continuous maps, Polish and standard Borel spaces, the Hausdorff metric, measurable limits and parameter integrals.
 
 **Checks.** On the family of constant loops at zero with durations
 $T>0$, the event $T<1$ is measurable. Under the σ-algebra generated
@@ -104,17 +113,25 @@ matching their values at zero would be integral and fails at $1/4$.
 ### 1.2 Change of clock
 
 For holomorphic injective $\phi$ on $D$ and an arc therein of duration
-$T>0$, set
+$T>0$, use the clock of LW §2, pp. 5–6, in fractional time
 $$
  C_p(u)=T\int_0^u|\phi'(p(v))|^2\,dv.
 $$
 Prove this clock increases strictly and continuously from zero to
 $S=C_p(1)>0$. The image arc has duration $S$ and path
 $v\mapsto\phi(p(C_p^{-1}(vS)))$ (`clock_spec`). The derivative modulus
-has a positive minimum and finite maximum on the trace. Prove
-measurability of `sendArc`, extended by the identity outside admissible
-arcs, using clock comparisons at rational arguments to retrieve the
-inverse. Prove it commutes with joining (`transport_join`).
+has a positive minimum and finite maximum on the trace.
+
+Prove continuity of `sendArc` on the open set of positive-duration
+arcs staying in $D$ (`continuousOn_sendArc`). For a converging
+sequence there, the limiting trace has a compact neighbourhood in $D$
+containing all sufficiently late traces. Uniform convergence of the
+paths gives uniform convergence of the normalized clocks $C_p/S$
+by uniform continuity of $|\phi'|^2$ on that neighbourhood. Their
+inverses converge uniformly by uniform continuity of the limiting
+inverse. Compose with the paths and $\phi$ to obtain convergence of
+the image arcs. Deduce measurability on all arcs by extending by
+the identity. Prove compatibility with joining (`transport_join`).
 
 Shifting a rooted loop by $u$ shifts the image by $C_p(u)/S$. Use the
 additivity of the clock across the join at time zero to prove this and
@@ -126,7 +143,7 @@ outside $D$. Here $\phi_*$ on paths includes the clock.
 Prove the identity, composition, inverse and restriction laws on the
 corresponding paths and loops by the chain rule.
 
-*Needs:* §1.1, Tau Ceti nonvanishing derivative and holomorphic inverse, Mathlib change of variables and parameter integrals.
+*Needs:* §1.1, Tau Ceti `TauCeti.deriv_ne_zero_of_injOn` and `DifferentiableOn.invFunOn`, Mathlib uniform convergence, change of variables and parameter integrals.
 
 **Check.** Dilation by $a\ne0$ multiplies duration by $|a|^2$ and
 keeps the same normalized time argument along the image curve.
@@ -149,9 +166,8 @@ $$
 is the product of successive heat kernels from $x$ through the
 observations to $y$, with each time difference in physical units.
 
-Derive this for every endpoint pair by subtracting the linear
-interpolation to the endpoint from Brownian motion. The residual is
-Gaussian with the scaled bridge covariance, independent of the endpoint.
+Using scaling and independent products from StochasticCalculus §1.4,
+show this realization gives a version of the conditional endpoint kernel.
 Factor the joint Gaussian density, extending equality from almost every
 endpoint by continuity of the finite-dimensional densities. Deduce,
 for $s,t>0$ and each $x,y$, that $W_{s+t}(x,y)$ is the integral over
@@ -167,6 +183,17 @@ of $1/(2\pi t)$, uniformly in the endpoints. Use these pieces also for
 measurability of iterated integrals with variable integrands. Prove
 that almost every arc for this measure has the indicated endpoints,
 positive duration and trace contained in $D$.
+
+Prove continuity in **both** endpoints on the following tests
+(`continuous_integral_Q`). Let $0<a<b$ and $K\subseteq D$ be compact.
+For continuous $F:\mathrm{Arc}\to[0,1]$ vanishing unless the duration
+is in $[a,b]$ and the trace lies in $K$, the integral of $F$ against
+$Q_D(x,y)$ is finite and continuous on $\mathbb C^2$. The support
+condition lets us integrate over unrestricted bridges. For fixed
+$t$ and unit bridge noise the arc varies continuously with $(x,y)$.
+Apply dominated convergence with bound
+$\mathbf 1_{[a,b]}(t)/(2\pi t)$, including at $x=y$.
+
 Prove the identity
 $$
  \int dy\int Q_D(x,y)(dp)\,F(p)
@@ -177,7 +204,7 @@ the fixed-time densities over the endpoint gives the initial segment
 law (`segment` under `wienerPair`), and staying through time $t$ is
 equivalent to $t<\tau_D$.
 
-*Needs:* §1.1, Tau Ceti standard real bridge and Wiener law, Mathlib Gaussian vectors, independent increments, measure kernels and Tonelli.
+*Needs:* §1.1, StochasticCalculus §1.4; Tau Ceti `TauCeti.standardBrownianBridgeMeasure`, `TauCeti.wienerMeasure` and `TauCeti.isPreBrownianReal_eval_wienerMeasure`, Mathlib Gaussian vectors, independent increments, measure kernels, Tonelli and dominated convergence.
 
 ### 2.2 The loop measure and its size
 
@@ -196,16 +223,18 @@ nondegenerate midpoint law. For $X$ the diameter of the unit planar
 bridge prove $\mathbb E X^2<\infty$ (`diameter_moment`). Bound it by
 a constant times the sum of the second moments of the two Brownian
 coordinate suprema, using the $L^2$ maximal inequality first on finite
-time grids and then continuity. For bounded $D$ and $\epsilon>0$ prove
+time grids and then continuity. For every open $D$ and $\epsilon>0$ prove
 $$
  \Lambda_D\{\operatorname{diam}\ell\ge\epsilon\}
  \le \frac{|D|\,\mathbb E X^2}{2\pi\epsilon^2}
 $$
 (`mass_large`). Keep the root in $D$, drop the containment condition
 on the rest of the path, and integrate from $\epsilon^2/X^2$ upwards
-for $X>0$. In particular the mass of loops hitting two Borel sets at
-positive separation is finite in bounded $D$ when the hitting events
-are measurable. Supply measurability for open and closed sets.
+for $X>0$. For $X=0$ no positive threshold is reached. The bound
+is finite whenever $D$ has finite area. In that case the mass of
+loops hitting two Borel sets at positive separation is finite when
+the hitting events are measurable. Supply measurability for open
+and closed sets.
 
 Prove σ-finiteness for all $D$ by using bounded balls and positive
 diameter cutoffs, adding the exceptional null set. Prove infinite
@@ -214,7 +243,7 @@ whose concentric double lies inside $D$. By continuity the bridge
 supremum is finite almost surely, so the probability of staying
 inside is at least half uniformly there for small enough $t$.
 
-*Needs:* §§1.1, 2.1, Tau Ceti martingale maximal inequality, Mathlib monotone convergence.
+*Needs:* §§1.1, 2.1, Tau Ceti `MeasureTheory.Martingale.eLpNorm_biSup_eNorm_le`, Mathlib monotone convergence.
 
 **Check.** For the full plane with the root retained, roots in a set
 of finite area $a$ and durations at least $T>0$ have mass $a/(2\pi T)$.
@@ -222,11 +251,12 @@ of finite area $a$ and durations at least $T>0$ have mass $a/(2\pi T)$.
 ### 2.3 Cyclic invariance and one marked time
 
 Prove invariance of `rootedAt D t` under every fixed shift for every
-$t>0$ (`reroot`). Start in the full plane. Include the root and all
-observation times in cyclic order. The joint density with respect to
-area at these vertices is the product of successive heat kernels,
-including the closing edge, divided by $p_t(0,0)$. Refine the partition
-to include both possible roots. Changing the first vertex cycles the
+$t>0$ (`reroot`). The shifts by $u=0$ and $u=1$ are the identity
+by periodicity. For $0<u<1$ start in the full plane. Put both roots
+and all observation times in cyclic order, counting coincident times
+modulo $t$ only once. The joint density with respect to area at the
+distinct vertices is the product of successive heat kernels, including
+the closing edge, divided by $p_t(0,0)$. Changing the first vertex cycles the
 same factors. Integrating out extra vertices uses the heat semigroup
 law. In the uniqueness argument for infinite measures include the
 events that the root lies in a bounded ball. Both laws are finite on
@@ -278,12 +308,17 @@ chosen time direction covers one full duration.
 
 ### 3.2 Transport between endpoints
 
-For a conformal bijection $\phi:D\to V$ between **bounded** open
-sets, fix $x\in D$. Prove for area-a.e. $y\in D$
+For every conformal bijection $\phi:D\to V$ between open sets and
+**every** $x,y\in D$, including $x=y$, prove
 $$
  (\phi_*)_\# Q_D(x,y)=Q_V(\phi(x),\phi(y))
 $$
-(`Q_transport`), where the outer pushforward acts on measures.
+(`Q_transport`, LW §3.2.1, (3)). The outer pushforward acts on
+measures and $\phi_*$ on arcs includes the clock of §1.2. If the
+endpoints lie in different components both measures vanish.
+
+**Almost every endpoint.** First take bounded $D,V$ and fix $x\in D$.
+Prove the identity for area-almost every $y\in D$ (`Q_transport_ae`).
 Apply the planar Brownian clock to the connected component of $x$.
 Show the bijection carries this component onto the component of
 $\phi(x)$. Both Brownian exits have finite expectation. Indeed a
@@ -309,8 +344,8 @@ $$
  \int_A |\phi'(y)|^2\int F(\phi_*p)\,Q_D(x,y)(dp)\,dy
  =\int_A |\phi'(y)|^2\int F(q)\,Q_V(\phi(x),\phi(y))(dq)\,dy
 $$
-by the area formula. The two sides are finite for $F\le1$ by the image exit bound. Extract
-one full-measure set of $y$ for a countable generating intersection
+by the area formula. The image exit bound gives finiteness for
+$F\le1$. Extract one full-measure set of $y$ for a countable generating intersection
 system on arcs including the whole space. Cancel the positive Jacobian
 and use uniqueness of finite measures there. Establish joint
 measurability of the good-pair event by these same tests and finiteness.
@@ -318,6 +353,49 @@ Apply Fubini to obtain a full-area set of pairs where both orientations
 work. The diagonal has area zero in the product.
 
 *Needs:* §§1.2, 2.1, StochasticCalculus §7.2, Mathlib area formula for a differentiable injection, connected components, finite measures and Fubini.
+
+**Every endpoint.** Still on bounded opens, take $0<a<b$ and open
+$U$ with compact closure in $V$. Let $W$ be the open set of arcs of
+duration in $(a,b)$ with trace in $U$. Test the two measures with a
+continuous $F:\mathrm{Arc}\to[0,1]$ vanishing off $W$. By §2.1 the
+right integral varies continuously with $y\in D$.
+
+On the left, pull $F$ back by `sendArc` on admissible source arcs
+and set the test to zero elsewhere. A nonzero value forces the
+source trace into the compact set $K=(\phi|_D)^{-1}(\overline U)$
+in $D$. Choose $0<m\le M$ bounding $|\phi'|^2$ below and above
+on $K$. Then the image duration
+$S$ satisfies $mT\le S\le MT$, so the source duration belongs to
+$[a/M,b/m]$. These closed constraints lie inside the admissible
+set. Thus the zero extension is continuous by §1.2, and §2.1 gives
+continuity of the left integral as well. Since area charges every
+nonempty open ball, equality almost everywhere gives equality
+everywhere, even at $y=x$.
+
+For any open set $O$ of arcs, approximate $\mathbf 1_{O\cap W}$ from
+below by continuous tests using the distance to its complement.
+Both measures are finite on $W$ by the duration bounds. Uniqueness
+on open sets gives equality of the restrictions to $W$. Exhaust
+$V$ by increasing relatively compact open subsets and $(0,\infty)$
+by $(1/n,n)$ for $n\ge2$. Every positive-duration arc in $V$ is
+eventually included by compactness of its trace. This argument
+requires no finite total mass on the diagonal.
+
+For arbitrary opens take $D_n=D\cap B(0,n)\cap\phi^{-1}(B(0,n))$
+and $V_n=\phi(D_n)$. These are increasing bounded open exhaustions
+by continuity of the bijection and its inverse on their domains.
+Once $x,y\in D_n$ apply the bounded result. Restricting $Q_D(x,y)$
+to arcs staying in $D_n$ gives $Q_{D_n}(x,y)$ directly from §2.1.
+Transport agrees there with the original map. Use the same restriction
+in the image and pass to the limit by compactness of each trace.
+
+*Needs:* §§1.1, 1.2, 2.1, StochasticCalculus §7.2, Mathlib `MeasureTheory.Measure.eqOn_open_of_ae_eq`, approximation of open sets by continuous tests, uniqueness of finite measures and monotone convergence.
+
+**Check.** At $x=y$ in the full plane the mass of arcs of duration
+in $[a,b]$ is $\log(b/a)/(2\pi)$ for $0<a<b$. A dilation by $c\ne0$
+replaces both bounds by their multiples by $|c|^2$, preserving this
+mass. The almost-everywhere statement alone gives no such identity
+at a prescribed endpoint.
 
 ### 3.3 Transport of loop measure
 
@@ -327,19 +405,18 @@ In the bounded case apply `two_marks` from §3.1 with
 $g=h=\mathbf{1}_D|\phi'|^2$ and the test $F\circ\phi_*$. These
 weights are Borel on the whole plane by continuity on $D$ and
 extension by zero outside $D$. The two occupation factors give
-the square of the image duration. On the right use §3.2 on both
+the square of the image duration. On the right use `Q_transport_ae`
+on the full-measure set of pairs from §3.2 for both
 arcs, transport their join, and absorb the two weights into the area
 elements for $\phi(x),\phi(y)$. The resulting expression is §3.1 on
 $V$ with weights one. Thus both image-space measures agree after
 multiplication by $T^2$. Test with $F/T^2$ to remove the weight.
 Every loop has finite strictly positive duration.
 
-Use the increasing exhaustion $D_n=D\cap B(0,n)\cap
-\phi^{-1}(B(0,n))$ and its images for arbitrary open sets. Both
-sequences are open by continuity on the domains of the bijection and
-its inverse. Transport agrees on smaller domains and restriction
-converges on all measurable sets. This includes the full plane and
-handles the empty set by zero mass.
+For arbitrary opens use $D_n,V_n$ from §3.2. Transport agrees on
+smaller domains and restriction converges on all measurable sets
+by §2.2. This includes the full plane and handles the empty set by
+zero mass.
 
 *Needs:* §§1.2, 2.2, 3.1, 3.2, Mathlib change of variables and monotone convergence.
 
@@ -347,7 +424,9 @@ handles the empty set by zero mass.
 
 ### 4.1 Existence, enumeration and cutoffs
 
-For $\theta\in\mathbb R_{\ge0}$ use `intensity` $=\theta\Lambda_D$.
+For $\theta\in\mathbb R_{\ge0}$ use `intensity` $=\theta\Lambda_D$
+(LW §5.3, compare Berestycki–Norris §9.4 after (85) with
+$\theta=\lambda/2$).
 At index $n\ge0$ retain loops in $B(0,n+1)$ of diameter at least
 $1/(n+1)$ (`cutoff`). Prove these sets increase, have finite intensity
 by restriction and the diameter estimate, and cover up to zero
@@ -373,28 +452,54 @@ infinitely many loops. Use a countable base of balls contained in $D$,
 each having infinite intensity by restriction. For $\theta=0$ the soup
 is empty almost surely by its total count.
 
-*Needs:* §§1.1, 2.2, Tau Ceti σ-finite Poisson law, count laws, integer-valued measures and measurable enumeration.
+For each fixed open $U\subseteq D$ of finite area, even if unbounded,
+§2.2 also gives almost sure finiteness of the count of loops contained
+in $U$ above each positive diameter threshold. Take a countable
+sequence of thresholds decreasing to zero for this $U$.
+
+*Needs:* §§1.1, 2.2, Tau Ceti `MeasureTheory.Measure.poissonLaw`,
+`MeasureTheory.Measure.isPoissonRandomMeasure_poissonLaw`,
+`TauCeti.Probability.IsPoissonRandomMeasure.hasLaw_poissonLaw`,
+`TauCeti.Probability.IsPoissonRandomMeasure.iIndepFun`,
+`TauCeti.Probability.IsPoissonRandomMeasure.hasLaw`,
+`TauCeti.Probability.IsPoissonRandomMeasure.ae_lt_top`,
+`TauCeti.Probability.IsPoissonRandomMeasure.ae_eq_top`,
+`TauCeti.Probability.IsPoissonRandomMeasure.ae_isIntegerValued` and
+`AEMeasurable.exists_ae_occurrence_enumeration_of_cover`.
 
 ### 4.2 Restriction and conformal transport
 
 For each fixed open $U\subseteq D$, prove that restricting $N$ to
 `inside U` gives a soup in $U$ independent of the complementary
-restriction (`soup_restriction`). Use the loop restriction identity
-and independence on disjoint measurable sets of loops. For each
-conformal bijection $\phi:D\to V$, push every entry through `sendLoop`
+restriction (`soup_restriction`). LW §5.3 gives this independence in
+the half-plane. Berestycki–Norris (86) gives the restriction law for
+nested proper simply connected domains. For general opens use the loop
+restriction identity and independence on disjoint measurable sets of loops.
+For each conformal bijection $\phi:D\to V$, push every entry through `sendLoop`
 and prove the resulting random measure is a soup in $V$ of the same
-multiplier (`soup_transport`). Apply Poisson mapping and §3.3. Give
-the corresponding equalities of laws using uniqueness in §4.1.
+multiplier (`soup_transport`). Apply Poisson mapping and §3.3.
 
-*Needs:* §§1.2, 2.2, 3.3, 4.1, Tau Ceti mapping, restriction and independence of Poisson random measures.
+By uniqueness in §4.1, the laws of the retained and transported
+measures are the Poisson laws of intensities $\theta\Lambda_U$ and
+$\theta\Lambda_V$, respectively. The checks `soup_restriction_law`
+and `soup_transport_law` use the σ-finiteness instances from
+`finite_cutoffs` for $U$ and $V$.
+
+*Needs:* §§1.1, 1.2, 2.2, 3.3, 4.1, Tau Ceti `TauCeti.Probability.IsPoissonRandomMeasure.map`,
+`TauCeti.Probability.IsPoissonRandomMeasure.restrict`,
+`TauCeti.Probability.IsPoissonRandomMeasure.indepFun_restrict` and
+`TauCeti.Probability.IsPoissonRandomMeasure.hasLaw_poissonLaw`.
 
 **Check.** The trace of the unit circle meets $B(1,1/2)$ and fails
 containment. A restriction to this ball discards the circle.
 
 ## Scope and ownership
 
-This roadmap owns the planar bridge construction, time-shift quotient,
-loop measures and the laws of their Poisson collections.
+StochasticCalculus §1.4 owns the fixed-horizon Brownian bridge process,
+its covariance and its conditional endpoint kernel. This roadmap owns
+the heat-kernel-weighted measures on timed planar arcs, their splitting,
+integration over durations and conformal transport, the time-shift
+quotient, loop measures and the laws of their Poisson collections.
 [SpatialPointProcessFoundations](../SpatialPointProcessFoundations/README.md)
 §§5.1, 6.1 covers the general Poisson theory. Here the σ-finite
 random-measure API suffices on the standard Borel loop space.
@@ -406,7 +511,11 @@ outside the scope.
 
 ### From StochasticCalculus
 
-[StochasticCalculus](../StochasticCalculus/README.md) §7.2 supplies the
+[StochasticCalculus](../StochasticCalculus/README.md) §1.4 supplies the
+bridge law, covariance and endpoint disintegration at fixed positive
+time. Use its independent products and Brownian scaling in §2.1.
+
+StochasticCalculus §7.2 supplies the
 common inverse-clock theorem for a planar Brownian motion started in
 a connected plane domain under a nonconstant holomorphic map. Use the
 joint Brownian law up to the terminal clock, strict increase before
@@ -429,13 +538,21 @@ for bounded biholomorphic images and the integrated bridge comparison.
   Apply `MeasureTheory.Martingale.eLpNorm_biSup_eNorm_le` at exponent
   two to the Brownian coordinate martingale on a countable dense
   subset of $[0,1]$ with terminal time one.
-- Use `Measure.poissonLaw`, `Measure.isPoissonRandomMeasure_poissonLaw`
-  and `IsPoissonRandomMeasure.hasLaw_poissonLaw` for σ-finite
-  intensities. Use `IsPoissonRandomMeasure.map`, `.restrict` and
-  `.indepFun_restrict` with the measurable transport and containment
-  sets. Apply `.ae_isIntegerValued` on the countably generated loop
-  space and `AEMeasurable.exists_ae_occurrence_enumeration_of_cover`
-  with the standard Borel structure and the cover of §4.1.
+- For σ-finite intensities use `MeasureTheory.Measure.poissonLaw`,
+  `MeasureTheory.Measure.isPoissonRandomMeasure_poissonLaw` and
+  `TauCeti.Probability.IsPoissonRandomMeasure.hasLaw_poissonLaw`.
+  For counts use `TauCeti.Probability.IsPoissonRandomMeasure.iIndepFun`,
+  `TauCeti.Probability.IsPoissonRandomMeasure.hasLaw`,
+  `TauCeti.Probability.IsPoissonRandomMeasure.ae_lt_top` and
+  `TauCeti.Probability.IsPoissonRandomMeasure.ae_eq_top`.
+- Apply `TauCeti.Probability.IsPoissonRandomMeasure.ae_isIntegerValued`
+  on the countably generated loop space and
+  `AEMeasurable.exists_ae_occurrence_enumeration_of_cover` with the
+  standard Borel structure and the cover of §4.1.
+- Use `TauCeti.Probability.IsPoissonRandomMeasure.map` for measurable
+  transport, `TauCeti.Probability.IsPoissonRandomMeasure.restrict` and
+  `TauCeti.Probability.IsPoissonRandomMeasure.indepFun_restrict` for
+  complementary containment events.
 
 ### From Mathlib
 
@@ -449,15 +566,22 @@ a real linear map of determinant $|\phi'|^2$.
 ## References
 
 - **LW.** Gregory F. Lawler and Wendelin Werner,
-  [The Brownian loop soup, arXiv v1](https://arxiv.org/pdf/math/0304419).
-  Sections 3.1.1 and 3.2 give the interior path measures.
+  [The Brownian loop soup](https://doi.org/10.1007/s00440-003-0319-6),
+  *Probability Theory and Related Fields* **128** (2004), 565–588.
+  Locators follow [arXiv v1](https://arxiv.org/pdf/math/0304419v1).
+  Section 2 gives the clock. Sections 3.1.1 and 3.2.1 give the
+  interior path measures and their transport (3), including equal
+  endpoints. Section 3.2.2 discusses regularity off the diagonal.
   Section 4.1, equations (15)–(16) and Proposition 6 give the loop
-  measure, unit weights and conformal invariance. Page 21 describes
+  measure, unit weights and conformal invariance. Section 5.3 describes
   the Poisson collection and independence under restriction.
+
+Supplementary reading
+
 - Gregory F. Lawler, [Brownian measures, §2, pp. 17–20](https://www.math.uchicago.edu/~lawler/brownmeasure.pdf#page=17),
   Proposition 2.1 and Theorem 1, for the change of root and its
   relation to the image clock.
 - Nathanaël Berestycki and James Norris,
-  [Lectures on Schramm–Loewner Evolution, 22 August 2023, §9.4](https://homepage.univie.ac.at/nathanael.berestycki/wp-content/uploads/2023/08/SLEvienna.pdf#page=105),
+  [Lectures on Schramm–Loewner Evolution, 22 August 2023, §9.4](https://homepage.univie.ac.at/nathanael.berestycki/wp-content/uploads/2023/08/SLEvienna.pdf#page=107),
   equations (85)–(86) for loop measure and soup restriction. The
   Poisson multiplier here is their $\lambda/2$.
