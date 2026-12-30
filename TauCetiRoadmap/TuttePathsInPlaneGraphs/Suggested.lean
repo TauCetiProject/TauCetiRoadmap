@@ -82,10 +82,11 @@ def facePerm (G : SimpleGraph V) (σ : Equiv.Perm G.Dart) : Equiv.Perm G.Dart :=
 def faceSubgraph {G : SimpleGraph V} (σ : Equiv.Perm G.Dart) (d : G.Dart) : G.Subgraph :=
   ⨆ (d' : G.Dart) (_ : (facePerm G σ).SameCycle d d'), G.subgraphOfAdj d'.adj
 
-/-- 2.1 An arc of the face of `d`: a walk whose darts are consecutive darts of that face. -/
+/-- 2.1 An arc of the face of `d`: a walk that starts at the first vertex of a dart `d₀` of that face
+and whose darts are `d₀` and its successors under the face permutation. -/
 def IsFacialSegment {G : SimpleGraph V} (σ : Equiv.Perm G.Dart) (d : G.Dart) {u v : V}
     (q : G.Walk u v) : Prop :=
-  ∃ d₀ : G.Dart, (facePerm G σ).SameCycle d d₀ ∧
+  ∃ d₀ : G.Dart, (facePerm G σ).SameCycle d d₀ ∧ d₀.fst = u ∧
     q.darts = List.ofFn fun i : Fin q.length => (facePerm G σ ^ (i : ℕ)) d₀
 
 /-! ## Layer 4: Tutte paths through an edge of a face -/
