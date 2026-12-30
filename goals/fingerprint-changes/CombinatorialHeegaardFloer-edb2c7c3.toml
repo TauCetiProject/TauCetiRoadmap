@@ -1,0 +1,7 @@
+[[section]]
+key = "CombinatorialHeegaardFloer.5.2"
+from_fp = "22517e5f095f"
+to_fp = "781a41de0ae6"
+fp_rule = 1
+kind = "strengthened"
+note = "The description of the counted domains of a nice diagram is false for the abstract incidence data of IsNice alone; the section now asks for it when every region without a basepoint has connected boundary, as on every surface diagram."
