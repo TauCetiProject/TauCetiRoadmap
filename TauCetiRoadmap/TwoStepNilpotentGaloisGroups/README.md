@@ -93,9 +93,9 @@ and isomorphisms of topological groups induce isomorphisms. For a field `K`, let
 compositum of the finite Galois extensions of `K` with Galois group of class at most `2`. Then `K^2`
 is the separable part of the fixed field of `λ_2(G_K)` in the algebraic closure, and
 `Gal(K^2/K) ≅ G_K^2` (Mathlib's `InfiniteGalois` correspondence). When `K` is perfect, in particular
-for a number field, `K^2` is the whole fixed field. When `K` is imperfect it is smaller: every
-automorphism of the algebraic closure over `K` fixes the `p`-power roots of the elements of `K`, and
-those outside `K` are not separable over `K`.
+for a number field, `K^2` is the whole fixed field. When `K` is imperfect, of characteristic `p`, it
+is smaller: every automorphism of the algebraic closure over `K` fixes the `p`-power roots of the
+elements of `K`, and those outside `K` are not separable over `K`.
 
 *Needs:* Tau Ceti `TauCeti.pLowerCentralSeries`, `TauCeti.maximalProPQuotient`,
 `TauCeti.existsUnique_continuousMonoidHom_maximalProPQuotient`; Mathlib `InfiniteGalois`.
