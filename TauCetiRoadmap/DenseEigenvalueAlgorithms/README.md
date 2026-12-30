@@ -6,8 +6,10 @@ algorithms of numerical linear algebra, before any rounding:
   with diagonal blocks of order one (real eigenvalues) and two (pairs of nonreal conjugate
   eigenvalues), in any prescribed order of the blocks, and to an upper triangular matrix when its
   eigenvalues are real;
-- the Hermitian dilation of a square matrix, with eigenvalues `±σᵢ`, using Tau Ceti's
-  rectangular singular value decomposition and its Gram eigenvalue identities;
+- the singular value decomposition of a rectangular real or complex matrix, the uniqueness of its
+  diagonal, the singular values as square roots of the eigenvalues of `Aᴴ A` and `A Aᴴ`, the rank
+  and the Frobenius norm, the singular values of a Hermitian matrix, the Hermitian dilation with
+  eigenvalues `±σᵢ`, and the interlacing of singular values when a column or a row is deleted;
 - the QR algorithm as an exact iteration of unitary similarities, whose accumulated factors are
   QR factorizations of the powers of `A`; with positive diagonals it is simultaneous iteration;
 - convergence of the unshifted QR algorithm: for eigenvalues of distinct nonzero moduli and an
@@ -28,28 +30,34 @@ that restate a source result cite a theorem, equation or section with its printe
 corollaries and adaptations carry a proof route.
 
 It rests on Mathlib's matrices, characteristic polynomials, block triangular matrices, Hessenberg
-matrices and singular values, and on Tau Ceti's rectangular matrix singular value decomposition
-and related identities. The
+matrices and singular values, and on Tau Ceti's singular value factorization of linear maps
+between finite-dimensional inner product spaces, square or rectangular, and the classification
+of rectangular matrices up to two-sided unitary equivalence by their singular values. The
 matrix factorization roadmap of the family, MatrixFactorizationsAndSparseElimination, supplies
 the matrix conventions, the Householder reflectors and the QR factorization with its uniqueness
 that every layer from 3 on uses.
 [EigenvalueIterations](../EigenvalueIterations/README.md) supplies subspace iteration, which this
-roadmap meets as the column flags of the QR algorithm. The complex Schur form with prescribed
-diagonal belongs to
+roadmap meets as the column flags of the QR algorithm, and
+[RandomMatrices](../RandomMatrices/README.md) supplies Cauchy interlacing, from which singular
+value interlacing follows. The complex Schur form with prescribed diagonal belongs to
 [EigenvalueAndSingularValueInequalities](../EigenvalueAndSingularValueInequalities/README.md);
 the effect of rounding on these algorithms is outside this roadmap.
 
-`Suggested.lean` gives proposed signatures for named targets and checks the declarations already
-supplied by the pinned Mathlib and Tau Ceti. Prose also specifies targets.
+`Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
+a Lean name, each with every conclusion the README attaches to it, and the definitions those
+statements need. Headlines that the pinned Tau Ceti already proves are checked there by name. It is
+not an exhaustive acceptance test; the other headlines are targets of the same standing, stated in
+prose.
 
 Suggested home: `TauCeti/LinearAlgebra/Matrix/` for Layers 1–2 and
 `TauCeti/LinearAlgebra/Matrix/Eigenvalue/` for Layers 3–6.
 
 ## How to read the build
 
-Layer 1 is the real counterpart of Schur's triangularization. Layer 2 uses Tau Ceti's
-rectangular matrix SVD and its interlacing inequalities, and specifies the Hermitian dilation
-in matrix form.
+Layers 1 and 2 are normal forms. Layer 1 is the real counterpart of Schur's triangularization.
+Layer 2 is the matrix form of the rectangular singular value decomposition, with unitary matrices,
+read off from Tau Ceti's factorization of linear maps; its interlacing results (§2.3) come from
+Cauchy interlacing for `Aᴴ A`.
 
 Layers 3–6 are the QR algorithm. Layer 3 treats it as an exact sequence of similarities and links
 it to powers of `A`, to simultaneous iteration and to subspace iteration. Layer 4 proves
@@ -58,7 +66,7 @@ inverse eigenvector matrix. Layer 5 adds the structure that makes the algorithm 
 Hessenberg reduction, shifted steps, deflation, and Wilkinson's shift. Layer 6 proves the
 uniqueness theorem behind implicit shifts.
 
-The dependencies inside the layers: §1.2 uses §1.1; §3.2 uses §3.1 and
+The dependencies inside the layers: §1.2 uses §1.1; §2.2 and §2.3 use §2.1; §3.2 uses §3.1 and
 the QR uniqueness of MatrixFactorizationsAndSparseElimination §5.2; §3.3 uses §3.1; §4.1 uses
 §§3.1–3.2; §4.2 uses §4.1; §4.3 uses §3.1; §5.1 uses the reflectors of
 MatrixFactorizationsAndSparseElimination §5.1; §5.3 uses §5.2; §5.4 uses §§5.2–5.3; §6.2 uses
@@ -174,20 +182,50 @@ discriminant; the conventions of MatrixFactorizationsAndSparseElimination §1.2.
 
 ### 2.1 The factorization and its diagonal
 
-Use the rectangular matrix SVD API in Tau Ceti. The definitions and supporting results are:
+`rectDiagonal d` is the `m × n` matrix with `d i` at position `(i, i)` and `0` elsewhere, and
+`singularValueDiagonal A` is `rectDiagonal` of the singular values of `A`.
 
-- `Matrix.rectDiagonal` and `Matrix.singularValueDiagonal` for the rectangular diagonals.
-- `Matrix.singularValues_rectDiagonal` for sorted nonnegative diagonal entries,
-  `Matrix.exists_unitary_conjTranspose_mul_eq_singularValueDiagonal` for the decomposition, and
-  `Matrix.singularValues_eq_of_conjTranspose_mul_eq_rectDiagonal` for uniqueness of the diagonal
-  [HJ, Theorem 7.3.5, pp. 414–415; TB, Theorem 4.1, p. 29; D, Theorem 3.2, p. 109].
-- `Matrix.sq_singularValues_eq_eigenvalues₀` for the Gram eigenvalues of `Aᴴ A` and `A Aᴴ`.
-- `Matrix.rank_eq_card_support_singularValues`,
-  `Matrix.frobenius_norm_sq_eq_sum_sq_singularValues`, and
-  `Matrix.IsHermitian.singularValues_eq_abs_eigenvalues₀` for rank, Frobenius norm and the
-  Hermitian case [TB, Theorems 5.1, 5.3 and 5.5, pp. 33–34].
-
-The companion identity `‖A‖₂ = σ₀` is MatrixFactorizationsAndSparseElimination §1.1.
+- **Singular values of a diagonal** (`singularValues_rectDiagonal`). If `d` is nonnegative and
+  decreasing on the first `min m n` indices, the singular values of `rectDiagonal d` are
+  `d 0, …, d (min m n − 1)`. Route: `(rectDiagonal d)ᴴ rectDiagonal d` is the diagonal matrix of
+  the `d i ^ 2` padded by zeros, and Mathlib's singular values are the square roots of its
+  eigenvalues in decreasing order.
+- **The singular value decomposition**
+  (`exists_unitary_conjTranspose_mul_eq_singularValueDiagonal`). For every `m × n` matrix `A`
+  there are unitary `U`, `V` (orthogonal when `𝕜 = ℝ`) with `Uᴴ A V` the rectangular diagonal
+  of the singular values of `A` [HJ, Theorem 7.3.5, p. 414, including the real case on p. 415;
+  TB, Theorem 4.1, p. 29; D, Theorem 3.2, p. 109, for `m ≥ n`]. Route: Tau Ceti's
+  `LinearMap.exists_linearIsometryEquiv_eq_comp_toLin_comp` factors `toEuclideanLin A` as
+  `U ∘ D ∘ V` with linear isometry equivalences `U`, `V` and `D` the map of the rectangular
+  diagonal of the singular values in the standard orthonormal bases; the matrices of `U` and `V`
+  in those bases are unitary. This roadmap owns the matrix form. An alternative route is Tau
+  Ceti's orbit theorem `Matrix.exists_unitary_mul_mul_unitary_iff_singularValues_eq` applied to
+  `A` and `singularValueDiagonal A`, whose singular values agree by the previous headline.
+- **Uniqueness of the diagonal** (`singularValues_eq_of_conjTranspose_mul_eq_rectDiagonal`). If
+  `Uᴴ A V = rectDiagonal d` with `U`, `V` unitary and `d` nonnegative and decreasing on the first
+  `min m n` indices, then `d i` is the `i`th singular value of `A` for `i < min m n` [HJ,
+  Theorem 7.3.5, p. 414]. Route: unitary factors do not change singular values (Tau Ceti), and
+  the first headline. For square matrices this is Tau Ceti's
+  `Matrix.singularValues_toEuclideanLin_of_unitary_mul_diagonal_mul_unitary`.
+- **Gram eigenvalues** (`sq_singularValues_eq_eigenvalues₀`). `σᵢ²` is the `i`th eigenvalue of
+  `Aᴴ A` for `i < n` and of `A Aᴴ` for `i < m`, both in decreasing order; past `min m n` both sides
+  are `0` [HJ, Theorem 7.3.5, p. 414, for `A Aᴴ`; TB, Theorem 5.4, p. 34]. Route: Mathlib's
+  characterization of the singular values through `T† T` (`LinearMap.sq_singularValues_fin`) and
+  the identification of `toEuclideanLin (Aᴴ A)` with `(toEuclideanLin A)† (toEuclideanLin A)`;
+  for `A Aᴴ`, the same applied to `Aᴴ`, which has the same singular values.
+- **Rank** (`rank_eq_card_support_singularValues`), a proved Check: the rank of `A` is the number
+  of its nonzero singular values [TB, Theorem 5.1, p. 33]. Proof: rewriting with Mathlib's
+  `LinearMap.card_support_singularValues` and Tau Ceti's
+  `Matrix.rank_eq_finrank_range_toEuclideanLin`.
+- **Frobenius norm** (`frobenius_norm_sq_eq_sum_sq_singularValues`).
+  `‖A‖_F² = σ₀² + ⋯ + σ_{min m n − 1}²` [TB, Theorem 5.3, p. 34]. Route: Tau Ceti's
+  `TauCeti.UnitarilyInvariantSeminorm.frobenius_apply_eq_sqrt_sum_sq_singularValues` and the
+  identification of Mathlib's Frobenius norm of `A` with that seminorm of `toEuclideanLin A`. The
+  companion identity `‖A‖₂ = σ₀` is MatrixFactorizationsAndSparseElimination §1.1.
+- **Hermitian matrices** (`IsHermitian.singularValues_eq_abs_eigenvalues₀`). The singular values
+  of a Hermitian matrix are the absolute values of its eigenvalues, as multisets
+  [TB, Theorem 5.5, p. 34]. Route: `Aᴴ A = A²` has eigenvalues `λᵢ²`, and the previous Gram
+  headline.
 
 **Checks.**
 - `diag(1, −3)` has eigenvalues `1, −3` in decreasing order and singular values `3, 1`: the
@@ -201,8 +239,19 @@ The companion identity `‖A‖₂ = σ₀` is MatrixFactorizationsAndSparseElim
 - `A = [[1, 0, 1]]` (`1 × 3`): `σ₀ = √2`; `Aᴴ A` has eigenvalues `2, 0, 0`, padded past
   `min m n = 1`, and `A Aᴴ = [2]`; `‖A‖_F² = 2`.
 
-*Needs:* Tau Ceti `TauCeti/Analysis/Matrix/SingularValues/Decomposition.lean`,
-`TauCeti/Analysis/Matrix/SingularValues.lean` and `TauCeti/Analysis/Matrix/Eigenvalues/Gram.lean`.
+*In Tau Ceti:* all of this section. In `TauCeti/Analysis/Matrix/SingularValues/Decomposition.lean`:
+`Matrix.rectDiagonal`, `Matrix.singularValueDiagonal`, `Matrix.singularValues_rectDiagonal`,
+`Matrix.exists_unitary_conjTranspose_mul_eq_singularValueDiagonal` and
+`Matrix.singularValues_eq_of_conjTranspose_mul_eq_rectDiagonal`. In
+`TauCeti/Analysis/Matrix/Eigenvalues/Gram.lean`: `Matrix.sq_singularValues_eq_eigenvalues₀`. In
+`TauCeti/Analysis/Matrix/SingularValues.lean`: `Matrix.rank_eq_card_support_singularValues`,
+`Matrix.frobenius_norm_sq_eq_sum_sq_singularValues` and
+`Matrix.IsHermitian.singularValues_eq_abs_eigenvalues₀`.
+
+*Needs:* Mathlib `LinearMap.singularValues`, `Matrix.IsHermitian.eigenvalues₀`, the Frobenius
+norm; Tau Ceti's factorization of linear maps through their singular values, orbit
+classification, rank through `toEuclideanLin` and Frobenius seminorm (see
+[From Tau Ceti](#from-tau-ceti)).
 
 ### 2.2 The Hermitian dilation
 
@@ -211,7 +260,7 @@ The companion identity `‖A‖₂ = σ₀` is MatrixFactorizationsAndSparseElim
   `∏ (X − σᵢ)(X + σᵢ)`, so its eigenvalues are `±σ₀, …, ±σ_{n−1}` [TB, (31.2)–(31.3), p. 235].
   Route: for `x ≠ 0` the Schur complement gives `det(x² I − A Aᴴ)` as the determinant of
   `x I − [[0, Aᴴ], [A, 0]]`, both sides are polynomials, and the eigenvalues of `A Aᴴ` are the
-  `σᵢ²` by `Matrix.sq_singularValues_eq_eigenvalues₀`.
+  `σᵢ²` (§2.1).
 - **Eigenvectors of the dilation.** If `Uᴴ A V = Σ` is a singular value decomposition, then
   `[[0, Aᴴ], [A, 0]] [[V, V], [U, −U]] = [[V, V], [U, −U]] diag(Σ, −Σ)`, and the columns of
   `[[V, V], [U, −U]] / √2` are orthonormal [TB, (31.3), p. 235]. Route: `A V = U Σ` and
@@ -223,15 +272,20 @@ The companion identity `‖A‖₂ = σ₀` is MatrixFactorizationsAndSparseElim
   `−√5, 0, 0, √5`; the zero singular value contributes a double eigenvalue `0`.
 - For the same `A` and `x = 1`, `det(I − H) = −4 = (1 − 5)(1 − 0)`.
 
-*Needs:* Mathlib `Matrix.fromBlocks` and the Schur complement determinant; Tau Ceti
-`Matrix.sq_singularValues_eq_eigenvalues₀` and `LinearMap.hermitianDilation`.
+*Needs:* 2.1; Mathlib `Matrix.fromBlocks` and the Schur complement determinant; Tau Ceti
+`LinearMap.hermitianDilation`.
 
 ### 2.3 Interlacing under deletion of a column or a row
 
-Use Tau Ceti's `Matrix.singularValues_submatrix_interlace` for column deletion and
-`Matrix.singularValues_submatrix_rows_interlace` for row deletion [HJ, Theorem 7.3.9, p. 419].
-Each theorem accepts an embedding of the retained indices. For one deletion the cardinality
-difference is `1`, giving `σᵢ₊₁(A) ≤ σᵢ(Â) ≤ σᵢ(A)` for every `i ≥ 0`.
+- **Column deletion** (`singularValues_submatrix_interlace`). If `Â` is `A` with one column
+  deleted, then `σᵢ₊₁(A) ≤ σᵢ(Â) ≤ σᵢ(A)` for every `i ≥ 0`. With singular values `0` past the
+  dimension this one statement covers both cases of the source, `m ≥ n` and `m < n`
+  [HJ, Theorem 7.3.9, p. 419]. Route: `Âᴴ Â` is a principal submatrix of order `n − 1` of `Aᴴ A`;
+  Cauchy interlacing (RandomMatrices §1.2) and the Gram headline of §2.1 give the inequalities
+  for `i < n − 1`, and past that index both sides are `0` or the left side is.
+- **Row deletion** (`singularValues_submatrix_rows_interlace`). The same inequalities hold when a
+  row is deleted [HJ, Theorem 7.3.9, p. 419, last sentence]. Route: transposition, since `A` and
+  `Aᴴ` have the same singular values (Tau Ceti `LinearMap.singularValues_adjoint`).
 
 **Checks.**
 - `A = diag(3, 4)`: deleting the second column leaves `[[3], [0]]` with singular value `3`, which
@@ -241,7 +295,11 @@ difference is `1`, giving `σᵢ₊₁(A) ≤ σᵢ(Â) ≤ σᵢ(A)` for every 
   leaves singular values `1.618…, 0.618…` (`√((3 ± √5)/2)`), and deleting column `1` leaves
   `1, 1`; both satisfy `σᵢ₊₁(A) ≤ σᵢ(Â) ≤ σᵢ(A)` with `σ₂(A) = 0`.
 
-*Needs:* Tau Ceti `TauCeti/Analysis/Matrix/SingularValues/Interlacing.lean`.
+*In Tau Ceti:* both headlines, in `TauCeti/Analysis/Matrix/SingularValues/Interlacing.lean`:
+`Matrix.singularValues_submatrix_interlace` and `Matrix.singularValues_submatrix_rows_interlace`,
+for an embedding of the retained indices; one deletion is the case of cardinality difference `1`.
+
+*Needs:* 2.1; RandomMatrices §1.2; Tau Ceti `LinearMap.singularValues_adjoint`.
 
 ## Layer 3: the QR algorithm as an exact iteration
 
@@ -581,8 +639,9 @@ difference is `1`, giving `σᵢ₊₁(A) ≤ σᵢ(Â) ≤ σᵢ(A)` for every 
 ## Scope and ownership
 
 The roadmap is complete when Tau Ceti proves every statement of `Suggested.lean` and the prose
-targets of the layers above. It owns the real Schur forms, the matrix Hermitian dilation of §2.2,
-the QR algorithm as an exact iteration with its link to powers,
+targets of the layers above. It owns the real Schur forms, the rectangular singular value
+decomposition with the facts of §§2.1–2.2 in matrix form, interlacing of singular values under
+deletion of a column or a row, the QR algorithm as an exact iteration with its link to powers,
 simultaneous iteration and column flags, the convergence of the unshifted QR algorithm, Hessenberg
 reduction, the shifted QR step with deflation and the shifted iteration, Wilkinson's shift and
 Wilkinson's convergence theorem, Krylov matrices of Hessenberg reductions, and the implicit Q
@@ -593,13 +652,17 @@ Inputs, not restated:
   `Matrix.BlockTriangular.charpoly`, `Matrix.IsUpperHessenberg`, `Matrix.IsUpperTriangular`, the
   unitary and orthogonal groups, singular values and Hermitian eigenvalues, the scoped matrix
   norms.
-- Tau Ceti: the matrix SVD, Gram, rank, Frobenius and interlacing results of §§2.1 and 2.3,
-  and the operator Hermitian dilation (see [From Tau Ceti](#from-tau-ceti)).
+- Tau Ceti: the singular value factorization of linear maps, square or rectangular, the square
+  singular value decomposition, the invariance of singular values under unitary factors and the
+  two-sided unitary orbit classification, the rank through `toEuclideanLin`, the Frobenius
+  seminorm through singular values, the operator Hermitian dilation, and
+  `LinearMap.singularValues_adjoint`.
 - MatrixFactorizationsAndSparseElimination: the conventions (Layer 1), enumerations of spectra
   (§1.2), leading blocks (§2.1), Householder reflectors (§5.1) and the QR factorization with its
   uniqueness (§5.2); the definitions are copied verbatim.
 - [EigenvalueIterations](../EigenvalueIterations/README.md) §1.3: subspace iteration, for the
   convergence of the column flags (§3.3).
+- [RandomMatrices](../RandomMatrices/README.md) §1.2: Cauchy interlacing, for §2.3.
 
 Left to other roadmaps:
 - the complex Schur triangularization with prescribed diagonal
@@ -640,14 +703,24 @@ Every result that is not listed in a layer belongs to the
 
 ### From Tau Ceti
 
-- The rectangular matrix definitions and decomposition theorems of §2.1
-  (`TauCeti/Analysis/Matrix/SingularValues/Decomposition.lean`).
-- `Matrix.sq_singularValues_eq_eigenvalues₀` (`TauCeti/Analysis/Matrix/Eigenvalues/Gram.lean`).
-- The matrix rank, Frobenius norm and Hermitian singular value theorems of §2.1
+- `LinearMap.exists_linearIsometryEquiv_eq_comp_toLin_comp`
+  (`TauCeti/Analysis/InnerProductSpace/SingularValues.lean`; item MAJ-B17 of
+  [OperatorTheory/Majorization](../OperatorTheory/Majorization/README.md)): every linear map
+  between finite-dimensional inner product spaces is `U ∘ D ∘ V` with `U`, `V` linear isometry
+  equivalences and `D` the rectangular diagonal of its singular values, the factorization from
+  which §2.1 reads off the matrix form.
+- `Matrix.rank_eq_finrank_range_toEuclideanLin` (`TauCeti/Analysis/Matrix/EuclideanLin.lean`),
+  for the rank in §2.1.
+- `Matrix.exists_unitary_mul_diagonal_mul_unitary` (square singular value decomposition),
+  `Matrix.singularValues_toEuclideanLin_of_unitary_mul_diagonal_mul_unitary` (its diagonal is the
+  singular values) and `Matrix.exists_unitary_mul_mul_unitary_iff_singularValues_eq` (two-sided
+  unitary orbits of rectangular matrices are classified by singular values)
   (`TauCeti/Analysis/Matrix/SingularValues.lean`).
-- The matrix singular value interlacing theorems for row and column embeddings of §2.3
-  (`TauCeti/Analysis/Matrix/SingularValues/Interlacing.lean`).
-- `LinearMap.hermitianDilation` (`TauCeti/Analysis/InnerProductSpace/HermitianDilation/Basic.lean`).
+- `TauCeti.UnitarilyInvariantSeminorm.frobenius_apply_eq_sqrt_sum_sq_singularValues`
+  (`TauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/Frobenius/Basic.lean`).
+- `LinearMap.singularValues_adjoint` (`TauCeti/Analysis/InnerProductSpace/SingularValues.lean`)
+  and `LinearMap.hermitianDilation`
+  (`TauCeti/Analysis/InnerProductSpace/HermitianDilation/Basic.lean`).
 - `Submodule.projectionGap` (`TauCeti/Analysis/InnerProductSpace/Projection/Gap/Basic.lean`), the gap
   in which §3.3 measures convergence.
 

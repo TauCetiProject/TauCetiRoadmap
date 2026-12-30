@@ -11,8 +11,11 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic
 # Dense eigenvalue algorithms: suggested target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
-This file states proposed signatures for named targets and checks declarations supplied by the
-pinned Mathlib and Tau Ceti. The README also specifies targets in prose.
+This file states the headlines of `README.md` that carry a Lean name, each with every conclusion
+the README attaches to it, against the pinned Mathlib and Tau Ceti, with `sorry` proofs and the
+definitions they need. The headlines of §§2.1 and 2.3 are proved in the pinned Tau Ceti and are
+checked by name. These are suggested forms; the README's other headlines are targets of the same
+standing, stated in prose.
 
 Conventions (README, Conventions). Matrices are `Matrix (Fin m) (Fin n) 𝕜` over an `RCLike`
 field `𝕜`, or over a field `K` where no norm enters. Indices are zero-based: `σ₁` and `λ₁` of the

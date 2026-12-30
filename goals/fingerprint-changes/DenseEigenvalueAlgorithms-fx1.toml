@@ -3,5 +3,5 @@ roadmap = "DenseEigenvalueAlgorithms"
 kind = "editorial"
 fp_rule = 1
 sections = 27
-digest = "d66dc61906815bd51a36bc62889cd967192e690f41d55b1e714848bbdd40ec61"
-note = "Use the existing pinned matrix SVD and interlacing API. The remaining targets keep their requirements."
+digest = "6bb994f34b5f5d0767f6cdf6a8e3a69498e4a5bba74a145bb3867c15ed1fd76a"
+note = "Name the declarations of the pinned Tau Ceti that prove 2.1 and 2.3. The statements are unchanged."
