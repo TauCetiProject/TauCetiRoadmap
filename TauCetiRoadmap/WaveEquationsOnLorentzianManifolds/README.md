@@ -126,15 +126,16 @@ Friedlander):
 - **Dual form** (`isLorentzian_dualForm`). At each point `g⁻¹` is the form `g⁻¹(ξ, η) = g(ξ^♯, η^♯)`
   on `T*M`, Tau Ceti's `LinearMap.BilinForm.dualForm` (the `b⁻¹` of LorentzianGeometry §1.3), and it
   is Lorentzian.
-- **Characteristic covectors.** `σ(P)(ξ)` is invertible exactly when `g⁻¹(ξ, ξ) ≠ 0`. By
+- **Characteristic covectors.** If `E` has nonzero rank, then `σ(P)(ξ)` is invertible exactly when
+  `g⁻¹(ξ, ξ) ≠ 0`. (On a bundle of rank `0` every symbol is invertible.) By
   LorentzianGeometry §1.3, for `ξ ≠ 0`, `g⁻¹(ξ, ξ) = 0` exactly when `ker ξ` is null and
   `g⁻¹(ξ, ξ) < 0` exactly when `ker ξ` is spacelike.
 - **Characteristic hypersurfaces.** A `C¹` hypersurface `S = {u = c}`, `du ≠ 0` on `S`, is
-  *characteristic* for `P` if `σ(P)(du)` is not invertible at every point of `S`. Then `S` is
-  characteristic for `P` if and only if `g⁻¹(du, du) = 0` on `S`, if and only if `S` is a null
-  hypersurface in the sense of LorentzianGeometry §4.2. Spacelike hypersurfaces are nowhere
-  characteristic, and the level sets of an optical function (LorentzianGeometry §4.2) are
-  characteristic.
+  *characteristic* for `P` if `σ(P)(du)` is not invertible at every point of `S`. If `E` has nonzero
+  rank, then `S` is characteristic for `P` if and only if `g⁻¹(du, du) = 0` on `S`, if and only if
+  `S` is a null hypersurface in the sense of LorentzianGeometry §4.2, and the level sets of an
+  optical function (LorentzianGeometry §4.2) are characteristic. In any rank, spacelike
+  hypersurfaces are nowhere characteristic.
 - **Bicharacteristics.** Let `H(x, ξ) = ½g⁻¹_x(ξ, ξ)`. A curve `(x(s), ξ(s))` in `T*M` is an
   integral curve of the Hamiltonian vector field of `H` if and only if `x` is a geodesic of `g` with
   `ẋ = ξ^♯` (SemiRiemannianFoundations §3.2), so the *null bicharacteristics* of `P`, the integral
