@@ -3,5 +3,5 @@ roadmap = "DenseEigenvalueAlgorithms"
 kind = "editorial"
 fp_rule = 1
 sections = 27
-digest = "781591c7b6c5bbe2d88bb1a6bffc2b70ff6776b25c3eba6f58cb6f9a66f9143d"
+digest = "d66dc61906815bd51a36bc62889cd967192e690f41d55b1e714848bbdd40ec61"
 note = "Use the existing pinned matrix SVD and interlacing API. The remaining targets keep their requirements."

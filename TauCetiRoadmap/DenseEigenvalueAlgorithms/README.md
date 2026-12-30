@@ -201,6 +201,9 @@ The companion identity `‖A‖₂ = σ₀` is MatrixFactorizationsAndSparseElim
 - `A = [[1, 0, 1]]` (`1 × 3`): `σ₀ = √2`; `Aᴴ A` has eigenvalues `2, 0, 0`, padded past
   `min m n = 1`, and `A Aᴴ = [2]`; `‖A‖_F² = 2`.
 
+*Needs:* Tau Ceti `TauCeti/Analysis/Matrix/SingularValues/Decomposition.lean`,
+`TauCeti/Analysis/Matrix/SingularValues.lean` and `TauCeti/Analysis/Matrix/Eigenvalues/Gram.lean`.
+
 ### 2.2 The Hermitian dilation
 
 - **Dilation spectrum** (`charpoly_fromBlocks_zero_conjTranspose`). For a square `A` of order
@@ -237,6 +240,8 @@ difference is `1`, giving `σᵢ₊₁(A) ≤ σᵢ(Â) ≤ σᵢ(A)` for every 
 - A wide matrix, `A = [[1, 1, 0], [0, 1, 1]]` with `σ = (√3, 1)`: deleting column `0` (or `2`)
   leaves singular values `1.618…, 0.618…` (`√((3 ± √5)/2)`), and deleting column `1` leaves
   `1, 1`; both satisfy `σᵢ₊₁(A) ≤ σᵢ(Â) ≤ σᵢ(A)` with `σ₂(A) = 0`.
+
+*Needs:* Tau Ceti `TauCeti/Analysis/Matrix/SingularValues/Interlacing.lean`.
 
 ## Layer 3: the QR algorithm as an exact iteration
 
