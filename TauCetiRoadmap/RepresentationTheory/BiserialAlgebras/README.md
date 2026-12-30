@@ -68,7 +68,21 @@ Construct the monomial presentation from the projective lengths. For a line 1 �
 
 Thus elementary Nakayama algebras are classified up to isomorphism by these data, and split Nakayama algebras up to Morita equivalence. Ordinary quiver and integer length data are not asserted to classify arbitrary nonsplit or mixed-characteristic serial rings.
 
+**Counting linear Kupisch series.** Fix n = m+1 vertices in source-to-sink order. Identify the permitted series on this line (`LinearKupisch m`) with Dyck paths of semilength m by sending
+
+    (c₁,…,cₙ₋₁,1) ↦ (cₙ₋₁−2,…,c₁−2).
+
+Read U as north and D as east. The right side is the area sequence, with aⱼ the height above the diagonal just before the j-th north step. For m > 0 its first entry is zero since cₙ₋₁ = 2. The Kupisch inequalities give 0 ≤ aⱼ₊₁ ≤ aⱼ+1. Conversely aⱼ ≤ j−1 for one-based rows, so reversing the sequence, adding two to each entry and appending 1 recovers all the length bounds. Prove that the two operations are inverse. Compose with `TauCeti.DyckArea.equivDyckWord` to obtain `exists_linearKupisch_equiv_dyckWord`.
+
+Deduce `card_linearKupisch`. There are Cₘ = binom(2m,m)/(m+1) such series, hence Cₙ₋₁ isomorphism classes of elementary Nakayama algebras over a fixed field with this line quiver.
+
+*Needs:* §§0.1 and 1.1, MacdonaldParkingFunctions §1.1, Mathlib Dyck words and Catalan numbers.
+
+**Checks.** The singleton (1) gives the empty path. For n = 3 the series (2,2,1) and (3,2,1) give UDUD and UUDD respectively.
+
 Sources: [CB25, §1.11, Proposition (1), pp.51–53]; [F06, Theorem 4 and its following Kupisch-series discussion]. The arbitrary-field extension of the latter uses only elementary vertex simples and the path argument above.
+
+[MRS20, Proposition 2.8] reads the Kupisch series as counts of lattice points on and between the path and the diagonal. Our area entries count full cells in each row. Section 1.4 verifies the change of convention on the quiver.
 
 ### 1.3 Structural comparisons and checks
 
@@ -104,6 +118,10 @@ This accounts for every nonprojective indecomposable end term. For a noninjectiv
 **The valued quiver.** Compute Irr(V,W) = rad(V,W)/rad²(V,W) in mod R, taking all intermediate modules in mod R. The arrows are exactly rad U → U and U → U/soc U for ℓ(U) ≥ 2 and U indecomposable. Prove that each has valuation (1,1) over the residue division rings of target and source, in that order. Indeed the incoming row and outgoing column give the two multiplicities, each one since the nonzero middle summands have distinct lengths. At the boundary, composition with the radical inclusion identifies maps into rad P modulo the radical with Irr(–,P) by monicity and factorisation. Use the socle quotient dually. Thus both dimensions are finite without any finiteness over ℤ. Use the ℤ-linear valuation matrix and verify the valued translation quiver axioms.
 
 Prove `exists_elementary_valued_quiver`. Uniqueness at the starting simple of the length-two sequences makes σ injective on its domain. The projective cover of JPᵢ gives c_{σ(i)} ≥ cᵢ−1. Thus the finite graph i → σ(i) consists of oriented lines, cycles and isolated vertices with exactly the length constraints of §1.2. Over any field 𝕜 construct the elementary Nakayama algebra A with this graph and these projective lengths by §1.2. Include the empty graph and take products over components. Matching (i,r) gives an isomorphism of valued Auslander–Reiten translation quivers preserving lengths and the projective and injective vertices. This comparison forgets the residue division rings and the bimodule structures on irreducible maps.
+
+**The upper boundary for a line.** On a line component with n = m+1 vertices place M(i,r) at (x,y) = (n−i−r+1,n−i). Radical inclusions go north, socle quotients go east and τ sends (x,y) to (x−1,y−1) wherever defined. The simples lie on the diagonal. Write c(i) = cᵢ. In row y the vertices fill the interval b(y) ≤ x ≤ y, where b(y) = y+1−c(n−y) is the x-coordinate of the projective.
+
+Prove that the upper boundary of this Auslander–Reiten quiver is exactly the path of §1.2. Start at (0,0). For y = 1,…,m move east along row y−1 to x = b(y) and then north into the projective in row y. Finish east to (m,m). The bounds b(y−1) ≤ b(y) ≤ y−1 ensure that every step follows an arrow. The height just before that north step is y−1−b(y) = c(n−y)−2. Recover the whole quiver by taking the lattice points on and between this path and the diagonal, with all north and east unit arrows between them. Compare [MRS20, §2.1.1, Figures 3–4].
 
 **Characterisation.** For any left and right Artinian R prove the following equivalent (`isNakayama_tfae`).
 
@@ -602,6 +620,7 @@ Existing special cases are comparison targets: [StablePeriodicCurved §8.2](../.
 | --- | --- | --- |
 | Mathlib `RingTheory.Jacobson.Radical` | `Module.jacobson`, `Ring.jacobson`; functoriality of the module radical | Layers 0, 1, 2 and 5 |
 | Mathlib `RingTheory.Length` | `Module.length`, finite length and additivity | Layer 1 |
+| [MacdonaldParkingFunctions §1.1](../../MacdonaldParkingFunctions/README.md#11-dyck-paths-attacks-and-touch-compositions) and Mathlib `Combinatorics.Enumerative.DyckWord` | `TauCeti.DyckArea.equivDyckWord` and `TauCeti.DyckArea.card_eq_catalan`. The prototype uses `DyckWord.card_dyckWord_semilength_eq_catalan` at the earlier pin | §1.2 converts projective lengths to areas. §1.4 identifies the path on the quiver |
 | Mathlib module categories and polynomial modules | `ModuleCat`, `FGModuleCat`, `CategoryTheory.Indecomposable`, submodules, quotient modules, PID elementary divisors | Layers 0, 1, 3 and 4 |
 | Tau Ceti `RingTheory.SimpleModule.Socle` and `Algebra.Category.ModuleCat.Indecomposable` | `TauCeti.socle` and `TauCeti.indecomposable_iff_isLocalRing_end` for finite-length modules | Socle quotient and locality in §1.4, using full faithfulness of the inclusion of finitely generated modules |
 | Tau Ceti `CategoryTheory.AlmostSplit.Minimal` and `CategoryTheory.AlmostSplit.Valuation` | `ShortExact.isAlmostSplit_iff_isRightAlmostSplit` for a local kernel endomorphism ring and the two residue multiplicity formulas `irreducibleMorphismValuation_snd_eq_natCard` and `irreducibleMorphismValuation_fst_eq_natCard` | §1.4 uses the abelian category mod R and computes the boundary maps separately |
@@ -631,6 +650,7 @@ Use existing native constructions wherever their types give these contracts. The
 - **[STV]** S. Schroll, H. Treffinger and Y. Valdivieso, [On band modules and τ-tilting finiteness](https://arxiv.org/pdf/1911.09021), Math. Z. 299 (2021), 2405–2417, Lemma 5.2 and the long-string argument in the proof of Theorem 5.1.
 - **[GR92]** P. Gabriel and A. V. Roiter, *Representations of Finite-Dimensional Algebras*, Encyclopaedia of Mathematical Sciences 73, Springer, 1992; paperback 1997. [Publisher](https://link.springer.com/book/9783540537328). General background; Layer 1's ring-level theorem uses the explicit primary locator [EG71].
 - **[EG71]** D. Eisenbud and P. Griffith, *Serial Rings*, J. Algebra 17 (1971), 389–400. Theorems 1.2 and 4.1 and Criterion 4.2, p. 397. [Author PDF](https://eisenbud.github.io/papers/pdfs/1971-001.pdf).
+- **[MRS20]** R. Marczinzik, M. Rubey and C. Stump, [A combinatorial classification of 2-regular simple modules for Nakayama algebras](https://arxiv.org/pdf/1811.05846v2), arXiv:1811.05846v2 (2020). Proposition 2.4, p. 4, and §2.1.1, pp. 6–7, especially Proposition 2.8.
 - **[Kl24]** C. Klapproth, [When does the Auslander–Reiten translation operate linearly on the Grothendieck group? – Part I](https://doi.org/10.1016/j.jpaa.2023.107571), J. Pure Appl. Algebra 228 (2024), 107571. [arXiv:2203.06238v3](https://arxiv.org/pdf/2203.06238v3), p. 6, Theorem 2.10 and proof of Corollary 2.11, and pp. 12–13, Proposition 4.7 and proof. Theorem 2.10 cites Auslander–Reiten–Smalø, *Representation Theory of Artin Algebras*, Theorem IV.2.10. The translate formula in the proof of Proposition 4.7 cites their Proposition IV.2.6(c).
 - **[CB25]** W. Crawley-Boevey, *Representations of Algebras*, lecture notes, final version July 2025. §1.11, pp.48–53, especially the Nakayama criterion and classification on pp.51–52, and §2.5, pp.66–67, for valuations and irreducible maps. [Author PDF](https://www.math.uni-bielefeld.de/~wcrawley/25RA/Representations_of_Algebras_final_version_2025-07.pdf).
 - **[F06]** R. Farnsteiner, *Nakayama algebras: Kupisch series and Morita type*, 7 June 2006. Proposition 3, Theorem 4 and Corollary 5. [Bielefeld seminar notes](https://www.math.uni-bielefeld.de/~sek/select/Nakayama-alg1.pdf) and [BIREP archive copy](https://www.math.uni-bielefeld.de/birep/activities/topics/files/ss06-farnsteiner-nakayama-algebras.pdf).

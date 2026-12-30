@@ -22,6 +22,10 @@ special-biserial and gentle conditions (Layer 2), the bisected-presentation char
 tameness in Layer 0 is an explicit carrier for the usual bimodule-family definition; its
 comparison with the module-category formulation is part of that layer.
 
+In §1.2, `LinearKupisch m` has m + 1 entries in source-to-sink order. The
+prototype states the boundary bijection with Mathlib's Dyck words at the pin.
+Its prefix counts specify the area sequence used by `TauCeti.DyckArea`.
+
 In §1.4, `serialMesh` gives both maps in finitely generated modules. The six criteria
 and the elementary comparison use the endpoints of actual almost-split sequences.
 The valuation matrix uses the two residue division rings. The ℤ-linear structure
@@ -126,6 +130,28 @@ theorem exists_elementary_presentation (k A : Type u) [Field k] [Ring A]
     ∃ (Q : Type u) (_ : Quiver Q) (_ : Fintype Q)
       (_ : ∀ i j : Q, Fintype (i ⟶ j)) (f : TauCeti.pathAlgebra k Q →ₐ[k] A),
       Function.Surjective f ∧ TauCeti.IsAdmissibleIdeal (RingHom.ker f) := sorry
+
+/-! ## §1.2: linear Kupisch series and Dyck words -/
+
+/-- Projective lengths along the connected line with m arrows, including the sink. -/
+abbrev LinearKupisch (m : ℕ) :=
+  {c : Fin (m + 1) → ℕ // c (Fin.last m) = 1 ∧
+    ∀ i : Fin m, 2 ≤ c i.castSucc ∧ c i.castSucc ≤ m + 1 - i.val ∧
+      c i.castSucc ≤ c i.succ + 1}
+
+/-- Read U as north and D as east. Before north step j (numbered from zero),
+the height above the diagonal is the corresponding projective length minus two. -/
+theorem exists_linearKupisch_equiv_dyckWord (m : ℕ) :
+    ∃ e : LinearKupisch m ≃ {p : DyckWord // p.semilength = m},
+      ∀ (c : LinearKupisch m) (j : Fin m), ∃ l r : List DyckStep,
+        (e c).val.toList = l ++ DyckStep.U :: r ∧ l.count DyckStep.U = j.val ∧
+          l.count DyckStep.D + c.val j.rev.castSucc = j.val + 2 := sorry
+
+/-- Count the series by the number of arrows, including the empty word for one vertex. -/
+theorem card_linearKupisch (m : ℕ) :
+    Nat.card (LinearKupisch m) = catalan m := by
+  obtain ⟨e, _⟩ := exists_linearKupisch_equiv_dyckWord m
+  rw [Nat.card_congr e, Nat.card_eq_fintype_card, DyckWord.card_dyckWord_semilength_eq_catalan]
 
 /-! ## §1.4: almost-split sequences over Artinian serial rings -/
 

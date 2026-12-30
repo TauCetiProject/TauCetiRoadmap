@@ -4,7 +4,15 @@ from_fp = "440b7c08a1df"
 to_fp = "ca59576d539f"
 fp_rule = 1
 kind = "strengthened"
-note = "Section 1.4 adds the serial-ring sequences, valued quiver comparison and six equivalent criteria."
+note = "Section 1.4 adds the serial-ring sequences, valued quiver comparison, Dyck path boundary and six equivalent criteria."
+
+[[section]]
+key = "BiserialAlgebras.1.2"
+from_fp = "9d699dcdb1d0"
+to_fp = "658756b90a41"
+fp_rule = 1
+kind = "strengthened"
+note = "Count the linear Kupisch series by the Catalan numbers via a bijection with Dyck paths."
 
 [[section]]
 key = "BiserialAlgebras.Layer4"
@@ -18,6 +26,6 @@ note = "Sections 4.3–4.12 add tree modules, almost-split sequences, the compar
 roadmap = "BiserialAlgebras"
 kind = "editorial"
 fp_rule = 1
-sections = 70
-digest = "7f3f6e2a874e90955d8a3dd6c3b319da044f2dce5b5ccab7f3f1a99caf7fd652"
+sections = 69
+digest = "261096116c0d14630ec01afaced319835d12b7170f33effd94d5bbc2f9a485a2"
 note = "The opening summary, the Layer 4 overview inherited by §§4.1–4.2, the anchor after §3.3 and the bibliography locators leave the existing section requirements unchanged."
