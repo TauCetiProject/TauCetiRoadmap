@@ -1136,10 +1136,13 @@ The following belong to separate roadmaps or to the named sibling.
   Hanf numbers, smallness, small models and complete sentences** (HanfNumbers); **counting
   countable models** (CountableModelCounting).
 * **Borel equivalence relations and Silver's theorem**
-  ([BorelEquivalenceRelations](../BorelEquivalenceRelations/README.md)). Scott processes; the
-  general Glimm–Effros dichotomy of Harrington, Kechris and Louveau and Gandy–Harrington effective
-  topology; and the coanalytic form of Silver's theorem and Burgess's dichotomy for analytic
-  equivalence relations belong to separate roadmaps.
+  ([BorelEquivalenceRelations](../BorelEquivalenceRelations/README.md)); the general Glimm–Effros
+  dichotomy of Harrington, Kechris and Louveau ([GlimmEffros](../GlimmEffros/README.md)); the
+  Gandy–Harrington effective topology and the coanalytic form of Silver's theorem
+  ([HigherRecursionTheory](../HigherRecursionTheory/README.md) §§8.1–8.4); and Burgess's dichotomy
+  for analytic equivalence relations
+  ([InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md) §1.5). Scott
+  processes belong to a separate roadmap.
 * L_κλ for `κ > ω₁` beyond L∞ω, many-sorted logic, and effective versions of these theorems. Craig
   interpolation fails in L_κω for `κ > ω₁` (Malitz), so nothing here generalizes past ω₁.
 

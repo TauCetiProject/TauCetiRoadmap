@@ -14,8 +14,9 @@ The quartic headlines can be stated on coefficient vectors, Mathlib multivariate
 polynomials, and the native elliptic-point and unit-squareclass Selmer carriers:
 proper-orbit classification by the cubic invariant (§1.5), soluble orbits as
 E(K)/2E(K), compatibility with native two-descent, two-torsion stabilizers and the
-number-field two-Selmer dictionary (§1.6), and local and global integral
-representatives (§1.7). The integral headlines of the ternary-pair embedding (§1.8),
+number-field two-Selmer dictionary (§1.6), local and global integral
+representatives (§1.7), and the image of the 2-covering map as a fibre of the
+descent map (§1.17). The integral headlines of the ternary-pair embedding (§1.8),
 the orbit bijection and the uniform fibre bound under a hypothesis bounding the
 representations of 1 by binary cubics, are stated on integral ternary polynomials,
 with changes of variables by Tau Ceti's `MvPolynomial.linearSubst`. Proper equivalence is expressed by a GL₂ representative
@@ -123,6 +124,27 @@ def hessian {R : Type*} [CommRing R] (f : Fin 5 → R) : Fin 5 → R :=
     2 * (2 * f 2 ^ 2 - 24 * f 0 * f 4 - 3 * f 1 * f 3),
     4 * (f 2 * f 3 - 6 * f 1 * f 4), 3 * f 3 ^ 2 - 8 * f 2 * f 4]
 
+/-- The sextic covariant `g₆` of GenusOneCurvesAndJacobians §1.7, evaluated at `(x, y)`. -/
+def sexticCovariant {R : Type*} [CommRing R] (f : Fin 5 → R) (x y : R) : R :=
+  let a := f 0; let b := f 1; let c := f 2; let d := f 3; let e := f 4
+  (b ^ 3 + 8 * a ^ 2 * d - 4 * a * b * c) * x ^ 6 +
+    2 * (16 * a ^ 2 * e + 2 * a * b * d - 4 * a * c ^ 2 + b ^ 2 * c) * x ^ 5 * y +
+    5 * (8 * a * b * e + b ^ 2 * d - 4 * a * c * d) * x ^ 4 * y ^ 2 +
+    20 * (b ^ 2 * e - a * d ^ 2) * x ^ 3 * y ^ 3 -
+    5 * (8 * a * d * e + b * d ^ 2 - 4 * b * c * e) * x ^ 2 * y ^ 4 -
+    2 * (16 * a * e ^ 2 + 2 * b * d * e - 4 * c ^ 2 * e + c * d ^ 2) * x * y ^ 5 -
+    (d ^ 3 + 8 * b * e ^ 2 - 4 * c * d * e) * y ^ 6
+
+/-- The `X`-coordinate `3g₄(x, y)/(4z²)` of the 2-covering map of GenusOneCurvesAndJacobians
+(its convention 9). -/
+def coveringX {K : Type*} [Field K] (f : Fin 5 → K) (x y z : K) : K :=
+  3 * eval (hessian f) x y / (4 * z ^ 2)
+
+/-- The `Y`-coordinate `27g₆(x, y)/(8z³)` of the 2-covering map of GenusOneCurvesAndJacobians
+(its convention 9). -/
+def coveringY {K : Type*} [Field K] (f : Fin 5 → K) (x y z : K) : K :=
+  27 * sexticCovariant f x y / (8 * z ^ 3)
+
 /-- The covariant (4φf + hessian(f))/3 in the native cubic algebra, with φ = −T/3. -/
 def irrationalCovariant {K : Type*} [Field K] (I J : K) (f : Fin 5 → K)
     (x y : K) : (curveIJ I J).A :=
@@ -175,6 +197,19 @@ theorem cubicInvariant_quarticOfPoint_eq_mu (I J : K) [NeZero (4 * I ^ 3 - J ^ 2
     (hu : IsUnit (irrationalCovariant I J (quarticOfPoint I J P) x y)) :
     cubicInvariantAt I J (quarticOfPoint I J P) x y hu =
       WeierstrassCurve.Affine.μ (W := curveIJ I J) (Multiplicative.ofAdd P) := by sorry
+
+/-- §1.17: for a soluble quartic with nonsingular invariants, the image of its rational points
+under the 2-covering map (points with `z = 0` going to `O`) is the fibre of the native descent map
+`μ` over the cubic invariant, taken at any admissible point. -/
+theorem covering_image_eq_μ_fibre (f : Fin 5 → K) [NeZero (4 * invI f ^ 3 - invJ f ^ 2)]
+    (hsol : IsSoluble f) {x₀ y₀ : K}
+    (hu : IsUnit (irrationalCovariant (invI f) (invJ f) f x₀ y₀)) :
+    {P : (curveIJ (invI f) (invJ f)).Point | ∃ x y z : K, (x ≠ 0 ∨ y ≠ 0) ∧
+        z ^ 2 = eval f x y ∧ ((z = 0 ∧ P = 0) ∨
+          (z ≠ 0 ∧ ∃ h, P = .some (coveringX f x y z) (coveringY f x y z) h))} =
+      {P | WeierstrassCurve.Affine.μ (W := curveIJ (invI f) (invJ f)) (Multiplicative.ofAdd P) =
+          cubicInvariantAt (invI f) (invJ f) f x₀ y₀ hu} := by
+  sorry
 
 /-- §1.6: rational two-torsion embeds in PGL₂ with image exactly the proper stabilizer. -/
 theorem stabilizer_twoTorsion (I J : K) [NeZero (4 * I ^ 3 - J ^ 2)] (f : Fin 5 → K)

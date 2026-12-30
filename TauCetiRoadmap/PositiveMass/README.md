@@ -545,7 +545,7 @@ G6's smooth codimension-one regularity applies.
 
 For a closed connected smooth Riemannian k-manifold, k≥1, a constant a>0 and a smooth
 potential V, realize `L = aΔ⁺ + V` through UnboundedOperators UO-D06 and
-VariationalMethods V5.1 with ComplexKahlerGeometry K5a's closed-base domain
+VariationalMethods §5.1 with ComplexKahlerGeometry K5a's closed-base domain
 comparison. Its lowest eigenvalue `λ₁ = aμ₁(Δ⁺ + V/a)` is the infimum of the
 Rayleigh quotient, simple, with a smooth positive eigenfunction, by RiemannianGeometry
 R5c item 1, since `aΔ⁺ + V = a(Δ⁺ + V/a)` has the eigenfunctions of `Δ⁺ + V/a` and
@@ -726,7 +726,7 @@ as the model closed manifold of the obstruction.
 Layers 0–2; GeometricCurrents G1–G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7; RiemannianGeometry R1, R5a–R5c;
 RiemannianGeometry/Surfaces S3; AlgebraicTopology Stages 2–3, 6–7; DifferentialGeometry
 2, 10, 12.2–12.5; GeometricTopology, smoothing-and-triangulation comparison, item 1;
-UnboundedOperators UO-D06; VariationalMethods V2.3, V5.1; ComplexKahlerGeometry K5a.
+UnboundedOperators UO-D06; VariationalMethods §2.3, §5.1; ComplexKahlerGeometry K5a.
 
 ## Layer 4: spinors at infinity and the boundary mass identity
 
@@ -1125,7 +1125,7 @@ It leaves to other roadmaps:
 - Euclidean weak spaces, maximum principles, elliptic existence and regularity:
   PDE Layer 1 (A1–A7), Layer 3 (C12–C15), Layer 4 (D16–D19), Layer 5 (E20–E26);
 - the form-domain self-adjoint realization and its compact specialization:
-  OperatorTheory/UnboundedOperators UO-D06 and VariationalMethods V2.3, V5.1;
+  OperatorTheory/UnboundedOperators UO-D06 and VariationalMethods §2.3, §5.1;
 - bundle distributions, local elliptic regularity and compact Sobolev comparisons:
   ComplexKahlerGeometry K5a;
 - Spin lifts, spinor bundles, the Dirac operator and the Schrödinger–Lichnerowicz
@@ -1223,8 +1223,8 @@ UnboundedOperators UO-D06: the coercive solution map of a shifted Hermitian form
 dense continuous injection `j:V→H` and a bounded Hermitian shifted-coercive form a, the
 operator with `Dom A = {j u : ∃h, ∀v, a(u,v)=⟨h, j v⟩}` and `A(j u)=h`, self-adjoint over
 `RCLike 𝕜`, with both adjoint inclusions and the shifted resolvent. VariationalMethods
-V2.3: the `𝕜`-linear forcing map `S_α : H → V`, `a_α(S_α h, v) = ⟨h, j v⟩`.
-VariationalMethods V5.1: the shifted inverse is `j ∘ S_α`, compact when the inclusion is
+§2.3: the `𝕜`-linear forcing map `S_α : H → V`, `a_α(S_α h, v) = ⟨h, j v⟩`.
+VariationalMethods §5.1: the shifted inverse is `j ∘ S_α`, compact when the inclusion is
 compact. This is the only form-realization engine used here.
 
 ### From TauCetiRoadmap.ComplexKahlerGeometry (on main)

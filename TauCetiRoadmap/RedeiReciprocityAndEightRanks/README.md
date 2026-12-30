@@ -268,8 +268,8 @@ of `b, c` even, and both even; in the case `a ≡ 3 mod 4`, `b ≡ c ≡ 5 mod 8
 conductor, and here the following lemma replaces it. In `ℚ₂(√a)`, `a ≡ 3 mod 4`, with uniformizer
 `π`, `2 = π²ε`, and `U⁽ⁿ⁾ = 1 + πⁿO`: `U⁽⁵⁾` consists of squares (Hensel on `y² + y = πw`);
 `U⁽²⁾ = U⁽³⁾·(squares)` since `(1 + π)² ∈ (1 + π²)U⁽³⁾`; and for `β ∈ U⁽³⁾` not a square,
-`√β = 1 + η` with `η² + 2η = π³s`, the norms `N(1 + cη) = 1 − 2c − c²π³s` (`c` a unit, `c ∈ πO`,
-`c ∈ π²O`) together with the squares generate `U⁽²⁾`. So every Hilbert symbol between elements of
+`√β = 1 + η` with `η² + 2η = π³s`, the norms `N(1 + tη) = 1 − 2t − t²π³s` (`t` a unit, `t ∈ πO`,
+`t ∈ π²O`) together with the squares generate `U⁽²⁾`. So every Hilbert symbol between elements of
 `1 + 2O` is `1`; the two-minimal generators of §2.1 for `F` and `F'` lie in `1 + 2O` and differ from
 `β`, `γ` by squares or by `b`, `c`, which lie in `1 + 4ℤ₂`. Hence `R₂ = 1 = L₂`.
 
@@ -420,7 +420,8 @@ products of ramified primes. The map `j : 2C/4C → (functions on the second-kin
 `2y ↦ (e ↦ χ_e(y))`, is well defined and injective: the characters `χ_e` are the non-trivial
 quadratic characters vanishing on `C[2]` (§4.2), i.e. the non-zero elements of `2·Ĉ[4]`, and
 `χ_e(y) = 0` for all `e` means `ψ(2y) = 0` for every `ψ ∈ Ĉ[4]`, i.e. `2y ∈ 4C`. Finally the row of
-`m` is `j(φ₈[𝔪])`. First `(rad(e), rad(D/e), m)` is admissible: `m > 0`; for a
+`m` is `j(φ₈[𝔪])`. For `m = 1` both are zero (`[𝔪] = 0`, and `redeiValue F_e 1 = 0` by §3.1).
+For `m ≠ 1`, first `(rad(e), rad(D/e), m)` is admissible: `m > 0`; for a
 prime `q ∣ e` not dividing `m`, `(e, m)_q = (m/q)`, and this is the genus character of `q*` at
 `[𝔪]`, trivial since `[𝔪]` is a square; for `q ∣ m` and `q ∣ e`, writing `e = qu`, `m = qw`,
 `(e, m)_q = (−uw/q)`, and the genus character of `q*` at `[𝔪]` is `(w/q)·((D/q*)/q) = (−uw/q)`
@@ -492,12 +493,19 @@ real exactly when `(d₁/d₂)₄ + (d₂/d₁)₄ = 0`, i.e. `quarticSymbol r�
 with `rᵢ = rad(dᵢ)`.
 (Theorem 10.1 of [St].)
 
-*Needs:* §3.1, §3.3, §3.4, §3.5, §4.3, §5.1.
+The name refers to the equation `x² − dy² = −1`, `d = rad(D)`. It has an integer solution exactly
+when `ℚ(√D)` has a unit of norm `−1`, that is when the narrow Hilbert class field of `ℚ(√D)` is
+totally real. That field contains `F`, so `F` totally real is a necessary condition for a solution,
+not a sufficient one: for `D = 505` the decomposition `5·101` is of the second kind, both quartic
+symbols are `0` (`5²⁵ ≡ 1 mod 101`, `101 ≡ 1 mod 5`), and `x² − 505y² = −1` has no integer
+solution. Solubility of the equation is not stated here.
+
+*Needs:* §3.1, §3.3, §3.4, §4.3, §5.1.
 
 Route. `F` is minimally ramified (case 3 of §2.1 needs a radicand `≡ 3 mod 4`, and here both
 radicands are positive with prime factors `2` or `≡ 1 mod 4`),
 and `F` is totally real exactly when `redeiValue F (−1) = archDefect F (−1) = 0`. Each `dᵢ ∈ 𝒟`, so
-`(dᵢ, −1)_p = 1` everywhere and all symbols below are defined. By §4.3, linearity in `c` and §3.5,
+`(dᵢ, −1)_p = 1` everywhere and all symbols below are defined. By §4.3, linearity in `c` (§3.1),
 reciprocity (§3.3) and §5.1:
 `[d₁, d₂, −1] = [d₁, d₂, −1] + [d₁, d₂, −D] = [d₁, d₂, D] = [d₁, d₂, d₁] + [d₁, d₂, d₂]`
 `= [d₁, d₁, d₂] + [d₂, d₂, d₁] = (d₂/d₁)₄ + (d₁/d₂)₄`.
@@ -510,7 +518,7 @@ reciprocity (§3.3) and §5.1:
 
 ### Dependencies
 
-§5.1 uses §§1.2, 2.1, 3.1; §5.2 uses §§3.1, 3.3–3.5, 4.3, 5.1.
+§5.1 uses §§1.2, 2.1, 3.1; §5.2 uses §§3.1, 3.3, 3.4, 4.3, 5.1.
 
 ## Scope and ownership
 
@@ -539,8 +547,7 @@ Not treated here:
 No consumer is recorded.
 
 Prior formalization. No public Lean development defines the Rédei symbol, minimal ramification or
-eight ranks of class groups; every Lean "Rédei" declaration found is about tournaments, Rédei
-polynomials or difference bases.
+eight ranks of class groups.
 
 ## Exact supplier contracts
 
@@ -610,6 +617,7 @@ polynomials or difference bases.
 - [St] Peter Stevenhagen, *Rédei reciprocity, governing fields, and negative Pell*, Math. Proc.
   Cambridge Philos. Soc. 172 (2022); [arXiv:1806.06250v3](https://arxiv.org/abs/1806.06250v3).
   Lemma 4.2 p. 8; Theorem 4.1 p. 7; Lemma 5.1 and Corollaries 5.2–5.3 pp. 9–10; Definition 7.1 and
-  (35)–(39) pp. 14–15; Propositions 7.2–7.3 pp. 15–17; Definitions 7.5–7.6 pp. 17–18; Lemma 7.7 and
-  Corollary 7.4 p. 18; Definition 7.8 and Theorem 7.9 p. 18; Proposition 7.10 p. 19; (44)–(48)
-  pp. 18–21; Lemma 8.1 pp. 21–22; Theorem 1.1 and Corollary 8.2 p. 23; Theorem 10.1 p. 25.
+  (35)–(39) pp. 14–15; Propositions 7.2–7.3 pp. 15–17; Definitions 7.5–7.6 pp. 17–18; Corollary 7.4
+  p. 17; Lemma 7.7 and Definition 7.8 p. 18; Theorem 7.9 and Proposition 7.10 p. 19; (44)–(48)
+  pp. 18–20; Lemma 8.1 pp. 21–22; Theorem 1.1 p. 2, its proof and Corollary 8.2 p. 23;
+  Theorem 10.1 p. 25.

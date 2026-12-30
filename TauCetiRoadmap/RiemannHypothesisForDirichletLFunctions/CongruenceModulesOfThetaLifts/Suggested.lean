@@ -12,11 +12,15 @@ group `U(V_j)` over a CM field, with values in the dual Weyl lattice of an algeb
 about the Hecke algebra acting on them and its eigensystems, and about the `ℓ`-adic Galois
 representations attached to those eigensystems (the Galois representations of definite unitary
 groups of BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1). Neither Mathlib nor Tau Ceti
-has these carriers at the pins. Mathlib has unitary groups of matrices over star rings
-(`Matrix.unitaryGroup`) and continuous group cohomology, and Tau Ceti has abstract Selmer structures
-(local conditions given as subgroups) and the Selmer groups of elliptic curves; neither has algebraic modular forms on adelic unitary groups, their Hecke algebras,
-automorphic Galois representations, crystalline or de Rham representations of local Galois groups,
-the Bloch–Kato finite classes, or congruence modules of Hecke modules.
+has all of these carriers at the pins. Mathlib has unitary groups of matrices over star rings
+(`Matrix.unitaryGroup`) and continuous group cohomology. Tau Ceti has algebraic modular forms on a
+hermitian space over a CM field with an adelic frame, with coefficients in a representation of its
+archimedean unitary group (`TauCeti.FramedHermitianSpace.algebraicModularForms`), the Hecke algebra
+away from a level acting on a family of level spaces (`Subgroup.heckeAlgebraAwayFromLevel`), the
+congruence module of a module over an augmented algebra (`AlgHom.congruenceModule`), abstract
+Selmer structures (local conditions given as subgroups) and the Selmer groups of elliptic curves;
+neither library has automorphic Galois representations, crystalline or de Rham
+representations of local Galois groups, or the Bloch–Kato finite classes.
 
 * The total congruence bound (7.10c, 7.11): for every step `j` of a chain of theta lifts satisfying
   the size conditions, with a good twisting datum, a thick set of length at most `C_L·log x`

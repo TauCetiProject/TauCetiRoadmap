@@ -611,7 +611,7 @@ problems.
 - Cited in the scope only: `Matrix.IsHermitian.abs_eigenvalues₀_sub_le_norm`
   (`TauCeti/Analysis/Matrix/Eigenvalues/Basic.lean`),
   `LinearMap.IsSymmetric.abs_eigenvalue_sub_eigenvalue_le_norm`
-  (`TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`),
+  (`TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`),
   `Matrix.IsHermitian.sum_sq_eigenvalues₀_sub_le_frobenius_norm_sub_sq`
   (`TauCeti/Analysis/Matrix/HoffmanWielandt.lean`), `IsSelfAdjoint.isUnit_and_norm_ringInverse_le`
   (`TauCeti/Analysis/CStarAlgebra/SelfAdjointGapInverse.lean`), `ContinuousLinearMap.singularValue`,

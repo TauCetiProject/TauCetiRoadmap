@@ -1,55 +1,48 @@
-<!--tauceti-status:v1 {"roadmap":"MarcinkiewiczSpaces","to_sha":"ef762a2a2c090713f7a39fecd7d8cf0e5785a772","ts":"2026-12-13T22:06:13Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the supremum over sets of prescribed measure (§1.4) and the atom and infinite-mass checks of §1.5","state":"partial"},{"id":"Layer 2","remaining":"the M_ψ norm comparison (§2.4), transport of fully symmetric norms (§2.2), weak Lᵖ quasi-norm identities (§2.5), most §2.6 checks","state":"partial"},{"id":"Layer 3","remaining":"c₀ characterisation and separable reduction (§3.1), dual lattice structure, order continuity, AL/AM duality and Kakutani, §§3.7–3.10","state":"partial"},{"id":"Layer 4","remaining":"the M_ψ lattice automorphism of §4.1 and everything from the Grothendieck conclusions of §4.2 onward","state":"partial"}],"readme_sha":"bf1a2d2356b7b9dc4817b57b10d60f203846121a2348b40fa131313d768a3432","roadmap":"MarcinkiewiczSpaces","to_sha":"ef762a2a2c090713f7a39fecd7d8cf0e5785a772"}-->
+<!--tauceti-status:v1 {"roadmap":"MarcinkiewiczSpaces","to_sha":"14737300615988e4a23e528695ecfb9b40c5c189","ts":"2026-12-28T18:21:26Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the atom and infinite-mass checks of §1.5","state":"partial"},{"id":"Layer 2","remaining":"transport of fully symmetric norms from (0, γ) (§2.2) and the min(t,1) and 1+t checks of §2.6","state":"partial"},{"id":"Layer 3","remaining":"Dedekind completeness of the dual, AL/AM duality, Lemma 2.31, the §3.7 criteria, §3.8 in general, Kühn and Lotz","state":"partial"},{"id":"Layer 4","remaining":"the M_ψ composition automorphism, the Lotz application (§4.2), necessity (§§4.4–4.5), and the transfer beyond weak Lᵖ","state":"partial"}],"readme_sha":"bb4de9698d8b3b3df1f1d1ad5618fef52272be3c5c6771b3695ee0108470170e","roadmap":"MarcinkiewiczSpaces","to_sha":"14737300615988e4a23e528695ecfb9b40c5c189"}-->
 # Status: MarcinkiewiczSpaces
 
-This file documents the status of the MarcinkiewiczSpaces roadmap up until `ef762a2` (2026-12-13T22:06:13Z). There may have been subsequent updates.
+This file documents the status of the MarcinkiewiczSpaces roadmap up until `1473730` (2026-12-28T18:21:26Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Marcinkiewicz spaces are Banach lattices, and weak Lᵖ is identified with the Marcinkiewicz space of the power gauge. The dilation-gap theory of the gauge and the rearrangement comparison of §4.1 are done. The Grothendieck theory of Layer 3 has its definition, its permanence under quotients and complements, and the sub-2 criterion for weak nullity of disjoint sequences. All four layers are partial, and no Marcinkiewicz space has yet been proved Grothendieck.
+**At a glance.** The analysis of Marcinkiewicz spaces is nearly complete, and under a uniform gap M_ψ is a Banach lattice whose dual norm is order continuous. Layer 3 has Theorem 2.7, Proposition 2.22, Kakutani's representation and the c₀ characterisation of Grothendieck spaces, and weak Lᵖ now transfers from the interval to every σ-finite measure. Kühn's and Lotz's theorems have not begun, so no Marcinkiewicz or weak Lᵖ space is yet known to be Grothendieck. All four layers are partial.
 
 ### Named results
 
-- **Completeness of Marcinkiewicz spaces.** The Marcinkiewicz norm is fully symmetric and has the Fatou property, so M_ψ(μ) is a Banach lattice ([`instCompleteSpace…Marcinkiewicz`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/FunctionNorm/Marcinkiewicz.html#TauCeti.FunctionNorm.instCompleteSpaceSubtypeAEEqFunRealMemSubmoduleSpaceMarcinkiewicz)).
-- **Weak Lᵖ as a Marcinkiewicz space.** For 1 < p, the real-interpolation norm on weak Lᵖ is the Marcinkiewicz norm for ψ(t) = t^(1−1/p), and it is within a factor p/(p−1) of the weak Lorentz quasi-norm ([`eNorm_eq_iSup_integratedDecreasingRearrangement`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/WeakLp.html#TauCeti.WeakLp.eNorm_eq_iSup_integratedDecreasingRearrangement), [`eNorm_le_mul_eLorentzNorm`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/WeakLp.html#TauCeti.WeakLp.eNorm_le_mul_eLorentzNorm)).
-- **The dilation-gap characterisation.** A uniform lower gap of the gauge is equivalent to a power bound ψ(λt) ≤ C λ^α ψ(t) with 0 < α < 1. Under such a gap, ∫₀ᵗ ψ(u)/u du ≤ (s − 1)c/(c − 1) · ψ(t) ([`hasLowerDilationGap_principal_Ioi_iff_exists_rpow`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/DilationGap.html#TauCeti.hasLowerDilationGap_principal_Ioi_iff_exists_rpow), [`setLIntegral_Ioc_ofReal_div_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/DilationGap.html#TauCeti.setLIntegral_Ioc_ofReal_div_le)).
-- **Comparison with the rearrangement.** Take a positive, almost everywhere finite function with finite positive superlevel sets. After a measure-preserving isomorphism modulo null sets, it is within any factor a > 1 of its rearrangement ([`exists_mod0MeasureIso_compare_decreasingRearrangement`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/DecreasingRearrangement/Band/Gluing.html#MeasureTheory.Measure.exists_mod0MeasureIso_compare_decreasingRearrangement)).
-- **Weak nullity of disjoint sequences.** Suppose disjoint pairs in a Banach lattice satisfy ‖u + v‖ ≤ β max(‖u‖, ‖v‖) with β < 2. Then norm-bounded disjoint sequences are weakly null ([`tendsto_toWeakSpace_zero_of_disjoint_sum_bound`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Order/DisjointSumWeakNull.html#TauCeti.tendsto_toWeakSpace_zero_of_disjoint_sum_bound)).
+- **Order continuity of the dual (thesis Theorem 2.7 and Proposition 2.22).** On a Banach lattice, the dual norm is order continuous exactly when every norm-bounded disjoint sequence is weakly null ([`hasOrderContinuousDualNorm_iff_tendsto_toWeakSpace_zero_of_disjoint`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Order/DualOrderContinuity.html#TauCeti.hasOrderContinuousDualNorm_iff_tendsto_toWeakSpace_zero_of_disjoint)). In a Grothendieck lattice, decreasing weak-star null sequences of positive functionals are norm null ([`IsGrothendieck.hasSequentiallyOrderContinuousDualNorm`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/Dual/Grothendieck/Lattice.html#TauCeti.IsGrothendieck.hasSequentiallyOrderContinuousDualNorm)).
+- **Kakutani's representation theorem.** A real Banach lattice with an order-unit norm is isometrically lattice isomorphic to the continuous functions on its compact space of lattice states, with the unit sent to the constant one ([`latticeStateSpaceEquiv`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Order/Kakutani.html#TauCeti.IsOrderUnitNorm.latticeStateSpaceEquiv)).
+- **Disjoint sequences in M_ψ.** Under a uniform lower gap, bounded disjoint sequences in M_ψ(μ) are weakly null, so the dual norm is order continuous ([`hasOrderContinuousDualNorm_marcinkiewicz`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/FunctionNorm/Marcinkiewicz/DisjointSum.html#TauCeti.FunctionNorm.hasOrderContinuousDualNorm_marcinkiewicz)).
+- **The Marcinkiewicz norm and the weak-type quantity.** Under a uniform lower gap c ψ(t) ≤ ψ(st), the norm ‖f‖_{M_ψ} is at most ((s − 1)/(c − 1)) sup_t t f*(t)/ψ(t), and the reverse bound holds with constant one ([`marcinkiewicz_le_mul_iSup_mul_decreasingRearrangement_div`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/FunctionNorm/Marcinkiewicz/WeakType.html#TauCeti.FunctionNorm.marcinkiewicz_le_mul_iSup_mul_decreasingRearrangement_div)). Weak Lᵖ is [linearly isometric to the power Marcinkiewicz space](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/FunctionNorm/WeakLp.html#TauCeti.WeakLp.linearIsometryEquivMarcinkiewicz).
+- **Transfer of weak Lᵖ.** For 1 < p, if weak Lᵖ is Grothendieck on the interval (0, μ(X)), then it is Grothendieck over the σ-finite measure μ ([`WeakLp.isGrothendieck_of_positiveInterval`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/WeakLp/PositiveInterval.html#TauCeti.WeakLp.isGrothendieck_of_positiveInterval)).
 
 ### Notable definitions and infrastructure
 
-- **Function norms** ([`FunctionNorm`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/FunctionNorm.html#TauCeti.FunctionNorm)) each cut out a solid normed lattice with countable interpolation. That lattice is [complete under the Fatou property](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/FunctionNorm.html#TauCeti.FunctionNorm.completeSpace_space), which is the order setting that Kühn's and Lotz's theorems ask for.
-- **The Grothendieck property** ([`IsGrothendieck`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/Dual/Grothendieck.html#TauCeti.IsGrothendieck)) passes to [surjective images between Banach spaces](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/Dual/Grothendieck.html#TauCeti.IsGrothendieck.of_surjective) and to complemented subspaces. These are the permanence results the transfer of §4.11 relies on.
-- **The Riesz–Kantorovich positive part** ([`StrongDual.posPart`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Order/PositiveDual.html#StrongDual.posPart)) writes [every bounded functional as a difference of positive ones](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Order/PositiveDual.html#StrongDual.exists_eq_sub_positive). This is the first step toward the dual Banach lattice of §3.3.
+- **Function norms** ([`FunctionNorm`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/FunctionNorm.html#TauCeti.FunctionNorm)). Each one cuts out a solid normed lattice with countable interpolation, and that lattice is complete under the Fatou property. The Marcinkiewicz norm is [fully symmetric](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/FunctionNorm/Marcinkiewicz/Basic.html#TauCeti.FunctionNorm.isFullySymmetric_marcinkiewicz).
+- **The dual Banach lattice** ([`LatticeDual`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Order/Lattice/Dual.html#TauCeti.LatticeDual)). This is the real dual with the Riesz–Kantorovich operations and a solid, complete dual norm.
+- **The Grothendieck property** ([`IsGrothendieck`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/Dual/Grothendieck/Basic.html#TauCeti.IsGrothendieck)). It passes to surjective images, complemented subspaces and retracts. It also has the separable reduction and the [c₀-operator characterisation](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/Dual/Grothendieck/ZeroAtInfty.html#TauCeti.isGrothendieck_iff_forall_isWeaklyCompact).
 
 ### Roadmap coverage
 
-- **Layer 1 is partial.**
-  - Done: §§1.1–1.3, including the [truncation formula](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/DecreasingRearrangement.html#MeasureTheory.Measure.integratedDecreasingRearrangement_eq_iInf_lintegral_sub), and the indicator checks of §1.5.
-  - Not found: the supremum over sets of prescribed measure (§1.4) and the atom and infinite-mass checks of §1.5.
-- **Layer 2 is partial.**
-  - Done: §2.1 and §2.3. §2.4 is done except for the comparison ‖f‖_{M_ψ} ≤ C ‖f‖′.
-  - Missing: transport of fully symmetric norms to σ-finite spaces (§2.2), and the distribution-function form of the weak Lᵖ quasi-norm with its 2^(1/p) quasi-triangle inequality (§2.5).
-  - §2.6 has only the power-gauge and constant-gauge checks.
-- **Layer 3 is partial.**
-  - §3.1: the definition and its permanence under quotients and complements. The c₀-operator characterisation and the separable reduction are missing.
-  - §3.2: the reflexive check is done; the check that c₀ is not Grothendieck is missing.
-  - §3.3: only the positive–negative decomposition.
-  - §3.6: only the sub-2 sufficient condition.
-  - Order-unit spaces and state spaces exist, but not AL/AM duality or Kakutani representation (§3.5).
-  - Not found: order continuity (§3.4), §§3.7–3.8, Kühn's theorem and Lotz's theorem.
+- **Layer 1 is partial.** §§1.1–1.4 and the indicator checks are done. The atom and infinite-mass checks of §1.5 were not found.
+- **Layer 2 is partial.** §§2.1 and 2.3–2.5 are done. Full symmetry is defined, but transporting a fully symmetric norm from (0, γ) to other spaces (§2.2) was not found. Neither were the min(t, 1) and 1 + t checks of §2.6.
+- **Layer 3 is partial.** §§3.1–3.2 are done, and so is §3.6 apart from Lemma 2.31. §3.3 lacks Dedekind completeness of the dual. §3.5 has Kakutani's theorem but not AL/AM duality. §§3.7–3.8 have isolated steps, including a C(K) form of dual disjointification. Kühn's and Lotz's theorems (§§3.9–3.10) were not found.
 - **Layer 4 is partial.**
-  - §4.1 has the comparison but not the induced lattice automorphism of M_ψ.
-  - §4.2 has only its disjoint-transport majorant step.
-  - Nothing from the Grothendieck conclusions of §4.2 onward has been found.
+  - §4.1 has the [rearrangement comparison](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/DecreasingRearrangement/Band/Gluing.html#MeasureTheory.Measure.exists_mod0MeasureIso_compare_decreasingRearrangement). Its composition automorphism exists only for weak Lᵖ.
+  - §4.2 has everything except the Lotz application.
+  - §4.3 has the gauge replacement and the norm comparison.
+  - §4.5 has the profile inequality.
+  - §4.8 has the standard Borel case.
+  - §4.11 is done for weak Lᵖ only.
+  - §4.4, conditional expectation on L¹ + L^∞ (§4.10) and the general transfer were not found.
 
 ## The frontier
 
-- **The disjoint-sum estimate in M_ψ (§4.2).** Under a uniform gap, show ‖u + v‖_{M_ψ} ≤ (2/c₂) max(‖u‖, ‖v‖) for disjoint u and v. With the sub-2 criterion, this gives weak nullity of bounded disjoint sequences in M_ψ. The truncation formula and gap constants it needs are in place.
-- **The Marcinkiewicz norm comparison (§2.4).** Integrate f*(u) ≤ ‖f‖′ ψ(u)/u against the gauge-integral bound. Both ingredients are present.
-- **The dual Banach lattice and order continuity (§§3.3–3.4, 3.6).** What remains is the lattice operations and Dedekind completeness of the dual, its solid norm, and the equivalence between order continuity of the dual norm and weak nullity of bounded disjoint sequences. Kühn's theorem and the necessity direction depend on these.
-- **The rest of §3.1.** This is the characterisation through operators into c₀, together with the separable reduction. The supplier result [`exists_isWeaklyCompact_apply_eq`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/WeaklyCompact/ZeroAtInfty.html#TauCeti.exists_isWeaklyCompact_apply_eq) and [Gantmacher's theorem](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/WeaklyCompact/Basic.html#ContinuousLinearMap.isWeaklyCompact_precomp_iff) are both present.
-- **Transport of fully symmetric norms (§2.2) and sets of prescribed measure (§1.4).** These are f ↦ ρ(f*) on σ-finite spaces of mass γ, and the Sierpiński-based supremum formula; §§4.9–4.11 need them.
+- **Kühn's theorem (§3.9).** Theorem 2.7, Proposition 2.22 in both its net and sequential forms, and countable interpolation are all available. What remains is the theorem itself.
+- **AL/AM duality and the §3.7 criteria.** Still missing are AL/AM duality, Grothendieck's criterion in the dual of C(K) and the Dunford–Pettis criterion in AL-spaces. The general dual disjointification of §3.8 needs them; so far it has only a [C(K) form](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Order/ContinuousMap/DisjointNorming.html#TauCeti.exists_disjoint_norming_continuousMap).
+- **Lotz's theorem and the Grothendieck conclusions.** These need §§3.8–3.9 and the composition automorphism of M_ψ. Lotz's theorem blocks §4.2, the endpoint criteria of §4.6 and the interval case of weak Lᵖ, which with the transfer above would give Lotz's σ-finite theorem.
+- **The necessity side (§§4.4–4.5).** Still needed: the limits ψ(0⁺) = 0 and ψ(∞) = ∞ under dual order continuity, the dyadic profile P, and the failure of the Grothendieck property when a gap fails. None of this needs Lotz's theorem.
+- **The general transfer (§§2.2, 4.8–4.11).** Weak Lᵖ is done; for M_ψ and other fully symmetric spaces, the remaining pieces are transport of the norm, the σ-finite measure-algebra classification beyond standard Borel spaces, and conditional expectation on L¹ + L^∞.

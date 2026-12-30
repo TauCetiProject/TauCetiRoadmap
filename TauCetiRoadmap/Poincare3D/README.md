@@ -1143,7 +1143,7 @@ nullhomotopic in the product. A round two-sphere in the product S²×S¹ represe
 ### Dependencies
 
 Layer 1; AlgebraicTopology based-loop inputs; DifferentialGeometry smoothing; Riemannian
-area calculus; PDE/GMT weak compactness.
+area calculus; PDE/GMT weak compactness; MinimalSurfaces §6.3b (for 9.5).
 
 ## Layer 10: Moving-curve estimates, ramps and family deformation
 

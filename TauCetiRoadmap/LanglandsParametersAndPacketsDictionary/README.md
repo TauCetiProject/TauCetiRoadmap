@@ -764,6 +764,29 @@ LanglandsParameterStacks §0.1; Tau Ceti `TauCeti.PointTopology.isTopologicalGro
   lies in, and is continuous for, a finitely generated `ℤ_ℓ`-submodule, so Weil parameters over Λ
   are the L-parameters of LanglandsParameterStacks §0.2.
 
+### 3.4 The Buzzard–Gee involution for a real parameter
+
+For a connected reductive group over ℝ and a parameter `φ` of §3.1, compose the Weil projection in the second coordinate with `W_ℝ → Γ_ℝ` to obtain `r : W_ℝ → Ĝ(ℂ) ⋊ Γ_ℝ`. Use `j² = −1` and `j z j⁻¹ = z̄` in `W_ℝ`. Write `S = Res_{ℂ/ℝ} 𝔾_m`, with `S_ℂ = 𝔾_m × 𝔾_m` in the splitting of ReductiveGroupsPartII §RG2.0a.3. Denote the nonidentity element of `Γ_ℝ` by `c`.
+
+**The algebraic restriction.** Say the parameter is L-algebraic when there exists a complex algebraic group homomorphism `A : S_ℂ → Ĝ_ℂ` such that `r(z) = (A(z,z̄),1)` on `ℂˣ`. Prove uniqueness of `A`. Prove the density statement needed here by clearing denominators in a Laurent polynomial in two variables, substituting `(x+iy,x−iy)` and testing on the real grid with `x ≠ 0`. Use that this change of variables is invertible over ℂ. Deduce equality of algebraic maps from the split torus to any affine complex group from equality on these points.
+
+Show that L-algebraicity is equivalent to having, after a single dual conjugation, the formula `r(z) = (λ(z) μ(z̄),1)` for two integral cocharacters of the pinned dual torus. Prove that the image of `A` is a torus by the theory of quotients of tori, place it in a maximal torus and conjugate. Conversely take the product of the two cocharacters and undo the conjugation. This is the integral-exponent form of [Buzzard–Gee, §2.3, Definition 2.3.1](https://arxiv.org/pdf/1009.0785#page=12).
+
+For the relation with `IsLAlgebraic` on Harish-Chandra modules in AutomorphicFormsOnReductiveGroups §5.1, the first exponent represents the infinitesimal character and the Weil generator transports it to the second. The real packet comparison in GaloisParametersForLAlgebraicRepresentations §§4.1, 4.2 and 7.3 uses this agreement of the integrality tests.
+
+**The involution.** Put `J = r(j)`, regard the values of `A` as elements of the kernel of projection to `Γ_ℝ`, and prove
+`J A(x,y) J⁻¹ = A(y,x)` by the preceding density statement. Here conjugation by `J` is algebraic over ℂ, since the action of the nontrivial component on the dual group is pinned. Prove `J² = A(−1,−1)`.
+
+Given `i² = −1`, define `α = A(i,i) J`. Prove that `α` lies above `c`, that `α² = 1`, and that replacing `i` by `−i` conjugates `α` by `A(−1,1)`. Interchanging the two coordinates fixes the diagonal. Conjugating the parameter by `g ∈ Ĝ(ℂ)` conjugates the algebraic extension and `α` by the same `g`. Deduce a well-defined dual-conjugacy class on L-algebraic parameter classes. Identify the displayed formula in a torus realization with `λ(i) μ(i) r(j)` for the conjugated parameter, as in [Buzzard–Gee, Lemma 2.3.2](https://arxiv.org/pdf/1009.0785#page=12). Prove compatibility with algebraic maps of the Galois-form L-groups over `Γ_ℝ` by applying the map to `A` and `J`.
+
+*Needs:* §§0.1, 0.3, 3.1. ReductiveGroupsPartII §§RG2.0a.3, RG2.5.1, RG2.5.2. ReductiveGroups §§3.3, 4.2, 4.3, 7.1. Tau Ceti `TauCeti.DeligneTorus.complexSplitting_real`, `TauCeti.DeligneTorus.complexSplitting_diagonal`, `TauCeti.DeligneTorus.complexSplitting_mu`, `TauCeti.ClassFieldTheory.WeilGroupReal.j`, `TauCeti.ClassFieldTheory.WeilGroupReal.j_sq` and `TauCeti.ClassFieldTheory.WeilGroupReal.j_mul_includeComplex_mul_inv_j`.
+
+**Checks.**
+
+- For split `GL₁`, the trivial character and the sign character pulled back via the real Weil norm have trivial `A`. Their involutions have dual coordinates `1` and `−1`, respectively.
+- For split `GL₁` and the absolute value of the real Weil norm, `A(x,y) = xy` and the dual coordinate of `J` is `1`. The involution has dual coordinate `−1`. Using the real point `i` of `S(ℝ)` instead of the diagonal complex point would evaluate `A(i,−i)` and give `1`.
+- For split `GL₂` take `A(x,y) = diag(x,y)` and `J` with dual matrix `[[0,−1],[1,0]]`. Show that these give a parameter, that the dual matrix of `J` squares to `−I`, and that the dual matrix `iJ` of the involution squares to `I`. Changing the sign of `i` conjugates this matrix by `diag(−1,1)`.
+
 ### Examples
 
 `GL₁` (characters), `GL₂` (the special and the unramified principal series parameters) and the
@@ -772,7 +795,8 @@ principal parameter of `GLₙ` run through the layer.
 ### Dependencies
 
 Layers 0 and 2; LanglandsParameterStacks §0.1; NilpotentOrbits Layer 2; ReductiveGroupsPartII
-§RG2.5.2.
+§RG2.5.2. Section 3.4 also uses ReductiveGroupsPartII §§RG2.0a.3 and RG2.5.1 and
+ReductiveGroups §§3.3, 4.2, 4.3 and 7.1.
 
 ## Layer 4: centralizers, component groups and temperedness
 
@@ -1423,6 +1447,10 @@ assumed as at the pin.
   `TauCeti.ClassFieldTheory.WeilGroupReal.includeComplex`, `TauCeti.ClassFieldTheory.WeilGroupReal.normHom`,
   `TauCeti.ClassFieldTheory.WeilGroupReal.logNormUnipotent`, `TauCeti.ClassFieldTheory.WeilGroupComplex`,
   `TauCeti.ClassFieldTheory.IsBoundedParameter` (relatively compact image in `GLₙ(ℂ)`).
+- For §3.4 use `TauCeti.ClassFieldTheory.WeilGroupReal.j_sq` and
+  `TauCeti.ClassFieldTheory.WeilGroupReal.j_mul_includeComplex_mul_inv_j`, and the splitting formulas
+  `TauCeti.DeligneTorus.complexSplitting_real`, `TauCeti.DeligneTorus.complexSplitting_diagonal` and
+  `TauCeti.DeligneTorus.complexSplitting_mu`.
 - Weil–Deligne parameters: `TauCeti.WeilDeligneParameter` (with `r(w) N r(w)⁻¹ = q^{deg w} N`),
   `TauCeti.LocalWeilDeligneParameter`, `TauCeti.WeilDeligneParameter.IsFrobeniusSemisimple`,
   `TauCeti.WeilDeligneParameter.special` (weights `ω^i`, `ω = q^{deg}`).
@@ -1435,6 +1463,8 @@ assumed as at the pin.
 
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 
+§RG2.0a.3 supplies the Deligne torus, its complex splitting and the diagonal cocharacter for §3.4.
+
 §RG2.5.1 (*dual-based-root-datum*, *langlands-dual-group*, *galois-action-on-dual-group*: Ĝ over
 `ℤ` with pinned Galois action of finite image, with its unitary check *galoisAction_unitary* in
 §6.2; *pinned-automorphisms*, with *dual-based-root-datum*, for the dual θ̂ of a pinned
@@ -1445,6 +1475,8 @@ forms, *l-group-change-of-pinning*, *dual-centre-and-fundamental-group*, *l-grou
 applied here over every local field and number field.
 
 ### From TauCetiRoadmap.ReductiveGroups
+
+§4.2 supplies the description of groups of multiplicative type for the image torus in §3.4.
 
 §4.1 (Jordan decomposition), §4.3 (tori), §§3.1, 3.3, 3.5 (closed subgroups, quotients, component
 groups), §7.1 (Borel subgroups over a field and over `F̄`), §7.2 (root datum), §7.3 (parabolic
@@ -1558,6 +1590,11 @@ component group and the central element `[−Id]`), agreement Check of §6.2.
 
 ## References
 
+- K. Buzzard and T. Gee, [The conjectural connections between automorphic representations and
+  Galois representations](https://doi.org/10.1017/CBO9781107446335.006), in *Automorphic Forms
+  and Galois Representations*, vol. 1, London Mathematical Society Lecture Note Series 414,
+  Cambridge University Press (2014), 135–187. See Definition 2.3.1 and Lemma 2.3.2,
+  pp. 12–13 of [arXiv:1009.0785v3](https://arxiv.org/abs/1009.0785v3).
 - T. Kaletha, *Rigid inner forms of real and p-adic groups*, Ann. of Math. 184 (2016); arXiv
   1304.3292v5; the page numbers cited are those of the arXiv version.
 - T. Kaletha, *Rigid inner forms vs isocrystals*, J. Eur. Math. Soc. (2018); arXiv 1502.00650v2;

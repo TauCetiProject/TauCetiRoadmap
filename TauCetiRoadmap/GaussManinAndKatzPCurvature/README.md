@@ -178,7 +178,7 @@ SchemeAndStackFoundations §§2.1–2.2, 2.5–2.6.
     form an `𝒪`-basis ([Kat72, (1.0.3.5)]). If `π` is étale, `Ω^q_{X/S} = 0` for all `q ≥ 1`.
 
 *Needs:* Mathlib `KaehlerDifferential`, `exteriorPower`, `Scheme.Modules`, `Smooth`;
-DerivedDeRhamCohomology §§2.12, 2.19–2.21; SchemeAndStackFoundations §2.18.
+DerivedDeRhamCohomology §§2.12, 2.19–2.21.
 
   * **Non-examples:**
     1. Over `B=𝔽_2[x]`, the graded polynomial algebra `B[t]` with `|t|=1`, `d(x)=t` and `d(t)=0` is
@@ -735,8 +735,8 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
        direct summand, and its restriction to `S_{κ(𝔭)}` is canonically isomorphic to
        `ℋ^m_{dR}(X_{κ(𝔭)}/S_{κ(𝔭)})`.
 
-*Needs:* §0.0, §3.1; SchemeAndStackFoundations §§0.8–0.9, 2.6, 4.9, 4.12; JacobianChallenge
-§§C.1–C.2; ComplexComparisonPartII §C5.3.
+*Needs:* §0.0, §3.1; SchemeAndStackFoundations §§0.8–0.9, 2.6, 2.18, 4.9, 4.12;
+JacobianChallenge §§C.1–C.2; ComplexComparisonPartII §C5.3.
 
 * **Degeneration check:** For `K=[k —1→ k]` in degrees `0,1` with its stupid decreasing filtration,
   `E_1^{0,0}=E_1^{1,0}=k` and `d_1=1`. Also `H^1(F^1K)=k → H^1(K)=0` is not injective. This tests

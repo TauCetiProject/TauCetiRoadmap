@@ -868,15 +868,24 @@ injectivity criterion, including stabilizer stability and the open-neighbourhood
 
 The restricted orbit relation *MulAction.subsetOrbitRel* of `H` on `W` is
 `x ~ y ↔ ∃ h ∈ H, h • x = y`; it does not require `W` to be invariant.
-*finite_quotient_chart* applies the stabilizer of the selected point, with the
-G-clean neighbourhood of its image and the given open set containing its closure.
-It identifies the quotient of their intersection with the quotient of its union
-of translates, and gives the open map to the larger stabilizer quotient, with
-both maps specified on point classes ([HJ] Theorem 5.3, pp. 28–29).
+*finite_quotient_chart* takes a continuous `G`-equivariant map `f` from `X`, on which `G`
+acts by homeomorphisms, to a second `G`-space, a point `x`, a `G`-clean neighbourhood `U` of
+`f x` and an open `V ⊆ X`; in its use `V` contains the closure of `x`. It applies the
+stabilizer `H` of the image `f x` to `W = f⁻¹(U) ∩ V`. It identifies the quotient of `W` by
+the restricted orbit relation of `H` with the quotient of the union of translates `⋃_g g • W`
+by `G`, and gives the injective open map to the quotient of `V` by the restricted orbit
+relation of `H`, with both maps specified on point classes ([HJ] Theorem 5.3, pp. 28–29).
+The stabilizer of `x` is contained in `H`. When the two are equal and `V` is a neighbourhood
+of `x` stable under them, `W` is `G`-clean at `x` and `H` is the stabilizer of the selected
+point; this is the case of P8.16.
 
 **Checks.** *subsetOrbitRel_trivial* gives equality for the trivial subgroup,
 *subsetOrbitRel_empty* gives an empty quotient, and *subsetOrbitRel_two*
 gives a singleton quotient for the transitive permutation action on two points.
+*finite_quotient_chart_two* (negative control) takes that action on two discrete points,
+`f` the map to one point, `x` one of the two points and `V` the whole space: the whole target is clean at `f x`
+and `W` is both points, its quotient by the stabilizer of `x`, which is trivial, has two
+points, and its quotient by `G` has one. The stabilizer of `x` cannot replace that of `f x`.
 
 Lean: `MulAction.IsGClean`, a structure whose fields `isOpen`, `mem`, `smul_eq` and
 `disjoint_smul` are the four conditions (so `MulAction.IsGClean.smul_eq` and
@@ -1938,7 +1947,7 @@ actions) and *ProetaleGaloisTower.level* (the finite-level map `q_j : X_∞ → 
 `(x, g) ↦ (x, xg)`, in the pro-object site over a rigid base, completing to
 `V_∞ × \underline{G}` over each affinoid `V` of the cover). The structure includes the affine-cover
 and continuity conditions above, in addition to the compatible finite-level torsor data ([CHJ] unnumbered setup paragraph of §4.1 ('A handy
-lemma'), p. 28). *Needs:* AdicEtaleGeometry A1.12 and A4.3–A4.5; PerfectoidSpaces P1.32 and P6.16; [P6](../PerfectoidSpaces/README.md#layer-p6-κ-small-perfectoid-spaces-and-pro-étale-morphisms) profinite products;
+lemma'), p. 28). *Needs:* AdicEtaleGeometry §§A1.12 and A4.3–A4.5; PerfectoidSpaces §§P1.32 and P6.16; [P6](../PerfectoidSpaces/README.md#layer-p6-κ-small-perfectoid-spaces-and-pro-étale-morphisms) profinite products;
 [P7.2](../PerfectoidSpaces/README.md#layer-p7-tilde-limits-and-frobenius-controlled-towers); [*tilde-limit-etale-base-change*](../PerfectoidSpaces/README.md); Mathlib `ProfiniteGrp`, `OpenNormalSubgroup`.
 
 *ProetaleGaloisTower.finiteEtale* uses A1’s
@@ -2933,10 +2942,10 @@ supplies their smooth rigid Cartesian presentation and degree zero gives `g^*O_Z
 Include the toric-chart refinement and that presentation in this comparison's API
 ([Heuer] Definitions 2.1–2.4 and Lemma 2.5, pp. 8–9). Both comparison maps are pullback
 of functions, commute with restriction and étale pullback, and preserve the integral
-inclusion. *Needs:* AdicEtaleGeometry A1 (étale sites) and A2 (smooth charts);
+inclusion. *Needs:* AdicEtaleGeometry Layers A1 (étale sites) and A2 (smooth charts);
 AdicSpacesPartIV R5.5 (*perfectoid-times-smooth-fibre-product*);
 PerfectoidSpaces P3.17a.4 (sousperfectoid charts);
-DiamondsAndVStacks D2 (v-sheaves and structure sheaves), D6.4 (diamondification) and
+DiamondsAndVStacks Layer D2 (v-sheaves and structure sheaves) and DiamondsAndVStacks §§D6.4 (diamondification) and
 D6.5 (`PreAdic.diamond_etale_equivalence`).
 
 **Checks.**
@@ -3172,8 +3181,8 @@ Layer [P0](../PerfectoidSpaces/README.md#layer-p0-almost-mathematics-over-a-basi
 [P5.3](../PerfectoidSpaces/README.md#layer-p5-cofiltered-limits-and-finite-stage-étale-descent)); layer [P6](../PerfectoidSpaces/README.md#layer-p6-κ-small-perfectoid-spaces-and-pro-étale-morphisms) ([P6.14](../PerfectoidSpaces/README.md#layer-p6-κ-small-perfectoid-spaces-and-pro-étale-morphisms)); PerfectoidSpaces P7.16 (the affinoid perfectoid objects of Scholze's site); layer [P7](../PerfectoidSpaces/README.md#layer-p7-tilde-limits-and-frobenius-controlled-towers) ([P7.1](../PerfectoidSpaces/README.md#layer-p7-tilde-limits-and-frobenius-controlled-towers), [P7.2](../PerfectoidSpaces/README.md#layer-p7-tilde-limits-and-frobenius-controlled-towers),
 *tilde-limit-etale-base-change*); layer P8 (finite étale torsors of free actions; the scalar-extension
 lemma P8.7); AdicEtaleGeometry layer A1 (the pro-étale site, with the finite-level pro-objects of
-A1.12) and A4.2–A4.5, A4.2a and A4.7 (torsor towers, finite Galois module descent and
-their completed self-products); PerfectoidSpaces P1.32, P3.17a–P3.17b and P6.15–P6.17; AdicSpacesPartII layer R0; AdicSpacesPartIII layer R3; AdicSpacesPartIV R4 and R5.5–R5.11 (in P9.10, the
+A1.12) and AdicEtaleGeometry §§A4.2–A4.5, A4.2a and A4.7 (torsor towers, finite Galois module descent and
+their completed self-products); PerfectoidSpaces §§P1.32, P3.17a–P3.17b and P6.15–P6.17; AdicSpacesPartII layer R0; AdicSpacesPartIII layer R3; AdicSpacesPartIV Layer R4 and AdicSpacesPartIV §§R5.5–R5.11 (in P9.10, the
 `coefficient-sheaf-kiehl` branches and `affinoid-weight-coefficient-sheaf`); DiamondsAndVStacks
 layers D2 (D2.5, and D2.9 for the vector-bundle comparison), D3 (D3.10) and D6 (D6.9 for the
 seminormal comparison); ProfiniteCohomology Layer 3 (the discrete cochain comparison
