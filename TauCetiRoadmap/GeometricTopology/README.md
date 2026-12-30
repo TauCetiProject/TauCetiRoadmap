@@ -956,6 +956,24 @@ for item 3; native projectivization, Euclidean spaces, matrices and stereographi
 The model and separation results serve later knot and JSJ applications without consuming their
 classifications.
 
+### 1.7.1a The surface disc test
+
+Prove that a finite simplicial complex whose realization is a connected compact PL `2`-manifold
+with nonempty boundary and Euler characteristic `1` is PL homeomorphic to the `2`-simplex, so
+that its boundary is one circle: by the classification of compact surfaces of §1.7, through the
+smoothing and the Hauptvermutung of §11.2.1, the surface is presented with `p` handles, `q`
+crosscaps and `r ≥ 1` boundary circles, and `χ = 2 − 2p − q − r = 1` (§1.7.1, item 2) forces
+`p = q = 0` and `r = 1`: it is the disc. Contractibility of the realization is not used, and for
+triangulated `2`-complexes that are not manifolds it does not suffice (the dunce hat of §11.5).
+
+*Needs:* §§1.7, 1.7.1, 11.2.1, 11.3.
+
+**Checks.**
+
+- The Möbius band has connected boundary and Euler characteristic `0`, and the annulus has
+  Euler characteristic `0` and two boundary circles; neither satisfies the hypotheses.
+- The cone on a triangulated circle is a disc with Euler characteristic `1`.
+
 ### 1.7.2 Mapping class groups of compact surfaces and Dehn twists
 
 Let `F` be a compact connected smooth surface, with or without boundary. The mapping class
@@ -9215,7 +9233,11 @@ compact-exterior formulation, with the meridian and longitude orientation laws i
 *Needs:* 4.1, 4.3.4, 4.4, 4.9, 4.11; 5.1–5.2 and 5.4 (the cyclic surgery theorem as stated);
 6.2; 8.1 (the Gordon–Luecke filling theorem as stated, for the knot-equivalence consequence only),
 8.2–8.5 and 8.5.1 (the relative JSJ theorem as stated) and 11.2, with 8.3.1's relative Haken and
-peripheral realization. Neither geometrization nor closed hyperbolization is a premise.
+peripheral realization.
+
+The section itself takes neither geometrization nor closed hyperbolization as a premise; the cyclic
+surgery theorem of 5.4 that it uses is proved in the GeometricTopologyPartII roadmap (its §9.1)
+from geometrization as 8.6 states it.
 
 ### 8.6 Geometrization and the Poincaré conjecture
 

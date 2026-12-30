@@ -1,0 +1,12 @@
+# Progress log: WhiteheadTorsionAndSCobordism
+
+An append-only record of what landed on the WhiteheadTorsionAndSCobordism roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"8283c4af4c262232c5ee0991c649aa159e79b709","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#22932"],"roadmap":"WhiteheadTorsionAndSCobordism","to_sha":"58c8fb57844d6e72b242340b412a83c4f991e3bb"}-->
+## WhiteheadTorsionAndSCobordism: 2026-12-29 to 2026-12-29 (`8283c4a` to `58c8fb5`)
+
+The roadmap's first contribution defines the [Whitehead group](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/WhiteheadGroup/Basic.html#TauCeti.WhiteheadGroup) `Wh(G) = K₁(ℤ[G]) / {[±g]}` and proves its two basic computations: [Wh of the trivial group is trivial](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/WhiteheadGroup/Basic.html#TauCeti.WhiteheadGroup.instSubsingleton), and [Wh(ℤ/5) is infinite](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/WhiteheadGroup/NormDet.html#TauCeti.WhiteheadGroup.instInfiniteZModFive), because the class of the unit `t + t⁴ − 1` [has infinite order](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/WhiteheadGroup/NormDet.html#TauCeti.WhiteheadGroup.not_isOfFinOrder_mk_zmodFiveUnit) (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/22932). That second proof is Milnor's: a general [homomorphism `Wh(G) → ℝˣ`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/WhiteheadGroup/NormDet.html#TauCeti.WhiteheadGroup.normDet) is built from any unitary character of `G` by taking the absolute value of the determinant, and at `t ↦ e^{2πi/5}` it sends the unit to `(3 − √5)/2`.
+
+Around these sit the parts of §1.1 the rest of the roadmap will use. There is the universal property of the quotient, functoriality in the group through `ℤ[φ]`, and the fact that [inner automorphisms act trivially](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/WhiteheadGroup/Basic.html#TauCeti.WhiteheadGroup.map_conj), which follows from a new lemma that conjugate ring maps induce the same map on `K₁`. Still missing from Layer 1: the involution coming from an orientation character, compatibility with filtered colimits, and the Bass–Heller–Swan computation `Wh(ℤⁿ) = 0`.

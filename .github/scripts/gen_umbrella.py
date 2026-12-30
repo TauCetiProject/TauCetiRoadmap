@@ -190,6 +190,8 @@ COMPLETED_DIR = "Completed"
 UMBRELLA_DIR = "umbrellas"
 SCRIPT = ".github/scripts/gen_umbrella.py"
 MARKER = "<!-- tauceti-targets:v1 -->"
+# a target-list marker as a reader finds one: anywhere in the file, of any format, with any white space inside
+READ_MARKER = re.compile(r"<!--\s*(tauceti-targets:v[^\s>]+)\s*-->")
 DESC_MAX = 110     # characters of an item's description
 SERVES_MAX = 3     # roadmaps named in an item's `serves:` clause
 WRAP = 100         # width of the generated prose
@@ -2335,12 +2337,29 @@ OWN_CLAUSES = ("serves", "held", "fp", "needs")        # the clauses the generat
 LAYER_TITLE_SEP = re.compile(r"[ \t]*(?:(?:--|[:.—–-])[ \t]*)?")
 
 
+def unmarked(text: str) -> str:
+    """`text` with no target-list marker in it: each comment a reader would take for one (`READ_MARKER`) is
+    written without its delimiters, `tauceti-targets:v1`. Repeated, since taking one out can close another
+    around it."""
+    while READ_MARKER.search(text):
+        text = READ_MARKER.sub(r"\1", text)
+    return text
+
+
+def list_text(lines: list[str], marker: str | None) -> str:
+    """The file of a list whose `lines` start with its title: `marker` is the line after the title, and
+    nothing else in the file is a marker, whatever a description or a clause holds (`unmarked`), so `marker`
+    alone says which workers take the list; with None, no worker does."""
+    title, _, rest = unmarked("\n".join(lines) + "\n").partition("\n")
+    return "\n".join([title, *([marker] if marker else []), rest])
+
+
 def read_state(path: pathlib.Path) -> dict[str, tuple[str, list[str]]]:
     """slug -> (mark, clauses) of each item of an existing target list: its mark (` `, `x`, `X` or
     `~`) and the clauses of its trailing group that the generator does not write, in their order.
     They record what an operator knows (`[x]`, `[~]`, `partial: #N`) and survive regeneration. The
     `[~]` of an item with a `held:` clause is the generator's, not recorded: it is read as `[ ]`;
-    a recorded `[~]` is written without one (`item`)."""
+    a recorded `[~]` is written without one (`item`). A clause is read as every list writes it (`unmarked`)."""
     state: dict[str, tuple[str, list[str]]] = {}
     if not path.is_file():
         return state
@@ -2354,7 +2373,7 @@ def read_state(path: pathlib.Path) -> dict[str, tuple[str, list[str]]]:
         if slug is None:
             continue
         group = ITEM_CLAUSES.search(m.group(2)[slug.end():])
-        clauses = [c.strip() for c in group.group(1).split(";")] if group else []
+        clauses = [c.strip() for c in unmarked(group.group(1)).split(";")] if group else []
         kept = [c for c in clauses if c and c.partition(":")[0].strip().lower() not in OWN_CLAUSES]
         held = any(c.partition(":")[0].strip().lower() == "held" for c in clauses)
         state.setdefault(slug.group(1).strip(), (" " if held and m.group(1) == "~" else m.group(1), kept))
@@ -3459,6 +3478,10 @@ class Goal:
                 return label.lstrip()[m.end():].strip(" :.—–-")
         return ""
 
+    def saved(self, u: Unit) -> tuple[str, list[str]]:
+        """The mark and the clauses recorded for the unit that its item shows."""
+        return self.state.get(self.slug[u], (" ", []))
+
     def item(self, u: Unit) -> str:
         kind, ident = self.name[u]
         label = label_of(kind, ident)
@@ -3471,7 +3494,7 @@ class Goal:
             shown = ", ".join(citers[:SERVES_MAX])
             more = len(citers) - SERVES_MAX
             clauses.append(f"serves: {shown}" + (f" and {more} more" if more > 0 else ""))
-        mark, kept = self.state.get(self.slug[u], (" ", []))
+        mark, kept = self.saved(u)
         clauses += kept                       # recorded in the file, kept by slug, before `needs:`
         if self.holds.get(u) and mark not in "xX~":
             mark = "~"
@@ -3516,7 +3539,7 @@ class Goal:
             f"It is regenerated once a day, and at once when the umbrella's own files or the generator change. "
             f"A line starting with `>` records a dependency dropped to break a cycle.",
         ]
-        out = [f"# {title}", MARKER, FP_RULE_LINE]
+        out = [f"# {title}", FP_RULE_LINE]
         for i, p in enumerate(paragraphs):
             out += ([""] if i else []) + textwrap.wrap(p, WRAP, break_long_words=False, break_on_hyphens=False)
         by_area = collections.defaultdict(list)
@@ -3529,7 +3552,7 @@ class Goal:
             out += ["", f"## {area}"]
             out += [self.item(u) for u in by_area[area]]
             out += dropped[area]
-        return "\n".join(out) + "\n"
+        return list_text(out, MARKER)
 
     def toml_text(self) -> str:
         stem, root = self.stem, self.root
