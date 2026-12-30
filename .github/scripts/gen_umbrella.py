@@ -27,7 +27,8 @@ everything that this needs, read from the READMEs:
   same or a higher level (fewer dots in its id).
 - A dependency comes only from a statement of dependency. A section needs what the `*Needs:*` and
   `*Prerequisites:*` lines in its text name (a line runs to the end of its paragraph): bare ids
-  and `Layer k` are its own roadmap's, and citations (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
+  and `Layer k` are its own roadmap's, as are links to its headings whose text starts with the id
+  (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`), and citations (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
   `Name Layers 3 and 5`, `Name §3.1 or §3.2`, `Name A5.3`, ...) another roadmap's. A parenthesis
   that holds only ids is read as the list it holds (`(Layers 3 or 5)`); one after another
   roadmap's id locates or details it (`Name A7.RegularL2 (§7.3)`) and is not read. An id followed
@@ -180,6 +181,8 @@ import re
 import sys
 import textwrap
 import tomllib
+import unicodedata
+import urllib.parse
 
 from section_fingerprints import FP_RULE_LINE, FP_SHOWN, Fingerprints
 from roadmap_ids import Ids
@@ -1206,6 +1209,8 @@ class Unit:
 
 # why a slug that several units of its README define resolves to none of them: a tuple, as an unresolved id's why is
 AmbiguousSlug = collections.namedtuple("AmbiguousSlug", "roadmap slug units")
+# why a link to a section of its README names none: its text names the unit `text`, its anchor the unit `anchor`
+LinkMismatch = collections.namedtuple("LinkMismatch", "roadmap text anchor")
 
 
 class Ref:
@@ -1244,6 +1249,7 @@ class Roadmap:
         self.plain = ""                                     # the text as `Tree.refs` reads it
         self.slug_misses: list[tuple[int, str]] = []   # (line, slug) of a slug no unit of the README defines
         self._heads = self._kinds = self._deps = self._leading = None
+        self.anchors: dict[str, set[int]] | None = None      # `heading_anchors`, when a link asks for it
 
     def heading_rows(self) -> list[tuple[int, int]]:
         """(line, level) of every heading outside code fences."""
@@ -1742,13 +1748,14 @@ class Clause:
     the sentence it is in, the ids of its own roadmap it names as (kind, id, start of a range or
     None, offset), and `aside`: the references set aside, by the offset where each begins, with
     the rule ('negation' or 'consumer') and the words of the cue; `tentative`, the offsets of the ids
-    read past a capitalised word (`clause_ids`)."""
+    read past a capitalised word (`clause_ids`); `links`, the offsets of the links to its own sections
+    that it reads."""
 
-    __slots__ = ("start", "end", "sentence", "ids", "aside", "tentative")
+    __slots__ = ("start", "end", "sentence", "ids", "aside", "tentative", "links")
 
-    def __init__(self, start, end, sentence, ids, aside, tentative=frozenset()):
+    def __init__(self, start, end, sentence, ids, aside, tentative=frozenset(), links=()):
         self.start, self.end, self.sentence, self.ids, self.aside = start, end, sentence, ids, aside
-        self.tentative = tentative
+        self.tentative, self.links = tentative, links
 
 
 def _blank(m: re.Match) -> str:
@@ -1797,7 +1804,8 @@ TITLE = re.compile(r"(?<![\w*])\*(?=[^\s*])(?:[^*\n]|\n(?![ \t]*\n))+?(?<=[^\s*]
 # lettered layer ids go on a run after `Layers` (`(Layers B, C)`), after `Layer` only past a dash or a joining
 # word, so that `(Layer 9, A)` stays an aside; otherwise ids each with a digit or after `Layer`, joined by `,`,
 # `;`, `and`, `&` or a dash (`(2.5)`, `(AL.3.1.1; 2.3)`); `(1 or 8)`, `(1-T)`, `(§9.1, GRH)` are asides
-_PNUM = r"(?:[A-Z]{1,4}(?:\.[A-Z]+)*\.?)?\d+[A-Za-z]?(?:\.\d+[a-z]?)*" + COLON
+# `\x02` fills what a link was longer than the id that stands for it (`statement_clauses`)
+_PNUM = r"(?:[A-Z]{1,4}(?:\.[A-Z]+)*\.?)?\d+[A-Za-z]?(?:\.\d+[a-z]?)*" + COLON + r"\x02*"
 _PID = r"(?:(?:§§?[ \t]?|(?:Sections?|Layers?)[ \t]+)?" + _PNUM + r"|Layers?[ \t]+" + LETTERED_ID + ")"
 _LID = r"(?:" + _PNUM + "|" + LETTERED_ID + ")"
 _ANY_SEP = r"[ \t]*(?:,(?:[ \t]*(?:and|or)\b)?|;|–|-|\b(?:and|or)\b|&)[ \t]*"
@@ -1953,7 +1961,8 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
 
 
 def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tuple[int, int]],
-                      after_of: re.Pattern | None = None, own: re.Pattern | None = None) -> list[Clause]:
+                      after_of: re.Pattern | None = None, own: re.Pattern | None = None,
+                      links: list[tuple[int, int]] = ()) -> list[Clause]:
     """The clauses of the statement of dependency `text[a:b]` (a `*Needs:*` or `*Prerequisites:*`
     paragraph, or a `Dependencies` subsection), `cites` being the sorted (start, end) offsets of
     the citations of other roadmaps (from the name to the last id). References joined only by
@@ -1964,9 +1973,19 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
     or it follows a consumer phrase (`used by §§4.4 and 4.5`, `D0.16 feeds D0.22`). `ASIDE_CUES`
     lists the words; what they do not govern counts. A range of its own roadmap's ids (`Layers 3–6`,
     `§§2.1–2.4`) is one reference, from its first end to its last: a cue governs it whole, both ends
-    and the ids between them, as it governs a citation's range."""
-    seg = text[a:b]
-    prepared, words = _prepared(seg, names), _cue_text(seg)
+    and the ids between them, as it governs a citation's range. A link to a section of the README itself
+    (`links`, their sorted (start, end) offsets) is a reference where an id with its sign would be one, whatever
+    name stands before it; the reading of ids passes over it."""
+    seg = words = text[a:b]
+    for s, e in links:
+        s, e = s - a, e - a
+        seg = seg[:s] + "§0" + "\x02" * (e - s - 2) + seg[e:]
+        words = words[:s] + " " * (e - s) + words[e:]
+    prepared, words = _prepared(seg, names), _cue_text(words)
+    links = [(s, e) for s, e in links if prepared[s - a] == "§"]
+    for s, e in links:
+        prepared = prepared[:s - a] + "\x01" + " " * (e - s - 1) + prepared[e - a:]
+    cites = sorted([*cites, *links])
     pieces, sentence, pos = [], 0, 0
     for brk in [*STRETCH_BREAK.finditer(prepared), None]:
         end = brk.start() if brk else len(prepared)
@@ -2029,7 +2048,8 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
         for last, first in joined.items():
             if a + start + first in aside:
                 aside[a + start + last] = aside[a + start + first]
-        out.append(Clause(a + start, a + end, sentence, ids, aside, frozenset(a + start + p for p in past)))
+        out.append(Clause(a + start, a + end, sentence, ids, aside, frozenset(a + start + p for p in past),
+                          [s for s, _e in links if a + start <= s < a + end]))
     return out
 
 
@@ -2055,6 +2075,33 @@ def slug_definitions(rm: Roadmap) -> dict[str, set]:
             continue
         out[m.group(1)].add(rm.owner[bisect.bisect_right(rm.readme.starts, m.start())])
     return {slug: units - {None} for slug, units in out.items()}
+
+
+# a link to an anchor of the README itself (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`), over a line break
+OWN_LINK = re.compile(r"(?<!!)\[((?:[^\[\]\n]|\n(?![ \t]*\n))*)\]\(#([^()\s]*(?:\([^()\s]*\)[^()\s]*)*)\)")
+# the id, or the range, that a link's text starts with
+LINK_LEAD = re.compile(r"[\s*`]*(?P<sign>§§?\s?|Sections?\s+|(?P<layer>Layers?\s+))?(?P<id>" + HYPH + "|" + TOK
+                       + r")(?:\s*[–-]\s*§?\s?(?P<last>(?=[A-Za-z.]*\d)" + TOK + r"))?(?=$|[\s,;:)*`—–]|\.(?!\w))")
+
+
+def anchor_key(anchor: str) -> str:
+    """An anchor in lower case with only its letters, decimal digits, `_` and `-`: links written for the
+    heading `GL₂` have both `gl` and `gl₂`."""
+    return "".join(c for c in unicodedata.normalize("NFC", urllib.parse.unquote(anchor)).lower()
+                   if c in "-_" or unicodedata.category(c)[0] == "L" or unicodedata.category(c) == "Nd")
+
+
+def heading_anchors(rd: Readme) -> dict[str, set[int]]:
+    """The lines of the headings each anchor of the README may name, by `anchor_key`: a heading's text with
+    its spaces as hyphens, and for the n-th repetition of a text `-n` after it."""
+    out: dict[str, set[int]] = collections.defaultdict(set)
+    seen: collections.Counter = collections.Counter()
+    for no, kind, label, _rest in rd.rows:
+        if kind == "heading":
+            key = anchor_key(re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", label).strip().replace(" ", "-"))
+            out[f"{key}-{seen[key]}" if seen[key] else key].add(no)
+            seen[key] += 1
+    return out
 
 
 OWN_LABEL = r"\d+[a-z]?(?:\.[0-9A-Za-z]+)*"     # after a letter prefix
@@ -2092,6 +2139,10 @@ class Tree:
         if isinstance(ref.why, AmbiguousSlug):
             lines = sorted(u.line for u in ref.why.units)
             return f"{len(lines)} units of the README define it (lines {', '.join(map(str, lines))})"
+        if isinstance(ref.why, LinkMismatch):
+            text, anchor = ref.why.text, ref.why.anchor
+            return (f"the link's anchor names {label_of(*anchor.own)} (line {anchor.line}), its text " + (
+                f"a unit at line {text.line}" if text else "an id the README does not define"))
         rm, ident, layer = ref.why
         if isinstance(rm, str):
             return "no roadmap has that name"
@@ -2235,9 +2286,17 @@ class Tree:
         cite_pos.sort()
         rm.statements = {}
         for source, no, a, b in spans:
-            clauses = statement_clauses(text, a, b, self.names | unknown, cite_pos, after_of, own)
+            links = self.own_links(rm, text, a, b, sorted(ends))
+            clauses = statement_clauses(text, a, b, self.names | unknown, cite_pos, after_of, own, sorted(
+                m.span() for m, _found in links.values()))
             rm.statements[(source, a)] = clauses
             for clause in clauses:
+                for at in clause.links:
+                    m, (key, units, why) = links[at]
+                    for unit_key, u in units or [(key, None)]:
+                        what = f"{rm.name} {label_of(*unit_key)} ({source})"
+                        out.append(Ref(at, u, unit_key if u else None, False, f"{rm.name}:{no}", what, why))
+                        out[-1].span = m.span()
                 for kind, ident, start, at in clause.ids:
                     items = []
                     if start is not None:
@@ -2270,6 +2329,45 @@ class Tree:
                             r.span = (first if ident2 != ident and first >= 0 else at, at + len(ident))
         out.sort(key=lambda r: r.pos)
         rm.refs = out
+        return out
+
+    def own_links(self, rm: Roadmap, text: str, a: int, b: int, cited: list[int]) -> dict[int, tuple]:
+        """The links of `text[a:b]` to sections of the README itself, by offset: the match and the key it names,
+        the (key, unit) of each unit it names (several for a range), and why it names none. The anchor decides,
+        when one heading of the README has it; else the id the text starts with. A text whose id is defined
+        outside that heading's section, or that signs an id the README does not define, disagrees with the anchor
+        and names neither (`LinkMismatch`). A link to a heading that is no unit is none of these, nor is one whose
+        text names no section, or, its anchor unknown, another roadmap's (a citation begins in it, `cited`)."""
+        out = {}
+        for m in OWN_LINK.finditer(text, a, b):
+            if rm.anchors is None:
+                rm.anchors = heading_anchors(rm.readme)
+            lines = rm.anchors.get(anchor_key(m.group(2)), ())
+            anchor = rm.units().get(min(lines)) if len(lines) == 1 else None
+            lead = LINK_LEAD.match(m.group(1))
+            i = bisect.bisect_left(cited, m.start())
+            if anchor is None and (len(lines) == 1 or i < len(cited) and cited[i] < m.end()):
+                continue
+            if not lead or not has_digit(lead.group("id")):
+                continue
+            kind, ident = "layer" if lead.group("layer") else "section", lead.group("id")
+            found = self.resolve(rm, kind, ident)
+            within = found and anchor and anchor.line <= found[0].line <= anchor.end
+            if not within and not lead.group("sign") and not (_bare_ok(ident) and (found or "." in ident)):
+                continue                              # `[2 lemmas](#41-…)`, `[KLZ17](#klz17)`: no section
+            units, why = [], None
+            if anchor and not within:
+                why = LinkMismatch(rm, found and found[0], anchor)
+            elif found is None:
+                why = (rm, ident, kind == "layer")
+            else:
+                last = lead.group("last")
+                ids = rm.readme.expand_range(ident, last, kind == "layer") if last else [ident]
+                if ids is None:
+                    line = bisect.bisect_right(rm.readme.starts, m.start())
+                    self.ranges_kept.append(f"{rm.name}:{line}: {ident}–{last}")
+                units = [((r[1], i), r[0]) for i in ids or [ident, last] if (r := self.resolve(rm, kind, i))]
+            out[m.start()] = m, ((kind, ident), units, why)
         return out
 
     @staticmethod

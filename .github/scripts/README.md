@@ -366,7 +366,9 @@ Both files are generated from the roadmaps' READMEs:
   parenthesis or that defines it right after a bold label, `**Normalized local
   Haar measures.** (*local-haar-character*)`; a slug no unit defines needs
   nothing, and `check_sections.py` lists it as `SLUG`; one several units define
-  resolves to none of them and holds its item, as an id that does not resolve), and
+  resolves to none of them and holds its item, as an id that does not resolve),
+  links to its own sections and layers whose text starts with the id, with a
+  sign or not (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`), and
   citations of other roadmaps (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
   `Name Layers 3 and 5`, `Name A5.3`; a name may also be written
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,

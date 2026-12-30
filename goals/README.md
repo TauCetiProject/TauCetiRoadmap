@@ -54,7 +54,8 @@ that text beside its sections. An item the README does not settle is marked `[~]
 clause naming why: a choice of route, a Dependencies sentence that names its layer's sections in
 more than one place, or a reference read as one of its needs that names a roadmap or a section in a
 form the reader takes as a reference but that resolves to nothing (`Beta §9.9` where Beta has no
-§9.9, or `Beta §9.9` where `Completed/Beta` has no §9.9). A name no roadmap has is read as a
+§9.9, or `Beta §9.9` where `Completed/Beta` has no §9.9, or a link `[§1.2](#13-title)` whose text and
+anchor name two sections). A name no roadmap has is read as a
 roadmap's when it is written in CamelCase right before a section or layer sign and a number in a
 statement of dependency (`MissingRoadmap §1.1`), unless the README uses it as a source (a
 bibliography key `[BrionFlags]`, or before `Theorem`, `p.` and the like), whatever its form when it

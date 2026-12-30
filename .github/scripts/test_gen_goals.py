@@ -633,6 +633,52 @@ substitution; Alpha §1.2 for the topology.
         self.assertEqual((item["mark"], item["clauses"].get("held"), item["needs"]),
                          ("~", "unresolved reference Alpha *same-target*", []))
 
+    def test_links_to_own_sections(self) -> None:
+        # a link to a heading of the README whose text starts with the id is a need, wherever an id with its sign
+        # would be one and past any name before it; under a cue or in an aside it is none, nor is one to another
+        # file, to a heading that is no section, or whose text is no id; a disagreement of text and anchor holds
+        cases = [
+            ("[§1.1](#11-first-gl₂)", ["1.1"], None),
+            ("[1.1](#11-first-gl), [1.2 The *second*, with `code`](#12-second)", ["1.1", "1.2"], None),
+            ("[§1.1 A title\nover a line break](#11-first-gl₂).", ["1.1"], None),
+            ("[Section 1.2](#12-second) and [Layer 2](#layer-2-two)", ["1.2", "2.1", "2.2"], None),
+            ("Layers [1](#layer-1-one) and [2](#layer-2-two)", ["1.1", "1.2", "1.3", "2.1", "2.2"], None),
+            ("([§1.1](#11-first-gl₂)), [2.2](#second)", ["1.1", "2.2"], None),
+            ("[§1.1–§1.3](#11-first-gl₂)", ["1.1", "1.2", "1.3"], None),
+            ("[1.3.2 An item of 1.3](#13-second)", ["1.3.2"], None),
+            ("[§1.2](#12-second-1)", ["1.2"], None),                         # an anchor no heading has: the id
+            ("[§1.3](#13-second); [1.2](#12-second), 1.1.", ["1.1", "1.2", "1.3"], None),
+            ("Mathlib groups and [§1.1](#11-first-gl₂); Beta §1.1, [§1.2](#12-second)", ["Beta", "1.1", "1.2"], None),
+            ("no [§1.1](#11-first-gl₂) input; independently of [1.2](#12-second); [1.3](#13-second) is not needed",
+             [], None),
+            ("[1.1](#11-first-gl₂); used by [§1.2](#12-second) and [§1.3](#13-second)", ["1.1"], None),
+            ("[§1.2](#12-second) consumes it; 1.1 (compare [§1.3](#13-second))", ["1.1"], None),
+            ("[1.1](#11-first-gl₂), whose [§1.2 Uses not used by](#12-second) and 1.3", ["1.1", "1.2", "1.3"], None),
+            ("[§1.1](../Beta/README.md#11-base); [1.2](https://example.org/#12-second)", [], None),
+            ("[§1.2](#conventions); [Second](#12-second); [2 lemmas](#12-second); ![1.1](#11-first-gl₂)", [], None),
+            ("`[§1.1](#11-first-gl₂)`", [], None),
+            ("[§1.1](#11-first-gl₂) or [§1.2](#12-second)", [], "route choice Alpha §1.1 or Alpha §1.2"),
+            ("[§1.3](#12-second); 1.1", ["1.1"], "unresolved reference Alpha §1.3"),
+            ("[1.9 Second](#12-second)", [], "unresolved reference Alpha §1.9"),
+            ("[§1.9](#19-gone)", [], "unresolved reference Alpha §1.9"),
+        ]
+        rest = ("## Conventions\n\nText.\n\n## Layer 1: One\n\n### 1.1 First, `GL₂`\n\n*Needs:* none.\n\n"
+                "### 1.2 Second\n\n*Needs:* none.\n\n### 1.3 Second\n\n*Needs:* none.\n\n1. A.\n2. B.\n\n"
+                "## Layer 2: Two\n\n### 2.1 Third\n\n*Needs:* none.\n\n### 2.2 Fourth\n\n*Needs:* none.\n\n"
+                "## Layer 3: Three\n\n")
+        uses = "".join(f"### 3.{i} Consumer\n\n*Needs:* {line}\n\n" for i, (line, *_r) in enumerate(cases, 1))
+        root = self.tree("own-links", {"Alpha": "# Roadmap: alpha\n\n" + rest + uses,
+                                       "Beta": "# Roadmap: beta\n\n### 1.1 Base\n"}, goals={"G": goal(("Alpha", None))})
+        items = self.items(self.generate(root, "G"))
+        for i, (line, needs, held) in enumerate(cases, 1):
+            with self.subTest(line=line):
+                item = items[f"Alpha.3.{i}"]
+                self.assertEqual((item["needs"], item["clauses"].get("held")),
+                                 (["Beta.1.1" if n == "Beta" else f"Alpha.{n}" for n in needs], held))
+        g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "G.toml")
+        self.assertIn("the link's anchor names §1.2 (line 13), its text a unit at line 17",
+                      gg.diagnostics_text(g.tree, [g]))
+
     def test_missing_qualified_roadmap_holds(self) -> None:
         # with the package prefix any name is a roadmap's, a single word or an acronym too, in code font or not
         for line, what in (("TauCetiRoadmap.Missing §1.1", "Missing §1.1"), ("TauCetiRoadmap.PDE §1.1", "PDE §1.1"),
