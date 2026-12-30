@@ -953,22 +953,42 @@ Checks. A null set selects no vectors. For `0 < v < 1` the error is at least
 
 ### 9.5 Sharpness on large balls
 
-For `d ≥ 1`, `R ≥ 1` and every unit window prove
+Let `d ≥ 1`, `n = 2d` and `B_R` be the open Euclidean ball of radius `R` about
+zero in phase space. For every unit window prove that the following are
+equivalent.
 
-    D_g(B_R) ≥ (|B₁|/3) R^(2d−1) ∫_{|u|≤R} |u| κ(u) du.
+- The first moment `M₁(g)` of §9.3 is finite, meaning `u ↦ |u| κ(u)` is integrable.
+- The defect `D_g(B_R)` is bounded by `C R^(n−1)` for all `R ≥ 1`.
+- The L¹ error in §9.4 on `B_R` satisfies such a bound uniformly over all
+  allowed choices of eigenvectors.
 
-For `0 < |u| ≤ R` take `n = ⌈2R/|u|⌉`. The open ball and its translate by
-`nu` are disjoint. Telescope their indicators along the `n` translations and use
-`n ≤ 3R/|u|` in §9.2. Continuity and `κ(0)=1` give a positive lower constant.
-By monotone convergence and §§9.3–9.4, integrability of
-`u ↦ |u| κ(u)` is equivalent
-to a uniform bound by a constant times `R^(2d−1)` for the defect, and also to
-such a bound for the accumulated error uniformly over the allowed choices.
-This proves the criterion directly. Compare Abreu–Pereira–Romero, Theorem 1.6,
-p. 6 and (5.2), p. 11. Require the moment for the upper bound and restrict the
-comparison to large balls because of rounding.
+Here the constants may depend on the window and dimension. Deduce necessity
+from the unit-ball intersection formula of Acuña Valverde,
+[Lemmas 2.1–2.2 and (2.6)–(2.7), pp. 3–4](https://arxiv.org/pdf/1706.09477v4#page=4).
+Write `K(h) = |B₁ ∩ (B₁ + h)|` and let `ωₖ` be the unit ball volume in dimension
+`k`. For `0 < |h| ≤ 1` put `2s = |h|` in (2.6). Dropping the nonnegative
+first term gives
 
-*Needs:* §§9.2–9.4; Tau Ceti `perimeter_ball`; Mathlib monotone convergence and Haar translation invariance.
+    (K(0) − K(h)) / |h| ≥ ωₙ₋₁ (1 − s²)^((n−1)/2) ≥ cₙ,
+    cₙ = ωₙ₋₁ (3/4)^((n−1)/2) > 0.
+
+Prove the bound by slicing parallel to `h`. Over the transverse ball of
+radius `√(1 − s²)`, each chord has length at least `2s = |h|` and loses
+length `|h|` under translation. Use `√(1 − s²) ≥ √3/2` for the uniform bound.
+Since `|B₁ △ (B₁ + h)| = 2(K(0) − K(h))`, restrict §9.2
+to `|u| ≤ R` with `h = u/R` to obtain
+
+    D_g(B_R) / R^(n−1) ≥ cₙ ∫_{|u|≤R} |u| κ(u) du.
+
+A uniform bound on the left gives integrability by monotone convergence.
+Conversely apply §9.3 to the unit ball. The two inequalities of §9.4
+transfer the bounds to and from the accumulated error since the rounding
+term is at most one. Continuity and `κ(0) = 1` give a positive lower bound
+for the truncated integral for `R ≥ 1`. This yields the two-sided rate
+under the moment hypothesis. Compare Abreu–Pereira–Romero, Theorem 1.6,
+p. 6 and (5.2), p. 11 for the bounds on balls.
+
+*Needs:* §§9.2–9.4; Tau Ceti `perimeter_ball`; Mathlib orthogonal coordinates, Euclidean ball volumes, Fubini, Haar translation invariance and monotone convergence.
 
 Checks. For a Gaussian the rescaled accumulated error has order `1/R`.
 For the interval window of §9.3 no uniform bound of that order holds.
@@ -1124,3 +1144,4 @@ on the zero extension of `z ρ(z)`, multiplying by `−π` to obtain `F`.
 - Vishwa Dewage and Gestur Ólafsson, [*Toeplitz operators on the Fock space with quasi-radial symbols*](https://arxiv.org/pdf/2107.01465v3), §2.
 - Luís Daniel Abreu and Monika Dörfler, [*An inverse problem for localization operators*](https://arxiv.org/pdf/1202.5841v2), §§2–3.
 - Luís Daniel Abreu, João Pereira and José Luis Romero, [*Sharp rates of convergence for accumulated spectrograms*](https://arxiv.org/pdf/1704.02266), §§1, 4–5.
+- Luis Acuña Valverde, [*On the heat content for the Poisson kernel over the unit ball in the euclidean space*](https://doi.org/10.1112/blms.12384), Bull. Lond. Math. Soc. 52 (2020), 1093–1104. [Preprint, §2](https://arxiv.org/pdf/1706.09477v4#page=3).
