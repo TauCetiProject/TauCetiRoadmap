@@ -1057,7 +1057,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `DGFloer.1.2` — §1.2 Weak equivalences, CW approximation, Serre fibrations and their spectral sequences (fp: cf1b21724039; needs: AlgebraicTopology.4.10)
 - [ ] `DGFloer.1.3` — §1.3 The spectral sequence of a filtered complex (fp: 50fe79bea235; needs: none)
 - [ ] `DGFloer.1.4` — §1.4 Serre classes, Eilenberg–MacLane spaces and mod-2 vanishing (fp: 8adf7d8f0972; needs: AlgebraicTopology.4.10)
-- [ ] `DGFloer.1.5` — §1.5 Pontryagin–Thom collapse (fp: 7f25797d68a0; needs: GeometricTopology.1.1, GeometricTopology.1.2, GeometricTopology.1.3, GeometricTopology.1.3.1, GeometricTopology.1.4, GeometricTopology.1.5, GeometricTopology.1.6, GeometricTopology.1.6a, GeometricTopology.1.7, GeometricTopology.1.7.1, GeometricTopology.1.7.2)
+- [ ] `DGFloer.1.5` — §1.5 Pontryagin–Thom collapse (fp: 7f25797d68a0; needs: GeometricTopology.1.1, GeometricTopology.1.2, GeometricTopology.1.3, GeometricTopology.1.3.1, GeometricTopology.1.4, GeometricTopology.1.5, GeometricTopology.1.6, GeometricTopology.1.6a, GeometricTopology.1.7, GeometricTopology.1.7.1, GeometricTopology.1.7.1a, GeometricTopology.1.7.2)
 - [ ] `DGFloer.1.6` — §1.6 Diffeomorphism groups and evaluation orbits (fp: 95a1e9c141ff; needs: none)
 
 ## DeformationAndDerivedPatchingAlgebra
@@ -1720,6 +1720,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `GeometricTopology.1.6a` — §1.6a PL collars and marked control (fp: 48c506bde4d0; needs: GeometricTopology.1.6, GeometricTopology.11.1, GeometricTopology.11.1a, GeometricTopology.11.3)
 - [ ] `GeometricTopology.1.7` — §1.7 Compact smooth surfaces (fp: 21bc0389fa0b; needs: GeometricTopology.1.2, GeometricTopology.1.3, GeometricTopology.1.3.1, GeometricTopology.1.4, GeometricTopology.1.5, GeometricTopology.11.2.1, GeometricTopology.11.3)
 - [ ] `GeometricTopology.1.7.1` — §1.7.1 Polyhedral surfaces and explicit Euclidean embedding models (fp: a1b5f8ee5152; needs: GeometricTopology.1.1, GeometricTopology.1.2, GeometricTopology.1.3, GeometricTopology.1.4, GeometricTopology.1.5, GeometricTopology.1.6, GeometricTopology.1.6a, GeometricTopology.1.7, GeometricTopology.11.2, GeometricTopology.11.2.1, GeometricTopology.11.3)
+- [ ] `GeometricTopology.1.7.1a` — §1.7.1a The surface disc test (fp: 98857c260ca4; needs: GeometricTopology.1.7, GeometricTopology.1.7.1, GeometricTopology.11.2.1, GeometricTopology.11.3)
 - [ ] `GeometricTopology.1.7.2` — §1.7.2 Mapping class groups of compact surfaces and Dehn twists (fp: e3f8c8f22fb0; needs: GeometricTopology.1.1, GeometricTopology.1.5, GeometricTopology.1.7, GeometricTopology.3.1, GeometricTopology.3.3, GeometricTopology.3.4)
 - [ ] `GeometricTopology.3.1` — §3.1 The topological group Diff[M] (fp: a66d537eca21; needs: GeometricTopology.1.1)
 - [ ] `GeometricTopology.3.2` — §3.2 Smooth families and the reference inclusion (fp: 542ccdd04728; needs: GeometricTopology.3.1)
