@@ -704,6 +704,11 @@ substitution; Alpha §1.2 for the topology.
             (f"no {a}–{c} input; 1.4", ["1.4"], None),
             (f"{a}–{c} are not needed; 1.4; used by {c}–{e}", ["1.4"], None),
             (f"{a}–{c} or {e}", [], "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3 or Alpha §1.5"),
+            (f"{a}–{b} or {c}", [], "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3"),       # nothing between
+            (f"{c} or {a}–1.2; 1.5", ["1.5"], "route choice Alpha §1.3 or Alpha §1.1 or Alpha §1.2"),
+            ("§§1.1–1.2 or 1.3", [], "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3"),
+            (f"{a}–{b}–{c} or {e}", [], "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3 or Alpha §1.5"),
+            (f"{a}–[§1.9](#19-gone) or {c}", [], "route choice Alpha §1.1 or Alpha §1.9 or Alpha §1.3"),
             ("[§1.1–§1.9](#11-first)", ["1.1"], gone),
             ("[§1.1–§1.9](#11-old)", ["1.1"], gone),
             ("[§1.9–§1.3](#19-gone)", ["1.3"], gone),
@@ -726,6 +731,46 @@ substitution; Alpha §1.2 for the topology.
                          goals={"G": goal(("Alpha", None))})
         items = self.items(self.generate(root, "G"))
         for i, (line, needs, held) in enumerate(cases, 1):
+            with self.subTest(line=line):
+                item = items[f"Alpha.5.{i}"]
+                self.assertEqual((item["needs"], item["clauses"].get("held")),
+                                 (["Beta.1.3" if n == "Beta" else f"Alpha.{n}" for n in needs], held))
+
+    def test_a_list_goes_on_past_a_link(self) -> None:
+        # what goes on from a link is read as after an id with its sign, after a sentence opener too: each line gives
+        # the item its control gives, with ids for the links. Past a name or a stop, where ids are not the README's
+        # own, the list that a link opens still is, up to its end
+        a, b, layer = "[§1.1](#11-first)", "[1.2 Second](#12-second)", "[Layer 2](#layer-2-two)"
+        choice = "route choice Alpha §1.1 or Alpha §1.3"
+        cases = [
+            (f"The result uses {a} or 1.3.", "The result uses §1.1 or 1.3.", [], choice),
+            (f"The result uses {a} and 1.3.", "The result uses §1.1 and 1.3.", ["1.1", "1.3"], None),
+            (f"This uses {b}, 1.3–1.5 and §1.1", "This uses §1.2, 1.3–1.5 and §1.1",
+             ["1.1", "1.2", "1.3", "1.4", "1.5"], None),
+            (f"The result uses {a}–1.3 or 1.5", "The result uses §§1.1–1.3 or 1.5", [],
+             "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3 or Alpha §1.5"),
+            (f"The bound in {layer}, 3 and 4", "The bound in Layers 2, 3 and 4", ["2.1", "3.1", "4.1"], None),
+            (f"The bounds of {a} and 1.3 are not needed; 1.4", "The bounds of §1.1 and 1.3 are not needed; 1.4",
+             ["1.4"], None),
+            (f"The result uses {a} and the 1.3 of it", "The result uses §1.1 and the 1.3 of it", ["1.1"], None),
+            (f"Mathlib groups, {a} or 1.3", None, [], choice),
+            (f"Mathlib groups, {a} and §1.3, Mathlib rings, 1.4", None, ["1.1", "1.3"], None),
+            (f"Peterson, {a}, 1.3 in Chapter 1.4", None, ["1.1", "1.3"], None),
+            (f"[Third](#13-third), {layer}, 3 and 1.1–1.3 with 1.4", None, ["1.1", "1.2", "1.3", "2.1", "3.1"], None),
+            (f"Beta §1.3, {a}, 1.4", None, ["Beta", "1.1", "1.4"], None),
+            (f"The proof of {a}, 1.3 of Beta", None, ["1.1"], None),
+        ]
+        rest = "## Layer 1: One\n\n" + "".join(f"### 1.{i} {t}\n\n*Needs:* none.\n\n" for i, t in enumerate(
+            ("First", "Second", "Third", "Fourth", "Fifth"), 1))
+        rest += "".join(f"## Layer {i}: {t}\n\n### {i}.1 In {t}\n\n*Needs:* none.\n\n" for i, t in (
+            (2, "Two"), (3, "Three"), (4, "Four")))
+        lines = [(line, needs, held) for linked, plain, needs, held in cases for line in (linked, plain) if line]
+        uses = "".join(f"### 5.{i} Consumer\n\n*Needs:* {line}\n\n" for i, (line, *_r) in enumerate(lines, 1))
+        root = self.tree("linked-lists", {"Alpha": f"# Roadmap: alpha\n\n{rest}## Layer 5: Five\n\n{uses}",
+                                          "Beta": "# Roadmap: beta\n\n### 1.3 Base\n"},
+                         goals={"G": goal(("Alpha", None))})
+        items = self.items(self.generate(root, "G"))
+        for i, (line, needs, held) in enumerate(lines, 1):
             with self.subTest(line=line):
                 item = items[f"Alpha.5.{i}"]
                 self.assertEqual((item["needs"], item["clauses"].get("held")),

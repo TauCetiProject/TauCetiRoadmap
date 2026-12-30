@@ -1861,8 +1861,26 @@ def _cue_text(text: str) -> str:
     return ITALIC.sub(_blank, text)
 
 
+# what joins the two ends of a range when one of them is a link; and, after a link, the id that ends its range
+RANGE_GAP = re.compile(r"\s*[–-]\s*(?:§§?\s?|Sections?\s+|[Ll]ayers?\s+)?")
+RANGE_END = re.compile(r"\s*[–-](?P<space>\s*)(?:(?P<sign>§§?\s?|Sections?\s+)|(?P<layer>[Ll]ayers?\s+))?"
+                       r"(?P<id>" + HYPH + "|" + SIGNED_TOK + r")(?![\w-])")
+
+
+def range_end(text: str, pos: int, stop: int, last: str, own: re.Pattern | None) -> re.Match | None:
+    """The match (`RANGE_END`) of an id that ends the range begun by a link, whose last id is `last` and which ends
+    at `pos`: after a dash, one that has a sign, reads as a section id on its own or, right after the dash, has as
+    many parts as `last` (`[§1.1](#…)–1.3`, `[Layer 1](#…)–3`; not `[§1.1](#…) – 3 lemmas`)."""
+    m = RANGE_END.match(text, pos, stop)
+    ident = m.group("id") if m else ""
+    return m if has_digit(ident) and (
+        m.group("sign") or m.group("layer") or _bare_ok(ident) or own and own.fullmatch(ident)
+        or not m.group("space") and ident.count(".") == last.count(".")) else None
+
+
 def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, tentative: set[int] | None = None,
-               own: re.Pattern | None = None) -> list[tuple[str, str, str | None, int]]:
+               own: re.Pattern | None = None,
+               links: dict[int, tuple[str, str]] | None = None) -> list[tuple[str, str, str | None, int]]:
     """The ids of the README's own roadmap that one clause names, as (kind, id, start of a range or
     None, offset in the clause). An id counts when it follows `§`, `§§`, `Section`, `Layer` or
     `Layers` (directly or through a list) or reads as a section id on its own (`1.2`, `2.4a`,
@@ -1880,7 +1898,11 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
     sentence opener only an id after a sign (`§`, `Section`, `Layer`) is read, since a bare id there
     is as often the subject of the sentence as a need. The ids right before `of Name` (`§3.4 of Name`, `§§3.4 and 3.5 of Name`), Name a roadmap's name
     by `of_name` (`after_of`), are not its own; before `of` and any other word (`§3.4 of Theorem 3`)
-    they are. A link to a section (`\x03`) is passed over, and begins and ends no range here (`linked_ids`)."""
+    they are. A link to a section (`\x03`; `links`: the kind and the last id of each, by its offset) is read as an
+    id with its sign, wherever it stands: the list that goes on from it is read to its end, also past a sentence
+    opener, a name or a stop before the link, and is not `tentative`; then the reading is what it was before the
+    link. The link's own ids and the ranges it begins or ends are left to `linked_ids`; after a link and a dash an
+    id without a sign is read only as the end of a range (`range_end`)."""
     out = []
     kind, mode, prev_id, rng = "section", None, None, False
     run: list[tuple[str, str, str | None, int]] = []      # the ids of the list being read
@@ -1889,15 +1911,51 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
                                               # past such a word
     after = None                          # what the next id follows: "sign", "comma", "sep", "or", "range",
                                           # "spaced range"
-    after_link = False                    # right after a link
+    stopped = False                       # past a stop, where only a list that a link opens is read
+    outside = None                        # in a list that a link opens, `opened` to `stopped` as they were before it
+    last = reach = None                   # "link" right after a link, "dash" after a dash there; the end of the range
+                                          # that the link begins (`range_end`)
     for t in NEEDS_TOKEN.finditer(part):
         g = t.lastgroup
         if g == "code":
             continue
         if g == "link":
-            rng, after, after_link = False, None, True
+            out += run
+            run = []
+            outside = outside or (opened, located, worded, past_capital, stopped)
+            opened = located = worded = past_capital = stopped = False
+            kind, prev_id = links[t.start()]
+            mode, rng, after, last = "layer" if kind == "layer" else "sign", False, None, "link"
+            reach = range_end(part, t.end(), len(part), prev_id, own)
             continue
-        past_link, after_link = after_link, False
+        past_link, last = last, "dash" if last == "link" and g == "range" else None
+        if g == "id":
+            tok = t.group("id").rstrip(".")
+            if mode == "layer" and "." in tok and has_digit(tok) and (
+                    after == "or" or outside and after in ("comma", "sep") and "." not in prev_id):
+                # `Layer 1 or 3.1–9.1`, `[Layer 1](#…), 3.1–9.1`: a section id ends the list of layers
+                out += run
+                run, kind, mode, prev_id, after = [], "section", None, None, None
+            # a lettered layer id in a list of layers: right after `Layer`, a separator or an unspaced dash, and
+            # after a separator not a word of the sentence (`Layer 9 PD duality`, `Layer 9 – A priori`)
+            lettered = LETTERED_ID_RE.match(part, t.start()) if mode == "layer" and tok not in names and after in (
+                "sign", "range", "comma", "sep", "or") else None
+            lettered = lettered is not None and lettered.end() == t.start() + len(tok) and not (
+                after == "comma" and LETTERED_IN_PROSE.match(part, lettered.end()))
+            after = None
+            name = not lettered and (tok in names or tok in LIBRARIES)
+            bare = _bare_ok(tok) or own is not None and own.fullmatch(tok)
+            theirs = tok == "of" and after_of and after_of.match(part, len(part[:t.start()].rstrip(" \t")))
+        # the list that a link opened ends at a word, a name, a stop or an id that is none of its ids
+        if outside and not (g in ("sign", "layer", "range", "sep") or g == "id" and not name and (
+                lettered or has_digit(tok) and (mode is not None or bare) and (
+                    past_link != "dash" or reach and t.start() == reach.start("id")))):
+            if not (g == "id" and theirs):
+                out += run
+            run, kind, mode, prev_id, rng = [], "section", None, None, False
+            (opened, located, worded, past_capital, stopped), outside = outside, None
+        if stopped:
+            continue
         if located and g in ("sign", "layer", "range"):
             worded = False
             continue
@@ -1919,23 +1977,14 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
             if prev_id is None:               # a sign with no id after it (`the layer, 1.4`) governs nothing
                 kind, mode = "section", None
         elif g == "id":
-            tok = t.group("id").rstrip(".")
-            if after == "or" and mode == "layer" and "." in tok and has_digit(tok):
-                out += run                        # `Layer 1 or 3.1–9.1`: a section id ends the list of layers
-                run, kind, mode, prev_id, after = [], "section", None, None, None
-            # a lettered layer id in a list of layers: right after `Layer`, a separator or an unspaced dash, and
-            # after a separator not a word of the sentence (`Layer 9 PD duality`, `Layer 9 – A priori`)
-            lettered = LETTERED_ID_RE.match(part, t.start()) if mode == "layer" and tok not in names and after in (
-                "sign", "range", "comma", "sep", "or") else None
-            lettered = lettered is not None and lettered.end() == t.start() + len(tok) and not (
-                after == "comma" and LETTERED_IN_PROSE.match(part, lettered.end()))
-            after = None
-            if not lettered and (tok in names or tok in LIBRARIES):
-                break
+            if name:
+                stopped = True
+                continue
             word = not lettered and not has_digit(tok)
             capital = word and tok[0].isupper() and tok not in ("Layer", "Layers") and tok not in SENTENCE_OPENERS
             if capital and REFERENCE_AFTER.match(part, t.end()):
-                break
+                stopped = True
+                continue
             if capital or word and past_capital and SOURCE_LOCATOR.fullmatch(tok):
                 out += run
                 run, kind, mode, prev_id, rng = [], "section", None, None, False
@@ -1949,21 +1998,20 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
                 located, worded = True, False
                 continue
             opened = opened or tok in SENTENCE_OPENERS
-            bare = _bare_ok(tok) or own is not None and own.fullmatch(tok)
             if lettered or has_digit(tok) and (mode is not None or (bare and not opened)):
                 run.append((kind, tok, prev_id if rng else None, t.start()))
                 prev_id = tok
                 if past_capital and tentative is not None:
                     tentative.add(t.start())
             else:
-                if tok == "of" and after_of and after_of.match(part, len(part[:t.start()].rstrip(" \t"))):
+                if theirs:
                     run = []                      # `§3.4 of Name`: the list is the other roadmap's
                 out += run
                 run = []
                 kind, mode, prev_id = "section", None, None
             rng = False
         elif g == "stop":
-            break
+            stopped = True
         elif located:
             worded = True
         else:
@@ -1973,31 +2021,23 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
     return out + run
 
 
-# what joins the two ends of a range when one of them is a link; and, after a link, the id that ends its range
-RANGE_GAP = re.compile(r"\s*[–-]\s*(?:§§?\s?|Sections?\s+|[Ll]ayers?\s+)?")
-RANGE_END = re.compile(r"\s*[–-](?P<space>\s*)(?:(?P<sign>§§?\s?|Sections?\s+)|(?P<layer>[Ll]ayers?\s+))?"
-                       r"(?P<id>" + HYPH + "|" + SIGNED_TOK + r")(?![\w-])")
-
-
 def linked_ids(prepared: str, base: int, stop: int, ids: list, links: list[Link], tentative: set[int], foreign,
                own: re.Pattern | None) -> tuple[list, dict[int, int]]:
     """The ids of a clause that ends at `stop`: `ids`, those it names itself (`clause_ids`), and those of its
     `links`, in order; and where each ends, for a link's id the link. Offsets are in the README, `prepared`
     beginning at `base`. A link and a link or an id with only a dash between them, and perhaps a sign after it
-    (`[§1.1](#…)–[§1.3](#…)`, `[§1.1](#…)–1.3`, `§§1.1–[1.3](#…)`), are the ends of a range, as two ids are. An id
-    after a link and a dash is such an end even where the clause reads none (past a name; `[Layer 1](#…)–3`), when
-    it has a sign, reads as a section id on its own or, right after the dash, has as many parts as the link's id;
-    not when it is another roadmap's (`foreign`). An end of such a range is not `tentative`."""
+    (`[§1.1](#…)–[§1.3](#…)`, `[§1.1](#…)–1.3`, `§§1.1–[1.3](#…)`), are the ends of a range, as two ids are; an id
+    after a link and a dash by `range_end`, also where the clause reads the ids after it as another roadmap's
+    (`[§1.1](#…)–1.2 and 1.3 of Name`), but not when it is that roadmap's itself (`foreign`). An end of such a range
+    is not `tentative`."""
     ids, ends = list(ids), {at: at + len(i) for _k, i, _r, at in ids}
     begins = {at: link.start for link in links for _k, _i, at in link.ids}
     for link in links:
         kind, last, _at = link.ids[-1]
-        m = RANGE_END.match(prepared, link.end - base, stop - base)
-        if m and (at := base + m.start("id")) not in ends and has_digit(ident := m.group("id")) \
-                and not foreign(at, base + m.end()) and (
-                    m.group("sign") or m.group("layer") or _bare_ok(ident) or own and own.fullmatch(ident)
-                    or not m.group("space") and ident.count(".") == last.count(".")):
-            ids.append(("layer" if m.group("layer") else "section" if m.group("sign") else kind, ident, None, at))
+        m = range_end(prepared, link.end - base, stop - base, last, own)
+        if m and (at := base + m.start("id")) not in ends and not foreign(at, base + m.end()):
+            ids.append(("layer" if m.group("layer") else "section" if m.group("sign") else kind, m.group("id"),
+                        None, at))
             ends[at] = base + m.end()
         for n, (kind, ident, at) in enumerate(link.ids):
             ids.append((kind, ident, link.ids[0][1] if n else None, at))
@@ -2026,8 +2066,8 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
     lists the words; what they do not govern counts. A range of its own roadmap's ids (`Layers 3–6`,
     `§§2.1–2.4`) is one reference, from its first end to its last: a cue governs it whole, both ends
     and the ids between them, as it governs a citation's range. A link to a section of the README itself
-    (`links`, in order) is a reference where an id with its sign would be one, whatever name stands before it, and an
-    end of a range where an id would be one (`linked_ids`)."""
+    (`links`, in order) is a reference where an id with its sign would be one, whatever name stands before it, opens
+    a list as such an id does (`clause_ids`), and is an end of a range where an id would be one (`linked_ids`)."""
     seg = words = text[a:b]
     for link in links:
         s, e = link.start - a, link.end - a
@@ -2058,10 +2098,11 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
     out = []
     for start, end, sentence in pieces:
         past: set[int] = set()
-        ids = [(k, i, r, a + start + off)
-               for k, i, r, off in clause_ids(prepared[start:end], names, after_of, past, own)]
-        past = {a + start + off for off in past}
         inside = [link for link in links if a + start <= link.start < a + end]
+        lasts = {link.start - a - start: link.ids[-1][:2] for link in inside}
+        ids = [(k, i, r, a + start + off)
+               for k, i, r, off in clause_ids(prepared[start:end], names, after_of, past, own, lasts)]
+        past = {a + start + off for off in past}
         ids, ends = linked_ids(prepared, a, a + end, ids, inside, past, foreign, own)
         lo = bisect.bisect_left(cites, (a + start, -1))
         hi = bisect.bisect_left(cites, (a + end, -1))
@@ -2351,8 +2392,10 @@ class Tree:
             for clause in clauses:
                 linked = {at: link for link in clause.links for _k, _i, at in link.ids}
                 lo = why = None
+                here: list[Ref] = []
                 for kind, ident, start, at in clause.ids:
                     first, amiss, link = lo, why, linked.get(at)      # the id before, which a range starts at
+                    before, here = here, []                            # and its references
                     lo, hi = (link.start, link.end) if link else (at, at + len(ident))
                     why = link.why if link and at == link.start else None
                     items = []
@@ -2382,8 +2425,11 @@ class Tree:
                                                why or (rm, ident2, kind2 == "layer")))
                             else:
                                 out.append(Ref(at, r[0], (r[1], ident2), False, f"{rm.name}:{no}", what))
-                        for r in out[made:]:          # a member of a range stands for the range
-                            r.span = (first if ident2 != ident else lo, hi)
+                        for r in out[made:]:          # an end or a member of a range stands for the range
+                            r.span = (lo if start is None else first, hi)
+                        here += out[made:]
+                    for r in before if start is not None else ():
+                        r.span = (r.span[0], hi)
         out.sort(key=lambda r: r.pos)
         rm.refs = out
         return out
