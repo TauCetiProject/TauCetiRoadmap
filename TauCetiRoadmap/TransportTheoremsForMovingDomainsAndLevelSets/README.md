@@ -108,7 +108,8 @@ product rule with §1.1 for `Γ` and the first formula for `ρẊ`.
 - `X = tz`: `J = tⁿ`, and `∂ₜJ = n tⁿ⁻¹`.
 - `X = tz`, `ρ = t⁻ⁿ` and `Γ = ρx/t` for `t ≠ 0`: `Jρ = 1`, `Γ − ρẊ = 0` and `∂ₜρ + div Γ = 0`, so
   all terms are zero.
-- In the same example `∂ₜ(ρ∘X) = −n t⁻ⁿ⁻¹` is not zero. The factor `J` cannot be left out.
+- In the same example with `n ≥ 1`, `∂ₜ(ρ∘X) = −n t⁻ⁿ⁻¹` is not zero. The factor `J` cannot be left
+  out.
 
 ## Layer 2: moving domains
 
@@ -150,7 +151,7 @@ Tau Ceti `Analysis/Calculus/ParametricFDeriv/Velocity`, `Analysis/Calculus/FDeri
 
 **Checks.**
 - `X = tz` for `t > 0`, with the unit ball of volume `cₙ`: `u = x/t`, and both sides are `n cₙ tⁿ⁻¹`
-  for `f = 1`. At `t = 0` the map is not injective and `u` is not defined.
+  for `f = 1`. At `t = 0` and for `n ≥ 1` the map is not injective and `u` is not defined.
 - A rotation of the plane: `div u = 0`, `J = 1`, and areas are constant.
 - `X = e^t z`: `u = x`, `div u = n` and `J = e^{nt}`, which is `exp ∫_0^t n dτ`.
 - `X = z³e^t` on `K = [−1, 1]`: `u = x`, the determinant `3z²e^t` is its own derivative and is zero
@@ -327,12 +328,13 @@ level; the continuity in the first target gives it at the given regular level.
 
 ### 4.2 Derivative of a flux
 
-- **Flux through level sets** (`hasDerivAt_levelIntegral_inner`): if `a` is of class `C¹` on `Ω` and
-  `c` is a regular level, the derivative of `c ↦ levelIntegral Φ (a · ∇Φ) c` is
-  `levelIntegral Φ (div a) c`.
+In both targets `c ∈ (α, β)` is a regular level.
+
+- **Flux through level sets** (`hasDerivAt_levelIntegral_inner`): if `a` is of class `C¹` on `Ω`,
+  the derivative of `c ↦ levelIntegral Φ (a · ∇Φ) c` is `levelIntegral Φ (div a) c`.
 - **Tangential fields** (`levelIntegral_inner_gradient_eq_zero`): if `b` is of class `C¹` on `Ω`
-  with `div b = 0` and `b · ∇Φ = 0` there, and `c` is a regular level, then
-  `levelIntegral Φ (b · ∇h) c = 0` for every `h` of class `C¹` on `Ω`.
+  with `div b = 0` and `b · ∇Φ = 0` there, then `levelIntegral Φ (b · ∇h) c = 0` for every `h` of
+  class `C¹` on `Ω`.
 
 With `V' = levelIntegral Φ 1` and `⟨f⟩ = levelIntegral Φ f / V'` the first target is
 `⟨div a⟩ = (1/V') d/dc (V' ⟨a · ∇Φ⟩)` (D'haeseleer et al., (4.9.24)–(4.9.26), p. 90). The second
@@ -348,6 +350,9 @@ classical. For the second target take `a = hb`, whose flux is zero and whose div
 `MeasureTheory/Integral/DivergenceTheorem/CompactSupport`, `Analysis/Sobolev/WeakDeriv/Interval`.
 
 **Checks.**
+- Negative control for the range of `c`: for `E = ℝ`, `Φ(x) = x`, `α = −1`, `β = 1`, `Ω = (−2, 2)`
+  and `a(x) = |x − 3|`, which is of class `C¹` on `Ω`, `levelIntegral Φ (a · ∇Φ) c = a(c)` has no
+  derivative at the regular level `c = 3`.
 - `Φ = |x|²` in `ℝ³` and `a(x) = x`: the flux is `4πc^{3/2}`, with the derivative `6π√c = 3 · 2π√c`.
 - `a = x/|x|³` with `Ω = ℝ³ ∖ {0}` and `α > 0`: the flux is `4π` at every level, and `div a = 0`.
 - In the plane, `b = (−y, x)` and `h = x`: the integral of `−y` over a circle is zero.
