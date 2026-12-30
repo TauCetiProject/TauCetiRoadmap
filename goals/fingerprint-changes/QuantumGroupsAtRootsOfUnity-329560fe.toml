@@ -1,0 +1,7 @@
+[[section]]
+key = "QuantumGroupsAtRootsOfUnity.1.5"
+from_fp = "f4b57f93897b"
+to_fp = "fcd215094843"
+fp_rule = 1
+kind = "editorial"
+note = "the 1.5 statements and Lean are unchanged; only the route grows (the Ext² vanishing it uses, a counterexample, a truncation proof of that vanishing) and Needs names the inputs of that route (1.1–1.3, QEA sections, effacement, Nakayama)"

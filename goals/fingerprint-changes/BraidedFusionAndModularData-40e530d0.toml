@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "BraidedFusionAndModularData"
+kind = "editorial"
+fp_rule = 1
+sections = 17
+digest = "40e530d0a25bab96f40b44207310e0d6803c5be1d2185201986f4fde51455d03"
+note = "The opening summary now names the new section 1.5 on invertible objects, the identity functor and pivotal structures. What the existing sections require is unchanged."

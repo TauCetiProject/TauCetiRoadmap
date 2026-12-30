@@ -785,7 +785,7 @@ Monte Carlo.
   distance, exponent at least `1`, a finite middle measure and a standard Borel space)
   (`TauCeti/MeasureTheory/OptimalTransport/Wasserstein/Basic.lean`).
 - `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`, the Courant–Fischer formula
-  (`TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`).
+  (`TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`).
 
 ### From TauCetiRoadmap.MarkovChainsAndRenewal
 

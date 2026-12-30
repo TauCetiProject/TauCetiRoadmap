@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.Process.Filtration
 public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic
-public import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean
+public import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Basic
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Moment
 public import TauCeti.LinearAlgebra.Complex.Complexification
 public import TauCeti.MeasureTheory.Function.Lorentz

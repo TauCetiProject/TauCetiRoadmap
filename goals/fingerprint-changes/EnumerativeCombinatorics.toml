@@ -1,0 +1,391 @@
+[[section]]
+key = "BellPolynomialsAndRiordanArrays.Layer4"
+from_fp = "11dc8299400e"
+to_fp = "eb7621d271c2"
+fp_rule = 1
+kind = "strengthened"
+note = "4.2 requires more"
+
+[[section]]
+key = "BellPolynomialsAndRiordanArrays.4.2"
+from_fp = "ddac6bba63ef"
+to_fp = "336f1c920a9c"
+fp_rule = 1
+kind = "strengthened"
+note = "adds the count of maps with given fibre sizes"
+
+[[roadmap]]
+roadmap = "BellPolynomialsAndRiordanArrays"
+kind = "editorial"
+fp_rule = 1
+sections = 29
+digest = "191fa85b17eef8f4585501f5575282e02918c502b0e544486609b05a4baa2ac5"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"
+
+[[section]]
+key = "ClassicalGroups.Layer3"
+from_fp = "7719d587df68"
+to_fp = "a12bfffdbcc4"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 3.6"
+
+[[section]]
+key = "ClassicalGroups.Layer4"
+from_fp = "26acc50f2067"
+to_fp = "dad65bc5b3e3"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 4.4-4.8"
+
+[[roadmap]]
+roadmap = "ClassicalGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 40
+digest = "55716e82a7103bba4491cbb79b438aa863abe6693dabfb0e2fbf8d92617b840c"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"
+
+[[section]]
+key = "DirectedMatrixTreeAndBEST.Layer2"
+from_fp = "7008c10cbe62"
+to_fp = "48828393e26b"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 2.4"
+
+[[section]]
+key = "DirectedMatrixTreeAndBEST.Layer5"
+from_fp = "d0439f58921a"
+to_fp = "1e77e7ae512a"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 5.3"
+
+[[section]]
+key = "DirectedMatrixTreeAndBEST.5.2"
+from_fp = "bb2bffbffcd3"
+to_fp = "fb2b0a560648"
+fp_rule = 1
+kind = "strengthened"
+note = "adds the count of de Bruijn sequences beginning with zeros"
+
+[[roadmap]]
+roadmap = "DirectedMatrixTreeAndBEST"
+kind = "editorial"
+fp_rule = 1
+sections = 13
+digest = "d009d25e622e3c921b8192262ad105c993624b453c9adfaf380af21d24b7e852"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"
+
+[[section]]
+key = "EulerianPosetsAndCdIndex.Layer1"
+from_fp = "72d0767eaa8b"
+to_fp = "68d655713fc4"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 1.2"
+
+[[section]]
+key = "EulerianPosetsAndCdIndex.Layer2"
+from_fp = "bdc8898d92dd"
+to_fp = "a3ca1bce6690"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 2.5 and 2.6"
+
+[[section]]
+key = "EulerianPosetsAndCdIndex.Layer3"
+from_fp = "0e48e6d60f24"
+to_fp = "9a9bd0d55f9b"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 3.5"
+
+[[roadmap]]
+roadmap = "EulerianPosetsAndCdIndex"
+kind = "editorial"
+fp_rule = 1
+sections = 11
+digest = "9681a29e0ce63c11b4b0b8ab3670f1612851f2b0356a770bdddf9cdbc2d1135d"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"
+
+[[section]]
+key = "ExponentialFormulaAndLabelledStructures.Layer1"
+from_fp = "cbb51eca225a"
+to_fp = "8ccfc06992ff"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 1.3 and 1.4"
+
+[[section]]
+key = "ExponentialFormulaAndLabelledStructures.1.2"
+from_fp = "3451300c7e30"
+to_fp = "33b1b8f48562"
+fp_rule = 1
+kind = "strengthened"
+note = "adds the relabelling lemma"
+
+[[section]]
+key = "ExponentialFormulaAndLabelledStructures.Layer2"
+from_fp = "a885726a7b62"
+to_fp = "be3d0bf79482"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 2.4"
+
+[[roadmap]]
+roadmap = "ExponentialFormulaAndLabelledStructures"
+kind = "editorial"
+fp_rule = 1
+sections = 62
+digest = "e6efc2722588fd26421f4ff2b8bc98ab5fb9a2c91b2ee01d2be3f5a26dffe1fa"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"
+
+[[roadmap]]
+roadmap = "FiniteGroupInvariants"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "3d8d66c66ac45dee05d8fd0b9a13347f10d75b46201be8385eb8e0a8e8f52532"
+note = "the crosscut theorem used in the route is cited"
+
+[[section]]
+key = "FormalLagrangeInversion.5.2"
+from_fp = "0d0cfbe42c23"
+to_fp = "ff614d638457"
+fp_rule = 1
+kind = "strengthened"
+note = "adds the word expansion of a power of the solution"
+
+[[section]]
+key = "FormalLagrangeInversion.Layer7"
+from_fp = "6b193921413d"
+to_fp = "09641dc52d47"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 7.4-7.6"
+
+[[roadmap]]
+roadmap = "FormalLagrangeInversion"
+kind = "editorial"
+fp_rule = 1
+sections = 35
+digest = "350e76c36de8b6eddd64814704ebadff9bc425da439326263e1187ac5cd29a33"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"
+
+[[section]]
+key = "FormalLaurentPuiseux.L5"
+from_fp = "f42084d6ffeb"
+to_fp = "c8d8018b36ff"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 5.5"
+
+[[section]]
+key = "HadamardProductsAndDFiniteSeries.2.3"
+from_fp = "ab2282432964"
+to_fp = "84c531af5b90"
+fp_rule = 1
+kind = "strengthened"
+note = "adds the normal form with nonzero constant term"
+
+[[section]]
+key = "HadamardProductsAndDFiniteSeries.6.2"
+from_fp = "773564f4505b"
+to_fp = "fb91fb8287f8"
+fp_rule = 1
+kind = "strengthened"
+note = "adds the inhomogeneous order bound"
+
+[[roadmap]]
+roadmap = "HadamardProductsAndDFiniteSeries"
+kind = "editorial"
+fp_rule = 1
+sections = 17
+digest = "6d5bcdb5fcdb89064480a91ee2b5f97dfe4539a62f7352414481cee93924e951"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"
+
+[[section]]
+key = "MobiusFunctionsOfLattices.Layer6"
+from_fp = "38c6d0a2571b"
+to_fp = "dfd8491b7e12"
+fp_rule = 1
+kind = "strengthened"
+note = "6.3 requires more"
+
+[[section]]
+key = "MobiusFunctionsOfLattices.6.3"
+from_fp = "2799bc6fca7e"
+to_fp = "518b315f0ea5"
+fp_rule = 1
+kind = "strengthened"
+note = "the grading of lower sets by cardinality is now constructed here"
+
+[[roadmap]]
+roadmap = "MobiusFunctionsOfLattices"
+kind = "editorial"
+fp_rule = 1
+sections = 16
+digest = "28abdb6fc850e3dd57f34e198e4014e5c897f21f4179e20f179b1f760c52ba0c"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"
+
+[[section]]
+key = "NonintersectingPathsAndLGV.Layer2"
+from_fp = "82dab0ab6618"
+to_fp = "80df8d91e8da"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 2.3-2.5"
+
+[[roadmap]]
+roadmap = "NonintersectingPathsAndLGV"
+kind = "editorial"
+fp_rule = 1
+sections = 18
+digest = "6c931aefc64277e485cd1cfb38b43d3c3b116f2fe1b014ddef3f4382302792a0"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"
+
+[[roadmap]]
+roadmap = "RiffleShufflesAndFiniteFieldPolynomials"
+kind = "editorial"
+fp_rule = 1
+sections = 13
+digest = "1c303d3fb62835f103d743ab30e235cd2f790be1030c3d4dc10153ae1b6795ce"
+note = "standardize and descentSet are taken from a supplier, unchanged"
+
+[[section]]
+key = "StirlingLahAndBellNumbers.Layer3"
+from_fp = "62efb8d1bb78"
+to_fp = "1b7707df634d"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 3.3-3.6"
+
+[[roadmap]]
+roadmap = "StirlingLahAndBellNumbers"
+kind = "editorial"
+fp_rule = 1
+sections = 30
+digest = "a18bc578e26cf45f34cec34a58f8363b0f355dd35f44b70465aa034abe00d3b5"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"
+
+[[section]]
+key = "SymbolicMethodAndCombinatorialClasses.Layer2"
+from_fp = "2972c2c64e44"
+to_fp = "b1b076c5924f"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 2.4-2.10"
+
+[[section]]
+key = "SymbolicMethodAndCombinatorialClasses.2.1"
+from_fp = "82f011f26102"
+to_fp = "472cfec35601"
+fp_rule = 1
+kind = "strengthened"
+note = "adds the recurrence criterion for an arbitrary Q"
+
+[[section]]
+key = "SymbolicMethodAndCombinatorialClasses.Layer6"
+from_fp = "91bf4d82a22b"
+to_fp = "114ef2d4b6f7"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 6.5"
+
+[[roadmap]]
+roadmap = "SymbolicMethodAndCombinatorialClasses"
+kind = "editorial"
+fp_rule = 1
+sections = 32
+digest = "634a41796778f51cd3f300781ea31fd75c9397f5bd28756533ab04ce62e66dab"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"
+
+[[section]]
+key = "SymmetricFunctions.2.2"
+from_fp = "3738bc790ac0"
+to_fp = "931c38cd54e7"
+fp_rule = 1
+kind = "strengthened"
+note = "adds the multiplication form of the rim-hook rule"
+
+[[section]]
+key = "SymmetricFunctions.3.5"
+from_fp = "088cbff1ba2c"
+to_fp = "89569d708838"
+fp_rule = 1
+kind = "strengthened"
+note = "adds the size shift of the equivalence with rectangular tableaux"
+
+[[section]]
+key = "SymmetricFunctions.Layer5"
+from_fp = "02ee1dd8613e"
+to_fp = "221c0075dd8a"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 5.6"
+
+[[section]]
+key = "SymmetricFunctions.5.2"
+from_fp = "3dfc06a47a02"
+to_fp = "cb65642c6741"
+fp_rule = 1
+kind = "strengthened"
+note = "adds the sum over one word and the quasisymmetry and compatibility of the components"
+
+[[roadmap]]
+roadmap = "SymmetricFunctions"
+kind = "editorial"
+fp_rule = 1
+sections = 30
+digest = "2acc91834ce2f932f2f0bf5a5a18a37c77cc3c7596989fdf446153bf07043465"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"
+
+[[roadmap]]
+roadmap = "TensorProductCombinatorics"
+kind = "editorial"
+fp_rule = 1
+sections = 7
+digest = "b9667d9983761257936b3aae3001a2461de1ab033a537b93b38a8055ebf7c0b3"
+note = "the parallelepiped enumeration is taken from a supplier"
+
+[[section]]
+key = "TuttePolynomialAndArrangements.Layer3"
+from_fp = "7139f08d8627"
+to_fp = "7d94b35d6cdd"
+fp_rule = 1
+kind = "strengthened"
+note = "the layer gains 3.4-3.8"
+
+[[section]]
+key = "TuttePolynomialAndArrangements.3.1"
+from_fp = "7cb1190528a1"
+to_fp = "fd9a77faf67e"
+fp_rule = 1
+kind = "strengthened"
+note = "arrangements over any coefficients; adds deletion, restriction and base change"
+
+[[section]]
+key = "TuttePolynomialAndArrangements.3.2"
+from_fp = "edd6742c6dfd"
+to_fp = "29805f56dd8e"
+fp_rule = 1
+kind = "strengthened"
+note = "adds deletion-restriction"
+
+[[section]]
+key = "TuttePolynomialAndArrangements.3.3"
+from_fp = "155657a1d2d8"
+to_fp = "dc2d18e692b0"
+fp_rule = 1
+kind = "strengthened"
+note = "adds the two region recurrences as statements"
+
+[[roadmap]]
+roadmap = "TuttePolynomialAndArrangements"
+kind = "editorial"
+fp_rule = 1
+sections = 16
+digest = "9eedefc91e186d4b84404085919e21b6fcf776011ee3dab78166ef651fac7aed"
+note = "opening material, citations, sources and layer text; what these sections require is unchanged"

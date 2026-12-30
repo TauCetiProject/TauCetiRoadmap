@@ -16,7 +16,9 @@ finishes neither a layer nor the roadmap. Each theorem is a proof target marked 
 The statements cover the intrinsic covolume identities (Layer 0), the comparison of the real
 successive minima of the real model with the squared-norm successive minima of a positive definite
 integral lattice (Layer 1), atomic normal forms over DVRs of any characteristic (Layer 2), finite
-hermitian embedding counts (Layer 3), Ratner's three theorems, Oppenheim, Duke, Gauss's
+hermitian embedding counts (Layer 3), Ratner's three theorems (orbit closure and
+equidistribution for a lattice, measure classification for a discrete subgroup), Oppenheim,
+Duke, Gauss's
 three-square formula, Siegel's three-square lower bound, critical-lattice existence,
 Dani–Margulis nondivergence, Siegel's mean value theorem, Banaszczyk's transference bound and the
 covering transference bound (Layer 4), the LLL short-vector approximation factor (Layer 5), and
@@ -207,13 +209,17 @@ theorem ratner_orbit_closure (x : G ⧸ Γ) :
         ν (Set.range (fun l : L => l • x))ᶜ = 0 ∧
         ∀ l : L, MeasurePreserving (fun y : G ⧸ Γ => l • y) ν ν := by sorry
 
-/-- **Ratner's measure-classification theorem** (4.2.5): every ergodic invariant probability
-for the unipotent-generated subgroup is the homogeneous probability of a closed orbit. -/
+omit [IsProbabilityMeasure μ] μ hμ in
+/-- **Ratner's measure-classification theorem** (4.2.5): for a discrete subgroup `Γ`, which
+need not be a lattice, every ergodic invariant probability for the unipotent-generated subgroup
+is the homogeneous probability of a closed orbit of a closed connected subgroup, and its support
+is that orbit. -/
 theorem ratner_measure_classification (ν : Measure (G ⧸ Γ)) [IsProbabilityMeasure ν]
     (hν : ErgodicSMul U (G ⧸ Γ) ν) :
     ∃ (L : Subgroup G) (x : G ⧸ Γ), U ≤ L ∧ IsClosed (L : Set G) ∧
       ConnectedSpace L ∧ IsClosed (Set.range (fun l : L => l • x)) ∧
       ν (Set.range (fun l : L => l • x))ᶜ = 0 ∧
+      ν.support = Set.range (fun l : L => l • x) ∧
       ∀ l : L, MeasurePreserving (fun y : G ⧸ Γ => l • y) ν ν := by sorry
 
 omit [ConnectedSpace U] hU in
