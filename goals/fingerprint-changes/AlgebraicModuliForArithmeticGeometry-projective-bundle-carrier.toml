@@ -1,23 +1,7 @@
-[[section]]
-key = "AlgebraicModuliForArithmeticGeometry.1.1"
-from_fp = "0dee5660a331"
-to_fp = "77cdfbfc302c"
-fp_rule = 1
-kind = "editorial"
-note = "Cite the pinned projective-bundle definitions and preserve the comparison targets."
-
-[[section]]
-key = "AlgebraicModuliForArithmeticGeometry.1.1a"
-from_fp = "efb8210e919e"
-to_fp = "05c4afe357be"
-fp_rule = 1
-kind = "editorial"
-note = "Cite the pinned projective-bundle definitions and preserve the comparison targets."
-
 [[roadmap]]
 roadmap = "AlgebraicModuliForArithmeticGeometry"
 fp_rule = 1
 kind = "editorial"
-sections = 100
-digest = "232cc36c8b769c12e80d4a44d9a432b72d61d97a56e182aa18c19df7d26af519"
-note = "Update the shared opening to describe the existing carrier and the comparison targets."
+sections = 102
+digest = "d12f0d7a4ddfcd53180c85d4b83afef5df99b2c03ba5e605a614d678d5ac887b"
+note = "The opening, 1.1, 1.1a and 1.4 name the declarations of the pinned Tau Ceti that already prove parts of them, and 1.1a drops the signatures these repeat; what must hold is unchanged, and what Tau Ceti lacks stays a target. The other sections change only through the opening."
