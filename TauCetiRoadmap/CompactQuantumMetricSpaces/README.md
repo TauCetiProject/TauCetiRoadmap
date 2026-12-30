@@ -189,9 +189,10 @@ satisfies it. *Needs:* Mathlib `IsOrderedAddMonoid`, `PosSMulMono`, `NormedSpace
   `(0, 1)`: the formula `inf {r : −r e ≤ a ≤ r e}` gives `‖(0, 1)‖ = 1`, and the interval
   formula fails at `r = 1` because `(1, 1)` is not in the cone. The element `(0, 1)` is no
   Archimedean witness: `εe − (0, 1) = (ε, −1)` is in the cone only for `ε ≥ 1`.
-- `selfAdjoint A` for a unital C*-algebra: `−r·1 ≤ a ≤ r·1` exactly when the spectrum of `a`
-  lies in `[−r, r]`, which is `‖a‖ ≤ r`; a definition using the C*-norm of `a²` would give the
-  same value, while one using `‖a⁺‖` alone would give `0` on `a = −1`.
+- `selfAdjoint A` for a nonzero unital C*-algebra: `−r·1 ≤ a ≤ r·1` exactly when the spectrum of
+  `a` lies in `[−r, r]`, which is `‖a‖ ≤ r`. The C*-identity gives `‖a²‖ = ‖a‖²`, so
+  `√‖a²‖ = ‖a‖`. For `A = ℂ` and `a = 2`, the order-unit norm is `2` and `‖a²‖ = 4`.
+  The positive-part norm `‖a⁺‖` gives `0` on `a = −1`.
 - Completion: the order-unit completion of the polynomials on `[0, 1]` with the pointwise order
   is `C([0, 1], ℝ)`; the closed cone of the completion is the closure of the polynomial cone and
   not the cone of pointwise-positive polynomials.
@@ -678,8 +679,10 @@ Lipschitz subalgebra. *Needs:* 3.1, 1.4, 2.1; Mathlib `BoundedContinuousFunction
 
 **Checks.**
 
-- `X = [0, 1]`, `f(x) = √x`: `f_r(x) = min(rx, √x)` is `r`-Lipschitz and
-  `‖f − f_r‖_∞ = 1/(4r)`, attained at `x = 1/(4r²)`, where `√x − rx = 1/(2r) − 1/(4r)`.
+- `X = [0, 1]`, `f(x) = √x`: for `r ≥ 0`, `f_r(x) = min(rx, √x)` is `r`-Lipschitz.
+  For `0 ≤ r ≤ 1/2`, `‖f − f_r‖_∞ = 1 − r`, attained at `x = 1`. For `r ≥ 1/2`,
+  `‖f − f_r‖_∞ = 1/(4r)`, attained at `x = 1/(4r²)`. These are the endpoint and interior
+  maxima of `t − rt²` on `[0, 1]`, with `t = √x`.
 - Lower semicontinuity: `f_n(t) = √(t² + 1/n) → |t|` uniformly on `[−1, 1]` with
   `classicalLip f_n ≤ 1`, and `classicalLip |t| = 1 ≤ liminf`; the extended seminorm `‖f′‖_∞`
   with domain `C¹` is not lower semicontinuous on `C([−1, 1], ℝ)` along the same sequence, since
