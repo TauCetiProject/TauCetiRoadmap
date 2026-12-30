@@ -1,10 +1,10 @@
 [[section]]
 key = "FloatingPointArithmetic.6.3"
 from_fp = "5414d5cccb7a"
-to_fp = "68f6a5cbc349"
+to_fp = "d98a2a970b9d"
 fp_rule = 1
 kind = "strengthened"
-note = "The bound of Kahan's summation with first-order constant 2u is false for some tie rules when a subtraction s - t is not exact; the section now asks for 3u, and records that 2u holds when those subtractions are exact."
+note = "The bound of Kahan's summation with first-order constant 2u is false for some tie rules when a subtraction s - t is not exact; the section now asks for 3u."
 
 [[roadmap]]
 roadmap = "FloatingPointArithmetic"

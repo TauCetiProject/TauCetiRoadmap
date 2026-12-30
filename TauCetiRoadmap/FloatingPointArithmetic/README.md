@@ -468,8 +468,8 @@ p. 306].
   constant `C` such that, with correct rounding to nearest in any format, terms in `numbers`, no
   overflow and `n u ≤ 1/2`, the computed sum is `∑ (1 + μᵢ) xᵢ` with `|μᵢ| ≤ 3u + C n u²`;
   hence `|Ŝ - S| ≤ (3u + C n u²) ∑ |xᵢ|`. The sources state this with `2u` [H, (4.8), p. 93, and
-  (4.9), p. 94; M, (5.14), p. 180; both after Knuth]. That constant holds when every subtraction
-  `s - t` is exact, and fails for some tie rules otherwise (see the Checks).
+  (4.9), p. 94; M, (5.14), p. 180; both after Knuth], which fails for some tie rules (see the
+  Checks).
   The constant is quantified before the format and the data: a bound with a hidden dependence on
   `n` would be weaker.
 - **Cascaded summation** (`abs_cascadedSum_sub_sum_le`). With correct rounding to nearest, terms
@@ -506,7 +506,10 @@ four radices and Priest's in radix 2.
   largest ratio to `u ∑ |xᵢ|` is `1.65`; in `(2, 6)` Priest's error stays below `0.51 · 2u |S|`.
 - The constant `2` fails under correct rounding: in binary with `p = 12`, for a suitable choice at
   each tie, Kahan's algorithm returns `65568` for the terms `2049, 4098, 8192, 16384, 32768, 2032`,
-  whose sum is `65523`. The error is `45`, while `2u ∑ |xᵢ| < 32` and `3u ∑ |xᵢ| > 47`.
+  whose sum is `65523`. The error is `45`, while `2u ∑ |xᵢ| < 32` and `3u ∑ |xᵢ| > 47`. No `C`
+  repairs this: for `p` bits the terms `2 ^ (p - 1) + 1`, `2 ^ p + 2`, `2 ^ (p + 1)`,
+  `2 ^ (p + 2)`, `2 ^ (p + 3)`, `2 ^ (p - 1) - 16` again give the error `45` for a suitable choice
+  at each tie, and `45 / (u ∑ |xᵢ|)` tends to `45/16 > 2` while `n = 6` is fixed.
 - Negative control (the constant `2` also fails in the standard model): under the standard model
   alone, with `x = (1, 1)` and the eight rounding factors `1 + u`, `1 - u`, `1 - u`, `1 + u`,
   `1 + u`, `1 + u`, `1 - u`, `1 - u` in order, Kahan's recursion returns `2 + 5u + O(u²)`, so
