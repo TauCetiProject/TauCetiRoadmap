@@ -17,7 +17,7 @@ note = "the comparison with the group's Lie algebra moves to 9B.1; needs stated"
 [[section]]
 key = "ReductiveGroups.9B.1"
 from_fp = "1b0e2d66b073"
-to_fp = "39cef9f42cff"
+to_fp = "7b31eba54d5f"
 fp_rule = 1
 kind = "strengthened"
-note = "takes the comparison with the Chevalley lattice from 9A.1"
+note = "takes from 9A.1 the isomorphism of the Chevalley lattice onto Lie(G), with base change and the represented action; the repair only spells out the bracket, adds a Conrad locator and names Needs inputs"
