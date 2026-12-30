@@ -497,8 +497,11 @@ kernel (Rieffel 1999, after Proposition 4.4), and the closure and state-metric r
 constructions are retained in that case. Extend the construction to the norm completion `Ē`
 and prove uniqueness of the complete closed presentation up to unital order isometry. Define
 `IsClosedLipNorm L` as `IsLipNorm L` with norm-closed sublevel sets. Equip the finite domain of
-a closed Lip-norm with the graph norm `‖a‖ + L(a)` (or the equivalent maximum norm) and prove
-completeness; this is a Banach graph norm, not the order-unit norm. *Needs:* 1.1–1.5.
+a closed Lip-norm with the graph norm `‖a‖ + L(a)` (or the equivalent maximum norm). Prove
+that it is complete when the sublevel sets of `L` are norm complete, in particular when `E` is
+complete (Rieffel 1999, the paragraph after Definition 4.5). A graph-norm Cauchy sequence lies in
+one sublevel set and converges there, and closedness of the sublevel sets carries the seminorm
+bounds on differences to the limit. *Needs:* 1.1–1.5.
 
 **Checks.**
 
@@ -514,6 +517,12 @@ completeness; this is a Banach graph norm, not the order-unit norm. *Needs:* 1.1
   polynomial approximants `q_n` of `g′` from `0`: the polynomials `p_n` converge uniformly to `g`
   with `L(p_n) ≤ ‖q_n − g′‖_∞ → 0`, so `g` lies in the kernel of the closure although `g ∉ ℝ·1`;
   the radius is infinite because `‖q(p_n)‖ ≥ 1/2 − ‖p_n − g‖_∞` while `L(p_n) → 0`.
+- Closedness in `E` is not enough: let `E` be the real polynomials on `[0, 1]` with the uniform
+  norm, and let `L(p)` be the Lipschitz constant of `p`, equal to `‖p′‖_∞`. Each sublevel is
+  closed in `E` by the Lipschitz inequalities, and the centered Lip-unit ball is totally
+  bounded by Arzelà–Ascoli. The polynomials `p_n(t) = ∑_{k=0}^n (t/2)^k` are graph-norm
+  Cauchy since the successive increments have graph norms `(k + 1)/2^k`. Their uniform limit
+  `2/(2 − t)` is outside `E`, so the graph norm is incomplete.
 - Graph norm: on `C¹([0, 1], ℝ)` the sequence `f_n(t) = √((t − 1/2)² + 1/n)` converges uniformly
   to `|t − 1/2| ∉ C¹`, so `C¹` with the uniform norm is incomplete; for the graph norm the
   sequence is not Cauchy, since `f_n′ → sign(t − 1/2)` pointwise but not uniformly.
