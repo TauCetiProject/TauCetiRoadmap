@@ -22,7 +22,7 @@ Guide to the layers below:
 - **Rings and systems.**
   - R is a commutative ring. Commutativity is forced: the matrix action on W^ι is linear only for central entries (ContinuousRankLatticesAndFiltrations §9.1, Checks).
   - "System" means a submodule system over R with module W (ContinuousRankLatticesAndFiltrations §9.1). Sub_M(ι), or Sub(ι), is the set of distinguished subspaces of W^ι. A one-coordinate subspace is a submodule V of W, and it is distinguished when V^1 lies in Sub(1).
-  - Measured, complete, strict and finite-mass systems, rel, rank and mass are those of ContinuousRankLatticesAndFiltrations §10.1. In a finite-mass system, rel(A, B) = rank(A) − rank(A ∩ B) = rank(A + B) − rank(B) (10.2).
+  - Measured, complete, strict and finite-mass systems, rel, rank and mass are those of ContinuousRankLatticesAndFiltrations §10.1. In a finite-mass system, rel(A, B) = rank(A) − rank(A ∩ B) = rank(A + B) − rank(B) (ContinuousRankLatticesAndFiltrations §10.2).
 - **Index types and matrices.** ι, κ, ρ and their primes are finite types, possibly empty, and ι ⊔ ι′ is the disjoint union.
   - A κ × ι matrix t over R acts on W^ι as in ContinuousRankLatticesAndFiltrations (Conventions there). tA is the image, t⁻¹B the preimage and ker t = t⁻¹0. A matrix with an empty index type is the zero matrix.
   - diag(t, t′) is the block-diagonal matrix and [[t, w], [0, t′]] the block upper-triangular one (Mathlib `Matrix.fromBlocks`).
@@ -33,7 +33,12 @@ Guide to the layers below:
 - **Values.** Relative sizes lie in [0, ∞], and so do ranks rank(A) = rel(A, 0). Ranks are finite in a finite-mass system.
 - **Routes.** Every route is complete from Mathlib, the cited sections of ContinuousRankLatticesAndFiltrations and earlier sections.
 - **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems and TFR = P/Framework/GaussianModelRealization/TaggedFunctionalRealization under its folder projects/11-abc-roth-subspace-class-groups/src/. The term "lattice words" is this roadmap's. None of its machine-made identifiers is used, no declaration name of the companion Lean file is one of its declaration names, and the statements here are self-contained.
-- **Formal statements.** The definitions of label-increasing matrices and column spans, the label-increasing inclusion of 1.3 and its field-system case are stated against the pinned Mathlib in the companion Lean file, in the namespace of this roadmap, and each declaration is named at its section below. The other targets, their Checks and the worked examples are not restated there.
+- **Formal statements.** The companion Lean file states, against the pinned Mathlib and in the namespace of this roadmap, the four headline theorems of the Summary (2.3, 3.1, 3.3 and 3.4) and the label-increasing inclusion of 1.3 with its field-system case, together with the definitions they need. Each declaration is named at its section below. There:
+  - submodule, measured and finite-mass systems restate the definitions of the companion file of ContinuousRankLatticesAndFiltrations with the same bodies (`matrixAct`, `IsSubmoduleSystem`, `IsMeasuredSystem`, `IsFiniteMassSystem`), and `IsSystemMorphism` states the morphisms of ContinuousRankLatticesAndFiltrations §9.3. A system has a family Sub(ι) for every type ι of the lowest universe, and its axioms concern finite ι;
+  - a one-coordinate subspace V is distinguished when its power over the one-point type lies in Sub(1);
+  - the coordinates of a word form a type of the lowest universe, finite for every word, and the symbol ∗ is the value `none` of an option type.
+
+  The rank-distance bound of 3.3 is the sum of the two bounds for rel (ContinuousRankLatticesAndFiltrations §10.3) and is not restated. The other targets, their Checks and the worked examples are not restated there.
 
 ## Layer 1: Labelled matrices and column spans
 
@@ -93,9 +98,9 @@ The API:
 - [v v′][U ⊔ U′] = v[U] + v′[U′] and diag(v, v′)[U ⊔ U′] = v[U] ⊕ v′[U′];
 - v[U] is monotone in U, and v[U] = 0 when κ is empty;
 - powers: 1[V, …, V] = V^ρ, and v[V, …, V] = V^ρ for right-invertible v, since vV^κ ⊆ V^ρ = vsV^ρ ⊆ vV^κ;
-- label-increasing inclusion: if U : T → Sub(1) is monotone and q is label-increasing from a′ to a, then (vq)[U∘a′] ⊆ v[U∘a], and in particular q[U∘a′] ⊆ 1[U∘a] (Lean: `colSpan_mul_le_colSpan`);
+- label-increasing inclusion: if U : T → Sub(1) is monotone and q is label-increasing from a′ to a, then (vq)[U∘a′] ⊆ v[U∘a], and in particular q[U∘a′] ⊆ 1[U∘a] (Lean: `colSpan_mul_le_colSpan`, stated for every monotone map from T to the submodules of W, with no system, and columns of q indexed by any type);
 - morphisms: φ(v[U]) = v[φ∘U] for every morphism φ of systems (ContinuousRankLatticesAndFiltrations §9.3);
-- field systems: take the system over a field K with every subspace of every K^ι distinguished, and U_i = K. Then v[U] is the column space of v, and its dimension is Mathlib `Matrix.rank` v. Lean: `finrank_colSpan_top`.
+- field systems: take the system over a field K with every subspace of every K^ι distinguished, and U_i = K. Then v[U] is the column space of v, and its dimension is Mathlib `Matrix.rank` v. Lean: `finrank_colSpan_top`, for index types of any size.
 
 *Needs:* 1.1, 1.2; ContinuousRankLatticesAndFiltrations §§9.1–9.3; Mathlib `Matrix.rank`.
 
@@ -130,7 +135,7 @@ Let Λ be a set of generators and ∗ a symbol not in Λ. A word comes with a fi
   - t·e is a word in κ coordinates, for a word e in ι coordinates and a right-invertible κ × ι matrix t.
   - e ∩ t⁻¹e′ is a word in ι coordinates, for words e in ι and e′ in κ coordinates and any κ × ι matrix t.
 
-Let M be a system and U = (U_g), g ∈ Λ, a family of one-coordinate distinguished subspaces. The value w(U) ∈ Sub(ι) of a word in ι coordinates is defined by induction. Here ⊕ is the direct sum of ContinuousRankLatticesAndFiltrations §9.2, and U_∗ = W.
+Let M be a system and U = (U_g), g ∈ Λ, a family of one-coordinate distinguished subspaces. The value w(U) ∈ Sub(ι) of a word in ι coordinates is defined by induction. Here ⊕ is the direct sum of ContinuousRankLatticesAndFiltrations §9.2, and U_∗ = W. Lean: `SubspaceWord` and `LatticeWord`, with values `SubspaceWord.wordValue` and `LatticeWord.wordValue`, defined for every family of submodules of W; the lists of occurrences of generators below are `SubspaceWord.generators` and `LatticeWord.generators`.
 
 The API:
 
@@ -184,7 +189,7 @@ Let w be a subspace word in ι coordinates. It determines the following data:
 - symbols g_1, …, g_n ∈ Λ ∪ {∗};
 - an m × n matrix k and a ι × n matrix p.
 
-In every system and for every family U, w(U) = p(U_(g_1) × ⋯ × U_(g_n) ∩ ker k) = p(1[U∘g] ∩ ker k). For every lattice word the same holds, with every g_j ∈ Λ and with [k; p] right-invertible.
+In every system and for every family U, w(U) = p(U_(g_1) × ⋯ × U_(g_n) ∩ ker k) = p(1[U∘g] ∩ ker k). For every lattice word the same holds, with every g_j ∈ Λ and with [k; p] right-invertible. Lean: `SubspaceWord.exists_normalForm` and `LatticeWord.exists_normalForm`, where the identity holds for every module W and every family U of submodules of W, distinguished or not.
 
 Route: induction on words, as in the route of ContinuousRankLatticesAndFiltrations §9.4(a). The data are written (g; k; p).
 
@@ -226,6 +231,8 @@ Take the data (g; k; p) of a subspace word w (2.3). In every finite-mass system 
 
 rank(w(U)) = rank([k; p][U∘g]) − rank(k[U∘g]).
 
+Lean: `SubspaceWord.rank_wordValue_eq`, for data (g; k; p) that satisfy the identity of 2.3 for every module and every family.
+
 Route: let X = 1[U∘g] and Y = [k; p]X. Apply rank–nullity (ContinuousRankLatticesAndFiltrations §10.2) to the projection onto the first m coordinates. It maps Y onto kX = k[U∘g]. Its kernel meets Y in {(0, px) : x ∈ X ∩ ker k}, and the projection onto the last ι coordinates maps this injectively onto p(X ∩ ker k) = w(U).
 
 *Needs:* 1.3, 2.3; ContinuousRankLatticesAndFiltrations §§10.1, 10.2.
@@ -239,9 +246,9 @@ Route: let X = 1[U∘g] and Y = [k; p]X. Apply rank–nullity (ContinuousRankLat
 
 ### 3.2 Convergence of ranks
 
-Let F be a filter on a set I. Let M_i (i ∈ I) and M′ be finite-mass systems over R, with families U^i in M_i and V in M′, all indexed by Λ. Suppose that rank(v[U^i∘g]) → rank(v[V∘g]) along F for every matrix v over R and every labelling g of its columns by Λ ∪ {∗}. Then rank(w(U^i)) → rank(w(V)) along F for every subspace word w.
+Let F be a filter on a set I. Let M_i (i ∈ I) and M′ be finite-mass systems over R, with families U^i in M_i and V in M′, all indexed by Λ. Suppose that rank(v[U^i∘g]) → rank(v[V∘g]) along F for every matrix v over R and every labelling g of its columns by Λ ∪ {∗}. Then rank(w(U^i)) → rank(w(V)) along F for every subspace word w. All these ranks are finite (Conventions), and they are read as real numbers here.
 
-Route: by 3.1, with the data of 2.3, which do not depend on the system, rank(w(U^i)) is a difference of two ranks of column spans. Take limits (Mathlib `Filter.Tendsto.sub`).
+Route: by 3.1, with the data of 2.3, which do not depend on the system, rank(w(U^i)) is a difference of two ranks of column spans. Take limits of the real differences (Mathlib `Filter.Tendsto.sub`).
 
 *Needs:* 1.3, 2.1, 2.3, 3.1; ContinuousRankLatticesAndFiltrations §10.1; Mathlib `Filter.Tendsto`, `Filter.Tendsto.sub`.
 
@@ -259,6 +266,8 @@ Let w be a subspace word or a lattice word, and g_1, …, g_r the list of occurr
 rel(w(U), w(V)) ≤ Σ_j rel(U_(g_j), V_(g_j)).
 
 In every finite-mass system, rd(w(U), w(V)) ≤ Σ_j rd(U_(g_j), V_(g_j)), with rd the rank distance (ContinuousRankLatticesAndFiltrations §1.2).
+
+Lean: `SubspaceWord.rel_wordValue_le` and `LatticeWord.rel_wordValue_le`, for the bound for rel.
 
 Route: induction on words. Every operation is nonexpansive for rel, by the inequalities of ContinuousRankLatticesAndFiltrations §10.1.
 
@@ -285,10 +294,12 @@ Let M be a measured system and 𝓛 a family of distinguished subspaces, with �
 - every U_g lies in 𝓛(1);
 - for every ι, every S ∈ 𝓛(ι) and every ε > 0, there is a lattice word e in ι coordinates with rel(S, e(U)) + rel(e(U), S) < ε.
 
+Lean: `GeneratesDensely`.
+
 The API:
 
 - if U generates 𝓛 densely, it generates densely every subfamily of 𝓛 that contains the U_g;
-- let φ be a morphism with rel(φA, φB) = rel(A, B) for all A and B. If U generates 𝓛 densely, then φ∘U generates φ(𝓛) densely, by 2.1.
+- let φ be a morphism with rel(φA, φB) = rel(A, B) for all A and B. If U generates 𝓛 densely, then φ∘U generates φ(𝓛) densely, by 2.1. Here φ∘U is the family V with V_g^1 = φ(U_g^1), and φ(𝓛)(ι) is the image of 𝓛(ι) (Lean: `GeneratesDensely.map`, with the morphism `IsSystemMorphism`).
 
 *Needs:* 2.1, 2.2; ContinuousRankLatticesAndFiltrations §10.1.
 
@@ -345,7 +356,8 @@ Stated elsewhere and used here, not restated:
 - `LinearAlgebra/Matrix/Rank.lean`: `Matrix.rank`; used in 1.3.
 - `Algebra/Module/Pi.lean`: `LinearMap.pi`, `LinearMap.proj`; used through the matrix action of ContinuousRankLatticesAndFiltrations.
 - `Topology/Algebra/Group/Defs.lean`: `Filter.Tendsto.sub`, used in 3.2.
-- `Algebra/Module/Submodule/Map.lean`: `Submodule.map`; used in the Lean statement of 1.3.
+- `Algebra/Module/Submodule/Map.lean`: `Submodule.map`, `Submodule.comap`; used in the Lean statements of 1.3 and Layers 2–3.
+- `LinearAlgebra/Pi.lean`: `Submodule.pi`; `Algebra/Module/Submodule/Ker.lean`: `LinearMap.ker`; `Algebra/Module/Equiv/Basic.lean`: `LinearMap.funLeft`; used in the Lean statements of Layers 2–3.
 - `ENNReal`, `Preorder`, `OrderTop`, `OrderDual`, `Monotone`, `Filter.Tendsto`.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
