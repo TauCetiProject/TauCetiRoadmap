@@ -20,8 +20,9 @@ README compares them with the bridges of a subgraph.
 The headline theorems stated here are Ozeki's theorem (4.1, statements (I), (II-a) and (II-b)),
 Thomassen's theorem (4.2), the Hamiltonian-connectedness of 4-connected planar graphs (5.1),
 Tutte's theorem (5.2), the Hamilton cycles through two edges of a face (5.3), the theorems of Thomas
-and Yu on two edges of an arc and three edges of a face (6.1, 6.2) and Sanders' theorem (6.3). All
-are statable at the pins.
+and Yu on two edges of an arc and three edges of a face, with the Hamilton cycles through three
+edges of a face with at least four edges (6.1, 6.2), and Sanders' theorem (6.3). All are statable at
+the pins.
 -/
 
 noncomputable section
@@ -166,7 +167,7 @@ theorem exists_isHamiltonianCycle_of_mem_faceSubgraph [Fintype V] [DecidableEq V
 
 /-! ## Layer 6: Tutte paths and cycles through prescribed edges -/
 
-/-- 6.1 Thomas and Yu: in a 2-connected plane graph, if `q` is an arc of the face of `d` that is a
+/-- 6.1 Thomas and Yu (Thomas–Yu 1994, (2.6)): in a 2-connected plane graph, if `q` is an arc of the face of `d` that is a
 path from `u` to `v`, any two edges of `q` lie on a `q`-Tutte `u`–`v` path. -/
 theorem exists_relTutte_path_two_edges [Fintype V] {G : SimpleGraph V}
     (hG : G.IsVertexConnected 2) {σ : Equiv.Perm G.Dart} (hσ : IsPlaneRotation G σ)
@@ -176,7 +177,7 @@ theorem exists_relTutte_path_two_edges [Fintype V] {G : SimpleGraph V}
       IsRelTutteSet G q.toSubgraph {w | w ∈ p.support} := by
   sorry
 
-/-- 6.2 Thomas and Yu, Sanders: in a 2-connected plane graph, any three edges of the face `C` of `d`
+/-- 6.2 Thomas and Yu, Sanders (Thomas–Yu 1994, (2.7)): in a 2-connected plane graph, any three edges of the face `C` of `d`
 lie on a `C`-Tutte cycle. -/
 theorem exists_relTutte_cycle_three_edges [Fintype V] {G : SimpleGraph V}
     (hG : G.IsVertexConnected 2) {σ : Equiv.Perm G.Dart} (hσ : IsPlaneRotation G σ)
@@ -184,6 +185,17 @@ theorem exists_relTutte_cycle_three_edges [Fintype V] {G : SimpleGraph V}
     (h₂ : e₂ ∈ (faceSubgraph σ d).edgeSet) (h₃ : e₃ ∈ (faceSubgraph σ d).edgeSet) :
     ∃ (v : V) (c : G.Walk v v), c.IsCycle ∧ e₁ ∈ c.edges ∧ e₂ ∈ c.edges ∧ e₃ ∈ c.edges ∧
       IsRelTutteSet G (faceSubgraph σ d) {w | w ∈ c.support} := by
+  sorry
+
+/-- 6.2 Thomas and Yu (Thomas–Yu 1994, (2.8)): in a 4-connected plane graph, any three edges of a
+face with at least four edges lie on a common Hamilton cycle. -/
+theorem exists_isHamiltonianCycle_three_edges_of_face [Fintype V] [DecidableEq V]
+    {G : SimpleGraph V} (hG : G.IsVertexConnected 4) {σ : Equiv.Perm G.Dart}
+    (hσ : IsPlaneRotation G σ) (d : G.Dart) (hd : 4 ≤ (faceSubgraph σ d).edgeSet.ncard)
+    {e₁ e₂ e₃ : Sym2 V} (h₁ : e₁ ∈ (faceSubgraph σ d).edgeSet)
+    (h₂ : e₂ ∈ (faceSubgraph σ d).edgeSet) (h₃ : e₃ ∈ (faceSubgraph σ d).edgeSet) :
+    ∃ (v : V) (c : G.Walk v v), c.IsHamiltonianCycle ∧ e₁ ∈ c.edges ∧ e₂ ∈ c.edges ∧
+      e₃ ∈ c.edges := by
   sorry
 
 /-- 6.3 Sanders' theorem (Sanders 1997): in a 2-connected plane graph, for an edge `e` of the face `C`

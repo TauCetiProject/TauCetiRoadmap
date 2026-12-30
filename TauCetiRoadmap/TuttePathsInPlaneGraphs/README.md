@@ -21,8 +21,9 @@ The headline theorems are these.
   4-connected planar graph is Hamiltonian, and in a 4-connected plane graph any two edges of one face
   lie on a common Hamilton cycle.
 - *Prescribed edges on a face.* In a 2-connected plane graph, any two edges of an arc `W` of a face
-  lie on a `W`-Tutte path joining the ends of the arc, and any three edges of a face `C` lie on a
-  `C`-Tutte cycle (Thomas and Yu; Sanders). The first vertex of a `C`-Tutte path through an edge of
+  that is a path lie on a `W`-Tutte path joining the ends of the arc, and any three edges of a face
+  `C` lie on a `C`-Tutte cycle (Thomas and Yu; Sanders); in a 4-connected plane graph, any three
+  edges of a face of length at least four lie on a common Hamilton cycle (Thomas and Yu). The first vertex of a `C`-Tutte path through an edge of
   `C` may be any vertex of `G` (Sanders).
 
 The roadmap builds on PlanarMaps, whose combinatorial maps, Euler characteristic, mirror images and
@@ -173,6 +174,8 @@ and a `W₂`-Tutte path of `G[B]` starting at `v` concatenate to a `(W₁ ⊔ W�
 of `G[A]` containing `v` has at most two attachments. These are the facts used without statement in
 Ozeki 2014, proof of Claim 1, p. 420.
 
+The first consequence is a case of the gluing lemma (2.3) of Thomas–Yu 1994.
+
 *Needs:* 1.2; Mathlib `SimpleGraph.induce`.
 
 ### 1.4 Tutte subgraphs in 4-connected graphs
@@ -266,15 +269,15 @@ the simple graph `H.coe`. Prove:
   PlanarMaps §1.6 for planar maps, a singleton edge cut being the same as a dual loop, read on the map
   of the restriction of `σ` to the component containing the edge: an edge of a simple graph is a
   bridge exactly when it alone is an edge cut of its component;
-- *merging:* deleting an edge that is not a bridge merges its two faces into one and leaves the other
+- *merging:* for a plane rotation, deleting an edge that is not a bridge merges its two faces into one and leaves the other
   faces as they are. Deleting a bridge cuts the face containing its two darts into `2 − δ` faces,
   where `δ` is the number of ends of the bridge of degree one, as in PlanarMaps §1.8 (cells of the
   deletion): an end of degree one becomes an isolated vertex, which has no dart and lies on no face,
   and each part with an edge lies in its own component;
-- *faces of a connected subgraph:* if `H` is connected and has an edge, the darts of `H` that lie on
-  one face `F` of `G` lie on one face of the restriction, the face of `H` *containing* `F`;
-- *deleting vertices of a face:* let `X` be a set of vertices of a face `F` of `G`, and `H` a component
-  of `G − X` with at least one edge, with the restricted rotation. The darts of `H` that lie, in `G`,
+- *faces of a connected subgraph:* for a plane rotation, if `H` is connected and has an edge, the
+  darts of `H` that lie on one face `F` of `G` lie on one face of the restriction, the face of `H` *containing* `F`;
+- *deleting vertices of a face:* for a plane rotation, let `X` be a set of vertices of a face `F` of
+  `G`, and `H` a component of `G − X` with at least one edge, with the restricted rotation. The darts of `H` that lie, in `G`,
   on `F` or on a face containing a dart that starts at a vertex of `X` all lie on one face of `H`;
   every vertex of `H` adjacent to `X`, and every vertex of `H` on `F`, lies on it (Ozeki 2014, p. 420,
   where C_H is this face). A component of `G − X` with a single vertex has no dart and no face, and
@@ -310,7 +313,14 @@ as in `σ`. Prove (Ozeki 2014, p. 424, where both uses occur):
   with `z` and `y` nonadjacent, the edge `z y` can be inserted so that `Q` and the new edge bound a
   face; if they are adjacent, the edge `z y`, which is not an edge of `Q`, can first be deleted (2.2)
   and then inserted in this way, which changes the rotation and not the graph. An arc of length one
-  is a single edge, and no face of a simple graph has length two, so it is not closed in this way.
+  is not closed in this way: a face of length two of a simple graph consists of the two darts of an
+  edge whose ends both have degree one, and no simple graph has a second edge between the ends of an
+  arc of length one;
+- *a pendant vertex:* for a dart `a` on a face, starting at `u`, joining a new vertex to `u` at the
+  corner of `a`, on the vertex type `Option V` with the new dart from `u` immediately before `a` in the
+  rotation at `u`, gives a plane rotation when `σ` is, in which the face of `a` is longer by two and
+  the other faces are unchanged. Route: it is the reverse of the deletion of an edge with an end of
+  degree one, which keeps the total genus (2.2, PlanarMaps §1.8).
 
 *Needs:* 2.1, 2.2; PlanarMaps §1.8; Mathlib `SimpleGraph.edge`.
 
@@ -396,8 +406,8 @@ plane graph, there are no vertex-disjoint paths, one from `a` to `c` and one fro
 holds when the face is not a facial cycle and its facial walk meets the distinct vertices `a`, `b`,
 `c`, `d` in this order at four of its corners.
 
-Route: add a new vertex in the face, joined to `a`, `b`, `c`, `d` at their corners (a pendant edge into
-the face and then three insertions, 2.3), so that its rotation is `a, b, c, d`. The path from `a` to `c`
+Route: add a new vertex in the face, joined to `a`, `b`, `c`, `d` at their corners (a pendant vertex at
+`a` and then three insertions, 2.3), so that its rotation is `a, b, c, d`. The path from `a` to `c`
 and the new vertex form a cycle; the edges from the new vertex to `b` and to `d` leave it on opposite
 sides (3.2), and the path from `b` to `d` avoids the cycle, which 3.2 excludes.
 
@@ -442,14 +452,15 @@ Let `G` be a connected graph with a plane rotation `σ`, `d` a dart and `C = fac
   edge of `C`, and some `x`–`y` path passes through `e`, then some `C`-Tutte `x`–`y` path passes
   through `e`;
 - **(I′)** the same with a vertex `w` of `C` in place of `e`: if some `x`–`y` path passes through `w`,
-  some `C`-Tutte one does (Ozeki 2014, p. 419, the remark that (I) gives this form);
+  some `C`-Tutte one does (Ozeki 2014, p. 419, the remark that (I) gives this form; Thomas–Yu 1994,
+  (2.2), for the case in which `y` too lies on `C`);
 - **(II-a)** `exists_relTutte_path_avoiding_one`: if `Q₁` is a subpath of the face from `z` to `y`
   through a vertex `x ∉ {y, z}`, there is an `x`–`y` path `T` avoiding `z` such that `V(T) ∪ {z}` is
   `Q₁`-Tutte;
 - **(II-b)** `exists_relTutte_path_avoiding_two`: if `z₁ ≠ z₂` are vertices of `C` and `Q₂` is a subpath
   of the face from `x` to `y ≠ x` avoiding both, there is an `x`–`y` path `T` avoiding `z₁` and `z₂` such
-  that `V(T) ∪ {z₁, z₂}` is `Q₂`-Tutte. This is the statement (2.4) of Thomas–Yu 1994 (Ozeki 2014,
-  p. 418).
+  that `V(T) ∪ {z₁, z₂}` is `Q₂`-Tutte. This is the statement (2.4) of Thomas–Yu 1994, with two
+  vertices (Ozeki 2014, p. 418).
 
 Subpaths are taken in either direction along the face (Conventions). The four statements are proved
 together by induction on the number of vertices, every graph of the induction carrying the plane
@@ -475,7 +486,7 @@ Route for (II) (statement (ii), p. 424), assuming (I) for graphs with at most as
 (II-a), give `G` the edge `z y` so that `Q₁` and this edge bound a face (2.3), take by (I) a path from
 `z` to `x` through the edge `z y`, and delete `z`; for (II-b), with `x, z₁, z₂, y` in this order on `C`,
 delete `z₂`, whose neighbours then lie on the merged face (2.2), give the graph left the edge `z₁ x`
-inside that face (2.3), take by (I) a path from `z₁` to `y` through that edge, delete `z₁`, and check
+inside that face (2.3; an edge `z₁ x` already present is first deleted, 2.2), take by (I) a path from `z₁` to `y` through that edge, delete `z₁`, and check
 the bridges attached at `z₂` by 3.3.
 
 **Checks.**
@@ -493,7 +504,8 @@ the bridges attached at `z₂` by 3.3.
 
 Prove `exists_relTutte_path_of_isVertexConnected_two`: if `G` is 2-connected with a plane rotation, `C`
 is the face subgraph of a dart, `x` is a vertex of `C`, `y ≠ x` and `e` is an edge of `C`, there is a
-`C`-Tutte `x`–`y` path through `e` (Thomassen 1983, as stated in Ozeki 2014, Theorem 1.1, p. 418;
+`C`-Tutte `x`–`y` path through `e` (Thomassen 1983, as stated in Ozeki 2014, Theorem 1.1, p. 418, and in
+Thomas–Yu 1994, (2.1);
 Chiba and Nishizeki 1986 complete the original proof). Here `C` is a cycle (2.4).
 
 Route: (I) of 4.1, once an `x`–`y` path through `e = a b` is found. If `{x, y} = {a, b}`, take `e`. If
@@ -565,7 +577,8 @@ least four vertices and is a Hamilton cycle (1.4). When `e = e′`, use another 
 **Checks.**
 
 - In the octahedron no Hamilton cycle contains the three edges of a triangular face, so on a face of
-  length three two edges cannot be replaced by three.
+  length three two edges cannot be replaced by three; on a face of length at least four they can
+  (6.2).
 
 *Needs:* 1.2, 1.4, 2.2, 2.4, 4.2; Mathlib `SimpleGraph.Walk.IsHamiltonianCycle`.
 
@@ -583,7 +596,8 @@ The octahedron, the cube graph and the Herschel graph.
 
 Prove `exists_relTutte_path_two_edges`: let `G` be 2-connected with a plane rotation, and `W` an arc of
 a face that is a path from `u` to `v`. For any edges `e` and `f` of `W` there is a `W`-Tutte `u`–`v` path
-through `e` and `f` (Thomas–Yu 1994, §2; the statement as given in Liu and Yu 2021, Lemma 2.9, p. 8).
+through `e` and `f` (Thomas–Yu 1994, (2.6), the last assertion of (2.5); Liu and Yu 2021, Lemma 2.9,
+p. 8).
 
 Route: if `e = f`, 4.2 gives a `C`-Tutte path for the facial cycle `C` containing `W`, and it is `W`-Tutte
 (1.2). Otherwise let `e` be the one of the two edges nearer to `v` along `W`. Delete the vertices of `W`
@@ -598,14 +612,19 @@ by a path given by (I), (II-a) or (II-b) of 4.1 in the region of that bridge, as
 
 Prove `exists_relTutte_cycle_three_edges`: if `G` is 2-connected with a plane rotation and `e₁`, `e₂`,
 `e₃` are edges of the face subgraph `C` of a dart, some `C`-Tutte cycle contains all three (Thomas–Yu
-1994, §2; Sanders 1996; Schmid and Schmidt 2017, Lemma 18, p. 15).
+1994, (2.7); Sanders 1996; Schmid and Schmidt 2017, Lemma 18, p. 15). Prove also
+`exists_isHamiltonianCycle_three_edges_of_face`: in a 4-connected graph with a plane rotation, any
+three edges of a face with at least four edges lie on a common Hamilton cycle (Thomas–Yu 1994,
+(2.8)).
 
 Route: with `e₁ = a b`, the arc of the facial cycle from `b` to `a` avoiding `e₁` contains `e₂` and `e₃` when
 they differ from `e₁`. 6.1 gives a path from `b` to `a` through them, Tutte with respect to that arc, and
 `e₁` closes it to a `C`-Tutte cycle, since the ends of `e₁` lie on it. An edge equal to `e₁` is replaced
-by another edge of `C`.
+by another edge of `C`. For the second statement, the `C`-Tutte cycle has at least four vertices,
+since otherwise a vertex of the face of length at least four would lie off it, which 1.4 excludes;
+so it is a Hamilton cycle (1.4).
 
-*Needs:* 1.2, 2.4, 6.1.
+*Needs:* 1.2, 1.4, 2.4, 6.1.
 
 ### 6.3 Sanders' theorem
 
@@ -636,7 +655,7 @@ rim and face edges.
 
 ### Dependencies
 
-6.1 needs 1.2, 2.2, 3.3, 4.1 and 4.2; 6.2 needs 1.2, 2.4 and 6.1; 6.3 needs 1.3, 2.2, 2.3, 4.2 and 6.2.
+6.1 needs 1.2, 2.2, 3.3, 4.1 and 4.2; 6.2 needs 1.2, 1.4, 2.4 and 6.1; 6.3 needs 1.3, 2.2, 2.3, 4.2 and 6.2.
 
 ## Scope and ownership
 
@@ -708,8 +727,6 @@ the number of bridges of a Tutte path; and procedures for finding Tutte paths.
 - §3.1: the reversal of darts as a permutation, rotation systems of a simple graph, twice the genus
   `2c − n + e − F` of a rotation system, and the comparisons of genus `0` with planarity of the map of
   the rotation system and of twice the genus with twice the total genus of PlanarMaps §1.8.
-- §3.3: closure of rotation genus under minors; 2.2 above gives the finer statement for the
-  restricted rotation of a subgraph.
 
 ### From TauCetiRoadmap.PlanarMaps
 
@@ -721,6 +738,14 @@ the number of bridges of a Tutte path; and procedures for finding Tutte paths.
 - §1.6: in a planar map a single edge is an edge cut exactly when its dual edge is a loop, that is,
   when its two darts lie on one face.
 - §1.8: first-return maps, the deletion of a non-loop edge, its cells, components and total genus.
+
+### From TauCetiRoadmap.HamiltonianCycles
+
+- Conventions: Hamiltonian paths, Hamilton cycles and Hamiltonian graphs as Mathlib's
+  `SimpleGraph.Walk.IsHamiltonian`, `SimpleGraph.Walk.IsHamiltonianCycle` and
+  `SimpleGraph.IsHamiltonian`.
+- §1.2: a bipartite graph whose parts have different sizes is not Hamiltonian, used in the Check of
+  5.2 above.
 
 ### From TauCetiRoadmap.GraphConnectivityAndFlows
 
@@ -752,8 +777,10 @@ specification.
   Hamiltonian-connectedness, p. 418; the remark on prescribed vertices, p. 419; the proof, §2,
   pp. 419–424, with Claim 1, p. 420, Claims 2 and 3, p. 422, and statement (ii), p. 424.
 - R. Thomas and X. Yu, *4-connected projective-planar graphs are Hamiltonian*, J. Combin. Theory
-  Ser. B 62 (1994), 114–132: §2, the statement (2.4) and the statements on two edges of an arc and on
-  three edges of a face; cited by these locators.
+  Ser. B 62 (1994), 114–132: §2, (2.1) (Thomassen's theorem), (2.2), (2.3) (gluing), (2.4), (2.5)
+  and (2.6) (two edges of an arc), (2.7) (three edges of a face) and (2.8) (the Hamilton cycle through
+  three edges of a face of length at least four); statement numbers as in the authors' manuscript
+  on Robin Thomas's page.
 - D. P. Sanders, *On Hamilton cycles in certain planar graphs*, J. Graph Theory 21 (1996), 43–50: the
   three-edge lemma, cited as Schmid and Schmidt 2017, Lemma 18, attribute it.
 - D. P. Sanders, *On paths in planar graphs*, J. Graph Theory 24 (1997), 341–345: Tutte paths from an
