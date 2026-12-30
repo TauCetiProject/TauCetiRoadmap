@@ -1,7 +1,7 @@
 [[section]]
 key = "ClassicalErgodicTheory.3.5"
 from_fp = "c3d1da26a42b"
-to_fp = "02f20820125e"
+to_fp = "7eedb41d53d8"
 fp_rule = 1
 kind = "strengthened"
 note = "The route by the almost-everywhere constant value does not give a flow, and uniqueness as agreement on a conull set is false; the section gives another route and asks for uniqueness up to a measurable equivalence that fixes almost every point."

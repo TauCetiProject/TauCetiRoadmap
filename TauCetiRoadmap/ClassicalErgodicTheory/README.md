@@ -1356,8 +1356,8 @@ defined only off a null set. Work with a standard Borel space `X` and a σ-finit
 **Checks.**
 
 - On `ℝ` with Lebesgue measure, the family `T t x = x + t` for `x ≠ 0`, `T t 0 = 0`, satisfies the
-  hypotheses of item 2, and its realization is translation on all of `ℝ`, differing from `T` on a
-  null set.
+  hypotheses of item 2, and translation on all of `ℝ`, which differs from `T` on a null set, is a
+  realization.
 - For translation on `ℝ` and `W` the indicator of `[0, 1]`, item 4 gives density the indicator of
   `[t, t + 1]` at time `t`.
 - Translation on `ℝ` is a single orbit, so `ℝ` is its only nonempty invariant set: the irrationals
