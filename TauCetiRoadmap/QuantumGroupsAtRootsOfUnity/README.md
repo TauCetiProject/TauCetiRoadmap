@@ -54,7 +54,8 @@ factor is the Verlinde category of `G`. At `q = −1` the sign comparison of
 QuantumEnvelopingAlgebras 5.3 identifies `Rep_(−1)(G)` with `Rep_1(G)` as a `k`-linear category
 (1.6), though not as a monoidal one. In semisimple rank one, 10.2 gives
 `Karoubi (Mat_ TL(k, −[2]_q)) ≌ Tilt_q(SL₂)` for every `q ∈ kˣ`, and 10.3 identifies
-`Tilt_q(PGL₂)` with its even part and `Tilt_q(GL₂)` with its parity-matched `ℤ`-graded objects.
+`Tilt_q(PGL₂)` with its even part and `Tilt_q(GL₂)` with its parity-matched, finitely supported
+`ℤ`-graded objects.
 At `q = ±1`, 10.4–10.7 derive from them, over every field, the Rumer–Teller–Weyl basis and the
 equivalences of the Temperley–Lieb envelopes (at `δ = ∓2`, determinant-graded, and even) with the
 tilting modules of the algebraic groups `SL₂`, `GL₂` and `PGL₂`, and in characteristic zero with
@@ -1780,7 +1781,8 @@ For every field `k` and every `q ∈ kˣ`, including `q = ±1`:
   `Karoubi (Mat_ TL(k, −[2]_q)_even) ≌ Tilt_q(PGL₂)`, where `TL(k, δ)_even` is the full subcategory
   on the even objects: the functor of 10.2 sends `of n` to `Δ(ω)^⊗n`, whose weights are even
   exactly when `n` is, and every `T(n)` with `n` even is a summand of `Δ(ω)^⊗n`.
-- **`GL₂`.** 1.7 identifies `Rep_q(GL₂)` with the `ℤ`-graded objects of `Rep_q(SL₂)` whose degree-`c`
+- **`GL₂`.** 1.7 identifies `Rep_q(GL₂)` with the finitely supported `ℤ`-graded objects of
+  `Rep_q(SL₂)` whose degree-`c`
   part has weights congruent to `c` mod `2`, monoidally, and `Tilt_q(GL₂)` with those whose
   components are tilting. The standard module `V = Δ(ε₁)` is `Δ(ω)` in degree `1`, and the
   determinant `D = Δ(ε₁ + ε₂)` is the unit object in degree `2`, invertible with `D^⊗d` in degree
@@ -1974,7 +1976,8 @@ independent, and over every infinite field they span the commutant of the conjug
 category. Over every field `k` and for every `q ∈ kˣ`, including `q = ±1`, prove that
 `Karoubi (Mat_ (TLDetCat k (−[2]_q))) ≌ Tilt_q(GL₂)` as `k`-linear monoidal categories, sending
 `(n, a)` to `V^⊗n ⊗ D^⊗a`, where `V = Δ(ε₁)` and `D = Δ(ε₁ + ε₂)` is the invertible determinant
-module. *Route.* 10.3 identifies `Tilt_q(GL₂)` with the parity-matched `ℤ`-graded objects of
+module. *Route.* 10.3 identifies `Tilt_q(GL₂)` with the parity-matched, finitely supported
+`ℤ`-graded objects of
 `Tilt_q(SL₂)`, so that `Hom(V^⊗n ⊗ D^⊗a, V^⊗m ⊗ D^⊗b)` is `Hom_(SL₂)(Δ(ω)^⊗n, Δ(ω)^⊗m)` when
 `n + 2a = m + 2b` and `0` otherwise, with the cup and cap of 10.2 becoming `D → V ⊗ V` and
 `V ⊗ V → D`. The functor is defined on diagrams by 10.2's functor with the determinant lines
