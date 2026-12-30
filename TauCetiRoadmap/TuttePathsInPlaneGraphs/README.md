@@ -759,9 +759,11 @@ The folder `grunbaum-nash-williams/lean/GNW` of the repository
 of this roadmap, contains a Lean 4 formalization of parts of Layers 4 to 6 on a carrier of its own: a
 structure on a fixed vertex type with a rotation and a two-sides property of even edge sets, proved
 from Euler characteristic `2` (the content of 3.1). Its files `PlanarOzeki*.lean` prove (I), (II-a)
-and (II-b) of 4.1 for `y` on the face, `PlanarThomasYu.lean` the statements of 6.1 and 6.2, and
-`PlanarTutte.lean` Tutte's theorem. It is a source for proofs; the statements above are the
-specification.
+and (II-b) of 4.1 for `y` on the face. In `PlanarThomasYu.lean`, `thomasYu_2_6` proves the
+two-edge path theorem of 6.1 and `thomasYu_2_7` proves the three-edge Tutte cycle theorem of 6.2.
+The Hamilton cycle conclusion in 6.2, Thomas–Yu (2.8), follows from the latter theorem and 1.4.
+`PlanarTutte.lean` proves Tutte's theorem. These files are sources for proofs. The statements
+above give the specification.
 
 ## References
 
