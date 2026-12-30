@@ -1,31 +1,71 @@
 [[section]]
 key = "BiserialAlgebras.Layer1"
 from_fp = "440b7c08a1df"
-to_fp = "ca59576d539f"
+to_fp = "e84eb38ff5a6"
 fp_rule = 1
 kind = "strengthened"
-note = "Section 1.4 adds the serial-ring sequences, valued quiver comparison, Dyck path boundary and six equivalent criteria."
+note = "Sections 1.4 and 1.5 add almost-split sequences, six Nakayama criteria, quiver boundaries, Hom and resolution calculations and the elementary model comparison."
 
 [[section]]
 key = "BiserialAlgebras.1.2"
 from_fp = "9d699dcdb1d0"
-to_fp = "658756b90a41"
+to_fp = "c2be6173a352"
 fp_rule = 1
 kind = "strengthened"
-note = "Count the linear Kupisch series by the Catalan numbers via a bijection with Dyck paths."
+note = "Count the linear series by Dyck paths and the cyclic series at fixed minimum by balanced necklaces up to rotation."
 
 [[section]]
 key = "BiserialAlgebras.Layer4"
 from_fp = "dd219237abf0"
-to_fp = "91cb488a74ae"
+to_fp = "e33ff5c25164"
 fp_rule = 1
 kind = "strengthened"
-note = "Sections 4.3–4.12 add tree modules, almost-split sequences, the comparison with §1.4 and applications."
+note = "Sections 4.3–4.12 add tree modules, almost-split sequences, the comparison with §1.4, the infinite radical in band tubes and applications."
+
+[[section]]
+key = "BiserialAlgebras.Layer6"
+from_fp = "157ff600baea"
+to_fp = "2299419f89ef"
+fp_rule = 1
+kind = "strengthened"
+note = "Section 6.3 recovers all almost-split sequences over a self-injective algebra from its full socle quotient and the projective-injective sequences."
+
+[[section]]
+key = "BiserialAlgebras.Layer7"
+from_fp = "b1277dec735b"
+to_fp = "891a5e58424b"
+fp_rule = 1
+kind = "strengthened"
+note = "Section 7.3 computes the Cartan matrix and relates its rational nonsingularity to brick finiteness."
+
+[[section]]
+key = "BiserialAlgebras.Layer10"
+from_fp = "ac41ea4bb314"
+to_fp = "0b7bc042e2df"
+fp_rule = 1
+kind = "strengthened"
+note = "Apply the Cartan determinant and almost-split sequence results to the cyclic-defect and dihedral examples."
+
+[[section]]
+key = "BiserialAlgebras.10.1"
+from_fp = "fd984be223fe"
+to_fp = "4793bf76e504"
+fp_rule = 1
+kind = "strengthened"
+note = "Compute the integral Cartan determinant of a block with nontrivial cyclic defect."
+
+[[section]]
+key = "BiserialAlgebras.10.3"
+from_fp = "f282b7367876"
+to_fp = "d0459736e921"
+fp_rule = 1
+kind = "strengthened"
+note = "Compute the almost-split sequences for all three explicit dihedral families, including the deformed projectives and maps."
 
 [[roadmap]]
 roadmap = "BiserialAlgebras"
 kind = "editorial"
 fp_rule = 1
-sections = 69
-digest = "261096116c0d14630ec01afaced319835d12b7170f33effd94d5bbc2f9a485a2"
-note = "The opening summary, the Layer 4 overview inherited by §§4.1–4.2, the anchor after §3.3 and the bibliography locators leave the existing section requirements unchanged."
+sections = 64
+digest = "1ad1ec8c02fd2609f059a0f393856631969d571e1fb71a962e960cb6e0d9767d"
+note = "The opening summary, inherited context in Layers 4 and 10, the anchor after §3.3 and the bibliography locators leave the other 64 mathematical requirements unchanged."

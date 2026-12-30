@@ -1,8 +1,8 @@
 # Roadmap: serial, biserial, Brauer graph and gentle algebras
 
-**Summary.** Classify the finitely generated indecomposable modules over two-sided Artinian serial rings, prove representation-finiteness and compute every almost-split sequence. Each such ring has the same valued Auslander–Reiten translation quiver as an elementary Nakayama algebra over any chosen field. Translation preserves composition length wherever defined. Among Artin algebras, preservation of simplicity by either direction of translation already characterises Nakayama algebras.
+**Summary.** Classify the finitely generated indecomposable modules over two-sided Artinian serial rings, prove representation-finiteness and compute every almost-split sequence. Each such ring has the same valued Auslander–Reiten translation quiver as an elementary Nakayama algebra over any chosen field. The matching preserves minimal syzygies, cosyzygies and homological dimensions. Count linear and cyclic projective length sequences by Dyck paths and necklaces. Translation preserves composition length wherever defined. Among Artin algebras, preservation of simplicity by either direction of translation already characterises Nakayama algebras.
 
-Give quiver presentations of elementary Nakayama algebras and basic biserial algebras. Classify special-biserial modules by strings, bands and exceptional projective-injectives, compute their homomorphisms and prove tameness. Layer 4 also treats tree modules, almost-split sequences and brick finiteness. Functorial filtrations provide a reusable proof method. Brauer graphs connect symmetric special biserial algebras to cyclic-defect blocks, while trivial extensions connect them to gentle algebras. Homotopy strings and bands give the derived classification and derived tameness of gentle algebras. Dihedral group algebras and explicit algebras of dihedral type supply further examples.
+Give quiver presentations of elementary Nakayama algebras and basic biserial algebras. Classify special-biserial modules by strings, bands and exceptional projective-injectives, compute their homomorphisms and prove tameness. Compute the infinite radical in each band tube. Transfer almost-split sequences from the full socle quotient of a self-injective algebra. For Brauer graph algebras, relate brick finiteness to the Cartan matrix and distinguish it from finite representation type. Tree modules and functorial filtrations provide reusable constructions. Brauer graphs connect symmetric special biserial algebras to cyclic-defect blocks, while trivial extensions connect them to gentle algebras. Homotopy strings and bands give the derived classification and derived tameness of gentle algebras. Dihedral group algebras and explicit algebras of dihedral type supply further examples.
 
 Quiver representations supply admissible presentations, and Artin-algebra theory supplies projective covers and Morita equivalence. Modular block theory supplies defect groups for the cyclic-defect application. Homological algebra supplies the homotopy and derived categories for the gentle classification.
 
@@ -76,13 +76,19 @@ Read U as north and D as east. The right side is the area sequence, with aⱼ th
 
 Deduce `card_linearKupisch`. There are Cₘ = binom(2m,m)/(m+1) such series, hence Cₙ₋₁ isomorphism classes of elementary Nakayama algebras over a fixed field with this line quiver.
 
-*Needs:* §§0.1 and 1.1, MacdonaldParkingFunctions §1.1, Mathlib Dyck words and Catalan numbers.
+**Counting cyclic Kupisch series.** For n ≥ 1 and h ≥ 2 let `CyclicKupisch n h` consist of the permitted cyclic data of length n and minimum h modulo rotation. Put uᵢ = 1+cᵢ₊₁−cᵢ with cyclic indices. These are nonnegative and sum to n. Conversely integrate the differences uᵢ−1 around the cycle and shift the minimum to h. Prove that this is inverse on rotation classes. Without fixing h the count is infinite.
 
-**Checks.** The singleton (1) gives the empty path. For n = 3 the series (2,2,1) and (3,2,1) give UDUD and UUDD respectively.
+Encode each uᵢ by U followed by uᵢ copies of D. Cutting at any U recovers the run lengths up to rotation. Prove `cyclicKupisch_necklaces`, the bijection with binary necklaces having n beads of each kind. Include repeated words and distinguish reflections unless they are rotations. A rotation of order d fixes precisely repetitions of d equal blocks, possible only for d dividing n. Count the choices for the first block and apply Burnside's lemma to obtain `card_cyclicKupisch`.
+
+    2n · #CyclicKupisch(n,h) = ∑_{d ∣ n} φ(d) binom(2n/d,n/d).
+
+*Needs:* §§0.1 and 1.1, MacdonaldParkingFunctions §1.1, Mathlib Dyck words, Catalan numbers, cycles, totients and Burnside's lemma.
+
+**Checks.** The singleton (1) gives the empty path. For n = 3 the series (2,2,1) and (3,2,1) give UDUD and UUDD respectively. At any fixed h the cyclic counts for n = 1,…,5 are 1, 2, 4, 10, 26. The constant series gives the necklace (UD)ⁿ.
 
 Sources: [CB25, §1.11, Proposition (1), pp.51–53]; [F06, Theorem 4 and its following Kupisch-series discussion]. The arbitrary-field extension of the latter uses only elementary vertex simples and the path argument above.
 
-[MRS20, Proposition 2.8] reads the Kupisch series as counts of lattice points on and between the path and the diagonal. Our area entries count full cells in each row. Section 1.4 verifies the change of convention on the quiver.
+[MRS20, Proposition 2.8] reads the Kupisch series as counts of lattice points on and between the path and the diagonal. Our area entries count full cells in each row. For the cyclic count see [MRS20, Proposition 2.9 and Corollary 2.10]. Section 1.4 verifies both conventions on the quiver.
 
 ### 1.3 Structural comparisons and checks
 
@@ -117,11 +123,13 @@ This accounts for every nonprojective indecomposable end term. For a noninjectiv
 
 **The valued quiver.** Compute Irr(V,W) = rad(V,W)/rad²(V,W) in mod R, taking all intermediate modules in mod R. The arrows are exactly rad U → U and U → U/soc U for ℓ(U) ≥ 2 and U indecomposable. Prove that each has valuation (1,1) over the residue division rings of target and source, in that order. Indeed the incoming row and outgoing column give the two multiplicities, each one since the nonzero middle summands have distinct lengths. At the boundary, composition with the radical inclusion identifies maps into rad P modulo the radical with Irr(–,P) by monicity and factorisation. Use the socle quotient dually. Thus both dimensions are finite without any finiteness over ℤ. Use the ℤ-linear valuation matrix and verify the valued translation quiver axioms.
 
-Prove `exists_elementary_valued_quiver`. Uniqueness at the starting simple of the length-two sequences makes σ injective on its domain. The projective cover of JPᵢ gives c_{σ(i)} ≥ cᵢ−1. Thus the finite graph i → σ(i) consists of oriented lines, cycles and isolated vertices with exactly the length constraints of §1.2. Over any field 𝕜 construct the elementary Nakayama algebra A with this graph and these projective lengths by §1.2. Include the empty graph and take products over components. Matching (i,r) gives an isomorphism of valued Auslander–Reiten translation quivers preserving lengths and the projective and injective vertices. This comparison forgets the residue division rings and the bimodule structures on irreducible maps.
+Construct the elementary model and its matching of vertices. Uniqueness at the starting simple of the length-two sequences makes σ injective on its domain. The projective cover of JPᵢ gives c_{σ(i)} ≥ cᵢ−1. Thus the finite graph i → σ(i) consists of oriented lines, cycles and isolated vertices with exactly the length constraints of §1.2. Over any field 𝕜 construct the elementary Nakayama algebra A with this graph and these projective lengths by §1.2. Include the empty graph and take products over components. Matching (i,r) gives an isomorphism of valued Auslander–Reiten translation quivers preserving lengths and the projective and injective vertices. This comparison forgets the residue division rings and the bimodule structures on irreducible maps.
 
 **The upper boundary for a line.** On a line component with n = m+1 vertices place M(i,r) at (x,y) = (n−i−r+1,n−i). Radical inclusions go north, socle quotients go east and τ sends (x,y) to (x−1,y−1) wherever defined. The simples lie on the diagonal. Write c(i) = cᵢ. In row y the vertices fill the interval b(y) ≤ x ≤ y, where b(y) = y+1−c(n−y) is the x-coordinate of the projective.
 
 Prove that the upper boundary of this Auslander–Reiten quiver is exactly the path of §1.2. Start at (0,0). For y = 1,…,m move east along row y−1 to x = b(y) and then north into the projective in row y. Finish east to (m,m). The bounds b(y−1) ≤ b(y) ≤ y−1 ensure that every step follows an arrow. The height just before that north step is y−1−b(y) = c(n−y)−2. Recover the whole quiver by taking the lattice points on and between this path and the diagonal, with all north and east unit arrows between them. Compare [MRS20, §2.1.1, Figures 3–4].
+
+**Periodic boundary.** On an oriented cycle lift c(i) periodically to integer indices. Use the same coordinates for all integer rows and identify (x,y) with (x+n,y+n). Prove that the diagonal and the periodic upper path enclose exactly the lifted vertices, with the same unit arrows and translation. The minimum height before a north step is h−2. After entering row y with i = n−y, the east run has length b(y+1)−b(y) = uᵢ₋₁. Thus this traversal reads the runs of §1.2 in decreasing index order. Specify this reversal when comparing the necklace and the periodic Dyck path of [MRS20, §2.1.2]. Include the one-loop case.
 
 **Characterisation.** For any left and right Artinian R prove the following equivalent (`isNakayama_tfae`).
 
@@ -147,6 +155,32 @@ Each nonzero Bⱼᵢ has left Dⱼ-dimension one by the dimension of this dual. 
 **Checks.** For ℤ/p³ℤ with p prime, ℍ[t]/(t³) and ℝ[t]/(t³) with central t, obtain 1 ⇄ 2 ⇄ 3 indexed by length. Translation fixes 1 and 2 and is undefined at 3. For the last two rings the simple endomorphism rings are ℍᵒᵖ and ℝ respectively. For 𝕜(1 → 2 ← 3) the two length-two projectives give nonsplit extensions starting at S₂ with different simple quotients, contradicting 6.
 
 [EG71, Theorem 1.2 and Criterion 4.2] supplies the serial decomposition and states the Ext¹ criterion. See [CB25, §2.5, p. 67] for the finite-dimensional arrow description. [Kl24, Theorem 2.10, proof of Corollary 2.11 and proof of Proposition 4.7] gives the simple-orbit criterion, the length-two comparison and the translate formula for finite-dimensional algebras, using right modules. Apply it to the opposite algebra for our convention. The arguments above establish the ring-level sequences, the elementary comparison and the sufficiency of each direction separately.
+
+### 1.5 Hom and homological dimensions from the Kupisch series
+
+Keep the two-sided Artinian serial ring, labels and partial successor σ of §1.4. The composition factors of M(i,r), from top to socle, are S_{σᵗ(i)} for t = 0,…,r−1 in that order. Use only defined iterates. For X = M(i,r) and Y = M(j,s) filter Hom(X,Y) by the additive subgroups Fₜ of maps landing in JᵗY. For 0 ≤ t < s prove
+
+    Fₜ/Fₜ₊₁ ≅ Hom(Sᵢ,JᵗY/Jᵗ⁺¹Y)     if s−t ≤ r,
+    Fₜ/Fₜ₊₁ = 0                      otherwise.
+
+Indeed a map hitting the layer surjects onto JᵗY by uniseriality. In the first case lift a map of tops from Pᵢ and descend since Jʳ kills JᵗY (`serial_hom_lift` applied to the radical tail). Over an elementary algebra the Hom dimension counts t with max(0,s−r) ≤ t < s and σᵗ(j) = i. Give the corresponding basis by mapping a top generator to the indicated path position. For general R the t = 0 map on End(X) surjects onto End(Sᵢ) with nilpotent kernel. Deduce that X is a brick iff its top does not recur below the first layer, hence always on a line and precisely for r ≤ n on an n-cycle.
+
+**Injectives and coKupisch series.** For each j put dⱼ = max{r ∣ 1 ≤ r ≤ cᵢ and σʳ⁻¹(i) = j for some i}. Show that the unique longest indecomposable ending in Sⱼ is its injective envelope Iⱼ. A shorter one is the unique submodule of its length in Iⱼ. Use injectivity of σ on its domain and the noninjective enlargement in §1.4. Check injectivity in all modules by Baer's criterion, since every left ideal is finitely generated. Identify the dⱼ with the coKupisch series, recover the opposite series with the orientation reversed and prove that the two length multisets agree by counting modules of each length by top and by socle.
+
+**Resolution steps.** Take j = σʳ⁻¹(i). Compute the kernel of the cover and the cokernel of the envelope, retaining their inclusion and quotient maps.
+
+    Ω M(i,r) ≅ JʳPᵢ ≅ M(σʳ(i),cᵢ−r)                    for r < cᵢ,
+    Ω⁻¹ M(i,r) ≅ Iⱼ/J^(dⱼ−r)Iⱼ ≅ M(a,dⱼ−r)              for r < dⱼ,
+
+where Sₐ is the top of Iⱼ. At equality the corresponding step gives zero. Justify the formulas by length, top and the essential socle. Iterate to the first projective or injective, counting steps starting at zero. A repeated pair before termination proves infinite dimension in that direction and gives the eventual period. Return finite direct sums componentwise and take the maximum for dimensions.
+
+Prove that the matching constructed in §1.4 intertwines both steps on isomorphism classes (`IsCoverKernel`, `IsEnvelopeQuotient`). Complete `exists_elementary_valued_quiver` by deducing equality of projective and injective dimensions of matched modules and equality of global dimensions. Use the supremum over simples for semiprimary rings, with ⊥ for the zero ring. This comparison does not identify Hom groups over different rings.
+
+*Needs:* §§0.1, 1.1–1.2 and 1.4, ArtinAlgebras §7.2, Tau Ceti projective covers, injective envelopes and the semiprimary global dimension formula.
+
+**Checks.** For the two-cycle with (c₁,c₂) = (3,2), obtain (d₁,d₂) = (3,2), ΩS₁ ≅ P₂, ΩS₂ ≅ S₁ and global dimension two. For ℤ/p³ℤ and 𝕜[t]/(t³) the nonprojective lengths 1 and 2 alternate under both steps.
+
+See [MRS20, §2, equation (2.6)] for the coKupisch series in the quiver setting. The filtration, step formulas and ring comparisons follow from the arguments above.
 
 ## Layer 2: special biserial, string and gentle presentations
 
@@ -358,11 +392,24 @@ Prove the row components from copies of X give a right F_X-basis and the column 
 
 **Mesh relations.** For every sequence with first term τY, write its column as (uᵢ) and row as (vᵢ), indexing copies separately. Compute the relation ∑ᵢ vᵢuᵢ = 0 as actual maps and its class in rad²/rad³. Record its tensor representative with each term balanced over the intermediate residue ring, and prove invariance under changes of middle decomposition with the end terms fixed. Use the difference vectors of §4.7 for strings. At P/S use πi − hq = 0 and expand hq over the open branches, retaining the scalar of the binomial relation. For the band row obtain jπ − πj = 0, including the zero shorter term at the mouth.
 
-**Homogeneous tubes.** For each primitive oriented b and irreducible f as in §4.7 prove that the vertices Xᵣ for r ≥ 1 form one whole connected component. Its only arrows are between consecutive indices in both directions, represented by j and π. Each has valuation (1,1) and ground-field dimension degree(f). Identify both residue actions with multiplication in K. Translation fixes each vertex. Prove that the components agree exactly under the rotation and reciprocal identifications of §3.1. Use both almost-split maps to exclude incident arrows from any other family. This is a description of the valued translation quiver and the displayed mesh relations. It makes no claim that these relations present every morphism in the component.
+**Homogeneous tubes.** For each primitive oriented b and irreducible f as in §4.7 prove that the vertices Xᵣ for r ≥ 1 form one whole connected component. Its only arrows are between consecutive indices in both directions, represented by j and π. Each has valuation (1,1) and ground-field dimension degree(f). Identify both residue actions with multiplication in K. Translation fixes each vertex. Prove that the components agree exactly under the rotation and reciprocal identifications of §3.1. Use both almost-split maps to exclude incident arrows from any other family. Distinguish these mesh relations from the full Hom spaces, which may contain open overlaps.
 
-*Needs:* §§3.1, 4.1–4.2, 4.5 and 4.7–4.8, ArtinAlgebras §§0.6 and 5.1–5.3. Use its irreducible-morphism space and valuation convention.
+**Infinite radical in a band tube.** Fix b,f and the modules Xᵣ of §4.7. Form rad∞ = ⋂_{q≥1} radᑫ in the ambient module category using `TauCeti.jacobsonRadicalIdeal`. Let O(r,s) be the span of the noncyclic overlap summands in §4.2. For all r,s ≥ 1 prove
 
-The explicit tensors follow by decomposing the zero composites. For the tube description see [BR87, pp. 165–166].
+    rad∞(Xᵣ,Xₛ) = rad^(r+s−1)(Xᵣ,Xₛ) = O(r,s),
+    Hom(Xᵣ,Xₛ)/O(r,s) ≅ Hom_{𝕜[t]}(𝕜[t]/(fʳ),𝕜[t]/(fˢ)).
+
+To prove O(r,s) ⊆ rad∞, factor an open overlap through the finite string on its lifted line, using a sum of rank-one coefficient maps. A map between distinct components belongs to every radical power. Prove this by repeatedly factoring through the incoming row, including the radical inclusion at a projective. Each intermediate vertex stays in the target component, so the remaining map is still radical.
+
+Conversely project to the full-period coefficient. Verify functoriality via the band filtration functor on the string quotient. It kills maps through strings and other band families, using coprimality for a different primary polynomial. A product leaving the quotient through an exceptional projective also gives zero. At its first such step the image lies in the radical of that projective, a string by §4.8. Compose up to the next inflated object before applying the filtration functor.
+
+Expand a radical product through indecomposables. Inside this tube a coefficient from exponent a to b′ is multiplication by a polynomial divisible by f^max(0,b′−a). A radical step at equal exponents requires a factor f by §4.5. Prove that a product with nonzero full-period coefficient has at most r+s−2 steps. If U and D are the total sizes of the upward and downward jumps and E counts equal steps, then U+E ≤ s−1 and D = U+r−s. The prototype proves the polynomial divisibility estimate `primary_radical_bound`. Show sharpness by projecting to exponent one and then multiplying successively by f up to exponent s, using the identity for an empty product.
+
+Identify the quotient by composition of intertwiners, retaining the primary modules even for inseparable f. Deduce that the tube is generalised standard, meaning rad∞ vanishes between all its vertices, iff its mouth X₁ is a brick. Use that the admissible open self-overlaps of b are independent of r,s. For a Kronecker band the infinite radical inside the tube vanishes. For the radical-square-zero algebra on loops a,b the band a b⁻¹ has a point overlap from top to socle. Exhibit a nonzero endomorphism in every radical power.
+
+*Needs:* §§3.1–3.3, 4.1–4.2, 4.5 and 4.7–4.8, ArtinAlgebras §§0.6 and 5.1–5.3. Use its irreducible-morphism space and valuation convention.
+
+The explicit tensors follow by decomposing the zero composites. For the tube description see [BR87, pp. 165–166]. The radical bound and the identification of the quotient are deductions from the overlap and factorisation results above.
 
 ### 4.10 Stable morphisms and first extensions
 
@@ -450,6 +497,21 @@ Source: [ES20, introduction, §2 and the proof of Proposition 6.2(v)] for the so
 
 *Needs:* Layers 0.1–0.2, 2.2 and 4; simple essential socles of indecomposable projective-injectives, quotient inflation and polynomial families. No deformation-transfer or tame–wild theorem is an input.
 
+### 6.3 Almost-split sequences through the full socle quotient
+
+Let A be any finite-dimensional self-injective algebra over a field and put B = A/soc A. Prove that every almost-split sequence over B inflates to one over A. First prove `isAlmostSplit_map_of_projective_injective`. For an additive fully faithful functor between finite module categories carrying the given sequence to a short exact sequence, assume every indecomposable in the target outside the essential image is projective-injective. Full faithfulness handles maps within the image and reflects nonsplitting. For every other indecomposable lift maps from it across the epimorphism and extend maps to it across the monomorphism. Use §6.2 to apply this to inflation.
+
+For each nonsimple indecomposable projective P put S = soc P and U = rad P. Prove (soc A)P = S and identify the nonzero indecomposable projectives of B with the P/S, by reducing a decomposition of the regular module. Adjoin exactly the sequences
+
+    0 → U → P ⊕ U/S → P/S → 0
+         u ↦ (u,u+S)    (v,w) ↦ (v+S) − w.
+
+Prove `isAlmostSplit_projectiveInjectiveMesh` for any nonsimple indecomposable projective-injective, by the lifting argument of §4.8 using its simple essential socle. Identify the complex with `serialMesh P` through the image of U in P/S. Deduce exhaustiveness and uniqueness since all nonprojective indecomposables come from B. A simple projective disappears, and U/S is zero for length two. No uniseriality or bound on the number of summands of U/S is required.
+
+*Needs:* §§1.4, 4.8 and 6.2, ArtinAlgebras §§0.3, 3.3 and 4.3.
+
+**Checks.** For 𝕜[x]/(x³) inflation gives the sequence ending at length one and the extra sequence ends at length two. For a semisimple algebra both lists are empty. This transfer is a deduction from §6.2 and projective-injective factorisation.
+
 ## Layer 7: Brauer graph and Brauer tree algebras
 
 ### 7.1 Combinatorial data and relations
@@ -475,6 +537,36 @@ A Brauer tree is a connected Brauer graph whose underlying graph is a tree and w
 Sources: [S15, Theorem 1.1]; [S18, Theorem 1.8 and Corollary 2.9]; [SW83] for the underlying finite-type criterion. Tameness of all Brauer graph algebras follows from Layer 6.1.
 
 *Needs:* Layers 2, 4 and 6.1; finite permutations, symmetric bilinear forms and path quotients. The construction in 7.1 is independent of algebraic closure. ZigzagPreprojective Layers 1–2 supply the strict type-A zigzag algebras, bases and symmetric traces for the Brauer-line comparison.
+
+### 7.3 Cartan matrices and brick finiteness
+
+Let G be a connected Brauer graph with at least one edge. Work over any field. Write N for the integer matrix whose entry Nᵥₑ counts the half-edges of e at v, including two for a loop. Identify the integral Cartan matrix C, with entry [Pⱼ ∶ Sᵢ] in row i and column j, by proving
+
+    C = Nᵀ diag(mᵥ) N.
+
+Use the proper positive-length prefixes of the powered successor cycle at each incidence. Relative to the full cycle count this removes one return per incidence, including the trivial contribution removed at a truncated end. Restore the idempotent and the common socle exactly once per edge. Check C = (2) for the exceptional single edge. Compare with `TauCeti.cartanMatrix` and with `weightedIncidenceGram`.
+
+Prove that the following are equivalent.
+
+1. The Brauer graph algebra has only finitely many bricks up to isomorphism.
+2. G is a tree or has exactly one cycle and that cycle has odd length.
+3. C is nonsingular over ℚ.
+
+A loop counts as a cycle of length one and parallel edges give a cycle of length two. For products apply the criterion componentwise. The positive weights give ker C = ker N over ℚ (`incidenceGram_ker`). A row dependence of N places opposite values at the ends of each edge. Its space has dimension one for a connected bipartite graph and zero otherwise. Counting edges proves 2 ⇔ 3.
+
+**Band argument.** Use §4.12. Read the alternating maximal direct and inverse runs of a band as passages around graph vertices. Each turn is at a graph edge, alternating top and socle positions. If an edge occurs in both parities, the top projection followed by a nonzero map into the socle gives a nonunit endomorphism. Otherwise the turns form an even closed walk with no immediate reversal. Prove this with the two incidences at a turn, since a run starting and ending at the same edge already repeats that edge in opposite parities. A tree has no such walk. On a graph with one odd cycle it must wind around that cycle an even number of times, again repeating an edge in opposite parities.
+
+Conversely construct a brick band from an even simple cycle, or, in the absence of an even cycle, from two odd cycles joined by a shortest path, possibly of length zero. Indeed two distinct simple cycles meeting in more than one vertex contain three internally disjoint paths with the same two endpoints, two of which have the same parity and give an even cycle. In the first case traverse the cycle once. In the second traverse each cycle once and the connector in both directions. Alternate top and socle at the successive edges and use the shortest positive successor arc from each top incidence to its neighbouring socle incidence. Check admissibility in the string quotient and primitivity, using an edge traversed once. Distinct turn parities have disjoint labels.
+
+Verify the open-overlap test of §4.5 in both orientations. On a simple even cycle each successor arrow occurs at most once. For two odd cycles sharing a vertex, pair their four incidences there so the two directed arcs are disjoint or one lies strictly inside the other. In the latter case neither common segment is simultaneously a quotient occurrence and a submodule occurrence in the required order. For a nonempty connector, the two passages agree up to reversal along its interior. At each end the arcs at the fork have a common start or a common finish and one extends farther. Check that the lifting conditions allow at most one direction for a map between the two passages there. Choose the traversal of each odd cycle independently so these directions disagree at the two ends of the matched segment. Include a connector of one edge and cycles of length one. This produces a band with no admissible open self-overlap. Take exponent one and use the field-independent word criterion.
+
+**Trees.** For a Brauer tree with e edges and exceptional multiplicity m (take m = 1 if all weights are one), delete any row of N and prove the resulting determinant is ±1 by leaf removal. Apply Cauchy–Binet to obtain det C = me+1 (`incidenceGram_det_tree`).
+
+*Needs:* §§2.2, 4.1–4.2, 4.5, 4.12 and 7.1–7.2, QuiverRepresentations §3.3, Tau Ceti Cartan multiplicities and Mathlib determinants and matrix rank.
+
+**Checks.** A tree with two multiplicities greater than one is brick-finite and representation-infinite. A single loop of weight one has C = (4) and the same two finiteness properties. Two parallel edges of weights one at both ends give a singular matrix and a brick band. In the cyclic-defect application det C = |D| can vanish in the coefficient field.
+
+Use [STV, Lemmas 6.2 and 6.4 and the proof of Theorem 6.1] for the band argument over an algebraically closed field. The passage to any field follows from §§4.5 and 4.12. The Cartan comparison follows from the path basis and the incidence calculation.
 
 ## Layer 8: gentle algebras, trivial extensions and cuts
 
@@ -521,7 +613,10 @@ Sources: [CB88], [CB89]; [H21, §1.2.2, Theorems 5.50 and 6.10] for the arbitrar
 
 Work over an algebraically closed field of characteristic p. Use the existing block and defect-group objects for a block B of the group algebra 𝕜G of a finite group G.
 
-1. **Cyclic defect.** If B has a nontrivial cyclic defect group D, construct its Brauer tree and prove its basic algebra is the associated Brauer tree algebra. The number e of edges is the number of simple B-modules and the exceptional multiplicity is (|D|−1)/e. Recover the projective radical branches and the representation-finiteness of B. A defect-zero block is a matrix algebra and is handled separately. Sources: [D66, Theorem 1] for the character/tree data; [J69] for module structure, with [Ku68] treating projectives in the cyclic-Sylow setting; [Zim, §3.1, Theorem 3.2] for the synthesis.
+1. **Cyclic defect.** If B has a nontrivial cyclic defect group D, construct its Brauer tree and prove its basic algebra is the associated Brauer tree algebra. The number e of edges is the number of simple B-modules and the exceptional multiplicity is (|D|−1)/e. Recover the projective radical branches and the representation-finiteness of B. Apply §7.3 and transport composition multiplicities under Morita equivalence to obtain the integral Cartan determinant |D|. A defect-zero block is a matrix algebra and is handled separately. Sources: [D66, Theorem 1] for the character/tree data; [J69] for module structure, with [Ku68] treating projectives in the cyclic-Sylow setting; [Zim, §3.1, Theorem 3.2] for the synthesis.
+
+   *Needs:* §§7.1–7.3, ModularCharactersAndBlocks Layers 4, 6 and 7.
+
 2. **Concrete group algebras.** For a cyclic group C of order pʳ, prove 𝕜C ≅ 𝕜[x]/(x^(pʳ)), with x=g−1, and recover all indecomposables from Layer 1. In characteristic two, for a dihedral group D of order 2ʳ, r≥3, put q=2ʳ⁻² and prove
 
        𝕜D ≅ 𝕜⟨x,y⟩/(x², y², (xy)ᑫ−(yx)ᑫ).
@@ -534,9 +629,11 @@ Work over an algebraically closed field of characteristic p. Use the existing bl
 
    Apply Layers 4 and 6 to the string quotients, inflate their strings and bands, and add the indecomposable projectives to construct the tame families. Retain b in the algebra and its projectives. For the Layer 5 check in Λ, use the same bisection as for Λ(r,s,0). When b≠0, the border-loop square has the only nonzero bad-path replacement. Replace the second η in traversal order by b times the path obtained from (ηγβ)ˢ by deleting its first η.
 
-   For Λ(1,1,b), check that the loop elimination leaves three arrows on two vertices. The algebra has dimension ten, and the full socle quotient has dimension eight for every b.
+   Apply §6.3 to compute every almost-split sequence of the three families from their full socle quotients. In Λ(r,s,b) the inflated sequences come from the same quotient for every b. Construct the extra sequences with the actual projectives and maps for that b. For Λ(1,1,b), check that the loop elimination leaves three arrows on two vertices. The algebra has dimension ten, and the full socle quotient has dimension eight for every b.
 
    The symmetry proofs, full socle quotients and tame-family constructions above apply to all three displayed families of algebras. Given a 𝕜-linear Morita equivalence from any one of these presentations or the corresponding dihedral group algebra in item 2 to a block, transport the explicit families using Layer 0.2.
+
+   *Needs:* §§0.2, 5.2, 6.1–6.3 and Layer 4.
 
 **Block-theoretic context.** In characteristic two, a block with dihedral defect group or Klein four defect group has tame infinite representation type by [AKO, Part IV, §5.2, Theorem 5.12, opening assertion and (b)]. The theorem compares the block with the algebra of its own defect group. For dihedral defect and at least two simples, [ES20, §8, condition (4), Theorems 8.1 and 8.5] identify the basic algebra with a presentation in item 3, using Erdmann's recognition and classification [E90]. The strict-dihedral recognition uses tameness and has two or three simples. For a single simple with dihedral or Klein four defect, the Morita equivalence to the defect-group algebra is recorded in [M22, Theorem 2.1(1A) and the following discussion of Klein four defect]. These results explain how the examples arise. The construction in item 3 takes the explicit algebra or given Morita equivalence as input.
 
@@ -604,9 +701,9 @@ Sources: [PS91] for the original derived-tame result, [BM03] for the explicit cl
 
 ## Scope and ownership
 
-Layer 1 owns the almost-split sequences and valued quiver of a two-sided Artinian serial ring, the comparison with the elementary model and the characterisations by simple modules and lengths. It proves existence directly in mod R. The Artin-algebra translate theorem identifies the endpoints with the usual translates when it applies.
+Layer 1 owns the Kupisch and coKupisch computations, the two path counts, the almost-split sequences and valued quiver of a two-sided Artinian serial ring, the homological comparison with the elementary model and the characterisations by simple modules and lengths. It proves existence directly in mod R. The Artin-algebra translate theorem identifies the endpoints with the usual translates when it applies.
 
-Layer 4 owns the winding-tree and graph-map constructions over monomial presentations and the explicit computations for elementary special biserial algebras. The gentle extension bases use algebraically closed fields. For brick finiteness §4.12 deduces the arbitrary-field criterion from the algebraically closed case. The component description is confined to the tubes containing band modules. Generalised windings beyond trees and primitive cycles, arbitrary coefficient-tree representations without the winding conditions, global component classification and almost-split theory for general monomial algebras are outside scope.
+Layer 4 owns the winding-tree and graph-map constructions over monomial presentations and the explicit computations for elementary special biserial algebras. The gentle extension bases use algebraically closed fields. For brick finiteness §4.12 deduces the arbitrary-field criterion from the algebraically closed case. The component description and infinite radical calculation are confined to band tubes. Generalised windings beyond trees and primitive cycles, arbitrary coefficient-tree representations without the winding conditions, global component classification and almost-split theory for general monomial algebras are outside scope.
 
 This is a sub-roadmap of RepresentationTheory. It owns the serial/biserial predicates, finite-dimensional tame-family interface, word and filtration constructions, the special-biserial classification and homomorphism description, the clannish classification, Brauer graph constructors, the socle-quotient criterion for self-injective algebras, and the gentle derived classification. A string/band classification of all biserial algebras is not asserted.
 
@@ -620,6 +717,11 @@ Existing special cases are comparison targets: [StablePeriodicCurved §8.2](../.
 | --- | --- | --- |
 | Mathlib `RingTheory.Jacobson.Radical` | `Module.jacobson`, `Ring.jacobson`; functoriality of the module radical | Layers 0, 1, 2 and 5 |
 | Mathlib `RingTheory.Length` | `Module.length`, finite length and additivity | Layer 1 |
+| Mathlib `Cycle`, `MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group` and `Nat.totient` | Rotation classes and Burnside's formula | §1.2 counts balanced necklaces, including shorter periods |
+| Tau Ceti `Algebra.Module.ProjectiveCover.Basic` and `Algebra.Module.Injective.Envelope.Basic` | `TauCeti.IsProjectiveCover` and `TauCeti.IsInjectiveEnvelope` for actual linear maps | §1.5 matches kernels and cokernels on isomorphism classes |
+| [ArtinAlgebras §7.2](../ArtinAlgebras/README.md#72-global-dimension) and Tau Ceti `RingTheory.GlobalDimension.Semiprimary` | `TauCeti.globalDimension_eq_projectiveDimension_quotient_jacobson` | §1.5 passes from simple modules to global dimension |
+| Tau Ceti `CategoryTheory.Preadditive.Radical.Basic` | `TauCeti.jacobsonRadicalIdeal` and its powers | §4.9 computes their intersection on band tubes |
+| [QuiverRepresentations §3.3](../QuiverRepresentations/README.md#33-cartan-and-euler-matrices) and Tau Ceti `RepresentationTheory.GrothendieckGroup.Cartan.Basic` | `TauCeti.cartanMatrix_apply` uses projective columns. The row convention gives its transpose | §7.3 identifies both with the same symmetric matrix |
 | [MacdonaldParkingFunctions §1.1](../../MacdonaldParkingFunctions/README.md#11-dyck-paths-attacks-and-touch-compositions) and Mathlib `Combinatorics.Enumerative.DyckWord` | `TauCeti.DyckArea.equivDyckWord` and `TauCeti.DyckArea.card_eq_catalan`. The prototype uses `DyckWord.card_dyckWord_semilength_eq_catalan` at the earlier pin | §1.2 converts projective lengths to areas. §1.4 identifies the path on the quiver |
 | Mathlib module categories and polynomial modules | `ModuleCat`, `FGModuleCat`, `CategoryTheory.Indecomposable`, submodules, quotient modules, PID elementary divisors | Layers 0, 1, 3 and 4 |
 | Tau Ceti `RingTheory.SimpleModule.Socle` and `Algebra.Category.ModuleCat.Indecomposable` | `TauCeti.socle` and `TauCeti.indecomposable_iff_isLocalRing_end` for finite-length modules | Socle quotient and locality in §1.4, using full faithfulness of the inclusion of finitely generated modules |
@@ -647,10 +749,10 @@ Use existing native constructions wherever their types give these contracts. The
 ## References
 
 - **[CPS]** İ. Çanakçı, D. Pauksztello and S. Schroll, [On extensions for gentle algebras](https://arxiv.org/pdf/1707.06934), Canad. J. Math. 73 (2021), 249–292, Definition 3.1 and Theorems A–E. For Theorem D use the companion operator in §4.10 before splitting into primary summands.
-- **[STV]** S. Schroll, H. Treffinger and Y. Valdivieso, [On band modules and τ-tilting finiteness](https://arxiv.org/pdf/1911.09021), Math. Z. 299 (2021), 2405–2417, Lemma 5.2 and the long-string argument in the proof of Theorem 5.1.
+- **[STV]** S. Schroll, H. Treffinger and Y. Valdivieso, [On band modules and τ-tilting finiteness](https://arxiv.org/pdf/1911.09021), Math. Z. 299 (2021), 2405–2417. Lemma 5.2 and the long-string argument in the proof of Theorem 5.1, Lemmas 6.2 and 6.4 and the proof of Theorem 6.1, preprint pp. 9–11.
 - **[GR92]** P. Gabriel and A. V. Roiter, *Representations of Finite-Dimensional Algebras*, Encyclopaedia of Mathematical Sciences 73, Springer, 1992; paperback 1997. [Publisher](https://link.springer.com/book/9783540537328). General background; Layer 1's ring-level theorem uses the explicit primary locator [EG71].
 - **[EG71]** D. Eisenbud and P. Griffith, *Serial Rings*, J. Algebra 17 (1971), 389–400. Theorems 1.2 and 4.1 and Criterion 4.2, p. 397. [Author PDF](https://eisenbud.github.io/papers/pdfs/1971-001.pdf).
-- **[MRS20]** R. Marczinzik, M. Rubey and C. Stump, [A combinatorial classification of 2-regular simple modules for Nakayama algebras](https://arxiv.org/pdf/1811.05846v2), arXiv:1811.05846v2 (2020). Proposition 2.4, p. 4, and §2.1.1, pp. 6–7, especially Proposition 2.8.
+- **[MRS20]** R. Marczinzik, M. Rubey and C. Stump, [A combinatorial classification of 2-regular simple modules for Nakayama algebras](https://arxiv.org/pdf/1811.05846v2), arXiv:1811.05846v2 (2020). Proposition 2.4 and equation (2.6), pp. 4–5, and §§2.1.1–2.1.2, pp. 6–9, especially Propositions 2.8–2.9 and Corollary 2.10.
 - **[Kl24]** C. Klapproth, [When does the Auslander–Reiten translation operate linearly on the Grothendieck group? – Part I](https://doi.org/10.1016/j.jpaa.2023.107571), J. Pure Appl. Algebra 228 (2024), 107571. [arXiv:2203.06238v3](https://arxiv.org/pdf/2203.06238v3), p. 6, Theorem 2.10 and proof of Corollary 2.11, and pp. 12–13, Proposition 4.7 and proof. Theorem 2.10 cites Auslander–Reiten–Smalø, *Representation Theory of Artin Algebras*, Theorem IV.2.10. The translate formula in the proof of Proposition 4.7 cites their Proposition IV.2.6(c).
 - **[CB25]** W. Crawley-Boevey, *Representations of Algebras*, lecture notes, final version July 2025. §1.11, pp.48–53, especially the Nakayama criterion and classification on pp.51–52, and §2.5, pp.66–67, for valuations and irreducible maps. [Author PDF](https://www.math.uni-bielefeld.de/~wcrawley/25RA/Representations_of_Algebras_final_version_2025-07.pdf).
 - **[F06]** R. Farnsteiner, *Nakayama algebras: Kupisch series and Morita type*, 7 June 2006. Proposition 3, Theorem 4 and Corollary 5. [Bielefeld seminar notes](https://www.math.uni-bielefeld.de/~sek/select/Nakayama-alg1.pdf) and [BIREP archive copy](https://www.math.uni-bielefeld.de/birep/activities/topics/files/ss06-farnsteiner-nakayama-algebras.pdf).
