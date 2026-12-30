@@ -2071,8 +2071,9 @@ SchurWeyl roadmap's §9.3 for a comparison Check.
 - **The quantum group.** Only the big quantum group is used: Lusztig's divided-power form
   `U_k = k ⊗_A U_A` (QuantumEnvelopingAlgebras 3.2). Quantum Frobenius, the Steinberg theorem and
   Frobenius contraction (QuantumEnvelopingAlgebras Layers 5–7) are not used; of those layers only
-  5.1, 5.3 and the weight laws of 7.1 are consumed. The braiding is
-  defined on weight modules, so no completed Hopf algebra is built.
+  5.1, 5.3, the simple heads `L_ζ(λ)` of 6.1 (for the comparison in 1.4) and the weight laws of
+  7.1 are consumed. The braiding is defined on weight modules, so no completed Hopf algebra is
+  built.
 - **Parameters.**
   - `k` is a field and `q ∈ kˣ` is arbitrary, including `q = ±1`, an `A`-algebra by `v ↦ q`.
   - `ℓ` is as in the Conventions: `ord(q²)` for `q² ≠ 1`, `char k` for `q² = 1`. Layers 7–9 use
