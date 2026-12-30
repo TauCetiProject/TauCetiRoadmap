@@ -13,7 +13,9 @@ algebra, before any rounding:
   matrix, singular or not, with multipliers of modulus at most one;
 - growth factors: the bound `2^(n−1)` for partial pivoting and the matrix that attains it, the
   bound `2` for diagonally dominant matrices, and growth `1` for positive definite ones;
-- Householder reflectors, with the QR and least-squares API supplied by Tau Ceti;
+- Householder reflectors and the QR factorization of a matrix of any shape, its uniqueness at full
+  column rank, and its link with the Cholesky factor of `Aᴴ A`;
+- linear least squares over the real or complex numbers, and its solution through QR;
 - sparse elimination: the graph of a matrix, elimination graphs and fill, the fill-path theorem,
   the filled graph as a chordal graph with the natural ordering as perfect elimination ordering,
   the elimination tree, row subtrees, and the reorderings that change neither.
@@ -25,7 +27,9 @@ section by section. Headlines that restate a source result cite a theorem, equat
 with its printed page; corollaries and adaptations carry a proof route.
 
 It rests on Mathlib's matrices, Schur complements, `LDLᴴ` decomposition, spectra and singular
-values, and on Tau Ceti's condition number, Cholesky factorization, QR and least-squares results.
+values, and on Tau Ceti's condition number and real Cholesky factorization.
+[GaussianLinearModels](../GaussianLinearModels/README.md) supplies least squares for real designs
+of any rank, of which Layer 6 is the complex matrix form;
 [PerfectAndChordalGraphs](../PerfectAndChordalGraphs/README.md) supplies chordal graphs and perfect
 elimination orderings, which Layer 7 meets as filled graphs; and
 [IterativeMethodsForLinearSystems](../IterativeMethodsForLinearSystems/README.md) fixes the same
@@ -35,8 +39,11 @@ enumerates the eigenvalues of an operator as Layer 1 does for matrices, and owns
 definite completions of chordal patterns that border Layer 7. The perturbation theory of linear
 systems and the effect of rounding on these algorithms are left to other roadmaps.
 
-`Suggested.lean` gives proposed signatures for named targets and checks declarations supplied by
-the pinned Mathlib and Tau Ceti. The README also specifies targets in prose.
+`Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
+a Lean name, each with every conclusion the README attaches to it, and the definitions those
+statements need. Headlines that the pinned Tau Ceti already proves are checked there by name. It is
+not an exhaustive acceptance test; the other headlines are targets of the same standing, stated in
+prose.
 
 Suggested home: `TauCeti/LinearAlgebra/Matrix/` for Layers 1–6 and
 `TauCeti/Combinatorics/SimpleGraph/` with `TauCeti/LinearAlgebra/Matrix/` for Layer 7.
@@ -47,7 +54,7 @@ Layer 1 fixes the conventions and proves the facts that make them usable; the ot
 roadmaps of the family copy them. Layer 2 is exact elimination without pivoting over any field.
 Layer 3 adds row interchanges over `ℝ` or `ℂ` and reduces partial pivoting to Layer 2 applied to
 `P A`. Layer 4 bounds the entries of the reduced matrices of Layers 2 and 3. Layer 5 is
-independent of Layers 2–4. Layer 6 records the pinned least-squares API. Layer 7 uses the
+independent of Layers 2–4; Layer 6 uses only Layer 5 and the conventions. Layer 7 uses the
 elimination of Layer 2 for its matrix statements (§7.2) and is otherwise pure graph theory.
 
 The dependencies inside the layers: §2.2 uses §2.1; §3.1 uses §2.2; §4.2 and §4.3 use §3.1; §4.4
@@ -412,19 +419,32 @@ is weak: equality is allowed.
 
 ### 5.2 QR factorization
 
-Use the QR API in `TauCeti/Analysis/Matrix/QR.lean`.
+`IsReducedQR A Q R` says that `Qᴴ Q = I`, `R` is upper triangular and `A = Q R`, for `Q` of size
+`m × n` and `R` of order `n`.
 
-- `Matrix.exists_unitary_mul_upperTrapezoidal` gives full QR, and `Matrix.exists_isReducedQR`
-  gives reduced QR for `n ≤ m`. `Matrix.IsReducedQR` records orthonormal columns, an upper
-  triangular factor and the equality `A = Q R` [TB, Theorem 7.1, p. 51; GVL, §5.2.1, p. 224;
-  SB, (4.7.7), p. 228].
-- `Matrix.existsUnique_isReducedQR` gives uniqueness with positive real diagonal at full
-  column rank. `Matrix.IsReducedQR.gram_and_range` gives `Rᴴ R = Aᴴ A` and, at full column
-  rank, nonsingularity of `R` and equality of the ranges of `Q` and `A`
-  [GVL, Theorems 5.2.1–5.2.2, pp. 229–230; TB, Theorem 7.2, p. 52; B, Theorem 2.2.2, p. 52].
-- `Matrix.IsReducedQR.transpose_eq_cholesky` identifies `Rᵀ` with the Cholesky factor of
-  `Aᵀ A` for real `A` when `Aᵀ A` is positive definite and `R` has positive diagonal
-  [GVL, Theorem 5.2.2, p. 230; B, (1.2.9), p. 10].
+- **Full QR** (`exists_unitary_mul_upperTrapezoidal`). Every `m × n` matrix, of any shape and
+  rank, is a unitary matrix times an upper trapezoidal one [TB, Theorem 7.1, p. 51, for `m ≥ n`;
+  GVL, §5.2.1, p. 224; SB, (4.7.7), p. 228]. Route: `min(m, n)` Householder steps (§5.1), each
+  zeroing a column below the diagonal; the statement for `m < n` is the same algorithm.
+- **Reduced QR** (`exists_isReducedQR`): for `n ≤ m`. Route: the first `n` columns of the full
+  factorization.
+- **Uniqueness** (`existsUnique_isReducedQR`). At rank `n` the reduced QR factorization with
+  positive real diagonal of `R` is unique [TB, Theorem 7.2, p. 52; GVL, Theorem 5.2.2, p. 230;
+  B, Theorem 2.2.2, p. 52]. Route: `Rᴴ R = Aᴴ A` is the Cholesky factorization of a positive
+  definite matrix, unique with positive diagonal, and `Q = A R⁻¹`.
+- **Gram matrix and range** (`IsReducedQR.gram_and_range`). Every reduced QR factorization has
+  `Rᴴ R = Aᴴ A`; at rank `n`, `R` is nonsingular and the columns of `Q` span the range of `A`
+  [GVL, Theorem 5.2.1, p. 229; B, Theorem 2.2.2, p. 52]. Route: `Qᴴ Q = I`; at rank `n`,
+  `det(Rᴴ R) = det(Aᴴ A) ≠ 0`, and `Q = A R⁻¹` gives the equality of ranges.
+- **The real case and Tau Ceti's Cholesky factor.** For real `A` of rank `n` the unique `R` of
+  positive diagonal is the transpose of the Tau Ceti Cholesky factor of `Aᵀ A`
+  [GVL, Theorem 5.2.2, p. 230; B, (1.2.9), p. 10]. Route: one step from
+  `IsReducedQR.gram_and_range` and the uniqueness of the Cholesky factor in Tau Ceti.
+
+*In Tau Ceti:* all of this section, in `TauCeti/Analysis/Matrix/QR.lean`: `Matrix.IsReducedQR`,
+`Matrix.exists_unitary_mul_upperTrapezoidal`, `Matrix.exists_isReducedQR`,
+`Matrix.existsUnique_isReducedQR`, `Matrix.IsReducedQR.gram_and_range` and, for the real case,
+`Matrix.IsReducedQR.transpose_eq_cholesky`.
 
 **Checks.**
 - `[[3], [4]] = [[3/5], [4/5]] · [[5]]`.
@@ -437,14 +457,32 @@ Use the QR API in `TauCeti/Analysis/Matrix/QR.lean`.
 
 ### 6.1 Least-squares solutions
 
-Use `LinearMap.IsLeastSquares` for the design `Matrix.toEuclideanLin A`. It expresses that `x`
-minimizes the Euclidean residual `‖b − A x‖₂` over real or complex scalars.
+`IsLeastSquaresSolution A b x` says that `x` minimizes `‖b − A x‖₂`. For `𝕜 = ℝ` it is the
+predicate of [GaussianLinearModels](../GaussianLinearModels/README.md) §1.1 for the design
+`Matrix.toEuclideanLin A` (`isLeastSquaresSolution_iff_isLeastSquares`, by definitional
+unfolding).
 
-- `Matrix.isLeastSquares_toEuclideanLin_tfae` gives the normal equations, orthogonality of the
-  residual to the range and the fitted value as the orthogonal projection
-  [B, Theorem 1.1.8, p. 7; SB, Theorem (4.8.1.3), p. 233; TB, Theorem 11.1, p. 80].
-- `Matrix.exists_isLeastSquares_toEuclideanLin` gives existence, a common fitted value and
-  uniqueness exactly at full column rank [SB, Theorem (4.8.1.3), p. 233; B, p. 7].
+- **Characterizations** (`isLeastSquaresSolution_tfae`). Over `ℝ` or `ℂ` the following are
+  equivalent: `x` is a least-squares solution; the normal equations `Aᴴ A x = Aᴴ b`; the residual
+  is orthogonal to the range of `A`; and `A x = P b` for the orthogonal projector `P` onto the
+  range [B, Theorem 1.1.8, p. 7; SB, Theorem (4.8.1.3), p. 233; TB, Theorem 11.1, p. 80]. Route:
+  Mathlib's characterization of nearest points of a closed subspace by orthogonality of the
+  residual, and `⟪A y, r⟫ = ⟪y, Aᴴ r⟫`.
+- **Existence and uniqueness** (`exists_isLeastSquaresSolution`). A solution exists, all solutions
+  have the same fitted value `A x`, and the solution is unique exactly when `A` has rank `n`
+  [SB, Theorem (4.8.1.3), p. 233, for existence and the fitted value; B, p. 7, after
+  Theorem 1.1.8, for the solution set `x + ker A`]. Route: `P b` lies in the range; two solutions
+  differ by an element of the kernel.
+
+For real scalars each of these targets is one step from GaussianLinearModels §1.1 applied to
+the design `Matrix.toEuclideanLin A`, through `isLeastSquaresSolution_iff_isLeastSquares`; they
+are owned here for complex scalars and stated over `RCLike` so that one statement serves both.
+
+*In Tau Ceti:* `IsLeastSquaresSolution A b x` is
+`LinearMap.IsLeastSquares (Matrix.toEuclideanLin A) b x` over any `RCLike` field
+(`TauCeti/Analysis/InnerProductSpace/LeastSquares/Basic.lean`). Both headlines are in
+`TauCeti/Analysis/InnerProductSpace/LeastSquares/Matrix.lean`:
+`Matrix.isLeastSquares_toEuclideanLin_tfae` and `Matrix.exists_isLeastSquares_toEuclideanLin`.
 
 **Checks.**
 - `A = [[1], [1]]`, `b = (1, 3)`: the solution is `x = 2`, residual `(−1, 1)`.
@@ -456,9 +494,14 @@ minimizes the Euclidean residual `‖b − A x‖₂` over real or complex scala
 
 ### 6.2 Solution by QR
 
-Use `Matrix.isLeastSquares_toEuclideanLin_iff_of_isReducedQR`. If `A = Q R` is a reduced QR
-factorization with `det R ≠ 0`, the least-squares solution is `x = R⁻¹ Qᴴ b`
-[B, Theorem 2.2.5, p. 56; TB, Algorithm 11.2, p. 83].
+- **The QR solution** (`isLeastSquaresSolution_iff_of_isReducedQR`). If `A = Q R` is a reduced
+  QR factorization with `det R ≠ 0`, the least-squares solution is `x = R⁻¹ Qᴴ b`
+  [B, Theorem 2.2.5, p. 56, real case; TB, Algorithm 11.2, p. 83]. Route: substitute `A = Q R`
+  in the normal equations; `Qᴴ Q = I` reduces them to `Rᴴ R x = Rᴴ Qᴴ b`, and `Rᴴ` is
+  invertible.
+
+*In Tau Ceti:* `Matrix.isLeastSquares_toEuclideanLin_iff_of_isReducedQR`
+(`TauCeti/Analysis/InnerProductSpace/LeastSquares/QR.lean`).
 
 **Checks.**
 - `A = [[3], [4]]`, `b = (1, 0)`: `Q = (3/5, 4/5)`, `R = 5`, `x = 3/25`.
@@ -578,15 +621,18 @@ graph that is larger than `j` [DRS, §4.1, p. 397]. A vertex without larger neig
 The roadmap is complete when Tau Ceti proves every statement of `Suggested.lean` and the prose
 targets of the layers above. It owns the family's matrix conventions of Layer 1, the LU
 factorization and exact Gaussian elimination with and without partial pivoting, growth factors,
-Householder reflectors, and the elimination theory of sparse symmetric patterns: elimination
-graphs, fill, the filled graph and the elimination tree.
+Householder reflectors and QR factorization, linear least squares over `ℝ` and `ℂ` in matrix
+form, and the elimination theory of sparse symmetric patterns: elimination graphs, fill, the
+filled graph and the elimination tree.
 
 Inputs, not restated:
 - Mathlib: matrices, determinants, Schur complements, the `LDLᴴ` decomposition, the scoped matrix
   norms, the spectral radius and Gelfand's bound, singular values, Hermitian eigenvalues, the
   strict-dominance invertibility theorems, orthogonal projections and adjoints, simple graphs.
-- Tau Ceti: the condition number, Cholesky factorization, the operator norm as the largest
-  singular value, and the QR and least-squares API of §§5.2, 6.1 and 6.2.
+- Tau Ceti: the condition number, the real Cholesky factorization and its uniqueness, and the
+  identification of the operator norm with the largest singular value.
+- GaussianLinearModels §1.1: least squares for real designs of any rank, of which Layer 6 is the
+  complex matrix form; its least-squares predicate is Tau Ceti's `LinearMap.IsLeastSquares`.
 - PerfectAndChordalGraphs §§1.1, 1.4: chordal graphs and perfect elimination orderings, copied
   verbatim, and the theorem of Fulkerson and Gross.
 - IterativeMethodsForLinearSystems (Conventions): the complex spectral radius of a real matrix,
@@ -599,7 +645,9 @@ Left to other roadmaps:
   and the inclusion of eigenvalues (ConditioningAndPerturbation, Layers 1–3);
 - the Moore–Penrose inverse and minimum norm solutions (Tau Ceti and GaussianLinearModels §1.1);
 - least squares for bounded operators between Hilbert spaces and the generalized inverse as a
-  partial map (RegularizationOfLinearIllPosedProblems §2.1);
+  partial map (RegularizationOfLinearIllPosedProblems §2.1, whose normal-equation
+  characterization has the first equivalence of 6.1 as its matrix case); this roadmap owns the
+  matrix form with the projector, rank and QR statements;
 - positive definite completions of chordal patterns
   ([EigenvalueAndSingularValueInequalities](../EigenvalueAndSingularValueInequalities/README.md)
   Layer 7);
@@ -632,10 +680,12 @@ Left to other roadmaps:
 - `TauCeti.PosDefMatrix`, `TauCeti.cholesky`, `TauCeti.cholesky_mul_transpose` and
   `TauCeti.eq_cholesky_of_mul_transpose_self_eq` (uniqueness with positive diagonal).
 - `LinearMap.norm_toContinuousLinearMap_eq_singularValues_zero`.
-- The QR API of §5.2 (`TauCeti/Analysis/Matrix/QR.lean`).
-- The matrix least-squares API of §§6.1 and 6.2
-  (`TauCeti/Analysis/InnerProductSpace/LeastSquares/Matrix.lean` and
-  `TauCeti/Analysis/InnerProductSpace/LeastSquares/QR.lean`).
+
+### From [GaussianLinearModels](../GaussianLinearModels/README.md)
+
+- §1.1: the least-squares predicate for a real design, `LinearMap.IsLeastSquares` in Tau Ceti,
+  with the normal equations, the projection characterization, existence, uniqueness for injective
+  designs and the common fitted value, for every rank.
 
 ### From [PerfectAndChordalGraphs](../PerfectAndChordalGraphs/README.md)
 

@@ -37,8 +37,11 @@ The proved Checks are `l2OpNorm_eq_singularValues_zero`, `spectralRadius_map_le_
 `IsEigenvalueEnumeration.prod_eq_det_and_sum_eq_trace`, `isEigenvalueEnumeration_eigenvalues₀`,
 and `le_filledGraph`.
 
-The README also states the transport of the factorization to the conjugate transpose (§2.1)
-and the matrix reordering theorem with equality of fill counts (§7.3) in prose.
+The headlines of §§5.2, 6.1 and 6.2 are proved in the pinned Tau Ceti and are checked by name.
+
+Bold headlines of the README not stated here: the transport of the factorization of a matrix to
+its conjugate transpose (§2.1), and the matrix form of the reordering theorem and the equality of
+fill counts (§7.3), each one step from a stated target.
 -/
 
 @[expose] public section

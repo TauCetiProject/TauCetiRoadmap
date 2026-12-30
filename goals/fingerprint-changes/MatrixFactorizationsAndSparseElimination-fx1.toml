@@ -3,5 +3,5 @@ roadmap = "MatrixFactorizationsAndSparseElimination"
 kind = "editorial"
 fp_rule = 1
 sections = 27
-digest = "f6db7ca0c7f5c67b67b0a42e650b43964f4dc2f424c386aceedfd3754d0463c3"
-note = "Use the existing pinned QR and matrix least-squares API."
+digest = "ceb1a5c5cdb17d8fcb40dc77e67b8709414926a0fbae26318a935de2d177595e"
+note = "Name the declarations of the pinned Tau Ceti that prove 5.2, 6.1 and 6.2. The statements are unchanged."
