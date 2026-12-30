@@ -315,6 +315,7 @@ body:
         - DiamondSixOperations
         - DiamondsAndVStacks
         - DiamondsAndVStacksPartII
+        - DiffeomorphismGroupsOfThreeManifolds
         - DifferentialEntropyAndEntropyPower
         - DifferentialGeometry
         - DifferentialPosets
@@ -390,6 +391,7 @@ body:
         - EquivalenceOfGaussianMeasuresAndInfillAsymptotics
         - EquivariantGlNLinkHomology
         - EquivariantIntersectionTheory
+        - EquivariantKhovanovHomology
         - EquivariantLayersAndConvolutionalNetworks
         - ErdosProgressionPowers
         - EtaleCohomologyFoundations
@@ -527,6 +529,7 @@ body:
         - GeometricSatakeAndFusion
         - GeometricSatakeAndFusionPartII
         - GeometricTopology
+        - GeometricTopologyPartII
         - GeometricWaveEquations
         - GeometryOfNumbersAndQuadraticArithmetic
         - GeometryOfNumbersAndQuadraticArithmeticPartII
