@@ -838,7 +838,7 @@ def load_generator(script: pathlib.Path = SCRIPT) -> types.ModuleType:
     return module
 
 
-FP_CLAUSE = re.compile(rb"fp: [0-9a-f]{12}; ")
+FP_CLAUSE = re.compile(rb"ctx: [0-9a-f/]{25}; fp: [0-9a-f]{12}; ")
 NET_REPORT = re.compile(r"Fam/(\w+)/README\.md:(\d+): names FamRoute (?:Layer ([^\s,]+)|§([^.\s,]+)[^\s,]*),")
 
 
@@ -1434,7 +1434,7 @@ Delta §1.1; 1.5; Layer 2.
         assert (self.root / "umbrellas" / "GRH-targets.md").read_bytes() == first
         items = self.items()
         assert items["Alpha.2.1"]["mark"] == "x" and items["Alpha.2.2"]["mark"] == "~", items["Alpha.2.1"]
-        assert re.fullmatch(r"serves: FamOne; partial: #12, #34; fp: [0-9a-f]{12}; needs: none",
+        assert re.fullmatch(r"serves: FamOne; partial: #12, #34; ctx: [0-9a-f/]{25}; fp: [0-9a-f]{12}; needs: none",
                             items["Alpha.2.3"]["clauses"]), items["Alpha.2.3"]
         code, output = self.run_script()
         assert code == 0, output

@@ -1679,8 +1679,7 @@ reviewers, can act on it without guessing.
 ### Changing a section
 
 - **Say what kind of change it is.** Each section has a fingerprint, a hash of the text that defines
-  what it requires: its own text, the roadmap's opening material and conventions, its layer's
-  introduction and Dependencies, and the `Suggested.lean` signatures it names. A pull request that
+  what it requires: its own text and the `Suggested.lean` signatures it names. A pull request that
   changes the fingerprint of an existing section records which of two kinds the change is, in a
   file of its own under
   [`goals/fingerprint-changes/`](goals/README.md#changes-to-what-a-section-requires):
@@ -1695,9 +1694,14 @@ reviewers, can act on it without guessing.
   list under §1.1 (`1.1.1`) or a paragraph labelled `2.2.3.`, has a fingerprint of its own, and its
   text is also its section's: an edit to it changes both, and each needs an entry.
 
+  The roadmap's opening material and conventions, and a layer's introduction and Dependencies, are in
+  no fingerprint: editing them needs no entry and leaves completed sections complete, to be looked at
+  again after everything else that waits for an audit. An edit there that asks more of a section
+  belongs in that section's text as well.
+
   Run `python3 .github/scripts/check_fingerprint_changes.py --base main`: it lists the sections
   whose fingerprint the change alters, prints the entries to add, one per section or one for a
-  whole roadmap, as for an edit of its conventions, and suggests a file name. Save them as
+  whole roadmap, and suggests a file name. Save them as
   `goals/fingerprint-changes/NAME.toml`, with a short name no other file has, and replace each
   entry's `kind = "editorial or strengthened"` with your choice: the check refuses that placeholder.
   The goals workflow fails while a changed section is unclassified. A new section needs no entry, and

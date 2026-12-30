@@ -136,14 +136,15 @@ switch to format 2, which saves no completion in a list;
 must hold first.
 
 Each item of an items file carries `fp:`, its section's fingerprint under
-`fingerprint-rule: 1`: a SHA-256 of the section's own text, its roadmap's
-opening material, its layer's introduction and Dependencies subsection, and the
+`fingerprint-rule: 2`: a SHA-256 of the section's own text and the
 signatures of the `Suggested.lean` declarations the section names in code font
 (with the `variable`, `open` and other context commands in scope before them,
 and the fields and constructors of a structure, class or inductive type; not
 proofs).
+Beside it `ctx:` is a digest of the text the section inherits: its roadmap's
+opening material, and its layer's introduction and Dependencies subsection.
 Editing one section changes its fingerprint only; editing a roadmap's
-conventions changes all of that roadmap's.
+conventions changes the `ctx:` of all of its sections and no fingerprint.
 
 - `python3 .github/scripts/gen_goals.py` exits non-zero if a goal does not
   resolve, a cycle among a goal's items is not set aside, an exception is not
@@ -158,16 +159,16 @@ conventions changes all of that roadmap's.
   stated graph of every roadmap as JSON (units, edges with their places,
   holds, edges set aside, the cycles left, unresolved references);
   `--changed BASE` lists, for the roadmaps whose files differ from the commit
-  `BASE`, the section ids whose fingerprint changed and which part did, the ids
-  removed, and the ids reassigned to a section of another title (fewer than half
+  `BASE`, the section ids whose fingerprint changed and which part did, the
+  shared text that changed, the ids removed, and the ids reassigned to a section of another title (fewer than half
   the shorter title's words kept in order in the other). It reads `BASE` from the local repository
   and always exits zero: it is for a reviewer to read.
   `--items FILE` prints the items file of a goal file kept anywhere, such as
   the example in `goals/README.md`, and writes nothing.
   `--material KEY [--at REV | --worktree]` prints, as JSON
   (`tauceti-section-material/v1`, described in `goals/README.md`), what the item
-  `KEY` asks for: its text, the inherited text and `Suggested.lean` signatures
-  its fingerprint hashes, the SHA-256 of each piece hashed, its stated needs and
+  `KEY` asks for: its text and the `Suggested.lean` signatures its fingerprint
+  hashes, the SHA-256 of each piece hashed, the text it inherits, its stated needs and
   holds, as the commit `HEAD` of the local repository has them, or with `--at`
   the commit `REV`, and names that commit. `--worktree` reads the working tree
   instead and names `HEAD` only when none of the roadmap files it reads differs
@@ -297,7 +298,9 @@ fingerprint differs is classified by an entry of any of those files: a
 `[[section]]` entry with its
 `key`, `from_fp` and `to_fp`, or by a `[[roadmap]]` entry whose `digest`
 (`bulk_digest`) is of exactly the roadmap's sections that no `[[section]]`
-entry classifies. A new unit needs no entry, and a removed one is
+entry classifies. An edit of the text sections share changes no fingerprint.
+In a file the change adds, an entry of an earlier fingerprint rule is named
+as `IGNORED:` and classifies nothing. A new unit needs no entry, and a removed one is
 `check_sections.py`'s to report. For each unclassified section it prints
 `UNCLASSIFIED: path:line: key: fp FROM → TO (parts changed)`, ten per
 roadmap and a count of the rest, then the entries that would classify them
@@ -318,6 +321,22 @@ roadmap and writes its output to the job summary;
 `test_check_fingerprint_changes.py` runs in the `check` job. It fingerprints
 only the roadmaps whose files differ: about seventeen seconds for a change
 that alters thirteen thousand units of 232 roadmaps (`--base 51d880d50`).
+
+## `convert_fingerprints.py`
+
+Carries credits, target markers and assessments made under fingerprint rule 1
+over to rule 2, as `[[conversion]]` entries of a new file of
+`goals/fingerprint-changes/`:
+
+    python3 .github/scripts/convert_fingerprints.py --write NAME < RECORDS
+
+`RECORDS` has a line `KEY FP ROADMAP_COMMIT` for each record, the form in which
+the worker's log and `tauceti audits queue` name those not yet converted. It
+reads each section at the commit its record was made against, so it needs a
+full clone, and it never guesses: a line it cannot convert is printed with the
+reason, and the exit status is 1. `--check` recomputes the entries on file.
+`check_fingerprint_changes.py` checks only their form, and
+`test_check_fingerprint_changes.py` tests both.
 
 ## `gen_umbrella.py`
 
@@ -441,8 +460,8 @@ Both files are generated from the roadmaps' READMEs:
   `<Roadmap>.<id>` or `<Roadmap>.Layer<k>` (an id may go on with `:word` parts,
   `AI.0:integral.1`, whose colon the slug writes `-`), its `needs:`, and the roadmaps of
   the goal that need it directly (`serves:`), and its section fingerprint
-  (`fp:`, under the rule the file's `fingerprint-rule` line names, the same as
-  in a goal's items file). `needs:` lists every stated
+  and context digest (`fp:`, under the rule the file's `fingerprint-rule` line
+  names, and `ctx:`, the same as in a goal's items file). `needs:` lists every stated
   dependency that survives cycle breaking. The slug comes from the item's own
   README alone: the id its heading starts with (other ids of the heading, such
   as `(A1.1)`, are aliases that citations resolve through, shown in brackets in
