@@ -87,6 +87,14 @@ digest = "870fedafd7741f828b7f6250f417677126370533a8cc046fe6501396c29e6dc9"
 note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
 
 [[roadmap]]
+roadmap = "GuilleminKazhdan"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "65d856354b39bc42e329aacc55bf8c4e48a87e8181f1eab0192ea7cae2f659df"
+note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
 roadmap = "IlluminationAndCoveringByHomothets"
 kind = "editorial"
 fp_rule = 1
@@ -109,6 +117,14 @@ fp_rule = 1
 sections = 11
 digest = "1f382cdf34438ae581e99697951632f13eb92ef878dd59243abc7bba210f690e"
 note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
+
+[[roadmap]]
+roadmap = "MatrixFunctionsAndMatrixEquations"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "3fad636753e4a59283fded3e598a39347566edc21904c61a1ef0ebcb1003a7de"
+note = "The file that holds this section's results in Tau Ceti is named by its path at the new pin. No target changes."
 
 [[roadmap]]
 roadmap = "MeanWidthAndCauchyFormulas"

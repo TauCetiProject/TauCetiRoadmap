@@ -497,8 +497,8 @@ Sources: [SS, Thm. V.1.3, p. 222; Cor. V.1.4, p. 223]; [H96, (15.1), p. 310; (15
   endomorphism of a finite-dimensional space is bijective exactly when 0 is not in its
   spectrum.
 
-*In Tau Ceti:* all of this section, in `TauCeti/LinearAlgebra/Matrix/SylvesterMap.lean`: the map
-`Matrix.sylvesterMap` with `Matrix.sylvesterMap_apply`, over any commutative ring; its spectrum
+*In Tau Ceti:* all of this section, in `TauCeti/LinearAlgebra/Matrix/SylvesterMap/Basic.lean`: the
+map `Matrix.sylvesterMap` with `Matrix.sylvesterMap_apply`, over any commutative ring; its spectrum
 `Matrix.spectrum_sylvesterMap` and unique solvability `Matrix.bijective_sylvesterMap_iff`, over any
 algebraically closed field.
 
