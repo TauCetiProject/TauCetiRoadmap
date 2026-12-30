@@ -659,7 +659,7 @@ the square of `E → C` over `F → D` is cartesian and the action map
 presentation (Behrend–Fantechi, `E`-cones, p. 9, quotient, p. 12, and Prop. 1.7, p. 13, where the
 map is called surjective). Surjectivity on points is not enough: over a field `k`, with
 `E = F = 0`, the closed immersion of cones `Spec k[t] → Spec k[t, u]/(u², tu)` is a homeomorphism
-and its square is cartesian, but it is not an isomorphism. Tau Ceti states the criterion with the
+and its square is cartesian, but it is not an isomorphism. Equivalently, the criterion can use the
 square of `E × C → C × C` over `F × D → D × D`, whose restriction to the vertex in the first factor
 `C` is the square above; for cones the two conditions agree when the action map is an epimorphism.
 
