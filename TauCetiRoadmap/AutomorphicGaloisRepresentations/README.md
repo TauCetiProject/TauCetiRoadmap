@@ -87,8 +87,11 @@ independent of its coefficient-prime theorem. Layer 5 identifies ordinary
 lattices, crystalline/Wach factors and CM lines. Layer 6 constructs integral
 Hecke families and their deformation maps from the whole geometric determinant.
 Layer 7 assembles strict fixed-form systems and their large-image and
-ordinary-density consequences. The internal prerequisites of each subsection
-point backward in this build. Suggested.lean states the ordinary-prime density
+ordinary-density consequences. Follow the subsection prerequisites for the build order.
+The surface construction and weight–monodromy in §0.7 have geometric inputs.
+Section 4.2 applies the tensor comparison of §0.7 to the Hilbert representation
+constructed in §3.10.
+Suggested.lean states the ordinary-prime density
 theorem of §7.7 on the pinned newform, coefficient-field and prime-density carriers.
 The analytic-form targets of §§0.2e–0.3 require the weight modules of §§0.2a–0.2b as
 modules over `Δ_P` and the Banach form spaces of §0.2c with their controlling operator,
@@ -1027,7 +1030,7 @@ Skinner §2.4.2 pp. 253–255, footnote 9.)
 
 *Needs:* PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1–R07.P7.2;
-AutomorphicGaloisRepresentationsPartII AG2.P, finite-coefficient period API;
+AutomorphicGaloisRepresentationsPartII §AG2.P.2 (finite-coefficient period API);
 RigidAnalyticGeometry Layers 1 and 6.
 
 ### 0.5 Wach modules of crystalline lattices
@@ -1167,12 +1170,11 @@ intersection-cohomology case as cited in §4.2.)
 - A split multiplicative elliptic factor has `N≠0`. Its tensor contribution
   retains monodromy; the Frobenius polynomial alone does not specify it.
 
-*Needs:* ShimuraVarieties Layers 1–4 and §§8.18–8.23; PELModuli M0–M4;
+*Needs:* §3.10 (the tensor identification); ShimuraVarieties Layers 1–4 and §§8.18–8.23; PELModuli M0–M4;
 HilbertModularVarietiesAndShimuraCurves §R18.1.7, auxiliary PEL comparison;
 EtaleCohomologyFoundations §§F.4.0–F.4.6, F.5, F.6, F.7, F.8; LefschetzPencilsAndVanishingCycles
 LPV.0–LPV.2; DeligneWeightsAndPurity §§4.3, 7.15;
-ArithmeticGaloisRepresentations §2.6. The tensor identification additionally
-uses §3.10; none of the construction or surface weight theorems uses §4.2.
+ArithmeticGaloisRepresentations §2.6.
 
 ### Examples
 
@@ -1400,7 +1402,7 @@ of R07.3.9 as well as the niveau-`f` case.)
 *Needs:* LocalGaloisDeformationRings §1.6;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.9,
 R07.3.12–R07.3.17; ArithmeticGaloisRepresentations §2.3;
-AutomorphicGaloisRepresentationsPartII AG2.P, finite-coefficient periods.
+AutomorphicGaloisRepresentationsPartII §AG2.P.2 (finite-coefficient crystalline periods).
 
 ### 1.6 Integral newform structures
 
@@ -1467,7 +1469,9 @@ Hecke quotient does not assert that the full old Hecke algebra is reduced.
 
 ### Dependencies
 
-Mathlib and Tau Ceti; TauCetiRoadmap.ModularForms; ModularCurvesPartII Layers 13–17; ArithmeticGaloisRepresentations Layers 1 and 6; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3; generic geometric comparison and resolution.
+Mathlib and Tau Ceti; TauCetiRoadmap.ModularForms; ModularCurvesPartII Layers 13–17; ArithmeticGaloisRepresentations Layers 1 and 6; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3;
+LocalGaloisDeformationRings §1.6 and AutomorphicGaloisRepresentationsPartII §AG2.P.2 for the
+coefficient comparison in §1.5a; generic geometric comparison and resolution.
 
 ## Layer 2: Weight-one representations
 
@@ -1908,7 +1912,7 @@ avatars.
 
 For the unrestricted `ρ_{π,λ}`, prove determinant `χ_{π,λ}ε_ℓ⁻¹`, determinant `−1` at complex conjugation at each real place, and absolute irreducibility. Use the exact determinant comparison to remove quadratic ambiguity. If a global decomposition existed, Hodge–Tate characters would be algebraic Hecke characters and the source's `L`-function pole argument would contradict cuspidality. Prove uniqueness from good Frobenius polynomials and identify totally real solvable cuspidal base change with restriction. Absolute irreducibility of the global representation does not rule out a reducible ordinary local restriction, nor does it imply residual irreducibility.
 
-*Needs:* [3.10 The unrestricted Hilbert constructor](#310-the-unrestricted-hilbert-constructor); [3.3a Exact determinant and principal series](#33a-exact-determinant-and-principal-series); [3.11 The representation dictionary as a theorem](#311-the-representation-dictionary-as-a-theorem); [3.12 Hilbert Hodge–Tate property](#312-hilbert-hodgetate-property); `ArithmeticGaloisRepresentations:§§1.1–1.10`; `ArithmeticGaloisRepresentations:Layer 5`; `GL2AutomorphicRepresentationsAndTransfer:R17.4`; `AutomorphicLFunctionsAndLocalFactors:AL.3`; `AutomorphicGaloisRepresentationsPartII:AG2.0, The l-adic character r_{l,ι}(χ)`; [3.13 Geometric characters and algebraic Hecke characters](#313-geometric-characters-and-algebraic-hecke-characters).
+*Needs:* [3.10 The unrestricted Hilbert constructor](#310-the-unrestricted-hilbert-constructor); [3.3a Exact determinant and principal series](#33a-exact-determinant-and-principal-series); [3.11 The representation dictionary as a theorem](#311-the-representation-dictionary-as-a-theorem); [3.12 Hilbert Hodge–Tate property](#312-hilbert-hodgetate-property); `ArithmeticGaloisRepresentations:§§1.1–1.10`; `ArithmeticGaloisRepresentations:Layer 5`; `GL2AutomorphicRepresentationsAndTransfer:R17.4`; AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1 and AL.3.6.3; `AutomorphicGaloisRepresentationsPartII:AG2.0, The l-adic character r_{l,ι}(χ)`; [3.13 Geometric characters and algebraic Hecke characters](#313-geometric-characters-and-algebraic-hecke-characters).
 
 For a hypothetical decomposition write `ψ_i=θ_i|·|^a_i` with `θ_i` finite
 order, and relabel so `a₁≥a₂`. Choose a finite set `S` containing the bad places
@@ -2013,7 +2017,7 @@ See [Takeshi Saito](https://arxiv.org/pdf/math/0612077v2) — Theorem 2, p. 13 o
 
 For every regular cohomological cuspidal `π`, its unitary twist `π⊗|det|^{w/2}` is tempered at every finite place. At an unramified place all roots of `P_v` have complex absolute value `q_v^{(w+1)/2}`, and `|t_v|≤2q_v^{(w+1)/2}` at every embedding. Exclude complementary-series parameters using the integrality of geometric weights and the local classification. In the remaining parallel-weight-two case use the degree-two cohomology of the quaternionic Shimura surface and weight-monodromy for surfaces; other geometric cases use the curve/unitary realisations. No residual irreducibility or finite discrete-series place is part of the theorem.
 
-*Needs:* [3.10 The unrestricted Hilbert constructor](#310-the-unrestricted-hilbert-constructor); [3.11 The representation dictionary as a theorem](#311-the-representation-dictionary-as-a-theorem); [3.1 The quaternionic multiplicity space](#31-the-quaternionic-multiplicity-space); `DeligneWeightsAndPurity:§§4.3, 7.15`; [0.7 Quaternionic surfaces and weight-monodromy](#07-quaternionic-surfaces-and-weight-monodromy); `HilbertModularVarietiesAndShimuraCurves:R18.4`; `GL2AutomorphicRepresentationsAndTransfer:R17.4`; `GL2AutomorphicRepresentationsAndTransfer:R16.2`; [0.6 The unitary and `GL₃` geometric realizations](#06-the-unitary-and-gl₃-geometric-realizations); `GL2AutomorphicRepresentationsAndTransfer:R17.5`; `ArithmeticGaloisRepresentations:§§2.1–2.6`.
+*Needs:* §§0.7 and 3.10 (quaternionic surfaces, the tensor comparison, and the unrestricted Hilbert attachment); [3.11 The representation dictionary as a theorem](#311-the-representation-dictionary-as-a-theorem); [3.1 The quaternionic multiplicity space](#31-the-quaternionic-multiplicity-space); `DeligneWeightsAndPurity:§§4.3, 7.15`; `HilbertModularVarietiesAndShimuraCurves:R18.4`; `GL2AutomorphicRepresentationsAndTransfer:R17.4`; `GL2AutomorphicRepresentationsAndTransfer:R16.2`; [0.6 The unitary and `GL₃` geometric realizations](#06-the-unitary-and-gl₃-geometric-realizations); `GL2AutomorphicRepresentationsAndTransfer:R17.5`; `ArithmeticGaloisRepresentations:§§2.1–2.6`.
 
 See [Don Blasius](https://arxiv.org/pdf/math/0511007v1) — Theorem 1, p. 1 (arXiv v1); [Don Blasius](https://arxiv.org/pdf/math/0511007v1) — §2.2, p. 15; [Don Blasius](https://arxiv.org/pdf/math/0511007v1) — §4.2, p. 21; [Christopher Skinner](https://content.ems.press/assets/public/full-texts/serials/dm/14/8965206/online/10.4171-dm-272.pdf) — §2.4.1, Remark, p. 252; [Don Blasius](https://arxiv.org/pdf/math/0511007v1) — Proposition 2, p. 11, and Proposition 5, pp. 16–17.
 
@@ -3784,7 +3788,7 @@ coefficients are multiplicative, and at `p | N_f` satisfy
 
 ### From AutomorphicLFunctionsAndLocalFactors
 
-**AL.3.** Holomorphy of the standard `L`-function of a cuspidal `GL₂` representation under the stated twist, and nonvanishing of the finite-order Hecke-character `L`-value at the noncancellation point in Skinner p. 256. For cuspidal `π` on `GL₂(A_F)` and an algebraic Hecke character `ψ, L(π ⊗ ψ, s)` is entire. Here `L` denotes the finite Euler-product `L`-function, meromorphically continued, without archimedean factors. For finite-order `θ, L(θ,s)` is finite and nonzero at real `s>1` and at `s=1` when `θ` is nontrivial; `θ=1` has a simple pole at 1. Separately, for an integral norm twist `ψ=θ|·|^a`, prove the meromorphic identity `L(ψ,s)=L(θ,s+a)`. Nonvanishing applies only when the translated argument lies in the stated range. In Skinner p. 256 order `a₁≥a₂` before evaluating at `1+a₁−a₂`; the trivial ratio at equal exponents contributes a pole.
+**§§AL.3.6.1 and AL.3.6.3.** Holomorphy of the standard `L`-function of a cuspidal `GL₂` representation under the stated twist, and nonvanishing of the finite-order Hecke-character `L`-value at the noncancellation point in Skinner p. 256. For cuspidal `π` on `GL₂(A_F)` and an algebraic Hecke character `ψ, L(π ⊗ ψ, s)` is entire. Here `L` denotes the finite Euler-product `L`-function, meromorphically continued, without archimedean factors. For finite-order `θ, L(θ,s)` is finite and nonzero at real `s>1` and at `s=1` when `θ` is nontrivial; `θ=1` has a simple pole at 1. Separately, for an integral norm twist `ψ=θ|·|^a`, prove the meromorphic identity `L(ψ,s)=L(θ,s+a)`. Nonvanishing applies only when the translated argument lies in the stated range. In Skinner p. 256 order `a₁≥a₂` before evaluating at `1+a₁−a₂`; the trivial ratio at equal exponents contributes a pole.
 
 ### From FiniteFlatGroupsAndIntegralPadicHodgeTheory
 

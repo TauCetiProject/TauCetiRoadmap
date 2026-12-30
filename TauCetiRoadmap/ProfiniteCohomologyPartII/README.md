@@ -521,7 +521,8 @@ e_{i,i+1} · e_kl = e_kl          otherwise,
 where `e_il` and `e_kj` are read as zero when their distance is at least four, and that for the
 parameter `t` the added term is multiplied by `t`. (HW, (4.2), p. 12.) Route: the forward and reverse
 chaining commutator formulas of Tau Ceti; extend linearly and compose to get the action of every
-`a ∈ A`. The action on `B` is not trivial although `B` is abelian.
+`a ∈ A`. For `n ≥ 3` the action on `B` is not trivial although `B` is abelian (`e₂₃·e₀₂ = e₀₂ − e₀₃`);
+for `n = 2` it is trivial, since both adjacent generators fall in the third case on `e₀₂`.
 *Needs:* 2.1; Tau Ceti `TauCeti.commutatorElement_transvectionUnit`,
 `TauCeti.commutatorElement_transvectionUnit_reverse`.
 
@@ -531,6 +532,7 @@ chaining commutator formulas of Tau Ceti; extend linearly and compose to get the
   generators on all seven basis vectors of `B`, by direct matrix multiplication.
 - `e₁₂·e₂₄ = e₂₄ + e₁₄` and `e₂₃·e₀₂ = e₀₂ − e₀₃`, with the minus sign.
 - `e₀₁·e₁₄ = e₁₄` in `B`, since the added term `e₀₄` has distance four.
+- For `n = 2`, `e₀₁·e₀₂ = e₀₂` and `e₁₂·e₀₂ = e₀₂`: the action on `B = 𝔽_p` is trivial.
 
 ### 2.3 The boundary submodule
 

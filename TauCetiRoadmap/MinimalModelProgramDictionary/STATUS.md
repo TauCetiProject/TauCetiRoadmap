@@ -1,0 +1,29 @@
+<!--tauceti-status:v1 {"roadmap":"MinimalModelProgramDictionary","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359","ts":"2026-12-29T08:33:28Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"ℝ-divisors and ℚ-factoriality, canonical sheaf and divisors, discrepancies, singularity classes, Du Val points and ordinary double points","state":"untouched"},{"id":"Layer 1","remaining":"exceptional loci and small morphisms, birational contractions, relative cones, extremal faces, divisorial section rings","state":"untouched"},{"id":"Layer 2","remaining":"flips, divisorial and flopping contractions, flops and the Atiyah flop, Mori fibre spaces","state":"untouched"},{"id":"Layer 3","remaining":"log minimal models, dlt modifications, terminalizations, canonical and log canonical models","state":"untouched"},{"id":"Layer 4","remaining":"runs of the program with and without scaling, and the Bl_p ℙ² run","state":"untouched"},{"id":"Layer 5","remaining":"Cox sheaves with choice data, Mori dream spaces, Mori fans","state":"untouched"},{"id":"Layer 6","remaining":"compound Du Val points, the resolved conifold, simple contractions, contraction algebras","state":"untouched"},{"id":"Layer 7","remaining":"Fano varieties and index, del Pezzo and prime Fano threefolds, slope and Gieseker stability, Mukai bundles","state":"untouched"},{"id":"Layer 8","remaining":"ℚ-Gorenstein families (8.1), cyclic quotients as μ_n-invariant rings, T-singularities, 8.2 (ii) and the Checks; only class T arithmetic exists","state":"partial"},{"id":"Layer 9","remaining":"nodes, demi-normal schemes and slc pairs, stable pairs, stable families, the moduli pseudo-functor","state":"untouched"}],"readme_sha":"84662ab730c91de0b4f49e677bda2950b4a2688dccca0ce9a2dd8e89efe82ed5","roadmap":"MinimalModelProgramDictionary","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359"}-->
+# Status: MinimalModelProgramDictionary
+
+This file documents the status of the MinimalModelProgramDictionary roadmap up until `400c973` (2026-12-29T08:33:28Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Work on this roadmap has barely begun. The only part that exists is the integer arithmetic of class T singularities from 8.2. None of the roadmap's geometric notions has been defined: divisors and pairs, contractions, flips and flops, models, runs of the program, Cox sheaves, contraction algebras, Fano threefolds, ℚ-Gorenstein families and slc pairs.
+
+### Named results
+
+- **The class T criterion** — a cyclic quotient type has a class T presentation exactly when its order divides the square of the sum of its weights ([`dvd_sq_iff_exists_classT`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Surfaces/CyclicQuotient/ClassT.html#TauCeti.CyclicQuotient.dvd_sq_iff_exists_classT)).
+- **Class T weights are coprime to the order** — dna − 1 is prime to dn² even when a is not assumed prime to n. This is milestone 8.2 (i) ([`coprime_classT_weight`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Surfaces/CyclicQuotient/ClassT.html#TauCeti.CyclicQuotient.coprime_classT_weight)). In the converse direction, any weight that passes the divisibility test is prime to the order ([`coprime_of_dvd_succ_sq`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Surfaces/CyclicQuotient/ClassT.html#TauCeti.CyclicQuotient.coprime_of_dvd_succ_sq)).
+
+### Roadmap coverage
+
+Layer 8 is partial, and only its arithmetic exists: 8.2 (i) is proved, together with the class T divisibility criterion. Layer 8 still lacks the cyclic quotient 1/n(1, a) as Spec k[u, v]^(μ_n), quotient surface singularities, T-singularities, 8.2 (ii) (that 1/d(1, −1) is the A_(d−1) point), all of 8.1 (reflexive relative powers, Kollár's condition, ℚ-Gorenstein families) and every Check. Layers 0–7 and 9 are untouched. The tree index has no discrepancies or pairs, no ℚ-factoriality, no small morphisms, flips, flops or Mori fibre spaces, no log minimal or canonical models, no Cox sheaves, Mori dream spaces, contraction algebras or conifold, no Fano threefolds, Mukai bundles or Gieseker stability, and no demi-normal schemes, slc pairs or stable families. The roadmap's suppliers are in the library: contractions, blow-ups, Weil and Cartier divisors and intersection numbers.
+
+## The frontier
+
+- **Layer 0 foundations** — ℝ-divisors with pullback and pushforward, ℚ-factoriality, the canonical sheaf and canonical divisors (0.1–0.2). Everything else in the chain of Layers 0–4 rests on these. The canonical sheaf needs SchemeAndStackFoundations' dualizing complexes, and the tree index shows no declarations for those.
+- **Discrepancies and the singularity classes** — log pullback, discrepancy, and the terminal, canonical, klt, plt, dlt and lc conditions (0.3–0.4). These depend on 0.1–0.2.
+- **Cyclic quotient singularities as schemes** — define 1/n(1, a) as the invariant ring of μ_n acting on k[u, v], so that the class T arithmetic is about actual singularities, and prove 8.2 (ii), the A_(d−1) identification. The library's [`RotationType`](https://taucetiproject.org/docs/TauCeti/NumberTheory/HilbertModular/RotationType.html#TauCeti.RotationType) already records the combinatorial type of a cyclic quotient singularity, which could be compared with this.
+- **ℚ-Gorenstein families (8.1)** — reflexive relative powers of the relative canonical sheaf and Kollár's condition. These are needed to define T-singularities and for the 1/4(1, 1) Check. They depend on 0.2.
+- **The Atiyah flop (2.4)** — one of the roadmap's headline statements, sketched in `Suggested.lean`. It needs small morphisms (1.1) and flops (2.3–2.4), and those need Layer 0 first.

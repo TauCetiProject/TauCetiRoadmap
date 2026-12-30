@@ -1,0 +1,12 @@
+# Progress log: ReverseMathematics
+
+An append-only record of what landed on the ReverseMathematics roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"f03ecf752da05dc45461d16bedf28476c0573552","prs":[63361],"roadmap":"ReverseMathematics","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+## ReverseMathematics: 2026-12-20 to 2026-12-21 (`f03ecf7` to `02914fb`)
+
+The roadmap's first pull request lays down the external framework of Layer 0 (TauCeti#63361). An [instance–solution problem](https://taucetiproject.org/docs/TauCeti/Computability/Problem/Basic.html#TauCeti.ReverseMathematics.Problem) on sets of naturals now exists, along with [ω-model satisfaction](https://taucetiproject.org/docs/TauCeti/Computability/Problem/Basic.html#TauCeti.ReverseMathematics.ModelsProblem) and three benchmark problems: the identity, the [Turing jump problem](https://taucetiproject.org/docs/TauCeti/Computability/Problem/Basic.html#TauCeti.ReverseMathematics.Problem.tj) and the [cohesiveness problem](https://taucetiproject.org/docs/TauCeti/Computability/Problem/Basic.html#TauCeti.ReverseMathematics.Problem.coh). It also adds the complexity predicates used to separate them, namely admitting computable solutions, admitting low solutions, admitting cone avoidance and coding the jump. The main results are short but they are the right ones. A problem that [codes the jump admits no cone avoidance](https://taucetiproject.org/docs/TauCeti/Computability/Problem/Basic.html#TauCeti.ReverseMathematics.Problem.CodesJump.not_admitsConeAvoidance) and has no low solutions, so the jump problem has neither. An ω-model [satisfies the jump problem](https://taucetiproject.org/docs/TauCeti/Computability/Problem/Basic.html#TauCeti.ReverseMathematics.modelsProblem_tj_iff) exactly when it is closed under the jump. And [every sequence of sets of naturals has a cohesive set](https://taucetiproject.org/docs/TauCeti/Computability/Cohesive.html#Set.exists_isCohesive), which makes `COH` total.
+
+None of the tree-based or Ramsey problems are defined yet: weak König's lemma, König's lemma, `RT^n_k`, `SRT²₂` and the infinitary pigeonhole principle. So the low-basis and cone-avoidance targets for `WKL` are still open, and so are all five reducibilities of §0.2.

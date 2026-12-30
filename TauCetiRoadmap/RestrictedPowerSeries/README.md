@@ -997,10 +997,10 @@ spaces:
 The Banach algebra `K⟨r⁻¹X⟩` is kept at every positive polyradius (Layer 1), and it is noetherian
 (`TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring`). With one common exponent `m ≥ 1` and
 multiplicative units `u_i` with `‖u_i‖ r_i^m = 1`, the map from the unit Tate algebra sending `Y_i` to
-`u_i X_i^m` is injective, finite and isometric (`TauCeti.MvPowerSeries.restrictedRescaleExpand`,
-`TauCeti.MvPowerSeries.restrictedRescaleExpand_injective`,
-`TauCeti.MvPowerSeries.restrictedRescaleExpand_finite`,
-`TauCeti.MvPowerSeries.isometry_restrictedRescaleExpand`), with monomial generators and their norm
+`u_i X_i^m` is injective, finite and isometric (`TauCeti.MvPowerSeries.restrictedRescaleExpandPi`,
+`TauCeti.MvPowerSeries.restrictedRescaleExpandPi_injective`,
+`TauCeti.MvPowerSeries.restrictedRescaleExpandPi_finite`,
+`TauCeti.MvPowerSeries.isometry_restrictedRescaleExpandPi`), with monomial generators and their norm
 estimates for the expansion `TauCeti.MvPowerSeries.restrictedExpand`
 (`TauCeti.MvPowerSeries.sum_monomial_mul_restrictedExpand_restrictedExpandComponent`,
 `TauCeti.MvPowerSeries.norm_restrictedExpandComponent_mul_prod_le`); when every `r_i` lies in
@@ -1012,7 +1012,7 @@ with `‖c_i‖ r_i^(s_i) = 1`; the map `T_n → K⟨r⁻¹X⟩` sending `Y_i` t
 finite, and every `f ∈ K⟨r⁻¹X⟩` is uniquely `Σ_ν X^ν · f_ν(c X^s)` over `0 ≤ ν_i < s_i`, with
 `f_ν ∈ T_n` and `‖f‖_r = max_ν r^ν ‖f_ν‖`. This is the algebraic input to the classical
 strict-affinoid criterion.
-*Needs:* Layer 1; Tau Ceti `TauCeti.MvPowerSeries.restrictedRescaleExpand`,
+*Needs:* Layer 1; Tau Ceti `TauCeti.MvPowerSeries.restrictedRescaleExpandPi`,
 `TauCeti.MvPowerSeries.restrictedExpand`, `TauCeti.MvPowerSeries.restrictedRescaleEquiv`.
 
 **Checks.**

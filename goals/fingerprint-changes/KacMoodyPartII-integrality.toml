@@ -1,0 +1,39 @@
+[[section]]
+key = "KacMoodyPartII.5.2"
+from_fp = "e29640c18c8a"
+to_fp = "68ee0b2e2f04"
+fp_rule = 1
+kind = "strengthened"
+note = "freeness of f_A and V_A(λ) over A now claimed for every symmetrizable datum, through 5.5"
+
+[[section]]
+key = "KacMoodyPartII.5.5"
+from_fp = "3fb110f497bf"
+to_fp = "d547dad7d960"
+fp_rule = 1
+kind = "strengthened"
+note = "adds integrality of the global basis over A and the kernel over A, for every symmetrizable datum, and exists_integralBasis_irreducible"
+
+[[section]]
+key = "KacMoodyPartII.5.6"
+from_fp = "79bc38d0d72a"
+to_fp = "e5886d8a1f72"
+fp_rule = 1
+kind = "strengthened"
+note = "adds Lusztig's characterization and its transport to U⁻_A and V_A(λ), for every symmetrizable datum"
+
+[[section]]
+key = "KacMoodyPartII.6.3"
+from_fp = "e116844dfac2"
+to_fp = "ba51547546b0"
+fp_rule = 1
+kind = "editorial"
+note = "the canonical basis item and the general-type statements now point to 5.5–5.6; what 6.3 itself proves is unchanged or less"
+
+[[roadmap]]
+roadmap = "KacMoodyPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 54
+digest = "f43f6e4e356ae32c13d454937571eeefb7034c1ae3dc7a98e5a28dbccbd8bfd3"
+note = "only the opening material changed for these: the overview and Conventions reworded for integrality over A in every type"
