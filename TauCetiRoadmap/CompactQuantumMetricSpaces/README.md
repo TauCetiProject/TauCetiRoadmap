@@ -497,8 +497,9 @@ constructions are retained in that case. Extend the construction to the norm com
 and prove uniqueness of the complete closed presentation up to unital order isometry. Define
 `IsClosedLipNorm L` as `IsLipNorm L` with norm-closed sublevel sets. Equip the finite domain of
 a closed Lip-norm with the graph norm `‖a‖ + L(a)` (or the equivalent maximum norm). Prove
-that it is complete when the ambient order-unit space `E` is complete. A graph-norm Cauchy
-sequence converges in `E`, and closedness of the sublevel sets of `L` carries the seminorm
+that it is complete when the sublevel sets of `L` are norm complete, in particular when `E` is
+complete (Rieffel 1999, the paragraph after Definition 4.5). A graph-norm Cauchy sequence lies in
+one sublevel set and converges there, and closedness of the sublevel sets carries the seminorm
 bounds on differences to the limit. *Needs:* 1.1–1.5.
 
 **Checks.**
@@ -515,7 +516,7 @@ bounds on differences to the limit. *Needs:* 1.1–1.5.
   polynomial approximants `q_n` of `g′` from `0`: the polynomials `p_n` converge uniformly to `g`
   with `L(p_n) ≤ ‖q_n − g′‖_∞ → 0`, so `g` lies in the kernel of the closure although `g ∉ ℝ·1`;
   the radius is infinite because `‖q(p_n)‖ ≥ 1/2 − ‖p_n − g‖_∞` while `L(p_n) → 0`.
-- Ambient completeness is needed: let `E` be the real polynomials on `[0, 1]` with the uniform
+- Closedness in `E` is not enough: let `E` be the real polynomials on `[0, 1]` with the uniform
   norm, and let `L(p)` be the Lipschitz constant of `p`, equal to `‖p′‖_∞`. Each sublevel is
   closed in `E` by the Lipschitz inequalities, and the centered Lip-unit ball is totally
   bounded by Arzelà–Ascoli. The polynomials `p_n(t) = ∑_{k=0}^n (t/2)^k` are graph-norm

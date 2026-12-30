@@ -1,7 +1,7 @@
 [[section]]
 key = "CompactQuantumMetricSpaces.2.1"
 from_fp = "9587b6ed859a"
-to_fp = "79b24dfd28c3"
+to_fp = "4405fa113ebc"
 fp_rule = 1
 kind = "strengthened"
-note = "The remaining completeness theorem requires a complete ambient space. The section also requires a counterexample to completeness under relative closedness alone."
+note = "The completeness theorem requires norm-complete sublevel sets. The section also requires a counterexample to completeness under relative closedness alone."
