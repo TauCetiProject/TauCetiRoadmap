@@ -1,0 +1,15 @@
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.1"
+from_fp = "0dee5660a331"
+to_fp = "77cdfbfc302c"
+fp_rule = 1
+kind = "editorial"
+note = "Cite the pinned projective-bundle definitions and preserve the comparison targets."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.1a"
+from_fp = "efb8210e919e"
+to_fp = "05c4afe357be"
+fp_rule = 1
+kind = "editorial"
+note = "Cite the pinned projective-bundle definitions and preserve the comparison targets."
