@@ -1,9 +1,13 @@
 module
 
 import Mathlib
+import TauCeti.Algebra.Category.FGModuleCat.Basic
 import TauCeti.Algebra.Category.ModuleCat.RepresentationFinite
+import TauCeti.CategoryTheory.AlmostSplit.Sequence
+import TauCeti.CategoryTheory.Preadditive.Radical.IrreducibleMorphismQuiver.Valued
 import TauCeti.RepresentationTheory.Quiver.AdmissibleIdeal.Basic
 import TauCeti.RingTheory.Semisimple.BasicAlgebra
+import TauCeti.RingTheory.SimpleModule.Socle
 
 /-!
 # Serial and biserial algebras: target signatures
@@ -17,6 +21,11 @@ special-biserial and gentle conditions (Layer 2), the bisected-presentation char
 (Layer 5), and special-biserial tameness (Layer 6). The matrix formulation of
 tameness in Layer 0 is an explicit carrier for the usual bimodule-family definition; its
 comparison with the module-category formulation is part of that layer.
+
+In §1.4, `serialMesh` gives both maps in finitely generated modules. The six criteria
+and the elementary comparison use the endpoints of actual almost-split sequences.
+The valuation matrix uses the two residue division rings. The ℤ-linear structure
+only supplies the additive morphism groups, with no finiteness assumption over ℤ.
 
 In Layer 4.4, `TreeOverlap.componentCoordinates` isolates propagation along matched arrows.
 The full Hom comparison requires the tree push-down, component projections and the comparison
@@ -117,6 +126,72 @@ theorem exists_elementary_presentation (k A : Type u) [Field k] [Ring A]
     ∃ (Q : Type u) (_ : Quiver Q) (_ : Fintype Q)
       (_ : ∀ i j : Q, Fintype (i ⟶ j)) (f : TauCeti.pathAlgebra k Q →ₐ[k] A),
       Function.Surjective f ∧ TauCeti.IsAdmissibleIdeal (RingHom.ker f) := sorry
+
+/-! ## §1.4: almost-split sequences over Artinian serial rings -/
+
+section SerialMeshes
+
+/-- The radical inclusion and socle quotient square, with a minus sign on the
+second component of the row. The shorter summand is the image of the radical. -/
+noncomputable def serialMesh {R : Type u} [Ring R] (U : FGModuleCat.{u} R)
+    [Module.Finite R (Module.jacobson R U)] : ShortComplex (FGModuleCat.{u} R) :=
+  let i := (Module.jacobson R U).subtype
+  let q := (TauCeti.socle R U).mkQ
+  let p := q.comp i
+  ShortComplex.mk (FGModuleCat.ofHom (i.prod p.rangeRestrict))
+    (FGModuleCat.ofHom (q.coprod (-p.range.subtype))) (by
+      apply FGModuleCat.hom_ext
+      apply LinearMap.ext
+      intro x
+      exact add_neg_cancel (q (i x)))
+
+/-- The almost-split sequence ending in the quotient of U by its socle. -/
+theorem isAlmostSplit_serialMesh {R : Type u} [Ring R] [IsArtinianRing R]
+    [IsArtinianRing Rᵐᵒᵖ] (hR : IsNakayama R) (U : FGModuleCat.{u} R)
+    (hU : Indecomposable U) (h : 2 ≤ Module.length R U) :
+    (serialMesh U).IsAlmostSplit := sorry
+
+/-- Seriality, preservation of simplicity or length in either direction, and
+the almost-split property of every nonsplit extension of two simples. -/
+theorem isNakayama_tfae (R : Type u) [Ring R] [IsArtinianRing R] [IsArtinianRing Rᵐᵒᵖ] :
+    List.TFAE [
+      IsNakayama R,
+      ∀ X : FGModuleCat.{u} R, IsSimpleModule R X → ¬ Projective X →
+        ∃ S : ShortComplex (FGModuleCat.{u} R), S.IsAlmostSplit ∧
+          Nonempty (S.X₃ ≅ X) ∧ IsSimpleModule R S.X₁,
+      ∀ X : FGModuleCat.{u} R, IsSimpleModule R X → ¬ Injective X →
+        ∃ S : ShortComplex (FGModuleCat.{u} R), S.IsAlmostSplit ∧
+          Nonempty (S.X₁ ≅ X) ∧ IsSimpleModule R S.X₃,
+      ∀ X : FGModuleCat.{u} R, Indecomposable X → ¬ Projective X →
+        ∃ S : ShortComplex (FGModuleCat.{u} R), S.IsAlmostSplit ∧
+          Nonempty (S.X₃ ≅ X) ∧ Module.length R S.X₁ = Module.length R X,
+      ∀ X : FGModuleCat.{u} R, Indecomposable X → ¬ Injective X →
+        ∃ S : ShortComplex (FGModuleCat.{u} R), S.IsAlmostSplit ∧
+          Nonempty (S.X₁ ≅ X) ∧ Module.length R S.X₃ = Module.length R X,
+      ∀ S : ShortComplex (FGModuleCat.{u} R), S.ShortExact → ¬ IsSplitEpi S.g →
+        IsSimpleModule R S.X₁ → IsSimpleModule R S.X₃ → S.IsAlmostSplit] := sorry
+
+universe v
+
+open TauCeti.IrreducibleMorphismQuiver in
+/-- An elementary Nakayama model over any field, matching lengths, boundary
+vertices, the valuation matrix and the graph of the partial translation. -/
+theorem exists_elementary_valued_quiver (R : Type u) [Ring R] [IsArtinianRing R]
+    [IsArtinianRing Rᵐᵒᵖ] (hR : IsNakayama R) (k : Type v) [Field k] :
+    ∃ (A : Type v) (_ : Ring A) (_ : Algebra k A) (_ : FiniteDimensional k A),
+      IsElementary k A ∧ IsNakayama A ∧
+      ∃ e : TauCeti.IrreducibleMorphismQuiver ℤ (⊤ : ObjectProperty (FGModuleCat.{u} R)) ≃
+          TauCeti.IrreducibleMorphismQuiver ℤ (⊤ : ObjectProperty (FGModuleCat.{v} A)),
+        (∀ x, Module.length R x.representative = Module.length A (e x).representative ∧
+          (Projective x.representative ↔ Projective (e x).representative) ∧
+          (Injective x.representative ↔ Injective (e x).representative)) ∧
+        (∀ x y, valuationMatrix ℤ ⊤ x y = valuationMatrix ℤ ⊤ (e x) (e y)) ∧
+        (∀ x y, (∃ S : ShortComplex (FGModuleCat.{u} R), S.IsAlmostSplit ∧
+          Nonempty (S.X₃ ≅ x.representative) ∧ Nonempty (S.X₁ ≅ y.representative)) ↔
+          ∃ T : ShortComplex (FGModuleCat.{v} A), T.IsAlmostSplit ∧
+            Nonempty (T.X₃ ≅ (e x).representative) ∧ Nonempty (T.X₁ ≅ (e y).representative)) := sorry
+
+end SerialMeshes
 
 /-! ## Layer 2: conditions on an actual bound-quiver presentation -/
 

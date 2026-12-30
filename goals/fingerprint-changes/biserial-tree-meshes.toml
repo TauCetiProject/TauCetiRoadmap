@@ -1,15 +1,23 @@
 [[section]]
-key = "BiserialAlgebras.Layer4"
-from_fp = "dd219237abf0"
-to_fp = "6dad3ced1cd4"
+key = "BiserialAlgebras.Layer1"
+from_fp = "440b7c08a1df"
+to_fp = "ca59576d539f"
 fp_rule = 1
 kind = "strengthened"
-note = "Sections 4.3–4.12 add tree modules, almost-split sequences and their applications."
+note = "Section 1.4 adds the serial-ring sequences, valued quiver comparison and six equivalent criteria."
+
+[[section]]
+key = "BiserialAlgebras.Layer4"
+from_fp = "dd219237abf0"
+to_fp = "91cb488a74ae"
+fp_rule = 1
+kind = "strengthened"
+note = "Sections 4.3–4.12 add tree modules, almost-split sequences, the comparison with §1.4 and applications."
 
 [[roadmap]]
 roadmap = "BiserialAlgebras"
 kind = "editorial"
 fp_rule = 1
-sections = 71
-digest = "afb4d7053055e690dee3df79b42eac4c8c68ded7798c286d0977164ac217ea59"
-note = "The summary announces Layer 4. The inherited overview leaves 4.1 and 4.2 unchanged. The anchor after 3.3 and the page references for BR87 and Kr91 change no requirements."
+sections = 70
+digest = "7f3f6e2a874e90955d8a3dd6c3b319da044f2dce5b5ccab7f3f1a99caf7fd652"
+note = "The opening summary, the Layer 4 overview inherited by §§4.1–4.2, the anchor after §3.3 and the bibliography locators leave the existing section requirements unchanged."

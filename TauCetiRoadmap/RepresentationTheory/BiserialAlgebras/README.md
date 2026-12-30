@@ -1,6 +1,8 @@
 # Roadmap: serial, biserial, Brauer graph and gentle algebras
 
-**Summary.** Develop the representation theory of Nakayama, biserial, special biserial, string, Brauer tree, Brauer graph, gentle and clannish algebras. The main goals are the classification and representation-finiteness of Artinian serial rings; quiver-and-relation descriptions of elementary Nakayama algebras and of basic biserial algebras; the classification of special-biserial modules by strings, bands and exceptional projective-injectives, together with explicit homomorphism spaces; and the tameness of special biserial algebras. Layer 4 also treats tree modules, almost-split sequences and brick finiteness. Functorial filtrations provide a reusable proof method. Brauer graphs connect symmetric special biserial algebras to cyclic-defect blocks, while trivial extensions connect them to gentle algebras. Homotopy strings and bands give the derived classification and derived tameness of gentle algebras. Dihedral group algebras and explicit algebras of dihedral type supply further examples.
+**Summary.** Classify the finitely generated indecomposable modules over two-sided Artinian serial rings, prove representation-finiteness and compute every almost-split sequence. Each such ring has the same valued Auslander–Reiten translation quiver as an elementary Nakayama algebra over any chosen field. Translation preserves composition length wherever defined. Among Artin algebras, preservation of simplicity by either direction of translation already characterises Nakayama algebras.
+
+Give quiver presentations of elementary Nakayama algebras and basic biserial algebras. Classify special-biserial modules by strings, bands and exceptional projective-injectives, compute their homomorphisms and prove tameness. Layer 4 also treats tree modules, almost-split sequences and brick finiteness. Functorial filtrations provide a reusable proof method. Brauer graphs connect symmetric special biserial algebras to cyclic-defect blocks, while trivial extensions connect them to gentle algebras. Homotopy strings and bands give the derived classification and derived tameness of gentle algebras. Dihedral group algebras and explicit algebras of dihedral type supply further examples.
 
 Quiver representations supply admissible presentations, and Artin-algebra theory supplies projective covers and Morita equivalence. Modular block theory supplies defect groups for the cyclic-defect application. Homological algebra supplies the homotopy and derived categories for the gentle classification.
 
@@ -79,6 +81,54 @@ Checks: lengths (3,2,1) give six indecomposables for the line with three vertice
 Sources: [F06, Corollary 5] for self-injectivity; the symmetry criterion follows by computing the socles of the projectives and the cyclic trace form; [EG71, Theorem 4.1] for scalar extension.
 
 *Needs:* Layer 0.1; semiperfect projective covers and radical nilpotence; finite-length decomposition. Layer 7 consumes the star comparison; the proof of Layer 1 does not depend on Brauer graphs.
+
+### 1.4 Almost-split sequences over Artinian serial rings
+
+Let R be left and right Artinian, J = rad R and mod R the category of finitely generated left modules. Use composition length ℓ. For an almost-split sequence 0 → Y → E → X → 0 in mod R write τX ≅ Y and τ⁻¹Y ≅ X. Uniqueness at either end makes these inverse partial maps on isomorphism classes. For an Artin algebra identify them with D Tr and Tr D on their respective domains.
+
+**The sequences.** Assume first that R is serial. For each indecomposable U of length at least two put X = U/soc U and let q be the quotient map. Construct `serialMesh` and prove `isAlmostSplit_serialMesh` for
+
+    0 → rad U → U ⊕ rad X → X → 0
+         u ↦ (u,q(u))    (v,w) ↦ q(v) − w.
+
+Here q(rad U) = rad X. The kernel is the displayed copy of rad U. For ℓ(U) = 2 omit the zero summand. The sequence cannot split since neither middle summand has length ℓ(X) and the nonzero summands are indecomposable.
+
+A map into X with proper image lands in rad X. A nonsplit epimorphism V → X from an indecomposable induces an isomorphism on tops and d = ℓ(V) ≥ ℓ(U). Lift the composite P → V → X from the projective cover through q. The lift kills JᵈP = ker(P → V) and therefore descends to V. Apply finite decomposition to obtain right almost-split factorisation for every source. The kernel has local endomorphism ring by finite length and indecomposability, so the sequence is almost split.
+
+Write M(i,r) = Pᵢ/JʳPᵢ as in §1.1 and Sᵢ = M(i,1). For cᵢ > 1 define σ(i) by S_{σ(i)} ≅ JPᵢ/J²Pᵢ. For 1 ≤ r < cᵢ take U = M(i,r+1). Prove
+
+    τ M(i,r) ≅ rad U ≅ M(σ(i),r),     τ⁻¹ M(σ(i),r) ≅ M(i,r).
+
+This accounts for every nonprojective indecomposable end term. For a noninjective indecomposable Y choose a nonsplit monomorphism in mod R and decompose its target. Some component is monic since the kernels in Y form a chain, and its image is proper. In that summand take the submodule U of length ℓ(Y)+1 containing the image. Then Y ≅ rad U. Deduce exhaustiveness at both ends, uniqueness up to isomorphism and preservation of length in both directions. Include the minimal right almost-split map rad P → P at each indecomposable projective P and the minimal left almost-split map I → I/soc I at each indecomposable injective I, allowing zero domains or codomains.
+
+**The valued quiver.** Compute Irr(V,W) = rad(V,W)/rad²(V,W) in mod R, taking all intermediate modules in mod R. The arrows are exactly rad U → U and U → U/soc U for ℓ(U) ≥ 2 and U indecomposable. Prove that each has valuation (1,1) over the residue division rings of target and source, in that order. Indeed the incoming row and outgoing column give the two multiplicities, each one since the nonzero middle summands have distinct lengths. At the boundary, composition with the radical inclusion identifies maps into rad P modulo the radical with Irr(–,P) by monicity and factorisation. Use the socle quotient dually. Thus both dimensions are finite without any finiteness over ℤ. Use the ℤ-linear valuation matrix and verify the valued translation quiver axioms.
+
+Prove `exists_elementary_valued_quiver`. Uniqueness at the starting simple of the length-two sequences makes σ injective on its domain. The projective cover of JPᵢ gives c_{σ(i)} ≥ cᵢ−1. Thus the finite graph i → σ(i) consists of oriented lines, cycles and isolated vertices with exactly the length constraints of §1.2. Over any field 𝕜 construct the elementary Nakayama algebra A with this graph and these projective lengths by §1.2. Include the empty graph and take products over components. Matching (i,r) gives an isomorphism of valued Auslander–Reiten translation quivers preserving lengths and the projective and injective vertices. This comparison forgets the residue division rings and the bimodule structures on irreducible maps.
+
+**Characterisation.** For any left and right Artinian R prove the following equivalent (`isNakayama_tfae`).
+
+1. R is serial on both sides.
+2. Every nonprojective simple ends an almost-split sequence with simple first term.
+3. Every noninjective simple starts an almost-split sequence with simple last term.
+4. Every nonprojective indecomposable X ends an almost-split sequence with first term of length ℓ(X).
+5. Every noninjective indecomposable Y starts an almost-split sequence with last term of length ℓ(Y).
+6. Every nonsplit short exact sequence with simple end terms in mod R is almost split.
+
+For Artin algebras deduce the equivalent tests that τ preserves simplicity, τ⁻¹ preserves simplicity, τ preserves length, or τ⁻¹ preserves length, each on its domain of indecomposables. Each test suffices by itself. For general R the existence clauses in 2–5 are part of the assertions.
+
+The sequences above give 1 ⇒ 4 ⇒ 2 and 1 ⇒ 5 ⇒ 3. Given a nonsplit extension of S by T with S,T simple, use 2 to factor its projection through the almost-split sequence ending in S. The map between the length-two middle terms is onto since its image surjects onto S, hence is invertible. Under 3 factor the inclusion of T instead. The comparison is monic since T is essential in the middle term. Either argument proves 6.
+
+From 6 prove the two-sided Ext¹ criterion of [EG71, Criterion 4.2]. For a fixed simple at either end there is at most one possible opposite simple up to isomorphism, by uniqueness. For a fixed pair with Ext¹(S,T) ≠ 0, comparison over S identifies any two nonzero classes by pushout along an automorphism of T. Comparison under T does the same by pullback along an automorphism of S. Thus Ext¹(S,T) has dimension one over each endpoint division ring.
+
+To deduce 1 without a base-field duality, choose primitive idempotents eᵢ with Pᵢ = Reᵢ covering the simples Sᵢ once each. Put Dᵢ = eᵢ(R/J)eᵢ and Bⱼᵢ = eⱼ(J/J²)eᵢ. Applying Hom(–,Sⱼ) to the projective cover and taking the eⱼ-component identifies Ext¹(Sᵢ,Sⱼ) with Hom_{Dⱼ}(Bⱼᵢ,Dⱼ). Identify End(Sᵢ) with Dᵢᵒᵖ. The endpoint actions come from postcomposition and precomposition by right multiplications.
+
+Each nonzero Bⱼᵢ has left Dⱼ-dimension one by the dimension of this dual. For a left basis vector b choose φ with φ(b) = 1. The dimension over End(Sᵢ) shows that the functionals x ↦ φ(xa), a ∈ Dᵢ, exhaust the dual. Evaluating at b gives bDᵢ = Bⱼᵢ. With at most one nonzero block per row and column, the first radical layer of each indecomposable projective on either side is zero or simple. Iterate using projective covers of successive radical powers to obtain uniseriality on both sides.
+
+*Needs:* §§0.1 and 1.1–1.2, ArtinAlgebras §§0.3, 0.6, 3.1, 3.3, 4.1–4.3 and 5.1–5.3. Tau Ceti finite-length endomorphism rings, socles, almost-split minimality and residue multiplicities.
+
+**Checks.** For ℤ/p³ℤ with p prime, ℍ[t]/(t³) and ℝ[t]/(t³) with central t, obtain 1 ⇄ 2 ⇄ 3 indexed by length. Translation fixes 1 and 2 and is undefined at 3. For the last two rings the simple endomorphism rings are ℍᵒᵖ and ℝ respectively. For 𝕜(1 → 2 ← 3) the two length-two projectives give nonsplit extensions starting at S₂ with different simple quotients, contradicting 6.
+
+[EG71, Theorem 1.2 and Criterion 4.2] supplies the serial decomposition and states the Ext¹ criterion. See [CB25, §2.5, p. 67] for the finite-dimensional arrow description. [Kl24, Theorem 2.10, proof of Corollary 2.11 and proof of Proposition 4.7] gives the simple-orbit criterion, the length-two comparison and the translate formula for finite-dimensional algebras, using right modules. Apply it to the opposite algebra for our convention. The arguments above establish the ring-level sequences, the elementary comparison and the sufficiency of each direction separately.
 
 ## Layer 2: special biserial, string and gentle presentations
 
@@ -250,6 +300,8 @@ Let p be the row of these maps. For projectives recover the radical inclusion. O
 
 Prove the row minimal right almost split. Establish the end factorization lemma for §4.2 maps into w. A proper target substring missing an end lies in the retained piece at a deletion there or embeds there into the old positions of an extension. In the full-target case lift along a boundary arrow of the source outside the overlap, continuing along the inverse tail until the source stops or turns. Prove the lift commutes with the boundary arrows. Treat a band source by transporting its coefficient functional on the lifted segment. For a string endomorphism the full identity is excluded using locality and the proper-overlap ideal. Verify minimality by excluding a factorization of either component through the other, using the two end positions and the maximal tails. Together with indecomposable decomposition this proves the universal property. Identify the sequence by §4.3 of ArtinAlgebras.
 
+**Nakayama comparison.** On the lines and cycles of §1.2 every string is direct up to reversal and there are no bands. Identify a surviving path of r−1 arrows starting at i with M(i,r). For r < cᵢ the right extension adds exactly one arrow and gives q from U = M(i,r+1). For r > 1 deletion at the other end gives the inclusion of rad M(i,r). Identify the kernel vectors with the path basis of rad U. Multiplying the shorter summand by −1 identifies both maps with §1.4. Check the point word, the projective boundary r = cᵢ and paths winding more than once around a cycle, keeping repeated positions distinct.
+
 **Bands.** Fix an oriented primitive b. Put R = 𝕜[t,t⁻¹], Vᵣ = R/(fʳ) for monic irreducible f with f(0) ≠ 0, V₀ = 0 and Xᵣ = M(b,Vᵣ). Write π for reduction by one exponent and j for multiplication by f into the next exponent. For every r ≥ 1 apply M(b,–) to
 
     0 → Vᵣ → Vᵣ₋₁ ⊕ Vᵣ₊₁ → Vᵣ → 0
@@ -258,7 +310,7 @@ with column (π,j) and row (j,−π). Prove exactness, nonsplitting and the almo
 
 For the proof use the PID calculation for cyclic overlaps. Maps from a shorter primary block factor through j, maps from a longer one through π, and nonunits at equal length through multiplication by f. Lift every open overlap through the surjection on coefficient spaces at one position and propagate. Use the residue-field computation of §4.5 to detect units and nonsplitting. Deduce minimality from the indecomposable kernel and nonsplitting. This covers r = 1 and inseparable f as well.
 
-*Needs:* §§2.2, 3.1–3.3, 4.1–4.2, 4.5–4.6, ArtinAlgebras §§3.3 and 4.1–4.3, finite-dimensional duality and the elementary divisor theorem.
+*Needs:* §§1.2, 1.4, 2.2, 3.1–3.3, 4.1–4.2 and 4.5–4.6, ArtinAlgebras §§3.3 and 4.1–4.3, finite-dimensional duality and the elementary divisor theorem.
 
 Sources: [BR87, pp. 162–166 for filtration functors and bands, pp. 166–173 for the canonical string sequences]. The incoming rule uses traversal order and the dual of the starting-sequence description.
 
@@ -534,6 +586,8 @@ Sources: [PS91] for the original derived-tame result, [BM03] for the explicit cl
 
 ## Scope and ownership
 
+Layer 1 owns the almost-split sequences and valued quiver of a two-sided Artinian serial ring, the comparison with the elementary model and the characterisations by simple modules and lengths. It proves existence directly in mod R. The Artin-algebra translate theorem identifies the endpoints with the usual translates when it applies.
+
 Layer 4 owns the winding-tree and graph-map constructions over monomial presentations and the explicit computations for elementary special biserial algebras. The gentle extension bases use algebraically closed fields. For brick finiteness §4.12 deduces the arbitrary-field criterion from the algebraically closed case. The component description is confined to the tubes containing band modules. Generalised windings beyond trees and primitive cycles, arbitrary coefficient-tree representations without the winding conditions, global component classification and almost-split theory for general monomial algebras are outside scope.
 
 This is a sub-roadmap of RepresentationTheory. It owns the serial/biserial predicates, finite-dimensional tame-family interface, word and filtration constructions, the special-biserial classification and homomorphism description, the clannish classification, Brauer graph constructors, the socle-quotient criterion for self-injective algebras, and the gentle derived classification. A string/band classification of all biserial algebras is not asserted.
@@ -548,10 +602,13 @@ Existing special cases are comparison targets: [StablePeriodicCurved §8.2](../.
 | --- | --- | --- |
 | Mathlib `RingTheory.Jacobson.Radical` | `Module.jacobson`, `Ring.jacobson`; functoriality of the module radical | Layers 0, 1, 2 and 5 |
 | Mathlib `RingTheory.Length` | `Module.length`, finite length and additivity | Layer 1 |
-| Mathlib module categories and polynomial modules | `ModuleCat`, `CategoryTheory.Indecomposable`, submodules, quotient modules, PID elementary divisors | Layers 0, 1, 3 and 4 |
+| Mathlib module categories and polynomial modules | `ModuleCat`, `FGModuleCat`, `CategoryTheory.Indecomposable`, submodules, quotient modules, PID elementary divisors | Layers 0, 1, 3 and 4 |
+| Tau Ceti `RingTheory.SimpleModule.Socle` and `Algebra.Category.ModuleCat.Indecomposable` | `TauCeti.socle` and `TauCeti.indecomposable_iff_isLocalRing_end` for finite-length modules | Socle quotient and locality in §1.4, using full faithfulness of the inclusion of finitely generated modules |
+| Tau Ceti `CategoryTheory.AlmostSplit.Minimal` and `CategoryTheory.AlmostSplit.Valuation` | `ShortExact.isAlmostSplit_iff_isRightAlmostSplit` for a local kernel endomorphism ring and the two residue multiplicity formulas `irreducibleMorphismValuation_snd_eq_natCard` and `irreducibleMorphismValuation_fst_eq_natCard` | §1.4 uses the abelian category mod R and computes the boundary maps separately |
+| Tau Ceti `CategoryTheory.Preadditive.Radical.IrreducibleMorphismQuiver.Valued` | `TauCeti.IrreducibleMorphismQuiver.valuationMatrix` on the indecomposable skeleton and `TauCeti.IsValuedTranslationQuiver` | §1.4 constructs the partial translation from the sequences and proves finiteness over both residue rings |
 | [QuiverRepresentations §§1.1 and 3.2](../QuiverRepresentations/README.md) | Representations and modules over the path algebra, admissible ideals and bound quiver algebras | Winding push-downs and common subtrees in §§4.3–4.4 |
-| [ArtinAlgebras §§0.1–0.6, 3.1, 3.3 and 4.1–4.3](../ArtinAlgebras/README.md) | Local endomorphism rings, radicals, covers, extension classes, transpose, stable duality, source and sink maps | Explicit calculations in §§4.5–4.8 and 4.10–4.11 |
-| [ArtinAlgebras §§5.1–5.3](../ArtinAlgebras/README.md) | Irreducible bimodules, ordered valuations and multiplicities | Mesh and tube calculations in §4.9 |
+| [ArtinAlgebras §§0.1–0.6, 3.1, 3.3 and 4.1–4.3](../ArtinAlgebras/README.md) | Decomposition uniqueness, radicals, Yoneda extensions and uniqueness of almost-split sequences. For Artin algebras, covers, transpose, stable duality, source and sink maps | §1.4 and §§4.5–4.8 and 4.10–4.11 |
+| [ArtinAlgebras §§5.1–5.3](../ArtinAlgebras/README.md) | Irreducible bimodules, ordered valuations and valued translation quivers, with the Artin-algebra mesh theorem | §1.4 uses the general definitions and compares the Artin specialisation. §4.9 computes meshes and tubes |
 | Tau Ceti `RepresentationTheory.Quiver.Representation.Basic`; Mathlib linear maps and finite direct sums | `TauCeti.QuiverRep` is the functor category `CategoryTheory.Paths Q ⥤ ModuleCat 𝕜`; morphisms are natural transformations with vertex linear maps | Layer 4.2 constructs the admissible-overlap decomposition and the comparison with native module morphisms |
 | Mathlib `Algebra.Module.PID` | `Module.equiv_directSum_of_isTorsion`, decomposition of a finite torsion PID module into prime-power cyclic modules | Layer 3 specializes to 𝕜[t] with invertible t; uniqueness and the reciprocal-polynomial comparison are proved here |
 | Tau Ceti `LinearAlgebra.Submodule.Relation` | `Submodule.relComp`, `mem_relComp`, associativity and `LinearMap.graph_relComp_graph` | Layer 3.2 extends the relation API to the filtration and splitting constructions |
@@ -573,8 +630,9 @@ Use existing native constructions wherever their types give these contracts. The
 - **[CPS]** İ. Çanakçı, D. Pauksztello and S. Schroll, [On extensions for gentle algebras](https://arxiv.org/pdf/1707.06934), Canad. J. Math. 73 (2021), 249–292, Definition 3.1 and Theorems A–E. For Theorem D use the companion operator in §4.10 before splitting into primary summands.
 - **[STV]** S. Schroll, H. Treffinger and Y. Valdivieso, [On band modules and τ-tilting finiteness](https://arxiv.org/pdf/1911.09021), Math. Z. 299 (2021), 2405–2417, Lemma 5.2 and the long-string argument in the proof of Theorem 5.1.
 - **[GR92]** P. Gabriel and A. V. Roiter, *Representations of Finite-Dimensional Algebras*, Encyclopaedia of Mathematical Sciences 73, Springer, 1992; paperback 1997. [Publisher](https://link.springer.com/book/9783540537328). General background; Layer 1's ring-level theorem uses the explicit primary locator [EG71].
-- **[EG71]** D. Eisenbud and P. Griffith, *Serial Rings*, J. Algebra 17 (1971), 389–400. Theorems 1.2 and 4.1. [Author PDF](https://eisenbud.github.io/papers/pdfs/1971-001.pdf).
-- **[CB25]** W. Crawley-Boevey, *Representations of Algebras*, lecture notes, final version July 2025. §1.11, pp.48–53, especially the Nakayama criterion and classification on pp.51–52. [Author PDF](https://www.math.uni-bielefeld.de/~wcrawley/25RA/Representations_of_Algebras_final_version_2025-07.pdf).
+- **[EG71]** D. Eisenbud and P. Griffith, *Serial Rings*, J. Algebra 17 (1971), 389–400. Theorems 1.2 and 4.1 and Criterion 4.2, p. 397. [Author PDF](https://eisenbud.github.io/papers/pdfs/1971-001.pdf).
+- **[Kl24]** C. Klapproth, [When does the Auslander–Reiten translation operate linearly on the Grothendieck group? – Part I](https://doi.org/10.1016/j.jpaa.2023.107571), J. Pure Appl. Algebra 228 (2024), 107571. [arXiv:2203.06238v3](https://arxiv.org/pdf/2203.06238v3), p. 6, Theorem 2.10 and proof of Corollary 2.11, and pp. 12–13, Proposition 4.7 and proof. Theorem 2.10 cites Auslander–Reiten–Smalø, *Representation Theory of Artin Algebras*, Theorem IV.2.10. The translate formula in the proof of Proposition 4.7 cites their Proposition IV.2.6(c).
+- **[CB25]** W. Crawley-Boevey, *Representations of Algebras*, lecture notes, final version July 2025. §1.11, pp.48–53, especially the Nakayama criterion and classification on pp.51–52, and §2.5, pp.66–67, for valuations and irreducible maps. [Author PDF](https://www.math.uni-bielefeld.de/~wcrawley/25RA/Representations_of_Algebras_final_version_2025-07.pdf).
 - **[F06]** R. Farnsteiner, *Nakayama algebras: Kupisch series and Morita type*, 7 June 2006. Proposition 3, Theorem 4 and Corollary 5. [Bielefeld seminar notes](https://www.math.uni-bielefeld.de/~sek/select/Nakayama-alg1.pdf) and [BIREP archive copy](https://www.math.uni-bielefeld.de/birep/activities/topics/files/ss06-farnsteiner-nakayama-algebras.pdf).
 - **[SW83]** A. Skowroński and J. Waschbüsch, *Representation-finite biserial algebras*, J. Reine Angew. Math. 345 (1983), 172–181. Theorem 1. [DOI](https://doi.org/10.1515/crll.1983.345.172).
 - **[WW85]** B. Wald and J. Waschbüsch, *Tame biserial algebras*, J. Algebra 95 (1985), 480–500. [DOI](https://doi.org/10.1016/0021-8693(85)90119-X).
