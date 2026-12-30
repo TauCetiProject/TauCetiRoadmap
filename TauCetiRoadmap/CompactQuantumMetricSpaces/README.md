@@ -189,9 +189,10 @@ satisfies it. *Needs:* Mathlib `IsOrderedAddMonoid`, `PosSMulMono`, `NormedSpace
   `(0, 1)`: the formula `inf {r : −r e ≤ a ≤ r e}` gives `‖(0, 1)‖ = 1`, and the interval
   formula fails at `r = 1` because `(1, 1)` is not in the cone. The element `(0, 1)` is no
   Archimedean witness: `εe − (0, 1) = (ε, −1)` is in the cone only for `ε ≥ 1`.
-- `selfAdjoint A` for a unital C*-algebra: `−r·1 ≤ a ≤ r·1` exactly when the spectrum of `a`
-  lies in `[−r, r]`, which is `‖a‖ ≤ r`; a definition using the C*-norm of `a²` would give the
-  same value, while one using `‖a⁺‖` alone would give `0` on `a = −1`.
+- `selfAdjoint A` for a nonzero unital C*-algebra: `−r·1 ≤ a ≤ r·1` exactly when the spectrum of
+  `a` lies in `[−r, r]`, which is `‖a‖ ≤ r`. The C*-identity gives `‖a²‖ = ‖a‖²`, so
+  `√‖a²‖ = ‖a‖`. For `A = ℂ` and `a = 2`, the order-unit norm is `2` and `‖a²‖ = 4`.
+  The positive-part norm `‖a⁺‖` gives `0` on `a = −1`.
 - Completion: the order-unit completion of the polynomials on `[0, 1]` with the pointwise order
   is `C([0, 1], ℝ)`; the closed cone of the completion is the closure of the polynomial cone and
   not the cone of pointwise-positive polynomials.
