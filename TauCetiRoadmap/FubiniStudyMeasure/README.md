@@ -26,7 +26,7 @@ Layer 0 puts the Borel structure on ℂPⁿ. Layer 1 defines `μ_FS` and proves 
 
 ### 0.1 Borel σ-algebra and measurability of the basic maps
 
-Equip ℂPⁿ with its Borel σ-algebra: an instance `MeasurableSpace (ComplexProjectiveSpace n)` equal to `borel`, and `BorelSpace`. Prove:
+Equip ℂPⁿ with its Borel σ-algebra: an instance `MeasurableSpace (ComplexProjectiveSpace n)` equal to `borel` (`instMeasurableSpace`), and `BorelSpace` (`instBorelSpace`). Prove:
 
 - `mk n` is measurable;
 - a function `f` from ℂPⁿ to any measurable space is measurable exactly when `f ∘ mk n` is (`measurable_iff_measurable_comp_mk`). Obtain it from Mathlib's `Measurable.measurable_comp_iff_of_surjective`, whose source must be standard Borel and whose target countably separated: the sphere is compact and metrizable, hence standard Borel, and ℂPⁿ is Hausdorff and second countable (`instT2Space`, `instSecondCountableTopology`), hence countably separated; `mk n` is continuous and surjective (`continuous_mk`, `mk_surjective`);
@@ -70,7 +70,7 @@ That the map `S²ⁿ⁺¹ → ℂPⁿ` taking a unit vector to its line preserve
 
 Prove that every s-finite measure `ν` on ℂPⁿ that is invariant under `Matrix.unitaryGroup (Fin (n + 1)) ℂ` equals `ν univ • fubiniStudyMeasure n` (`eq_measure_univ_smul_fubiniStudyMeasure`), and in particular that `fubiniStudyMeasure n` is the only invariant probability measure. Apply Tau Ceti's `MeasureTheory.eq_measure_univ_smul_map_smul_const` with the right-invariant probability measure `TauCeti.haarProb (Matrix.unitaryGroup (Fin (n + 1)) ℂ)`, the transitive action and the joint measurability of §0.1, first to `fubiniStudyMeasure n` and then to `ν`, as `TauCeti.Probability.Distributions.Uniform.Sphere.Rotation` does for the sphere. Deduce that for every `p : ComplexProjectiveSpace n`, `(haarProb (Matrix.unitaryGroup (Fin (n + 1)) ℂ)).map (· • p) = fubiniStudyMeasure n`, independently of `p` (`map_haarProb_smul_eq_fubiniStudyMeasure`), by Tau Ceti's orbit theorem (`MeasureTheory.map_smul_const_eq_of_isPretransitive`).
 
-Classically, a nonzero invariant Borel measure on a homogeneous space `G/H` is unique up to a scalar when it exists: [Knapp 2002, Theorem 8.36] for Lie groups, and [Knapp 2017, Theorem 6.18] for regular Borel measures and locally compact groups. The s-finite form above is Tau Ceti's theorem; ℂPⁿ is the homogeneous space `U(n+1)/(U(1) × U(n))` (`TauCeti.ComplexProjectiveSpace.unitaryQuotientHomeomorph`). The description of the natural measure on pure states as the law of a column of a Haar unitary is [Życzkowski–Sommers 2001, §§I and II.A].
+Classically, a nonzero invariant regular Borel measure on a homogeneous space `G/H` is unique up to a scalar when it exists: [Knapp 2002, Theorem 8.36] for Lie groups, and [Knapp 2017, Theorem 6.18] for locally compact groups. The s-finite form above is Tau Ceti's theorem; ℂPⁿ is the homogeneous space `U(n+1)/(U(1) × U(n))` (`TauCeti.ComplexProjectiveSpace.unitaryQuotientHomeomorph`). The description of the natural measure on pure states as the law of a column of a Haar unitary is [Życzkowski–Sommers 2001, §§I and II.A].
 
 *Needs:* §1.1; RepresentationTheory/CompactGroups §0.1; Tau Ceti `MeasureTheory.eq_measure_univ_smul_map_smul_const`, `MeasureTheory.map_smul_const_eq_of_isPretransitive`.
 
@@ -185,7 +185,7 @@ The law of one squared component of a random complex unit vector of `ℂᴺ`, th
 **Checks.**
 
 - For `n = 1` and `ψ = e₀`, the cap `{‖x₀‖² ≥ 1/2}` has measure `1/2`, and `TauCeti.ComplexProjectiveSpace.homeomorphSphere2` carries it to the closed northern hemisphere of `S²`.
-- For `n ≥ 1`, `ε = 1` gives the whole space, of measure `1`, and `ε = 0` gives the single point `[ψ]`, of measure `0`.
+- For `n ≥ 1` and a unit vector `ψ`, `ε = 1` gives the whole space, of measure `1`, and `ε = 0` gives the single point `[ψ]`, of measure `0`.
 
 ### 3.2 First and second moments
 
@@ -198,7 +198,7 @@ Route: expand in coordinates and average over the diagonal unitaries `diag(e^{i�
 
 The identity `∫ (x x*)^⊗t dμ_FS = binom(N + t − 1, t)⁻¹ Π_sym` for `N = n + 1` is [Scott 2006, §II, Lemma 1, Eq. (2)]; the right-hand side for `t = 2` is written out as `(1 + SWAP)/(N(N+1))`, with its partial-trace form, in [Scott 2006, §II, Eqs. (6)–(8)], there for weighted 2-designs, and the same constant is [Renes–Blume-Kohout–Scott–Caves 2004, §II, Eq. (13)]. The second statement above follows from `t = 2` and `2 Tr(Π_sym (A ⊗ B)) = Tr A Tr B + Tr(AB)` with `A = φφ*`, `B = ψψ*`.
 
-*Needs:* §1.1, §2.2; StandardDistributions §5.6; Tau Ceti `TauCeti.Topology.ComplexProjectiveSpace.HermitianProjector`.
+*Needs:* §1.1, §2.2, §3.1; StandardDistributions §5.6; Tau Ceti `TauCeti.Topology.ComplexProjectiveSpace.HermitianProjector`.
 
 **Checks.**
 
@@ -208,7 +208,7 @@ The identity `∫ (x x*)^⊗t dμ_FS = binom(N + t − 1, t)⁻¹ Π_sym` for `N
 
 ### Dependencies
 
-§3.1 uses §§1.1 and 2.2 and StandardDistributions §1.7; §3.2 uses §§1.1 and 2.2 and StandardDistributions §5.6.
+§3.1 uses §§1.1 and 2.2 and StandardDistributions §1.7; §3.2 uses §§1.1, 2.2 and 3.1 and StandardDistributions §5.6.
 
 ## Scope and ownership
 
