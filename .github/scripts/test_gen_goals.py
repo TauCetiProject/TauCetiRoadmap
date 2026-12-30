@@ -698,6 +698,10 @@ substitution; Alpha §1.2 for the topology.
             ("[§1.1–§1.2](#11-first)–[1.4 Fourth](#14-fourth)", ["1.1", "1.2", "1.3", "1.4"], None),
             (f"Mathlib groups, {a}–{c}", ["1.1", "1.2", "1.3"], None),
             (f"Mathlib groups, {a}–1.3", ["1.1", "1.2", "1.3"], None),
+            (f"Mathlib groups, §1.1–{c} and 1.5", ["1.1", "1.2", "1.3", "1.5"], None),
+            (f"The result uses 1.1–{c} or 1.5", [],
+             "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3 or Alpha §1.5"),
+            (f"The result uses {a}--1.3", ["1.1", "1.2", "1.3"], None),
             ("[Layer 2](#layer-2-two)–[Layer 4](#layer-4-four)", ["2.1", "3.1", "4.1"], None),
             ("[Layer 2](#layer-2-two)–4", ["2.1", "3.1", "4.1"], None),
             ("Layers 2–[4](#layer-4-four)", ["2.1", "3.1", "4.1"], None),
@@ -718,6 +722,8 @@ substitution; Alpha §1.2 for the topology.
             ("[§1.1–§1.9](#11-first) is not needed", [], None),
             (f"{a} — {c}", ["1.1", "1.3"], None),
             (f"{a} – 3 lemmas; {b}–2-adic", ["1.1", "1.2"], None),
+            ("[Layer 2](#layer-2-two) – 3 lemmas", ["2.1"], None),
+            (f"The result uses {a} – K3 surfaces", ["1.1"], None),
             (f"{a}–§1.3 of Beta", ["Beta", "1.1"], None),
             (f"Beta §1.3–{c}", ["Beta", "1.3"], None),
         ]
@@ -759,6 +765,14 @@ substitution; Alpha §1.2 for the topology.
             (f"[Third](#13-third), {layer}, 3 and 1.1–1.3 with 1.4", None, ["1.1", "1.2", "1.3", "2.1", "3.1"], None),
             (f"Beta §1.3, {a}, 1.4", None, ["Beta", "1.1", "1.4"], None),
             (f"The proof of {a}, 1.3 of Beta", None, ["1.1"], None),
+            (f"The result uses {layer} (2.1), 3 (3.1) and 4", "The result uses Layers 2 (2.1), 3 (3.1) and 4",
+             ["2.1", "3.1", "4.1"], None),
+            (f"The result uses {layer}, 1.1 and 4 for it", "The result uses Layers 2, 1.1 and 4 for it",
+             ["1.1", "2.1", "4.1"], None),
+            (f"The result uses {a} (1.3, 1.4)", "The result uses §1.1 (1.3, 1.4)", ["1.1", "1.3", "1.4"], None),
+            # after an id with its sign the list is read as any other
+            (f"{a}, Layers 2 (2.1) and 3", "§1.1, Layers 2 (2.1) and 3", ["1.1", "2.1", "3.1"], None),
+            (f"{a}, Layers 2, 3.1 and 4", "§1.1, Layers 2, 3.1 and 4", ["1.1", "2.1", "3.1", "4.1"], None),
         ]
         rest = "## Layer 1: One\n\n" + "".join(f"### 1.{i} {t}\n\n*Needs:* none.\n\n" for i, t in enumerate(
             ("First", "Second", "Third", "Fourth", "Fifth"), 1))
@@ -775,6 +789,45 @@ substitution; Alpha §1.2 for the topology.
                 item = items[f"Alpha.5.{i}"]
                 self.assertEqual((item["needs"], item["clauses"].get("held")),
                                  (["Beta.1.3" if n == "Beta" else f"Alpha.{n}" for n in needs], held))
+
+    def test_a_number_of_the_sentence_ends_the_list_of_a_link(self) -> None:
+        # a number that no sign makes an id does not go on from a link: a word with a hyphen, a count, a year, a
+        # formula, a name with a number, an item of the section or a source's; after an opener or a name too
+        a, layer = "[§1.1](#11-first)", "[Layer 2](#layer-2-two)"
+        cases = [(f"{before}{a}{after}", ["1.1"]) for before in ("", "The result uses ", "Mathlib groups, ")
+                 for after in (" and 2-adic Hodge theory", " and 2-torsion", ", 3-manifolds", " or 3 lemmas", ", 2024",
+                               " and 3 × 3 matrices", " (2) and 3", " and Lean 3.1")]
+        cases += [(f"The result uses {a} and {what}", ["1.1"]) for what in (
+            "K3 surfaces", "GL_2 theory", "2D theory", "Lean 1.3")]
+        cases += [(f"{layer} and {what}", ["2.1"]) for what in (
+            "2-adic Hodge theory", "3-torsion", "3 lemmas", "3\nlemmas", "3 × 3 matrices", "SGA 3.1",
+            "SGA theorem 3.1", "2024")]
+        cases += [(f"Mathlib groups, {a}, §1.2 and 3 lemmas", ["1.1", "1.2"]),
+                  (f"The result uses {a}, 1.2 and 3-torsion, 1.3", ["1.1", "1.2"]),
+                  (f"{a}, 1.2-raw and 1.3", ["1.1", "1.2", "1.3"]),              # an item named after its section
+                  (f"{layer} and 3 radical theory", ["2.1", "3.1"])]             # as `Layers 2 and 3 radical theory`
+        rest = "".join(f"### 1.{i} {t}\n\n*Needs:* none.\n\n" for i, t in enumerate(("First", "Second", "Third"), 1))
+        rest += "".join(f"## Layer {i}: {t}\n\n### {i}.1 In {t}\n\n*Needs:* none.\n\n" for i, t in (
+            (2, "Two"), (3, "Three")))
+        uses = "".join(f"### 5.{i} Consumer\n\n*Needs:* {line}\n\n" for i, (line, _n) in enumerate(cases, 1))
+        root = self.tree("prose-numbers", {"Alpha": f"# Roadmap: alpha\n\n## Layer 1: One\n\n{rest}## Layer 5: Five\n\n"
+                                                    f"{uses}"}, goals={"G": goal(("Alpha", None))})
+        items = self.items(self.generate(root, "G"))
+        for i, (line, needs) in enumerate(cases, 1):
+            with self.subTest(line=line):
+                item = items[f"Alpha.5.{i}"]
+                self.assertEqual((item["needs"], item["clauses"].get("held")), ([f"Alpha.{n}" for n in needs], None))
+        # the layer of such a number needs the section that names it: no cycle, and the list keeps its marker
+        text = "# Roadmap: alpha\n\n## Layer 1: One\n\n### 1.1 First\n\n*Needs:* none.\n\n## Layer 2: Two\n\n" \
+               "### 2.1 Second\n\n*Needs:* §3.1.\n\n## Layer 3: Three\n\n### 3.1 Third\n\n" \
+               "*Needs:* [§1.1](#11-first) and 2-adic Hodge theory.\n"
+        root = self.tree("prose-number-cycle", {"Alpha": text}, goals={"G": goal(("Alpha", None), assignable=True)})
+        code, output = self.command(root)("--fix")
+        self.assertEqual(code, 0, output)
+        text = (root / "goals" / "G-items.md").read_text(encoding="utf-8")
+        self.assertEqual(worker_read(text)[1], [])
+        self.assertEqual({k: v["needs"] for k, v in self.items(text).items()},
+                         {"Alpha.1.1": [], "Alpha.2.1": ["Alpha.3.1"], "Alpha.3.1": ["Alpha.1.1"]})
 
     def test_links_scope_dependencies(self) -> None:
         # a clause of a Dependencies subsection is about the sections of the layer its links name, with a sign or

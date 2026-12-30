@@ -370,7 +370,10 @@ Both files are generated from the roadmaps' READMEs:
   links to its own sections and layers whose text starts with the id, with a
   sign or not (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`; either end of a
   range may be such a link, `[§1.1](#11-title)–[§1.3](#13-title)`, and a list
-  goes on after one as after an id with its sign, `[§1.1](#11-title) or 1.3`), and
+  goes on after one as after an id with its sign, `[§1.1](#11-title) or 1.3`,
+  but not with a number of the sentence, `[§1.1](#11-title) and 2-adic Hodge
+  theory`, `[Layer 2](#layer-2-title) and 3 lemmas`: after a link to a section
+  such as `§1.1` a whole number needs its sign), and
   citations of other roadmaps (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
   `Name Layers 3 and 5`, `Name A5.3`; a name may also be written
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,
