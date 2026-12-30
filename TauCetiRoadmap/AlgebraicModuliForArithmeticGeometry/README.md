@@ -146,7 +146,9 @@ quotient `classifyingMap`, with `classifyingMap_projection` and, for sections,
 `pullback_universalQuotient_sectionOfQuotient`; the rank-one comparison `rankOne` and
 `isIso_universalQuotient_of_isInvertible`; and for the projection `isSeparated_projection`,
 `isProper_projection` (E finite type) and `locallyOfFinitePresentation_projection` (E finitely
-presented). The uniqueness of the classifying map and projectivity locally on S are not there.
+presented). For E of finite type the projection is projective over S, by the instance for
+`projection` of `TauCeti.AlgebraicGeometry.IsProjective`. The uniqueness of the classifying map is
+not there.
 
 *Needs:* SchemeAndStackFoundations §0.3, StableReduction Layer 2, AlgebraicVectorBundles L0C, Mathlib `SymmetricAlgebra`, Mathlib `AlgebraicGeometry.Scheme.Modules`, Mathlib `AlgebraicGeometry.Scheme.Modules.pullback`, Mathlib `AlgebraicGeometry.Scheme.Modules.pullbackComp`, Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`, SchemeAndStackFoundations §5.4.
 
@@ -172,7 +174,11 @@ The API provides:
 
 *In Tau Ceti:* in the same namespace, the invertible sheaves `twistingSheaf`, the comparisons
 `unitIsoTwistingSheafZero`, `twistingSheafTensorProductIso` and `pullbackHomTwistingSheafIso`, and
-`lineBundleClass_twistingSheaf_eq_zpow`. The unit and associativity coherence is not there.
+`lineBundleClass_twistingSheaf_eq_zpow`. On sections, `twistingSheafTensorProductIso_hom_tmul` says
+that the tensor comparison is multiplication, and in `CategoryTheory.CommMon` the laws
+`relativeProjTwistingSheafMul_assoc`, `relativeProjTwistingSheafMul_comm` and
+`relativeProjTwistingSheafMul_relativeProjUnitIsoTwistingSheafZero_hom_app` give associativity,
+commutativity and the unit. The coherence diagrams for the isomorphisms are not there.
 
 *Needs:* `ProjectiveBundles.projectiveBundle`, StableReduction Layer 2, Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`, Tau Ceti `AlgebraicGeometry.Scheme.Modules.instMonoidalCategory`, Mathlib `AlgebraicGeometry.Scheme.Modules.pullback`.
 
@@ -10613,9 +10619,10 @@ RankGapsOnThickCrosses uses regularity for an ample line bundle with uniform con
 
 ## Scope and ownership
 
-**This roadmap owns** the comparison theorems, twist operations, cup products and direct images
-for Tau Ceti's projective bundle `P(E) = Proj Sym E` of an arbitrary quasi-coherent module; coherent Grassmannians of finite-type
-modules, the Plücker embedding, partial and complete flag bundles, and smoothness and tangent spaces
+**This roadmap owns** the projective bundle `P(E) = Proj Sym E` of an arbitrary quasi-coherent
+module, realised by Tau Ceti's `projectiveBundle`, with its comparison theorems, twists, cup
+products and direct images; coherent Grassmannians of finite-type modules,
+the Plücker embedding, partial and complete flag bundles, and smoothness and tangent spaces
 of the Grassmannians of locally free modules; relative very ampleness over an arbitrary base;
 Hilbert–Serre, Hilbert polynomials, Castelnuovo–Mumford regularity, Chow parameters,
 characteristic-free bounded-support parameters, bigness and numerical boundedness; determinantal and

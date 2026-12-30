@@ -3,5 +3,5 @@ roadmap = "AlgebraicModuliForArithmeticGeometry"
 fp_rule = 1
 kind = "editorial"
 sections = 102
-digest = "d12f0d7a4ddfcd53180c85d4b83afef5df99b2c03ba5e605a614d678d5ac887b"
+digest = "348cd2e7506765cfda97805342f080cf24456af82d47239d9a1c5cff26cd1800"
 note = "The opening, 1.1, 1.1a and 1.4 name the declarations of the pinned Tau Ceti that already prove parts of them, and 1.1a drops the signatures these repeat; what must hold is unchanged, and what Tau Ceti lacks stays a target. The other sections change only through the opening."
