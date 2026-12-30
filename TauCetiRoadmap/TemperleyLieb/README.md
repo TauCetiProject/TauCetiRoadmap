@@ -541,8 +541,10 @@ Chen, Remark 2.1.3, p. 8). *Needs:*
 For the linear category the useful form names the loop value: monoidally `R`-linear functors
 `TL(R, δ) ⥤ C` into an `R`-linear monoidal target correspond to self-dualities with
 `η ≫ ε = δ • 𝟙 (𝟙_ C)`. It is what the evaluation representation (§3.6) consumes. Its
-declarations, which we call TLCat.lift and TLCat.lift_unique, are stated among `R`-linear strong
-monoidal functors. The target binders are `[Category C] [Preadditive C] [Linear R C]
+declarations, which we call TLCat.lift and TLCat.lift_unique, are stated among additive `R`-linear
+strong monoidal functors; additivity is a separate hypothesis because Mathlib's `Functor.Linear`
+only asks for `F.map (r • f) = r • F.map f`, which over `R = 𝔽₂` does not imply it. The target
+binders are `[Category C] [Preadditive C] [Linear R C]
 [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear R C]`, each carried by every
 declaration that mentions `C`; an `R`-linear strong monoidal functor out of `TL(R, δ)` forces the
 left action of `δ • 𝟙 (𝟙_ C)` on `V` to be `δ • 𝟙 V`, which needs the last two. With them:
@@ -551,9 +553,10 @@ left action of `δ • 𝟙 (𝟙_ C)` on `V` to be `δ • 𝟙 V`, which needs
 def TLCat.lift (V : C) [ExactPairing V V] (hδ : η_ V V ≫ ε_ V V = δ • 𝟙 (𝟙_ C)) :
     TLCat R δ ⥤ C
 instance : (TLCat.lift R δ V hδ).Monoidal
+instance : (TLCat.lift R δ V hδ).Additive
 instance : (TLCat.lift R δ V hδ).Linear R
 def TLCat.liftObjIso : (TLCat.lift R δ V hδ).obj (TLCat.of 1) ≅ V
-theorem TLCat.lift_unique (G : TLCat R δ ⥤ C) [G.Monoidal] [G.Linear R]
+theorem TLCat.lift_unique (G : TLCat R δ ⥤ C) [G.Monoidal] [G.Additive] [G.Linear R]
     (e : G.obj (TLCat.of 1) ≅ V) (he : SendsSelfDuality G V e) :
     ∃ i : G ≅ TLCat.lift R δ V hδ, NatTrans.IsMonoidal i.hom ∧
       i.hom.app (TLCat.of 1) = e.hom ≫ (TLCat.liftObjIso R δ V hδ).inv

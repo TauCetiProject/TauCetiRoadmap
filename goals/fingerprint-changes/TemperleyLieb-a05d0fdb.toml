@@ -1,0 +1,7 @@
+[[section]]
+key = "TemperleyLieb.3.1a"
+from_fp = "f0999bd46b07"
+to_fp = "e5f075a246e4"
+fp_rule = 1
+kind = "strengthened"
+note = "TLCat.lift_unique is false without additivity of the functor, which Mathlib's Functor.Linear does not include; the section now assumes it there and asks for the Additive instance of TLCat.lift."
