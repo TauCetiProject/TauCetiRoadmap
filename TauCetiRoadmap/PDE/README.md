@@ -1401,10 +1401,16 @@ not bounded on `L¹` or on `L^∞`; the endpoints are weak `(1,1)` and `L^∞ �
   Riesz projection satisfies them too; `m(ξ) = ξ` does not (unbounded), matching that `d/dx` is
   unbounded on every `Lᵖ`.
 
+*In Tau Ceti:* for the multiplier theorem with `⌊n/2⌋ + 1` derivatives,
+`TauCeti.exists_eLpNorm_fourierMultiplierCLM_le_of_norm_iteratedFDeriv_le`, and, for symbols of
+temperate growth, `TauCeti.exists_fourierMultiplierCLM_eq_and_norm_le_of_norm_iteratedFDeriv_le`
+(`TauCeti/Analysis/Fourier/MihlinHormander.lean`).
+
 *Needs:* for the Calderón–Zygmund decomposition: §2.1's dyadic cubes and the Lebesgue
 differentiation theorem; for the weak `(1,1)` and `Lᵖ` bounds: the decomposition, §2.2
-Marcinkiewicz and duality; for Mihlin–Hörmander: the `Lᵖ` bounds, Mathlib `FourierMultiplier`
-and Plancherel.
+Marcinkiewicz and duality; for Mihlin–Hörmander: Tau Ceti's `L²` Fourier
+multiplier `MeasureTheory.Lp.fourierMultiplierCLM`, the Calderón–Zygmund theorem under Hörmander's
+integral condition (Tau Ceti `TauCeti.exists_eLpNorm_le_of_hormander`) and Plancherel.
 
 ### 2.4 Gehring, BMO and VMO (B11)
 

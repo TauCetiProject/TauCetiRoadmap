@@ -1,7 +1,7 @@
 [[section]]
 key = "PDE.2.3"
 from_fp = "aeaaf6ec9c51"
-to_fp = "9ad0d6d6fbcd"
+to_fp = "5a467506fdbf"
 fp_rule = 1
 kind = "strengthened"
 note = "With ⌊n/2⌋ + 1 derivatives the kernel of a Mihlin–Hörmander multiplier need not be a standard kernel, and Mathlib's multiplier on tempered distributions is 0 for symbols without temperate growth; the section now asks for the bounded extension from L² ∩ Lᵖ, and for a standard kernel when there are more than n + δ derivatives."
