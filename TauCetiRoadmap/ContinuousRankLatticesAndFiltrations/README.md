@@ -1,6 +1,8 @@
 # Roadmap: continuous rank lattices and their filtrations
 
-**Summary.** A continuous rank lattice is a lattice L with least and greatest elements and a real rank val that is modular, val(a ⊔ b) + val(a ⊓ b) = val(a) + val(b), strictly monotone, zero at the bottom, and has limits along monotone sequences on which it is bounded. Examples are the submodules of a module of finite length ranked by length, the measure algebra of a finite measure ranked by measure, and the projections of a von Neumann algebra with a faithful normal tracial state ranked by the trace. On such lattices the roadmap develops two independent theories. *Square-integrable filtrations* are decreasing, left-continuous families (x_a) indexed by ℝ that run from the top to the bottom, with a second-moment condition on a ↦ val(x_a); in the measure algebra they are the level sets {X ≥ a} of square-integrable random variables. A *submodule system* over a commutative ring R is an R-module W with, for each finite type ι, a family of distinguished submodules of W^ι closed under intersection, sum, and images and preimages under matrices over R, often with a relative size satisfying four axioms.
+**Summary.** The rank formula in RealisationOfMatrixRankFunctionals expresses the rank of a subspace word as the difference of two column-span ranks in a finite-mass submodule system. This roadmap supplies those systems and their rank theory.
+
+A continuous rank lattice is a lattice L with least and greatest elements and a real rank val that is modular, val(a ⊔ b) + val(a ⊓ b) = val(a) + val(b), strictly monotone, zero at the bottom, and has limits along monotone sequences on which it is bounded. Examples are the submodules of a module of finite length ranked by length, the measure algebra of a finite measure ranked by measure, and the projections of a von Neumann algebra with a faithful normal tracial state ranked by the trace. On such lattices the roadmap develops two independent theories. *Square-integrable filtrations* are decreasing, left-continuous families (x_a) indexed by ℝ that run from the top to the bottom, with a second-moment condition on a ↦ val(x_a); in the measure algebra they are the level sets {X ≥ a} of square-integrable random variables. A *submodule system* over a commutative ring R is an R-module W with, for each finite type ι, a family of distinguished submodules of W^ι closed under intersection, sum, and images and preimages under matrices over R, often with a relative size satisfying four axioms.
 
 The headline theorems:
 
@@ -31,7 +33,7 @@ Below, Layer 1 treats real-valued lattices, the rank distance and the classical 
   - real-valued and continuous rank lattices are predicates on a function val on a lattice, `IsRealValuedLattice` and `IsContinuousRankLattice`, with rd and rel as `rankDist` and `relRank`;
   - the filtration strand takes a continuous rank lattice with its complete-lattice structure, which exists and is unique by 1.3(d), so that the joins and meets of 3.1 and 7.1 are those of the lattice; L² filtrations are the functions ℝ → L satisfying `IsSquareIntegrableFiltration`, and `SquareIntegrableFiltration` is their set as a type;
   - a joint rank measure is a measure satisfying `IsJointRankMeasure`, and moments are integrals against it; the distance is `filtrationDist`, defined by the formula of 5.1, and the completeness statement takes a metric on the filtrations tied to it, whose existence is the theorem of 5.3;
-  - a submodule system is a family D(ι) of sets of submodules of W^ι, indexed by all types ι of the lowest universe, with the axioms required for finite ι (`IsSubmoduleSystem`), and `distLattice` is the sublattice of distinguished subspaces of W^ι; morphisms and congruence preorders are families of maps and relations on all submodules, with the conditions required on distinguished ones (`IsSystemHom`, `IsCongruencePreorder`); a relative size is defined on all pairs of submodules, with its axioms required on distinguished ones (`IsMeasuredSystem`, `IsFiniteMassSystem`).
+  - a submodule system is a family D(ι) of sets of submodules of W^ι, indexed by all types ι of the lowest universe, with the axioms required for finite ι (`IsSubmoduleSystem`), and `distLattice` is the sublattice of distinguished subspaces of W^ι; a relative size is defined on all pairs of submodules, with its axioms required on distinguished ones (`IsMeasuredSystem`, `IsFiniteMassSystem`).
 
   Every headline statement is in the Lean file. The other targets, their Checks and the worked examples are not restated there; among them is rank–nullity in a measured system (10.2), which follows from three of the axioms of 10.1.
 
@@ -138,7 +140,7 @@ Route:
 
   Modularity of these projection lattices then follows from 1.1. The general statement, that the projections of M form a modular lattice exactly when M is finite, belongs to VonNeumannAlgebras V5.LatticeFinite.
 
-*Needs:* 1.1, 1.3; Mathlib `Module.length`, `Module.length_eq_add_of_exact`, `Submodule.height_strictMono`, `Submodule.finrank_sup_add_finrank_inf_eq`, `MeasureTheory.measure_union_add_inter`; Tau Ceti `TauCeti.FiniteMeasuredSets`, `TauCeti.FiniteMeasuredSets.mk_le_mk_iff`, `TauCeti.FiniteMeasuredSets.mk_eq_mk_iff_ae_eq`, `TauCeti.FiniteMeasuredSets.dist_mk_mk`; VonNeumannAlgebras Layer 2 (projection lattice, Vigier's theorem, Kaplansky's parallelogram law), V4.Core (normality as preservation of bounded increasing nets), V4.Normality (the tracial predicate), Layer 5 (the faithful normal trace of a II₁ factor, exists_faithful_tracialState there, and its values).
+*Needs:* 1.1, 1.3; Mathlib `Module.length`, `Module.length_eq_add_of_exact`, `Submodule.height_strictMono`, `Submodule.finrank_sup_add_finrank_inf_eq`, `MeasureTheory.measure_union_add_inter`; Tau Ceti `TauCeti.FiniteMeasuredSets`, `TauCeti.FiniteMeasuredSets.mk_le_mk_iff`, `TauCeti.FiniteMeasuredSets.mk_eq_mk_iff_ae_eq`, `TauCeti.FiniteMeasuredSets.dist_mk_mk`; VonNeumannAlgebras Layer 2 (projection lattice, Vigier's theorem, Kaplansky's parallelogram law), VonNeumannAlgebras §V4.Core (normality as preservation of bounded increasing nets), VonNeumannAlgebras §V4.Normality (the tracial predicate), VonNeumannAlgebras Layer 5 (the faithful normal trace of a II₁ factor, exists_faithful_tracialState there, and its values).
 
 **Checks.**
 
@@ -156,7 +158,7 @@ The submodules of a module of finite length; the subspaces of K² with three dis
 
 ### Dependencies
 
-1.1 uses Mathlib's modular lattices. 1.2 uses 1.1. 1.3 uses 1.1–1.2. 1.4 uses 1.1 and 1.3, Mathlib's module length, the Tau Ceti measure algebra and VonNeumannAlgebras Layers 2, 4 and 5.
+1.1 uses Mathlib's modular lattices. 1.2 uses 1.1. 1.3 uses 1.1–1.2. 1.4 uses 1.1 and 1.3, Mathlib's module length, the Tau Ceti measure algebra, VonNeumannAlgebras Layers 2 and 5, and VonNeumannAlgebras §§V4.Core and V4.Normality.
 
 ## Layer 2: Two decreasing chains in a modular lattice
 
@@ -200,7 +202,7 @@ An induction on the sizes of s and t gives another route.
 **Checks.**
 
 - *Measure algebra.* Let x(a) = [X ≥ a] and y(b) = [Y ≥ b] for random variables X, Y. Then E(s) is the event that (X, Y) lies in the union of the quadrants Q(p), p ∈ s. The identity says that the intersection of two such unions is the union of the pairwise intersections Q(p) ∩ Q(q) = Q(max(p, q)).
-- *Two lines in K².* Take x = (K², ℓ₁) and y = (K², ℓ₂) on P = Q = {1 < 2}, s = {(2, 1), (1, 2)} and t = {(2, 2)}. Then E(s) = ℓ₁ ⊔ ℓ₂ = K² and E(t) = ℓ₁ ⊓ ℓ₂ = 0. Both sides equal 0. This lattice is modular and not distributive.
+- *Two lines in K².* Take distinct lines ℓ₁, ℓ₂, x = (K², ℓ₁) and y = (K², ℓ₂) on P = Q = {1 < 2}, s = {(2, 1), (1, 2)} and t = {(2, 1)}. Then E(s) = ℓ₁ ⊔ ℓ₂ = K² and E(t) = ℓ₁. The left side is K² ⊓ ℓ₁ = ℓ₁; the right side is ℓ₁ ⊔ (ℓ₁ ⊓ ℓ₂) = ℓ₁. This lattice is modular and not distributive.
 
 (AAC26, SS/MeasuredSystems/DirectedPartialSups.lean, SS/MeasuredSystems/CardDistBoundCondition.lean.)
 
@@ -785,7 +787,7 @@ Route: each is an image or a preimage under coordinate matrices, or an intersect
   - each is preserved by A ↦ A ∩ C and A ↦ A + C;
   - together they are preserved by images and preimages under matrices.
 
-The kernel preorder of a morphism φ, A ≼ B exactly when φA ⊆ φB, is a congruence preorder. Lean: `IsSystemHom` and `IsCongruencePreorder`.
+The kernel preorder of a morphism φ, A ≼ B exactly when φA ⊆ φB, is a congruence preorder.
 
 *Needs:* 9.1; Mathlib `BoundedLatticeHom`.
 

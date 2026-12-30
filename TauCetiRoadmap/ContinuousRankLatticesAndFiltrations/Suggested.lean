@@ -39,8 +39,8 @@ Conventions of the formal statements:
   a `MetricSpace` with the given distance, and a statement under an instance binder with a
   hypothesis `hd` identifying `dist` with the formula.
 * A submodule system is a family `D ι` of submodules of `ι → W` indexed by every `ι : Type`; its
-  axioms speak only of finite `ι`. Morphisms, preorders and the relative size `rel` are total
-  functions, and their axioms constrain them on distinguished submodules only.
+  axioms speak only of finite `ι`. The relative size `rel` is a total function, and its axioms
+  constrain it on distinguished submodules only.
 * Square-integrable filtrations are left-continuous: `x a` is the meet of the `x b` for `b < a`.
 
 Targets other than the headlines are not restated here; README.md states them. Among them is
@@ -295,42 +295,6 @@ instance {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W] [Module R W]
       simp [matrixAct]
     rw [h0, Submodule.comap_zero] at h
     exact h)
-
-/-- README 9.3: a family of maps `φ ι` from submodules of `W^ι` to submodules of `W'^ι` is a
-morphism of the submodule systems `D → D'` if it maps distinguished subspaces to distinguished
-subspaces, is a bounded-lattice homomorphism on them, and commutes with images and preimages under
-matrices. -/
-structure IsSystemHom {R : Type u} {W : Type v} {W' : Type*} [CommRing R] [AddCommGroup W]
-    [Module R W] [AddCommGroup W'] [Module R W'] (D : (ι : Type) → Set (Submodule R (ι → W)))
-    (D' : (ι : Type) → Set (Submodule R (ι → W')))
-    (φ : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W')) : Prop where
-  mapsTo : ∀ {ι : Type} [Finite ι] {A}, A ∈ D ι → φ ι A ∈ D' ι
-  map_bot : ∀ (ι : Type) [Finite ι], φ ι ⊥ = ⊥
-  map_top : ∀ (ι : Type) [Finite ι], φ ι ⊤ = ⊤
-  map_inf : ∀ {ι : Type} [Finite ι] {A B}, A ∈ D ι → B ∈ D ι → φ ι (A ⊓ B) = φ ι A ⊓ φ ι B
-  map_sup : ∀ {ι : Type} [Finite ι] {A B}, A ∈ D ι → B ∈ D ι → φ ι (A ⊔ B) = φ ι A ⊔ φ ι B
-  map_image : ∀ {ι κ : Type} [Fintype ι] [Finite κ] (t : Matrix κ ι R) {A},
-    A ∈ D ι → φ κ (A.map (matrixAct t)) = (φ ι A).map (matrixAct t)
-  map_preimage : ∀ {ι κ : Type} [Fintype ι] [Finite κ] (t : Matrix κ ι R) {B},
-    B ∈ D κ → φ ι (B.comap (matrixAct t)) = (φ κ B).comap (matrixAct t)
-
-/-- README 9.3: a congruence preorder on a submodule system is a family of preorders on the
-distinguished subspaces that contain inclusion, are preserved by `A ↦ A ∩ C` and `A ↦ A + C`, and
-are preserved by images and preimages under matrices. -/
-structure IsCongruencePreorder {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W]
-    [Module R W] (D : (ι : Type) → Set (Submodule R (ι → W)))
-    (r : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → Prop) : Prop where
-  of_le : ∀ {ι : Type} [Finite ι] {A B}, A ∈ D ι → B ∈ D ι → A ≤ B → r ι A B
-  trans : ∀ {ι : Type} [Finite ι] {A B C}, A ∈ D ι → B ∈ D ι → C ∈ D ι →
-    r ι A B → r ι B C → r ι A C
-  inf_right : ∀ {ι : Type} [Finite ι] {A B C}, A ∈ D ι → B ∈ D ι → C ∈ D ι →
-    r ι A B → r ι (A ⊓ C) (B ⊓ C)
-  sup_right : ∀ {ι : Type} [Finite ι] {A B C}, A ∈ D ι → B ∈ D ι → C ∈ D ι →
-    r ι A B → r ι (A ⊔ C) (B ⊔ C)
-  image : ∀ {ι κ : Type} [Fintype ι] [Finite κ] (t : Matrix κ ι R) {A B}, A ∈ D ι → B ∈ D ι →
-    r ι A B → r κ (A.map (matrixAct t)) (B.map (matrixAct t))
-  preimage : ∀ {ι κ : Type} [Fintype ι] [Finite κ] (t : Matrix κ ι R) {A B}, A ∈ D κ →
-    B ∈ D κ → r κ A B → r ι (A.comap (matrixAct t)) (B.comap (matrixAct t))
 
 /-! ## Layer 10: Measured and finite-mass systems -/
 
