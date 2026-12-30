@@ -3,11 +3,11 @@
 **Summary.** A linear wave equation on a curved spacetime is governed by a normally hyperbolic
 operator, a second-order operator whose principal symbol is the metric. This roadmap builds the
 theory of such operators on Lorentzian manifolds, from local fundamental solutions to global ones.
-Every normally hyperbolic operator is a connection d'Alembertian plus a potential, and its
-characteristic hypersurfaces are the null hypersurfaces. Marcel Riesz's holomorphic family of
-distributions on Minkowski space gives the fundamental solutions of the wave and Klein–Gordon
-operators in every dimension. Transplanted to convex domains of a curved spacetime by the
-exponential map, and combined with Hadamard's transport equations along radial geodesics, it gives
+Every normally hyperbolic operator is a connection d'Alembertian plus a potential, and on a bundle
+of nonzero rank its characteristic hypersurfaces are the null hypersurfaces. Marcel Riesz's
+holomorphic family of distributions on Minkowski space gives the fundamental solutions of the wave
+and Klein–Gordon operators in every dimension. Transplanted to convex domains of a curved spacetime
+by the exponential map, and combined with Hadamard's transport equations along radial geodesics, it gives
 local fundamental solutions; in even spacetime dimension they split into a part on the light cone
 and a smooth tail, and Huygens' principle holds exactly when the tail vanishes. The energy–momentum
 tensor of a wave satisfies the dominant energy condition, which gives energy estimates, uniqueness

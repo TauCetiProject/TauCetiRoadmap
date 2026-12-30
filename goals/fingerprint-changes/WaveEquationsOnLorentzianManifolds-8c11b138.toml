@@ -1,7 +1,15 @@
 [[section]]
 key = "WaveEquationsOnLorentzianManifolds.1.1"
 from_fp = "ca13265fca87"
-to_fp = "b0497a71ad31"
+to_fp = "70836d2bd2f0"
 fp_rule = 1
 kind = "editorial"
 note = "The two equivalences for characteristic covectors and hypersurfaces gain the hypothesis that the bundle has nonzero rank, without which they are false; the section asks for nothing more."
+
+[[roadmap]]
+roadmap = "WaveEquationsOnLorentzianManifolds"
+kind = "editorial"
+fp_rule = 1
+sections = 60
+digest = "c1054269f3672fbca51aca6589fc8b5e87e069990b30d59c3a0f7c26a359c600"
+note = "Only the sentence of the Summary on characteristic hypersurfaces changes: it gains the hypothesis of nonzero rank, with section 1.1; the text and the Lean signatures of these sections are unchanged."
