@@ -6,10 +6,11 @@
 
 A credit, a target marker or an assessment names the text it judged by a fingerprint and its rule
 (`section_fingerprints.py`), and a fingerprint of one rule says nothing about one of another. RECORDS has
-one line per record, `KEY FP ROADMAP_COMMIT`: the section, the rule 1 fingerprint the record names and the
-commit of this repository it was made against, which every such record carries. The section's text is read
-at that commit, its rule 1 fingerprint must be the one named, and the rule 2 fingerprint and context digest
-of the same text go into a new record file, `goals/fingerprint-changes/NAME.toml`:
+one line per record, `KEY FP ROADMAP_COMMIT`: the section, the rule 1 fingerprint the record names, its
+first 12 digits or more of them, and the commit of this repository it was made against, which every such
+record carries. The section's text is read at that commit, its rule 1 fingerprint must begin with every
+digit given, and the rule 2 fingerprint and context digest of the same text go into a new record file,
+`goals/fingerprint-changes/NAME.toml`, which names each fingerprint by its first 12 digits:
 
     [[conversion]]
     key = "BelyiMaps.1.1"
@@ -26,7 +27,8 @@ earlier text, and so is each text that `editorial` entries lead to from a record
 
 A line is refused, by name, when its commit is not in this repository, when no text of the section there
 has that fingerprint, or when a change classified `strengthened` starts from it: some strengthened a
-section through its shared text, which a conversion would undo. A refused record is not lost:
+section through its shared text, which a conversion would undo. A later text that only refused lines lead
+to is not converted either, since that would carry their records over. A refused record is not lost:
 `section_state` reports a record that no conversion covers as due for an audit. What an earlier file
 converts gets no second entry. The exit status is 1 when any line is refused; the rest are written.
 
@@ -52,8 +54,9 @@ LINE = re.compile(r"(\S+)\s+([0-9a-f]{12,64})\s+([0-9a-f]{40})")
 
 
 def texts_at(root: pathlib.Path, commit: str, keys) -> dict[str, dict[str, set[tuple[str, str]]]]:
-    """key -> {rule 1 fingerprint: {(rule 2 fingerprint, context digest)}} at `commit`, for each of `keys`:
-    more than one fingerprint when lines of a README share the key, and none for a key it does not define."""
+    """key -> {whole rule 1 fingerprint: {(rule 2 fingerprint, context digest)}} at `commit`, for each of
+    `keys`: more than one fingerprint when lines of a README share the key, and none for a key it does not
+    define."""
     out: dict[str, dict[str, set[tuple[str, str]]]] = {key: collections.defaultdict(set) for key in keys}
     with tempfile.TemporaryDirectory() as tmp:
         gg.checkout_at(root, commit, pathlib.Path(tmp), lists=True)
@@ -72,9 +75,14 @@ def texts_at(root: pathlib.Path, commit: str, keys) -> dict[str, dict[str, set[t
                 titles = gg.assignable_titles(rm, gg.named_ids(tree, [rm])[rm])
             for key in of:
                 for u, _title, _ids in titles.get(key.partition(".")[2], {}).values():
-                    out[key][first(u)[:gg.FP_SHOWN]].add(
+                    out[key][first(u)].add(
                         (tree.fingerprint(u)[:gg.FP_SHOWN], tree.fingerprint.context(u)))
     return out
+
+
+def named(texts: dict[str, set[tuple[str, str]]], fp: str) -> set[tuple[str, str]]:
+    """What the texts of one section (`texts_at`) whose rule 1 fingerprint begins with the digits `fp` have."""
+    return set().union(*(found for whole, found in texts.items() if whole.startswith(fp)))
 
 
 def rule_changes(records: dict[str, dict]) -> tuple[dict, dict, dict, set[str]]:
@@ -120,14 +128,15 @@ def carried(key: str, fp: str, editorial: dict) -> list[str]:
 def convert(root: pathlib.Path, wanted: list[tuple[str, str, str]],
             records: dict[str, dict]) -> tuple[list[dict], list[str]]:
     """The conversions that `records` lacks, of the records `wanted`, (key, fp, commit), and of the texts
-    that rule 1 changes end at; and the refusals."""
+    that rule 1 changes end at; and the refusals. An `fp` of `wanted` may have more digits than the
+    `FP_SHOWN` that a conversion keeps: each is held to the text's fingerprint."""
     editorial, strengthened, ends, bulk = rule_changes(records)
     have = {(e["key"], e["from_fp"]) for r in records.values() for e in r.get("conversion", [])
             if (e["from_rule"], e["to_rule"]) == (FROM_RULE, TO_RULE)}
     refused, onward = [], set()
     by_commit = collections.defaultdict(set)
-    for key, fp, commit in sorted({(key, fp[:gg.FP_SHOWN], commit) for key, fp, commit in wanted}):
-        texts = carried(key, fp, editorial)
+    for key, fp, commit in sorted(set(wanted)):
+        texts = carried(key, fp[:gg.FP_SHOWN], editorial)
         files = [f for t in texts for _to, f in strengthened.get((key, t), ())]
         if files:
             refused.append(f"{key} {fp}: strengthened since, by {', '.join(files)}")
@@ -138,8 +147,9 @@ def convert(root: pathlib.Path, wanted: list[tuple[str, str, str]],
             by_commit[commit].add((key, fp))
             onward |= {(key, t) for t in texts[1:]}
     # what a text strengthened again ends at is converted, and that text is not
-    onward |= {(key, to) for (key, _f), rows in strengthened.items() for to, _w in rows
-               if not any((key, t) in strengthened for t in carried(key, to, editorial))}
+    keep = {(key, to) for (key, _f), rows in strengthened.items() for to, _w in rows
+            if not any((key, t) in strengthened for t in carried(key, to, editorial))}
+    onward |= keep
     commits = {where: landed_at(root, where) for where in {ends[t] for t in onward - have}}
     for text in onward - have:
         if commits[ends[text]] is None:
@@ -149,22 +159,30 @@ def convert(root: pathlib.Path, wanted: list[tuple[str, str, str]],
 
     rows = {}
     for commit, of in sorted(by_commit.items()):
-        of = {t for t in of if t not in have and t not in rows}
+        # digits past those a conversion keeps are checked even when the text is converted already
+        done = have | rows.keys()
+        of = {(key, fp) for key, fp in of if len(fp) > gg.FP_SHOWN or (key, fp) not in done}
         try:
             texts = texts_at(root, commit, {key for key, _fp in of}) if of else {}
         except gg.GoalError as e:
             refused += [f"{key} {fp}: {commit} cannot be read: {e}" for key, fp in sorted(of)]
             continue
         for key, fp in sorted(of):
-            found = texts[key].get(fp, set())
+            found = named(texts[key], fp)
             if len(found) != 1:
                 refused.append(f"{key} {fp}: " + ("two texts have" if found else "no text of the section has")
                                + f" it at {commit}")
                 continue
             [(to, context)] = found
-            rows[key, fp] = {"key": key, "from_rule": FROM_RULE, "from_fp": fp, "to_rule": TO_RULE, "to_fp": to,
-                             "context": context, "roadmap_commit": commit}
-    return [rows[k] for k in sorted(rows)], refused
+            text = key, fp[:gg.FP_SHOWN]
+            if text not in have:
+                rows.setdefault(text, {"key": key, "from_rule": FROM_RULE, "from_fp": text[1], "to_rule": TO_RULE,
+                                       "to_fp": to, "context": context, "roadmap_commit": commit})
+    # a text that only refused lines lead to stays unconverted: its row would carry their records over
+    for key, fp in {(key, fp[:gg.FP_SHOWN]) for key, fp, _commit in wanted}:
+        if (key, fp) in rows or (key, fp) in have:
+            keep |= {(key, t) for t in carried(key, fp, editorial)}
+    return [rows[k] for k in sorted(rows) if k in keep], refused
 
 
 def check(root: pathlib.Path, records: dict[str, dict]) -> list[str]:
@@ -179,9 +197,9 @@ def check(root: pathlib.Path, records: dict[str, dict]) -> list[str]:
         except gg.GoalError as e:
             out += [f"{at}: {commit} cannot be read: {e}" for at, _e in of]
             continue
-        out += [f"{at}: {commit} gives {sorted(texts[e['key']].get(e['from_fp'], ()))}, not "
+        out += [f"{at}: {commit} gives {sorted(named(texts[e['key']], e['from_fp']))}, not "
                 f"{(e['to_fp'], e['context'])}" for at, e in of
-                if texts[e["key"]].get(e["from_fp"]) != {(e["to_fp"], e["context"])}]
+                if named(texts[e["key"]], e["from_fp"]) != {(e["to_fp"], e["context"])}]
     return out
 
 

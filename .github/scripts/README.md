@@ -331,8 +331,10 @@ over to rule 2, as `[[conversion]]` entries of a new file of
     python3 .github/scripts/convert_fingerprints.py --write NAME < RECORDS
 
 `RECORDS` has a line `KEY FP ROADMAP_COMMIT` for each record, the form in which
-the worker's log and `tauceti audits queue` name those not yet converted. It
-reads each section at the commit its record was made against, so it needs a
+the worker's log and `tauceti audits queue` name those not yet converted. `FP`
+is the first 12 digits or more of the fingerprint the record names; every digit
+given is compared with the section's, and an entry keeps 12. The script reads
+each section at the commit its record was made against, so it needs a
 full clone, and it never guesses: a line it cannot convert is printed with the
 reason, and the exit status is 1. `--check` recomputes the entries on file.
 `check_fingerprint_changes.py` checks only their form, and
