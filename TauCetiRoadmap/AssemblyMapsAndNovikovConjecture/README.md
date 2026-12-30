@@ -3,10 +3,11 @@
 **Summary.** For a closed oriented `d`-manifold `M`, a discrete group `G`, a map `f : M → BG` and a
 class `x ∈ H^(d−4i)(BG; ℚ)`, the higher signature is `⟨f^*x ⌣ L_i(M), [M]⟩`, where `L_i(M)` is the
 component of degree `4i` of the Hirzebruch `L`-class. The Novikov conjecture says that higher
-signatures are invariant under orientation preserving homotopy equivalences. The roadmap proves it
-for every discrete group `G`. The route is through assembly maps: the symmetric signature of a
-manifold is a homotopy invariant element of the `L`-theory of the group ring, it is the image of
-the homology class `f_*(L(M) ∩ [M])` under assembly, and assembly is rationally injective.
+signatures are invariant under orientation-preserving homotopy equivalences. The goal is to prove
+this for every discrete group `G` and for both smooth and topological manifolds.
+The symmetric signature is a homotopy invariant in the `L`-theory of the group ring.
+It is the image of the homology class `f_*(L(M) ∩ [M])` under assembly. Rational injectivity
+of assembly therefore gives the claimed invariance.
 
 The objects are the orbit category of a group, families of subgroups and their classifying spaces,
 equivariant homology theories with coefficients in spectra over the orbit category, the projective
@@ -1145,6 +1146,32 @@ for cyclic subgroups belongs to GeneralAlgebraicKTheoryPartII; the Baum–Connes
 group C*-algebras and its coarse form; the surgery exact sequence (SurgeryTheory); higher signatures
 of homology manifolds and equivariant higher signatures, which need controlled `L`-theory.
 
+### Sources of the four targets
+
+Ranicki, Conjecture 24.4, states the higher-signature conjecture for every group. His
+Proposition 24.3 relates higher signatures to the rational `L`-orientation, and Proposition 24.5
+gives the assembly criterion for finitely presented groups. Lück and Reich, §1.9, state the
+smooth conjecture and its relation to rational injectivity in projective `L`-theory. The orbit
+category construction in Layer 2 uses Davis and Lück, §§2–6. The rational source calculation
+uses Lück's equivariant Chern character, Theorems 0.1 and 0.2.
+
+The proof for arbitrary groups uses three intermediate results from Qiyuan Gu's
+[manuscript](https://hexagonmath.org/2612.04025v3). The table pairs each theorem there with
+its target here.
+
+| Result in the manuscript | Target in this roadmap |
+| --- | --- |
+| Theorem 1.4 | Hermitian transfer for finitely generated groups (§7.4) |
+| Theorem 1.3 | Vanishing for countable groups with separable coefficients (§8.3) |
+| Theorem 1.2 | The scalar assembly isomorphism after completion to `ℓ¹G` for countable groups (§9.3) |
+| Theorem 1.1 | Homotopy invariance of higher signatures for every discrete group (§§10.2–10.3) |
+
+The coefficient statement in §9.3 supplies the scalar case by taking `A = ℂ`. In §10.1 the
+countability assumption applies to the group in the assembly map. For each connected component
+of a closed manifold, the map to `BG` factors up to homotopy through the classifying space of
+its countable fundamental group (§3.6). This is why the conclusion in Layer 10 allows arbitrary
+discrete target groups.
+
 ## Exact supplier contracts
 
 ### From Mathlib
@@ -1226,11 +1253,11 @@ of homology manifolds and equivariant higher signatures, which need controlled `
 
 ## References
 
-- Qiyuan Gu, *The Novikov conjecture for all groups*, Hexagon 2612.04025, with a Lean 4 formalization
-  of Theorems 1.1 to 1.4, <https://github.com/FireflySentinel/novikov-conjecture>. §§1.2, 1.3 and 2.3,
-  Layers 4 to 9, §3.6 and §10.1 follow this paper. For the symmetric signature formula (§§3.2–3.5)
-  and for topological manifolds (§10.3) the paper instead cites Ranicki, Propositions 24.3 and 24.5.
-  The formalization is a source for the mathematics of this roadmap, not its specification.
+- Qiyuan Gu, [*The Novikov conjecture for all groups*](https://hexagonmath.org/2612.04025v3),
+  Hexagon 2612.04025v3, Theorems 1.1–1.4, pp. 1–3. Sections 1.2, 1.3, 2.3, 3.6 and 10.1
+  and Layers 4–9 draw on this manuscript. The author also maintains the
+  [Lean proofs](https://github.com/FireflySentinel/novikov-conjecture#lean-formalization)
+  under the Apache 2.0 license. The targets here use Tau Ceti's own definitions and interfaces.
 - A. Bartels and H. Reich, *Coefficients for the Farrell–Jones conjecture*, Adv. Math. 209 (2007),
   arXiv:math/0510602.
 - P. Baum, A. Connes and N. Higson, *Classifying space for proper actions and K-theory of group
@@ -1252,7 +1279,8 @@ of homology manifolds and equivariant higher signatures, which need controlled `
 - W. Lück, *Chern characters for proper equivariant homology theories and applications to K- and
   L-theory*, J. Reine Angew. Math. 543 (2002).
 - W. Lück and H. Reich, *The Baum–Connes and the Farrell–Jones conjectures in K- and L-theory*,
-  Handbook of K-theory, Springer (2005), arXiv:math/0402405.
+  Handbook of K-theory, Springer (2005), [§1.9](https://arxiv.org/pdf/math/0402405#page=30),
+  Conjecture 1.52 and Proposition 1.53 in the preprint.
 - M. Manetti and C. Spagnoli, *The projective model structure on contractions*, arXiv:1703.03231.
 - R. Meyer, *Equivariant Kasparov theory and generalized homomorphisms*, K-Theory 21 (2000),
   arXiv:math/0001094.
@@ -1262,7 +1290,9 @@ of homology manifolds and equivariant higher signatures, which need controlled `
   <https://github.com/openai/math/blob/main/preprints/The-l1-Bass-Conjecture-for-Discrete-Groups-October-5-2026/l1-bass-conjecture.pdf>.
 - W. Paravicini, *kk-theory for Banach algebras II: equivariance and Green–Julg type theorems*,
   J. Funct. Anal. 268 (2015), arXiv:1408.2878.
-- A. Ranicki, *Algebraic L-theory and topological manifolds*, Cambridge Tracts in Math. 102 (1992).
+- A. Ranicki, *Algebraic L-theory and topological manifolds*, Cambridge Tracts in Mathematics 102,
+  Cambridge University Press (1992), §§22–24, in particular Proposition 24.3, Conjecture 24.4
+  and Proposition 24.5, [pp. 272–274](https://webhomes.maths.ed.ac.uk/~v1ranick/books/topman.pdf#page=278).
 - M. Talbi, *The density theorem for hermitian K-theory*, Turkish J. Math. 42 (2018).
 - C. Weibel, *The K-book*, Grad. Stud. Math. 145, Amer. Math. Soc. (2013).
 - M. Weiss and B. Williams, *Assembly*, in *Novikov conjectures, index theorems and rigidity*,
