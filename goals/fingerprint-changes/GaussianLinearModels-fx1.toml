@@ -1,39 +1,23 @@
 [[section]]
-key = "GaussianLinearModels.Layer1"
-from_fp = "a955f38a82e6"
-to_fp = "c1e4c3717494"
-fp_rule = 1
-kind = "editorial"
-note = "Use pinned least-squares and deterministic estimability results in the Gaussian linear model roadmap."
-
-[[section]]
 key = "GaussianLinearModels.1.1"
 from_fp = "129c869f6ae7"
-to_fp = "f1a8570dd794"
+to_fp = "6642872475aa"
 fp_rule = 1
 kind = "editorial"
-note = "Use pinned least-squares and deterministic estimability results in the Gaussian linear model roadmap."
-
-[[section]]
-key = "GaussianLinearModels.1.2"
-from_fp = "7cee6ef7dcb9"
-to_fp = "87f5e3351559"
-fp_rule = 1
-kind = "editorial"
-note = "Use pinned least-squares and deterministic estimability results in the Gaussian linear model roadmap."
+note = "Name the declarations of the pinned Tau Ceti that prove 1.1 and most of 1.3. The statements are unchanged."
 
 [[section]]
 key = "GaussianLinearModels.1.3"
 from_fp = "ed539750cd13"
-to_fp = "3548d7e8dce7"
+to_fp = "0113ec53a647"
 fp_rule = 1
 kind = "editorial"
-note = "Use pinned least-squares and deterministic estimability results in the Gaussian linear model roadmap."
+note = "Name the declarations of the pinned Tau Ceti that prove 1.1 and most of 1.3. The statements are unchanged."
 
 [[section]]
 key = "GaussianLinearModels.1.4"
 from_fp = "9ac9bf4bb133"
-to_fp = "0d7133f8d03f"
+to_fp = "577593971850"
 fp_rule = 1
 kind = "editorial"
-note = "Use pinned least-squares and deterministic estimability results in the Gaussian linear model roadmap."
+note = "Name the declarations of the pinned Tau Ceti that prove 1.1 and most of 1.3. The statements are unchanged."

@@ -5,8 +5,12 @@ import TauCeti.Analysis.InnerProductSpace.LeastSquares.Estimable
 /-!
 # Gaussian linear models: target signatures
 
-The roadmap is `README.md`. This file gives suggested signatures and definitions for its
-implementation targets and checks declarations supplied by the pinned libraries.
+**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
+headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
+definitions they need; every definition has a real body. Every headline theorem of the README is
+statable at the pins and is stated here, except those of 1.1 and 1.3 that the pinned Tau Ceti
+proves, which are checked by name. The README's remaining targets, API lists and Checks are not
+restated.
 
 The conventions of the README are used throughout: `E` is the parameter space and `F` the
 observation space, both finite-dimensional real inner product spaces; a design is a linear map
