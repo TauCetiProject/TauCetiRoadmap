@@ -1540,16 +1540,20 @@ Construct pullback of opers by `Aut(O)`. For adjoint `G` rescale by `ρ^∨(φ�
 `t ↦ φ(t)`, then reapply the unique Drinfeld–Sokolov gauge (Frenkel, §4.2.3, equation (4.2-3),
 pp. 110–111); prove the resulting group action, coefficient formulas, continuity and
 invariance of the regular locus. Prove coordinate independence by gluing this action over the
-torsor of formal coordinates on a smooth curve. In rank one the inhomogeneous term is projective;
-higher coefficients transform triangularly, not all as primary tensor densities.
+torsor of formal coordinates on a smooth curve. In rank one the inhomogeneous term is projective.
+In general the gauge transformation that restores the canonical form is the exponential of a
+multiple of `e`, which centralizes `V_can = ker(ad e)`. So in a homogeneous basis of `V_can` that
+contains `e` every coordinate other than that of `e` transforms as a primary
+`(d_i + 1)`-differential (Frenkel, §4.2.4). Other coordinates, such as the coefficients of the
+associated scalar differential operator, transform only triangularly.
 
 - The action is a right action of `Aut(O)(R)` on `Op_G(D×)(R)`, natural in `R`, preserving
   `Op_G(D)(R)`.
 - The induced `H`-bundle of an oper is `ρ^∨`-twisted canonical: its transition function under
   `t = φ(s)` is `ρ^∨(φ′(s))` (Frenkel, Lemma 4.2.1).
-- The infinitesimal action of `ε(t)∂_t` on the coordinate `q_i` of degree `d_i + 1` is
-  `ε q_i′ + (d_i + 1) ε′ q_i` plus lower-order corrections from the gauge, with the Schwarzian term
-  only in the degree-two coordinate.
+- In such a basis the infinitesimal action of `ε(t)∂_t` on the coordinate `q_i` of degree `d_i + 1`
+  is `ε q_i′ + (d_i + 1) ε′ q_i`, except that the Schwarzian term `(1/2) ε‴` is subtracted from the
+  coordinate of `e`, which has degree two.
 
 **Checks.**
 
