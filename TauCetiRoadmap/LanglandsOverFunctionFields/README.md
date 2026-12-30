@@ -961,7 +961,9 @@ connected fibres and reductive over a nonempty open U; N is a level; Ξ is a cen
 `Gal(F̃/F)` is the finite quotient through which `Γ_F` acts on Ĝ. For a place v in `U ∖ |N|`, let `Q_v` be the
 decomposition group of v in `Gal(F̃/F)`, and `^LG_v = Ĝ ⋊ Q_v`. For a finite-dimensional algebraic
 representation V of `^LG_v` over `ℚ̄_ℓ`, let `h_{V,v}` be the spherical function of §1.12 there. Its definition
-uses a square root of q in `ℚ̄_ℓ`, which is here `ι^{−1}(q^{1/2})`. Prove the following.
+uses a square root of q in `ℚ̄_ℓ`, which is here `ι^{−1}(q^{1/2})`. A complex-valued spherical function h acts
+on the vectors of `π_v` fixed by `𝒢(O_v)` by `∫ h(g)π_v(g) dg`, where `𝒢(O_v)` has volume 1. Prove the
+following.
 
 - *Action on a spherical vector.* Let π be an irreducible admissible representation of `G(𝔸)` such that `π_v`
   has a nonzero vector fixed by `𝒢(O_v)`. Then `ι(h_{V,v})` acts on the line of such vectors by the trace of

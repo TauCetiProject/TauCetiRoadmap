@@ -30,8 +30,8 @@ def HasWeilDegree (σ : Field.absoluteGaloisGroup F) (n : ℤ) : Prop :=
     τ x ^ Fintype.card k ^ n.toNat = x ^ Fintype.card k ^ (-n).toNat
 
 /-- The Weil group of a function field `F` with exact constant field `k` (README §1.1), as a
-subgroup of the absolute Galois group. Its topology is finer than the subspace topology, so it is to
-be put on a type synonym. -/
+subgroup of the absolute Galois group. Its topology is finer than the subspace topology, and is put on
+the type synonym `WeilGroup`. -/
 def weilSubgroup : Subgroup (Field.absoluteGaloisGroup F) where
   carrier := {σ | ∃ n : ℤ, HasWeilDegree k F σ n}
   one_mem' := ⟨0, fun x _ ↦ by simp; rfl⟩
