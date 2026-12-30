@@ -28,7 +28,8 @@ everything that this needs, read from the READMEs:
 - A dependency comes only from a statement of dependency. A section needs what the `*Needs:*` and
   `*Prerequisites:*` lines in its text name (a line runs to the end of its paragraph): bare ids
   and `Layer k` are its own roadmap's, as are links to its headings whose text starts with the id
-  (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`), and citations (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
+  (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`), which may be an end of a range
+  (`[§1.1](#11-title)–[§1.3](#13-title)`), and citations (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
   `Name Layers 3 and 5`, `Name §3.1 or §3.2`, `Name A5.3`, ...) another roadmap's. A parenthesis
   that holds only ids is read as the list it holds (`(Layers 3 or 5)`); one after another
   roadmap's id locates or details it (`Name A7.RegularL2 (§7.3)`) and is not read. An id followed
@@ -49,10 +50,11 @@ everything that this needs, read from the READMEs:
   `and`, `or`) is governed whole, and so is a range, its ends and the ids between them
   (`no Layers 3–6 input`, `§§2.1–2.4 consume it`, `used by Name Layers A–C`). A section without
   such a line needs what the `Dependencies` subsection of its layer names, its own roadmap's ids
-  and citations, in the clauses about it: a clause that names sections of the layer by `§` or
-  `Section` is about those (`§§2.1–2.3 use Layers 0–1`), one that names none about those of the
-  clause before it in its sentence, or else about every section of the layer; a clause that names
-  the layer's sections in more than one list (`§2.4 uses §2.1`) holds them. A held item is written
+  and citations, in the clauses about it: a clause that names sections of the layer by `§`,
+  `Section` or a link is about those (`§§2.1–2.3 use Layers 0–1`), though not by a link that is an
+  item of a list of inputs (`layer_sections`); one that names none is about those of the clause
+  before it in its sentence, or else about every section of the layer; a clause that names the
+  layer's sections in more than one list (`§2.4 uses §2.1`) holds them. A held item is written
   `[~]` with a `held:` clause, unless the file records it `[x]` or `[~]`. The rest of the text
   (statements, routes, checks, examples, remarks) needs nothing.
 - A layer that has sections is not an item: no pull request completes it as such, it is
@@ -1211,6 +1213,10 @@ class Unit:
 AmbiguousSlug = collections.namedtuple("AmbiguousSlug", "roadmap slug units")
 # why a link to a section of its README names none: its text names the unit `text`, its anchor the unit `anchor`
 LinkMismatch = collections.namedtuple("LinkMismatch", "roadmap text anchor")
+# a link to a section of its README: its offsets; the ids it names as (kind, id, offset), the first at the link's
+# start, a second when they are the ends of a range; why the first names none (`LinkMismatch`); and `run`, the list of
+# section ids its text starts with, after a sign, empty when the link names none
+Link = collections.namedtuple("Link", "start end ids why run")
 
 
 class Ref:
@@ -1618,12 +1624,13 @@ LINE_LABEL = re.compile(r"\s*(?:[-*+]\s+|\d+\.\s+)?(?:\*\*[^\s*]|" + ITALIC_LABE
 # `§`, a backtick, `*`, `(` or the end; never the full stop of an id such as `1.2`, nor that of an
 # abbreviation such as `e.g.`)
 STRETCH_BREAK = re.compile(r";|\||\n[ \t]*\n|\n(?=[ \t]*(?:[-*+]|\d+\.)\s|[ \t]*\|)")
-FULL_STOP = re.compile(r"\.(?=\s+[A-Z§*(`\x00\x01]|\s*$)")
+FULL_STOP = re.compile(r"\.(?=\s+[A-Z§*(`\x00\x01\x03]|\s*$)")
 ABBREVIATION = re.compile(r"(?<![\w.])(?:e\.g|i\.e|[cC]f|resp|Thm|Prop|Sect|Lem|Cor|Def|Rem|Ex|Eq|Ch|Fig"
                           r"|[vV]ol|pp?|[nN]o)$")
 NEEDS_TOKEN = re.compile(r"(?P<sign>§§?|\bSections?\b)\s?|(?P<layer>\b[Ll]ayers?\b)"
                          r"|(?P<range>[ \t]*[–-][ \t]*)|(?P<sep>,|\band\b|\bor\b|&)"
-                         r"|(?P<id>" + HYPH + "|" + SIGNED_TOK + r")|(?P<stop>\x00)|(?P<code>\x01)|(?P<other>\S)")
+                         r"|(?P<id>" + HYPH + "|" + SIGNED_TOK + r")|(?P<stop>\x00)|(?P<code>\x01)|(?P<link>\x03)"
+                         r"|(?P<other>\S)")
 
 
 def _masked(text: str) -> str:
@@ -1748,8 +1755,8 @@ class Clause:
     the sentence it is in, the ids of its own roadmap it names as (kind, id, start of a range or
     None, offset), and `aside`: the references set aside, by the offset where each begins, with
     the rule ('negation' or 'consumer') and the words of the cue; `tentative`, the offsets of the ids
-    read past a capitalised word (`clause_ids`); `links`, the offsets of the links to its own sections
-    that it reads."""
+    read past a capitalised word (`clause_ids`); `links`, the links to its own sections that it reads
+    (`Link`), whose ids are among `ids`."""
 
     __slots__ = ("start", "end", "sentence", "ids", "aside", "tentative", "links")
 
@@ -1768,6 +1775,7 @@ GAP_ASIDE = re.compile(r"\([^()]*\)|[()]")
 SECTION_ID = r"(?=[0-9A-Za-z.]*\d)[0-9A-Za-z](?:[0-9A-Za-z.]*[0-9A-Za-z])?" + COLON
 SECTION_RUN = re.compile(r"(?:§§?|\bSections?\b)\s?" + SECTION_ID + r"(?:\s*(?:,|\band\b|\bor\b|&|–|-)\s*(?:§\s?)?"
                          + SECTION_ID + ")*")
+SAYS_MORE = re.compile(r"\b(?!(?:and|or)\b)\w")       # a word, other than one that joins a list
 
 
 def ref_lists(text: str, refs: list) -> list[tuple[list, bool]]:
@@ -1872,7 +1880,7 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
     sentence opener only an id after a sign (`§`, `Section`, `Layer`) is read, since a bare id there
     is as often the subject of the sentence as a need. The ids right before `of Name` (`§3.4 of Name`, `§§3.4 and 3.5 of Name`), Name a roadmap's name
     by `of_name` (`after_of`), are not its own; before `of` and any other word (`§3.4 of Theorem 3`)
-    they are."""
+    they are. A link to a section (`\x03`) is passed over, and begins and ends no range here (`linked_ids`)."""
     out = []
     kind, mode, prev_id, rng = "section", None, None, False
     run: list[tuple[str, str, str | None, int]] = []      # the ids of the list being read
@@ -1881,10 +1889,15 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
                                               # past such a word
     after = None                          # what the next id follows: "sign", "comma", "sep", "or", "range",
                                           # "spaced range"
+    after_link = False                    # right after a link
     for t in NEEDS_TOKEN.finditer(part):
         g = t.lastgroup
         if g == "code":
             continue
+        if g == "link":
+            rng, after, after_link = False, None, True
+            continue
+        past_link, after_link = after_link, False
         if located and g in ("sign", "layer", "range"):
             worded = False
             continue
@@ -1898,7 +1911,7 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
             kind, mode = ("section", "sign") if g == "sign" else ("layer", "layer")
             prev_id, rng, after = None, False, "sign"
         elif g == "range":
-            rng = prev_id is not None
+            rng = prev_id is not None and not past_link
             after = "range" if t.group(0).strip() == t.group(0) else "spaced range"
         elif g == "sep":
             rng = False
@@ -1960,9 +1973,48 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
     return out + run
 
 
+# what joins the two ends of a range when one of them is a link; and, after a link, the id that ends its range
+RANGE_GAP = re.compile(r"\s*[–-]\s*(?:§§?\s?|Sections?\s+|[Ll]ayers?\s+)?")
+RANGE_END = re.compile(r"\s*[–-](?P<space>\s*)(?:(?P<sign>§§?\s?|Sections?\s+)|(?P<layer>[Ll]ayers?\s+))?"
+                       r"(?P<id>" + HYPH + "|" + SIGNED_TOK + r")(?![\w-])")
+
+
+def linked_ids(prepared: str, base: int, stop: int, ids: list, links: list[Link], tentative: set[int], foreign,
+               own: re.Pattern | None) -> tuple[list, dict[int, int]]:
+    """The ids of a clause that ends at `stop`: `ids`, those it names itself (`clause_ids`), and those of its
+    `links`, in order; and where each ends, for a link's id the link. Offsets are in the README, `prepared`
+    beginning at `base`. A link and a link or an id with only a dash between them, and perhaps a sign after it
+    (`[§1.1](#…)–[§1.3](#…)`, `[§1.1](#…)–1.3`, `§§1.1–[1.3](#…)`), are the ends of a range, as two ids are. An id
+    after a link and a dash is such an end even where the clause reads none (past a name; `[Layer 1](#…)–3`), when
+    it has a sign, reads as a section id on its own or, right after the dash, has as many parts as the link's id;
+    not when it is another roadmap's (`foreign`). An end of such a range is not `tentative`."""
+    ids, ends = list(ids), {at: at + len(i) for _k, i, _r, at in ids}
+    begins = {at: link.start for link in links for _k, _i, at in link.ids}
+    for link in links:
+        kind, last, _at = link.ids[-1]
+        m = RANGE_END.match(prepared, link.end - base, stop - base)
+        if m and (at := base + m.start("id")) not in ends and has_digit(ident := m.group("id")) \
+                and not foreign(at, base + m.end()) and (
+                    m.group("sign") or m.group("layer") or _bare_ok(ident) or own and own.fullmatch(ident)
+                    or not m.group("space") and ident.count(".") == last.count(".")):
+            ids.append(("layer" if m.group("layer") else "section" if m.group("sign") else kind, ident, None, at))
+            ends[at] = base + m.end()
+        for n, (kind, ident, at) in enumerate(link.ids):
+            ids.append((kind, ident, link.ids[0][1] if n else None, at))
+            ends[at] = link.end
+    ids.sort(key=lambda x: x[3])
+    for n in range(1, len(ids)):
+        (_k, first, _r, p), (kind, ident, start, q) = ids[n - 1], ids[n]
+        if start is None and (p in begins or q in begins) \
+                and RANGE_GAP.fullmatch(prepared, ends[p] - base, begins.get(q, q) - base):
+            ids[n] = (kind, ident, first, q)
+            tentative -= {p, q}
+    return ids, ends
+
+
 def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tuple[int, int]],
                       after_of: re.Pattern | None = None, own: re.Pattern | None = None,
-                      links: list[tuple[int, int]] = ()) -> list[Clause]:
+                      links: list[Link] = ()) -> list[Clause]:
     """The clauses of the statement of dependency `text[a:b]` (a `*Needs:*` or `*Prerequisites:*`
     paragraph, or a `Dependencies` subsection), `cites` being the sorted (start, end) offsets of
     the citations of other roadmaps (from the name to the last id). References joined only by
@@ -1974,18 +2026,23 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
     lists the words; what they do not govern counts. A range of its own roadmap's ids (`Layers 3–6`,
     `§§2.1–2.4`) is one reference, from its first end to its last: a cue governs it whole, both ends
     and the ids between them, as it governs a citation's range. A link to a section of the README itself
-    (`links`, their sorted (start, end) offsets) is a reference where an id with its sign would be one, whatever
-    name stands before it; the reading of ids passes over it."""
+    (`links`, in order) is a reference where an id with its sign would be one, whatever name stands before it, and an
+    end of a range where an id would be one (`linked_ids`)."""
     seg = words = text[a:b]
-    for s, e in links:
-        s, e = s - a, e - a
+    for link in links:
+        s, e = link.start - a, link.end - a
         seg = seg[:s] + "§0" + "\x02" * (e - s - 2) + seg[e:]
         words = words[:s] + " " * (e - s) + words[e:]
     prepared, words = _prepared(seg, names), _cue_text(words)
-    links = [(s, e) for s, e in links if prepared[s - a] == "§"]
-    for s, e in links:
-        prepared = prepared[:s - a] + "\x01" + " " * (e - s - 1) + prepared[e - a:]
-    cites = sorted([*cites, *links])
+    links = [link for link in links if prepared[link.start - a] == "§"]
+    for link in links:
+        s, e = link.start - a, link.end - a
+        prepared = prepared[:s] + "\x03" + " " * (e - s - 1) + prepared[e:]
+
+    def foreign(p: int, q: int) -> bool:
+        """Whether the id at [p, q) is another roadmap's: a citation holds it, or `of Name` follows it."""
+        i = bisect.bisect_left(cites, (q, -1))
+        return any(e > p for _s, e in cites[max(0, i - 8):i]) or bool(after_of and after_of.match(prepared, q - a))
     pieces, sentence, pos = [], 0, 0
     for brk in [*STRETCH_BREAK.finditer(prepared), None]:
         end = brk.start() if brk else len(prepared)
@@ -2003,14 +2060,17 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
         past: set[int] = set()
         ids = [(k, i, r, a + start + off)
                for k, i, r, off in clause_ids(prepared[start:end], names, after_of, past, own)]
+        past = {a + start + off for off in past}
+        inside = [link for link in links if a + start <= link.start < a + end]
+        ids, ends = linked_ids(prepared, a, a + end, ids, inside, past, foreign, own)
         lo = bisect.bisect_left(cites, (a + start, -1))
         hi = bisect.bisect_left(cites, (a + end, -1))
         # a range is one reference from its first end to its last; its last end (where the ids between
         # the ends are read too) takes the cue found for the range
         spans: list[tuple[int, int]] = []
         joined: dict[int, int] = {}              # the offset of a range's last end -> that of its first
-        for n, (_k, i, r, p) in enumerate(ids):
-            s, e = p - a - start, p - a - start + len(i)
+        for n, (_k, _i, r, p) in enumerate(ids):
+            s, e = p - a - start, ends[p] - a - start
             if r is not None and n and ids[n - 1][1] == r:
                 joined[s] = spans[-1][0]
                 spans[-1] = (spans[-1][0], e)
@@ -2048,8 +2108,7 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
         for last, first in joined.items():
             if a + start + first in aside:
                 aside[a + start + last] = aside[a + start + first]
-        out.append(Clause(a + start, a + end, sentence, ids, aside, frozenset(a + start + p for p in past),
-                          [s for s, _e in links if a + start <= s < a + end]))
+        out.append(Clause(a + start, a + end, sentence, ids, aside, frozenset(past), inside))
     return out
 
 
@@ -2286,21 +2345,20 @@ class Tree:
         cite_pos.sort()
         rm.statements = {}
         for source, no, a, b in spans:
-            links = self.own_links(rm, text, a, b, sorted(ends))
-            clauses = statement_clauses(text, a, b, self.names | unknown, cite_pos, after_of, own, sorted(
-                m.span() for m, _found in links.values()))
+            clauses = statement_clauses(text, a, b, self.names | unknown, cite_pos, after_of, own,
+                                        self.own_links(rm, text, a, b, sorted(ends)))
             rm.statements[(source, a)] = clauses
             for clause in clauses:
-                for at in clause.links:
-                    m, (key, units, why) = links[at]
-                    for unit_key, u in units or [(key, None)]:
-                        what = f"{rm.name} {label_of(*unit_key)} ({source})"
-                        out.append(Ref(at, u, unit_key if u else None, False, f"{rm.name}:{no}", what, why))
-                        out[-1].span = m.span()
+                linked = {at: link for link in clause.links for _k, _i, at in link.ids}
+                lo = why = None
                 for kind, ident, start, at in clause.ids:
+                    first, amiss, link = lo, why, linked.get(at)      # the id before, which a range starts at
+                    lo, hi = (link.start, link.end) if link else (at, at + len(ident))
+                    why = link.why if link and at == link.start else None
                     items = []
                     if start is not None:
-                        ids = rd.expand_range(start, ident, kind == "layer")
+                        # the anchor of an end that names no unit (`LinkMismatch`) leaves open where the range runs
+                        ids = None if amiss or why else rd.expand_range(start, ident, kind == "layer")
                         if ids is None or at in clause.tentative and (source != "*Needs:*" or clause.sentence):
                             if at in clause.tentative:
                                 continue
@@ -2309,36 +2367,35 @@ class Tree:
                         else:
                             items += [(kind, i) for i in ids if i not in (start, ident)]
                     items.append((kind, ident))
-                    first = text.rfind(start, max(a, at - 200), at) if start is not None else -1
                     for kind2, ident2 in items:
                         what = f"{rm.name} {label_of(kind2, ident2)} ({source})"
                         made = len(out)
                         if kind2 == "layer" and not has_digit(ident2):
                             out += self.lettered_ref(rm, ident2, at, False, f"{rm.name}:{no}", what)
                         else:
-                            r = self.resolve(rm, kind2, ident2)
+                            r = None if why else self.resolve(rm, kind2, ident2)
                             if at in clause.tentative and (source != "*Needs:*" or clause.sentence or r is None
                                                            and not (own and own.fullmatch(ident2))):
                                 continue                  # past a capitalised word, a remark's or a source's
                             if r is None:
                                 out.append(Ref(at, None, None, False, f"{rm.name}:{no}", what,
-                                               (rm, ident2, kind2 == "layer")))
+                                               why or (rm, ident2, kind2 == "layer")))
                             else:
                                 out.append(Ref(at, r[0], (r[1], ident2), False, f"{rm.name}:{no}", what))
                         for r in out[made:]:          # a member of a range stands for the range
-                            r.span = (first if ident2 != ident and first >= 0 else at, at + len(ident))
+                            r.span = (first if ident2 != ident else lo, hi)
         out.sort(key=lambda r: r.pos)
         rm.refs = out
         return out
 
-    def own_links(self, rm: Roadmap, text: str, a: int, b: int, cited: list[int]) -> dict[int, tuple]:
-        """The links of `text[a:b]` to sections of the README itself, by offset: the match and the key it names,
-        the (key, unit) of each unit it names (several for a range), and why it names none. The anchor decides,
-        when one heading of the README has it; else the id the text starts with. A text whose id is defined
+    def own_links(self, rm: Roadmap, text: str, a: int, b: int, cited: list[int]) -> list[Link]:
+        """The links of `text[a:b]` to sections of the README itself, in order. The anchor decides which section
+        it is, when one heading of the README has it; else the id the text starts with. A text whose id is defined
         outside that heading's section, or that signs an id the README does not define, disagrees with the anchor
-        and names neither (`LinkMismatch`). A link to a heading that is no unit is none of these, nor is one whose
-        text names no section, or, its anchor unknown, another roadmap's (a citation begins in it, `cited`)."""
-        out = {}
+        and names neither (`LinkMismatch`). A text that starts with a range names its two ends, read as the ends
+        of a range of ids are. A link to a heading that is no unit is none of these, nor is one whose text names no
+        section, or, its anchor unknown, another roadmap's (a citation begins in it, `cited`)."""
+        out = []
         for m in OWN_LINK.finditer(text, a, b):
             if rm.anchors is None:
                 rm.anchors = heading_anchors(rm.readme)
@@ -2355,19 +2412,14 @@ class Tree:
             within = found and anchor and anchor.line <= found[0].line <= anchor.end
             if not within and not lead.group("sign") and not (_bare_ok(ident) and (found or "." in ident)):
                 continue                              # `[2 lemmas](#41-…)`, `[KLZ17](#klz17)`: no section
-            units, why = [], None
-            if anchor and not within:
-                why = LinkMismatch(rm, found and found[0], anchor)
-            elif found is None:
-                why = (rm, ident, kind == "layer")
-            else:
-                last = lead.group("last")
-                ids = rm.readme.expand_range(ident, last, kind == "layer") if last else [ident]
-                if ids is None:
-                    line = bisect.bisect_right(rm.readme.starts, m.start())
-                    self.ranges_kept.append(f"{rm.name}:{line}: {ident}–{last}")
-                units = [((r[1], i), r[0]) for i in ids or [ident, last] if (r := self.resolve(rm, kind, i))]
-            out[m.start()] = m, ((kind, ident), units, why)
+            if found:
+                kind = found[1]                       # `Layers [1](#layer-1-…)`: a layer
+            why = LinkMismatch(rm, found and found[0], anchor) if anchor and not within else None
+            ids = [(kind, ident, m.start())]
+            if lead.group("last"):
+                ids.append((kind, lead.group("last"), m.start(1) + lead.start("last")))
+            run = None if why or kind == "layer" else SECTION_RUN.match("§" + m.group(1)[lead.start("id"):])
+            out.append(Link(m.start(), m.end(), ids, why, run.group(0) if run else ""))
         return out
 
     @staticmethod
@@ -3026,7 +3078,7 @@ class Goal:
                 for n, c in enumerate(rm.statements[("Dependencies", a)]):
                     if n and c.sentence != rm.statements[("Dependencies", a)][n - 1].sentence:
                         prev = (None, None)
-                    lists = layer_sections(rm, layer, c.start, c.end)
+                    lists = layer_sections(rm, layer, c, ids)
                     if lists:
                         line = bisect.bisect_right(rm.readme.starts, c.start) if len(lists) > 1 else None
                         prev = (frozenset(u for us in lists for u in us), line)
@@ -3034,13 +3086,26 @@ class Goal:
                 scopes[(rm, layer.line, a)] = out
             return scopes[(rm, layer.line, a)]
 
-        def layer_sections(rm: Roadmap, layer: Unit, a: int, b: int) -> list[list[Unit]]:
-            """The sections of `layer` that `rm.plain[a:b]` names by `§`, `§§` or `Section` and the ids
-            listed after it, as lists (`REF_JOIN`); not an id the reader took for a citation of another
-            roadmap (`rm.cite_runs`), resolved or not."""
-            text, found = rm.plain, []
-            runs = [(s, e) for s, e in rm.cite_runs if s < b and e > a]
-            for m in SECTION_RUN.finditer(text, a, b):
+        def layer_sections(rm: Roadmap, layer: Unit, clause, ids: set[int]) -> list[list[Unit]]:
+            """The sections of `layer` that a clause names by `§`, `§§` or `Section` and the ids listed after
+            it, or by a link (`Clause.links`), whose text may leave out the sign, as lists (`REF_JOIN`); not an
+            id the reader took for a citation of another roadmap (`rm.cite_runs`), resolved or not. A clause that
+            says nothing after its links to sections and has no reference but to the layer's sections (`ids`) is
+            an item of a list of inputs (`The inputs are [2.1 First](#…); Alpha §1.1`): its links name none."""
+            a, b = clause.start, clause.end
+            text, found = rm.plain[a:b], []
+
+            def put(link: Link, shown: str) -> str:
+                return text[:link.start - a] + shown + text[link.end - a:]
+            for link in clause.links:
+                text = put(link, "\x01" * (link.end - link.start))
+            if clause.links and (SAYS_MORE.search(GAP_ASIDE.sub(" ", text[clause.links[0].end - a:]))
+                                 or any(id(r) not in ids for r in refs_in(rm, a, b))):
+                for link in clause.links:
+                    if link.run:                     # the ids it names, for its text
+                        text = put(link, link.run.ljust(link.end - link.start))
+            runs = [(s - a, e - a) for s, e in rm.cite_runs if s < b and e > a]
+            for m in SECTION_RUN.finditer(text):
                 toks = [t for t in re.finditer(r"(" + SECTION_ID + r")(\s*[–-]\s*)?", m.group(0))
                         if not any(s <= m.start() + t.start() < e for s, e in runs)]
                 idents, i = [], 0

@@ -679,6 +679,90 @@ substitution; Alpha §1.2 for the topology.
         self.assertIn("the link's anchor names §1.2 (line 13), its text a unit at line 17",
                       gg.diagnostics_text(g.tree, [g]))
 
+    def test_ranges_with_linked_ends(self) -> None:
+        # a range is its ends and the ids between them, whether an end is an id or a link and whether the two are in
+        # one link: after a name as before one, in a list, and set aside whole under a cue. An end that does not
+        # resolve holds the item; what no dash joins, or another roadmap's id, ends no range
+        a, b, c, e = "[§1.1](#11-first)", "[1.2 Second](#12-second)", "[§1.3](#13-third)", "[§1.5](#15-fifth)"
+        gone = "unresolved reference Alpha §1.9"
+        cases = [
+            (f"{a}–{c}", ["1.1", "1.2", "1.3"], None),
+            ("[1.1 First](#11-first) – [1.3 Third](#13-third)", ["1.1", "1.2", "1.3"], None),
+            ("§§[1.1](#11-first)-[1.3](#13-third).", ["1.1", "1.2", "1.3"], None),
+            (f"({a} (its first part)–{c})", ["1.1", "1.2", "1.3"], None),
+            (f"{a}–§1.3", ["1.1", "1.2", "1.3"], None),
+            (f"{a}–1.3, 1.5", ["1.1", "1.2", "1.3", "1.5"], None),
+            (f"§1.1–{c}", ["1.1", "1.2", "1.3"], None),
+            (f"§§1.1, {c}–1.5", ["1.1", "1.3", "1.4", "1.5"], None),
+            (f"{a}–{b}–1.4", ["1.1", "1.2", "1.3", "1.4"], None),
+            ("[§1.1–§1.2](#11-first)–[1.4 Fourth](#14-fourth)", ["1.1", "1.2", "1.3", "1.4"], None),
+            (f"Mathlib groups, {a}–{c}", ["1.1", "1.2", "1.3"], None),
+            (f"Mathlib groups, {a}–1.3", ["1.1", "1.2", "1.3"], None),
+            ("[Layer 2](#layer-2-two)–[Layer 4](#layer-4-four)", ["2.1", "3.1", "4.1"], None),
+            ("[Layer 2](#layer-2-two)–4", ["2.1", "3.1", "4.1"], None),
+            ("Layers 2–[4](#layer-4-four)", ["2.1", "3.1", "4.1"], None),
+            (f"no {a}–{c} input; 1.4", ["1.4"], None),
+            (f"{a}–{c} are not needed; 1.4; used by {c}–{e}", ["1.4"], None),
+            (f"{a}–{c} or {e}", [], "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3 or Alpha §1.5"),
+            ("[§1.1–§1.9](#11-first)", ["1.1"], gone),
+            ("[§1.1–§1.9](#11-old)", ["1.1"], gone),
+            ("[§1.9–§1.3](#19-gone)", ["1.3"], gone),
+            (f"{a}–[§1.9](#19-gone)", ["1.1"], gone),
+            (f"{a}–§1.9", ["1.1"], gone),
+            ("[§1.2](#11-first)–[§1.4](#14-fourth)", ["1.4"], "unresolved reference Alpha §1.2"),
+            ("[§1.1–§1.9](#11-first) is not needed", [], None),
+            (f"{a} — {c}", ["1.1", "1.3"], None),
+            (f"{a} – 3 lemmas; {b}–2-adic", ["1.1", "1.2"], None),
+            (f"{a}–§1.3 of Beta", ["Beta", "1.1"], None),
+            (f"Beta §1.3–{c}", ["Beta", "1.3"], None),
+        ]
+        rest = "## Layer 1: One\n\n" + "".join(f"### 1.{i} {t}\n\n*Needs:* none.\n\n" for i, t in enumerate(
+            ("First", "Second", "Third", "Fourth", "Fifth"), 1))
+        rest += "".join(f"## Layer {i}: {t}\n\n### {i}.1 In {t}\n\n*Needs:* none.\n\n" for i, t in (
+            (2, "Two"), (3, "Three"), (4, "Four")))
+        uses = "".join(f"### 5.{i} Consumer\n\n*Needs:* {line}\n\n" for i, (line, *_r) in enumerate(cases, 1))
+        root = self.tree("linked-ranges", {"Alpha": f"# Roadmap: alpha\n\n{rest}## Layer 5: Five\n\n{uses}",
+                                           "Beta": "# Roadmap: beta\n\n### 1.3 Base\n"},
+                         goals={"G": goal(("Alpha", None))})
+        items = self.items(self.generate(root, "G"))
+        for i, (line, needs, held) in enumerate(cases, 1):
+            with self.subTest(line=line):
+                item = items[f"Alpha.5.{i}"]
+                self.assertEqual((item["needs"], item["clauses"].get("held")),
+                                 (["Beta.1.3" if n == "Beta" else f"Alpha.{n}" for n in needs], held))
+
+    def test_links_scope_dependencies(self) -> None:
+        # a clause of a Dependencies subsection is about the sections of the layer its links name, with a sign or
+        # not, as about those it names by `§`; but links that nothing follows, in a clause with no reference outside
+        # the layer, are items of a list of inputs, and the rest of the list is still every section's
+        one, two, three = "[2.1 First](#21-first)", "[2.2 Second](#22-second)", "[§2.3](#23-third)"
+        base, other = "[§1.1](#11-base)", "[1.2 Other](#12-other)"
+        every = (["1.1", "1.2"],) * 3
+        held = "Dependencies line 18 names sections of the layer in more than one place"
+        cases = [
+            (f"{one} uses {base}; {two} uses {other}.", (["1.1"], ["1.2"], []), None),
+            ("§2.1 uses §1.1; §2.2 uses §1.2.", (["1.1"], ["1.2"], []), None),
+            (f"{one}: {base}; {other}. {three} uses {other}.", (["1.1", "1.2"], [], ["1.2"]), None),
+            (f"{one}–{three} use {base}. {one}–2.2 use {other}.", (["1.1", "1.2"], ["1.1", "1.2"], ["1.1"]), None),
+            (f"§§2.1, {two} and 2.3 use {base}–{other}.", every, None),
+            ("[2.1 First, as in §2.3](#21-first) uses §1.1.", (["1.1"], [], []), None),
+            (f"{base} is used in {two}.", ([], ["1.1"], []), None),
+            (f"The bound in {two} is standard; the principle uses {other}.", ([], ["1.2"], []), None),
+            (f"The inputs are {one}; {base}; {other}.", every, None),
+            (f"{base}; {one}, {two} and {three} (the notation); {other}.", every, None),
+            (f"{two} uses {one}.", ([], [], []), (held, held, None)),
+            ("[2.1 First](#22-second) uses §1.1.", (["1.1"],) * 3, ("unresolved reference Work §2.1",) * 3),
+        ]
+        work = "# Roadmap: work\n\n## Layer 1: base\n\n### 1.1 Base\n\n### 1.2 Other\n\n## Layer 2: work\n\n" \
+               "### 2.1 First\n\n### 2.2 Second\n\n### 2.3 Third\n\n### Dependencies\n\n{}\n"
+        for n, (text, needs, holds) in enumerate(cases):
+            with self.subTest(text=text):
+                root = self.tree(f"linked-scope{n}", {"Work": work.format(text)}, goals={"G": goal(("Work", None))})
+                items = self.items(self.generate(root, "G"))
+                got = [items[f"Work.2.{i}"] for i in (1, 2, 3)]
+                self.assertEqual([[need.removeprefix("Work.") for need in item["needs"]] for item in got], list(needs))
+                self.assertEqual(tuple(item["clauses"].get("held") for item in got), holds or (None,) * 3)
+
     def test_missing_qualified_roadmap_holds(self) -> None:
         # with the package prefix any name is a roadmap's, a single word or an acronym too, in code font or not
         for line, what in (("TauCetiRoadmap.Missing §1.1", "Missing §1.1"), ("TauCetiRoadmap.PDE §1.1", "PDE §1.1"),

@@ -544,6 +544,10 @@ Kato §1.4 and the bound, 1.3.
 ### 1.3 Three
 
 *Needs:* [§1.2](#11-one); [1.9 One](#11-one).
+
+### 1.4 Four
+
+*Needs:* [§1.1–§1.8](#11-one); [1.1 One](#11-one)–[1.7 Gone](#17-gone).
 """
         root = self.tree("own-links", {"Alpha": text})
         readme = "TauCetiRoadmap/Alpha/README.md"
@@ -552,6 +556,8 @@ Kato §1.4 and the bound, 1.3.
             f"UNRESOLVED: {readme}:13: Alpha §1.2: the link's anchor names §1.1 (line 3), its text a unit at line 7",
             f"UNRESOLVED: {readme}:13: Alpha §1.9: the link's anchor names §1.1 (line 3), its text an id the "
             "README does not define",
+            f"UNRESOLVED: {readme}:17: Alpha §1.7: mentioned in the README, never defined",
+            f"UNRESOLVED: {readme}:17: Alpha §1.8: mentioned in the README, never defined",
         ])
 
     def test_slug_after_bold_needs(self) -> None:

@@ -368,7 +368,8 @@ Both files are generated from the roadmaps' READMEs:
   nothing, and `check_sections.py` lists it as `SLUG`; one several units define
   resolves to none of them and holds its item, as an id that does not resolve),
   links to its own sections and layers whose text starts with the id, with a
-  sign or not (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`), and
+  sign or not (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`; either end of a
+  range may be such a link, `[§1.1](#11-title)–[§1.3](#13-title)`), and
   citations of other roadmaps (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
   `Name Layers 3 and 5`, `Name A5.3`; a name may also be written
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,
@@ -410,8 +411,11 @@ Both files are generated from the roadmaps' READMEs:
   id, so a reference to one needs nothing, unless the layer is excluded
   (`exclude_layers`, below). A section without such a line needs
   what the `### Dependencies` subsection of its layer names in the clauses
-  about it: a clause that names sections of the layer by `§` or `Section` is
-  about those (`§§2.1–2.3 use Layers 0–1`), one that names none about those of
+  about it: a clause that names sections of the layer by `§`, `Section` or a
+  link is about those (`§§2.1–2.3 use Layers 0–1`, `[2.1 Title](#21-title) uses
+  Layer 1`; but a link that nothing follows, in a clause with no reference
+  outside the layer, is an item of a list of inputs, `The inputs are
+  [2.1 Title](#21-title); Alpha §1.2`), one that names none about those of
   the clause before it in its sentence, or else about every section; a clause
   that names the layer's sections in more than one list (`§2.4 uses §2.1`)
   holds them, written `[~]` with a `held:` clause unless the list records
