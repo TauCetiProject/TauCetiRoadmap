@@ -5442,13 +5442,19 @@ pinning the root subgroup maps `x_α` of §9B against the pinning.
 **Comparison with the Chevalley lattice.** Differentiating the chart at the identity identifies
 the ℤ-module Lie(G) with Lie(U⁻)⊕Lie(T)⊕Lie(U⁺), so with one line for each root and Y=Lie(T).
 Prove that `H_y↦d(y)(1)`, for y as a cocharacter of T, and `e_α↦dx_α(1)` define an isomorphism of
-Lie algebras over ℤ from §9A.1's lattice `Y⊕⨁_(α∈Φ) ℤ e_α` onto Lie(G) with Layer 2's bracket,
+Lie algebras over ℤ from §9A.1's lattice `Y⊕⨁_(α∈Φ) ℤ e_α` onto Lie(G) with the native
+counit-derivation bracket that Layer 2 uses (defined over every commutative ring),
 that it commutes with base change along ℤ→k for every commutative ring k, and that its composite
-with `Lie(G)→𝔤𝔩(M)` is the represented action of §9B.0.
+with `Lie(G)→𝔤𝔩(M)` is the represented action of §9B.0 (Conrad, Reductive Group Schemes,
+Corollary 5.1.12, p. 143, for the toral and opposite-root brackets).
 
 *Needs:* §9A.1's Chevalley lattice; §9A's root strings and integral form; §9B.0's carrier and the
-pinned torsion-freeness; Layer 2's Lie algebra of a group scheme; Layer 7's structure theory only
-after the charts.
+pinned torsion-freeness; Layer 2's Lie algebra of a group scheme; the pinned root vectors
+`TauCeti.UniversalEnvelopingAlgebra.kostantToralRootVector` (the differential of `x_α` at the unit
+tangent vector), `TauCeti.UniversalEnvelopingAlgebra.tangentMatrix_kostantToralRootVector` (its
+matrix is the integral matrix of the represented root operator) and
+`TauCeti.UniversalEnvelopingAlgebra.adDerivation_kostantWeightTorusToral_kostantToralRootVector`
+(the weight torus acts on it through α); Layer 7's structure theory only after the charts.
 
 **Checks.**
 - The comparison with §9A.1 sees the isogeny type. For SL₂, Y=ℤα∨ and `[e,f]=h`, `[h,e]=2e`
