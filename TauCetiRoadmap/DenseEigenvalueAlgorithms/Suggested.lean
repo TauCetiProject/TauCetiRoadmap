@@ -1,9 +1,9 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.Matrix.SingularValues
-public import TauCeti.Analysis.Matrix.EuclideanLin
-public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
+public import TauCeti.Analysis.Matrix.SingularValues.Decomposition
+public import TauCeti.Analysis.Matrix.SingularValues.Interlacing
+public import TauCeti.Analysis.Matrix.Eigenvalues.Gram
 public import TauCeti.Analysis.InnerProductSpace.HermitianDilation.Basic
 public import TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic
 
@@ -11,10 +11,8 @@ public import TauCeti.Analysis.InnerProductSpace.Projection.Gap.Basic
 # Dense eigenvalue algorithms: suggested target signatures
 
 **This file is not the roadmap and is not exhaustive.** The definitive document is `README.md`.
-This file states the headlines of `README.md` that carry a Lean name, each with every conclusion
-the README attaches to it, against the pinned Mathlib and Tau Ceti, with `sorry` proofs and the
-definitions they need. These are suggested forms; the README's other headlines are targets of the
-same standing, stated in prose.
+This file states proposed signatures for named targets and checks declarations supplied by the
+pinned Mathlib and Tau Ceti. The README also specifies targets in prose.
 
 Conventions (README, Conventions). Matrices are `Matrix (Fin m) (Fin n) 𝕜` over an `RCLike`
 field `𝕜`, or over a field `K` where no norm enters. Indices are zero-based: `σ₁` and `λ₁` of the
@@ -32,8 +30,8 @@ determinant hypothesis or one from which it is proved.
 docstrings name their owner.
 
 Declarations proved here, as Checks (each closes in a few steps from Mathlib or from the
-definitions): `IsRealSchurForm.charpoly_eq_prod`, `rank_eq_card_support_singularValues`,
-`shiftedQRStep_eq_conjTranspose_mul_mul` and `isQRIteration_iff_isShiftedQRIteration_zero`.
+definitions): `IsRealSchurForm.charpoly_eq_prod`, `shiftedQRStep_eq_conjTranspose_mul_mul` and
+`isQRIteration_iff_isShiftedQRIteration_zero`.
 
 The `#check` lines at the end of the file pin the Mathlib and Tau Ceti declarations that the
 README names in its routes and supplier contracts.
@@ -132,76 +130,7 @@ theorem exists_orthogonal_isRealSchurForm {n k : ℕ} (A : Matrix (Fin n) (Fin n
 
 section SVD
 
-variable {m n : ℕ}
-
-/-- 2.1: the `m × n` rectangular diagonal matrix with diagonal `d 0, d 1, …`. -/
-def rectDiagonal (d : ℕ → ℝ) : Matrix (Fin m) (Fin n) 𝕜 :=
-  fun i j ↦ if i.val = j.val then (d i.val : 𝕜) else 0
-
-/-- 2.1: the rectangular diagonal matrix of the singular values of `A`. -/
-def singularValueDiagonal (A : Matrix (Fin m) (Fin n) 𝕜) : Matrix (Fin m) (Fin n) 𝕜 :=
-  rectDiagonal fun i ↦ A.toEuclideanLin.singularValues i
-
-/-- 2.1: a rectangular diagonal matrix with nonnegative entries, decreasing on the first
-`min m n` indices, has these entries as its singular values. -/
-theorem singularValues_rectDiagonal (d : ℕ → ℝ) (hd : ∀ i < min m n, 0 ≤ d i)
-    (hanti : AntitoneOn d (Set.Iio (min m n))) (i : ℕ) (hi : i < min m n) :
-    (rectDiagonal (𝕜 := 𝕜) (m := m) (n := n) d).toEuclideanLin.singularValues i = d i := by
-  sorry
-
-/-- 2.1: **the singular value decomposition** of a rectangular matrix, with unitary (over `ℝ`,
-orthogonal) factors and the singular values in decreasing order on the diagonal. -/
-theorem exists_unitary_conjTranspose_mul_eq_singularValueDiagonal
-    (A : Matrix (Fin m) (Fin n) 𝕜) :
-    ∃ U ∈ unitary (Matrix (Fin m) (Fin m) 𝕜), ∃ V ∈ unitary (Matrix (Fin n) (Fin n) 𝕜),
-      Uᴴ * A * V = singularValueDiagonal A := by
-  sorry
-
-/-- 2.1: the diagonal of a singular value decomposition is determined by `A`: in every
-factorization `Uᴴ A V = rectDiagonal d` with unitary `U`, `V` and `d` nonnegative and decreasing
-on the first `min m n` indices, `d` lists the singular values. -/
-theorem singularValues_eq_of_conjTranspose_mul_eq_rectDiagonal (A : Matrix (Fin m) (Fin n) 𝕜)
-    {U : Matrix (Fin m) (Fin m) 𝕜} {V : Matrix (Fin n) (Fin n) 𝕜}
-    (hU : U ∈ unitary (Matrix (Fin m) (Fin m) 𝕜)) (hV : V ∈ unitary (Matrix (Fin n) (Fin n) 𝕜))
-    (d : ℕ → ℝ) (hd : ∀ i < min m n, 0 ≤ d i) (hanti : AntitoneOn d (Set.Iio (min m n)))
-    (h : Uᴴ * A * V = rectDiagonal d) (i : ℕ) (hi : i < min m n) :
-    A.toEuclideanLin.singularValues i = d i := by
-  sorry
-
-/-- 2.1: the squared singular values are the decreasing eigenvalues of `Aᴴ A` (all `n` of them)
-and of `A Aᴴ` (all `m` of them), the eigenvalues past `min m n` being `0`. -/
-theorem sq_singularValues_eq_eigenvalues₀ (A : Matrix (Fin m) (Fin n) 𝕜) :
-    (∀ i : Fin n, A.toEuclideanLin.singularValues i ^ 2 =
-      (isHermitian_conjTranspose_mul_self A).eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i))
-    ∧ ∀ i : Fin m, A.toEuclideanLin.singularValues i ^ 2 =
-      (isHermitian_mul_conjTranspose_self A).eigenvalues₀ (Fin.cast (Fintype.card_fin m).symm i) :=
-  by sorry
-
-/-- 2.1, a proved Check: the rank of `A` is the number of its nonzero singular values, from
-Mathlib's `LinearMap.card_support_singularValues` and Tau Ceti's
-`Matrix.rank_eq_finrank_range_toEuclideanLin`. -/
-theorem rank_eq_card_support_singularValues (A : Matrix (Fin m) (Fin n) 𝕜) :
-    A.rank = A.toEuclideanLin.singularValues.support.card := by
-  rw [LinearMap.card_support_singularValues, Matrix.rank_eq_finrank_range_toEuclideanLin]
-
-section Frobenius
-
-open scoped Matrix.Norms.Frobenius
-
-/-- 2.1: the squared Frobenius norm is the sum of the squared singular values. -/
-theorem frobenius_norm_sq_eq_sum_sq_singularValues (A : Matrix (Fin m) (Fin n) 𝕜) :
-    ‖A‖ ^ 2 = ∑ i ∈ Finset.range (min m n), A.toEuclideanLin.singularValues i ^ 2 := by
-  sorry
-
-end Frobenius
-
-/-- 2.1: the singular values of a Hermitian matrix are the absolute values of its eigenvalues,
-as multisets. -/
-theorem IsHermitian.singularValues_eq_abs_eigenvalues₀ {A : Matrix (Fin n) (Fin n) 𝕜}
-    (hA : A.IsHermitian) :
-    (Finset.univ.val.map fun i : Fin n ↦ A.toEuclideanLin.singularValues i) =
-      Finset.univ.val.map fun i ↦ |hA.eigenvalues₀ i| := by
-  sorry
+variable {n : ℕ}
 
 /-- 2.2: the Hermitian dilation `[[0, Aᴴ], [A, 0]]` of a square matrix has characteristic
 polynomial `∏ (X - σᵢ)(X + σᵢ)`, so its eigenvalues are `±σᵢ`. -/
@@ -209,23 +138,6 @@ theorem charpoly_fromBlocks_zero_conjTranspose (A : Matrix (Fin n) (Fin n) 𝕜)
     (fromBlocks 0 Aᴴ A 0).charpoly =
       ∏ i : Fin n, (X - C (A.toEuclideanLin.singularValues i : 𝕜)) *
         (X + C (A.toEuclideanLin.singularValues i : 𝕜)) := by
-  sorry
-
-/-- 2.3: **interlacing under deletion of a column**: with the zero extension of singular values
-past the dimension, `σᵢ₊₁(A) ≤ σᵢ(Â) ≤ σᵢ(A)` for every `i`, whatever the shape of `A`. -/
-theorem singularValues_submatrix_interlace (A : Matrix (Fin m) (Fin (n + 1)) 𝕜)
-    (e : Fin n ↪ Fin (n + 1)) (i : ℕ) :
-    A.toEuclideanLin.singularValues (i + 1) ≤
-        (A.submatrix id e).toEuclideanLin.singularValues i ∧
-      (A.submatrix id e).toEuclideanLin.singularValues i ≤ A.toEuclideanLin.singularValues i := by
-  sorry
-
-/-- 2.3: interlacing under deletion of a row. -/
-theorem singularValues_submatrix_rows_interlace (A : Matrix (Fin (m + 1)) (Fin n) 𝕜)
-    (e : Fin m ↪ Fin (m + 1)) (i : ℕ) :
-    A.toEuclideanLin.singularValues (i + 1) ≤
-        (A.submatrix e id).toEuclideanLin.singularValues i ∧
-      (A.submatrix e id).toEuclideanLin.singularValues i ≤ A.toEuclideanLin.singularValues i := by
   sorry
 
 end SVD
@@ -542,14 +454,17 @@ theorem exists_phase_eq_shiftedQRStep {H Q R U : Matrix (Fin (n + 1)) (Fin (n + 
 end ImplicitQ
 
 #check @LinearMap.singularValues
-#check @Matrix.exists_unitary_mul_diagonal_mul_unitary
-#check @Matrix.singularValues_toEuclideanLin_of_unitary_mul_diagonal_mul_unitary
-#check @Matrix.exists_unitary_mul_mul_unitary_iff_singularValues_eq
-#check @LinearMap.exists_linearIsometryEquiv_eq_comp_toLin_comp
-#check @Matrix.rank_eq_finrank_range_toEuclideanLin
-#check @TauCeti.UnitarilyInvariantSeminorm.frobenius_apply_eq_sqrt_sum_sq_singularValues
-#check @LinearMap.card_support_singularValues
-#check @LinearMap.sq_singularValues_fin
+#check @Matrix.rectDiagonal
+#check @Matrix.singularValueDiagonal
+#check @Matrix.singularValues_rectDiagonal
+#check @Matrix.exists_unitary_conjTranspose_mul_eq_singularValueDiagonal
+#check @Matrix.singularValues_eq_of_conjTranspose_mul_eq_rectDiagonal
+#check @Matrix.sq_singularValues_eq_eigenvalues₀
+#check @Matrix.rank_eq_card_support_singularValues
+#check @Matrix.frobenius_norm_sq_eq_sum_sq_singularValues
+#check @Matrix.IsHermitian.singularValues_eq_abs_eigenvalues₀
+#check @Matrix.singularValues_submatrix_interlace
+#check @Matrix.singularValues_submatrix_rows_interlace
 #check @Matrix.BlockTriangular.charpoly
 #check @Matrix.isUpperHessenberg_fin_iff
 #check @Matrix.IsUpperHessenberg
