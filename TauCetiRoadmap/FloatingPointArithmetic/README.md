@@ -19,7 +19,7 @@ roadmap builds:
 - the calculus of accumulated rounding factors `γ_n = nu/(1 - nu)` for `nu < 1`;
 - summation in any order on a binary tree, with the backward bound `γ_{n-1}`, the a posteriori
   bound, and Rump's bound `(n - 1)u` for rounding to nearest; Horner's rule; Kahan's compensated
-  summation (`2u + O(nu²)`), cascaded summation and, in radix 2, Priest's doubly compensated
+  summation (`3u + O(nu²)`), cascaded summation and, in radix 2, Priest's doubly compensated
   summation.
 
 The roadmap is the foundation of floating-point analysis in Tau Ceti. It consumes only Mathlib's
@@ -466,9 +466,10 @@ p. 306].
   `priestStepArgs` hold the exact results that a step rounds, for the no-overflow hypotheses.
 - **Kahan's compensated summation** (`exists_kahanSum_eq_sum_mul`). There is an absolute
   constant `C` such that, with correct rounding to nearest in any format, terms in `numbers`, no
-  overflow and `n u ≤ 1/2`, the computed sum is `∑ (1 + μᵢ) xᵢ` with `|μᵢ| ≤ 2u + C n u²`;
-  hence `|Ŝ - S| ≤ (2u + C n u²) ∑ |xᵢ|` [H, (4.8), p. 93, and (4.9), p. 94; M, (5.14), p. 180;
-  both after Knuth].
+  overflow and `n u ≤ 1/2`, the computed sum is `∑ (1 + μᵢ) xᵢ` with `|μᵢ| ≤ 3u + C n u²`;
+  hence `|Ŝ - S| ≤ (3u + C n u²) ∑ |xᵢ|`. The sources state this with `2u` [H, (4.8), p. 93, and
+  (4.9), p. 94; M, (5.14), p. 180; both after Knuth]. That constant holds when every subtraction
+  `s - t` is exact, and fails for some tie rules otherwise (see the Checks).
   The constant is quantified before the format and the data: a bound with a hidden dependence on
   `n` would be weaker.
 - **Cascaded summation** (`abs_cascadedSum_sub_sum_le`). With correct rounding to nearest, terms
@@ -503,12 +504,15 @@ four radices and Priest's in radix 2.
   ratios to `u ∑ |xᵢ|`: `1.27`, `1.38`, `1.09`, `0.96`). With the tie rules even, away, toward
   zero, down, up and an arbitrary one, in `(2, 6)`, `(3, 5)`, `(4, 4)` and `(10, 4)`, the
   largest ratio to `u ∑ |xᵢ|` is `1.65`; in `(2, 6)` Priest's error stays below `0.51 · 2u |S|`.
-- Negative control (correct rounding is needed for the constant `2`): under the standard model
+- The constant `2` fails under correct rounding: in binary with `p = 12`, for a suitable choice at
+  each tie, Kahan's algorithm returns `65568` for the terms `2049, 4098, 8192, 16384, 32768, 2032`,
+  whose sum is `65523`. The error is `45`, while `2u ∑ |xᵢ| < 32` and `3u ∑ |xᵢ| > 47`.
+- Negative control (the constant `2` also fails in the standard model): under the standard model
   alone, with `x = (1, 1)` and the eight rounding factors `1 + u`, `1 - u`, `1 - u`, `1 + u`,
   `1 + u`, `1 + u`, `1 - u`, `1 - u` in order, Kahan's recursion returns `2 + 5u + O(u²)`, so
   some `|μᵢ|` is at least `5u/2`. For `n = 3` the first-order coefficient is `8/3` at
-  `x = (1, 1, 1)` and reaches `3` at `x = (1, 1, 0)`. The rounding of `s - t`, exact under
-  correct rounding in the cases that matter, carries the extra `u`.
+  `x = (1, 1, 1)` and reaches `3` at `x = (1, 1, 0)`. The rounding of `s - t` carries the extra
+  `u`.
 - Priest's example [M, p. 180]: in binary with `p` bits, the terms `2 ^ (p + 1)`,
   `2 ^ (p + 1) - 2` and four times `-(2 ^ p - 1)`, in this order, have sum `2`; with ties to even
   Kahan's algorithm returns `3` (also with ties upward; `0` with ties away from zero, `2` with
