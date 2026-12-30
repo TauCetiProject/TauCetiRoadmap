@@ -1,0 +1,15 @@
+[[section]]
+key = "MatrixFunctionsAndMatrixEquations.5.1"
+from_fp = "d38e653b50d2"
+to_fp = "3e9c492c3dbf"
+fp_rule = 1
+kind = "editorial"
+note = "Name the declarations of the pinned Tau Ceti that prove 5.1 and use its Sylvester map in the signatures. The statements are unchanged."
+
+[[section]]
+key = "MatrixFunctionsAndMatrixEquations.B.1"
+from_fp = "79a256ba1bbf"
+to_fp = "3adec918f697"
+fp_rule = 1
+kind = "editorial"
+note = "Name the declarations of the pinned Tau Ceti that prove 5.1 and use its Sylvester map in the signatures. The statements are unchanged."
