@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"TwoStepNilpotentGaloisGroups","to_sha":"e2c8ac2987a2e87e2003d6742532d36824f7ad20","ts":"2026-12-29T21:58:14Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"§0.3 inflation from abelian quotients and the cup-product comparison; §0.4 freeness on the abelianization of G_K^2 for number fields","state":"partial"},{"id":"Layer 1","remaining":"everything; needs DecoratedRadoGroups §5 groups on (Ω, f, g) and §0.3","state":"untouched"},{"id":"Layer 2","remaining":"everything, starting with the units of ℚ₄ modulo squares (§2.1) and local H² at 2 (§2.2)","state":"untouched"},{"id":"Layer 3","remaining":"everything; §3.2 admissibility and §3.4 the χ₋₁ characterisation do not wait on Layers 1–2","state":"untouched"}],"readme_sha":"d2ff61c46d2aae7dc924b806f0dbe497c36fe37e119574528f7915a486a0714e","roadmap":"TwoStepNilpotentGaloisGroups","to_sha":"e2c8ac2987a2e87e2003d6742532d36824f7ad20"}-->
+# Status: TwoStepNilpotentGaloisGroups
+
+This file documents the status of the TwoStepNilpotentGaloisGroups roadmap up until `e2c8ac2` (2026-12-29T21:58:14Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Half of the Layer 0 group theory is proved: the class-two quotients, now built for every class `n`, and the decomposition of pronilpotent groups into their pro-`ℓ` parts. The inflation principle and freeness on the abelianization are still open. The arithmetic of Layers 1 and 2 and the theorems of Layer 3 have not begun.
+
+### Named results
+
+- **Pronilpotent groups are products of their pro-`p` quotients** — combining the quotient maps gives an isomorphism of topological groups `G ≃ ∏_p G(p)` ([`TauCeti.IsPronilpotent.continuousMulEquivPiMaximalProPQuotient`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/Pronilpotent.html#TauCeti.IsPronilpotent.continuousMulEquivPiMaximalProPQuotient)). The class-two case is [`TauCeti.nonempty_continuousMulEquiv_pi_maximalProPQuotient`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/Pronilpotent.html#TauCeti.nonempty_continuousMulEquiv_pi_maximalProPQuotient).
+- **Pronilpotent groups are determined prime by prime** — two of them are isomorphic exactly when their maximal pro-`p` quotients are isomorphic for every `p` ([`TauCeti.IsPronilpotent.nonempty_continuousMulEquiv_iff`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/Pronilpotent.html#TauCeti.IsPronilpotent.nonempty_continuousMulEquiv_iff)). This is the reduction from Corollary 1.3 to Theorem 1.2.
+- **The Galois group of the maximal nilpotent extension** — for `Ω/K` normal, restriction identifies the Galois group of the compositum of class-`≤ n` subextensions with the maximal quotient of `Gal(Ω/K)` of class at most `n` ([`TauCeti.maximalNilpotentQuotientEquivMaximalNilpotentExtension`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/MaximalNilpotent.html#TauCeti.maximalNilpotentQuotientEquivMaximalNilpotentExtension)). With `n = 2` this is `Gal(K^2/K) ≅ G_K^2`.
+- **Pro-`p` and class-`n` quotients commute** — the maximal pro-`p` quotient of `G/γ_n(G)` is `G(p)/γ_n(G(p))` ([`TauCeti.maximalProPQuotientMaximalNilpotentQuotientEquiv`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/LowerCentralSeries/MaximalProP.html#TauCeti.maximalProPQuotientMaximalNilpotentQuotientEquiv)). This is the identity `G^2(ℓ) = G(ℓ)/λ₂` from §0.1.
+
+### Notable definitions and infrastructure
+
+- [`TauCeti.maximalNilpotentQuotient`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/LowerCentralSeries/Quotient.html#TauCeti.maximalNilpotentQuotient) is the quotient by the closed lower central series. It comes with a universal property for Hausdorff targets of class at most `n` ([`TauCeti.existsUnique_continuousMonoidHom_maximalNilpotentQuotient`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/LowerCentralSeries/Quotient.html#TauCeti.existsUnique_continuousMonoidHom_maximalNilpotentQuotient)) and with functoriality. It plays the role of the README's `classTwoQuotient`, which does not exist under that name.
+- [`TauCeti.maximalNilpotentExtension`](https://taucetiproject.org/docs/TauCeti/FieldTheory/Galois/MaximalNilpotent.html#TauCeti.maximalNilpotentExtension) is defined as a compositum of finite Galois subextensions and is shown to be the fixed field of `γ_n`. It is the field `K^2` that the whole roadmap is about.
+- [`TauCeti.IsPronilpotent`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/Pronilpotent.html#TauCeti.IsPronilpotent) means that every quotient by an open normal subgroup is nilpotent. It is stable under products, subgroups and quotients, which is what lets 0.2 apply to `G_K^2`.
+
+### Roadmap coverage
+
+Layer 0 is partial. §0.1 and §0.2 are done, including the `S₃` check. §0.3 (the inflation principle and the cup-product comparison) and §0.4 (freeness on the abelianization of `G_K^2` for number fields) are not in the tree. A search for the relevant lifting and cup statements found nothing, though the abstract notion [`TauCeti.IsFreeOnAbelianization`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ClassTwo/FreeOnAbelianization/Basic.html#TauCeti.IsFreeOnAbelianization) exists, together with a cohomological criterion for it. Layers 1, 2 and 3 are untouched. The tree has no admissibility predicate, no characters `π_v` or labels, no auxiliary fields `K(S₀, m)`, and none of the isomorphism or `χ₋₁` theorems.
+
+## The frontier
+
+- **The inflation principle (§0.3).** Remaining: a class inflated from an abelian quotient vanishes exactly when the map lifts to the extension `E_c`, and that vanishing can be read in `G^2` or `G^2(ℓ)`, with the cup-product corollary `isContCoboundary_cup_comp_iff`. The new universal properties supply the factorisation step. Everything at odd `ℓ` and at `2`, as well as §3.4, depends on this result.
+- **Freeness on the abelianization for number fields (§0.4).** Remaining: show that `G_K^2` and `G_K^2(ℓ)` satisfy `IsFreeOnAbelianization`. This needs §0.3 and Tate's vanishing of `H²(G_K, ℚ/ℤ)` from ArithmeticGaloisRepresentations §7.6.
+- **Characterising `χ₋₁` (§3.4).** This holds for every number field and does not use DecoratedRadoGroups, so it can proceed as soon as §0.3 lands. Remaining: the whole statement, and the consequence that every automorphism of `G_K^2(2)` preserves `ker χ₋₁`.
+- **Admissibility of the five fields (§3.2).** Remaining: the predicate `IsAdmissible` and `isAdmissible_of_discr`. Class number one for the Heegner discriminants is already available ([`TauCeti.NumberField.classNumber_eq_one_of_mem_heegnerDiscriminants`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassNumberOne/HeegnerNumbers.html#TauCeti.NumberField.classNumber_eq_one_of_mem_heegnerDiscriminants)), so what is left is the splitting of `2` and `3`.
+- **`G_K^2(ℓ)` as a group on a graph (§1.3 onward).** Blocked on DecoratedRadoGroups §5. The tree has its decorated graphs and [`TauCeti.DecoratedGraph.IsWeaklyRado`](https://taucetiproject.org/docs/TauCeti/Combinatorics/DecoratedGraph/Rado.html#TauCeti.DecoratedGraph.IsWeaklyRado), but a search for the group structure `TwoNilpotentGroupOn` and its isomorphism theorem found nothing.
