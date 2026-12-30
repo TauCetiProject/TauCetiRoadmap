@@ -1,0 +1,7 @@
+[[section]]
+key = "MarkovChainMixing.4.3"
+from_fp = "1b89381628e2"
+to_fp = "1e8701b67851"
+fp_rule = 1
+kind = "strengthened"
+note = "Require detailed-balance checks at n = 1 and n = 2, and restrict the nonreversibility check to n at least 3."
