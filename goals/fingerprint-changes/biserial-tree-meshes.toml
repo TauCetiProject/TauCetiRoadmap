@@ -9,7 +9,7 @@ note = "Sections 1.4 and 1.5 add almost-split sequences, six Nakayama criteria, 
 [[section]]
 key = "BiserialAlgebras.1.2"
 from_fp = "9d699dcdb1d0"
-to_fp = "c2be6173a352"
+to_fp = "060e0a29e6aa"
 fp_rule = 1
 kind = "strengthened"
 note = "Count the linear series by Dyck paths and the cyclic series at fixed minimum by balanced necklaces up to rotation."

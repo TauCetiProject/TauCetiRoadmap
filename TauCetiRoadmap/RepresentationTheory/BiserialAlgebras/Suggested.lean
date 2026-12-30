@@ -27,8 +27,8 @@ tameness in Layer 0 is an explicit carrier for the usual bimodule-family definit
 comparison with the module-category formulation is part of that layer.
 
 In §1.2, `LinearKupisch m` has m + 1 entries in source-to-sink order. The
-prototype states the boundary bijection with Mathlib's Dyck words at the pin.
-Its prefix counts specify the area sequence used by `TauCeti.DyckArea`.
+boundary bijection uses Mathlib's Dyck words. The prefix counts specify the
+area sequence of MacdonaldParkingFunctions §1.1.
 The cyclic count uses all rotations in `Cycle`, including words of smaller period.
 
 In §1.4, `serialMesh` gives both maps in finitely generated modules. The six criteria
@@ -477,8 +477,8 @@ end TreeOverlap
 
 /-! ## §4.9: radical products in a primary family -/
 
-/-- In the coefficient of a long enough radical product, each upward jump
-contributes its size in factors of f and each level step contributes one. -/
+/-- Auxiliary polynomial estimate for §4.9. Assuming the divisibility bounds for each
+step, the product contains at least as many factors of f as the final exponent. -/
 theorem primary_radical_bound {k : Type u} [Field k] (f : Polynomial k)
     (n : ℕ) (t : ℕ → ℕ) (p : ℕ → Polynomial k)
     (h : t 0 + t n ≤ n + 1)
@@ -529,14 +529,16 @@ variable {V E : Type u} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
 def weightedIncidenceGram (N : Matrix V E ℤ) (m : V → ℕ) : Matrix E E ℤ :=
   N.transpose * Matrix.diagonal (fun v => (m v : ℤ)) * N
 
-/-- A positive weighting preserves the kernel over the rationals. -/
+/-- Auxiliary matrix lemma for §7.3. A positive weighting preserves the kernel of
+the incidence matrix over the rationals when forming its weighted Gram matrix. -/
 theorem incidenceGram_ker (N : Matrix V E ℤ) (m : V → ℕ) (hm : ∀ v, 0 < m v)
     (x : E → ℚ) :
     ((weightedIncidenceGram N m).map (fun z => (z : ℚ))).mulVec x = 0 ↔
       (N.map (fun z => (z : ℚ))).mulVec x = 0 := sorry
 
-/-- Deleting any one row of a tree incidence matrix gives a unimodular minor.
-With that hypothesis, compute the determinant with one distinguished weight. -/
+/-- Auxiliary Cauchy–Binet step for §7.3. Compute the determinant with one distinguished
+weight assuming all row-deleted minors are unimodular. For a tree, §7.3 separately
+requires a proof of this hypothesis by leaf removal. -/
 theorem incidenceGram_det_tree (N : Matrix V E ℤ) (v₀ : V) (m : ℕ)
     (e : ∀ v : V, E ≃ {w : V // w ≠ v})
     (h : ∀ v, |(N.submatrix (fun i => (e v i).val) id).det| = 1) :
