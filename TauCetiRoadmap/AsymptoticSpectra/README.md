@@ -898,6 +898,9 @@ its development, which is not a pinned library and owns nothing here.
   `∏ i, A (v i) (u i)` of one matrix `A` acting at every factor; for comparison only (Conventions):
   restriction uses the Kronecker product of a family of matrices, of which it is the constant
   case.
+- `SimpleGraph.fractionalChromaticNumber`
+  (`TauCeti/Combinatorics/SimpleGraph/Coloring/Fractional/Basic.lean`): the infimum of the total
+  weights of the fractional colourings, taken at the complement; used in 2.3 and 2.4.
 
 ### From TauCetiRoadmap.LovaszThetaFunction
 
