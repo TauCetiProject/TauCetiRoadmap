@@ -13,6 +13,7 @@ Layer 0 puts the Borel structure on ℂPⁿ. Layer 1 defines `μ_FS` and proves 
 
 ## Conventions
 
+- **Namespace.** `Suggested.lean` states this roadmap's own declarations in the namespace `TauCetiRoadmap.FubiniStudyMeasure`, with `MeasureTheory`, `TauCeti`, `TauCeti.Probability` and `TauCeti.ComplexProjectiveSpace` opened. The text names them without the namespace.
 - **ℂPⁿ** is `TauCeti.ComplexProjectiveSpace n`, the quotient of the unit sphere of `E_n := EuclideanSpace ℂ (Fin (n + 1))` by unit complex scalars, with projection `TauCeti.ComplexProjectiveSpace.mk n` (`TauCeti.Topology.ComplexProjectiveSpace.Basic`). It is the only carrier in this roadmap.
 - **The unitary action** is `TauCeti.ComplexProjectiveSpace.instMulActionUnitaryGroup`, `A • [x] = [A x]` for `A : Matrix.unitaryGroup (Fin (n + 1)) ℂ`, with `instContinuousSMulUnitaryGroup`, `instIsPretransitiveUnitaryGroup` and the base point `basePoint n = [e₀]` (`TauCeti.Topology.ComplexProjectiveSpace.Homogeneous`). The unitary group carries Mathlib's Borel structure on matrices (`Mathlib.Analysis.Matrix.MeasurableSpace`) restricted to the subtype. Invariance of a measure `ν` is Mathlib's `SMulInvariantMeasure (Matrix.unitaryGroup (Fin (n + 1)) ℂ) (ComplexProjectiveSpace n) ν`.
 - **The sphere `S²ⁿ⁺¹`** is `Metric.sphere (0 : E_n) 1`. `E_n` is a real inner product space of dimension `2n + 2 ≥ 2` by restriction of scalars, and its uniform law is `TauCeti.Probability.uniformSphereMeasure E_n` (StandardDistributions §12.1).
@@ -31,7 +32,7 @@ Equip ℂPⁿ with its Borel σ-algebra: an instance `MeasurableSpace (ComplexPr
 - a function `f` from ℂPⁿ to any measurable space is measurable exactly when `f ∘ mk n` is (`measurable_iff_measurable_comp_mk`). Obtain it from Mathlib's `Measurable.measurable_comp_iff_of_surjective`, whose source must be standard Borel and whose target countably separated: the sphere is compact and metrizable, hence standard Borel, and ℂPⁿ is Hausdorff and second countable (`instT2Space`, `instSecondCountableTopology`), hence countably separated; `mk n` is continuous and surjective (`continuous_mk`, `mk_surjective`);
 - the action map `(A, p) ↦ A • p` is jointly measurable, `MeasurableSMul₂`, by Mathlib's `ContinuousSMul.measurableSMul₂` from `instContinuousSMulUnitaryGroup` and second countability.
 
-Define the **ray map** `TauCeti.ComplexProjectiveSpace.ofVector n : E_n → ComplexProjectiveSpace n`, sending `v ≠ 0` to `[v / ‖v‖]` and `0` to `basePoint n`: the composite of `mk n` with `TauCeti.sphereDirection` at the assigned point `e₀`. Prove that it is measurable, continuous on `{v ≠ 0}`, invariant under nonzero complex scalars (`ofVector n (c • v) = ofVector n v` for `c ≠ 0`), equivariant on `{v ≠ 0}` (`ofVector n (A v) = A • ofVector n v`), and equal to `mk n` on unit vectors.
+Define the **ray map** `ofVector n : E_n → ComplexProjectiveSpace n`, sending `v ≠ 0` to `[v / ‖v‖]` and `0` to `basePoint n`: the composite of `mk n` with `TauCeti.sphereDirection` at the assigned point `e₀`. Prove that it is measurable, continuous on `{v ≠ 0}`, invariant under nonzero complex scalars (`ofVector n (c • v) = ofVector n v` for `c ≠ 0`), equivariant on `{v ≠ 0}` (`ofVector n (A v) = A • ofVector n v`), and equal to `mk n` on unit vectors.
 
 *Needs:* Tau Ceti `TauCeti.Topology.ComplexProjectiveSpace.Basic`, `TauCeti.Topology.ComplexProjectiveSpace.Homogeneous`, `TauCeti.sphereDirection`; Mathlib `borel`, `BorelSpace`, `Measurable.measurable_comp_iff_of_surjective`, `ContinuousSMul.measurableSMul₂`.
 
@@ -49,10 +50,10 @@ Tau Ceti's sphere-quotient ℂPⁿ and its unitary action.
 
 ### 1.1 Definition and unitary invariance
 
-Define `TauCeti.ComplexProjectiveSpace.fubiniStudyMeasure n := (uniformSphereMeasure E_n).map (mk n)`. Prove:
+Define `fubiniStudyMeasure n := (uniformSphereMeasure E_n).map (mk n)`. Prove:
 
 - it is a probability measure;
-- it is invariant under `Matrix.unitaryGroup (Fin (n + 1)) ℂ` (`SMulInvariantMeasure`). A unitary matrix acts on `E_n` as a real linear isometry, `uniformSphereMeasure` is carried to itself by real linear isometries (`LinearIsometryEquiv.map_uniformSphereMeasure`), and `mk n` intertwines the two actions (`smul_mk`);
+- it is invariant under `Matrix.unitaryGroup (Fin (n + 1)) ℂ` (`SMulInvariantMeasure`; `smulInvariantMeasure_fubiniStudyMeasure`). A unitary matrix acts on `E_n` as a real linear isometry, `uniformSphereMeasure` is carried to itself by real linear isometries (`LinearIsometryEquiv.map_uniformSphereMeasure`), and `mk n` intertwines the two actions (`smul_mk`);
 - it is invariant under the projective unitary group `TauCeti.ProjectiveUnitaryGroup (Fin (n + 1)) ℂ`, under the permutation matrices, and under the diagonal unitaries.
 
 That the map `S²ⁿ⁺¹ → ℂPⁿ` taking a unit vector to its line preserves volume is [Kuperberg 2006, §2], where it is the generalized Hopf fibration.
@@ -67,7 +68,7 @@ That the map `S²ⁿ⁺¹ → ℂPⁿ` taking a unit vector to its line preserve
 
 ### 1.2 Uniqueness and the Haar description
 
-Prove that every s-finite measure `ν` on ℂPⁿ that is invariant under `Matrix.unitaryGroup (Fin (n + 1)) ℂ` equals `ν univ • fubiniStudyMeasure n` (`eq_measure_univ_smul_fubiniStudyMeasure`), and in particular that `fubiniStudyMeasure n` is the only invariant probability measure. Apply Tau Ceti's `MeasureTheory.eq_measure_univ_smul_map_smul_const` with the right-invariant probability measure `TauCeti.haarProb (Matrix.unitaryGroup (Fin (n + 1)) ℂ)`, the transitive action and the joint measurability of §0.1, first to `fubiniStudyMeasure n` and then to `ν`, as `TauCeti.Probability.Distributions.Uniform.Sphere.Rotation` does for the sphere. Deduce that for every `p : ComplexProjectiveSpace n`, `(haarProb (Matrix.unitaryGroup (Fin (n + 1)) ℂ)).map (· • p) = fubiniStudyMeasure n`, independently of `p` (`MeasureTheory.map_smul_const_eq_of_isPretransitive`).
+Prove that every s-finite measure `ν` on ℂPⁿ that is invariant under `Matrix.unitaryGroup (Fin (n + 1)) ℂ` equals `ν univ • fubiniStudyMeasure n` (`eq_measure_univ_smul_fubiniStudyMeasure`), and in particular that `fubiniStudyMeasure n` is the only invariant probability measure. Apply Tau Ceti's `MeasureTheory.eq_measure_univ_smul_map_smul_const` with the right-invariant probability measure `TauCeti.haarProb (Matrix.unitaryGroup (Fin (n + 1)) ℂ)`, the transitive action and the joint measurability of §0.1, first to `fubiniStudyMeasure n` and then to `ν`, as `TauCeti.Probability.Distributions.Uniform.Sphere.Rotation` does for the sphere. Deduce that for every `p : ComplexProjectiveSpace n`, `(haarProb (Matrix.unitaryGroup (Fin (n + 1)) ℂ)).map (· • p) = fubiniStudyMeasure n`, independently of `p` (`map_haarProb_smul_eq_fubiniStudyMeasure`), by Tau Ceti's orbit theorem (`MeasureTheory.map_smul_const_eq_of_isPretransitive`).
 
 Classically, a nonzero invariant Borel measure on a homogeneous space `G/H` is unique up to a scalar when it exists: [Knapp 2002, Theorem 8.36] for Lie groups, and [Knapp 2017, Theorem 6.18] for regular Borel measures and locally compact groups. The s-finite form above is Tau Ceti's theorem; ℂPⁿ is the homogeneous space `U(n+1)/(U(1) × U(n))` (`TauCeti.ComplexProjectiveSpace.unitaryQuotientHomeomorph`). The description of the natural measure on pure states as the law of a column of a Haar unitary is [Życzkowski–Sommers 2001, §§I and II.A].
 
@@ -82,8 +83,8 @@ Classically, a nonzero invariant Borel measure on a homogeneous space `G/H` is u
 
 Let `γ_n := (properComplexGaussianMeasure (0 : Fin (n + 1) → ℂ) 1).map (WithLp.toLp 2)`, the law on `E_n` of independent standard complex Gaussian coordinates (`TauCeti.Probability.properComplexGaussianMeasure_zero_one_eq_pi`). Prove:
 
-- `γ_n.map (ofVector n) = fubiniStudyMeasure n`. `γ_n` gives the origin measure zero because it has a density (`properComplexGaussianMeasure_eq_withDensity`), it is invariant under every unitary matrix (`map_affine_properComplexGaussianMeasure` with covariance `U · 1 · Uᴴ = 1`), and `ofVector n` is equivariant off the origin; conclude by §1.2;
-- `(ProbabilityTheory.stdGaussian E_n).map (ofVector n) = fubiniStudyMeasure n`. The direction of a standard Gaussian vector is uniform on the sphere (`TauCeti.Probability.stdGaussian_map_sphereDirection`), and `ofVector n` factors through the direction.
+- `γ_n.map (ofVector n) = fubiniStudyMeasure n` (`map_ofVector_properComplexGaussianMeasure`). `γ_n` gives the origin measure zero because it has a density (`properComplexGaussianMeasure_eq_withDensity`), it is invariant under every unitary matrix (`map_affine_properComplexGaussianMeasure` with covariance `U · 1 · Uᴴ = 1`), and `ofVector n` is equivariant off the origin; conclude by §1.2;
+- `(ProbabilityTheory.stdGaussian E_n).map (ofVector n) = fubiniStudyMeasure n` (`map_ofVector_stdGaussian`). The direction of a standard Gaussian vector is uniform on the sphere (`TauCeti.Probability.stdGaussian_map_sphereDirection`), and `ofVector n` factors through the direction.
 
 The construction of a random pure state from a normalized complex Gaussian vector is [Życzkowski–Sommers 2001, §II.A and Appendix A].
 
@@ -101,7 +102,7 @@ The construction of a random pure state from a normalized complex Gaussian vecto
 
 ### 2.1 The squared-moduli map
 
-Define `TauCeti.ComplexProjectiveSpace.momentMap n : ComplexProjectiveSpace n → EuclideanSpace ℝ (Fin (n + 1))`, `[x] ↦ (‖xᵢ‖²)ᵢ` for unit `x`, descended through `TauCeti.ComplexProjectiveSpace.lift` because the squared moduli are invariant under unit scalars. Prove:
+Define `momentMap n : ComplexProjectiveSpace n → EuclideanSpace ℝ (Fin (n + 1))`, `[x] ↦ (‖xᵢ‖²)ᵢ` for unit `x`, descended through `TauCeti.ComplexProjectiveSpace.lift` because the squared moduli are invariant under unit scalars. Prove:
 
 - it is continuous, with values in the simplex, and surjective onto the simplex;
 - `momentMap n (D • p) = momentMap n p` for every diagonal unitary `D`;
@@ -141,12 +142,12 @@ That the squared moduli of a random pure state, equivalently of a column of a Ha
 
 ### 2.3 Cells and squared moduli
 
-For `b` in the simplex and `i : Fin (n + 1)`, define the **cell opposite vertex `i`**, `TauCeti.simplexCell b i := convexHull ℝ (insert b ((fun j ↦ EuclideanSpace.single j 1) '' {j | j ≠ i}))`, the simplex with vertex `eᵢ` replaced by `b`. Prove:
+For `b` in the simplex and `i : Fin (n + 1)`, define the **cell opposite vertex `i`**, `simplexCell b i := convexHull ℝ (insert b ((fun j ↦ EuclideanSpace.single j 1) '' {j | j ≠ i}))`, the simplex with vertex `eᵢ` replaced by `b`. Prove:
 
 - each cell is closed, hence measurable, and lies in the simplex;
 - `dirichletMeasure (fun _ ↦ 1) (simplexCell b i) = ENNReal.ofReal (b i)`;
 - for `i ≠ j`, `simplexCell b i ∩ simplexCell b j` has measure zero, and the cells cover the simplex;
-- for every unit `ψ : E_n` and every `i`, `fubiniStudyMeasure n (momentMap n ⁻¹' simplexCell (momentMap n (mk n ⟨ψ, _⟩)) i) = ENNReal.ofReal (‖ψ i‖ ^ 2)`.
+- for every unit `ψ : E_n` and every `i`, `fubiniStudyMeasure n (momentMap n ⁻¹' simplexCell (momentMap n (mk n ⟨ψ, _⟩)) i) = ENNReal.ofReal (‖ψ i‖ ^ 2)` (`fubiniStudyMeasure_preimage_simplexCell`).
 
 Route for the cell measure:
 
@@ -175,7 +176,7 @@ That barycentric coordinates are proportional to the contents of the simplexes i
 
 ### 3.1 The fidelity law
 
-For a unit vector `ψ : E_n`, define `TauCeti.ComplexProjectiveSpace.fidelity n ψ : ComplexProjectiveSpace n → ℝ`, descending `x ↦ ‖⟪ψ, x⟫‖²` through `lift`, with `fidelity n ψ (mk n x) = ‖⟪ψ, x⟫‖²`. Prove that for `n ≥ 1` its law under `μ_FS` is `ProbabilityTheory.betaMeasure 1 n`: choose a unitary `A` with `A • basePoint n = [ψ]` (`instIsPretransitiveUnitaryGroup`); since the fidelity depends only on `[ψ]` up to a unit scalar, invariance (§1.1) reduces to `ψ = e₀`, where the fidelity is the coordinate `‖x₀‖²` of §2.2. Deduce that for `n ≥ 1` and `0 ≤ ε ≤ 1`, `μ_FS {[x] : ‖⟪ψ, x⟫‖² ≥ 1 − ε} = ε ^ n`. For `n = 0` the fidelity is identically `1`.
+For a vector `ψ : E_n`, define `fidelity n ψ : ComplexProjectiveSpace n → ℝ`, descending `x ↦ ‖⟪ψ, x⟫‖²` through `lift`, with `fidelity n ψ (mk n x) = ‖⟪ψ, x⟫‖²`. Prove that for `n ≥ 1` and a unit vector `ψ` its law under `μ_FS` is `ProbabilityTheory.betaMeasure 1 n` (`map_fidelity_fubiniStudyMeasure`): choose a unitary `A` with `A • basePoint n = [ψ]` (`instIsPretransitiveUnitaryGroup`); since the fidelity depends only on `[ψ]` up to a unit scalar, invariance (§1.1) reduces to `ψ = e₀`, where the fidelity is the coordinate `‖x₀‖²` of §2.2. Deduce that for `n ≥ 1`, a unit vector `ψ` and `0 ≤ ε ≤ 1`, `μ_FS {[x] : ‖⟪ψ, x⟫‖² ≥ 1 − ε} = ε ^ n`. For `n = 0` the fidelity with a unit vector is identically `1`.
 
 The law of one squared component of a random complex unit vector of `ℂᴺ`, the circular unitary ensemble case, is [Bäcker–Haque–Khaymovich 2019, §III.B, Eq. (25)], written there for the rescaled variable `N‖cᵢ‖²` and attributed to [Kuś–Mostowski–Haake 1988]; with `N = n + 1` and `t = ‖cᵢ‖²` it is the Beta(1, n) density `n(1 − t)^(n−1)`.
 
@@ -190,8 +191,8 @@ The law of one squared component of a random complex unit vector of `ℂᴺ`, th
 
 Let `P_x = x x*` be the rank-one projector of a unit vector, which depends only on `[x]` (`TauCeti.Topology.ComplexProjectiveSpace.HermitianProjector`). Prove, for every `n`:
 
-- `∫ P_x dμ_FS = (n + 1)⁻¹ • 1` as a matrix-valued Bochner integral;
-- for all `φ, ψ : E_n`, `∫ ‖⟪φ, x⟫‖² ‖⟪ψ, x⟫‖² dμ_FS = (‖φ‖² ‖ψ‖² + ‖⟪φ, ψ⟫‖²) / ((n + 1)(n + 2))`.
+- `∫ P_x dμ_FS = (n + 1)⁻¹ • 1` as a matrix-valued Bochner integral (`integral_hermitianProjector_fubiniStudyMeasure`);
+- for all `φ, ψ : E_n`, `∫ ‖⟪φ, x⟫‖² ‖⟪ψ, x⟫‖² dμ_FS = (‖φ‖² ‖ψ‖² + ‖⟪φ, ψ⟫‖²) / ((n + 1)(n + 2))`, the integral of `fidelity n φ * fidelity n ψ` (`integral_fidelity_mul_fidelity_fubiniStudyMeasure`).
 
 Route: expand in coordinates and average over the diagonal unitaries `diag(e^{iθ₀}, …, e^{iθₙ})`, which preserve `μ_FS` (§1.1). A monomial `xᵢ x̄ⱼ` with `i ≠ j` is multiplied by `e^{i(θᵢ − θⱼ)}`. A monomial `xᵢ xⱼ x̄ₖ x̄ₗ` with `{i, j} ≠ {k, l}` as multisets has some coordinate with net exponent `m ∈ {±1, ±2}`, and the phase `θ = π/2` in that coordinate multiplies it by `e^{imπ/2} ≠ 1`. So both kinds integrate to zero. The surviving terms, `‖xᵢ‖²`, `‖xᵢ‖⁴` and `‖xᵢ‖² ‖xⱼ‖²` (`i ≠ j`), have the Dirichlet moments of §2.2.
 
