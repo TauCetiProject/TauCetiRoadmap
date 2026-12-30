@@ -1,0 +1,23 @@
+[[section]]
+key = "ReductiveGroups.9A"
+from_fp = "109980f83f14"
+to_fp = "c253b9da1f48"
+fp_rule = 1
+kind = "editorial"
+note = "the comparison with the group's Lie algebra moves to 9B.1"
+
+[[section]]
+key = "ReductiveGroups.9A.1"
+from_fp = "df5ac1ef2312"
+to_fp = "82a34f0de46c"
+fp_rule = 1
+kind = "editorial"
+note = "the comparison with the group's Lie algebra moves to 9B.1; needs stated"
+
+[[section]]
+key = "ReductiveGroups.9B.1"
+from_fp = "1b0e2d66b073"
+to_fp = "39cef9f42cff"
+fp_rule = 1
+kind = "strengthened"
+note = "takes the comparison with the Chevalley lattice from 9A.1"

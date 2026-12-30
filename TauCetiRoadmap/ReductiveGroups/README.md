@@ -4652,10 +4652,10 @@ algebra by its Killing-semisimple part. Items 1–5 of §9A are 9A.1–9A.5.
 1. Construct the rational pinned Lie algebra and its integral Chevalley lattice
    `Y ⊕ ⨁_(α∈Φ) ℤ e_α`, with `H_y` additive in y,
    `[H_y,e_α]=⟨α,y⟩e_α`, `[e_α,e_(−α)]=H_(α∨)` and the pinned signed
-   root-string constants. Prove Jacobi, lattice independence of choices with
-   specified transport, and the comparison with the Lie algebra of the group
-   constructed in 9B. The root-free datum gives the full toral Lie algebra.
-   These algebraic constructions precede that group comparison.
+   root-string constants. Prove Jacobi and lattice independence of choices with
+   specified transport. The root-free datum gives the full toral Lie algebra. These
+   constructions are algebraic and use no group scheme; §9B.1 compares the lattice with the
+   Lie algebra of the group constructed there.
    The full reductive Chevalley frame is the following specified data: the finite reduced
    crystallographic root pairing, a ℤ-basis `(y_j)` of the full Y with the toral map `y↦H_y`,
    and the root vectors `e_α`, which together form a basis of the rational Lie algebra indexed by
@@ -4663,6 +4663,9 @@ algebra by its Killing-semisimple part. Items 1–5 of §9A are 9A.1–9A.5.
    equations above, `[e_α,e_β]=±(p+1)e_(α+β)` with pinned signs when `α+β∈Φ`, where p is the
    largest integer with `β−pα∈Φ`, and `[e_α,e_β]=0` when `α+β∉Φ∪{0}`. The frame is data
    satisfying these equations, not a hypothesis asserting the integral PBW theorem of 9A.3.
+
+   *Needs:* Tau Ceti's Cartan–Killing classification, numbered root data, Serre presentation and
+   Geck constructions (supplier contracts); Mathlib `RootPairing`, `RootPairing.chainBotCoeff`.
 
    **Checks.**
    - With no roots and `Y=0` the Lie algebra is zero and the frame basis is empty. With no roots
@@ -5435,10 +5438,23 @@ the points over every field, follows; the adjoint A₁ test over ℚ with its no
 determinant class remains. With the pinning extracted by the charts, prove the compatibility of
 the pinning with base change along `ℤ → k` for any commutative ring `k`, and the equations
 pinning the root subgroup maps `x_α` of §9B against the pinning.
-*Needs:* §9A's root strings and integral form; §9B.0's carrier and the pinned torsion-freeness;
-Layer 7's structure theory only after the charts.
+
+**Comparison with the Chevalley lattice.** Differentiating the chart at the identity identifies
+the ℤ-module Lie(G) with Lie(U⁻)⊕Lie(T)⊕Lie(U⁺), so with one line for each root and Y=Lie(T).
+Prove that `H_y↦d(y)(1)`, for y as a cocharacter of T, and `e_α↦dx_α(1)` define an isomorphism of
+Lie algebras over ℤ from §9A.1's lattice `Y⊕⨁_(α∈Φ) ℤ e_α` onto Lie(G) with Layer 2's bracket,
+that it commutes with base change along ℤ→k for every commutative ring k, and that its composite
+with `Lie(G)→𝔤𝔩(M)` is the represented action of §9B.0.
+
+*Needs:* §9A.1's Chevalley lattice; §9A's root strings and integral form; §9B.0's carrier and the
+pinned torsion-freeness; Layer 2's Lie algebra of a group scheme; Layer 7's structure theory only
+after the charts.
 
 **Checks.**
+- The comparison with §9A.1 sees the isogeny type. For SL₂, Y=ℤα∨ and `[e,f]=h`, `[h,e]=2e`
+  with h=H_(α∨). For PGL₂, Y=ℤy with α∨=2y, so `[H_y,e]=e` and `[e,f]=2H_y`. Modulo 2 the bracket
+  `[e,f]` is nonzero in the first and zero in the second, although over ℚ the two Lie algebras
+  are isomorphic.
 - In SL₂, Ω=D(a) for g=[[a,b],[c,d]]; the inverse gives u₋(c/a),
   diag(a,a⁻¹), u₊(b/a). Their product has lower-right entry (1+bc)/a=d.
 - The other Weyl translate is D(c). The identity ad−bc=1 gives (a,c)=A,
