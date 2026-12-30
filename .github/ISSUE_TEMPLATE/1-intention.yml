@@ -167,6 +167,7 @@ body:
         - BrownianSnakeExcursions
         - BunGAndNewtonStrata
         - CATZeroSpaces
+        - CATZeroSpacesPartII
         - CFSGBasicProperties
         - CFSGStatement
         - CMRankZeroConverse
@@ -481,6 +482,7 @@ body:
         - FractionalIntegralsAndAbelIntegralEquations
         - FreeGroupsAndLimitGroups
         - FreeProbability
+        - FubiniStudyMeasure
         - FuchsianOrbifolds
         - FuchsianOrbifoldsPartII
         - FukayaTheory
@@ -571,6 +573,7 @@ body:
         - GroupTheoreticMatrixMultiplication
         - GrowthFragmentationSpinesAndIntrinsicArea
         - GrowthFragmentations
+        - GuilleminKazhdan
         - HabiroCohomologyFoundations
         - HabiroCohomologyFoundationsPartII
         - HabiroCyclotomicCompletions
@@ -703,6 +706,7 @@ body:
         - KernelsAndSpectralMethods
         - KestenAmenabilityAndSpectralRadius
         - KestenStigumAndCriticalBranching
+        - KhovanovArcAlgebras
         - KhovanovHomology
         - KineticHypocoercivity
         - KleinianGroups
