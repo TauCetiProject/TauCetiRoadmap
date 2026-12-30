@@ -1,5 +1,6 @@
 import Mathlib
 import TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import TauCeti.AlgebraicGeometry.EllipticCurve.Modularity.Newform
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
 import TauCeti.AlgebraicGeometry.AbelianVariety.End.Basic
@@ -20,10 +21,11 @@ All elliptic statements include curves with geometric complex multiplication.
 The small-isogeny conclusions use native j-invariants and geometric point subgroups;
 they require no modular-curve carrier in their statements.
 
-At Mathlib `1b1ccf4` and Tau Ceti `2fd255d`, the Artin conductor of a two-dimensional
+At the pinned Mathlib and Tau Ceti, the Artin conductor of a two-dimensional
 ℓ-adic or residual Galois representation and the residual
-attachment API are absent; Tau Ceti has Artin conductor exponents only for characters of
-finite Galois extensions of local fields. Its `WeierstrassCurve.algorithmicConductor`,
+attachment API are absent; Tau Ceti has Artin conductors only for characters of
+finite Galois extensions of local fields and, through lower ramification groups, for
+representations of a group acting on a local ring. Its `WeierstrassCurve.algorithmicConductor`,
 computed by Tate's algorithm, is not identified there with the conductor `N_E` of the
 README. Thus the exact-conductor refinements and R29.2's residual attachment cannot be
 stated here. Modularity and
@@ -63,10 +65,6 @@ def HasRationalCyclicSubgroup (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : ℕ
 def coeff {N : ℕ} [NeZero N] {k : ℤ} (F : Newform N k) (n : ℕ) : ℂ :=
   (UpperHalfPlane.qExpansion 1 F.toCuspForm).coeff n
 
-/-- Attachment at any positive level: trivial character and agreement at almost all primes. -/
-def IsNewformOf (E : WeierstrassCurve ℚ) {M : ℕ} [NeZero M] (F : Newform M 2) : Prop :=
-  F.χ = 1 ∧ ∀ᶠ ℓ : ℕ in Filter.cofinite, ℓ.Prime → coeff F ℓ = (lCoeff E ℓ : ℂ)
-
 /-! ## Layer R29.1: rational endomorphisms and rational isogenies -/
 
 /-- Every endomorphism over ℚ of a dimension-one abelian variety is integer multiplication:
@@ -99,20 +97,20 @@ theorem fifteen_isogeny_j (E : WeierstrassCurve ℚ) [E.IsElliptic]
 
 /-- `EllipticCurveModularity:R29.3/rational-coefficient-field`: every coefficient of a newform attached to `E` is
 a rational integer. -/
-theorem IsNewformOf.coeff_int (E : WeierstrassCurve ℚ) [E.IsElliptic] {M : ℕ} [NeZero M] {F : Newform M 2} (h : IsNewformOf E F) (n : ℕ) :
+theorem IsNewformOf.coeff_int (E : WeierstrassCurve ℚ) [E.IsElliptic] {M : ℕ} [NeZero M] {F : Newform M 2} (h : E.IsNewformOf F) (n : ℕ) :
     ∃ m : ℤ, coeff F n = m := sorry
 
 /-! ## Layer R29.4: every local factor and coefficient -/
 
 /-- `EllipticCurveModularity:R29.4/bad-euler-factors`: every local factor of `E`, in Mathlib's convention, is the
 Euler factor of a newform `F` attached to `E`. -/
-theorem IsNewformOf.localPolynomial_eq (E : WeierstrassCurve ℚ) [E.IsElliptic] {M : ℕ} [NeZero M] {F : Newform M 2} (h : IsNewformOf E F) (ℓ : ℕ)
+theorem IsNewformOf.localPolynomial_eq (E : WeierstrassCurve ℚ) [E.IsElliptic] {M : ℕ} [NeZero M] {F : Newform M 2} (h : E.IsNewformOf F) (ℓ : ℕ)
     [Fact ℓ.Prime] :
     ∃ a : ℤ, coeff F ℓ = a ∧ (E.baseChange ℚ_[ℓ]).localPolynomial ℤ_[ℓ] =
       1 - C a * X + (if ℓ ∣ M then 0 else C (ℓ : ℤ) * X ^ 2) := sorry
 
 /-- All coefficients agree: `a_n(F) = a_n(E)` for every `n`, bad primes included. -/
-theorem IsNewformOf.coeff_eq (E : WeierstrassCurve ℚ) [E.IsElliptic] {M : ℕ} [NeZero M] {F : Newform M 2} (h : IsNewformOf E F) (n : ℕ) :
+theorem IsNewformOf.coeff_eq (E : WeierstrassCurve ℚ) [E.IsElliptic] {M : ℕ} [NeZero M] {F : Newform M 2} (h : E.IsNewformOf F) (n : ℕ) :
     coeff F n = (lCoeff E n : ℂ) := sorry
 
 /-! ## Layer R29.6: modularity and analytic continuation -/
@@ -136,7 +134,7 @@ and holomorphic extension of the Mellin comparison. The README identifies M
 with the conductor. -/
 theorem IsNewformOf.exists_entire_completed_LSeries
     (E : WeierstrassCurve ℚ) [E.IsElliptic]
-    {M : ℕ} [NeZero M] {F : Newform M 2} (h : IsNewformOf E F) :
+    {M : ℕ} [NeZero M] {F : Newform M 2} (h : E.IsNewformOf F) :
     ∃ Λ : ℂ → ℂ, Differentiable ℂ Λ ∧
       (∀ s : ℂ, 3 / 2 < s.re →
         Λ s = (M : ℂ) ^ (s / 2) * (2 * Real.pi : ℂ) ^ (-s) * Complex.Gamma s * E.LSeries s) ∧
@@ -147,13 +145,13 @@ at a positive level, with every Fourier coefficient equal to the corresponding `
 The exact-conductor comparison identifies its level with the conductor. -/
 theorem modularity (E : WeierstrassCurve ℚ) [E.IsElliptic] :
     ∃ (N : ℕ) (_ : NeZero N) (F : Newform N 2),
-      IsNewformOf E F ∧ ∀ n : ℕ, coeff F n = (lCoeff E n : ℂ) := sorry
+      E.IsNewformOf F ∧ ∀ n : ℕ, coeff F n = (lCoeff E n : ℂ) := sorry
 
 /-- Every elliptic curve over ℚ has an entire completed L-series with sign ±1.
 The positive level is shared with its attached form and equals the conductor through
 R29.4's conductor comparison. Agreement uses the literal series only for Re s > 3/2. -/
 theorem exists_entire_completed_LSeries (E : WeierstrassCurve ℚ) [E.IsElliptic] :
-    ∃ (N : ℕ) (_ : NeZero N) (F : Newform N 2), IsNewformOf E F ∧
+    ∃ (N : ℕ) (_ : NeZero N) (F : Newform N 2), E.IsNewformOf F ∧
       ∃ Λ : ℂ → ℂ, Differentiable ℂ Λ ∧
         (∀ s : ℂ, 3 / 2 < s.re →
           Λ s = (N : ℂ) ^ (s / 2) * (2 * Real.pi : ℂ) ^ (-s) * Complex.Gamma s * E.LSeries s) ∧

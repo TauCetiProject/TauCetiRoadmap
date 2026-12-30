@@ -76,11 +76,6 @@ integral genus formula (Layer 1.2); `GSp₄` is defined by `g J gᵀ = ν J` wit
 
 **Exceptions to "every proof is `sorry`".** The instances, `continuous_red`, and the openness and
 subgroup fields of the definitions are proved.
-
-**Conditional route.** `mazur_torsion` is a theorem; the roadmap's proof of it rests at three
-steps (`README.md` 6.4) on declared supplier gaps: the levels `16` and `18` on
-`gap:x1-16-rational-points` and `gap:x1-18-rational-points`, the level `25` on
-`gap:nebentypus-rank-zero`.
 -/
 
 namespace TauCetiRoadmap.AdelicImagesAndModularCurves
@@ -427,9 +422,7 @@ end Isogeny
 
 /-- **Layer 6.4 (Mazur's torsion theorem).** The torsion subgroup of `E(ℚ)` is isomorphic to
 `ℤ/n` with `1 ≤ n ≤ 10` or `n = 12`, or to `ℤ/2 × ℤ/2n` with `1 ≤ n ≤ 4` (Mazur 1977, Theorem (8),
-p. 35). The roadmap's route uses the declared supplier gaps `gap:x1-16-rational-points` and
-`gap:x1-18-rational-points` at the levels `16` and `18`, and `gap:nebentypus-rank-zero` at the
-level `25`, and no other. -/
+p. 35). -/
 theorem mazur_torsion (E : WeierstrassCurve ℚ) [E.IsElliptic] :
     (∃ n ∈ ({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12} : Finset ℕ),
       Nonempty (AddCommGroup.torsion E.toAffine.Point ≃+ ZMod n)) ∨

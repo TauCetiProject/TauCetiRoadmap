@@ -112,6 +112,8 @@ their actual maps.
 
 ## Layer 1: E1. Algebraic moduli and its formal neighbourhoods
 
+### 1.1 Elliptic moduli comparison (E1.1)
+
 Construct the equivalence of ModularCurves' elliptic-scheme moduli functor
 with §4.15's smooth locus M_(1,1), preserving the marked identity,
 group law and isomorphisms. Consume its fppf descent, representable
@@ -135,6 +137,8 @@ SchemeAndStackFoundations §§1.18–1.22 and §4.15's smooth genus-one locus.
   its cusp degeneration y²=x³ belongs to neither. Thus neither all cubics
   nor only their j-values is the required elliptic moduli groupoid.
 
+### 1.2 Étale site, stack cohomology and the Weierstrass atlas (E1.2)
+
 Own the small étale site of these DM stacks: representable étale test
 schemes, fibre products, jointly surjective covering families and atlas
 refinements. Construct its sheaf/module categories, derived global
@@ -145,19 +149,11 @@ Weierstrass presentation, including derived base change with its stated
 flatness hypotheses. Construct local cohomology with support, its
 localization triangle and long exact sequence. These are stack targets
 here; the scheme/algebraic-space site and cohomology suppliers do not
-already give them. Construct the compactified stack's coherent trace
-and derived duality comparisons needed in E4. After inverting 6 identify
-the dualizing line as ω^(−10) with cohomological shift 1 and prove the
-perfect pairing of finitely generated projective ℤ[1/6]-modules
-`H⁰(ω^k)⊗H¹(ω^(−10−k))→H¹(ω^(−10))≃ℤ[1/6]`.
-Integrally construct the
-presentation resolutions and retain all higher stabilizer cohomology
-and derived torsion terms in the trace/duality comparison; do not replace
-them with a perfect H⁰/H¹ pairing or a cohomological-dimension-one claim.
+already give them.
 
 *Needs:* SchemeAndStackFoundations §§1.18–1.22's descent and quasi-coherent
-modules; SchemeAndStackFoundations §4.15's stable genus-one stack; Layer 1's moduli comparison.
-The site, cohomology and duality constructions use the atlas/cobar route
+modules; SchemeAndStackFoundations §4.15's stable genus-one stack; E1.1's moduli comparison.
+The site and cohomology constructions use the atlas/cobar route
 of Goerss §3 and CDvN §4.1, with the integral stabilizers retained.
 
 **Checks.**
@@ -172,10 +168,6 @@ of Goerss §3 and CDvN §4.1, with the integral stabilizers retained.
   complement is the identity; with full support it is the original
   complex and the complement contributes zero. These give respectively
   the triangles 0→C→C and C→C→0.
-- Away from 6, H⁰(O)=ℤ[1/6] pairs with H¹(ω⁻¹⁰)=ℤ[1/6] by 1⊗1↦1.
-  H¹(O)=0 there; replacing ω⁻¹⁰ by O makes this pairing zero.
-  For a trivial C₂-action on ℤ, H²(C₂,ℤ)=ℤ/2, so integral stabilizer
-  cohomology cannot be discarded by copying that dimension-one formula.
 
 Consume the Weierstrass change-of-variable group and discriminant-open
 presentation. Prove this is a smooth atlas, its groupoid presentation and
@@ -207,9 +199,11 @@ Use native `WeierstrassCurve` on the atlas and its `IsElliptic` instance.
   (c₄,Δ) generates the unit ideal: Δ≠0 alone excludes the nodal curve and
   c₄≠0 alone excludes y²=x³+1.
 
-*Needs:* Layer 1's moduli/site comparison; ModularCurves' Weierstrass
+*Needs:* E1.1's moduli comparison; ModularCurves' Weierstrass
 presentation; Mathlib `WeierstrassCurve.c_relation`, `variableChange_c₄`,
 `variableChange_c₆` and `variableChange_Δ`.
+
+### 1.3 The cubic stack, coordinate changes and the compactified locus (E1.3)
 
 Consume the stable genus-one compactification and labelled nodal charts
 from §4.15 and construct their comparison with one-component generalized
@@ -258,11 +252,11 @@ codimension two in the smooth cubic atlas, with the depth-two extension
 criterion equivariantly under the coordinate-change group, and deduce
 the Hartogs comparison on H⁰(ω^k) before computing those sections.
 
-*Needs:* SchemeAndStackFoundations §4.15's nodal charts; Layer 1's site,
+*Needs:* SchemeAndStackFoundations §4.15's nodal charts; E1.2's site,
 cohomology and Hodge line; ModularCurves' Weierstrass presentation;
 Mathlib `WeierstrassCurve.variableChange_def`, `VariableChange.mapHom`
 and `map_variableChange`. The cubic presentation and its invariant ring
-follow Bauer §3 and Goerss §3.1.
+follow Bauer §3 and Goerss §1.3.
 
 **Checks.**
 - For u=v=1, C=(1,1,0,0) and C′=(1,0,1,0), CC′=(1,1,1,1),
@@ -280,6 +274,8 @@ follow Bauer §3 and Goerss §3.1.
 - In the universal coefficient ring, the excluded cusp V(c₄,Δ) has
   codimension two, while the discriminant divisor has codimension one. Inverting Δ alone deletes the nodal cubic (16,−64,0), so it cannot
   give the compactified H⁰ comparison.
+
+### 1.4 Integral algebraic modular forms (E1.4)
 
 Compute the Weierstrass Hopf-algebroid/cobar comparison with the supplied
 stack cohomology. Prove the integral algebraic modular-form ring is
@@ -322,7 +318,8 @@ above.
   coefficient ring restricted to ℤ, u=±1 and 1 would also pass the
   weight-4 test, so a definition quantified over ℤ-points alone is wrong.
 
-*Needs:* Layer 1's cubic groupoid, Hodge descent and depth-two extension;
+*Needs:* E1.2's stack cohomology and Hodge descent; E1.3's cubic groupoid
+and depth-two extension;
 Mathlib `MvPolynomial.aeval`, `Algebra.adjoin`,
 `MvPolynomial.IsWeightedHomogeneous` and `WeierstrassCurve.c_relation`;
 Tau Ceti `WeierstrassCurve.Universal.curve` and `WeierstrassCurve.specialize`.
@@ -341,23 +338,31 @@ The modular-form predicate and coefficient weights have the following API:
 - The weights of a₁a₃ and a₄ both equal 4, while a₆ has weight 6;
   an unweighted total-degree convention would give 2,1,1.
 
-Compare over ℂ with ModularForms' level-one
-analytic forms through the Tate q-expansions, the ring presentations and
-q-expansion injectivity, including holomorphy at the cusp and the integral
-lattice. This specifies the comparison without assuming an unnamed
-complex uniformization theorem.
+Construct the compactified stack's coherent trace
+and derived duality comparisons needed in E4. After inverting 6 identify
+the dualizing line as ω^(−10) with cohomological shift 1 and prove the
+perfect pairing of finitely generated projective ℤ[1/6]-modules
+`H⁰(ω^k)⊗H¹(ω^(−10−k))→H¹(ω^(−10))≃ℤ[1/6]`.
+Integrally construct the
+presentation resolutions and retain all higher stabilizer cohomology
+and derived torsion terms in the trace/duality comparison; do not replace
+them with a perfect H⁰/H¹ pairing or a cohomological-dimension-one claim.
 
-*Needs:* Layer 1's integral invariant-ring calculation and Hodge descent;
-ModularForms' level-one q-expansion theory; Layer 1's Tate construction below
-for the comparison route (Goerss §3.1).
+*Needs:* SchemeAndStackFoundations §4.15's proper stable genus-one stack;
+E1.2's stack cohomology and Hodge line; E1.3's cubic groupoid
+and compactified locus; the ℤ[1/6] presentation above. The duality
+constructions use the cobar complex of the cubic Hopf algebroid (CDvN §4.1),
+with the integral stabilizers retained; after inverting 6 the compactified
+stack is the weighted projective stack in c₄ and c₆, of weights 4 and 6
+(Goerss §4.6).
 
 **Checks.**
-- The weight-zero constant 1 maps to the analytic constant 1; c₄ has
-  first coefficients 1+240q and c₆ has −1+504q. These detect the c₆ sign.
-- Δ begins q−24q², so it vanishes once at the cusp, while Δ⁻¹ begins
-  q⁻¹+24 and fails holomorphy there.
-- In weight 12, c₄³−c₆² begins 1728q; 1728Δ has the same coefficient.
-  Omitting the cusp condition would admit negative powers of Δ.
+- Away from 6, H⁰(O)=ℤ[1/6] pairs with H¹(ω⁻¹⁰)=ℤ[1/6] by 1⊗1↦1.
+  H¹(O)=0 there; replacing ω⁻¹⁰ by O makes this pairing zero.
+  For a trivial C₂-action on ℤ, H²(C₂,ℤ)=ℤ/2, so integral stabilizer
+  cohomology cannot be discarded by copying that dimension-one formula.
+
+### 1.5 Tate curve and formal deformations (E1.5)
 
 Construct the formal generalized Tate 1-gon over ℤ[[q]], its canonical
 differential, and its smooth Tate curve after inverting q. Identify the
@@ -387,8 +392,8 @@ constructed q-parameter and multiplicative identity component.
 
 *Needs:* ModularCurves §§7.1–7.5's formal completions and marked
 Serre–Tate comparison; EllipticCurves Layer 1(i)'s formal group;
-BordismFormalGroups Layer 5's algebraic deformation theory; Layer 1's nodal charts
-and differential descent (Goerss §§3.2–3.3 and §4.3).
+BordismFormalGroups Layer 5's algebraic deformation theory; E1.3's nodal charts
+and E1.2–E1.3's differential descent (Goerss §§3.2–3.3 and §4.3).
 
 **Checks.**
 - At q=0 the Tate chart has multiplicative identity component with
@@ -404,6 +409,26 @@ and differential descent (Goerss §§3.2–3.3 and §4.3).
   The cusp parameters 0 and ε likewise differ although their geometric
   special fibres agree; inverse-limit descent must retain them.
 
+### 1.6 Comparison with analytic modular forms (E1.6)
+
+Compare over ℂ with ModularForms' level-one
+analytic forms through the Tate q-expansions, the ring presentations and
+q-expansion injectivity, including holomorphy at the cusp and the integral
+lattice. This specifies the comparison without assuming an unnamed
+complex uniformization theorem.
+
+*Needs:* E1.4's integral invariant-ring calculation and E1.2's Hodge descent;
+ModularForms' level-one q-expansion theory; E1.5's Tate construction
+for the comparison route (Goerss §§1.3–1.4).
+
+**Checks.**
+- The weight-zero constant 1 maps to the analytic constant 1; c₄ has
+  first coefficients 1+240q and c₆ has −1+504q. These detect the c₆ sign.
+- Δ begins q−24q², so it vanishes once at the cusp, while Δ⁻¹ begins
+  q⁻¹+24 and fails holomorphy there.
+- In weight 12, c₄³−c₆² begins 1728q; 1728Δ has the same coefficient.
+  Omitting the cusp condition would admit negative powers of Δ.
+
 ### Examples
 
 The Γ₁(3) invariants, nodal/cuspidal cubics and dual-number coordinate changes
@@ -416,43 +441,11 @@ uses its Tate chart after that chart is constructed.
 
 ## Layer 2: E2. Elliptic theories and local spectral realization
 
-For a generalized elliptic curve E with irreducible geometric fibres
-(smooth elliptic curves or Néron 1-gons) over a ring R with a chosen Hodge-line
-trivialization, construct its formal group on the native carrier and
-the graded periodic coefficient ring R[u,u⁻¹], |u|=2. Prove the
-Landweber condition when the classified map Spec R→Mbar_ell is flat,
-using F5: for each prime p, p is injective on R, v₁ is injective on
-R/p, and v₂ is a unit on the height 2 quotient (higher quotients vanish).
-Identify v₁ with the Hasse invariant in the chosen coordinate and
-prove that it is a unit on the nodal multiplicative locus. Apply F6's
-p-local height-bound theorem to the localized theory E_(p), obtaining
-its E(2)-locality for each prime p.
-Also give the direct regular-sequence criterion for a supplied curve
-when the map is not flat;
-construct the represented elliptic homology theory with its formal-group
-comparison and dependence on the coordinate/differential. For families
-without a global trivialization use the graded line powers, and glue after
-trivializing ω. Include multiplicative K-theory at the Tate boundary.
-
-*Needs:* Layer 1's formal-group/Hodge descent and height strata;
-BordismFormalGroups Layer 5's exact-functor theorem and
-BordismFormalGroups Layer 6's height-bound localization (Goerss §3.2).
-
-**Checks.**
-- With trivialized ω the coefficient groups in degrees −2,0,2 are
-  Ru⁻¹,R,Ru, and multiplication sends u⁻¹u to 1; a polynomial ring R[u]
-  omits the first group and is not periodic.
-- Over a characteristic-p field the map p:R→R is zero on 1≠0, so
-  Landweber regularity fails even for an ordinary elliptic curve.
-  Smoothness of the curve alone is therefore not the stated hypothesis.
-- For the multiplicative law over ℤ_(p), v₁ is a unit modulo p, so
-  R/(p,v₁)=0; at the universal height-two deformation v₁ is the parameter
-  modulo p and v₂ is a unit modulo (p,v₁). Both have zero higher-height
-  quotient, but their first nonzero height is respectively 1 and 2.
-
 Use the ordinary/supersingular/rational construction of
 Douglas–Francis–Henriques–Hill, Chapters 6–8, 12 and 16. The following
 construction targets precede the elliptic gluing.
+
+### 2.1 Continuous actions and completed K-theory cooperations (E2.1)
 
 1. Consume F6's K(1)- and K(2)-local categories, finite-group norm/Tate comparisons and fracture squares and
    G3's derived limits/completions. Construct continuous actions and
@@ -471,6 +464,7 @@ construction targets precede the elliptic gluing.
    `X→L_K(1)(B smash X)→L_K(1)(B smash X)` with second map ψ_g−1,
    where B is the odd-prime Adams summand or KO at 2. Retain the generator
    dependence and the distinction between the summand and the 2-primary case.
+
 *Needs:* BordismFormalGroups Layer 6's local categories and norm comparisons;
    GeneralizedCohomology G3.8's derived limits; Mathlib `mahler`,
    `PadicInt.hasSum_mahler` and `PadicInt.mahlerEquiv` (DFHH Chapter 6).
@@ -485,6 +479,8 @@ construction targets precede the elliptic gluing.
      functions of two disjoint clopen subsets multiply to 0. Ordinary
      polynomials cannot supply all these idempotents.
 
+### 2.2 Morava E realizations at heights one and two (E2.2)
+
 2. For h∈{1,2}, realize F5's Lubin–Tate deformation as the even-periodic
    Morava E spectrum of a specified height-h formal group over a perfect
    field k. Prove π₀=W(k)[[u₁,…,u_(h−1)]], π₂ an invertible module,
@@ -496,9 +492,10 @@ construction targets precede the elliptic gluing.
    fields/groups by the specified scalar extension and descent;
    do not assert that unchanged cooperation formula for every perfect
    field. State each residue-field/Galois action explicitly.
+
 *Needs:* BordismFormalGroups Layer 5's Lubin–Tate deformation and
-   BordismFormalGroups Layer 6's K(h)-localization; Layer 1's perfect-field descent;
-   Layer 2 item 3's obstruction machinery for the realization proof (Goerss Theorem 3.6).
+   BordismFormalGroups Layer 6's K(h)-localization; E1.5's perfect-field descent;
+   E2.3's obstruction machinery for the realization proof (Goerss Theorem 3.6).
 
    **Checks.**
    - At h=1, k=𝔽_p, π₀ is ℤ_p; at h=2 it is ℤ_p[[u₁]]. Giving both
@@ -512,6 +509,8 @@ construction targets precede the elliptic gluing.
      fix every element of 𝔽_(p²), whereas Frobenius sends a to a^p≠a
      for a outside 𝔽_p.
 
+### 2.3 Adams condition and Goerss–Hopkins obstruction theory (E2.3)
+
 3. Prove the required Adams condition for the realization theory:
    express the homology spectrum as a filtered homotopy colimit of
    finite cellular spectra with projective homology of their duals,
@@ -523,9 +522,10 @@ construction targets precede the elliptic gluing.
    and the vanishing calculations in the universal deformation case.
    Prove its homotopy-coherent functoriality on the elliptic deformation
    maps, including changes of coordinate and differential.
+
 *Needs:* GeneralizedCohomology Layer 2's commutative spectra and cell models;
    BordismFormalGroups Layer 4's projective resolutions/cooperations and
-   BordismFormalGroups Layer 6's completed local categories; Layer 2 item 1's continuous
+   BordismFormalGroups Layer 6's completed local categories; E2.1's continuous
    modules (DFHH Chapters 7–8, especially the universal-deformation realization).
 
    **Checks.**
@@ -539,6 +539,8 @@ construction targets precede the elliptic gluing.
      a free rank-one degree-zero cotangent module has Hom(A,M)=M.
      Thus functorial uniqueness cannot be inferred for arbitrary maps
      by declaring every cotangent complex zero.
+
+### 2.4 The ordinary locus: Igusa tower and K(1)-local models (E2.4)
 
 4. On the ordinary locus (including the nodal identity component)
    construct the Igusa stages classifying μ_(p^k)≃Ĉ[p^k], their
@@ -578,8 +580,8 @@ construction targets precede the elliptic gluing.
      is a scheme. For odd p inversion is already nontrivial on μ_p, which
      is why level 1 suffices there.
 
-*Needs:* Layer 1's ordinary/Tate deformation charts; Layer 2 item 1's continuous
-   actions and Layer 2 item 3's cotangent resolutions; the canonical-subgroup
+*Needs:* E1.5's ordinary/Tate deformation charts; E2.1's continuous
+   actions and E2.3's cotangent resolutions; the canonical-subgroup
    construction in this Layer 2 item 4 (Goerss §4.5, Theorem 4.13).
 
    For odd p realize the finite p-level model and lift its (ℤ/p)×
@@ -609,7 +611,8 @@ construction targets precede the elliptic gluing.
    complexes vanish, construct the local algebra spectra, and lift the
    diagram by contractible mapping-space components. Compare with
    completed K-theory on the Tate curve.
-*Needs:* Layer 2 item 4's Igusa θ-algebra and Layer 2 item 1's KO/cooperation comparison;
+
+*Needs:* Layer 2 item 4's Igusa θ-algebra and E2.1's KO/cooperation comparison;
    BordismFormalGroups Layer 6's K(1)-local norm theorem; GeneralizedCohomology
    G3.8's completions (DFHH Chapter 12 §7 and Appendix A).
 
@@ -624,6 +627,8 @@ construction targets precede the elliptic gluing.
      zero, so its positive relative obstruction groups are zero;
      the identity chart gives the identity algebra map and the Tate
      chart gives q↦q^p, not q↦q.
+
+### 2.5 Supersingular, rational and chromatic gluing (E2.5)
 
 5. Form the supersingular model from the height-two realizations and
    continuous automorphism/Galois descent. Fix an auxiliary full ordered
@@ -671,8 +676,8 @@ construction targets precede the elliptic gluing.
    hypercover model/descent and rectification comparisons on G's spectral
    category before identifying this gluing with O^top.
 
-*Needs:* ModularCurves §5.2's ordered full-level cover; Layer 1's
-   deformation/algebraization and Layer 2 items 1–4's local realizations;
+*Needs:* ModularCurves §5.2's ordered full-level cover; E1.5's
+   deformation/algebraization and E2.1, E2.2, E2.3 and E2.4's local realizations;
    BordismFormalGroups Layer 6's fracture squares; GeneralizedCohomology
    G3.8's derived limits (DFHH Chapter 12 §8, Lemmas 8.3–8.6 and §9).
 
@@ -692,15 +697,7 @@ construction targets precede the elliptic gluing.
      (1/p)_p lies in ∏_pℚ_p but not in (∏_pℤ_p)⊗ℚ. This tests the
      arithmetic-square target and forbids interchanging these operations.
 
-For each test étale chart prove the resulting formal group is that of its
-elliptic curve and establish base change, coordinate independence and
-the local E∞ uniqueness needed for sheaf descent. Treat the nodal cusp
-by E2.4's ordinary Tate/K-theory model. Landweber
-exactness supplies the represented theory comparison; these realization
-and gluing theorems supply its commutative spectral refinement.
-
-*Needs:* Layer 2 items 1–5's comparison diagrams and Layer 1's site/Hodge descent;
-the ordinary Tate model for the nodal chart (DFHH Chapter 12 §§8–9).
+### 2.6 Morava E-theories at every finite height (E2.6)
 
 6. Extend the realization of item 2 to every finite height. Fix a prime
    p. Let FG_p be the category whose objects are pairs (k,Γ₀) of a
@@ -746,8 +743,9 @@ the ordinary Tate model for the nodal chart (DFHH Chapter 12 §§8–9).
    H→𝔾(k,Γ₀) that it induces on π₀ and formal groups. For h∈{1,2} the
    realizations of item 2 carry markings, and the uniqueness statement
    identifies them, with their automorphism actions, with these.
+
 *Needs:* BordismFormalGroups §1.5, §5.4 and §5.5;
-   GeneralizedCohomology §2.11; Layer 2 items 2 and 3.
+   GeneralizedCohomology §2.11; E2.2–E2.3.
 
    **Checks.**
    - At h=1, k=𝔽_p and Γ₀ the multiplicative formal group,
@@ -761,6 +759,55 @@ the ordinary Tate model for the nodal chart (DFHH Chapter 12 §§8–9).
      Teichmüller (p²−1)-th root of unity ζ to ζ^p≠ζ; an action through the
      automorphisms of Γ₀ over k alone omits this element.
 
+### 2.7 Landweber-exact elliptic homology theories (E2.7)
+
+For a generalized elliptic curve E with irreducible geometric fibres
+(smooth elliptic curves or Néron 1-gons) over a ring R with a chosen Hodge-line
+trivialization, construct its formal group on the native carrier and
+the graded periodic coefficient ring R[u,u⁻¹], |u|=2. Prove the
+Landweber condition when the classified map Spec R→Mbar_ell is flat,
+using F5: for each prime p, p is injective on R, v₁ is injective on
+R/p, and v₂ is a unit on the height 2 quotient (higher quotients vanish).
+Identify v₁ with the Hasse invariant in the chosen coordinate and
+prove that it is a unit on the nodal multiplicative locus. Apply F6's
+p-local height-bound theorem to the localized theory E_(p), obtaining
+its E(2)-locality for each prime p.
+Also give the direct regular-sequence criterion for a supplied curve
+when the map is not flat;
+construct the represented elliptic homology theory with its formal-group
+comparison and dependence on the coordinate/differential. For families
+without a global trivialization use the graded line powers, and glue after
+trivializing ω. Include multiplicative K-theory at the Tate boundary.
+
+*Needs:* E1.2's Hodge descent; E1.5's formal groups and height strata;
+BordismFormalGroups Layer 5's exact-functor theorem and
+BordismFormalGroups Layer 6's height-bound localization (Goerss §3.2).
+
+**Checks.**
+- With trivialized ω the coefficient groups in degrees −2,0,2 are
+  Ru⁻¹,R,Ru, and multiplication sends u⁻¹u to 1; a polynomial ring R[u]
+  omits the first group and is not periodic.
+- Over a characteristic-p field the map p:R→R is zero on 1≠0, so
+  Landweber regularity fails even for an ordinary elliptic curve.
+  Smoothness of the curve alone is therefore not the stated hypothesis.
+- For the multiplicative law over ℤ_(p), v₁ is a unit modulo p, so
+  R/(p,v₁)=0; at the universal height-two deformation v₁ is the parameter
+  modulo p and v₂ is a unit modulo (p,v₁). Both have zero higher-height
+  quotient, but their first nonzero height is respectively 1 and 2.
+
+### 2.8 Local E∞ realization of elliptic theories (E2.8)
+
+For each test étale chart prove the resulting formal group is that of its
+elliptic curve and establish base change, coordinate independence and
+the local E∞ uniqueness needed for sheaf descent. Treat the nodal cusp
+by E2.4's ordinary Tate/K-theory model. Landweber
+exactness supplies the represented theory comparison; these realization
+and gluing theorems supply its commutative spectral refinement.
+
+*Needs:* E2.1, E2.2, E2.3, E2.4 and E2.5's comparison diagrams, E2.7's represented theories
+and E1.2's site/Hodge descent;
+the ordinary Tate model for the nodal chart (DFHH Chapter 12 §§8–9).
+
 ### Examples
 
 The multiplicative p-series, Honda residue field, Mahler difference and
@@ -770,7 +817,7 @@ Tate Frobenius tests distinguish the local models at every prime.
 
 Layer 2 uses Layer 1, GeneralizedCohomology Layer 2/GeneralizedCohomology §3.8 and BordismFormalGroups Layers 4–6. The obstruction machinery in E2.3
 precedes its realization applications in E2.2 and E2.4–E2.5.
-Layer 2 item 6 uses Layer 2 items 2–3, BordismFormalGroups Layers 1 and 5, and GeneralizedCohomology §G2.11.
+E2.6 uses E2.2–E2.3, BordismFormalGroups Layers 1 and 5, and GeneralizedCohomology §G2.11.
 
 ## Layer 3: E3. The elliptic sheaf and global spectra
 
@@ -782,7 +829,7 @@ identifications π_(2k)O^top≃ω^k and π_(2k+1)O^top=0, with products.
 The sheaf is locally even-periodic; its global sections need not be.
 
 *Needs:* Layer 2's local E∞ realizations, transition homotopies and hypercover
-models; Layer 1's small étale site and Hodge descent (Goerss Theorem 1.2).
+models; E1.2's small étale site and Hodge descent (Goerss Theorem 1.2).
 
 The local sheaf has the following API:
 - Restriction and base change intertwine the elliptic formal group and
@@ -806,7 +853,7 @@ descent spectral sequences H^s(M,ω^k)⇒π_(2k−s)RΓ(M,O^top),
 with naturality, edge maps, products, filtration, all convergence and
 lim¹ conditions.
 
-*Needs:* Layer 3's sheaf and hyperdescent; Layer 1's derived sections;
+*Needs:* Layer 3's sheaf and hyperdescent; E1.2's derived sections;
 GeneralizedCohomology G3.8's connective covers and tower limits
 (Goerss §1, descent spectral sequence following Theorem 1.2).
 
@@ -837,7 +884,7 @@ q-expansion to KO[[q]] and the periodic punctured-boundary map to
 KO((q)), together with their KU complexification maps. Prove restriction to
 the boundary and rational/algebraic modular-form comparisons.
 
-*Needs:* Layer 1's formal Tate chart; Layer 2 item 4's Tate/K-theory realization;
+*Needs:* E1.5's formal Tate chart; E2.4's Tate/K-theory realization;
 Layer 3's restriction maps; GeneralizedCohomology G2.8's commutative-ring
 localization and G3.8's derived inverse limits (DFHH Chapter 12;
 Ando–Hopkins–Rezk Theorem 6.1 for the orientation comparison).
@@ -910,7 +957,7 @@ The completed boundary algebra has the following API:
    (∏_x E_x)^hGL₂(ℤ/4)≃E_(x₀)^hStab(x₀) for the action permuting the
    closed points x, and E2.6's comparison of coherent actions give
    L_K(2)TMF≃E₂^hG₂₄.
-*Needs:* Layer 1; Layer 2 items 5 and 6; Layer 3; BordismFormalGroups §6.4 and §6.5;
+*Needs:* Layer 1; E2.5–E2.6; Layer 3; BordismFormalGroups §6.4 and §6.5;
    ModularCurves §2.6, §5.2 and §7.3; Tau Ceti
    `WeierstrassCurve.isSupersingular_iff_j_eq_zero_of_char_three`; Mathlib
    `WeierstrassCurve.variableChange_def`.
@@ -937,7 +984,7 @@ above test sheaf grading, global sections and the completed boundary.
 
 Layer 3 uses Layer 1 sites, Layer 2 realizations, GeneralizedCohomology §2.8 localization and GeneralizedCohomology §3.8 limits
 and covers; it does not require the E4 coefficient computation.
-Layer 3 item 1 additionally uses Layer 2 items 5–6, BordismFormalGroups Layer 6's fracture squares and finite-group
+Layer 3 item 1 additionally uses E2.5–E2.6, BordismFormalGroups Layer 6's fracture squares and finite-group
 actions, and ModularCurves §2.6, §5.2 and §7.3.
 
 ## Layer 4: E4. Coefficients and connective/periodic comparisons
@@ -1585,6 +1632,116 @@ comparison. E4.U precedes the coefficient calculation.
 
 ## Layer 5: E5. Coherent String orientation and the Witten comparison
 
+### 5.1 R-lines and their classifying space (E5.1)
+
+1. Construct the R-lines of an E∞ ring R and identify their classifying
+   space. Regard R, through GeneralizedCohomology §2.11, as a commutative
+   algebra in spectra, and let Mod_R be its symmetric monoidal stable
+   ∞-category of modules under ⊗_R, with unit R. Let Pic(R) be the
+   ∞-groupoid of invertible R-modules, those M with M⊗_RN≃R for some N,
+   a grouplike E∞ space under ⊗_R, and Line_R its path component of R,
+   the R-modules equivalent to R. Write GL₁R=Ω^∞gl₁(R) and
+   BGL₁R=Ω^∞bgl₁(R) for the units spectrum gl₁(R) of E5.4. Prove that
+   evaluation at the unit, Map_R(R,M)≃Ω^∞M, identifies the automorphism
+   space Aut_R(R) with GL₁R, a unit acting by multiplication, and
+   construct an equivalence of grouplike E∞ spaces BGL₁R≃Line_R that
+   restricts to this identification on loop spaces at the base points.
+   Prove it natural in maps of E∞ rings R→R′, acting by base change
+   R′⊗_R(−) on lines and by gl₁ on the other side. The identification
+   Aut_R(R)≃GL₁R respects the grouplike E∞ structures induced by tensor
+   product and multiplication. Deloop this identification in grouplike E∞
+   spaces: looping and connected delooping are inverse on connected
+   objects, and Line_R is connected by definition. Evaluation and
+   extension of scalars commute, so the resulting delooping equivalence is
+   natural in R.
+
+*Needs:* E5.4's units spectrum; GeneralizedCohomology §2.11;
+   EnhancedDerivedSheaves §E5:abstract.2 and §E5:presentability.2.
+
+   **Checks.**
+   - π₀Line_R is a point, π₁Line_R=(π₀R)^× and π_kLine_R=π_(k−1)R for
+     k≥2, as for BGL₁R. For R=Hℤ this gives Line_Hℤ≃Bℤ/2, while ΣHℤ is
+     invertible but lies in another component of Pic(Hℤ).
+   - For the zero ring R=0, Mod_R has only zero objects, Pic(0) and
+     Line_0 are points, and GL₁(0) is a point; the zero ring is not
+     excluded.
+   - The loop space of Line_R at R is Aut_R(R), not the full endomorphism
+     space Ω^∞R: for R=Hℤ, π₀ of the latter is ℤ while π₀Aut_R(R)=ℤ^×.
+
+### 5.2 Thom R-modules (E5.2)
+
+2. Construct Thom R-modules. For an E∞ ring R and a map of spaces
+   f:X→BGL₁R, let L_f:X→Line_R⊂Mod_R be its composite with the
+   equivalence of item 1, an R-line local system on the ∞-groupoid X,
+   and define the Thom R-module Mf=colim_X L_f in Mod_R. Prove: a map
+   g:Y→X induces M(f∘g)→Mf, the map of colimits along g, compatibly with
+   composition and with homotopies of maps over BGL₁R; a map φ:R→R′ of E∞
+   rings induces an equivalence R′⊗_R Mf≃M(BGL₁φ∘f), natural in f,
+   because base change preserves colimits and item 1 is natural in R;
+   and for X a point Mf=R.
+
+*Needs:* E5.1; EnhancedDerivedSheaves §E3.1 and §E5:abstract.2.
+
+   **Checks.**
+   - For f constant at the base point, L_f is constant at R and
+     Mf=R⊗Σ^∞_+X; for X empty, Mf=0.
+   - For X=S¹ and f the loop given by a unit a∈(π₀R)^×=π₁BGL₁R, Mf is
+     the cofiber of 1−a:R→R. For R=S and a=−1 this is the mod-2 Moore
+     spectrum S/2, with π₀=ℤ/2; for a=1 it is R⊕ΣR, as for the constant
+     map.
+
+### 5.3 Multiplicative Thom R-modules (E5.3)
+
+3. Construct the multiplicative Thom R-modules. Let R be an E∞ ring and
+   O^⊗ an ∞-operad with one colour, in the sense of EnhancedDerivedSheaves
+   §E5:abstract.1, with space O(r) of r-ary operations; the little-cubes
+   ∞-operads E_n, n≥1, are the instances its consumers use. Give BGL₁R
+   the O-algebra structure obtained from its E∞ structure along the
+   structure map O^⊗→N(Fin_*), the commutative ∞-operad. For an
+   O-monoidal ∞-groupoid X^⊗→O^⊗ with underlying ∞-groupoid X, and an
+   O-monoidal map f:X→BGL₁R, item 1 makes L_f an O-monoidal functor to
+   Mod_R. Construct the O-algebra structure on Mf=colim_X L_f as follows.
+   For each arity r, the O-monoidal structures of X and of L_f give
+   coherent maps from the tensor product of its r values to its value on
+   the corresponding product in X, parametrized by O(r)×X^r. Mod_R has
+   small colimits and ⊗_R preserves them in each variable, so taking these
+   parametrized colimits gives O(r)⊗(Mf)^(⊗_R r)→Mf. Prove that these
+   maps are the operations of one algebra over O in Mod_R, in the sense of
+   EnhancedDerivedSheaves §E5:abstract.2: the operadic left Kan extension
+   of L_f, as a map of ∞-operads X^⊗→Mod_R^⊗, along the coCartesian
+   fibration X^⊗→O^⊗. Its underlying object is the colimit, over the
+   pairs of a list (x₁,…,x_r) of points of X and an operation in O(r), of
+   the tensor products of the L_f(x_i); the pairs with r=1 and the
+   identity operation form a copy of X, the fibre over a terminal object,
+   which is final by EnhancedDerivedSheaves §E3.1, so the underlying
+   object is colim_X L_f. Operadic composition, the symmetric-group
+   actions and the units are part of this one map over O^⊗; they are not
+   verified arity by arity. As a left Kan extension Mf has the mapping
+   property: for an O-algebra A in Mod_R, the space of O-algebra maps
+   Mf→A is the space of lax O-monoidal transformations from L_f to the
+   constant lax O-monoidal functor X→Mod_R with value A. When O(0) is a
+   point, as for E_n, the nullary operation is the unit R→Mf given by the
+   unit of X. Prove naturality in O-monoidal maps over BGL₁R and in R;
+   item 2's base-change equivalence is then an equivalence of O-algebras
+   in Mod_R′. For O the commutative ∞-operad, for instance for Ω^∞ of a
+   map of connective spectra to bgl₁(R), it gives E∞ R-algebras.
+
+*Needs:* E5.1–E5.2; EnhancedDerivedSheaves §E3.1, §E5:abstract.1
+   and §E5:abstract.2.
+
+   **Checks.**
+   - For f constant, Mf=R⊗Σ^∞_+X with the O-algebra structure induced by
+     that of X; for X=ℤ discrete under addition, an algebra over every O
+     through the commutative ∞-operad, it is the Laurent polynomial algebra
+     over R.
+   - For R=Hℤ, O the associative ∞-operad and X a discrete nonabelian
+     group with constant f, π₀Mf is the noncommutative group algebra ℤ[X]:
+     distinct products gh and hg remain distinct basis elements. An
+     associative input therefore does not supply a symmetric
+     multiplication.
+
+### 5.4 MString, units and the J-homomorphism (E5.4)
+
 Construct the E∞ String bordism spectrum MString here. Form
 bstring=τ_(≥8)ko from G5's connective real K-theory spectrum ko by G3.8's
 connective cover and prove bstring≃Σ⁸ko by the Bott periodicity of G5.4's
@@ -1605,7 +1762,8 @@ with the pulled-back universal bundles. Construct the E∞ map
 MString→MSpin along bstring→bspin=τ_(≥4)ko, and prove the E∞ comparison
 between the Thom spectrum of bspin→bgl₁(S) and G5.4's commutative MSpin,
 so that G5.5-ABS's E∞ orientation MSpin→KO restricts to MString.
-*Needs:* GeneralizedCohomology G3.8's covers, G5.3's Thom diagrams,
+
+*Needs:* GeneralizedCohomology Layer 2's commutative-ring model, G3.8's covers, G5.3's Thom diagrams,
 G5.4's ko/KO/MSpin and G5.5-ABS's orientation; the E∞ units/Thom
 constructions in this paragraph (ABGHR Definition 4.2, Lemma 4.8,
 Theorems 4.9 and 5.2; Ando–Hopkins–Rezk §5).
@@ -1628,6 +1786,16 @@ The units and Thom constructions have the following API:
 - A trivial spherical fibration over S¹ has Thom spectrum Σ^∞_+S¹
   with cells in degrees 0 and 1; the point has only the degree-0 cell.
   Omitting the disjoint basepoint loses the Thom unit.
+- BString=BO⟨8⟩→BO is an isomorphism on π_i for i≥8 and kills
+  π₁BO=ℤ/2, π₂BO=ℤ/2 and π₄BO=ℤ, the only nonzero homotopy of BO below
+  degree 8, while BSpin=BO⟨4⟩ keeps π₄. Accordingly the unit S→MString is
+  an isomorphism on π_i for i≤6 and onto on π₇, so π₃MString≅ℤ/24 and
+  π₄MString=0, whereas π₄MSpin≅ℤ: the Spin cover is the wrong input.
+- bstring=τ_(≥8)ko≃Σ⁸ko has π₈=ℤ, π₉=π₁₀=ℤ/2, π₁₁=0 and π₁₂=ℤ; its
+  complex analogue Σ⁸ku has π₉=0 and π₁₀=ℤ, so π₉BString=π₈O=ℤ/2 forces
+  the real theory.
+
+### 5.5 The Ando–Hopkins–Rezk orientation and the Witten genus (E5.5)
 
 Construct the Ando–Hopkins–Rezk orientation σ:MString→tmf as an E∞ map.
 Consume E2's K(1)-local realization, Igusa tower, p-adic modular forms
@@ -1671,14 +1839,6 @@ MString→tmf→KO[[q]], and the comparison with G5.5-ABS's orientation after
 the constant-term map KO[[q]]→KO, q↦0 (Ando–Hopkins–Rezk Theorem 6.1).
 
 **Checks.**
-- BString=BO⟨8⟩→BO is an isomorphism on π_i for i≥8 and kills
-  π₁BO=ℤ/2, π₂BO=ℤ/2 and π₄BO=ℤ, the only nonzero homotopy of BO below
-  degree 8, while BSpin=BO⟨4⟩ keeps π₄. Accordingly the unit S→MString is
-  an isomorphism on π_i for i≤6 and onto on π₇, so π₃MString≅ℤ/24 and
-  π₄MString=0, whereas π₄MSpin≅ℤ: the Spin cover is the wrong input.
-- bstring=τ_(≥8)ko≃Σ⁸ko has π₈=ℤ, π₉=π₁₀=ℤ/2, π₁₁=0 and π₁₂=ℤ; its
-  complex analogue Σ⁸ku has π₉=0 and π₁₀=ℤ, so π₉BString=π₈O=ℤ/2 forces
-  the real theory.
 - At q=0 the Hirzebruch series x/σ(eˣ,0)=x/(e^(x/2)−e^(−x/2)) has
   logarithm −Σ_(k≥1)B_(2k)x^(2k)/(2k·(2k)!): its x⁴/4! coefficient is
   −B₄/4=1/120=2G₄(0), while log(σ(eˣ,0)/x) has −1/120 there. The
@@ -1687,7 +1847,7 @@ the constant-term map KO[[q]]→KO, q↦0 (Ando–Hopkins–Rezk Theorem 6.1).
   Atiyah–Bott–Shapiro sequence of Theorem 6.1 (Ando–Hopkins–Rezk
   Example 5.15).
 
-*Needs:* Layer 5's MString, units and obstruction fibre; Layer 2 item 4's Igusa
+*Needs:* E5.4's MString and units; E2.4's Igusa
 realization and θ operations; Layer 3's KO[[q]] and constant-term map;
 Layer 4's coefficients and normalized q-expansions; GeneralizedCohomology
 G5.5-ABS; ModularForms Layer 2(b)'s Hecke action; Mathlib `AbstractMeasure`
@@ -1722,6 +1882,8 @@ Theorems 6.1, 12.1 and 12.3).
 - The orientation maps the Thom unit to 1, and its constant q-term
   agrees with ABS. On modular forms c₄(0)=1, c₆(0)=−1 and Δ(0)=0;
   the zero genus fails already on the unit.
+
+### 5.6 The image of σ and surjectivity (E5.6)
 
 Determine the image of σ_* on π_* and its torsion information,
 including the orientation's surjectivity theorem. Construct
@@ -1783,10 +1945,11 @@ independently of these sevenfold computations.
 
 *Needs:* GeneralizedCohomology G2.5's Freudenthal comparison and G5's
 bundle classifiers; Mathlib `Matrix.orthogonalGroup`; E4.S's sphere
-inputs and Layer 4's tmf coefficients; Layer 5's bstring and the loop Thom
-construction below (Devalapurkar Construction 3.1, Proposition 3.2
+inputs and Layer 4's tmf coefficients; E5.4's bstring, E5.5's orientation σ
+and the loop Thom construction below (Devalapurkar Construction 3.1, Proposition 3.2
 and Proposition 5.9). The independent sevenfold systems additionally
-use BordismFormalGroups Layer 4 and the James filtration.
+use BordismFormalGroups Layer 4 and the James filtration. The Steenrod
+coaction and higher Toda systems use BordismFormalGroups Layers 2 and 4.
 
 Own the special E1 Thom/quotient refinement for these loop maps: construct
 the loop-multiplicative spherical-fibration diagram, its derived Thom
@@ -1798,7 +1961,8 @@ E1 cell-attachment/quotient universal property and the James-filtration
 Thom comparisons used above. Compare the constructed E1 map B→MString,
 the Thomification of N→BString into the E∞ MString above, with its
 underlying E1 model.
-*Needs:* Layer 5's loop map and spherical fibration; GeneralizedCohomology
+
+*Needs:* the loop map above and E5.4's spherical fibration; GeneralizedCohomology
 G5.3's underlying Thom colimit; BordismFormalGroups Layer 4's attaching
 systems (Devalapurkar Proposition 3.2 and its proof).
 
@@ -1836,8 +2000,8 @@ geometric ideal, belong to a consumer; this roadmap supplies the
 spectrum, the orientation and the q-expansion/torsion comparisons they
 require.
 
-*Needs:* Layer 6's DA(1) complex and tmf-module comparison; Layer 5's B and its
-Thom filtration; BordismFormalGroups Layer 4's BP and idempotent machinery;
+*Needs:* Layer 6's DA(1) complex and tmf-module comparison; B and its
+Thom filtration above; BordismFormalGroups Layer 4's BP and idempotent machinery;
 Layer 4's coefficients and coherent detections (Devalapurkar §§4–5).
 
 **Checks.**
@@ -1851,105 +2015,6 @@ Layer 4's coefficients and coherent detections (Devalapurkar §§4–5).
   c₄Δ and 2c₆Δ. Their degrees are 8,12,32,36, and the edge image
   permits coefficient 1 on c₄Δ but requires 2 on c₆Δ.
 
-1. Construct the R-lines of an E∞ ring R and identify their classifying
-   space. Regard R, through GeneralizedCohomology §2.11, as a commutative
-   algebra in spectra, and let Mod_R be its symmetric monoidal stable
-   ∞-category of modules under ⊗_R, with unit R. Let Pic(R) be the
-   ∞-groupoid of invertible R-modules, those M with M⊗_RN≃R for some N,
-   a grouplike E∞ space under ⊗_R, and Line_R its path component of R,
-   the R-modules equivalent to R. Write GL₁R=Ω^∞gl₁(R) and
-   BGL₁R=Ω^∞bgl₁(R) for the units spectrum gl₁(R) above. Prove that
-   evaluation at the unit, Map_R(R,M)≃Ω^∞M, identifies the automorphism
-   space Aut_R(R) with GL₁R, a unit acting by multiplication, and
-   construct an equivalence of grouplike E∞ spaces BGL₁R≃Line_R that
-   restricts to this identification on loop spaces at the base points.
-   Prove it natural in maps of E∞ rings R→R′, acting by base change
-   R′⊗_R(−) on lines and by gl₁ on the other side. The identification
-   Aut_R(R)≃GL₁R respects the grouplike E∞ structures induced by tensor
-   product and multiplication. Deloop this identification in grouplike E∞
-   spaces: looping and connected delooping are inverse on connected
-   objects, and Line_R is connected by definition. Evaluation and
-   extension of scalars commute, so the resulting delooping equivalence is
-   natural in R.
-*Needs:* Layer 5; GeneralizedCohomology §2.11;
-   EnhancedDerivedSheaves §E5:abstract.2 and §E5:presentability.2.
-
-   **Checks.**
-   - π₀Line_R is a point, π₁Line_R=(π₀R)^× and π_kLine_R=π_(k−1)R for
-     k≥2, as for BGL₁R. For R=Hℤ this gives Line_Hℤ≃Bℤ/2, while ΣHℤ is
-     invertible but lies in another component of Pic(Hℤ).
-   - For the zero ring R=0, Mod_R has only zero objects, Pic(0) and
-     Line_0 are points, and GL₁(0) is a point; the zero ring is not
-     excluded.
-   - The loop space of Line_R at R is Aut_R(R), not the full endomorphism
-     space Ω^∞R: for R=Hℤ, π₀ of the latter is ℤ while π₀Aut_R(R)=ℤ^×.
-
-2. Construct Thom R-modules. For an E∞ ring R and a map of spaces
-   f:X→BGL₁R, let L_f:X→Line_R⊂Mod_R be its composite with the
-   equivalence of item 1, an R-line local system on the ∞-groupoid X,
-   and define the Thom R-module Mf=colim_X L_f in Mod_R. Prove: a map
-   g:Y→X induces M(f∘g)→Mf, the map of colimits along g, compatibly with
-   composition and with homotopies of maps over BGL₁R; a map φ:R→R′ of E∞
-   rings induces an equivalence R′⊗_R Mf≃M(BGL₁φ∘f), natural in f,
-   because base change preserves colimits and item 1 is natural in R;
-   and for X a point Mf=R.
-*Needs:* Layer 5 item 1; EnhancedDerivedSheaves §E3.1 and §E5:abstract.2.
-
-   **Checks.**
-   - For f constant at the base point, L_f is constant at R and
-     Mf=R⊗Σ^∞_+X; for X empty, Mf=0.
-   - For X=S¹ and f the loop given by a unit a∈(π₀R)^×=π₁BGL₁R, Mf is
-     the cofiber of 1−a:R→R. For R=S and a=−1 this is the mod-2 Moore
-     spectrum S/2, with π₀=ℤ/2; for a=1 it is R⊕ΣR, as for the constant
-     map.
-
-3. Construct the multiplicative Thom R-modules. Let R be an E∞ ring and
-   O^⊗ an ∞-operad with one colour, in the sense of EnhancedDerivedSheaves
-   §E5:abstract.1, with space O(r) of r-ary operations; the little-cubes
-   ∞-operads E_n, n≥1, are the instances its consumers use. Give BGL₁R
-   the O-algebra structure obtained from its E∞ structure along the
-   structure map O^⊗→N(Fin_*), the commutative ∞-operad. For an
-   O-monoidal ∞-groupoid X^⊗→O^⊗ with underlying ∞-groupoid X, and an
-   O-monoidal map f:X→BGL₁R, item 1 makes L_f an O-monoidal functor to
-   Mod_R. Construct the O-algebra structure on Mf=colim_X L_f as follows.
-   For each arity r, the O-monoidal structures of X and of L_f give
-   coherent maps from the tensor product of its r values to its value on
-   the corresponding product in X, parametrized by O(r)×X^r. Mod_R has
-   small colimits and ⊗_R preserves them in each variable, so taking these
-   parametrized colimits gives O(r)⊗(Mf)^(⊗_R r)→Mf. Prove that these
-   maps are the operations of one algebra over O in Mod_R, in the sense of
-   EnhancedDerivedSheaves §E5:abstract.2: the operadic left Kan extension
-   of L_f, as a map of ∞-operads X^⊗→Mod_R^⊗, along the coCartesian
-   fibration X^⊗→O^⊗. Its underlying object is the colimit, over the
-   pairs of a list (x₁,…,x_r) of points of X and an operation in O(r), of
-   the tensor products of the L_f(x_i); the pairs with r=1 and the
-   identity operation form a copy of X, the fibre over a terminal object,
-   which is final by EnhancedDerivedSheaves §E3.1, so the underlying
-   object is colim_X L_f. Operadic composition, the symmetric-group
-   actions and the units are part of this one map over O^⊗; they are not
-   verified arity by arity. As a left Kan extension Mf has the mapping
-   property: for an O-algebra A in Mod_R, the space of O-algebra maps
-   Mf→A is the space of lax O-monoidal transformations from L_f to the
-   constant lax O-monoidal functor X→Mod_R with value A. When O(0) is a
-   point, as for E_n, the nullary operation is the unit R→Mf given by the
-   unit of X. Prove naturality in O-monoidal maps over BGL₁R and in R;
-   item 2's base-change equivalence is then an equivalence of O-algebras
-   in Mod_R′. For O the commutative ∞-operad, for instance for Ω^∞ of a
-   map of connective spectra to bgl₁(R), it gives E∞ R-algebras.
-*Needs:* Layer 5 items 1 and 2; EnhancedDerivedSheaves §E3.1, §E5:abstract.1
-   and §E5:abstract.2.
-
-   **Checks.**
-   - For f constant, Mf=R⊗Σ^∞_+X with the O-algebra structure induced by
-     that of X; for X=ℤ discrete under addition, an algebra over every O
-     through the commutative ∞-operad, it is the Laurent polynomial algebra
-     over R.
-   - For R=Hℤ, O the associative ∞-operad and X a discrete nonabelian
-     group with constant f, π₀Mf is the noncommutative group algebra ℤ[X]:
-     distinct products gh and hg remain distinct basis elements. An
-     associative input therefore does not supply a symmetric
-     multiplication.
-
 ### Examples
 
 The groups of bstring and its single delooping, units of Hℤ, Dirac
@@ -1961,7 +2026,7 @@ The MString construction uses G2–G5; orientation uses Layers 2–4 and
 PadicMeasuresIwasawaAlgebras §§1.6 and 2.1; the B-side
 surjectivity argument also uses the independently constructed E6 DA(1)
 comparison. The sevenfold calculations are not surjectivity inputs.
-Layer 5 items 1–3 use Layer 5's units spectrum, GeneralizedCohomology §2.11 and
+E5.1–E5.3 use E5.4's units spectrum, GeneralizedCohomology §2.11 and
 EnhancedDerivedSheaves §E3.1, §E5:abstract.1–2 and §E5:presentability.2.
 
 ## Layer 6: E6. Levels, boundary maps and reusable applications
@@ -1981,7 +2046,7 @@ level-one compactification and its E3 ordinary-étale sheaf. Construct
 their comparison on level one, preserving the Tate/K-theory model and
 its transition maps, before identifying the level sheaf pullbacks.
 
-*Needs:* Layer 1's nodal charts and Layer 3's level-one sheaf; the log charts,
+*Needs:* E1.3's nodal charts and Layer 3's level-one sheaf; the log charts,
 sites and spectral extension constructed here (Hill–Lawson §2 and
 Theorem 5.17).
 
@@ -2064,7 +2129,7 @@ completion comparison used in the coefficient calculation.
 *Needs:* E6's Γ₁(3) sheaf; GeneralizedCohomology G3.8's connective
 covers and G5's finite duality; E4's Gap and homology comparisons;
 BordismFormalGroups Layers 2 and 4's Steenrod and BP comparisons (Mathew
-Definitions 4.1–4.2 and §4; E1's native Weierstrass signs).
+Definitions 4.1–4.2 and §4; E1.2's native Weierstrass signs).
 
 Construct the primary and secondary detection maps that String-bordism
 consumers use: low-stem unit images, the q-expansion edge and the torsion
@@ -2124,7 +2189,7 @@ E3's q-expansion and E6's actual comparison maps.
    comparison; E2.6's comparison of coherent actions turns the deck action
    into the action through ρ; and the descent of E3.1 with N=3 gives the
    last equivalence.
-*Needs:* Layer 1; Layer 2 item 6 and Layer 3 item 1; Layer 6; BordismFormalGroups §6.5;
+*Needs:* Layer 1; E2.6; Layer 3 item 1; Layer 6; BordismFormalGroups §6.5;
    ModularCurves §2.6, §5.2 and §7.3; Tau Ceti
    `WeierstrassCurve.isSupersingular_iff_j_eq_zero_of_char_two`; Mathlib
    `WeierstrassCurve.variableChange_def`.
@@ -2157,7 +2222,7 @@ Layer 6 item 1 uses Layer 1, Layer 2 item 6, Layer 3 item 1, Layer 6's level she
 
 Downstream, the geometric String-bordism roadmap StringOrientation
 consumes E4's permanent classes Δ⁸, Δ³ and Δ²⁴ with the localization
-tmf[D⁻¹]≃TMF, E5's orientation and genus comparison, and E6's detection
+tmf[D⁻¹]≃TMF, E5.5's orientation and genus comparison, and E6's detection
 maps and localization criterion; nothing in this roadmap is consumed from
 it. ModularCurvesPartII §18.2 uses the section Δ of ω^(⊗12) of Layer 1 on
 the moduli stack of elliptic curves over ℤ: it computes its function

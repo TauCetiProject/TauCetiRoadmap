@@ -14,8 +14,8 @@ orbit-span predicate `Representation.IsGFinite`, its submodule `Representation.g
 and the Banach case `ContRepresentation.dense_gFiniteSubmodule`.
 Local convexity is expressed on the underlying real space.
 
-README §2.2 consumes the reductive centre and Harish-Chandra isomorphisms recorded as a
-LieHighestWeight Layer 9 gap, with Layer 7's raw/dot and translated/ordinary invariant
+README §2.2 consumes the reductive centre and Harish-Chandra isomorphisms of
+LieHighestWeight §9.2, with Layer 7's raw/dot and translated/ordinary invariant
 conventions; they are not restated here.
 
 The following headline theorems are not statable at the pins, because the named carriers

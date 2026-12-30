@@ -2150,7 +2150,8 @@ Corollary 5.30, pp. 52–53; §5.2, p. 52). The constant factor does not change 
 
 **Theorem.** Fix `ψ_p(x) = exp(2πi{x})` with `vol(ℤ_p) = 1` at finite `p`, `ψ_∞(x) = exp(−2πix)` with
 Lebesgue measure, geometric reciprocity, and the Weil–Deligne relation `ρ(F)Nρ(F)⁻¹ = p⁻¹N`. With the
-local constants of ArithmeticGaloisRepresentations §2.7: for odd `k` and odd `p` the factor is
+local constants of ArtinRepresentations §2.4 at the primes and of ArithmeticGaloisRepresentations §2.7
+at `∞`: for odd `k` and odd `p` the factor is
 `w_p·p^{|Θ⁻_p|((k+2)/2 − s)}` with `w_p² = (−1, ±k!!)_p`; at unramified primes, including `2`, it is
 `1`; at `∞` it is `(−i)^{(k²−1)/8}`; and the global product is `±N_k^{(k+2)/2 − s}`. For even `k` and odd `p`
 it is `(−1)^{v_p}p^{u_p((k+2)/2 − s)}` with `u_p = ⌊k/(2p)⌋`, `v_p = u_p` for `p ≡ 1 (mod 4)` and
@@ -2192,7 +2193,7 @@ the Hecke character of `det r_k` at the principal idele `−1`, which is `1`.
   `w₃·(−i)·3^{5/2 − s} = 3^{5/2 − s}` has sign `+1`, the root number of `L(s, χ_{−3})` (§11.3); the value
   `i` at `∞` would give `−1`.
 
-*Needs:* §§6.6, 8.3–8.4, 10.1–10.2; ArithmeticGaloisRepresentations §§2.7, 3.3.
+*Needs:* §§6.6, 8.3–8.4, 10.1–10.2; ArithmeticGaloisRepresentations §§2.7, 3.3; ArtinRepresentations §2.4.
 
 ### 10.4 Completed moment `L`-functions
 
@@ -2266,7 +2267,7 @@ The API proves the following facts.
 
 ### Dependencies
 
-Layers 6, 8 and 9. Other roadmaps: ArithmeticGaloisRepresentations,
+Layers 6, 8 and 9. Other roadmaps: ArithmeticGaloisRepresentations, ArtinRepresentations,
 PotentialModularityAndCompatibleSystems. Libraries: Mathlib.
 
 ## Layer 11: potential automorphy and functional equations
@@ -2307,8 +2308,8 @@ with constant term `1` (FSY Lemma 5.40, p. 58).
 
 *Proof sketch.* Strict purity of the semisimplified system (§11.1) and a global Jordan–Hölder
 filtration restricted to a decomposition group put the local representation in the situation of
-ArithmeticGaloisRepresentations §2.6 (purity from a pure graded) and §2.7 (equality of local
-constants). Rationality follows from coefficient-field automorphisms.
+ArithmeticGaloisRepresentations §2.6 (purity from a pure graded) and ArtinRepresentations §2.4
+(multiplicativity of local constants). Rationality follows from coefficient-field automorphisms.
 
 **Theorem (Frobenius slopes at the coefficient prime `2`).** Let `k ≥ 1` be odd and `ℓ ≠ 2`. Let `F′`
 be the totally real field of §11.1, over which `r_{k,λ}^{ss}|G_{F′} ≅ ⊕_i r_{π_i,λ}` for regular
@@ -2321,7 +2322,7 @@ Frobenius slopes of `D_pst(V_{k,2}|G_{ℚ₂})` are the `2`-adic valuations of t
 
 *Proof sketch.* By §11.1 the decomposition over `F′` holds at every `λ`, including `λ | 2`, since both
 sides are semisimple with the same Frobenius polynomials at almost all places
-(ArithmeticGaloisRepresentations §5.3). AutomorphicGaloisRepresentationsPartII Layer AG2.6
+(ArithmeticGaloisRepresentations §5.3). AutomorphicGaloisRepresentationsPartII §AG2.6.27
 (totally real polarized coefficient-prime descent), whose premise `ExtremelyRegularIrreducibility n`
 is ModularityAndLanglandsExtensions §2.43, identifies each `WD(r_{π_i,2}|G_{F′_v})^{F-ss}` with
 `rec(π_{i,v}|det|^{(1−n_i)/2})`, and its Layer AG2.5 does the same at `ℓ ≠ 2`. By §8.3, `V_{k,ℓ}` is
@@ -2369,16 +2370,16 @@ factor `1 − T` of §8.2 adds the slope `0`, and the polygon with slopes `0, 2,
   `0, 0, 2, 6`.
 - The slope theorem is a comparison at the coefficient prime itself: the strict compatibility of
   PotentialModularityAndCompatibleSystems §1.6 is away from the residue characteristic, so for
-  `p = ℓ = 2` it says nothing, and the input is Layer AG2.6.
+  `p = ℓ = 2` it says nothing, and the input is AutomorphicGaloisRepresentationsPartII §AG2.6.27.
 - `k = 3`, `p = 2`: `M₃(2; T) = 1 + 4T` has slope `v₂(4) = 2`, equal to the Hodge slope `2`; then
   `Z₃(2; T) = 1 + 3T − 4T²` has coefficient valuations `0, 0, 2`, meeting `n(n − 1) = 0, 0, 2`.
 - `k = 5`, `p = 2`: `M₅(2; T) = 1 − 4T + 64T²` has Newton polygon through `(0, 0), (1, 2), (2, 6)`, so
   slopes `2, 4`, the Hodge slopes of `(2, 4), (4, 2)`; `Z₅(2; T) = 1 − 5T + 68T² − 64T³` has coefficient
   valuations `0, 0, 2, 6`, equal to `n(n − 1)`.
 
-*Needs:* §§6.6, 8.2–8.4, 9.1, 10.3, 11.1; ArithmeticGaloisRepresentations §§2.5–2.7, 3.3, 5.3;
-ModularityAndLanglandsExtensions §§2.42–2.43, 2.49; AutomorphicGaloisRepresentationsPartII Layers
-AG2.5–AG2.6; PadicHodgeTheory §§3.2, 5.3; NoncommutativeAndEquivariantIwasawa §F.6.3;
+*Needs:* §§6.6, 8.2–8.4, 9.1, 10.3, 11.1; ArithmeticGaloisRepresentations §§2.5–2.6, 3.3, 5.3;
+ArtinRepresentations §2.4; ModularityAndLanglandsExtensions §§2.42–2.43, 2.49; AutomorphicGaloisRepresentationsPartII Layer
+AG2.5; AutomorphicGaloisRepresentationsPartII §AG2.6.27; PadicHodgeTheory §§3.2, 5.3; NoncommutativeAndEquivariantIwasawa §F.6.3;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.2–R07.3.3.
 
 ### 11.3 The odd root number
@@ -2465,7 +2466,7 @@ reflection and §§10.2–10.4 for the explicit odd-prime factors, conductor and
 ### Dependencies
 
 Layers 4 and 6–10. Other roadmaps: ModularityAndLanglandsExtensions, ArithmeticGaloisRepresentations,
-AutomorphicGaloisRepresentationsPartII, MotivesAndAlgebraicCycles, PadicHodgeTheory,
+ArtinRepresentations, AutomorphicGaloisRepresentationsPartII, MotivesAndAlgebraicCycles, PadicHodgeTheory,
 NoncommutativeAndEquivariantIwasawa, FiniteFlatGroupsAndIntegralPadicHodgeTheory.
 
 ## Downstream consumers
@@ -2663,14 +2664,15 @@ What is stated elsewhere is consumed by section:
   motives and its Betti, de Rham and étale realizations.
 - ArithmeticGaloisRepresentations owns semisimplification (§1.7), forms on semisimplifications
   (§1.15), local factors, purity of Weil–Deligne representations and purity from a pure graded
-  (§§2.5–2.6), local constants (§2.7), conductors (§3.3), recognition by Frobenius polynomials (§5.3)
-  and polarized representations (§7.4).
+  (§§2.5–2.6), local constants of characters (§2.7), conductors (§3.3), recognition by Frobenius
+  polynomials (§5.3) and polarized representations (§7.4); ArtinRepresentations §2.4 owns the local
+  constants of Weil–Deligne representations.
 - PotentialModularityAndCompatibleSystems §§1.5–1.6 and §1.15 own polarized weakly compatible
   systems, regularity, purity and the Hodge recipe for archimedean factors; ModularityAndLanglandsExtensions
   §2.42 owns simultaneous potential automorphy of pure regular polarized systems (Patrikis–Taylor),
   §2.43 the irreducibility of the Galois representations of extremely regular polarized cuspidal
   representations, and §2.49 their strict purity, meromorphic continuation and functional
-  equations. AutomorphicGaloisRepresentationsPartII Layer AG2.6 owns local–global compatibility
+  equations. AutomorphicGaloisRepresentationsPartII §AG2.6.27 owns local–global compatibility
   at the coefficient prime for regular algebraic polarized cuspidal representations of totally
   real fields, and Layer AG2.5 its counterpart away from the coefficient prime.
 - CohomologyComparisons §2.13 (the filtered de Rham comparison), §§3.4–3.5 (the crystalline
@@ -2876,7 +2878,7 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
 - What MixedHodgeModulesAndIrregularHodgeTheory must provide (gap:irregular-stationary-phase):
   for a holonomic module `M` on `𝔸¹` whose formal structure at `∞` is a sum of
   `E^{c_i t} ⊗ R_i` with distinct `c_i ∈ ℂ` and `R_i` regular, together with parts of slope
-  different from one, the inverse Fourier transform is smooth on `𝔸¹ ∖ {c_i}` and its vanishing cycles
+  greater than one, the inverse Fourier transform is smooth on `𝔸¹ ∖ {c_i}` and its vanishing cycles
   at each `c_i` are isomorphic, with their monodromy, to the formal regular module `R_i`, with the
   sign convention of the kernel `E^{tτ}`. This extends the regular-input stationary phase of §9.5.
 
@@ -2975,14 +2977,22 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
 - §1.7 (semisimplification and Jordan–Hölder), §2.5 (local factors and Frobenius semisimplification),
   §2.6 (monodromy filtration, purity of Weil–Deligne representations, and purity from a pure graded:
   a `G_K`-stable filtration with pure graded Weil–Deligne representation gives a pure representation
-  with the same local `L`-factor), §2.7 (local constants and their invariance under the same
-  filtration), §3.3 (`a(r, N) = Sw(r) + dim V − dim (ker N)^{r(I)}`), §5.3 (recognition by Frobenius
+  with the same local `L`-factor, and `ker N` induces the kernel of the graded monodromy), §2.7
+  (local constants of characters and the conventions for additive characters and measures),
+  §3.3 (`a(r, N) = Sw(r) + dim V − dim (ker N)^{r(I)}`), §5.3 (recognition by Frobenius
   polynomials on a set of density one), §7.4 (polarized representations and their sign).
 - §1.15 (forms on semisimplifications): for a field `E` of characteristic zero, an `E`-algebra `A`
   with an `E`-linear anti-involution `*`, and a finite-dimensional `A`-module with a nondegenerate
   `*`-compatible bilinear form that is symmetric or alternating, the semisimplification carries a
   nondegenerate `*`-compatible form of the same type; applied to `E[G_ℚ]` with
   `g* = χ_cyc(g)^{−k−1}g⁻¹` (Serre-orthogonal, Theorem 4.2.1 and Lemma 4.2.4, pp. 9–10).
+
+### From TauCetiRoadmap.ArtinRepresentations
+
+- §2.4 (higher-rank local constants): the local constant of a complex Weil representation of `W_{ℚ_p}`,
+  invariant under isomorphism, multiplicative in exact sequences and equal on characters to the
+  constants of ArithmeticGaloisRepresentations §2.7, and its extension to a Weil–Deligne pair `(r, N)`
+  by the factor `det(−r(Φ) | V^I/(ker N)^I)`, `Φ` a geometric Frobenius and `r(Φ)Nr(Φ)⁻¹ = p⁻¹N`.
 
 ### From TauCetiRoadmap.CohomologyComparisons and PadicHodgeTheory
 
@@ -3015,14 +3025,14 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
   systems over a totally real field, one finite totally real Galois extension makes every polarized
   constituent cuspidal automorphic; §2.43: for an extremely regular polarizable cuspidal
   representation the attached `ℓ`-adic representations are irreducible for a set of `ℓ` of density
-  one, which discharges the premise `ExtremelyRegularIrreducibility n` of
-  AutomorphicGaloisRepresentationsPartII Layer AG2.6 for every `n ≥ 2`; §2.49: such systems are
+  one, which discharges the premise `ExtremelyRegularIrreducibility n`, defined in
+  AutomorphicGaloisRepresentationsPartII §AG2.6.6, for every `n ≥ 2`; §2.49: such systems are
   strictly pure and their completed `L`-functions continue meromorphically with
   `Λ(R, s) = ε(R, s)Λ(R^∨, 1 − s)`.
 
 ### From TauCetiRoadmap.AutomorphicGaloisRepresentationsPartII
 
-- Layer AG2.6, totally real polarized coefficient-prime descent: for a regular algebraic essentially
+- §AG2.6.27, totally real polarized coefficient-prime descent: for a regular algebraic essentially
   self-dual cuspidal representation `π` of `GL_n` over a totally real field `F′`, `n ≥ 2` under the
   premise `ExtremelyRegularIrreducibility n`, and every place `v` of `F′` above the coefficient prime
   `ℓ`, the attached `ℓ`-adic representation is de Rham at `v` and

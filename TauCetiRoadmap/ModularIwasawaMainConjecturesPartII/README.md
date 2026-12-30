@@ -809,7 +809,15 @@ finite-order twists that occur in KatoEulerSystems §7.9, including those for CM
 abelian factors. At weight two this gives Corollary 14.3 for the CM
 factors and the CM case of finite generation over every fixed
 cyclotomic tower of Theorem 14.4, using Rohrlich nonvanishing and the
-torsion and rank argument of KatoEulerSystems §7.9. The bound also
+torsion and rank argument of KatoEulerSystems §7.9. For a CM elliptic
+curve `E` over ℚ these are the CM instances of the conclusions that
+KatoEulerSystems §§7.3 and 7.9 state for every elliptic curve over ℚ:
+the points of `E` over the cyclotomic `ℤ_p`-extension of ℚ and over
+every `ℚ(ζ_(m^∞))` form finitely generated groups, `Sel_(p^∞)(E/ℚ)` is
+finite at every `p` when `L(E,1) ≠ 0`, and the χ-part of `E(ℚ(ζ_m))`
+is finite when the twist of `L(E,s)` by a Dirichlet character χ modulo
+`m` is nonzero at `s = 1`. They are proved here, and for CM curves
+those sections rest on this section. The bound also
 supplies Theorem 12.5(3) in Kato §14.13 for CM forms. Apply that
 specialization argument as in katoTamagawaBound (KatoEulerSystems §7.9)
 to obtain Theorem 14.5(1)–(2) in the CM case, with its stated L-value
@@ -932,7 +940,7 @@ Layer 1 supplies completed group rings and convolution, and Layer 4 Weierstrass 
 
 ### From AutomorphicGaloisRepresentations and AutomorphicGaloisRepresentationsPartII
 
-AutomorphicGaloisRepresentations §3.15 supplies the CM predicate and algebraic-character induction, with the weight and dual dictionary of §§7.1–7.2. Its §1.5 (rank-two newform realization) and §7.3 (the fixed-eigenform compatible family) supply `V_{F_λ}(f)` and its Frobenius polynomials. AutomorphicGaloisRepresentationsPartII AG2.0 supplies the `λ`-adic Galois characters of algebraic Hecke characters.
+AutomorphicGaloisRepresentations §3.15 supplies the CM predicate and algebraic-character induction, with the weight and dual dictionary of §§7.1–7.2. Its §1.5 (rank-two newform realization) and §7.3 (the fixed-eigenform compatible family) supply `V_{F_λ}(f)` and its Frobenius polynomials. AutomorphicGaloisRepresentationsPartII §AG2.0.4 supplies the `λ`-adic Galois characters of algebraic Hecke characters.
 
 ### From AnalyticNumberTheoryPartI and LFunctions
 

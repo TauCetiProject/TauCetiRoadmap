@@ -77,7 +77,7 @@ Layer 0.2.
   - attainment by one real basis with the strict-sublevel flags;
   - monotonicity in the body and the lattice;
   - scaling and transport along linear equivalences;
-  - the integral minimum flag (Layer 1).
+  - the integral minimum flag (1.11).
 - The lower half of Minkowski's second theorem, with an explicit additive Haar measure, and the box
   and cross-polytope minima that show both halves are sharp (2.1).
 - Minkowski's linear forms theorem with its boundary convention (2.2).
@@ -326,6 +326,8 @@ For the coordinate checks in ℤ², write `K₂₃ = [−1/2,1/2]×[−1/3,1/3]`
 `K₃₂ = [−1/3,1/3]×[−1/2,1/2]`. Their gauges are respectively `max(2|x₀|,3|x₁|)` and
 `max(3|x₀|,2|x₁|)`; both have ordered minima (2,3).
 
+### 1.1 The foundational definition and its comparison
+
 **Definition** (1.1). Define `MeasureTheory.successiveMin L s i`, for a `ℤ`-submodule `L` of a real
 normed space `E`, an arbitrary set `s` and `i : ℕ`, as
 `sInf {r : ℝ≥0 | i < Set.finrank ℝ (r • s ∩ L)}`, following the Mathlib proposal. The body minimum
@@ -463,6 +465,8 @@ and to lattices of lower rank. The body-minimum targets below use the Tau Ceti A
 - For `ℤ²` and the unit square, `(1,1),(1,−1)` satisfies the conclusion of
   `exists_directional_basis` but spans a sublattice of index two.
 
+### 1.2 Finiteness of gauge sublevels
+
 Prove `finite_gauge_sublevel` (1.2): for every real `R`, the set `{x ∈ L : gauge K x ≤ R}` is
 finite. `K` need not be symmetric.
 For `R < 0` the set is empty. For `R ≥ 0` it lies in the compact dilate `R·K`, because the closed
@@ -478,6 +482,8 @@ A discrete lattice meets a bounded set in finitely many points.
 - Bound zero gives precisely the zero lattice vector.
 - For ℤ² and the unit square, bound 2 gives 25 points.
 - For ℤ and the nonsymmetric body `[−1/10,1]`, bound 2 gives exactly the three points 0, 1, 2.
+
+### 1.3 The minima as least gauge thresholds
 
 Prove `successiveMin_isLeast_gauge` (1.3): for every `i : Fin d`, `λ_i(L,K)` is the least element of
 `A_i = {r ≥ 0 : dim span_ℝ{x ∈ L : gauge K x ≤ r} ≥ i.val+1}`. `K` need not be symmetric.
@@ -496,6 +502,8 @@ Ceti `ConvexBody.gauge_le_iff_mem_smul`, `ConvexBody.gauge_pos_iff`, `ZLattice.s
   rank-one span is `ℝe₁` instead of `ℝe₀`.
 - At threshold zero the lattice sublevel spans dimension zero, so no valid minimum index qualifies.
 
+### 1.4 The rank form of the threshold
+
 Prove `successiveMin_le_iff_finrank` (1.4): for `r ≥ 0`, `λ_i(L,K) ≤ r` if and only if
 `i.val+1 ≤ dim_ℝ span_ℝ((L : Set E) ∩ r·(K : Set E))`.
 This is `ZLattice.successiveMin_le_iff` with the independent family in `L ∩ r·K` replaced by the
@@ -506,6 +514,8 @@ Ceti `ZLattice.successiveMin_le_iff`.
 
 - At `r = 0` the right side is false for every valid index.
 - At `r = λ_i` the threshold holds.
+
+### 1.5 One real basis attaining all minima
 
 Prove `exists_successiveMin_witnesses` (1.5): there exists a real basis `b` indexed by `Fin d` such
 that `b_i ∈ L`, `gauge K b_i = λ_i(L,K)`, and every `x ∈ L` of gauge `< λ_i` lies in
@@ -532,6 +542,8 @@ one with the same flags.
 - For the nonsymmetric body `[−1/10,1]` and `L = ℤ` the minimum 1 is attained by 1 but not by −1,
   whose gauge is 10; outside the symmetric case a witness family is not closed under negation.
 
+### 1.6 Monotonicity in the body
+
 Prove `successiveMin_antitone_body` (1.6): if `K ⊆ K'` and both bodies contain zero in their
 interior, then `λ_i(L,K') ≤ λ_i(L,K)` for every `i`.
 (Source: direct body-monotonicity deduction from the threshold definition in Evertse2023, §2.3,
@@ -542,6 +554,8 @@ The independent family attaining `λ_i(L,K)` lies in `λ_i·K ⊆ λ_i·K'`.
 **Checks.**
 
 - Changing `[−1,1]` to `[−2,2]` divides the only minimum by two.
+
+### 1.7 Monotonicity in the lattice
 
 Prove `successiveMin_monotone_lattice` (1.7): if `L ≤ M` are discrete full lattices in the same
 `E`, then `λ_i(M,K) ≤ λ_i(L,K)`.
@@ -554,6 +568,8 @@ assumes nothing of `M`.
 
 - `2ℤ ⊂ ℤ` gives minima 2 and 1 for the unit interval.
 
+### 1.8 Scaling the body
+
 Prove `successiveMin_smul_body` (1.8): for `c > 0`, `λ_i(L, cK) = λ_i(L,K)/c`, with the scalar
 action on `ConvexBody`.
 Since `gauge_(cK) = c⁻¹·gauge_K`, the threshold set `A_i` of 1.3 for `cK` is `c⁻¹` times the one for
@@ -563,6 +579,8 @@ Since `gauge_(cK) = c⁻¹·gauge_K`, the threshold set `A_i` of 1.3 for `cK` is
 **Checks.**
 
 - Scaling the unit interval by 3 changes its minimum from 1 to 1/3.
+
+### 1.9 Transport along linear equivalences
 
 Prove `successiveMin_linearEquiv` (1.9): let `e : E ≃ₗ[ℝ] F`, `L' = e(L)` as integral submodules,
 and `K' = e(K)` as convex bodies. For valid indices `i, j` with `i.val = j.val`,
@@ -581,6 +599,8 @@ and `K' = e(K)`, not as hypotheses. The equivalence need not be orthogonal or un
 - A shear acts simultaneously on the standard lattice and unit square without changing their two
   minima.
 
+### 1.10 The first minimum
+
 Prove `successiveMin_first_le_iff` (1.10): if `d > 0` and `r ≥ 0`, `λ_0(L,K) ≤ r` if and only if
 there exists `x ∈ L` with `x ≠ 0` and `x ∈ rK`.
 (Source: Evertse2023, §2.3, definition and Lemma 2.8, pp.23–24; Henk2002, p.2 before Theorem 1.2.)
@@ -590,6 +610,8 @@ it is nonzero.
 **Checks.**
 
 - For ℤ and the unit interval, `r = 1` has witnesses ±1, while every `0 ≤ r < 1` has none.
+
+### 1.11 The integral minimum flag
 
 Prove `exists_integral_minimum_flag` (1.11): there is an integral basis `b : Fin d → L` such that
 `x ∈ L` and `gauge K x < λ_i` imply that `x` belongs to the real flag of `b` at `i`, the span of its

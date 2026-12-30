@@ -1,5 +1,4 @@
 import Mathlib
-import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Basic
 import TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree
 
 /-!
@@ -10,9 +9,11 @@ import TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree
 all of them finishes neither a layer nor the roadmap.
 
 Layer L2's strict cofilteredness of finitely presented compactifications and the strict
-refinements with Cartier boundary or an extended vector bundle are statable on native schemes,
-ideal sheaves and module sheaves. The two predicates below record the explicit factorisation
-and strictness conditions on scheme maps. They introduce no category of compactifications.
+refinement to which a vector bundle extends are statable on native schemes and module sheaves.
+The two predicates below record the explicit factorisation and strictness conditions on scheme
+maps. They introduce no category of compactifications. The strict refinement with Cartier
+boundary of L2.7 is proved in the pinned Tau Ceti
+(`TauCeti.Compactification.exists_strict_cartierBoundary`) and is not restated here.
 
 The other headline results need objects absent from the pinned libraries. Layer L0's adic
 reconstruction, six operations, adic main theorems and rational scheme comparison need stable
@@ -68,17 +69,6 @@ theorem fpStrictCofiltered {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSp
         ∃ (C₃ : Scheme.{u}) (j₃ : Y ⟶ C₃) (q₃ : C₃ ⟶ X) (g : C₃ ⟶ C₁),
           IsCompactification f j₃ q₃ ∧ LocallyOfFinitePresentation q₃ ∧
           IsStrictRefinement j₃ q₃ j₁ q₁ g ∧ g ≫ a = g ≫ b) := by
-  sorry
-
-/-- `L2/cartier-boundary-cofinal`: every compactification over a noetherian affine base has a
-strict refinement whose boundary is the support of a native effective Cartier ideal sheaf. -/
-theorem cartierBoundary_strictRefinement {S Y C : Scheme.{u}} [IsAffine S] [IsNoetherian S]
-    (f : Y ⟶ S) [IsSeparated f] [QuasiCompact f] [LocallyOfFiniteType f]
-    (j : Y ⟶ C) (q : C ⟶ S) (hC : IsCompactification f j q) :
-    ∃ (C' : Scheme.{u}) (j' : Y ⟶ C') (q' : C' ⟶ S) (g : C' ⟶ C),
-      IsCompactification f j' q' ∧ IsStrictRefinement j' q' j q g ∧
-      ∃ I : C'.IdealSheafData,
-        I.IsEffectiveCartier ∧ (I.support : Set C') = (Set.range j')ᶜ := by
   sorry
 
 /-- `L2/vector-bundle-extension-cofinal`: every finite locally free sheaf extends over a strict

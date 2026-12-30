@@ -74,7 +74,7 @@ Layer 0 ──► Layer 1 ──► Layer 2 (2.6, 2.8 need 1; 2.1–2.5, 2.7 nee
    │                                                                           │
    │                            Layer 6 (6.1–6.2 need only EC/FF; 6.3 needs 5.2; 6.4–6.5 need 5.1–5.3, 5.9)
    │
-   └──► Layer 7 (needs only 0's methods and AGR §§4.4, 7.3, 7.5; independent of Layers 1–6)
+   └──► Layer 7 (needs only 0's methods and AGR §§4.4, 7.3, 7.5, with FF, FiniteFlatGroupsAndIntegralPadicHodgeTheory, AbelianSchemesAndArithmeticModuli and NeronModelsAndSemistableAbelianVarieties for 7.4; independent of Layers 1–6)
 ```
 
 Parallel tracks: Layers 0 and 2 are startable against Mathlib and Tau Ceti alone, and Layer 1
@@ -1242,10 +1242,10 @@ For `K` a number field:
   decomposition group at `ℓ` (as AMFSW §7.6 reads it for a global `ρ̄`); `serreInvariants E :=
   {(ℓ, k, M) : (k, M) ≠ (2, N_E)}`, finite. The knowl's characterisation — `(k, M)` is the least
   `(level, weight)` of a newform `f` with `ρ̄_f ≅ ρ̄_{E,ℓ}` — is read through Serre's modularity
-  conjecture in its strong form (Khare–Wintenberger, SMC Layer S6, consumed), which says that
+  conjecture in its strong form (Khare–Wintenberger, SMC §S6.3, consumed), which says that
   `(k, M)` is attained when `ρ̄_{E,ℓ}` is absolutely irreducible; it is not a definition.
 
-*Needs:* 0.2, 1.2, 2.1–2.3, 3.3; AGR §3.3; AMFSW §§4.1–4.3; SMC Layer S6; Tau Ceti
+*Needs:* 0.2, 1.2, 2.1–2.3, 3.3; AGR §3.3; AMFSW §§4.1–4.3; SMC §S6.3; Tau Ceti
 `GeometricEnd`, `HasGeometricCM`.
 
 `adelicLevel`, `adelicIndex`, `adelicGenus` and `nonmaximalPrimes` have no declaration in
@@ -1377,7 +1377,7 @@ Worked examples 4, 5 and 6: the image `S_{37}` of `37.a1`, the mod-`5` images in
 Layers 0–2; Tau Ceti `TateModule`, `tateModuleGaloisRepresentation`,
 `det_tateModuleGaloisRepresentation`, `tateModuleWeilPairing`, `ClosedSubgroupConjClasses`;
 PA 0.4, 2.3; EC Layers 1, 4–6; Tau Ceti `GeometricEnd`, `HasGeometricCM`; AGR §3.3, §§6.1, 6.4;
-AMFSW §§4.1–4.3; SMC Layer S6; FF R28.6.1; MC Layer 8D.
+AMFSW §§4.1–4.3; SMC §S6.3; FF R28.6.1; MC Layer 8D.
 
 ## Layer 4: Serre's open image theorem and the CM counterpart
 
@@ -2333,8 +2333,8 @@ cited fact:
      exact torsion subgroup, of order `6`, resp. `4`. So `X₁(N)(ℚ)` has as many points as `X₁(N)`
      has rational cusps, and consists of them.
    - `N ∈ {16, 18}`: the rational points of the two genus-two models are consumed from
-     EffectiveDiophantineMethods under the declared gaps `gap:x1-16-rational-points` and
-     `gap:x1-18-rational-points`: six points each. `X₁(N)` has six rational cusps, so
+     EffectiveDiophantineMethods §3.30 and §3.31, under their arithmetic-data hypotheses (a descent
+     datum `rank J(ℚ) ≤ 0` in the sense of ED §3.21): six points each. `X₁(N)` has six rational cusps, so
      `X₁(N)(ℚ)` is the set of rational cusps.
    - `N ∈ {21, 27}`: `X₀(21)` and `X₀(27)` have genus `1`, with the models above. For `X₀(21)`,
      which has a rational point of order `2`, descent via a rational `2`-isogeny (ED §§3.10–3.11)
@@ -2362,15 +2362,15 @@ cited fact:
      `S₂(Γ₀(25)) = 0`). A second owned target is `L(f, 1) ≠ 0` for one, hence every, newform `f`
      of that orbit: the winding class of EM2 §6.0d has nonzero image in the `f`-isotypic quotient
      of `H₁(X_{{±1,±7}}(25)(ℂ), ℚ)`, a finite modular-symbol computation, and nonvanishing passes
-     to the conjugates as in EM2 §6.0e's first step. Then the declared gap
-     `gap:nebentypus-rank-zero` (EM2 §6.0e for newforms with a character) makes `A_f(ℚ)`, hence the
+     to the conjugates as in EM2 §6.0e's first step. Then KatoEulerSystems §7.9 (Kato's Corollary
+     14.3 at `K = ℚ`, `χ = 1`, for any nebentypus) makes `A_f(ℚ)`, hence the
      Mordell–Weil group of the Jacobian, finite; ED §3.20(a) gives its exact torsion, and the
      rational points are the finitely many Abel–Jacobi preimages of torsion classes from a rational
      cusp. The points of `X₁(25)` above cusps are cusps. This is the only step resting on
-     `gap:nebentypus-rank-zero`.
+     KatoEulerSystems §7.9.
    Mazur's theorem over `ℚ` is therefore proved here from EI §8.8, EM2 §5.0b, these targets,
-   Mathlib's `fermatLastTheoremThree` and three declared gaps: `gap:x1-16-rational-points` and
-   `gap:x1-18-rational-points` at `N = 16, 18`, and `gap:nebentypus-rank-zero` at `N = 25`.
+   Mathlib's `fermatLastTheoremThree`, ED §§3.30–3.31 at `N = 16, 18`, given the two rank data
+   `rank J(ℚ) ≤ 0` that those sections take as hypotheses, and KatoEulerSystems §7.9 at `N = 25`.
 4. **Existence.** Each of the fifteen groups occurs: the Tate normal form `y² + (1−c)xy − by =
    x³ − bx²` with `P = (0,0)` of order `N` for the genus-`0` curves `X₁(N)`, `N ∈ {1,…,10,12}`,
    and the genus-`0` `X₁(2, 2n)`, `n ≤ 4`; representatives are worked example 9.
@@ -2380,11 +2380,10 @@ and `torsion_structure` columns are its values (EC Layer 6 owns `E(K)_tors` itse
 
 In `Suggested.lean` the classification is `mazur_torsion` (with additive equivalences to the
 `ZMod` models) and the existence of all fifteen groups is `mazur_torsion_exists`; the route above
-proves the classification once the three declared gaps `gap:x1-16-rational-points`,
-`gap:x1-18-rational-points` and `gap:nebentypus-rank-zero` are supplied.
+proves the classification, given the two rank data of ED §§3.30–3.31.
 
-*Needs:* 1.2–1.3, 5.1–5.2, 5.9, 6.3; EI §8.8; EllipticCurveModularityPartII §§5.0b, 6.0d; `gap:nebentypus-rank-zero` (at
-`N = 25` only); `gap:x1-16-rational-points`, `gap:x1-18-rational-points` (at `N = 16, 18` only);
+*Needs:* 1.2–1.3, 5.1–5.2, 5.9, 6.3; EI §8.8; EllipticCurveModularityPartII §§5.0b, 6.0d; KatoEulerSystems §7.9 (at
+`N = 25` only); ED §§3.30–3.31 (at `N = 16, 18` only);
 ED §§3.10–3.11, 3.20; Tau Ceti `WeierstrassCurve.existsUnique_variableChange_tateNormalForm`;
 MC Layer 5A; ModularCurvesPartII §§5.17, 8.2, 9.3; MF §0.2; AC 12C; CMG §§2.1, 2.5, 9.1; Mathlib `fermatLastTheoremThree`;
 EC Layer 6.
@@ -2519,8 +2518,8 @@ the Checks of 6.4 at `N = 16` and `N = 25`.
 ### Dependencies
 
 Layer 5 (5.1–5.3, 5.9); EC Layers 1–2, 6; FF R28.6.5–R28.6.6; EI §8.8; EM2 §§5.0a–5.0b, 6.0b,
-6.0d, 6.0f; `gap:nebentypus-rank-zero` (6.4 at `N = 25` only); `gap:x1-16-rational-points`,
-`gap:x1-18-rational-points` (6.4 at `N = 16, 18` only); ED §§3.10–3.11, 3.20; Tau Ceti
+6.0d, 6.0f; KatoEulerSystems §7.9 (6.4 at `N = 25` only); ED §§3.30–3.31 (6.4 at `N = 16, 18`
+only); ED §§3.10–3.11, 3.20; Tau Ceti
 `WeierstrassCurve.existsUnique_variableChange_tateNormalForm`; MC Layers 5A, 8D; MC2 §5.17;
 MF §0.2; AC 12C; CMG §§2.1, 2.5, 9.1; Mathlib `fermatLastTheoremThree`.
 
@@ -2586,11 +2585,9 @@ For `A/K` a principally polarised abelian surface (the Jacobian of a genus-two c
   surjective, so non-maximal means `⊉ Sp₄(𝔽_ℓ)`. Finiteness of `nonmaximalPrimes A` follows from
   `Sp₄(𝔽_ℓ) ⊆ ρ̄_{A,ℓ}(G_K)` for all but finitely many `ℓ` together with `ν ∘ ρ_{A,ℓ} = χ̄_ℓ` onto
   `𝔽_ℓˣ` for every `ℓ` unramified in `K` (a subgroup of `GSp₄(𝔽_ℓ)` containing `Sp₄(𝔽_ℓ)` with
-  surjective multiplier is everything). No cited roadmap supplies the first input, the large-image
-  half of Serre's theorem for abelian surfaces with `End(A_{K̄}) = ℤ`: it is the declared gap
-  `gap:abelian-surface-open-image`, and the finiteness statement here is conditional on it. The
-  definition of `nonmaximalPrimes A` and everything else in 7.2–7.3 are
-  unconditional. The LMFDB records the finite list only for `USp(4)` (knowl
+  surjective multiplier is everything). The first input, the large-image half of Serre's theorem
+  for abelian surfaces with `End(A_{K̄}) = ℤ`, and with it this finiteness, are 7.4. The LMFDB
+  records the finite list only for `USp(4)` (knowl
   `g2c.galois_rep.non_maximal_primes`). The image prefix `(ℓ, [GSp₄(𝔽_ℓ) : G])` is
   intrinsic (knowl `g2c.galois_rep_modell_image`); the tiebreaker is not a target.
 - **The two-torsion field.** For `C : y² = f(x)` with `deg f ∈ {5, 6}`, `K(A[2])` is the
@@ -2601,7 +2598,7 @@ For `A/K` a principally polarised abelian surface (the Jacobian of a genus-two c
   of `S₅` is never all of `S₆`, so `deg f = 5` forces `2 ∈ nonmaximalPrimes A`). The LMFDB's
   `two_torsion_field` is this splitting field (its label is not a target).
 
-*Needs:* 7.1; AGR §§6, 7.5; `gap:abelian-surface-open-image` (finiteness only); JC;
+*Needs:* 7.1; AGR §§6, 7.5; JC;
 `HyperellipticCurves`; `SatoTateGroups`.
 
 **Checks.**
@@ -2695,14 +2692,54 @@ For a non-maximal `ℓ` let `G := modlImage A ℓ`, a subgroup of `GSp₄(𝔽_�
   and `6500`. (rejection) A list that names the elliptic-congruence stabiliser `Sp₂(𝔽_{ℓ²}).2` as
   the quadric stabiliser misses the two quadric classes `GL₂(𝔽_ℓ).2` and `GU₂(𝔽_ℓ).2`.
 
+### 7.4 Large residual images of abelian surfaces with `End(A_{K̄}) = ℤ`
+
+This section belongs to ArithmeticGaloisRepresentations Layer 7, beside its big-image sections
+§§7.11–7.14; it is stated here for 7.2. For a number field `K` and a principally polarised abelian
+surface `A/K` with `End(A_{K̄}) = ℤ`, prove that `ρ̄_{A,ℓ}(G_K) ⊇ Sp₄(𝔽_ℓ)` for all but finitely
+many primes `ℓ`, hence, by the surjective multiplier of 7.2, that `nonmaximalPrimes A` is finite: the
+reduction modulo `ℓ` of Serre's `G_{K,ℓ} = GSp(T_ℓ, e_ℓ)` for large `ℓ` (Serre 1986, §2.3,
+Théorème 3, p. 97). The route fixes a finite set `S` of finite places of `K` and an abelian scheme
+over the ring of `S`-integers of `K` with generic fibre `A` (NeronModelsAndSemistableAbelianVarieties
+§1.9), takes `ℓ ≥ 5` unramified in `K` and below no place of `S`, and discards finitely many `ℓ` at
+each step. As `End_L(A) = ℤ` for every finite `L/K`, FF R28.6.7 over `L` makes `A[ℓ]` absolutely
+irreducible for `G_L`. The `ℓ`-torsion of the abelian scheme is finite locally free, and finite
+étale where `ℓ` is invertible (AbelianSchemesAndArithmeticModuli §A3.2). So `K(A[ℓ])/K` is
+unramified outside `S` and the places above `ℓ` (NeronModelsAndSemistableAbelianVarieties §5.0a);
+and at a place above `ℓ`, `A[ℓ]` is the generic fibre of a finite flat group scheme, so tame inertia
+acts on its Jordan–Hölder quotients by products of fundamental characters with digits in `{0, 1}`
+(FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.32, with absolute ramification `1`). If
+`ρ̄_{A,ℓ}(G_K) ⊉ Sp₄(𝔽_ℓ)`, its image `H` in `PGSp₄(𝔽_ℓ)` does not contain `PSp₄(𝔽_ℓ)`. 7.3
+alone does not place `H`, which only normalises `H ∩ PSp₄(𝔽_ℓ)`. The step uses, as a target of this
+section, Mitchell's theorem for `PGSp₄(𝔽_ℓ)`: for `ℓ ≥ 5`, a subgroup of `PGSp₄(𝔽_ℓ)` not
+containing `PSp₄(𝔽_ℓ)` stabilises one of the configurations of classes 1–5 of 7.3 or normalises one
+of the exceptional groups of class 6 (Dieulefait 2002, §2.1, p. 4 states it, without proof, for the
+maximal subgroups whose multiplier is onto `𝔽_ℓˣ/𝔽_ℓˣ²`, after the list for `PSp₄(𝔽_ℓ)`; a subgroup
+inside `PSp₄(𝔽_ℓ)` is placed by 7.3). Class 1 makes `A[ℓ]` reducible. In classes 2–4 the elements
+fixing each plane of the pair form a subgroup of index at most two, cutting out an extension of `K`
+of degree at most two inside `K(A[ℓ])`; it is unramified above `ℓ`, since a tame inertia element
+exchanging the two planes would have its eigenvalues stable under `−1`, against the digit bound,
+and so it is unramified outside `S`. These extensions lie among finitely many fields (FF R28.1.4),
+and over their compositum `L`, `A[ℓ]` would fail to be absolutely irreducible for infinitely many
+`ℓ`, against the first step. In class 5 the inertia eigenvalues would form a geometric progression:
+the digit bound excludes one with ratio other than `1`, and the multiplier `χ̄_ℓ` of 7.2 excludes
+four equal eigenvalues `χ`, since `χ² = χ̄_ℓ` on inertia has no solution `χ` with digits in
+`{0, 1}`. In class 6 the projective image has bounded order, while tame inertia has a projective
+element of order at least `ℓ − 1`: by the Weil pairing its characters come in pairs `χ`,
+`χ̄_ℓ χ⁻¹`, whose ratio has order at least `ℓ − 1`.
+
+*Needs:* 7.2–7.3; FF R28.1.4, R28.6.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.32;
+AbelianSchemesAndArithmeticModuli §A3.2; NeronModelsAndSemistableAbelianVarieties §§1.9, 5.0a.
+
 ### Examples
 
 Worked example 11: `|GSp₄(𝔽₂)| = 720 = |S₆|`, `|GSp₄(𝔽₃)| = 103680`; the Checks of 7.1–7.3.
 
 ### Dependencies
 
-The methods of Layer 0; AGR §§4.4, 6, 7.3, 7.5; `gap:abelian-surface-open-image` (for the
-finiteness of `nonmaximalPrimes A` only); JC; `HyperellipticCurves`; `SatoTateGroups`; Mathlib
+The methods of Layer 0; AGR §§4.4, 6, 7.3, 7.5; FF R28.1.4, R28.6.7,
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.32, AbelianSchemesAndArithmeticModuli §A3.2 and
+NeronModelsAndSemistableAbelianVarieties §§1.9, 5.0a (7.4); JC; `HyperellipticCurves`; `SatoTateGroups`; Mathlib
 `Matrix.J`, `Matrix.symplecticGroup`.
 
 ## Explicit scope exclusions
@@ -2738,10 +2775,6 @@ finiteness of `nonmaximalPrimes A` only); JC; `HyperellipticCurves`; `SatoTateGr
 - **Serre's uniformity question**, effective bounds in 4.3, the classification of all possible
   images over `ℚ` (Zywina's conjectural list), Serre's conjecture itself, and the Mordell–Weil
   rank of `J_H`: not targets; 3.4 and 5.9 state the implications from the named hypotheses.
-- **The large-image half of Serre's theorem for abelian surfaces** (7.2), `Sp₄(𝔽_ℓ) ⊆ ρ̄_{A,ℓ}(G_K)`
-  for almost all `ℓ`, is not proved here: it is the declared supplier gap
-  `gap:abelian-surface-open-image`, assigned to AGR Layer 7, and only the finiteness of
-  `nonmaximalPrimes A` depends on it. Only the `GL₂` theorem is proved in this roadmap.
 
 ## Downstream consumers
 
@@ -2929,7 +2962,7 @@ targets and are not stated. Each item names the milestone that computes it.
   torsion theorem as the last milestone of a layered chain over `ℚ`, including the explicit
   models of the six curves `X₁(14)`, `X₁(15)`, `X₁(16)`, `X₁(18)`, `X₀(21)`, `X₀(27)` that the
   chain runs on and the rational points it needs on them (those of the genus-two models of
-  `X₁(16)` and `X₁(18)` are consumed from EffectiveDiophantineMethods under two declared gaps);
+  `X₁(16)` and `X₁(18)` are consumed from EffectiveDiophantineMethods §§3.30–3.31);
   what Mazur's and Kenku's
   isogeny theorems (consumed) force on the isogeny degrees, class degree, class size and
   isogeny graph over `ℚ`; the finiteness and shape of isogeny classes over number fields.
@@ -2937,7 +2970,8 @@ targets and are not stated. Each item names the milestone that computes it.
   multiplier and their laws are consumed): reductions, open subgroups, level and index, orbit
   signatures, finite cardinalities; the mod-`ℓ` image of a genus-two Jacobian, its **non-maximal
   primes** and **two-torsion field**; the subgroup configurations of `GSp₄(𝔽_ℓ)` with a
-  single-label rule, and Mitchell's classification of the maximal subgroups of `PSp₄(𝔽_ℓ)`.
+  single-label rule, Mitchell's classification of the maximal subgroups of `PSp₄(𝔽_ℓ)`, and the
+  large residual images of abelian surfaces with `End(A_{K̄}) = ℤ` (7.4).
 
 ### Not owned here
 
@@ -2971,7 +3005,7 @@ targets and are not stated. Each item names the milestone that computes it.
   *IsGaloisGeneric* with their API (finite index, base change, framing; AGR §6.4), read here for
   `A = E`, `g = 1`, where the similitude group `GSp₂` is `GL₂`. Serre's local weight recipe:
   AlgebraicModularFormsAndSerreWeights Layer 4. Serre's modularity conjecture in its strong form:
-  SerreModularityByCompatibleSystems Layer S6.
+  SerreModularityByCompatibleSystems §S6.3.
 - The `ℓ`-adic open image theorems for elliptic curves, non-CM and CM, at every `ℓ`:
   NoncommutativeAndEquivariantIwasawa §4.0 (`elliptic_nonCM_openImage`,
   `elliptic_CM_openImage`). The inclusion `SL₂(𝔽_ℓ) ⊆ ρ̄_{E,ℓ}(G_K)` for all but finitely many
@@ -2989,7 +3023,7 @@ targets and are not stated. Each item names the milestone that computes it.
 Every milestone lists what it rests on. Each prerequisite is one of: a Mathlib declaration at
 the pin; a Tau Ceti declaration at the pin; an earlier milestone of this roadmap; a named
 layer or milestone of another roadmap of this repository, cited by that roadmap's own
-numbering; or a supplier gap declared below, in which case the statement using it says so.
+numbering.
 Nothing rests on anything else.
 
 ### From Mathlib
@@ -3149,7 +3183,8 @@ The roadmaps consumed, with the relative links used throughout:
 - [FaltingsFinitenessAndIsogenyTheorems](../FaltingsFinitenessAndIsogenyTheorems/README.md)
   (FF): R28.6.1 (a Weierstrass elliptic curve as a one-dimensional abelian variety, with the
   same homomorphisms, degrees and Tate modules), R28.6.5 (`finite_ellipticIsogenyClass`), R28.6.6
-  (the homomorphisms to an isogenous curve form an infinite cyclic group).
+  (the homomorphisms to an isogenous curve form an infinite cyclic group); for 7.4, R28.1.4
+  (Hermite–Minkowski with prescribed ramification) and R28.6.7 (the integral commutant at almost all primes).
 - [EisensteinIdealAndRationalTorsion](../EisensteinIdealAndRationalTorsion/README.md) (EI):
   §8.8 (`all_prime_torsion`: a rational point of prime order on an elliptic curve over `ℚ` has
   order `2`, `3`, `5` or `7`), proved there from its §§8.1–8.7 without further hypotheses.
@@ -3159,16 +3194,29 @@ The roadmaps consumed, with the relative links used throughout:
   `j`-images of `Y₀(11)(ℚ)`, `Y₀(17)(ℚ)`, `Y₀(37)(ℚ)`), §6.0d (the winding class and its
   annihilator), §6.0f (the isogeny-degree bound over a number field), and §6.0e (finiteness of
   `A_f(ℚ)` for a trivial-character weight-two newform with `L(f, 1) ≠ 0`), whose extension to
-  newforms with a character is the declared gap `gap:nebentypus-rank-zero` below.
+  newforms with a character is KatoEulerSystems §7.9.
 - [GlobalQuadraticForms](../GlobalQuadraticForms/README.md) (GQF): Layer 5, §5.5 (Hasse–Minkowski
   isotropy over a number field, with its ternary case §5.1).
 - [EffectiveDiophantineMethods](../EffectiveDiophantineMethods/README.md) (ED): §§3.10–3.11
   (descent via a rational `2`-isogeny for elliptic curves over `ℚ`), §3.20 (exact torsion
-  subgroups from reductions), and the complete rational-point lists of two genus-two curves
-  requested from it under the declared gaps `gap:x1-16-rational-points` and
-  `gap:x1-18-rational-points` below. These are applied in 6.4 to the explicit models of modular
-  curves; ED identifies none of its curves with a modular curve, and the identifications are
+  subgroups from reductions), and §§3.30–3.31 (the complete rational-point lists of two genus-two
+  curves, under the arithmetic-data hypotheses stated there: a descent datum `rank J(ℚ) ≤ 0` in the
+  sense of its §3.21). These are applied in 6.4 to the explicit models of modular
+  curves; the identifications of ED's two curves with `X₁(16)` and `X₁(18)` are
   6.4's targets.
+- [KatoEulerSystems](../KatoEulerSystems/README.md): §7.9 (Kato's Corollary 14.3: an abelian
+  variety `A/ℚ` isogenous to a product of the `A_f` of weight-two newforms of any nebentypus, none
+  with CM, and with `L(A, 1) ≠ 0`, has `A(ℚ)` finite), used in 6.4 at `N = 25`, where no newform has CM.
+- [FiniteFlatGroupsAndIntegralPadicHodgeTheory](../FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md):
+  §R07.1.32 (Raynaud's digit bound for tame inertia on finite flat group schemes), used in 7.4.
+- [AbelianSchemesAndArithmeticModuli](../AbelianSchemesAndArithmeticModuli/README.md): §A3.2 (for
+  an abelian scheme over any base, `A[n]` is finite locally free of rank `|n|^{2g}` and finite étale
+  where `n` is invertible), used in 7.4.
+- [NeronModelsAndSemistableAbelianVarieties](../NeronModelsAndSemistableAbelianVarieties/README.md):
+  §1.9 (an abelian variety over the function field of a connected Dedekind scheme extends to an
+  abelian scheme over a nonempty open subscheme) and §5.0a (over a henselian discrete valuation
+  ring, the torsion of an abelian scheme prime to the residue characteristic is finite étale with
+  inertia acting trivially), used in 7.4.
 - [ShimuraVarieties](../ShimuraVarieties/README.md) (SV): §5.10 (the main theorem of complex
   multiplication).
 - [ClassFieldTheory](../ClassFieldTheory/README.md) (CFT): Layer 11 (global Artin
@@ -3198,7 +3246,7 @@ The roadmaps consumed, with the relative links used throughout:
   (AMFSW): §§4.1–4.3 (Serre's local weight recipe: the tame inertia alternatives, the tame weight
   table and the extension-sensitive wild weight table), read at the restriction of `ρ̄_{E,ℓ}` to a
   decomposition group at `ℓ`, as its §7.6 reads it for a global `ρ̄`.
-- [SerreModularityByCompatibleSystems](../SerreModularityByCompatibleSystems/README.md) (SMC): Layer S6
+- [SerreModularityByCompatibleSystems](../SerreModularityByCompatibleSystems/README.md) (SMC): §S6.3
   (`S6/strong-form-of-serre-conjecture`: an odd, absolutely irreducible `ρ̄ : G_ℚ → GL₂(𝔽̄_p)`
   arises from a newform of weight `k(ρ̄)` and level `N(ρ̄)`), for the reading of the Serre
   invariants in 3.4.
@@ -3242,7 +3290,12 @@ Every object below is used under its supplier's name and is not defined again he
 | The winding class of a congruence modular Jacobian and its annihilator; finiteness of `A_f(ℚ)` for a trivial-character weight-two newform with `L(f, 1) ≠ 0` | EM2 §§6.0d–6.0e |
 | The degree bound `10⁷ d² (max{h_F(E), 985} + 4 log d)²` for a geometric isogeny between geometrically isogenous curves over a degree-`d` field, and for every cyclic isogeny from a non-CM `E` | EM2 §6.0f |
 | Descent via a `2`-isogeny over `ℚ`, exact torsion subgroups | ED §§3.10–3.11, 3.20 |
-| The rational points of the genus-two models of `X₁(16)` and `X₁(18)` | ED, under the declared gaps `gap:x1-16-rational-points`, `gap:x1-18-rational-points` |
+| The rational points of the genus-two models of `X₁(16)` and `X₁(18)` | ED §§3.30–3.31 |
+| Finiteness of `A(ℚ)` when `L(A, 1) ≠ 0`, for `A` isogenous to a product of `A_f` of any nebentypus without CM | KatoEulerSystems §7.9 |
+| Hermite–Minkowski with prescribed ramification; the integral commutant at almost all primes | FF R28.1.4, R28.6.7 |
+| Raynaud's digit bound for tame inertia on finite flat group schemes | FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.32 |
+| Torsion of an abelian scheme: finite locally free, finite étale where `n` is invertible | AbelianSchemesAndArithmeticModuli §A3.2 |
+| Spreading out an abelian variety to an abelian scheme; unramified prime-to-`p` torsion at good places | NeronModelsAndSemistableAbelianVarieties §§1.9, 5.0a |
 | The Tate normal form `tateNormalForm`, `existsUnique_variableChange_tateNormalForm`, `existsUnique_tateNormalForm` | Tau Ceti `TauCeti.AlgebraicGeometry.EllipticCurve.TateNormalForm`, `…Scheme.TateNormalForm` |
 | `Y₁(N)` for `N ≥ 4` as the exact-order-`N` locus of the universal Tate normal form, representing `[Γ₁(N)]` | MC Layer 5A |
 | Eta quotients and their orders at the cusps | MF §0.2 |
@@ -3251,7 +3304,7 @@ Every object below is used under its supplier's name and is not defined again he
 | Model data, complete models and closed immersions, instantiated at six modular curves in 6.4 | CMG §§2.1, 2.5, 9.1 |
 | The prime-to-`p` conductor `N(ρ̄)` of a residual representation | AGR §3.3 |
 | Serre's local weight recipe `k(ρ_p)` | AMFSW §§4.1–4.3 |
-| Serre's modularity conjecture, strong form | SMC Layer S6 |
+| Serre's modularity conjecture, strong form | SMC §S6.3 |
 | The norm of divisors along a finite extension of function fields, with norm after conorm the multiplication by the degree | CMG §1.6 |
 | `TauCeti.Divisor.conorm`, `conorm_principal`, `degree_conorm`; `HeckeRing.GL2.Newform`, `HeckeRing.GL2.Newform.analyticRank` | Tau Ceti |
 | The main theorem of complex multiplication | SV §5.10 |
@@ -3259,41 +3312,6 @@ Every object below is used under its supplier's name and is not defined again he
 | The thirteen class-number-one orders and their `j`-invariants | IQ |
 | Hasse–Minkowski isotropy over a number field | GQF Layer 5 |
 | `modularCyclotomicCharacter`, `Polynomial.cyclotomic.irreducible_rat`, `fermatLastTheoremThree`, `Matrix.card_GL_field`, `Matrix.J`, `Matrix.symplecticGroup`, `ProjectiveSpecialLinearGroup.rank_two_simple'`, `Matrix.SL2.commutator_eq_top`, `MonoidHom.pi`, `ModularForm.L` | Mathlib |
-
-### Supplier gaps
-
-The following `gaps` entries specify required inputs that no cited contract supplies
-unconditionally. A gap supplies no theorem; a statement here that uses one is conditional on it and
-says so.
-
-- `gap:abelian-surface-open-image`: supplier
-  [ArithmeticGaloisRepresentations](../ArithmeticGaloisRepresentations/README.md) Layer 7 (its
-  big-image layer); needs: for a principally polarised abelian surface `A` over a number field `K`
-  with `End(A_{K̄}) = ℤ`, `ρ̄_{A,ℓ}(G_K) ⊇ Sp₄(𝔽_ℓ)` for all but finitely many primes `ℓ` (Serre,
-  *Résumé des cours de 1985–1986*, §2.3, Théorème 3, p. 97, whose equality `G_{K,ℓ} = GSp(T_ℓ, e_ℓ)`
-  for large `ℓ` implies it). The finite-group criteria of AGR §§7.9–7.11 (adequate, enormous, vast
-  images) take large residual images as hypotheses and do not supply it. 7.2 uses this gap for the
-  finiteness of `nonmaximalPrimes A` and for nothing else.
-- `gap:nebentypus-rank-zero`: supplier
-  [EllipticCurveModularityPartII](../EllipticCurveModularityPartII/README.md) §6.0e; needs: for a
-  primitive weight-two newform `f` of any level and any Dirichlet character with `L(f, 1) ≠ 0`, the
-  modular abelian variety `A_f` has `A_f(ℚ)` finite (§6.0e's statement without its
-  trivial-character hypothesis). 6.4 uses this gap at `N = 25` only, for the four-dimensional `A_f`
-  of the newforms of level `25` with a character of order `5`.
-- `gap:x1-16-rational-points`: supplier
-  [EffectiveDiophantineMethods](../EffectiveDiophantineMethods/README.md) Layer 3 (beside the
-  complete point lists of its §§3.26–3.28); the same contract ArithmeticDynamics, earlier in the
-  merge order, declares under this slug. Needs: the rational points over `ℚ` of the smooth
-  projective genus-two curve `v² = u(u² + 1)(1 + 2u − u²)` are exactly `(0, 0)`, `(1, ±2)`,
-  `(−1, ±2)` and its one point at infinity. Its certification (a rank bound for the Jacobian by
-  ED §3.23's `x − T` descent and the exact torsion by ED §3.20) belongs to the supplier. 6.4 uses
-  this gap at `N = 16` only, through its model target for `X₁(16)`.
-- `gap:x1-18-rational-points`: supplier
-  [EffectiveDiophantineMethods](../EffectiveDiophantineMethods/README.md) Layer 3, the same
-  contract ArithmeticDynamics declares under this slug. Needs: the rational points over `ℚ` of the
-  smooth projective genus-two curve `y² = x⁶ + 2x⁵ + 5x⁴ + 10x³ + 10x² + 4x + 1` are exactly
-  `(0, ±1)`, `(−1, ±1)` and its two points at infinity. 6.4 uses this gap at `N = 18` only,
-  through its model target for `X₁(18)`.
 
 ## References
 
@@ -3384,7 +3402,7 @@ says so.
   the low-dimensional finite classical groups*, LMS Lecture Note Series 407 (2013), Table 8.12.
 - J.-P. Serre, *Résumé des cours de 1985–1986*, Annuaire du Collège de France (*Œuvres* IV),
   §2.3, Théorème 3, p. 97: open image for abelian surfaces with `End = ℤ`, whose large-image half
-  is the content of `gap:abelian-surface-open-image`.
+  is 7.4.
 - The LMFDB knowls `gl2.*`, `modcurve.*`, `ec.galois_rep*`, `ec.isogeny*`, `ec.q.serre_invariants`,
   `ec.q.torsion_growth`, `g2c.galois_rep*`, `columns.gps_gl2zhat.*`, `columns.gps_gsp4zhat.*`,
   whose definitions this roadmap formalizes verbatim.

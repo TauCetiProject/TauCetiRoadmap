@@ -936,7 +936,7 @@ and `ṽ_2` as its Steinberg place) applies to the semisimplification `ρ_x^{ss}
 see only `ρ̄_x^{ss}` and `(ρ_x|_{G_{K_{2,ṽ_2}}})^{ss}`, and (1)–(3) pass to `ρ_x^{ss}`, ordinarity of weight `0` because the flags
 induced on a subrepresentation and on its quotient merge into one with the same graded characters in
 the same order. It gives an ι-ordinary RACSDC `Π′_2` with `r_{Π′_2,ι} ≅ ρ_x^{ss}`. By local–global
-compatibility (AutomorphicGaloisRepresentationsPartII AG2.5, "Caraiani’s full away-prime
+compatibility (AutomorphicGaloisRepresentationsPartII §AG2.5.3, "Caraiani’s full away-prime
 compatibility") `Π′_2` is unramified outside `S_{F_2} ∪ {v_2}` and has at `T_{F_2} ∪ {v_2}` the cuspidal
 support of an unramified twist of Steinberg; its local components are generic
 (AutomorphicFormsOnReductiveGroups §4.3), so there they are these twists (SmoothRepresentationsOfLocalGroups
@@ -974,17 +974,9 @@ does not suffice: the automorphic input of §8.16 must be Steinberg at the Stein
 
 *Needs:* §§11.1–11.4; §6.9; ModularityAndLanglandsExtensions §§1.12, 1.15;
 PotentialModularityAndCompatibleSystems §9.2 (its Khare–Wintenberger route);
-OrdinaryAutomorphicFormsAndModularityLifting §2.11; PotentialAutomorphyInfrastructurePartII Layer 0
-("Soluble base change and descent of polarized automorphy"), Layer 1 ("Strong connection and
-component deformation problems"), Layer 5 ("Finiteness of ordinary polarized deformation rings with
-relaxed-adequate image"; "Characteristic-zero lifts from finiteness and the dimension bound";
-"Ordinary automorphy lifting with relaxed-adequate image"; "Adequacy relaxed to the vanishing of
-`H¹(H, ad)`"), Layer 7 ("Weak
-primitivity over a splitting coefficient field"), Layer 8 ("Finiteness of ordinary locally Steinberg
-deformation rings"; "Finiteness with an unobstructed auxiliary place"; "Global lifts with prescribed
-local components (Schur form)"; "Automorphy lifting with an unobstructed auxiliary place",
-§8.18); LocalGaloisDeformationRings
-§2.26; ArithmeticGaloisRepresentations §§4.4, 7.9; AutomorphicGaloisRepresentationsPartII AG2.5
+OrdinaryAutomorphicFormsAndModularityLifting §2.11; PotentialAutomorphyInfrastructurePartII
+§§0.9, 1.1, 5.4, 5.5, 5.7, 5.8, 7.15, 8.7, 8.14, 8.16 and 8.18; LocalGaloisDeformationRings
+§2.26; ArithmeticGaloisRepresentations §§4.4, 7.9; AutomorphicGaloisRepresentationsPartII §AG2.5.3
 ("Caraiani’s full away-prime compatibility"); AutomorphicFormsOnReductiveGroups §4.3;
 SmoothRepresentationsOfLocalGroups SR.5.2 ("Modular generic segments"); Chebotarev Layer 10.
 
@@ -1130,7 +1122,7 @@ PotentialAutomorphyInfrastructurePartII Layers 0, 1, 2, 3, 5, 7, 8
 PotentialModularityAndCompatibleSystems §2.16; DeformationAndDerivedPatchingAlgebra §6.6;
 GlobalGaloisDeformations §8.1; LocalGaloisDeformationRings §§2.13, 2.18, 2.24, 2.26, 2.27;
 OrdinaryAutomorphicFormsAndModularityLifting §2.11; PotentialModularityAndCompatibleSystems §9.2;
-AutomorphicGaloisRepresentationsPartII AG2.5; AutomorphicFormsOnReductiveGroups §4.3;
+AutomorphicGaloisRepresentationsPartII §AG2.5.3; AutomorphicFormsOnReductiveGroups §4.3;
 SmoothRepresentationsOfLocalGroups SR.5.2; Chebotarev Layer 10.
 
 ## Layer 12: functoriality lifting for tensor products
@@ -1641,7 +1633,7 @@ weights `{0, 2}` above `t`. At small `l` the projective field of `σ′` differs
 `γπ` field by ramification at `v_1`, and Dickson gives field size `q ≥ t − 1 > 4r`. Potentially
 diagonalizable automorphy lifting over `F(ζ_t)` (ModularityAndLanglandsExtensions §2.16)
 gives the two comparisons, with coefficient conjugation (AutomorphicGaloisRepresentationsPartII
-AG2.6).
+§AG2.6.30).
 
 **Checks.**
 
@@ -1666,7 +1658,7 @@ AG2.6).
 GL2AutomorphicRepresentationsAndTransfer §R16.3.7; PotentialAutomorphyInfrastructurePartII Layer 0
 ("Soluble base change and descent of polarized automorphy"); AutomorphicGaloisRepresentations
 §7.4, with GL2AutomorphicRepresentationsAndTransfer §§R17.4.13, R17.4.16 for its CM predicate
-(Conventions); AutomorphicGaloisRepresentationsPartII AG2.6 ("Complex and local
+(Conventions); AutomorphicGaloisRepresentationsPartII §AG2.6.30 ("Complex and local
 coefficient conjugation"); ArithmeticGaloisRepresentations §§4.4, 7.6, 7.8;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.5.11; Chebotarev Layer 10.
 
@@ -1691,7 +1683,7 @@ the different weights give regularity; the two projective fields give a perfect 
 semisimple element `(diag(y, y^{−1}), diag(x, x^{−1}))` is found by choosing `x` of order `> 2r − 2`
 in the symmetric-power slot and `y` in the rank-two slot avoiding the at most `4r − 2` elements `±x^i`,
 `|i| ≤ r − 1`, that lie in the field from which `y` is chosen, which `q > 4r` permits (nt26 p. 44); ordinarity and Steinberg status are preserved by coefficient
-conjugation. Return to `ι` by AutomorphicGaloisRepresentationsPartII AG2.6 (coefficient independence
+conjugation. Return to `ι` by AutomorphicGaloisRepresentationsPartII §AG2.6.38 (coefficient independence
 of untwisted tensor automorphy, both factors RAESDC). `Γ_π` is generated by its inertia subgroups
 because `ℚ` has no non-trivial everywhere unramified extension (Mathlib
 `NumberField.abs_discr_gt_two`).
@@ -1717,7 +1709,7 @@ because `ℚ` has no non-trivial everywhere unramified extension (Mathlib
   and for `r = 4`, `q = 43`, `x` of order `7` and `y` of order `3` (which avoids `±x^i`, these
   having orders dividing `7` or `14`), `x y³ = x y^{−3}` is a repeated eigenvalue.
 
-*Needs:* §§13.3, 12.7; AutomorphicGaloisRepresentationsPartII AG2.6 ("Complex and local coefficient
+*Needs:* §§13.3, 12.7; AutomorphicGaloisRepresentationsPartII §§AG2.6.30, AG2.6.38 ("Complex and local coefficient
 conjugation"; "Coefficient independence of tensor automorphy"); Mathlib `NumberField.abs_discr_gt_two`;
 ClassFieldTheory Layer 13.
 
@@ -2625,10 +2617,10 @@ AutomorphicGaloisRepresentations §§3.10–3.14 (the Galois representations of 
 their Hodge–Tate property, determinant, total oddness and absolute irreducibility) and §§4.3–4.7 (Hecke
 versus Langlands normalization and local-global compatibility for Hilbert modular forms), used in
 §13.11; §7.4 (Dimitrov's residual large image), §7.5 (Ribet–Momose large
-image). AutomorphicGaloisRepresentationsPartII AG2.6 ("Complex and local coefficient conjugation";
+image). AutomorphicGaloisRepresentationsPartII §§AG2.6.30, AG2.6.38 ("Complex and local coefficient conjugation";
 "Coefficient independence of tensor automorphy", for untwisted tensors of two RAESDC factors).
 
-AutomorphicGaloisRepresentationsPartII AG2.5 ("Caraiani’s full away-prime compatibility": for a
+AutomorphicGaloisRepresentationsPartII §AG2.5.3 ("Caraiani’s full away-prime compatibility": for a
 regular algebraic conjugate self-dual cuspidal representation over a CM field, the
 Frobenius-semisimplified Weil–Deligne representation at each place prime to the coefficient prime,
 monodromy included, is the normalized local Langlands parameter), used in §11.6.

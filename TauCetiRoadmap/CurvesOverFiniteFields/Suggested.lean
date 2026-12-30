@@ -290,7 +290,7 @@ theorem card_degreeOne_eq_pointCount [Finite k] (hF : IsFunctionField k F)
 /-- **4.1.** Over `𝔽_p` and `𝔽_{p²}` the geometric supersingularity of an elliptic curve (Tau
 Ceti `WeierstrassCurve.IsSupersingular`, no nonzero `p`-torsion over the algebraic closure) is
 the coefficient criterion `IsSupersingular q (T² − aT + q)` of 1.6 on its Weil polynomial,
-`a = frobeniusTrace`: both say `p ∣ a` (EllipticCurves Layer 3's criterion, and `2 v_p(a) ≥ r`
+`a = frobeniusTrace`: both say `p ∣ a` (EllipticCurves §3.3's criterion, and `2 v_p(a) ≥ r`
 for `r ≤ 2`). For `r ≥ 3` the two still agree on every elliptic curve, but that is a statement
 about curves (no supersingular curve over `𝔽_{p^r}` has `0 < v_p(a) < r/2`) and is not a
 milestone of this roadmap. -/

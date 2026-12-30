@@ -1,12 +1,13 @@
 import Mathlib
-import TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Basic
 
 /-!
 # GrossZagierAndArithmeticHeights: target signatures
 
-The roadmap is README.md; this file is not the roadmap and is not exhaustive. It states the
-roadmap's headline result that is statable against the pinned Mathlib and Tau Ceti APIs: the
-unique rational extension of the elliptic canonical height.
+The roadmap is README.md; this file is not the roadmap and is not exhaustive. It would state the
+roadmap's headline theorems against the pinned Mathlib and Tau Ceti APIs. The one headline
+statable there, the unique rational extension of the elliptic canonical height (§0.2), is proved
+in the pinned Tau Ceti as `WeierstrassCurve.Affine.canonicalHeightRat_exists_unique`, so it is
+not restated here and this file declares nothing.
 
 The Poincaré and Faltings–Hriljac height comparisons lack arithmetic models, metrized line
 bundles and their intersection pairing. The classical and quaternionic Gross–Zagier formulas
@@ -29,22 +30,6 @@ The completion product rule, unit-index conversion, finite representation averag
 terminating polynomials and finite Euler-factor multiplication are README interfaces and Checks.
 -/
 
-open scoped TensorProduct
-
 namespace TauCetiRoadmap.GrossZagierAndArithmeticHeights
-
-/-! ## Layer 0: normalization and character conventions -/
-
-/-- The elliptic canonical x-height has a unique rational quadratic extension. The scalar-first
-carrier uses the native rational module on the tensor product; tensor commutation gives the
-point-first convention of README §0.2. Equivalently, the restriction of the extension along
-`P ↦ 1 ⊗ P` is Tau Ceti's `canonicalHeightQuadratic`; ellipticity ensures the pinned canonical
-height is quadratic. -/
-theorem canonicalHeightRat_exists_unique
-    (K : Type*) [Field K] [Height.AdmissibleAbsValues K] [DecidableEq K]
-    (W : WeierstrassCurve.Affine K) [W.toAffine.IsElliptic] :
-    ∃! q : QuadraticMap ℚ (ℚ ⊗[ℤ] W.Point) ℝ,
-      ∀ P : W.Point, q ((1 : ℚ) ⊗ₜ[ℤ] P) = P.canonicalHeight := by
-  sorry
 
 end TauCetiRoadmap.GrossZagierAndArithmeticHeights

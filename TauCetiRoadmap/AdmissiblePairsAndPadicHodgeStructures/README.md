@@ -12,13 +12,13 @@ The bi-analytic Ax–Lindemann theorem assumes an input not proved here, the arb
 
 The density theorem, under the same assumption, needs no basicness. Let Z be a geometrically irreducible rigid analytic variety over a complete discretely valued extension L of Q_p with algebraically closed residue field, and A a neutral admissible pair over Z. Its generic motivic Galois group G is connected, and A is good of a single type [μ]. On each geometric connected component of the associated G(Q_p)-torsor, the Hodge–Tate period map has image rigid Zariski dense in every connected open subset of the flag variety Fl_[μ] that it meets.
 
-RelativeFarguesFontaine provides relative period rings and modifications of bundles. The roadmap extends the reductive theory of B(G) in BunGAndNewtonStrata to connected linear groups. MotivesAndAlgebraicCycles provides abstract Tannakian reconstruction. PadicHodgeTheory provides period functors and is asked for the de Rham criterion.
+RelativeFarguesFontaine provides relative period rings and modifications of bundles. The roadmap extends the reductive theory of B(G) in BunGAndNewtonStrata to connected linear groups. MotivesAndAlgebraicCycles provides abstract Tannakian reconstruction. PadicHodgeTheory provides period functors, de Rham local systems and Serre's openness theorem.
 
 Layers 0 and 1 extend lattices and isocrystals to connected linear groups, Layers 2 and 3 work over C, and Layers 4 to 11 pass to families and to M. Layer 12 applies the theorems to variations and, under uniformization hypotheses, to Shimura varieties.
 
 ## How to read the build
 
-Layer 0 fixes bilattice types, with specialization before the exactness criterion. Layer 1 treats connected-linear-group basic bundles; Layers 2–3 give pointwise categories, arithmetic openness and CM. Layers 4–5 establish relative trace and Grassmannian geometry. Layer 6 constructs neutral families and admissible domains; its type theorem and every use of it assume the independent arbitrary-field de Rham supplier criterion. Layers 7–8 construct Hodge domains and line/subgroup loci. Layer 9 adds both frames and proves basic duality before deducing Hodge-domain connectedness. Layer 10 provides generic classical points, Layer 11 proves the two Ax–Lindemann forms and period-image density, and Layer 12 applies them to variations and arithmetic quotients. [Suggested.lean](Suggested.lean) records which headline signatures cannot be expressed on the pinned carriers; the complete mathematical specification is this README.
+Layer 0 fixes bilattice types, with specialization before the exactness criterion. Layer 1 treats connected-linear-group basic bundles; Layers 2–3 give pointwise categories, arithmetic openness and CM. Layers 4–5 establish relative trace and Grassmannian geometry. Layer 6 constructs neutral families and admissible domains; its type theorem and every use of it assume the arbitrary-field full-rank de Rham criterion of the Conventions. Layers 7–8 construct Hodge domains and line/subgroup loci. Layer 9 adds both frames and proves basic duality before deducing Hodge-domain connectedness. Layer 10 provides generic classical points, Layer 11 proves the two Ax–Lindemann forms and period-image density, and Layer 12 applies them to variations and arithmetic quotients. [Suggested.lean](Suggested.lean) records which headline signatures cannot be expressed on the pinned carriers; the complete mathematical specification is this README.
 
 ## Conventions
 
@@ -45,7 +45,7 @@ Write Gr_[mu] for the good cell of lattice type [mu]. Its first BB map lands in 
 
 Analytic closures in Layer 11 are intersections of containing level pullbacks. The intersection of an empty family is the whole ambient space. In the non-minuscule case no finite-union or topology-closure property is added to that definition. “Bi-analytic” includes the irreducibility and locally closed conditions stated there; an arbitrary finite union of special subvarieties is not automatically one bi-analytic set in this sense.
 
-The arbitrary-field type theorem in Layer 6 requires an independent full-rank de Rham criterion. The cited Liu–Zhu theorem is over a finite extension of Q_p; resolving the source addresses singularities but not that field restriction. The supplier criterion is an independent mathematical input. Layer 6 type constancy and downstream uses of it are conditional on that input; fixed-type Grassmannian geometry cannot supply its own type hypothesis.
+The arbitrary-field full-rank de Rham criterion for a p-adic field L is the following statement. Let X be a smooth rigid analytic variety over L, T a Q_p-local system on X and E=ν_*(T⊗OB_dR). If E is a full-rank constant flat bundle and the horizontal comparison E⊗OB_dR→T⊗OB_dR is invertible, then E carries a unique exhaustive locally split Griffiths-transversal filtration whose associated lattice (PadicHodgeTheory §7.1) is T⊗B_dR+, compatibly with tensor operations and pullback. For L finite over Q_p this follows from Liu–Zhu's Theorem 3.9; the cited sources do not prove it for other L, and resolving the source addresses singularities but not that field restriction. The arbitrary-field type theorem in Layer 6, and every statement that assumes the criterion, takes it as a hypothesis on L; the statement belongs with PadicHodgeTheory Layer 7's de Rham local systems. Fixed-type Grassmannian geometry cannot supply its own type hypothesis.
 
 ## Layer 0: Bilattices, trace filtrations and goodness
 
@@ -186,7 +186,7 @@ The interface consists of the following operations and laws.
 
 - b defines the functor with Frobenius rho(b) sigma in every representation rho.
 - b and b′ define isomorphic functors iff b′=g b sigma(g)^-1.
-- b is basic iff the isocrystal Ad(b) is isoclinic of slope zero, using ker(Ad)=Z(G) (gap:adjoint-kernel-and-orbit-differential).
+- b is basic iff the isocrystal Ad(b) is isoclinic of slope zero, using ker(Ad)=Z(G) (ReductiveGroups §3.6).
 - A homomorphism sends G-isocrystals to H-isocrystals, with transported Newton grading; basicness is asserted only when the transported grading is central.
 
 Use Steinberg for the reductive quotient and successive split vector-group quotients for the unipotent radical. Identify the representation functor of b with Frobenius rho(b) sigma. Obtain Newton grading representationwise from Dieudonné–Manin.
@@ -201,7 +201,7 @@ The consuming constructions use this interface as follows. §§2.1–2.2: Matche
 
 **Acceptance.** Basicness must be tested in G, not merely its Levi quotient.
 
-*Needs:* BunGAndNewtonStrata §0.6; BunGAndNewtonStrata §1.13; RelativeFarguesFontaine §7.0; BunGAndNewtonStrata §1.8; BunGAndNewtonStrata §§1.23 and 1.33; BunGAndNewtonStrata §1.36; VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification of finite isocrystals; VectorBundlesAndIsocrystals Layer 1, Tensor and dual calculus for isocrystals; ReductiveGroupsPartII RG2.1 / steinberg-quasi-split; ReductiveGroups Layers 5 and 6A; ReductiveGroups Layer 2; `WittVector.Isocrystal`; `WittVector.StandardOneDimIsocrystal`; `WittVector.isocrystal_classification`.
+*Needs:* BunGAndNewtonStrata §0.6; BunGAndNewtonStrata §1.13; RelativeFarguesFontaine §7.0; BunGAndNewtonStrata §1.8; BunGAndNewtonStrata §§1.23 and 1.33; BunGAndNewtonStrata §1.36; VectorBundlesAndIsocrystals §1.1, Dieudonné–Manin classification of finite isocrystals; VectorBundlesAndIsocrystals §1.1, Tensor and dual calculus for isocrystals; ReductiveGroupsPartII RG2.1 / steinberg-quasi-split; ReductiveGroups Layers 5 and 6A; ReductiveGroups Layer 2; ReductiveGroups §3.6; `WittVector.Isocrystal`; `WittVector.StandardOneDimIsocrystal`; `WittVector.isocrystal_classification`.
 
 ### 1.2 Levi invariance of B(G)
 
@@ -267,7 +267,7 @@ The consuming constructions use this interface as follows. Layer 1 §1.5: Identi
 
 **Acceptance.** Nonbasic bundle forms and automorphism kernels are not discarded.
 
-*Needs:* §1.1; DiamondsAndVStacks D4 / small-v-sheaves-and-small-v-stacks; DiamondsAndVStacks D4 / spaces-and-surjectivity-for-small-v-stacks; VectorBundlesAndIsocrystals Layer 2, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VStackSheavesAndLisseCategories §VS4.0, The stack of bundles; BunGAndNewtonStrata §2.12; VStackSheavesAndLisseCategories §VS4.0 / bundle-stack-geometry.
+*Needs:* §1.1; DiamondsAndVStacks D4 / small-v-sheaves-and-small-v-stacks; DiamondsAndVStacks D4 / spaces-and-surjectivity-for-small-v-stacks; VectorBundlesAndIsocrystals §2.1, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals §2.2, Slope-sensitive cohomology of standard bundles; VStackSheavesAndLisseCategories §VS4.0, The stack of bundles; BunGAndNewtonStrata §2.12; VStackSheavesAndLisseCategories §VS4.0 / bundle-stack-geometry.
 
 ### 1.5 Basic-stratum theorem
 
@@ -279,7 +279,7 @@ Twist the vector-group quotients of U by E_b. Basicness makes their isocrystals 
 
 **Acceptance.** The Borel example at nonbasic b must fail the claimed extension.
 
-*Needs:* §1.4; §1.3; §1.2; VStackSheavesAndLisseCategories §VS4.0, Newton geometry; VStackSheavesAndLisseCategories §VS4.0, Full stratum automorphisms; VectorBundlesAndIsocrystals Layer 2, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VStackSheavesAndLisseCategories §VS4.0 / bundle-stack-geometry.
+*Needs:* §1.4; §1.3; §1.2; VStackSheavesAndLisseCategories §VS4.0, Newton geometry; VStackSheavesAndLisseCategories §VS4.0, Full stratum automorphisms; VectorBundlesAndIsocrystals §2.1, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals §2.2, Slope-sensitive cohomology of standard bundles; VStackSheavesAndLisseCategories §VS4.0 / bundle-stack-geometry.
 
 ### 1.6 Basic twisting of bundle stacks
 
@@ -323,11 +323,12 @@ For the basic slope-zero matrix b = [[1,1],[0,1]] and x = diag(2,1), both fixed 
 - BunGAndNewtonStrata §1.8.
 - BunGAndNewtonStrata §§1.23 and 1.33.
 - BunGAndNewtonStrata §1.36.
-- VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification of finite isocrystals.
-- VectorBundlesAndIsocrystals Layer 1, Tensor and dual calculus for isocrystals.
+- VectorBundlesAndIsocrystals §1.1, Dieudonné–Manin classification of finite isocrystals.
+- VectorBundlesAndIsocrystals §1.1, Tensor and dual calculus for isocrystals.
 - ReductiveGroupsPartII RG2.1 / steinberg-quasi-split.
 - ReductiveGroups Layers 5 and 6A.
 - ReductiveGroups Layer 2.
+- ReductiveGroups §3.6.
 - `WittVector.Isocrystal`.
 - `WittVector.StandardOneDimIsocrystal`.
 - `WittVector.isocrystal_classification`.
@@ -335,8 +336,8 @@ For the basic slope-zero matrix b = [[1,1],[0,1]] and x = diag(2,1), both fixed 
 - MotivesAndAlgebraicCycles §6.8.
 - DiamondsAndVStacks D4 / small-v-sheaves-and-small-v-stacks.
 - DiamondsAndVStacks D4 / spaces-and-surjectivity-for-small-v-stacks.
-- VectorBundlesAndIsocrystals Layer 2, The exact tensor isocrystal-to-bundle functor.
-- VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles.
+- VectorBundlesAndIsocrystals §2.1, The exact tensor isocrystal-to-bundle functor.
+- VectorBundlesAndIsocrystals §2.2, Slope-sensitive cohomology of standard bundles.
 - VStackSheavesAndLisseCategories §VS4.0, The stack of bundles.
 - BunGAndNewtonStrata §2.12.
 - VStackSheavesAndLisseCategories §VS4.0, Newton geometry.
@@ -373,7 +374,7 @@ The consuming constructions use this interface as follows. §7.1: Defines the ge
 
 **Acceptance.** Audit the slope sign against the Tate example before implementing any comparison.
 
-*Needs:* §0.1; VectorBundlesAndIsocrystals Layer 4, Geometric classification of vector bundles; VectorBundlesAndIsocrystals Layer 4, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals Layer 4, Hom and extension calculus for geometric bundles; RelativeFarguesFontaine §§6.6–6.8; RelativeFarguesFontaine §6.9.
+*Needs:* §0.1; VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles; VectorBundlesAndIsocrystals §4.1, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals §4.2, Hom and extension calculus for geometric bundles; RelativeFarguesFontaine §§6.6–6.8; RelativeFarguesFontaine §6.9.
 
 ### 2.2 Pointwise admissible pairs
 
@@ -400,7 +401,7 @@ The consuming constructions use this interface as follows. §3.1: Recognizes pai
 
 **Acceptance.** Admissible means slope zero of the modified bundle, not merely its degree.
 
-*Needs:* §1.1; VectorBundlesAndIsocrystals Layer 4, Geometric classification of vector bundles; VectorBundlesAndIsocrystals Layer 4, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals Layer 4, Hom and extension calculus for geometric bundles; RelativeFarguesFontaine §§6.6–6.8; RelativeFarguesFontaine §6.9.
+*Needs:* §1.1; VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles; VectorBundlesAndIsocrystals §4.1, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals §4.2, Hom and extension calculus for geometric bundles; RelativeFarguesFontaine §§6.6–6.8; RelativeFarguesFontaine §6.9.
 
 ### 2.3 Pointwise Tannakian theorems
 
@@ -412,7 +413,7 @@ Compute saturated kernels and images in a fixed slope using degree inequalities.
 
 **Acceptance.** Do not infer connectedness from neutrality alone.
 
-*Needs:* §2.1; §2.2; MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8; VectorBundlesAndIsocrystals Layer 4, Geometric classification of vector bundles; VectorBundlesAndIsocrystals Layer 4, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals Layer 4, Hom and extension calculus for geometric bundles; MotivesAndAlgebraicCycles §§6.1–6.2; MotivesAndAlgebraicCycles §6.8; MotivesAndAlgebraicCycles §6.3.
+*Needs:* §2.1; §2.2; MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8; VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles; VectorBundlesAndIsocrystals §4.1, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals §4.2, Hom and extension calculus for geometric bundles; MotivesAndAlgebraicCycles §§6.1–6.2; MotivesAndAlgebraicCycles §6.8; MotivesAndAlgebraicCycles §6.3.
 
 ### 2.4 Basic pairs and Hodge structures
 
@@ -488,15 +489,15 @@ Read the Newton homomorphism from the weight grading. Use the reductive admissib
 
 ### 2.7 Rigidified BKF comparison
 
-The category AdmPair(C) is tensor equivalent to the isogeny category of rigidified Breuil–Kisin–Fargues modules. Under the imported modification description, (W,L_et) maps to (`E(W)_{L_et}`,E(W),alpha_can,beta_can), with first bundle trivial, alpha the identification away from infinity and beta the splitting of the slope grading of E(W).
+Fix a Frobenius-compatible section W(k_C)→A_inf. The isogeny category of crystalline-rigidified Breuil–Kisin–Fargues modules (AInfCohomology §AI.2.2) is tensor equivalent to the category of quadruples (E1,E2,alpha,beta), with E1 a trivial vector bundle on FF_C, E2 a vector bundle, alpha an isomorphism E1→E2 away from infinity and beta a splitting of the slope filtration of E2. A module M goes to the bundles of its rational étale realization and of its isocrystal (M⊗W(k_C))[1/p], Fargues' comparison and the slope grading of that isocrystal. This equivalence belongs with AInfCohomology Layer AI.2's BKF modules; it is stated here because its slope splitting uses the classification of VectorBundlesAndIsocrystals §4.2. The category AdmPair(C) is tensor equivalent to the same quadruples, hence to the isogeny category of rigidified BKF modules: (W,L_et) maps to (`E(W)_{L_et}`,E(W),alpha_can,beta_can), with first bundle trivial, alpha the identification away from infinity and beta the splitting of the slope grading of E(W).
 
 (HKI, arXiv v2, Theorem 5.1.6 and proof, pp. 41–42; HKI line 1925).
 
-Import the rigidified-module/modification equivalence from its owner. Use classification of the second bundle with its splitting to recover W. Recover L_et from the first, trivialized modification and check the two composites.
+For the first equivalence, the structure theorem of AInfCohomology §AI.2.1 makes every BKF module isogenous to a finite free one, and Fargues' classification (§AI.2.3) turns its lattice pair into (E1,E2,alpha). A crystalline rigidification that reduces to the identity identifies E2 with the bundle of the isocrystal and so transports its slope grading to a splitting beta; this is a bijection, since both kinds of data form torsors under the unipotent radical of the slope filtration of E2. For the second, use classification of the second bundle with its splitting to recover W. Recover L_et from the first, trivialized modification and check the two composites.
 
 **Acceptance.** Rigidification is retained: deleting beta changes the category.
 
-*Needs:* §2.3; AInfCohomology §AI.2.2; AInfCohomology §AI.2.2, “Operations in valid BKF subcategories”; AInfCohomology §AI.2.3; AInfCohomology §§AI.2.2–AI.2.3.
+*Needs:* §2.3; AInfCohomology §AI.2.1; AInfCohomology §AI.2.2; AInfCohomology §AI.2.2, “Operations in valid BKF subcategories”; AInfCohomology §AI.2.3; AInfCohomology §§AI.2.2–AI.2.3; VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles.
 
 ### Examples
 
@@ -508,9 +509,9 @@ A rank-two modification O(1)⊕O(−1) has total degree zero and fails admissibi
 
 - `TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`.
 - Layer 0.
-- VectorBundlesAndIsocrystals Layer 4, Geometric classification of vector bundles.
-- VectorBundlesAndIsocrystals Layer 4, Fixed-slope abelian finite-length category.
-- VectorBundlesAndIsocrystals Layer 4, Hom and extension calculus for geometric bundles.
+- VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles.
+- VectorBundlesAndIsocrystals §4.1, Fixed-slope abelian finite-length category.
+- VectorBundlesAndIsocrystals §4.2, Hom and extension calculus for geometric bundles.
 - RelativeFarguesFontaine §§6.6–6.8.
 - RelativeFarguesFontaine §6.9.
 - Layer 1.
@@ -530,6 +531,7 @@ A rank-two modification O(1)⊕O(−1) has total degree zero and fails admissibi
 - AInfCohomology §AI.2.2, “Operations in valid BKF subcategories”.
 - AInfCohomology §AI.2.3.
 - AInfCohomology §§AI.2.2–AI.2.3.
+- AInfCohomology §AI.2.1.
 
 ## Layer 3: Good reduction, Galois images and CM points
 
@@ -580,11 +582,11 @@ For a G-admissible pair with good reduction over a strict p-adic field K and a c
 
 (HKI, arXiv v2, Corollary 5.5.3, pp. 46–47; HK II proof of Theorem 9.1.3, pp. 57–58; HKII line 2577; HKI line 2167).
 
-Identify the algebraic Galois envelope using full faithfulness and subobjects. Apply Serre’s Hodge–Tate openness criterion in that envelope (gap:strict-field-serre-openness). For F′ retain the same geometric pair and MG, then use inclusion of its Galois group into the original decomposition group.
+Identify the algebraic Galois envelope using full faithfulness and subobjects. Apply Serre’s Hodge–Tate openness theorem in that envelope (PadicHodgeTheory §4.7). For F′ retain the same geometric pair and MG, then use inclusion of its Galois group into the original decomposition group.
 
 **Acceptance.** Use containment of an open subgroup orbit, not equality with the entire Galois orbit.
 
-*Needs:* §3.2; §2.5; PadicHodgeTheory §5.5; ReductiveGroupsPartII RG2.0 / scheme-point-topology; ReductiveGroupsPartII RG2.0 / points-topological-group; ReductiveGroupsPartII RG2.0 / congruence-neighbourhood-basis; ReductiveGroupsPartII RG2.0 / smooth-morphism-open-map.
+*Needs:* §3.2; §2.5; PadicHodgeTheory §5.5; PadicHodgeTheory §4.7; ReductiveGroupsPartII RG2.0 / scheme-point-topology; ReductiveGroupsPartII RG2.0 / points-topological-group; ReductiveGroupsPartII RG2.0 / congruence-neighbourhood-basis; ReductiveGroupsPartII RG2.0 / smooth-morphism-open-map.
 
 ### 3.4 Two-lattice CM criterion
 
@@ -615,6 +617,7 @@ For a CM object reduce its structure group to its torus. A torus flag variety fo
 - Layer 2.
 - Layer 0.
 - PadicHodgeTheory §5.5.
+- PadicHodgeTheory §4.7.
 - ReductiveGroupsPartII RG2.0 / scheme-point-topology.
 - ReductiveGroupsPartII RG2.0 / points-topological-group.
 - ReductiveGroupsPartII RG2.0 / congruence-neighbourhood-basis.
@@ -661,11 +664,11 @@ For a locally spatial diamond Y, a Λ-local system (Λ a complete Huber ring) is
 The interface consists of the following operations and laws.
 
 - Pullback preserves these local systems and tensor operations.
-- On an affinoid perfectoid S, B-local systems identify with finite projective B(S)-modules for B=O, B_dR+ or B_dR. The B_dR case requires the localized-period module-descent extension specified in the supplier contracts.
+- On an affinoid perfectoid S, B-local systems identify with finite projective B(S)-modules for B=O and B_dR+. For B=B_dR, evaluation on S is fully faithful on the local systems Λ[1/Fil^1] with Λ a B_dR+-local system, and sends Λ[1/Fil^1] to the finite projective module Λ(S)[1/Fil^1]; the B_dR-local systems of §4.4 are of this form.
 - G(Lambda)-torsors recover the constant-coefficient tensor functors by associated representations.
 - On a perfectoid space O-local systems are vector bundles. On a rigid variety the essential image of analytic vector bundles consists exactly of the étale-trivializable O-local systems.
 
-Use v-descent for finite projective modules and continuous coefficient functions. Construct tensor frames v-locally and apply the tensor-isomorphism torsor theorem. For Q_p use the stated pro-étale comparison; for O use the étale-trivializability criterion, rather than identifying all rigid v-local systems with analytic bundles. For the affinoid B_dR+ comparison use the existing completed-period bundle v-descent. For B_dR use the explicitly requested localized-period finite-projective descent extension; O-module descent alone does not prove this case.
+Use v-descent for finite projective modules and continuous coefficient functions. Construct tensor frames v-locally and apply the tensor-isomorphism torsor theorem. For Q_p use the stated pro-étale comparison; for O use the étale-trivializability criterion, rather than identifying all rigid v-local systems with analytic bundles. For the affinoid B_dR+ comparison use the existing completed-period bundle v-descent. For B_dR invert Fil^1 in the B_dR+ case: on an affinoid perfectoid space, sections and homomorphisms commute with this filtered colimit of v-sheaves. Effective descent of an arbitrary v-locally free B_dR-module is not asserted; O-module descent alone does not prove it.
 
 The consuming constructions use this interface as follows. Layer 4 §4.4: Carries the two period lattices. Layer 6 §6.1: Supplies the étale realization of a family.
 
@@ -845,11 +848,11 @@ For a closed embedding H→G of connected linear groups, Gr_H→Gr_G is a monomo
 
 (HKII, arXiv v2, Lemma 5.1.1, pp. 33–34; HKII line 1495).
 
-Express a reduction to H as an integral section of the homogeneous-space model. For a Chevalley line Q_p v with H-character chi, let G×G_m act by (g,z)·v=z rho(g)v. Its vector stabilizer is the graph h↦(h,chi(h)^-1), since z chi(h)=1. Use the observable-quotient supplier contract for this graph. Apply the closed-integrality lemma for affine quotients, and its open restriction for quasi-affine ones.
+Express a reduction to H as an integral section of the homogeneous-space model. For a Chevalley line Q_p v with H-character chi, let G×G_m act by (g,z)·v=z rho(g)v. Its vector stabilizer is the graph h↦(h,chi(h)^-1), since z chi(h)=1. By ReductiveGroups §3A.8 the quotient of G×G_m by this graph is quasi-affine. Apply the closed-integrality lemma for affine quotients, and its open restriction for quasi-affine ones.
 
 **Acceptance.** The affineness and quasi-affineness hypotheses are kept distinct.
 
-*Needs:* §5.1; §4.3; ReductiveGroups Layer 3; `TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`.
+*Needs:* §5.1; §4.3; ReductiveGroups Layer 3; ReductiveGroups §3A.8; `TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`.
 
 ### 5.3 Grassmannian geometry and Schubert loci
 
@@ -927,10 +930,11 @@ On a reductive GL_2 cell of type (1,0), adjoint weights are −1,0,1 and BB iden
 - Layer 0.
 - AdicSpacesPartV RZ.5 / resolution-consequences.
 - ReductiveGroups Layer 2.
+- ReductiveGroups §3A.8.
 
 ## Layer 6: Neutral families and admissible loci
 
-Construct neutral families, prove their Tannakian structure and connected motivic groups, and represent nonempty geometrically connected admissible loci. The arbitrary-field constant-good-type theorem has the explicit independent de Rham criterion specified in the supplier contract.
+Construct neutral families, prove their Tannakian structure and connected motivic groups, and represent nonempty geometrically connected admissible loci. The arbitrary-field constant-good-type theorem assumes the arbitrary-field full-rank de Rham criterion of the Conventions.
 
 ### 6.1 Neutral admissible pairs in families
 
@@ -957,7 +961,7 @@ The consuming constructions use this interface as follows. Layer 6 §6.2: Proves
 
 **Acceptance.** Do not replace the fixed isocrystal by an arbitrary isocrystal local system.
 
-*Needs:* §2.2; §4.2; §4.4; VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting.
+*Needs:* §2.2; §4.2; §4.4; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting.
 
 ### 6.2 Family Tannakian theorem
 
@@ -969,7 +973,7 @@ Take isocrystal kernels and intersect the lattice. Use exactness in each point c
 
 **Acceptance.** The evaluation remains faithful even for disconnected Y because the isocrystal maps are fixed.
 
-*Needs:* §6.1; §2.3; MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8; VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting; MotivesAndAlgebraicCycles §§6.1–6.2; MotivesAndAlgebraicCycles §6.8; MotivesAndAlgebraicCycles §6.3.
+*Needs:* §6.1; §2.3; MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting; MotivesAndAlgebraicCycles §§6.1–6.2; MotivesAndAlgebraicCycles §6.8; MotivesAndAlgebraicCycles §6.3.
 
 ### 6.3 G-families and canonical reduction
 
@@ -1000,11 +1004,11 @@ The consuming constructions use this interface as follows. §8.4: Selects the su
 
 ### 6.4 Good type over rigid bases
 
-Assume the arbitrary-field full-rank de Rham criterion in the PadicHodgeTheory supplier contract. Let S be a geometrically connected seminormal rigid analytic variety over a p-adic L⊇Q_p-breve, and let A be a neutral G-admissible pair on S^diamond. Then its bilatticed G-local system is good and has a single type [mu], with [mu] defined over L. For connected S not geometrically connected, pass to its finite field of constants and apply the statement componentwise. For a connected seminormal S whose classifying map has fixed ambient type, the canonical motivic reduction also has a fixed subgroup type after the appropriate reflex-field extension.
+Assume the arbitrary-field full-rank de Rham criterion of the Conventions. Let S be a geometrically connected seminormal rigid analytic variety over a p-adic L⊇Q_p-breve, and let A be a neutral G-admissible pair on S^diamond. Then its bilatticed G-local system is good and has a single type [mu], with [mu] defined over L. For connected S not geometrically connected, pass to its finite field of constants and apply the statement componentwise. For a connected seminormal S whose classifying map has fixed ambient type, the canonical motivic reduction also has a fixed subgroup type after the appropriate reflex-field extension.
 
 (HKII, arXiv v2, Definition 7.2.2 and Theorem 7.2.3, pp. 41–42; Lemma 7.5.1(2), p. 47; HKII line 1890, HKII line 1904, HKII line 2123; LiuZhu, Theorem 1.3, pp. 2–3, and Theorem 3.9, pp. 24–28; LiuZhu line 89, LiuZhu line 1154).
 
-Descend the Q_p-local system to the étale site and resolve the seminormal rigid source; the resolution is a proper surjective v-cover. On the smooth source the de Rham comparison identifies L_et⊗OB_dR with W_L⊗OB_dR for the constant flat bundle W_L. Invoke the explicitly requested full-rank de Rham criterion over arbitrary p-adic L; this criterion is a recorded supplier gap, not an application of finite-field Liu–Zhu rigidity. That criterion gives the associated locally split Griffiths-transversal filtration, hence goodness and locally constant type. Geometric connectedness and Galois descent make its conjugacy class single and L-defined. Use §5.5 only after the Levi type is known: it lifts that type to G. Uniqueness on analytic trivializations and seminormal full faithfulness descend the filtration from the resolution. Apply the same argument to the canonical motivic subgroup after the connected-base neutral reduction. General rigid sources factor through their seminormalizations at the diamond level.
+Descend the Q_p-local system to the étale site and resolve the seminormal rigid source; the resolution is a proper surjective v-cover. On the smooth source the de Rham comparison identifies L_et⊗OB_dR with W_L⊗OB_dR for the constant flat bundle W_L. Invoke the assumed full-rank de Rham criterion over L; it is a hypothesis, not an application of finite-field Liu–Zhu rigidity. That criterion gives the associated locally split Griffiths-transversal filtration, hence goodness and locally constant type. Geometric connectedness and Galois descent make its conjugacy class single and L-defined. Use §5.5 only after the Levi type is known: it lifts that type to G. Uniqueness on analytic trivializations and seminormal full faithfulness descend the filtration from the resolution. Apply the same argument to the canonical motivic subgroup after the connected-base neutral reduction. General rigid sources factor through their seminormalizations at the diamond level.
 
 **Acceptance.** Do not apply Liu–Zhu’s finite-Q_p-field rigidity theorem directly over an arbitrary strict field or singular S. The arbitrary-field full-rank criterion is an explicit independent hypothesis. A fixed-type Grassmannian theorem cannot establish its own type hypothesis.
 
@@ -1083,8 +1087,8 @@ On a disconnected base the defining W of a neutral pair remains one globally fix
 
 - Layer 2.
 - Layer 4.
-- VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems.
-- VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting.
+- VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems.
+- VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting.
 - MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8.
 - MotivesAndAlgebraicCycles §§6.1–6.2.
 - MotivesAndAlgebraicCycles §6.8.
@@ -1141,7 +1145,7 @@ The consuming constructions use this interface as follows. Layer 7 §7.3: Define
 
 **Acceptance.** Fixed grading and fixed V distinguish neutral objects from arbitrary variations.
 
-*Needs:* §2.1; §4.4; §2.5; VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting.
+*Needs:* §2.1; §4.4; §2.5; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting.
 
 ### 7.2 Tannakian structure of Hodge families
 
@@ -1153,7 +1157,7 @@ Construct graded kernels and images; the constant-slope theorem makes their latt
 
 **Acceptance.** Fibrewise finite freeness is not used as a substitute for a family theorem.
 
-*Needs:* §7.1; §2.3; MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8; VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting; MotivesAndAlgebraicCycles §§6.1–6.2; MotivesAndAlgebraicCycles §6.8; MotivesAndAlgebraicCycles §6.3.
+*Needs:* §7.1; §2.3; MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems; VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting; MotivesAndAlgebraicCycles §§6.1–6.2; MotivesAndAlgebraicCycles §6.8; MotivesAndAlgebraicCycles §6.3.
 
 ### 7.3 The Hodge period domain
 
@@ -1261,8 +1265,8 @@ A Hodge family need not carry a global isocrystal frame. Its constant-slope bund
 - `TauCeti.HopfIdeal.exists_finite_subcomodule_exteriorPower_line_stabilizer`.
 - Layer 2.
 - Layer 4.
-- VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems.
-- VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting.
+- VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems.
+- VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting.
 - MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8.
 - MotivesAndAlgebraicCycles §§6.1–6.2.
 - MotivesAndAlgebraicCycles §6.8.
@@ -1657,7 +1661,7 @@ Choose an increasing countable exhaustion V_i of the regular representation usin
 
 ### 10.3 Dense Hodge-generic classical points
 
-Assume the arbitrary-field full-rank de Rham criterion in the PadicHodgeTheory supplier contract. For a smooth connected rigid S over p-adic L⊇Q_p-breve and a b-rigidified neutral family with its actual full group, every weakly Shilov point is Hodge generic and generic classical points are dense. For any irreducible rigid Z/L with such a family, generic classical points are dense in |Z|. Geometric irreducibility is unnecessary for this latter lemma; pass to the finite constant field to fix type and take a connected resolution.
+Assume the arbitrary-field full-rank de Rham criterion of the Conventions. For a smooth connected rigid S over p-adic L⊇Q_p-breve and a b-rigidified neutral family with its actual full group, every weakly Shilov point is Hodge generic and generic classical points are dense. For any irreducible rigid Z/L with such a family, generic classical points are dense in |Z|. Geometric irreducibility is unnecessary for this latter lemma; pass to the finite constant field to fix type and take a connected resolution.
 
 (HKII, arXiv v2, Lemmas 9.3.1 and 9.3.5, pp. 58, 60; Proposition 9.3.4, pp. 59–60; HKII line 2637, HKII line 2710, HKII line 2663; BhattHansen, Definitions 2.4–2.5 and Corollary 2.10, pp. 7–8; BhattHansen line 310, BhattHansen line 314, BhattHansen line 346).
 
@@ -1755,7 +1759,7 @@ Use connectedness of Ztilde to select its component in each pullback. Refine lev
 
 ### 11.4 Generic-point period submersion
 
-Assume the arbitrary-field full-rank de Rham criterion in the PadicHodgeTheory supplier contract. After replacing a connected rigid family by its canonical full motivic group, let a connected closed rigid target Y at an opposite analytic level contain the image of its lifted family. A Hodge-generic classical point yields an orbit K0·y⊂Y(C) for some compact open K0≤G(Q_p). After translating the lift and shrinking K0, choose a smooth locally closed stratum V⊂Y containing this orbit on which the flag-map differential has constant rank. That rank equals dim Fl_[mu]. Griffiths transversality then forces all Ad(mu)-weights ≥−1; BB for the inverse type is an isomorphism, and Y is the connected component of that finite-level ambient space containing y.
+Assume the arbitrary-field full-rank de Rham criterion of the Conventions. After replacing a connected rigid family by its canonical full motivic group, let a connected closed rigid target Y at an opposite analytic level contain the image of its lifted family. A Hodge-generic classical point yields an orbit K0·y⊂Y(C) for some compact open K0≤G(Q_p). After translating the lift and shrinking K0, choose a smooth locally closed stratum V⊂Y containing this orbit on which the flag-map differential has constant rank. That rank equals dim Fl_[mu]. Griffiths transversality then forces all Ad(mu)-weights ≥−1; BB for the inverse type is an isomorphism, and Y is the connected component of that finite-level ambient space containing y.
 
 (HKII, arXiv v2, Proof of Theorem 9.1.3, pp. 57–58; HKII line 2574).
 
@@ -1767,7 +1771,7 @@ Pass to the strict completed maximal unramified extension of the residue field o
 
 ### 11.5 Bi-analytic Ax–Lindemann theorem
 
-Assume the arbitrary-field full-rank de Rham criterion in the PadicHodgeTheory supplier contract. Let G/Q_p be connected linear, [mu] a cocharacter class admitting a G-basic [b]∈B(G,[mu^-1]), choose b and let M=`M_{b,[mu]}`. Let L/Q_p-breve([mu]) be p-adic and C=completed algebraic closure of L. Hodge (respectively Hodge–Tate) special subvarieties are closed irreducible analytic sets in their respective structures. The Hodge–Tate analytic closure of an irreducible Hodge analytic set is a Hodge–Tate-special subvariety whenever its defining family of containing closed rigid analytic subdiamonds is nonempty; if that family is empty the closure is all M_C. Interchanging Hodge and Hodge–Tate gives the second assertion. Consequently the closed bi-analytic subdiamonds, with the irreducibility convention in §11.1, are exactly the special subvarieties.
+Assume the arbitrary-field full-rank de Rham criterion of the Conventions. Let G/Q_p be connected linear, [mu] a cocharacter class admitting a G-basic [b]∈B(G,[mu^-1]), choose b and let M=`M_{b,[mu]}`. Let L/Q_p-breve([mu]) be p-adic and C=completed algebraic closure of L. Hodge (respectively Hodge–Tate) special subvarieties are closed irreducible analytic sets in their respective structures. The Hodge–Tate analytic closure of an irreducible Hodge analytic set is a Hodge–Tate-special subvariety whenever its defining family of containing closed rigid analytic subdiamonds is nonempty; if that family is empty the closure is all M_C. Interchanging Hodge and Hodge–Tate gives the second assertion. Consequently the closed bi-analytic subdiamonds, with the irreducibility convention in §11.1, are exactly the special subvarieties.
 
 (HKII, arXiv v2, Theorem 9.1.3, p. 55; proof, pp. 56–58; HKII line 2481).
 
@@ -1785,7 +1789,7 @@ Reduce the lifted analytic set to its connected canonical motivic group H and it
 
 ### 11.6 Minuscule Ax–Lindemann theorem
 
-Assume the arbitrary-field full-rank de Rham criterion in the PadicHodgeTheory supplier contract. For connected linear G/Q_p and [mu] whose adjoint weights all lie in [−1,1], basic [b]∈B(G,[mu^-1]), L as above and C its completed algebraic closure, the opposite analytic closure of any irreducible Hodge or Hodge–Tate analytic set is special. The two analytic closures are the inverse-limit Zariski closures in the corresponding rigid towers. For an algebraic Z′⊂Fl_[mu],L([mu]) defined over L([mu]), an irreducible component Z of Z′_C∩X_[mu], and a connected component Ztilde of pi_HT^-1(Z), its image’s rigid Zariski closure in a Hodge finite level is a finite-level special subvariety. The zero-dimensional case agrees with the two-lattice CM criterion.
+Assume the arbitrary-field full-rank de Rham criterion of the Conventions. For connected linear G/Q_p and [mu] whose adjoint weights all lie in [−1,1], basic [b]∈B(G,[mu^-1]), L as above and C its completed algebraic closure, the opposite analytic closure of any irreducible Hodge or Hodge–Tate analytic set is special. The two analytic closures are the inverse-limit Zariski closures in the corresponding rigid towers. For an algebraic Z′⊂Fl_[mu],L([mu]) defined over L([mu]), an irreducible component Z of Z′_C∩X_[mu], and a connected component Ztilde of pi_HT^-1(Z), its image’s rigid Zariski closure in a Hodge finite level is a finite-level special subvariety. The zero-dimensional case agrees with the two-lattice CM criterion.
 
 (HKII, arXiv v2, Theorem A, Example 1.1.5 and Remark 1.1.6, p. 6; Definition 1.1.2, p. 5; HKII line 268, HKII line 272, HKII line 279, HKII line 222).
 
@@ -1803,7 +1807,7 @@ Use BB isomorphisms on both sides of minuscule data. Finite-level spaces are rig
 
 ### 11.7 Hodge–Tate period-image density
 
-Assume the arbitrary-field full-rank de Rham criterion in the PadicHodgeTheory supplier contract. Let Z be a geometrically irreducible rigid analytic variety over a strict p-adic L and A=(W,L_et) a neutral admissible pair on Z^diamond. Its generic motivic Galois group G is connected and its G-structure is good of a single lattice type [mu] defined over L. Put C=completed algebraic closure of L. For a geometric connected component Ztilde of the associated G(Q_p)-torsor on Z_C^diamond, the image pi_HT(Ztilde) is rigid Zariski dense in every connected open of Fl_[mu],L([mu])^diamond that it meets. Basicness is not required.
+Assume the arbitrary-field full-rank de Rham criterion of the Conventions. Let Z be a geometrically irreducible rigid analytic variety over a strict p-adic L and A=(W,L_et) a neutral admissible pair on Z^diamond. Its generic motivic Galois group G is connected and its G-structure is good of a single lattice type [mu] defined over L. Put C=completed algebraic closure of L. For a geometric connected component Ztilde of the associated G(Q_p)-torsor on Z_C^diamond, the image pi_HT(Ztilde) is rigid Zariski dense in every connected open of Fl_[mu],L([mu])^diamond that it meets. Basicness is not required.
 
 (HKII, arXiv v2, Theorem B, p. 11; proof, p. 58; HKII line 501, HKII line 2632).
 
@@ -1871,7 +1875,7 @@ Define variations and de Rham torsors, construct the crystalline-frame cover and
 
 ### 12.1 Variations of p-adic Hodge structure
 
-For smooth rigid S/L, a variation of p-adic Hodge structure is a finite Q-graded de Rham Q_p-local system L=⊕L_lambda for which each fibre (L_lambda,M0,lambda) is a weight-lambda p-adic Hodge structure. Here M0 is the lattice from the trivial filtration on the associated flat bundle, while the original local system determines the étale rational structure. A G-variation is an exact tensor functor Rep_Qp G into this category. A pro-étale K-torsor for open K≤G(Q_p) is de Rham if the Q_p-local system associated with every representation of G is de Rham. Testing one closed faithful representation suffices exactly when de Rham local systems on S are closed under subquotients, since every representation is a subquotient of a tensor construction on a faithful one and tensor constructions preserve the de Rham comparison. For L a finite extension of Q_p that closure holds unconditionally: the stalks of a sub- or quotient local system at classical points are de Rham, and Liu–Zhu rigidity makes it de Rham (LiuZhu, Theorem 3.9(iii)–(iv), pp. 24–25; LiuZhu line 1154). For a general p-adic L the one-representation test is used only under the arbitrary-field full-rank de Rham criterion in the PadicHodgeTheory supplier contract, as in §§6.4 and 10.3.
+For smooth rigid S/L, a variation of p-adic Hodge structure is a finite Q-graded de Rham Q_p-local system L=⊕L_lambda for which each fibre (L_lambda,M0,lambda) is a weight-lambda p-adic Hodge structure. Here M0 is the lattice from the trivial filtration on the associated flat bundle, while the original local system determines the étale rational structure. A G-variation is an exact tensor functor Rep_Qp G into this category. A pro-étale K-torsor for open K≤G(Q_p) is de Rham if the Q_p-local system associated with every representation of G is de Rham. Testing one closed faithful representation suffices exactly when de Rham local systems on S are closed under subquotients, since every representation is a subquotient of a tensor construction on a faithful one and tensor constructions preserve the de Rham comparison. For L a finite extension of Q_p that closure holds unconditionally: the stalks of a sub- or quotient local system at classical points are de Rham, and Liu–Zhu rigidity makes it de Rham (LiuZhu, Theorem 3.9(iii)–(iv), pp. 24–25; LiuZhu line 1154). For a general p-adic L the one-representation test is used only under the arbitrary-field full-rank de Rham criterion of the Conventions, as in §§6.4 and 10.3.
 
 (HKII, arXiv v2, Definition 10.1.1 and §10.1, pp. 62–63; HKII line 2839).
 
@@ -1922,7 +1926,7 @@ The consuming constructions use this interface as follows. Layer 12 §12.4: Unif
 
 **Acceptance.** The frame cover is a pro-étale torsor; this construction makes no general rigid representability assertion.
 
-*Needs:* §12.1; §1.5; §9.2; §4.5; HodgeTateAndCanonicalSubgroups §5.1; AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation; IgusaVarietiesAndTorsionConcentration Layer 1 (gap:ordinary-katz-igusa-monodromy).
+*Needs:* §12.1; §1.5; §9.2; §4.5; HodgeTateAndCanonicalSubgroups §5.1; AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation.
 
 ### 12.3 Katz–Igusa obstruction
 
@@ -1930,7 +1934,7 @@ On the ordinary locus of a connected finite-level modular curve without p-level,
 
 (HKII, arXiv v2, §10.1, p. 64; HKII line 2882).
 
-Import the ordinary elliptic formal tower and generic fibre from HodgeTateAndCanonicalSubgroups §5.1, and full finite-level unit monodromy from AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation. Compactness gives surjective Z_p× monodromy. Use the comparison requested from IgusaVarietiesAndTorsionConcentration (gap:ordinary-katz-igusa-monodromy) to identify its integral frames with the unit-root crystalline trivialization in the matching covariant or dual Tate normalization; extension of structure group then gives the full rational cover. Suppose the rational cover were the pushout, along a homomorphism Γ → Q_p×, of a rigid de Jong covering T → S with group Γ. Then T is a disjoint union of finite étale pieces over some neighbourhood of the point of S above the generic point of the ordinary special fibre, and that neighbourhood contains the tube W over the ordinary special fibre minus finitely many closed points. Over a connected piece above W, of some degree d, the rational cover is trivial, and so is the tower I, because a section over a connected base lies in one valuation component; hence every finite level has monodromy of order at most d over W. But over the formal open with generic fibre W, the level-m formal model has special fibre a dense open of a connected Igusa curve, so that level stays connected over W, with monodromy (Z/p^m)× of order p^(m−1)·(p−1), unbounded in m. The obstruction is local finite type, not merely failure of quasicompactness.
+Import the ordinary elliptic formal tower and generic fibre from HodgeTateAndCanonicalSubgroups §5.1, and full finite-level unit monodromy from AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation. Compactness gives surjective Z_p× monodromy. The comparison with §12.2 is proved here. At F=Q the dual canonical subgroups H_m^∨=E[p^m]/H_m of §5.1, the étale quotients of the p-torsion, form a rank-one Z_p-local system Λ on S whose frame torsor Isom(Z_p,Λ) is I. S and Λ are base changes of their analogues over a finite extension of Q_p, over which the fibre of V=Λ[1/p] at a classical point outside the cusps, and one such point is enough, is the rational Tate module of the étale quotient of the p-divisible group of an elliptic curve with good ordinary reduction, hence unramified, de Rham and of Hodge–Tate weight zero; Liu–Zhu rigidity then makes V de Rham with trivial Hodge filtration (LiuZhu, Theorem 1.3, p. 2, and Theorem 3.9(iii)–(iv), pp. 24–25), and pullback to S keeps this (§12.1). So M0, the associated lattice of the trivial filtration, is the étale lattice V⊗B_dR+ (PadicHodgeTheory §§7.1–7.2), E_dR is the slope-zero line bundle V⊗O with b=1 and G_b(Q_p)=Q_p×, and by the slope-zero equivalence of VectorBundlesAndIsocrystals §6.1 the crystalline-frame torsor is Isom(Q_p,V)=I ×_(Z_p×) Q_p×, with integral frame reduction I. Suppose the rational cover were the pushout, along a homomorphism Γ → Q_p×, of a rigid de Jong covering T → S with group Γ. Then T is a disjoint union of finite étale pieces over some neighbourhood of the point of S above the generic point of the ordinary special fibre, and that neighbourhood contains the tube W over the ordinary special fibre minus finitely many closed points. Over a connected piece above W, of some degree d, the rational cover is trivial, and so is the tower I, because a section over a connected base lies in one valuation component; hence every finite level has monodromy of order at most d over W. But over the formal open with generic fibre W, the level-m formal model has special fibre a dense open of a connected Igusa curve, so that level stays connected over W, with monodromy (Z/p^m)× of order p^(m−1)·(p−1), unbounded in m. The obstruction is local finite type, not merely failure of quasicompactness.
 
 **Checks.**
 
@@ -1940,15 +1944,15 @@ Import the ordinary elliptic formal tower and generic fibre from HodgeTateAndCan
 
 **Acceptance.** The infinite monodromy obstructs the stated rigid de Jong refinement; rational extension of frames preserves that obstruction in each valuation component.
 
-*Needs:* §12.2; HodgeTateAndCanonicalSubgroups §5.1; AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation; IgusaVarietiesAndTorsionConcentration Layer 1 (gap:ordinary-katz-igusa-monodromy).
+*Needs:* §12.2; §12.1; HodgeTateAndCanonicalSubgroups §5.1; AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation; PadicHodgeTheory §§7.1–7.2; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems.
 
 ### 12.4 Conditional basic Hodge-type application
 
-Assume the arbitrary-field full-rank de Rham criterion in the PadicHodgeTheory supplier contract. For a Hodge-type Shimura datum, neat prime-to-p level, and basic locus S after completion at p and then the maximal unramified base, assume the precise basic uniformization with its period-map compatibility: each relevant component is a diagonal arithmetic quotient of `M_{b,[mu]}`/K_p by a discrete subgroup Gamma≤G_b(Q_p). Then S is étale-locally uniformized by the finite-level local space, after base change to C its infinite-level torsor has the same local Hodge–Tate period diagram, and the minuscule bi-analytic Ax–Lindemann theorem transports through these charts.
+Assume the arbitrary-field full-rank de Rham criterion of the Conventions. For a Hodge-type Shimura datum, neat prime-to-p level, and basic locus S after completion at p and then the maximal unramified base, assume the precise basic uniformization with its period-map compatibility: each relevant component is a diagonal arithmetic quotient of `M_{b,[mu]}`/K_p by a discrete subgroup Gamma≤G_b(Q_p). Then S is étale-locally uniformized by the finite-level local space, after base change to C its infinite-level torsor has the same local Hodge–Tate period diagram, and the minuscule bi-analytic Ax–Lindemann theorem transports through these charts.
 
 (HKII, arXiv v2, §10.1, pp. 64–65 and footnote 7, p. 64; HKII line 2892, HKII line 2920).
 
-Import the basic uniformization contract, including the discrete diagonal quotient. HKII footnote 7 attributes the underlying uniformization input to Daniels–van Hoften–Kim–Zhang (HKII line 2920, with the authors identified at HKII line 3010); their result is used through the supplier contract, not as a separate source here. Identify both period diagrams and the discrete reduction of the frame cover. Apply Layer 11 on the charts and descend the resulting special-image description.
+Use the assumed uniformization, including the discrete diagonal quotient. HKII footnote 7 attributes the underlying uniformization input to Daniels–van Hoften–Kim–Zhang (HKII line 2920, with the authors identified at HKII line 3010); their result enters only through this hypothesis, whose statement belongs with the Hodge-type period maps of PerfectoidShimuraVarieties Layer 3. Identify both period diagrams and the discrete reduction of the frame cover. Apply Layer 11 on the charts and descend the resulting special-image description.
 
 **Acceptance.** The application is conditional on the named uniformization input; a product with Gamma is not its quotient.
 
@@ -1956,7 +1960,7 @@ Import the basic uniformization contract, including the discrete diagonal quotie
 
 ### 12.5 Products of Shimura curves
 
-Assume the arbitrary-field full-rank de Rham criterion in the PadicHodgeTheory supplier contract. Let D/Q be a quaternion algebra split at infinity and ramified at p, with neat level away from p and maximal local level; let B be the quaternion algebra over Q ramified at infinity, split at p, and ramified at exactly the same finite places as D away from p. For a product of n associated curves over Q_p-breve, each chosen component has a Čerednik–Drinfeld presentation Omega^n/Gamma, with Gamma the product of the arithmetic component stabilizers. After base change to C, at infinite level the local product M of Drinfeld spaces and the global perfectoid tower have compatible Hodge–Tate maps and differ by the corresponding arithmetic quotient. Locally in the analytic topology this is the local period diagram. Thus the opposite analytic closure of a lifted irreducible analytic set is the transported image of the appropriate local special subvariety.
+Assume the arbitrary-field full-rank de Rham criterion of the Conventions. Let D/Q be a quaternion algebra split at infinity and ramified at p, with neat level away from p and maximal local level; let B be the quaternion algebra over Q ramified at infinity, split at p, and ramified at exactly the same finite places as D away from p. For a product of n associated curves over Q_p-breve, each chosen component has a Čerednik–Drinfeld presentation Omega^n/Gamma, with Gamma the product of the arithmetic component stabilizers. After base change to C, at infinite level the local product M of Drinfeld spaces and the global perfectoid tower have compatible Hodge–Tate maps and differ by the corresponding arithmetic quotient. Locally in the analytic topology this is the local period diagram. Thus the opposite analytic closure of a lifted irreducible analytic set is the transported image of the appropriate local special subvariety.
 
 (HKII, arXiv v2, §10.2, pp. 64–66, diagram p. 65; HKII line 2916, HKII line 2931, HKII line 2934).
 
@@ -1974,7 +1978,7 @@ Apply the supplied Čerednik–Drinfeld theorem separately to each factor, track
 
 ### Examples
 
-For a variation the original graded de Rham local system can have nontrivial étale monodromy. M0 is formed from its associated flat bundle after forgetting the filtration. If the resulting bundle has fixed basic class b, its crystalline-frame cover is a G_b(Q_p)-torsor, and the original K-frame data gives the K-level period map. This is a frame construction; it makes no general potential-unramifiedness assertion. Using the ordinary tower from HodgeTateAndCanonicalSubgroups §5.1, the full unit monodromy from AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation, and their crystalline-frame comparison requested from IgusaVarietiesAndTorsionConcentration (gap:ordinary-katz-igusa-monodromy), the tower on the ordinary modular locus has infinite Z_p× monodromy and gives the obstruction to a rigid analytic de Jong refinement described in HK II §10.1, pp. 63–64.
+For a variation the original graded de Rham local system can have nontrivial étale monodromy. M0 is formed from its associated flat bundle after forgetting the filtration. If the resulting bundle has fixed basic class b, its crystalline-frame cover is a G_b(Q_p)-torsor, and the original K-frame data gives the K-level period map. This is a frame construction; it makes no general potential-unramifiedness assertion. Using the ordinary tower from HodgeTateAndCanonicalSubgroups §5.1, the full unit monodromy from AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation, and their crystalline-frame comparison in §12.3, the tower on the ordinary modular locus has infinite Z_p× monodromy and gives the obstruction to a rigid analytic de Jong refinement described in HK II §10.1, pp. 63–64.
 
 For a quaternion algebra D/Q split at infinity and ramified at p, its inner form B is ramified at infinity, split at p, and ramified at exactly the same finite places as D away from p. A chosen product component of the associated Shimura curves has a Čerednik–Drinfeld presentation Ω^n/Γ with the actual arithmetic component stabilizers. After base change to C, the local Drinfeld product, its two period maps and the global infinite tower are compared through this quotient. In a general Hodge-type basic locus the analogous step is conditional on the explicit basic uniformization contract, including the diagonal arithmetic quotient. Local special points concern the Q_p-structure of the p-divisible group and need not be global motivic CM points. (HK II §10.1–§10.2, pp. 64–66; HKII line 2892)
 
@@ -1985,12 +1989,13 @@ For a quaternion algebra D/Q split at infinity and ramified at p, its inner form
 - PadicHodgeTheory §7.1.
 - PadicHodgeTheory §7.1, lattice-position uniqueness.
 - PadicHodgeTheory §7.4.
+- PadicHodgeTheory §7.2.
 - Layer 1.
 - Layer 9.
 - Layer 6.
 - HodgeTateAndCanonicalSubgroups §5.1.
 - AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation.
-- IgusaVarietiesAndTorsionConcentration Layer 1 (gap:ordinary-katz-igusa-monodromy).
+- VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems.
 - Layer 11.
 - PerfectoidShimuraVarieties §2.2.
 - PerfectoidShimuraVarieties §§3.1 and 3.5.
@@ -2013,22 +2018,22 @@ The fixed Fargues–Fontaine curve belongs to AdicSpaces Layer 6; general bundle
 
 GeometricSatakeAndFusion Layer GS0 (§§0.1–0.15) owns the reductive Grassmannian and Schubert geometry. HeckeStacksAndLocalShtukas §§HS2.12 and HS2.15 owns reductive nonemptiness, classical period points and connectedness. The non-reductive statements here add the unipotent and Levi analysis. DiamondsAndVStacks D2, D4–D6 owns general sites, local systems, descent and seminormal diamondification. The definitions in Layer 4 specialize those carriers to two period lattices and retain the field of definition; they introduce no new site or general bundle-descent theorem. PerfectoidSpaces §§P4.15.6 and P6.11 owns strong closed quotients; PerfectoidQuotients does not supply a second such quotient.
 
-PadicHodgeTheory §§5.5, 7.1 and 7.4 owns perfect-residue-field period functors, associated filtered-connection lattices, their position and uniqueness, and change of coefficient site. In §4.6, M0 is the trivial-filtration specialization of that associated-lattice functor; its construction and horizontal full faithfulness are imported. This roadmap proves the two-lattice essential-image and trace-exactness statements. MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8 owns abstract neutral reconstruction, the subquotient/subobject criteria, connectedness recognition and tensor-Isom torsors. Only their application to the new categories belongs here; canonical reduction to the reconstructed subgroup is imported from MotivesAndAlgebraicCycles §6.13.
+PadicHodgeTheory §§4.7, 5.5, 7.1 and 7.4 owns Serre's openness theorem, perfect-residue-field period functors, associated filtered-connection lattices, their position and uniqueness, and change of coefficient site. In §4.6, M0 is the trivial-filtration specialization of that associated-lattice functor; its construction and horizontal full faithfulness are imported. This roadmap proves the two-lattice essential-image and trace-exactness statements. MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8 owns abstract neutral reconstruction, the subquotient/subobject criteria, connectedness recognition and tensor-Isom torsors. Only their application to the new categories belongs here; canonical reduction to the reconstructed subgroup is imported from MotivesAndAlgebraicCycles §6.13.
 
-ReductiveGroups Layers 1–3, 5, 6A and 7 owns representations, Lie theory, subgroups, quotients, the unipotent radical and parabolic Levi decomposition. HodgeTateAndCanonicalSubgroups §2.14 owns splitting and type of exact tensor filtrations, their stabilizers and flag schemes, including for finite-type affine groups; AdicSpacesPartII R1.3 owns their analytification. HodgeTateAndCanonicalSubgroups §5.1 owns the ordinary Igusa tower and finite étale formal models, and AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation, owns full finite-level unit monodromy. Layer 6A supplies the characteristic-zero Levi complement and equivariant vector-layer central series. The adjoint-kernel and observable-quotient refinements have the extension contracts below. AInfCohomology §§AI.2.2–AI.2.3 owns BKF modules, their valid operations, its crystalline-rigidified variant and finite-free Fargues classification; its extension supplies rational rigidified modifications. FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4 owns finite-height Breuil–Kisin modules, which are a distinct category. The comparison in §2.7 consumes the BKF equivalence and is independent of Ax–Lindemann.
+ReductiveGroups Layers 1–3, 5, 6A and 7 owns representations, Lie theory, subgroups, quotients, the unipotent radical and parabolic Levi decomposition. HodgeTateAndCanonicalSubgroups §2.14 owns splitting and type of exact tensor filtrations, their stabilizers and flag schemes, including for finite-type affine groups; AdicSpacesPartII R1.3 owns their analytification. HodgeTateAndCanonicalSubgroups §5.1 owns the ordinary Igusa tower and finite étale formal models, and AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation, owns full finite-level unit monodromy. Layer 6A supplies the characteristic-zero Levi complement and equivariant vector-layer central series. ReductiveGroups §3.6 states the kernel of the adjoint representation and §3A.8 the quasi-affine quotient by a vector stabilizer. AInfCohomology §§AI.2.2–AI.2.3 owns BKF modules, their valid operations, its crystalline-rigidified variant and finite-free Fargues classification; §2.7 above states the equivalence of its rational rigidified modules with modifications, which needs the slope classification of VectorBundlesAndIsocrystals §4.2. FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.4 owns finite-height Breuil–Kisin modules, which are a distinct category. The comparison in §2.7 consumes the BKF equivalence and is independent of Ax–Lindemann.
 
 At the library pins, Mathlib already provides one-dimensional isocrystals and their classification, the absolute de Rham completion, and the Baire theorems listed below. Tau Ceti already reconstructs points of a known Hopf algebra from tensor automorphisms, supplies finite-subcomodule exhaustion, and realizes closed subgroups with finitely generated defining ideals as exterior-line stabilizers with their subgroup characters. These are used directly. Its Frobenius quotient 𝒳 = 𝒴/φ^ℤ is an adic space when the perfect ring is the ring of integers of a valuation v on a field and its pseudo-uniformizer ϖ has 0 < v(ϖ) < 1 (`TauCeti.FarguesFontaine.spaXAdicSpace` and `TauCeti.FarguesFontaine.isSheaf_spaYPresheaf` in `TauCeti/AlgebraicGeometry/AdicSpace/FarguesFontaine/Adic.lean`, lines 226 and 174), but the pinned library has no vector bundles, modifications or period moduli on it. General Galois theory, rigid Zariski geometry and six operations retain the owners in the contracts; their lemmas are not repackaged as new theorems.
 
 ## Exact supplier contracts
 
-All imported statements retain their supplier's hypotheses. General local coefficient fields and equal characteristic in the curve suppliers are specialized here only for the p-adic period setting; the abstract DVR bilattice results retain their own generality. Every gap below is an independent supplier obligation, not a hypothesis silently inferred from a fixed-type period cell.
+All imported statements retain their supplier's hypotheses. General local coefficient fields and equal characteristic in the curve suppliers are specialized here only for the p-adic period setting; the abstract DVR bilattice results retain their own generality. The arbitrary-field full-rank de Rham criterion of the Conventions and the basic uniformization of §12.4 are hypotheses of the statements that name them, not supplier contracts.
 
 ### From Mathlib
 
 Use Mathlib at `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`.
 
 - `WittVector.Isocrystal`, `WittVector.IsocrystalHom` and `WittVector.IsocrystalEquiv` in `Mathlib/RingTheory/WittVector/Isocrystal.lean`, lines 111, 130 and 136, give modules with a Frobenius-semilinear automorphism and Frobenius-compatible maps. The class itself imposes no finite-dimensionality; finite-dimensional objects are selected explicitly.
-- `WittVector.StandardOneDimIsocrystal` and `WittVector.StandardOneDimIsocrystal.frobenius_apply`, in that file, lines 155 and 170, use Frobenius p^m σ. `WittVector.isocrystal_classification`, line 178, requires an algebraically closed characteristic-p field and finrank = 1. Full Dieudonné–Manin classification comes from VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification of finite isocrystals.
+- `WittVector.StandardOneDimIsocrystal` and `WittVector.StandardOneDimIsocrystal.frobenius_apply`, in that file, lines 155 and 170, use Frobenius p^m σ. `WittVector.isocrystal_classification`, line 178, requires an algebraically closed characteristic-p field and finrank = 1. Full Dieudonné–Manin classification comes from VectorBundlesAndIsocrystals §1.1, Dieudonné–Manin classification of finite isocrystals.
 - `dense_iInter_of_isOpen` and `nonempty_interior_of_iUnion_of_closed` in `Mathlib/Topology/Baire/Lemmas.lean`, lines 167 and 287, require a Baire space and a countable index type; the second requires a nonempty space and a closed cover. `BaireSpace.of_completelyPseudoMetrizable` in `Mathlib/Topology/Baire/CompleteMetrizable.lean`, line 30, supplies the complete-metrizable instance.
 - The absolute `BDeRhamPlus` completion in `Mathlib/RingTheory/Perfectoid/BDeRham.lean`, line 75, is the adic completion of p-localized Witt vectors of the pretilt at the kernel of Fontaine θ. Its signature requires a commutative p-adically complete ring with p noninvertible and p prime; it does not require a perfectoid instance and does not itself assert a geometric DVR. If p = 0 in the input it is the zero ring. It supplies a native completion carrier. Its geometric DVR hypotheses and the relative coefficient sheaves are consumed through PadicHodgeTheory and RelativeFarguesFontaine; an absolute ring is not a relative period-local-system category.
 
@@ -2045,17 +2050,15 @@ Use completed single-leg period rings, intrinsic Cartier fractional powers, mero
 
 Consumed sections: RelativeFarguesFontaine §4.10; RelativeFarguesFontaine §4.11; RelativeFarguesFontaine §4.12; RelativeFarguesFontaine §6.9; RelativeFarguesFontaine §7.0; RelativeFarguesFontaine §7.2; RelativeFarguesFontaine §7.4; RelativeFarguesFontaine §7.6; RelativeFarguesFontaine §§6.6–6.8; RelativeFarguesFontaine §§6.6–6.9 and 7.6.
 
-What RelativeFarguesFontaine must provide (gap:localized-period-module-descent): For an affine perfectoid untilt with degree-one divisor, identify v-locally finite free B_D-sheaves with finite projective B_D(S)-modules, including effective descent and compatibility with B_D+ restriction and tensor operations.
-
 ### From TauCetiRoadmap.ReductiveGroups
 
 Use representations/comodules and faithful embeddings from Layer 1, Lie algebras and adjoint representations from Layer 2, subgroup schemes and fppf quotients with their representability hypotheses from Layer 3, the unipotent radical from Layer 5, the general characteristic-zero Levi complement and equivariant vector-layer series from Layer 6A, and parabolic Levi decomposition from Layer 7.
 
-Consumed sections: ReductiveGroups Layers 1–3, 5, 6A and 7; Layer 6A item 1 supplies the equivariant central series.
+Consumed sections: ReductiveGroups Layers 1–3, 5, 6A and 7; ReductiveGroups §3A.8; Layer 6A item 1 supplies the equivariant central series.
 
-What ReductiveGroups must provide (gap:adjoint-kernel-and-orbit-differential): Prove that the kernel of the adjoint representation of a connected linear algebraic group over a field of characteristic zero is its centre. Submersivity of the flag-orbit maps on rational points is not part of this contract; it is AdicSpacesPartV RZ.6 / smooth-morphism-submersion.
+ReductiveGroups §3.6 supplies the kernel of the adjoint representation: for a connected affine group G of finite type over a field of characteristic zero, ker(Ad: G→GL(Lie G)) is the centre Z(G); §1.1 above applies it to G over Q_p-breve. Submersivity of the flag-orbit maps on rational points is not taken from ReductiveGroups; it is AdicSpacesPartV RZ.6 / smooth-morphism-submersion.
 
-What ReductiveGroups must provide (gap:observable-subgroup-embedding): Prove that a closed subgroup realized as a vector stabilizer is observable and has a representable quasi-affine homogeneous quotient, and distinguish this conclusion from the stronger affine-quotient hypothesis.
+ReductiveGroups §3A.8 supplies, for a smooth affine group over a field, the homogeneous quotient by the scheme-theoretic stabilizer of a vector, represented by the orbit as a quasi-affine scheme; §5.2 above applies it over Q_p to the graph of a character in G×G_m.
 
 ### From TauCetiRoadmap.HodgeTateAndCanonicalSubgroups
 
@@ -2099,7 +2102,7 @@ Consumed sections: BunGAndNewtonStrata §0.6; BunGAndNewtonStrata §1.8; BunGAnd
 
 Use finite-dimensional slope decompositions, reversal of Newton slope by the isocrystal-to-bundle functor, full bundle classification, fixed-slope abelianness, Hom/Ext computations and relative slope-zero local systems and constant-slope local triviality.
 
-Consumed sections: VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification of finite isocrystals; VectorBundlesAndIsocrystals Layer 1, Tensor and dual calculus for isocrystals; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystals Layer 2, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals Layer 4, Geometric classification of vector bundles; VectorBundlesAndIsocrystals Layer 4, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals Layer 4, Hom and extension calculus for geometric bundles; VectorBundlesAndIsocrystals Layer 6, Relative HN filtration and pro-étale splitting; VectorBundlesAndIsocrystals Layer 6, Slope-zero bundles and E-local systems.
+Consumed sections: VectorBundlesAndIsocrystals §1.1, Dieudonné–Manin classification of finite isocrystals; VectorBundlesAndIsocrystals §1.1, Tensor and dual calculus for isocrystals; VectorBundlesAndIsocrystals §2.2, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystals §2.1, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles; VectorBundlesAndIsocrystals §4.1, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals §4.2, Hom and extension calculus for geometric bundles; VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems.
 
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 
@@ -2129,21 +2132,15 @@ Consumed sections: HeckeStacksAndLocalShtukas §HS2.12; HeckeStacksAndLocalShtuk
 
 ### From TauCetiRoadmap.AInfCohomology
 
-Use §§AI.2.2–AI.2.3’s BKF modules, valid tensor/dual operations, crystalline-rigidified variant and finite-free Fargues classification. Do not use abelianness of the unrigidified finitely presented category.
+Use §AI.2.1’s structure theorem and §§AI.2.2–AI.2.3’s BKF modules, valid tensor/dual operations, crystalline-rigidified variant and finite-free Fargues classification. Do not use abelianness of the unrigidified finitely presented category.
 
-Consumed sections: AInfCohomology §AI.2.2; AInfCohomology §AI.2.2, “Operations in valid BKF subcategories”; AInfCohomology §AI.2.3; AInfCohomology §§AI.2.2–AI.2.3.
-
-What AInfCohomology must provide (gap:rational-rigidified-bkf-modifications): Supply the tensor equivalence between rational rigidified BKF modules and modifications (E₁,E₂,α,β) with E₁ trivial and β a slope-filtration splitting, preserving both realizations.
+Consumed sections: AInfCohomology §AI.2.1; AInfCohomology §AI.2.2; AInfCohomology §AI.2.2, “Operations in valid BKF subcategories”; AInfCohomology §AI.2.3; AInfCohomology §§AI.2.2–AI.2.3.
 
 ### From TauCetiRoadmap.PadicHodgeTheory
 
-Use §5.5’s perfect-residue period functors and tensor-torsor interpretation, §7.1’s associated-lattice functor, lattice-position uniqueness and horizontal full faithfulness, §7.4’s smooth rigid/diamond coefficient equivalence and §§2.2–2.3’s structural-period pushforwards. The finite-Q_p Liu–Zhu theorem does not establish the arbitrary-field criterion below.
+Use §5.5’s perfect-residue period functors and tensor-torsor interpretation, §7.1’s associated-lattice functor, lattice-position uniqueness and horizontal full faithfulness, §7.2’s de Rham lisse sheaves, §7.4’s smooth rigid/diamond coefficient equivalence and §§2.2–2.3’s structural-period pushforwards. Section 4.7 supplies Serre's openness theorem for §3.3 above. The finite-Q_p Liu–Zhu theorem does not establish the arbitrary-field criterion of the Conventions; that criterion is a hypothesis, not a contract of this supplier.
 
-Consumed sections: PadicHodgeTheory §5.5; PadicHodgeTheory §7.1; PadicHodgeTheory §7.1, lattice-position uniqueness; PadicHodgeTheory §7.4; PadicHodgeTheory §§2.2–2.3; PadicHodgeTheory §§7.1 and 7.4.
-
-What PadicHodgeTheory must provide (gap:strict-field-serre-openness): Prove Serre openness for every Hodge–Tate representation over a strict p-adic field in its connected algebraic envelope, with the hypotheses of HKI Corollary 5.5.3.
-
-What PadicHodgeTheory must provide (gap:arbitrary-field-full-rank-de-rham): For smooth rigid X over any complete discretely valued L/Q_p with perfect residue field and a Q_p-local system T, prove that a full-rank constant flat bundle E = ν_*(T ⊗ OB_dR) with invertible horizontal comparison determines a unique exhaustive locally split Griffiths-transversal filtration whose associated lattice is T ⊗ B_dR+, compatibly with tensor operations and pullback, independently of admissible-pair type constancy.
+Consumed sections: PadicHodgeTheory §4.7; PadicHodgeTheory §5.5; PadicHodgeTheory §7.1; PadicHodgeTheory §7.1, lattice-position uniqueness; PadicHodgeTheory §7.4; PadicHodgeTheory §§2.2–2.3; PadicHodgeTheory §§7.1 and 7.4; PadicHodgeTheory §§7.1–7.2.
 
 ### From TauCetiRoadmap.AdicSpacesPartV
 
@@ -2183,21 +2180,11 @@ Use §12.5’s Gross–Hopkins and Hodge–Tate period morphisms and §12.11’s
 
 Consumed sections: EndoscopicTransferAndUnitaryTraceComparison §12.11; EndoscopicTransferAndUnitaryTraceComparison §12.5.
 
-### From TauCetiRoadmap.IgusaVarietiesAndTorsionConcentration
-
-Layer 1 (§§1.1 and 1.6) supplies Igusa moduli and their group actions. Import the ordinary elliptic tower and its finite étale formal models from HodgeTateAndCanonicalSubgroups §5.1, and full finite-level unit monodromy from AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation. The remaining extension compares these supplied objects with crystalline frames.
-
-Consumed sections: IgusaVarietiesAndTorsionConcentration Layer 1.
-
-What IgusaVarietiesAndTorsionConcentration must provide (gap:ordinary-katz-igusa-monodromy): Compare the supplied ordinary elliptic Igusa tower and its full unit monodromy with the integral frame reduction of the rational crystalline-frame torsor, preserving the unit-root crystalline trivialization, Tate normalization and special/generic-fibre transition.
-
 ### From TauCetiRoadmap.PerfectoidShimuraVarieties
 
-Use the Hodge-type open perfectoid tower over C in §2.2 and its Hodge–Tate period map in §§3.1 and 3.5, preserving level maps and equivariance. The separate uniformization gap is an explicit hypothesis of §12.4.
+Use the Hodge-type open perfectoid tower over C in §2.2 and its Hodge–Tate period map in §§3.1 and 3.5, preserving level maps and equivariance. The basic uniformization is not consumed from this supplier: it is a hypothesis of §12.4 above.
 
 Consumed sections: PerfectoidShimuraVarieties §2.2; PerfectoidShimuraVarieties §§3.1 and 3.5.
-
-What PerfectoidShimuraVarieties must provide (gap:basic-hodge-type-uniformization): Supply basic Hodge-type uniformization over the completed maximal unramified reflex field, retaining the diagonal discrete arithmetic quotient and compatibility with both local period maps.
 
 ### From TauCetiRoadmap.HilbertModularVarietiesAndShimuraCurves
 
