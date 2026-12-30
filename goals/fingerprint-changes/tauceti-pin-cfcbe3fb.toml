@@ -124,7 +124,7 @@ kind = "editorial"
 fp_rule = 1
 sections = 3
 digest = "e593e86911a68d5088aca726e80bf2f758af7de5695091fcb5817d0a811f921a"
-note = "Generalized inverses and the other declarations that Tau Ceti now provides under the target names are checked with #check instead of restated; each has the statement it replaces."
+note = "Generalized inverses and the other declarations that Tau Ceti now provides under the target names are checked with #check instead of restated; each has the statement it replaces, except `ContinuousLinearMap.FredholmPackage.normalFormMap_eq`, whose former statement is kept, proved, as `normalFormMap_apply_eq`."
 
 [[roadmap]]
 roadmap = "OrdinaryAutomorphicFormsAndModularityLifting"
@@ -203,7 +203,7 @@ roadmap = "RiemannianManifoldsWithConvexBoundary"
 kind = "editorial"
 fp_rule = 1
 sections = 2
-digest = "585312e3f6a8e919c601c0a20c72d990b11956931a2721ee7aa066bb62621e47"
+digest = "220176edc14c5b4a2262f0e8eaf171ddf5a10dcad9dcef386b7db5ff041d9ffd"
 note = "Suggested.lean names library declarations, arguments and coercions as they are at the new Tau Ceti pin; the statement is unchanged."
 
 [[roadmap]]

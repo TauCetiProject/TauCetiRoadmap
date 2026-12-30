@@ -302,7 +302,8 @@ theorem exists_contMDiff_eq_exitTime_sub_exitTime_neg [T2Space M] [CompactSpace 
         F z = (exitTime z).toReal -
           (exitTime (TotalSpace.mk z.proj (-z.snd) : TangentBundle (𝓡∂ (n + 1)) M)).toReal ∧
         mfderiv (𝓡∂ (n + 1)).tangent 𝓘(ℝ) F z
-          ((CovariantDerivative.leviCivitaConnection (𝓡∂ (n + 1)) M).geodesicSpray z) = (-2 : ℝ) := by
+          ((CovariantDerivative.leviCivitaConnection (𝓡∂ (n + 1)) M).geodesicSpray z) =
+            (-2 : ℝ) := by
   sorry
 
 /-- **`T` is smooth.** On a compact Hausdorff non-trapping `(M, g)` with strictly convex boundary,
