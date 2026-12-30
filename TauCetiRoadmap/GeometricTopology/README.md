@@ -8592,14 +8592,20 @@ of infinite fundamental group (orientable of genus at least one, or non-orientab
 fibre is bicollared and incompressible (`TauCeti.IsIncompressible`), `π₁` of the infinite cyclic
 cover injecting, and the manifold is irreducible, its universal cover being `ℝ³`, by the
 argument of the irreducibility bullet of 7.3; so the fibering theorem implies the Haken one.
-Prove that a space that fibers over the circle has `π₁` surjecting onto `ℤ`, so that a closed
-manifold with finite fundamental group is not virtually fibered.
+Prove that a space with a mapping-torus presentation whose fibre is path-connected has `π₁`
+surjecting onto `ℤ` (the hypothesis on the fibre is needed: `ℝ` is the mapping torus of the
+shift on the discrete space `ℤ` and is simply connected), so that a closed connected manifold
+with finite fundamental group is not virtually fibered. For the corollary, the fibre of a
+mapping-torus presentation of a compact manifold is compact and locally connected, hence has
+finitely many components, and the manifold is also the mapping torus of a power of the monodromy
+on one component, which is path-connected.
 
 - Agol's statements: `∀ M` closed hyperbolic, `IsVirtuallyFibered M`
   (`TauCeti.VirtualFiberingConjecture`); `VirtualHakenConjecture`; and for aspherical `M`,
   `IsVirtuallyHaken M`.
-- `FibersOverCircle M → ∃ x, Function.Surjective (π₁(M, x) → ℤ)`; `IsVirtuallyFibered M` implies
-  `π₁(M)` infinite.
+- For `p : MappingTorusPresentation M` with `PathConnectedSpace p.Fiber`: `∃ x` and a surjective
+  group homomorphism `π₁(M, x) →* ℤ`; for a compact connected manifold `M`,
+  `IsVirtuallyFibered M` implies `π₁(M)` infinite.
 
 **Checks.**
 - *Weeks homology.* The `(5, 1), (5, 2)` filling of the Whitehead link exterior has
