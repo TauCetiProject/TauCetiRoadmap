@@ -25,12 +25,13 @@ The changes recorded under rule 1 carry over with them, from the commit that lan
 text each `strengthened` entry ends at is converted, so that the entry still cuts off what landed for an
 earlier text, and so is each text that `editorial` entries lead to from a record's.
 
-A line is refused, by name, when its commit is not in this repository, when no text of the section there
-has that fingerprint, or when a change classified `strengthened` starts from it: some strengthened a
-section through its shared text, which a conversion would undo. A later text that only refused lines lead
-to is not converted either, since that would carry their records over. A refused record is not lost:
-`section_state` reports a record that no conversion covers as due for an audit. What an earlier file
-converts gets no second entry. The exit status is 1 when any line is refused; the rest are written.
+A line is refused, by name, when what it names is not a commit of this repository, when no text of the
+section there has that fingerprint, or when a change classified `strengthened` starts from it: some
+strengthened a section through its shared text, which a conversion would undo. Each line is held to its own
+commit, also when an earlier file or another line converts its text already; what an earlier file converts
+gets no second entry. A later text that only refused lines lead to is not converted either, since that
+would carry their records over. A refused record is not lost: `section_state` reports a record that no
+conversion covers as due for an audit. The exit status is 1 when any line is refused; the rest are written.
 
 `--check` computes every conversion of the record files again from its `roadmap_commit`; one whose
 commit this repository lacks is a failure too, so run it in a full clone.
@@ -58,6 +59,10 @@ def texts_at(root: pathlib.Path, commit: str, keys) -> dict[str, dict[str, set[t
     `keys`: more than one fingerprint when lines of a README share the key, and none for a key it does not
     define."""
     out: dict[str, dict[str, set[tuple[str, str]]]] = {key: collections.defaultdict(set) for key in keys}
+    # the hash of a tree or a tag names files too, but no commit that a record was made against
+    if subprocess.run(["git", "-C", str(root), "cat-file", "-t", commit], capture_output=True,
+                      text=True).stdout.strip() != "commit":
+        raise gg.GoalError("not a commit of this repository")
     with tempfile.TemporaryDirectory() as tmp:
         gg.checkout_at(root, commit, pathlib.Path(tmp), lists=True)
         tree = gg.GoalTree(pathlib.Path(tmp), strict=False)
@@ -129,12 +134,13 @@ def convert(root: pathlib.Path, wanted: list[tuple[str, str, str]],
             records: dict[str, dict]) -> tuple[list[dict], list[str]]:
     """The conversions that `records` lacks, of the records `wanted`, (key, fp, commit), and of the texts
     that rule 1 changes end at; and the refusals. An `fp` of `wanted` may have more digits than the
-    `FP_SHOWN` that a conversion keeps: each is held to the text's fingerprint."""
+    `FP_SHOWN` that a conversion keeps: each is held to the text's fingerprint. Every record of `wanted` is
+    refused or found at its own commit, whatever converts its text."""
     editorial, strengthened, ends, bulk = rule_changes(records)
     have = {(e["key"], e["from_fp"]) for r in records.values() for e in r.get("conversion", [])
             if (e["from_rule"], e["to_rule"]) == (FROM_RULE, TO_RULE)}
     refused, onward = [], set()
-    by_commit = collections.defaultdict(set)
+    lines, by_commit = set(), collections.defaultdict(set)
     for key, fp, commit in sorted(set(wanted)):
         texts = carried(key, fp[:gg.FP_SHOWN], editorial)
         files = [f for t in texts for _to, f in strengthened.get((key, t), ())]
@@ -144,6 +150,7 @@ def convert(root: pathlib.Path, wanted: list[tuple[str, str, str]],
             refused.append(f"{key} {fp}: a [[roadmap]] entry strengthened sections of the roadmap; whether this "
                            "is one cannot be read from it")
         else:
+            lines.add((key, fp, commit))
             by_commit[commit].add((key, fp))
             onward |= {(key, t) for t in texts[1:]}
     # what a text strengthened again ends at is converted, and that text is not
@@ -157,11 +164,11 @@ def convert(root: pathlib.Path, wanted: list[tuple[str, str, str]],
         else:
             by_commit[commits[ends[text]]].add(text)
 
-    rows = {}
+    rows, right = {}, set()
     for commit, of in sorted(by_commit.items()):
-        # digits past those a conversion keeps are checked even when the text is converted already
+        # a text converted already is looked up again for a line, which names this commit, and for nothing else
         done = have | rows.keys()
-        of = {(key, fp) for key, fp in of if len(fp) > gg.FP_SHOWN or (key, fp) not in done}
+        of = {(key, fp) for key, fp in of if (key, fp, commit) in lines or (key, fp) not in done}
         try:
             texts = texts_at(root, commit, {key for key, _fp in of}) if of else {}
         except gg.GoalError as e:
@@ -175,13 +182,14 @@ def convert(root: pathlib.Path, wanted: list[tuple[str, str, str]],
                 continue
             [(to, context)] = found
             text = key, fp[:gg.FP_SHOWN]
+            if (key, fp, commit) in lines:
+                right.add(text)
             if text not in have:
                 rows.setdefault(text, {"key": key, "from_rule": FROM_RULE, "from_fp": text[1], "to_rule": TO_RULE,
                                        "to_fp": to, "context": context, "roadmap_commit": commit})
     # a text that only refused lines lead to stays unconverted: its row would carry their records over
-    for key, fp in {(key, fp[:gg.FP_SHOWN]) for key, fp, _commit in wanted}:
-        if (key, fp) in rows or (key, fp) in have:
-            keep |= {(key, t) for t in carried(key, fp, editorial)}
+    for key, fp in right:
+        keep |= {(key, t) for t in carried(key, fp, editorial)}
     return [rows[k] for k in sorted(rows) if k in keep], refused
 
 

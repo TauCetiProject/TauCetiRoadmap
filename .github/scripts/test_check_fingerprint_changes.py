@@ -1148,7 +1148,45 @@ class CheckFingerprintChangesTest(unittest.TestCase):
             self.assertEqual(code, 0, output)
             written.add(path.read_text(encoding="utf-8"))
         self.assertEqual(len(written), 1)
+
+        # each line is held to its own commit, whatever converts its text: a right line beside it, whose commit may
+        # sort before or after its own, or the editorial change that leads to it. `landed` has another text
+        key, fp = "Alpha.1.1", whole["Alpha.1.1"]
+        right, later = f"{key} {fp[:12]} {head}\n", second[key][0]
+        tree = subprocess.run(["git", "-C", str(self.root), "rev-parse", f"{head}^{{tree}}"], capture_output=True,
+                              text=True, check=True, env=self.env).stdout.strip()
+        absent = {c: f"{c} cannot be read: not a commit of this repository" for c in ("0" * 40, "f" * 40, tree)}
+        bad = {f"{key} {fp[:n]} {c}": f"{key} {fp[:n]}: {why}" for n in (12, 13, 64)
+               for c, why in {**absent, landed: f"no text of the section has it at {landed}"}.items()}
+        bad |= {f"{key} {later} {c}": f"{key} {later}: {why}"
+                for c, why in {**absent, head: f"no text of the section has it at {head}"}.items()}
+        bad |= {f"{k} {fp[:12]} {head}": f"{k} {fp[:12]}: no text of the section has it at {head}"
+                for k in ("Alpha.9.9", "Gamma.1.1", "Alpha")}
+        bad |= {line: f"{line}: not `KEY FP ROADMAP_COMMIT`"
+                for line in (f"{key} {fp[:11]} {head}", f"{key} {fp[:12]} {head[:12]}", f"{key} {fp[:12]}")}
+
+        def refuses(name: str, lines: dict[str, str], also: str = "") -> None:
+            code, output = run("--write", name, lines=also + "".join(f"{line}\n" for line in lines))
+            self.assertEqual(code, 1, output)
+            self.assertEqual(sorted(re.findall(r"^REFUSED: (.*)$", output, re.M)), sorted(lines.values()))
         path.unlink()
+        refuses("rule-2", bad, right)
+        self.assertEqual([(r["key"], r["from_fp"], r["roadmap_commit"]) for r in rows()],
+                         sorted([(key, fp[:12], head), (key, later, landed), ("Alpha.1.3", second["Alpha.1.3"][0], landed)]))
+        # with every line refused, §1.1's later text gets no row either, though refused lines name it
+        path.unlink()
+        refuses("rule-2", bad)
+        self.assertEqual([(r["key"], r["from_fp"]) for r in rows()], [("Alpha.1.3", second["Alpha.1.3"][0])])
+        path.unlink()
+        # a roadmap whose sections were strengthened in bulk
+        self.record(f'[[roadmap]]\nroadmap = "Beta"\nkind = "strengthened"\nfp_rule = 1\nsections = 1\ndigest = "{"0" * 64}"\n',
+                    "bulk.toml")
+        code, output = run("--write", "rule-2", lines=f"Beta.1.1 {fp[:12]} {head}\n")
+        self.assertEqual(code, 1, output)
+        self.assertIn(f"REFUSED: Beta.1.1 {fp[:12]}: a [[roadmap]] entry strengthened sections of the roadmap", output)
+        self.assertEqual([r["key"] for r in rows()], ["Alpha.1.3"])
+        path.unlink()
+        (self.root / RECORDS / "bulk.toml").unlink()
 
         code, output = run("--write", "rule-2", lines="".join(
             f"{k} {fp} {head}\n" for k, fp in (("Alpha.1.1", first["Alpha.1.1"][0]), ("Alpha.1.2", first["Alpha.1.2"][0]),
@@ -1168,6 +1206,28 @@ class CheckFingerprintChangesTest(unittest.TestCase):
             code, output = run("--write", "again", lines=f"Alpha.1.2 {fp} {head}\n")
             self.assertEqual(code, status, output)
             self.assertFalse((self.root / RECORDS / "again.toml").exists())
+        # and so is a line whose commit lacks the text, alone and beside a right one
+        for also in ("", right):
+            refuses("again", bad, also)
+            self.assertFalse((self.root / RECORDS / "again.toml").exists())
+        # a refused line gets no row for a later text that the files lack, which a right one does
+        kept = path.read_text(encoding="utf-8")
+        [entry_later] = [e for e in kept.split("\n\n") if f'from_fp = "{later}"' in e]
+        path.write_text(kept.replace(entry_later + "\n\n", ""), encoding="utf-8")
+        refuses("again", {line: why for line, why in bad.items() if later not in line})
+        self.assertFalse((self.root / RECORDS / "again.toml").exists())
+        self.assertEqual(run("--write", "again", lines=right)[0], 0)
+        again = self.root / RECORDS / "again.toml"
+        self.assertEqual([(r["from_fp"], r["roadmap_commit"])
+                          for r in tomllib.loads(again.read_text(encoding="utf-8"))["conversion"]], [(later, landed)])
+        again.unlink()
+        path.write_text(kept, encoding="utf-8")
+        # `--check` wants a commit too
+        path.write_text(kept.replace(f'roadmap_commit = "{head}"', f'roadmap_commit = "{tree}"'), encoding="utf-8")
+        code, output = run("--check")
+        self.assertEqual(code, 1, output)
+        self.assertIn(f"{tree} cannot be read: not a commit of this repository", output)
+        path.write_text(kept, encoding="utf-8")
         path.write_text(path.read_text(encoding="utf-8").replace(first["Alpha.1.2"][1], "e" * 12), encoding="utf-8")
         code, output = run("--check")
         self.assertEqual(code, 1, output)
