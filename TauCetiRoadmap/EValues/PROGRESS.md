@@ -1,0 +1,14 @@
+# Progress log: EValues
+
+An append-only record of what landed on the EValues roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"336e67efd4990b36bf2efde6448fd5ef9de5b38d","prs":[74811,74900,74956],"roadmap":"EValues","to_sha":"e2c8ac2987a2e87e2003d6742532d36824f7ad20"}-->
+## EValues: 2026-12-29 to 2026-12-29 (`336e67e` to `e2c8ac2`)
+
+The roadmap's first layer arrived almost whole. Its one named theorem is the Delbaen–Schachermayer [Komlós lemma for functions with values in `[0, ∞]`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Komlos.html#TauCeti.komlos_ennreal): any sequence of nonnegative measurable functions has convex combinations of its tails that converge almost everywhere, with no integrability assumed and a limit that may be infinite (TauCeti#74900). Its proof goes through a [Cauchy selection lemma in inner product spaces](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Projection/Minimal.html#Antitone.exists_forall_mem_cauchySeq_of_norm_sq_le_inner) applied to `e^(−X)`. A [version for decreasing convex sets](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Komlos.html#Antitone.exists_forall_mem_ae_tendsto_of_convex) comes with it. The roadmap's checks are worked out as examples: Rademacher signs show that the convex combinations are needed, and `X_n = n` shows that the limit can be infinite.
+
+[E-variables](https://taucetiproject.org/docs/TauCeti/Statistics/EValue/Basic.html#TauCeti.IsEVar) and [randomized e-variables](https://taucetiproject.org/docs/TauCeti/Statistics/EValue/Basic.html#TauCeti.IsRandEVar) are now defined. They come with the basic properties the roadmap lists: convexity, closure under lower limits, pullback along maps and kernels, and the [comparison of the two definitions](https://taucetiproject.org/docs/TauCeti/Statistics/EValue/Basic.html#TauCeti.isRandEVar_iff_isEVar). Classes closed under convex combinations and lower limits ([`IsEVarClass`](https://taucetiproject.org/docs/TauCeti/Statistics/EValue/Class.html#TauCeti.IsEVarClass)) arrived with the largest-infinite-set lemma that the numeraire construction will use (TauCeti#74811). P-variables arrived too, with Vovk–Wang [calibration](https://taucetiproject.org/docs/TauCeti/Statistics/Testing/PValue.html#TauCeti.IsPVar.lintegral_comp_le_one), its [converse](https://taucetiproject.org/docs/TauCeti/Statistics/Testing/PValue.html#Antitone.forall_isPVar_lintegral_comp_le_one_iff) for the uniform law, the Markov bound that makes `1/X` a p-variable, and the calibrator `u^(−1/2)/2` as a worked example.
+
+One Layer 1 target has not landed: the statement that tests of level `α` are exactly the e-variables bounded by `1/α`. Utilities, numeraires, the reverse information projection and products have not been started.
