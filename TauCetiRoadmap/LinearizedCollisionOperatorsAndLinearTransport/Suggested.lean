@@ -157,23 +157,6 @@ theorem boltzmannForm_gap_hardPotentials (hd : 2 ≤ d) {β : ℝ} (hβ : 0 < β
           (fun _ => maxwellian 1 1 β u) fun _ => h := by
   sorry
 
-/-- **Comparison of the linearized Boltzmann and Landau forms** (README §1.3). -/
-theorem boltzmannForm_le_landauForm (hd : 2 ≤ d) {β : ℝ} (hβ : 0 < β)
-    {u e : EuclideanSpace ℝ (Fin d)} (he : ‖e‖ = 1) {α : ℝ → ℝ} (hα : Measurable α)
-    (hα₀ : ∀ s, 0 ≤ α s) {Φ b : ℝ → ℝ≥0∞} (hΦ : Measurable Φ) (hb : Measurable b)
-    (hΦα : ∀ s, 0 < s → Φ s ≤ ENNReal.ofReal (α s)) {h : EuclideanSpace ℝ (Fin d) → ℝ}
-    {G : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
-    (hG : TauCeti.HasWeakFDerivOn volume ⊤ h fun v => innerSL ℝ (G v)) :
-    boltzmannForm (ι := Unit) (fun _ => 1) (fun _ _ s t => Φ s * b t)
-        (fun _ => maxwellian 1 1 β u) (fun _ => h) ≤
-      ENNReal.ofReal (1 / (8 * (d - 1))) *
-          (∫⁻ σ : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1,
-            ENNReal.ofReal (arccos ⟪e, (σ : EuclideanSpace ℝ (Fin d))⟫ ^ 2) *
-              b ⟪e, (σ : EuclideanSpace ℝ (Fin d))⟫ ∂volume.toSphere) *
-        landauForm (ι := Unit) (fun _ => 1) (fun _ _ => α) (fun _ => maxwellian 1 1 β u)
-          fun _ => G := by
-  sorry
-
 /-- **The spectral gap of the linearized Landau operator for hard potentials** (README §1.3;
 Baranger–Mouhot, Theorem 1.2). -/
 theorem landauForm_gap_hardPotentials (hd : 2 ≤ d) {β : ℝ} (hβ : 0 < β) (R : ℝ) {c₀ : ℝ}

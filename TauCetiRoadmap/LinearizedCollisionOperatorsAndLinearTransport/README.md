@@ -16,9 +16,6 @@ together, for `d ≥ 2`. Its main theorems are the following.
 - Kernels that are bounded below for large relative velocities, called hard potentials, have a
   spectral gap as well. For the Landau operator of the Coulomb interaction there is no gap, and a
   weighted inequality takes its place.
-- If the radial factor of a Boltzmann kernel is at most the weight of a Landau operator, the
-  quadratic form of the first operator is at most a constant times that of the second. The constant
-  depends on the dimension and the angular factor, and its dependence on the dimension is sharp.
 - For kernels with a spectral gap and finite energy on polynomials, the response of a gas in `ℝ³` to
   a temperature gradient and to a shear, with a rotation of the velocities about an axis, has eight
   coefficients: three heat conductivities and five viscosities. For Maxwell molecules they are
@@ -143,7 +140,9 @@ SpecialFunctionsHigherSpheres §§2.2, 3.1, 3.3 and 4.3; Mathlib
 ### 1.2 Maxwell molecules: the spectral gap
 
 One species of unit mass and density, any `β > 0` and `u`; `h ∈ L²(M)` orthogonal to `1`,
-`v_1, …, v_d` and `|v|²` (`IsOrthogonalPerturbation`).
+`v_1, …, v_d` and `|v|²` (`IsOrthogonalPerturbation`). Both gaps are corollaries of the
+diagonalization in §1.1. For `d = 3` and `b` with cutoff the first is `π ∫ sin³θ b(cos θ) dθ`, the
+value that Baranger–Mouhot, p. 20, quote from Bobylev.
 
 - **Boltzmann** (`boltzmannForm_gap_maxwellMolecules`). For every measurable `b ≥ 0`, with or
   without cutoff, `½ ∫ (1 − ⟨e, σ⟩²)b(⟨e, σ⟩) dσ · ‖h‖² ≤ 𝓔(h, h)`, with `e` any unit vector. Route,
@@ -187,25 +186,22 @@ One species, as in §1.2.
   passing through an intermediate direction, where `κ` enters, and then compares with the form for
   `B = 1` by passing through an intermediate collision of large relative velocity; the gap of the
   latter is §1.2.
-- **Comparison of the two forms** (`boltzmannForm_le_landauForm`). Let `Φ ≥ 0` and `b ≥ 0` be
-  measurable and `Φ ≤ α`. For every weakly differentiable `h`, with `e` any unit vector and
-  `θ = arccos ⟨e, σ⟩`, `𝓔_{Φb}(h, h) ≤ (1/(8(d − 1))) ∫ θ² b(cos θ) dσ · 𝓔_α(h, h)`, where `𝓔_{Φb}`
-  is the Boltzmann form with the kernel `Φ(r)b(cos θ)` and `𝓔_α` the Landau form with the weight
-  `α`. Route: fix the centre of mass `c` and `r = |v − w|`, on which `M(v)M(w)` depends only. Then
-  `H(σ) = h(v) + h(w)`, with `v, w = c ± rσ/2`, is a function on the sphere, and
-  `|∇H|² = (r²/4)|Π(∇h(v) − ∇h(w))|²`, with `Π` the projection orthogonal to `σ`. For smooth `H`
-  integrate along the great circle from `k` to `σ` and average over the unit tangent directions, for
-  which the mean of `⟨∇H, τ⟩²` is `|∇H|²/(d − 1)`:
-  `∫∫ b(⟨k, σ⟩)(H(σ) − H(k))² dσ dk ≤ (∫ θ²b dσ/(d − 1)) ∫ |∇H|² dk`. The factor `1/8` is `¼` of the
-  Boltzmann form, over `½` of the Landau form, times the `¼` in `|∇H|²`. For a weakly differentiable
-  `h`, `H` is weakly differentiable on the sphere for almost every `(c, r)`, by Fubini's theorem in
-  the coordinates `(c, r, σ)`; if `∇H` is square integrable, the averages of `H ∘ R` over rotations
-  `R` near the identity are smooth, their gradients have no larger norm than `∇H`, and Fatou's lemma
-  gives the inequality for `H`.
 - **Landau** (`landauForm_gap_hardPotentials`). Let `α(r) ≥ c₀ > 0` for `r ≥ R`. Then there is
   `c > 0`, depending on `d, β, R` and `c₀` only, with `c‖h‖² ≤ 𝓔(h, h)` for weakly differentiable
-  `h` orthogonal to the invariants (Baranger–Mouhot, Theorem 1.2, p. 7). Route, different from the
-  one there: the comparison with `b = 1` and `Φ = c₀1_{r ≥ R}`, and the Boltzmann case.
+  `h` orthogonal to the invariants (Baranger–Mouhot, Theorem 1.2, p. 7). The proof there takes the
+  limit of grazing collisions in an inequality for Boltzmann forms. A route without this limit uses
+  the Boltzmann case with `b = 1` and `Φ = c₀1_{r ≥ R}`, whose form is at most a multiple of
+  `𝓔(h, h)`, by the Poincaré inequality on the sphere. Fix the centre of mass `q` and `r = |v − w|`,
+  on which `M(v)M(w)` depends only. Then `H(σ) = h(v) + h(w)`, with `v, w = q ± rσ/2`, is a function
+  on the sphere, and `|∇H|² = (r²/4)|Π(∇h(v) − ∇h(w))|²`, with `Π` the projection orthogonal to `σ`.
+  So `∫∫ (H(σ) − H(k))² dσ dk ≤ C_d ∫ |∇H|² dk` gives the bound of the form by `(C_d/8)𝓔(h, h)`. A
+  value of `C_d` is enough that does not depend on `H`: for smooth `H` integrate along the great
+  circle from `k` to `σ` and average over the unit tangent directions, for which the mean of
+  `⟨∇H, τ⟩²` is `|∇H|²/(d − 1)`; this gives `C_d = ∫ θ² dσ/(d − 1)`, with `θ` the angle between `σ`
+  and a fixed unit vector. For a weakly differentiable `h`, `H` is weakly differentiable on the
+  sphere for almost every `(q, r)`, by Fubini's theorem in the coordinates `(q, r, σ)`; if `∇H` is
+  square integrable, the averages of `H ∘ R` over rotations `R` near the identity are smooth, their
+  gradients have no larger norm than `∇H`, and Fatou's lemma gives the inequality for `H`.
 - These are lower bounds for forms with values in `[0, ∞]`. They do not say that any `h ≠ 0`
   orthogonal to the invariants has finite energy; for that see §1.5.
 
@@ -219,12 +215,9 @@ and 6.4; Tau Ceti `TauCeti.HasWeakFDerivOn`.
 - `Φ` may vanish near `r = 0`, but a bound from below only near `r = 0` does not suffice: for the
   Landau form in `d ≥ 3` this is §1.4, and for the Boltzmann form see Baranger–Mouhot, p. 5.
 - The infimum condition excludes angular kernels supported near `θ = 0`.
-- The inequality between the two forms for `d = 3`, `R = 0` and `c₀ = 1`:
-  `∫ θ² dσ = 2π(π² − 4) ≈ 36.88`. On `𝓗_{2,0}` the forms are `4π/3 ≈ 4.19` and `8` times `‖h‖²`, by
-  §1.2, and `4.19 ≤ (36.88/16) · 8 ≈ 18.4`.
-- The constant `1/(8(d − 1))` cannot be lowered. For `Φ = α = 1` the two sides on `𝓗_{0,2}` are, by
-  §1.1, `(d/(2(d − 1))) ∫ b sin²θ dσ` and `(d/(2(d − 1))) ∫ bθ² dσ` times `‖h‖²`, and their ratio
-  tends to `1` when `b` concentrates at `θ = 0`.
+- The bound in the route for the Landau case, for `d = 3`, `R = 0` and `c₀ = 1`:
+  `C_3 = ∫ θ² dσ/2 = π(π² − 4) ≈ 18.44`. On `𝓗_{2,0}` the forms are `4π/3 ≈ 4.19` and `8` times
+  `‖h‖²`, by §1.2, and `4.19 ≤ (18.44/8) · 8 ≈ 18.4`.
 
 ### 1.4 Soft potentials and Coulomb interactions
 
@@ -257,17 +250,17 @@ such `h`, with values in `[0, ∞]`, and no operator domain occurs in them.
   Theorem 1.3, p. 10, for `β = 2`, `u = 0` and `h` in the domain of the linearized operator; other
   `β` and `u` follow as before, and the form core below extends it to all `h`. It holds for the
   Coulomb interaction, `d = 3`, `γ = −3`, with the weight `⟨v⟩^{−1/2}` in the last term.
-- **A form core** (`exists_landauForm_sub_lt`). Let `α(r) = r^γ`, `γ ∈ [−d, 1]`. Every weakly
-  differentiable `h ∈ L²(M)` with `𝓔(h, h) < ∞` is a limit of smooth compactly supported functions
-  in the norm of CollisionInvariantsAndHTheorem §4.1. Route: let `ā(v) = ∫ a(v − w)M(w) dw`. By the
-  completeness argument there, `∇h` is locally square integrable. Insert `χ(v)²χ(w)²`, `χ = χ_R` a
-  smooth cutoff at `|v| = R`, into the integral of `𝓔` and expand the square. Integrate the mixed
-  term by parts in `v` and `w`. The derivatives of `a` that occur are bounded by `|z|^{γ+2}`,
-  `|z|^{γ+1}` and `(d + γ)|z|^γ`, with a multiple of the delta function in place of the last for
-  `γ = −d`; so the mixed term is at most `C‖h‖²`, uniformly in `R`, and
-  `∫ M⟨∇h, ā∇h⟩ ≤ 𝓔(h, h) + C‖h‖²`. Conversely `𝓔(h, h) ≤ 2 ∫ M⟨∇h, ā∇h⟩`. The gradient of `χ_R` is
-  radial and the radial eigenvalue of `ā` is at most `C⟨v⟩^γ`, so `χ_R h → h` with an error
-  `O(R^{γ−2})‖h‖²` from `∇χ_R`; then mollify.
+- **A form core** (`exists_landauForm_sub_lt`), the step that extends the previous target from the
+  domain of the operator to all `h`. Let `α(r) = r^γ`, `γ ∈ [−d, 1]`. Every weakly differentiable
+  `h ∈ L²(M)` with `𝓔(h, h) < ∞` is a limit of smooth compactly supported functions in the norm of
+  CollisionInvariantsAndHTheorem §4.1. Route: let `ā(v) = ∫ a(v − w)M(w) dw`. By the completeness
+  argument there, `∇h` is locally square integrable. Insert `χ(v)²χ(w)²`, `χ = χ_R` a smooth cutoff
+  at `|v| = R`, into the integral of `𝓔` and expand the square. Integrate the mixed term by parts in
+  `v` and `w`. The derivatives of `a` that occur are bounded by `|z|^{γ+2}`, `|z|^{γ+1}` and
+  `(d + γ)|z|^γ`, with a multiple of the delta function in place of the last for `γ = −d`; so the
+  mixed term is at most `C‖h‖²`, uniformly in `R`, and `∫ M⟨∇h, ā∇h⟩ ≤ 𝓔(h, h) + C‖h‖²`. Conversely
+  `𝓔(h, h) ≤ 2 ∫ M⟨∇h, ā∇h⟩`. The gradient of `χ_R` is radial and the radial eigenvalue of `ā` is at
+  most `C⟨v⟩^γ`, so `χ_R h → h` with an error `O(R^{γ−2})‖h‖²` from `∇χ_R`; then mollify.
 - **No spectral gap** (`landauForm_no_gap`). That the linearized Landau operator with `α(r) = r^γ`
   has a spectral gap if and only if `γ ≥ −2` is stated in Mouhot–Strain, p. 8. For the Landau form
   with `α(r) = r^γ`, `−d ≤ γ < −2`, there is no `c > 0` with `c‖h‖² ≤ 𝓔(h, h)` for all smooth `h` of
@@ -476,9 +469,8 @@ the same symmetry, for a gas of molecules with a magnetic moment.
 ## Scope and ownership
 
 Owned here: the diagonalization of the linearized operators for Maxwell molecules, their coercivity
-for all kernels, the comparison of the Boltzmann and Landau forms, the density of the finite-energy
-spaces, the self-adjoint operators and their harmonic components; the transport coefficients of the
-linearized operators with a rotation term.
+for all kernels, the density of the finite-energy spaces, the self-adjoint operators and their
+harmonic components; the transport coefficients of the linearized operators with a rotation term.
 
 Boundaries with other roadmaps:
 
