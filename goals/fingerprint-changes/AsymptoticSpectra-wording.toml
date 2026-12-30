@@ -1,0 +1,23 @@
+[[section]]
+key = "AsymptoticSpectra.1.1"
+from_fp = "cb61da4ba37c"
+to_fp = "43f239834421"
+fp_rule = 1
+kind = "editorial"
+note = "The checks give the reasons why the two examples are Strassen preorders instead of reporting a sampled verification; the statements are unchanged."
+
+[[section]]
+key = "AsymptoticSpectra.1.3"
+from_fp = "681b42369898"
+to_fp = "59bc0dd5d99d"
+fp_rule = 1
+kind = "editorial"
+note = "The checks give the reasons why the two examples are Strassen preorders instead of reporting a sampled verification; the statements are unchanged."
+
+[[section]]
+key = "AsymptoticSpectra.surveyRemark3.32p.42adaptedtoasemiringwithzero"
+from_fp = "7e11e8dda867"
+to_fp = "862e9cdeec2b"
+fp_rule = 1
+kind = "editorial"
+note = "The checks give the reasons why the two examples are Strassen preorders instead of reporting a sampled verification; the statements are unchanged."
