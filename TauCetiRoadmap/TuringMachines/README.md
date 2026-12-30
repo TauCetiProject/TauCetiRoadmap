@@ -82,9 +82,10 @@ independence.
   all-blank tape (`0` / `default : Γ`). A halting transition `(_, _, none)` counts as **1 step**
   (the final halting step), executes its write onto the final tape (counted by `Σ(n, m)`), and
   counts only distinct tape cells *read* at steps `0, …, t - 1` prior to halting for
-  `BB_space(n, m)` (the `bbchallenge` project's read-cell convention; compare the cell-visiting
-  space function of Ben-Amram–Petersen 2002, §2, pp. 2–3, which is the published reference and
-  differs by at most `1` when the post-halt landing cell is counted). For compact prose
+  `BB_space(n, m)` (the `bbchallenge` project's read-cell convention; compare the
+  tape-squares-scanned space function `space(n)` of Ben-Amram–Petersen 2002, §2, pp. 2–3, which
+  satisfies `space(n) ≤ time(n)` and differs by at most `1` under any post-halt landing-cell
+  convention). For compact prose
   examples, states `0, 1, …` are written `A, B, …`, halt `none` as `Z`, symbols as `0, 1, …`,
   directions as `L, R`, and transitions grouped by symbol and separated across states by `_` (e.g.,
   `1RZ---` for a 1-state binary machine with `0, 0 ↦ (1, R, none)`).
