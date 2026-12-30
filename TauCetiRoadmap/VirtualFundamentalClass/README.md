@@ -655,8 +655,13 @@ Define an action of a vector bundle `E` on a cone `C`, the quotient stack `[C/E]
 vertex and `𝔸¹`-action. Develop equivariant morphisms, homotopies, quotient 2-morphisms, and
 the equivalence criterion for a map of presentations `[C/E] → [D/F]`:
 the square of `E → C` over `F → D` is cartesian and the action map
-`F × C → D` is surjective (Behrend–Fantechi, `E`-cones, p. 9, quotient,
-p. 12, and Prop. 1.7, p. 13).
+`F × C → D` is an epimorphism of fppf sheaves, for example flat, surjective and locally of finite
+presentation (Behrend–Fantechi, `E`-cones, p. 9, quotient, p. 12, and Prop. 1.7, p. 13, where the
+map is called surjective). Surjectivity on points is not enough: over a field `k`, with
+`E = F = 0`, the closed immersion of cones `Spec k[t] → Spec k[t, u]/(u², tu)` is a homeomorphism
+and its square is cartesian, but it is not an isomorphism. Equivalently, the criterion can use the
+square of `E × C → C × C` over `F × D → D × D`, whose restriction to the vertex in the first factor
+`C` is the square above; for cones the two conditions agree when the action map is an epimorphism.
 
 **API.**
 
