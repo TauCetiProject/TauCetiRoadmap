@@ -496,10 +496,13 @@ A second countable locally compact group G is K-amenable when the unit 1 ∈ KK^
 
 Prove that every second countable locally compact a-T-menable group is K-amenable (Higson–Kasparov, Theorems 1.2 and 9.4, pp. 26 and 73). Route: §9.3 gives 1 = b ⊗_A(H) d with A(H) proper over Z (§5.3). Represent d by a cycle on a G-Hilbert space E_d on which A(H) acts nondegenerately, cutting down by the essential subspace and discarding a degenerate summand; b is represented on the module A(H) itself, so the product is represented on A(H) ⊗_A(H) E_d ≅ E_d, whose G-representation carries the nondegenerate covariant representation of C₀(Z) through the centre of A(H) and is therefore weakly contained in the regular representation (§4.2); the Clifford reduction of OperatorKTheory §5.1 takes two copies of it.
 
-*Needs:* §§4.2, 5.3, 9.3 and 10.1; OperatorKTheory §5.1.
+With §10.1, λ_B is then a KK-equivalence for every separable G-C*-algebra B, so it induces isomorphisms K_i(B ⋊ G) ≅ K_i(B ⋊_r G) for i = 0, 1 (OperatorKTheory §§5.4 and 6.3; Higson–Kasparov, p. 26). This consequence is statable at the pins, as `bijective_unitizationK_map_fromFull`. For an action α of G on B (`TauCeti.CStarAction`), a left Haar measure μ and a faithful representation ρ of B on a Hilbert space, B ⋊ G is `TauCeti.CStarAction.FullCrossedProduct α μ`; B ⋊_r G is the regular crossed product `TauCeti.CStarAction.regularAlgebra α ρ μ`, the norm closure of the regular representation induced from ρ; and λ_B is `TauCeti.CStarAction.RegularCrossedProduct.fromFull α μ ρ`. K₀ and K₁ of OperatorKTheory §§1.3 and 2.2 are `TauCeti.UnitizationKZero` and `TauCeti.UnitizationKOne`, the latter built from invertibles over the unitization, which the polar deformation of OperatorKTheory §2.1 compares with unitaries.
+
+*Needs:* §§4.2, 5.3, 9.3 and 10.1; OperatorKTheory §§1.3, 2.1, 2.2, 5.1, 5.4 and 6.3.
 
 **Checks.**
 - Free groups of countable rank at least two are K-amenable and not amenable (§1.2), so their full and reduced group C*-algebras have the same K-theory although they are not isomorphic.
+- Faithfulness of ρ cannot be dropped: for ρ = 0 the regular crossed product is 0, while for G = ℤ acting trivially on B = ℂ the full crossed product is C*(ℤ) ≅ C(𝕋), with K₀ = ℤ.
 
 ### Examples
 
@@ -507,7 +510,7 @@ Prove that every second countable locally compact a-T-menable group is K-amenabl
 
 ### Dependencies
 
-Layer 4, Layer 5 and Layer 9; OperatorKTheory §§5.1, 7.1, 7.2, 7.3 and 7.8; OperatorAlgebraDynamics D2.
+Layer 4, Layer 5 and Layer 9; OperatorKTheory §§1.3, 2.1, 2.2, 5.1, 5.4, 6.3, 7.1, 7.2, 7.3 and 7.8; OperatorAlgebraDynamics D2.
 
 ## Layer 11: the Baum–Connes assembly map
 
@@ -591,7 +594,7 @@ This roadmap owns: a-T-menability of second countable locally compact groups, de
 
 It consumes and does not rebuild:
 
-- OperatorKTheory: K-theory of C*-algebras, Bott periodicity, the six-term sequence, graded Kasparov theory, the Kasparov product, equivariant Kasparov theory, descent to full and to reduced crossed products, the Green–Julg theorem, the exterior tensor product of equivariant classes, and asymptotic morphisms of separable C*-algebras with their composition (OperatorKTheory §§2.3, 3.1, 3.2, 4.3, 5.1, 5.2, 5.4, 6.1, 6.2, 7.1, 7.2, 7.3, 7.8 and 9.1–9.3). Layer 6 adds the group action to OperatorKTheory's asymptotic morphisms; the equivariant E-theory groups E_G built from them are not treated.
+- OperatorKTheory: K-theory of C*-algebras, Bott periodicity, the six-term sequence, graded Kasparov theory, the Kasparov product, equivariant Kasparov theory, descent to full and to reduced crossed products, the Green–Julg theorem, the exterior tensor product of equivariant classes, and asymptotic morphisms of separable C*-algebras with their composition (OperatorKTheory §§1.3, 2.1–2.3, 3.1, 3.2, 4.3, 5.1, 5.2, 5.4, 6.1–6.3, 7.1, 7.2, 7.3, 7.8 and 9.1–9.3). Layer 6 adds the group action to OperatorKTheory's asymptotic morphisms; the equivariant E-theory groups E_G built from them are not treated.
 - HilbertModules: Hilbert modules and adjointable and compact operators, imprimitivity bimodules, countable generation and Kasparov stabilization, C₀(X)-algebras and continuous fields, regular operators and their functional calculus.
 - OperatorAlgebraDynamics: full and reduced crossed products and regular representations (D1, D2), induced algebras and Green's imprimitivity theorem (D3), and the translation crossed products of D4.LCAWeyl.
 - CStarAlgebras: approximate units, inductive limits, nuclearity and the Choi–Effros lifting theorem.
@@ -615,12 +618,14 @@ The following results of the Higson–Kasparov article are not treated here: the
 - `TauCeti.HasHaagerupProperty` (`TauCeti/GroupTheory/HaagerupProperty/Basic.lean`): positive-definite functions vanishing along the cofinite filter approximating 1 on finite sets; `TauCeti.hasHaagerupProperty_freeGroup` (`TauCeti/GroupTheory/HaagerupProperty/FreeGroup.lean`, countable rank); `TauCeti.not_hasHaagerupProperty_of_relativePropertyT_top` (`TauCeti/GroupTheory/HaagerupProperty/PropertyT.lean`).
 - `TauCeti.Amenable` (`TauCeti/GroupTheory/Amenable/Basic.lean`) and `TauCeti.amenable_iff_exists_sum_tsum_abs_sub_lt` (`TauCeti/GroupTheory/Amenable/DiscreteFoelner.lean`), Reiter's condition for discrete groups.
 - `TauCeti.CStarAction` (`TauCeti/Analysis/CStarAlgebra/Action/Basic.lean`): point-norm continuous actions on C*-algebras.
+- `TauCeti.CStarAction.FullCrossedProduct` (`TauCeti/Analysis/CStarAlgebra/Action/CrossedProduct/Full.lean`): the full crossed product for a left Haar measure. `TauCeti.CStarAction.regularAlgebra` and `TauCeti.CStarAction.RegularCrossedProduct.fromFull` (`TauCeti/Analysis/CStarAlgebra/Action/CrossedProduct/Regular.lean`): the regular crossed product induced from a representation ρ of the coefficient algebra, which is the reduced crossed product when ρ is faithful, and the quotient map onto it from the full crossed product; independence of ρ is not asserted there.
+- `TauCeti.UnitizationKZero` and `TauCeti.UnitizationKZero.map` (`TauCeti/LinearAlgebra/Matrix/ProjectionMonoid/Unitization/Basic.lean`), `TauCeti.UnitizationKOne` and `TauCeti.UnitizationKOne.map` (`TauCeti/Analysis/Matrix/GeneralLinearGroup/Unitization/Basic.lean`): K₀ and K₁ of nonunital C*-algebras through the unitization, and the maps induced by *-homomorphisms.
 - `TauCeti.hasHaagerupProperty_of_amenable` (`TauCeti/GroupTheory/HaagerupProperty/Amenable.lean`): amenable discrete groups have the Haagerup property.
 - `TauCeti.MulAction.IsCutoff` and `TauCeti.MulAction.isCutoff_div_finsum` (`TauCeti/Topology/Algebra/GroupAction/Cutoff.lean`): cutoff functions for actions of discrete groups, ∑ᶠ g, c (g • x) = 1 with finitely many translates of each compact set meeting the support, with no continuity condition, and their construction.
 
 ### From TauCetiRoadmap.OperatorKTheory
 
-§2.3 (continuity of K-theory), §3.1 (Bott periodicity and the Bott projection), §3.2 (the six-term sequence), §4.3 (Kasparov's Stinespring theorem for Hilbert modules), §5.1 (gradings, graded tensor products, Clifford algebras and the parity reduction), §5.2 (Kasparov cycles and KK), §5.4 (degrees and periodicity), §6.1 (quasicentral approximate units and the technical theorem), §6.2 (the Kasparov product), §7.1 (equivariant Kasparov theory and its product), §7.2 (descent and the Green–Julg theorem), §7.3 (reduced descent with its identity, product, homotopy and full-to-reduced comparison laws), §7.8 (the exterior tensor product σ_B : KK_G(A, D) → KK_G(A ⊗ B, D ⊗ B) and its compatibility with products), §§9.1–9.3 (asymptotic morphisms, uniform representatives and composition). Assumed as stated there, with its conventions.
+§1.3 (K₀ of a nonunital algebra), §2.1 (K₁ of a unital algebra and the polar deformation), §2.2 (nonunital K₁), §2.3 (continuity of K-theory), §3.1 (Bott periodicity and the Bott projection), §3.2 (the six-term sequence), §4.3 (Kasparov's Stinespring theorem for Hilbert modules), §5.1 (gradings, graded tensor products, Clifford algebras and the parity reduction), §5.2 (Kasparov cycles and KK), §5.4 (degrees and periodicity), §6.1 (quasicentral approximate units and the technical theorem), §6.2 (the Kasparov product), §6.3 (KK-equivalences induce isomorphisms), §7.1 (equivariant Kasparov theory and its product), §7.2 (descent and the Green–Julg theorem), §7.3 (reduced descent with its identity, product, homotopy and full-to-reduced comparison laws), §7.8 (the exterior tensor product σ_B : KK_G(A, D) → KK_G(A ⊗ B, D ⊗ B) and its compatibility with products), §§9.1–9.3 (asymptotic morphisms, uniform representatives and composition). Assumed as stated there, with its conventions.
 
 ### From TauCetiRoadmap.HilbertModules
 
