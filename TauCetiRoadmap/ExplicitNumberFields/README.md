@@ -59,7 +59,7 @@ describes how the layers depend on one another.
 Layer 0 fixes the invariants and predicates every later statement mentions: the Minkowski
 constant, the local Euler factors, the quadratic Hecke character and relative class number of a
 CM-field, the Euler product of an abelian field as continued functions, the conjectural and gap
-predicates, and the least primitive roots. Layer 1 is
+predicates, the least primitive roots, and Serre's bound for relative discriminants. Layer 1 is
 the one convexity bound for `ζ_K`, an instance of the general bound, and the digamma and trigamma
 series with explicit remainders, which bound the gamma terms of `Λ'_K/Λ_K` in Layers 4 and 7.
 Layer 2 proves the explicit lattice-point count and the explicit ideal counts; it needs Layers 0 and
@@ -247,6 +247,9 @@ Imported, as their owners state them:
   `43.1 ≤ x ≤ 10⁶` and `|Σ_{p ≤ x} 1/p − log log x − B| ≤ 3 log x/(8π√x)` for `24.4 ≤ x ≤ 10⁶`,
   with `E` the limit of `Σ_{p ≤ x} (log p)/p − log x` and `B` the Meissel–Mertens constant
   (ExplicitPrimeCounting §1.3).
+- *SchoenfeldMertensRange*: `|Σ_{p ≤ x} 1/p − log log x − B| < (3 log x + 4)/(8π√x)` for
+  `13.5 ≤ x ≤ 2657` (ExplicitPrimeCounting §1.8).
+- `EulerGammaEnclosure`: `|γ − 0.5772156649| < 10⁻⁹` (ExplicitPrimeCounting §1.6).
 - `LeeNosalRange`: `|ψ(x) − x| ≤ √x log x (log x − log log x)/(8π)` for `101 ≤ x ≤ 338` and the
   same bound for `|θ(x) − x|` for `2657 ≤ x ≤ 3382` (ExplicitPrimeCounting §1.3).
 - `ZetaZeroReciprocalSum`: `Σ_{0 < γ ≤ 10⁷} 1/γ ≤ 16.2106480369` over the zeros of `ζ` with
@@ -258,6 +261,8 @@ Imported, as their owners state them:
 - `LuZamanZhaoRecord`: for every `q ≤ 10¹⁰` and every quadratic Dirichlet character `χ` modulo
   `q`, primitive or not, `L(σ, χ) ≠ 0` for every real `σ ≥ 1 − 1/(5 log q)` (ExplicitZetaBounds
   §0.4b, the computation of `luzamanzhao2026`).
+- `ZetaLogDerivRecord`: `(ζ′/ζ)(2) = −0.569961`, `(ζ′/ζ)(3/2) = −1.505235`, `(ζ′/ζ)(−1) = 1.985054`
+  and `(ζ′/ζ)′(−1) = −0.937985`, each up to `O*(10⁻⁶)` (ExplicitZetaBounds §0.4b).
 - *PiltzRangeVerified* `k`: `Σ_{m ≤ x} τ_k(m) ≤ 2x (log x)^{k−1}` for real
   `6 ≤ x < exp((k − 1)(γ + 1/6)/log 2)` (ExplicitMultiplicativeFunctions §7.5).
 - *BordellesPiltzRangeVerified*: `Σ_{m ≤ x} τ₃(m) ≤ (x/2)(log x + 1)²` for real `13 ≤ x ≤ 670`,
@@ -722,6 +727,40 @@ value, and is not redefined here.
 `ZMod.isCyclic_units_of_prime_pow`, `Nat.infinite_setOfPred_prime_and_eq_mod`; Tau Ceti
 `TauCeti.conreyGenerator`.
 
+### 0.7 Serre's bound for relative discriminants
+
+Let `E/K` be a finite Galois extension of number fields, `n = [K:ℚ]`, `𝔡_{E/K}` the relative
+discriminant ideal of `E/K`, `N` the absolute norm, and `P(E/K)` the set of rational primes lying
+below a prime of `K` that ramifies in `E`. Prove Serre's bound (`serre1981` §1.3, Proposition 5,
+(6)):
+
+`log N(𝔡_{E/K}) ≤ n([E:K] − 1) Σ_{p ∈ P(E/K)} log p + [E:ℚ]·log [E:K]`.
+
+- (*in terms of root discriminants*) By `log d_E = [E:K]·log d_K + log N(𝔡_{E/K})` (`serre1981`
+  (3)), (6) reads `log ρ_E ≤ log ρ_K + (1 − 1/[E:K]) Σ_{p ∈ P(E/K)} log p + log [E:K]`.
+
+Route: at a prime `P` of `E` above a prime `𝔭` of `K` above `p ∈ P(E/K)`, with ramification index
+`e = e(P/𝔭)`, the different `𝔇_{E/K}` satisfies `v_P(𝔇_{E/K}) ≤ e − 1 + v_P(e)`, and `e` divides
+`[E:K]`. Taking the norm to `K` and then to `ℚ`, the primes above `p` contribute at most
+`(n([E:K] − 1) + [E:ℚ]·v_p([E:K]))·log p` to `log N(𝔡_{E/K})`; summing over `P(E/K)` and using
+`Σ_p v_p([E:K])·log p ≤ log [E:K]` gives the bound. The root-discriminant form is the bound divided
+by `[E:ℚ]`.
+
+**Checks.**
+
+- `E = ℚ(i)`, `K = ℚ`: `[E:K] = 2`, `P(E/K) = {2}`, `d_E = 4`, and `log 4 ≤ log 2 + 2 log 2`; the
+  root-discriminant form reads `log 2 ≤ (1/2)log 2 + log 2`.
+- `E = ℚ(√5)`, `K = ℚ`: `P(E/K) = {5}`, `d_E = 5`, and `log 5 ≤ log 5 + 2 log 2`: for a tamely
+  ramified quadratic field the first term is attained.
+- `E = ℚ(ζ₈)`, `K = ℚ`: `[E:K] = 4`, `d_E = 2⁸`, and `8 log 2 ≤ 3 log 2 + 4 log 4 = 11 log 2`.
+- Without the Galois hypothesis the last term is `[E:ℚ]·|P(E/K)|·log [E:K]` (`serre1981`
+  Proposition 4); for `K = ℚ` and `E = ℚ(p^{1/p^m})`, so that `[E:K] = p^m`,
+  `d_E = p^{[E:K]−1}·[E:K]^{[E:K]}` and that bound is an equality (`serre1981` §1.4, Exemple).
+
+*Needs:* Mathlib `NumberField.discr`, `differentIdeal`, `Ideal.absNorm`, `Ideal.ramificationIdx`;
+Completed/NumberFieldArithmetic §4.2 (`relDiscr` and its multiplicativity in towers) and §6.4 (the
+bound `v_P(𝔇_{E/K}) ≤ e − 1 + v_P(e)`).
+
 ### Examples
 
 - `ℚ(i)`: `μ_K = 2/π`, `b_K = 4/π`, `Π_K(2) = 2`, `η_K = χ₋₄`, `h⁻ = 1`, *DedekindConjecture* with
@@ -737,7 +776,8 @@ Mathlib number-field, CM-field, cyclotomic Galois, Dirichlet L-function and `ZMo
 uniqueness of meromorphic continuation and `conreyGenerator`; LFunctions Layers 3, 4 and 5;
 AnalyticNumberTheoryPartI §§0.34a, 1.6, 2.7, 2.15a, 2.17a, 2.22, 2.39b, 2.42; ClassFieldTheory
 Layer 13; CyclotomicClassGroupsAndStickelberger §3.4; ExplicitPrimeCounting §1.7;
-ExplicitZetaBounds §7.7 (a Check of 0.5); ClassFieldTheory §11.2.
+ExplicitZetaBounds §7.7 (a Check of 0.5); Completed/NumberFieldArithmetic §§4.2 and 6.4 (0.7);
+ClassFieldTheory §11.2.
 
 ## Layer 1: the size of `ζ_K` and the digamma remainders
 
@@ -1301,9 +1341,11 @@ shifts `0` with multiplicity `r₁ + r₂ − 1` and `1` with multiplicity `r₂
 The prime-reciprocal input is Garcia–Lee's extension of Schoenfeld's bound to `x ≥ 1.048`, the
 range that conductors `N ≥ 3` need (`(log 3)^{1/2} > 1.048`). With `M = mertensConstant ℚ` and
 `m(x) = (3 log x + 4)/(8π√x) + 5/x²`, prove Garcia–Lee's Mertens lemma (`garcialee2022artin` lines
-121–131, Lemma 3): under `RiemannHypothesis` and *GarciaLeeMertensSmallRange*, for every real
-`x ≥ 1.048`, `|Σ_{p ≤ x} 1/p − log log x − M| < m(x)`. Route: for `x ≥ 13.5`,
-`gap:explicit-mertens-second` with `(3 log x + 4)/(8π√x) < m(x)`; below, the predicate.
+121–131, Lemma 3): under `RiemannHypothesis`, *ButheVerified*, *Schoenfeld1976Range*,
+*SchoenfeldMertensRange* and *GarciaLeeMertensSmallRange*, for every real
+`x ≥ 1.048`, `|Σ_{p ≤ x} 1/p − log log x − M| < m(x)`. Route: for `x ≥ 13.5`, Schoenfeld's bound
+(ExplicitPrimeCounting §4.10, under the first four) with `(3 log x + 4)/(8π√x) < m(x)`; below,
+*GarciaLeeMertensSmallRange*.
 
 **Checks.**
 
@@ -1325,8 +1367,9 @@ range that conductors `N ≥ 3` need (`(log 3)^{1/2} > 1.048`). With `M = merten
 Prove the explicit Duke short-sum theorem (`garcialee2022artin` lines 24–29, Theorem 1): for a
 record `d` of degree `m ≥ 1` and conductor `N ≥ 3` with Dirichlet agreement, an Euler product
 with inverse roots in the closed unit disc, real gamma shifts in `{0, 1}`, no complex shifts,
-entire completion, functional equation, *GRH* for `d`, `RiemannHypothesis` and
-*GarciaLeeMertensSmallRange*,
+entire completion, functional equation, *GRH* for `d`, `RiemannHypothesis` and the finite
+verifications of Garcia–Lee's Mertens lemma (*ButheVerified*, *Schoenfeld1976Range*,
+*SchoenfeldMertensRange*, *GarciaLeeMertensSmallRange*),
 `| log L(1) − Σ_{p ≤ (log N)^{1/2}} a(p)/p | ≤ 13.53 m`,
 where `a(p)` is the sum of the inverse roots at `p`, `L(1)` is the value of the continued function,
 and `log L(1)` is the value at `1` of the continuous logarithm of `σ ↦ L(σ)` on `[1, ∞)` that
@@ -1356,8 +1399,9 @@ integrals, and Garcia–Lee's Mertens lemma at `x²` and at `y` (lines 690–718
 *Needs:* LFunctions Layer 0 (`ofSeries`), Layer 3; Mathlib `Complex.Gammaℝ_mul_Gammaℝ_add_one`,
 `RiemannHypothesis`; Tau Ceti `TauCeti.LFunctions.mertensConstant`; Tau Ceti
 `TauCeti.EulerProductData` (through AnalyticNumberTheoryPartI §2.18's unit-disc coefficient
-construction); ZerosOfLFunctions 5.5, 5.6, Layer 9; `gap:explicit-mertens-second`;
-ExplicitZetaBounds §§2.1, 2.5; 0.5.
+construction); ZerosOfLFunctions 5.5, 5.6, Layer 9; ExplicitPrimeCounting §4.10 (with
+*ButheVerified*, *Schoenfeld1976Range*, *SchoenfeldMertensRange*); ExplicitZetaBounds §§2.1, 2.5;
+0.5.
 
 **3.6 The conditional two-sided bounds.**
 Prove the explicit von Mangoldt–log sum under the Riemann hypothesis (`gglm2026` Theorem 2.1):
@@ -1419,7 +1463,8 @@ generalized Riemann hypothesis, applied to `𝒬_K` (degree `n − 1`, conductor
 *DedekindConjecture* `K`, with an Euler product whose inverse roots are roots of unity).
 
 Prove Garcia–Lee's two-sided bound (`garcialee2022artin` lines 62–71, Corollary 2): for `n ≥ 2`,
-under `DedekindERH K`, *DedekindConjecture* `K` and *GarciaLeeMertensSmallRange*,
+under `DedekindERH K`, *DedekindConjecture* `K`, *ButheVerified*, *Schoenfeld1976Range*,
+*SchoenfeldMertensRange* and *GarciaLeeMertensSmallRange*,
 `e^{−17.81(n−1)}/log log d_K ≤ κ_K ≤ (e^{17.81} log log d_K)^{n−1}`,
 and the sharper pairs `(17.81, 17.81)`, `(17.54, 18.87)`, `(22.52, 24.1)`, `(26.93, 28.2)`,
 `(32.24, 33.36)` for `n = 2, …, 6`, in the form `1/(e^{a} log log d_K) ≤ κ_K ≤ e^{b}(log log d_K)^{n−1}`.
@@ -1466,7 +1511,8 @@ bound uses `a(p) ≥ −1` (with only `|a(p)| ≤ n − 1` it would come out as
   keeps it as a hypothesis in every degree.
 
 *Needs:* 3.5 (the quotient record, the short-sum theorem, Garcia–Lee's Mertens lemma,
-*GarciaLeeMertensSmallRange*); 0.5; AnalyticNumberTheoryPartI §2.42; ZerosOfLFunctions 5.5,
+*GarciaLeeMertensSmallRange*, and *SchoenfeldMertensRange* of ExplicitPrimeCounting §4.10); 0.5;
+AnalyticNumberTheoryPartI §2.42; ZerosOfLFunctions 5.5,
 5.6, Layer 9; ExplicitZetaBounds §§2.1, 2.5, 6.1a; ExplicitPrimeCounting
 §2.2 (with *ButheVerified*, *Schoenfeld1976Range*); ExplicitMultiplicativeFunctions §8.1 (with
 the finite verifications of ExplicitPrimeCounting §4.7); *GGLMPsiSmallRange*;
@@ -1482,7 +1528,7 @@ the finite verifications of ExplicitPrimeCounting §4.7); *GGLMPsiSmallRange*;
 
 Layer 0; AnalyticNumberTheoryPartI §§2.15, 2.15a, 2.18, 2.42; LFunctions Layers 0, 3;
 ZerosOfLFunctions Layers 5, 9; Tau Ceti `mertensConstant`, `EulerProductData`; ExplicitPrimeCounting
-(§§2.2, 4.7 and `gap:explicit-mertens-second`); ExplicitMultiplicativeFunctions §8.1;
+(§§2.2, 4.7, 4.10); ExplicitMultiplicativeFunctions §8.1;
 ExplicitZetaBounds §§2.1, 2.5, 6.1a; `friedman1989` by locator.
 
 ## Layer 4: zeros of `ζ_K`
@@ -2530,17 +2576,19 @@ of Grosswald's theorem on `g(p)` either predicate serves; the clause on `ĝ(p)` 
 *GrosswaldPrimeFiniteRange*, which neither of them contains.
 
 Prove `leastPrimePrimitiveRoot_le_grh` (lines 56–61, Theorem 2): for a prime `p ≥ 10⁹` with
-`GRHMod p`, `ĝ(p) ≤ ((8/5)(2^{ω(p−1)} − 1) log p)²`; and the sieved bound (lines 163–168,
-Theorem 3): under `GRHMod p`, with `e`, `s`, `δ > 0` as in 6.3 and a real `x ≥ 1`, if
+`GRHMod p`, under `ZetaLogDerivRecord` and `EulerGammaEnclosure` (the records of Bach's lemma),
+`ĝ(p) ≤ ((8/5)(2^{ω(p−1)} − 1) log p)²`; and the sieved bound (lines 163–168, Theorem 3): under
+`GRHMod p` and the two records, with `e`, `s`, `δ > 0` as in 6.3 and a real `x ≥ 1`, if
 `ĝ(p) > x` then `ĝ(p) ≤ (2 c(p, x)(2 + (s−1)/δ) 2^{ω(p−1)−s} log p)²`; `x ≥ 1` is the range of
 Bach's lemma (lines 70–76). Route: 6.1 applied to the prime powers `m < x` with the weight
 `Λ(m)(1 − m/x)`; if no prime below `x` is a primitive root, the sieved identity vanishes on
-`m < x`; Bach's lemma under `GRHMod p` bounds each twisted sum by `c(p, x) √x log p` and the
-principal sum from below by `x/2 − √x/20 − 3`.
+`m < x`; Bach's lemma (ExplicitPrimeCounting §6.8) under `GRHMod p` and the two records bounds
+each twisted sum by `c(p, x) √x log p` and the principal sum from below by `x/2 − √x/20 − 3`.
 
 Prove Grosswald's conjecture under GRH (lines 40–41, Theorem 1): under `GRHMod p`,
-*GrosswaldFiniteRange*, *GrosswaldPrimeFiniteRange*, *GrosswaldSieveVerification* and
-*PrimorialTableVerified* `26` (for Robin's bound, ExplicitMultiplicativeFunctions §9.1),
+`ZetaLogDerivRecord`, `EulerGammaEnclosure`, *GrosswaldFiniteRange*, *GrosswaldPrimeFiniteRange*,
+*GrosswaldSieveVerification* and *PrimorialTableVerified* `26` (for Robin's bound,
+ExplicitMultiplicativeFunctions §9.1),
 `ĝ(p) < √p − 2` for every prime `p > 2791` and `g(p) < √p − 2` for every prime `p > 409`. Route:
 Theorem 2 with Robin's bound gives the result for `p ≥ 10⁴⁹`, then `ω(p−1) ≤ 31` and `p ≤ 10⁴⁷`,
 iterated to `ω ≤ 28` and `p < 10⁴³` (lines 151–158); below `2.5·10¹⁵`, *GrosswaldFiniteRange*
@@ -2582,9 +2630,10 @@ follows from the clause on `ĝ` above `2791` (`g(p) ≤ ĝ(p)`) and from *Grossw
   hypothesis only through Theorems 2 and 3. A predicate asserting `ĝ(p) < √p − 2` on the whole
   range would contain the conclusion there.
 
-*Needs:* 6.1; 0.5 (`GRHMod`), 0.6; `gap:bach-grh-smoothed-sum`; ExplicitMultiplicativeFunctions
-§9.1 (with *PrimorialTableVerified*); *GrosswaldFiniteRange*, *GrosswaldPrimeFiniteRange*,
-*GrosswaldSieveVerification*; Mathlib `ArithmeticFunction.vonMangoldt`.
+*Needs:* 6.1; 0.5 (`GRHMod`), 0.6; ExplicitPrimeCounting §6.8 (Bach's lemma, with
+`EulerGammaEnclosure` of its §1.6); ExplicitZetaBounds §0.4b (`ZetaLogDerivRecord`);
+ExplicitMultiplicativeFunctions §9.1 (with *PrimorialTableVerified*); *GrosswaldFiniteRange*,
+*GrosswaldPrimeFiniteRange*, *GrosswaldSieveVerification*; Mathlib `ArithmeticFunction.vonMangoldt`.
 
 ### 6.5 The least primitive root modulo `p²`
 
@@ -2695,7 +2744,7 @@ exceeds the subtracted ones by a factor above `900`, and from `10²⁷⁴` on Ro
 ### Dependencies
 
 Layer 0.5–0.6; ExplicitCharacterSumsAndSieves §§3.5, 4.1, 6.1; ExplicitPrimeCounting
-(`gap:bach-grh-smoothed-sum`);
+§§1.6, 6.8; ExplicitZetaBounds §0.4b;
 ExplicitMultiplicativeFunctions §§9.1, 9.4; `chen2022` by locator; Mathlib `ZMod`, arithmetic
 functions.
 
@@ -2972,7 +3021,8 @@ through Tau Ceti; AnalyticNumberTheoryPartI §§2.39, 2.42; ExplicitPrimeCountin
   CyclotomicClassGroupsAndStickelberger's), the predicates *DedekindConjecture*, *CMPositivity*,
   `GRHMod`, *QuadraticRealZeroGap*, *ImaginaryQuadraticRealZeroGap*, *UniformQuadraticZeroGap*
   and `HasNormalTower`, and the least primitive root and least prime primitive root modulo an
-  integer.
+  integer, and Serre's bound for the relative discriminant of a Galois extension with its
+  root-discriminant form.
 - The named propositions of *Computational hypotheses*, which the theorems carry as hypotheses;
   none of them is proved here.
 - Layer 1: Rademacher's convexity bound for `ζ_K`, as the Dedekind instance of the general bound;
@@ -3370,6 +3420,10 @@ coefficients. Used in the certificates of *Computational hypotheses* that 4.5, 4
 primitive or not, `L(σ, χ) ≠ 0` for every real `σ ≥ 1 − 1/(5 log q)`; `luzamanzhao2026`
 Theorem 1.1), a named computation that every statement using it carries. Used in 4.9.
 
+§0.4b: `ZetaLogDerivRecord` (the values of `ζ′/ζ` at `2`, `3/2` and `−1` and of its derivative at
+`−1`, each to within `10⁻⁶`), the record under which ExplicitPrimeCounting §6.8 states Bach's
+lemma. Used in 6.4.
+
 §7.9: *HasLandauSiegelGap* `c Q` (for every primitive real nonprincipal Dirichlet character `χ` of
 conductor `q` with `3 ≤ q ≤ Q` and every real zero `β ∈ (0, 1)` of `L(s, χ)`,
 `(1 − β) log q ≥ c`), the proposition of ExplicitPrimeCounting §1.7's *RealZeroGap*, with two of
@@ -3497,20 +3551,26 @@ inputs of its §2.2 (`LeeNosalRange`, `ZetaZeroCountLowRange`); it is the estima
 ExplicitMultiplicativeFunctions §8.1 turns into Mertens' product, and 3.6 carries its finite
 verifications with that product.
 
-What ExplicitPrimeCounting must provide (gap:explicit-mertens-second): Schoenfeld's second Mertens
-theorem under the Riemann hypothesis from `x = 13.5`: under `RiemannHypothesis`, for every real
-`x ≥ 13.5`, `|Σ_{p ≤ x} 1/p − log log x − M| < (3 log x + 4)/(8π√x)`, with `M` the Meissel–Mertens
-constant `mertensConstant ℚ` (`schoenfeld-1976` lines 127–136, Corollary 2, (6.21)), beside
-Lee–Nosal's sharper bound of that section, which starts at `x = 24.4`. Used in 3.5 (both sides)
-and 3.6 (the upper side). Required location: §4.7.
+§4.10: Schoenfeld's second Mertens theorem under the Riemann hypothesis from `x = 13.5`: under
+`RiemannHypothesis`, *ButheVerified*, *Schoenfeld1976Range* and its §1.8's *SchoenfeldMertensRange*,
+for every real `x ≥ 13.5`, `|Σ_{p ≤ x} 1/p − log log x − M| < (3 log x + 4)/(8π√x)`, with `M` the
+Meissel–Mertens constant `mertensConstant ℚ` (`schoenfeld-1976` Corollary 2, (6.21)), beside
+Lee–Nosal's sharper bound of its §4.7, which starts at `x = 24.4`. Used in 3.5 (both sides) and
+3.6 (the upper side), which carry the three finite verifications.
 
-What ExplicitPrimeCounting must provide (gap:bach-grh-smoothed-sum): Bach's lemma: for a
-non-principal Dirichlet character `χ` modulo a prime `p` with `DirichletGRH χ` and real `x ≥ 1`,
+§6.8: Bach's lemma: under `ZetaLogDerivRecord` (ExplicitZetaBounds §0.4b), for a non-principal
+Dirichlet character `χ` modulo a prime `p` with `DirichletGRH χ` and real `x ≥ 1`,
 `|Σ_{n < x} Λ(n) χ(n) (1 − n/x)| ≤ c(p, x) √x log p` with
 `c(p, x) = (2/3)(1 + 2/√x + 3/x^{3/2})(1 + 5/(3 log p)) + (log x + 2)/(√x log p)`, and the
-principal case `|Σ_{n < x} Λ(n)(1 − n/x) − x/2| ≤ √x/20 + 3` under `RiemannHypothesis`
-(`mcgowntrevinotrudgian2016` lines 70–76), beside that section's conditional results for primes
-in progressions. Required location: §6.5.
+principal case `|Σ_{n < x} Λ(n)(1 − n/x) − x/2| ≤ √x/20 + 3` under `RiemannHypothesis`,
+`ZetaLogDerivRecord` and its §1.6's `EulerGammaEnclosure` (`mcgowntrevinotrudgian2016` Lemma 1).
+Used in 6.4, whose theorems carry the two records.
+
+### From Completed/NumberFieldArithmetic
+
+§4.2 (the relative discriminant ideal `relDiscr` with its multiplicativity in towers) and §6.4
+(the bound `e − 1 + v_P(e)` for the exponent of the different at a prime of ramification index
+`e`). Used in 0.7.
 
 ## References
 
@@ -3643,7 +3703,9 @@ in progressions. Required location: §6.5.
   J. Math. 6 (1962) (`rosser-schoenfeld-1962`), Theorem 15: the totient bound consumed from
   ExplicitMultiplicativeFunctions §9.4.
 - L. Schoenfeld, Sharper bounds for the Chebyshev functions `θ(x)` and `ψ(x)`. II, Math. Comp. 30
-  (1976) (`schoenfeld-1976`), Corollary 2: the contract of `gap:explicit-mertens-second`.
+  (1976) (`schoenfeld-1976`), Corollary 2: the bound consumed from ExplicitPrimeCounting §4.10.
+- J.-P. Serre, Quelques applications du théorème de densité de Chebotarev, Publ. Math. IHÉS 54
+  (1981) 123–201, [Numdam](https://www.numdam.org/item/PMIHES_1981__54__123_0.pdf) (`serre1981`).
 - H. M. Stark, Some effective cases of the Brauer–Siegel theorem, Invent. Math. 23 (1974),
   DOI 10.1007/BF01405166 (`stark1974`, cited by locator), Lemmas 2–4 and 8: the residue bounds
   of 4.7 and the input of 5.7.

@@ -1,60 +1,52 @@
-<!--tauceti-status:v1 {"roadmap":"AlgebraicModuliForArithmeticGeometry","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760","ts":"2026-12-14T02:32:06Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"classifying-map uniqueness, twist cohomology and Serre theorems, coherent Grassmannians and flags, very-ample criteria, Hilbert polynomials, regularity, Chow, determinantal loci","state":"partial"},{"id":"Layer 2","remaining":"Hilbert functors, Hom and Isom schemes, automorphism group schemes, the Grassmannian embedding of Quot, dévissage via Chow","state":"partial"},{"id":"Layer 3","remaining":"canonical overlap comparison, §3.3 chosen-pullback descent, fpqc finite-locally-free descent, algebraic-space descent, relative Hom, Weil restriction, polarized descent","state":"partial"},{"id":"Layer 4","remaining":"stackified change of band, lifting gerbes and the H2 classification, root gerbes, finite-stage gerbes, affine normal quotients and gerbe images","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"the G-ring approximation theorems and common etale neighbourhoods of section 6.1","state":"partial"},{"id":"Layer 7","remaining":"everything on algebraic spaces: Artin's criteria, rank loci, Picard stacks and sheaves, analytification","state":"partial"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"}],"readme_sha":"1c8733ad6d09f41533ea1dd1ff671a2996bcd9fecf41df990c08aad4ad684c87","roadmap":"AlgebraicModuliForArithmeticGeometry","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760"}-->
+<!--tauceti-status:v1 {"roadmap":"AlgebraicModuliForArithmeticGeometry","to_sha":"aa5dd2c1ea44a2807f18a11e6cd3bf0d4290318c","ts":"2026-12-28T10:20:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Grassmannian tangent sheaf, Plücker relations, twist cohomology on P(E), coherent Serre generation, very-ampleness criteria, Hilbert polynomials, Chow, incidence and Frobenius loci","state":"partial"},{"id":"Layer 2","remaining":"Hilb = Quot, Hom and Isom schemes, automorphism group schemes, the Grassmannian embedding of Quot, dévissage via Chow","state":"partial"},{"id":"Layer 3","remaining":"§3.3 chosen-pullback comparison, algebraic-space descent, sheaf property and algebraicity of relative Hom and Weil restriction","state":"partial"},{"id":"Layer 4","remaining":"the lifting gerbe as a banded gerbe, the H2 classification, neutral self-equivalences, root and finite-stage gerbes, affine normal quotients","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"the G-ring approximation theorems and common etale neighbourhoods of section 6.1","state":"partial"},{"id":"Layer 7","remaining":"everything on algebraic spaces: Artin's criteria, perfect-complex rank loci, Picard stacks and sheaves, analytification","state":"partial"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","remaining":"the log de Rham complex and its tensor and Frobenius-splitting results, algebraic vanishing, numerical boundedness, the resolution comparisons","state":"partial"}],"readme_sha":"134357ee0c2bd4aab81d988cb6e7123a3cae999c6cda93639c7ac8b2ff064734","roadmap":"AlgebraicModuliForArithmeticGeometry","to_sha":"aa5dd2c1ea44a2807f18a11e6cd3bf0d4290318c"}-->
 # Status: AlgebraicModuliForArithmeticGeometry
 
-This file documents the status of the AlgebraicModuliForArithmeticGeometry roadmap up until `2255146` (2026-12-14T02:32:06Z). There may have been subsequent updates.
+This file documents the status of the AlgebraicModuliForArithmeticGeometry roadmap up until `aa5dd2c` (2026-12-28T10:20:19Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** No layer is complete. The most developed parts are the gerbe theory of Layer 4 and the projective bundle of Layer 1. Layer 3 now has its affine overlap–coalgebra comparison together with several finiteness-descent results. Rigidification (Layer 5), framed deformations (Layer 8) and resolution (Layer 9) have not begun.
+**At a glance.** No layer is complete. Layer 4's gerbe theory and Layer 1's parameter spaces are the most developed: Grassmannians and flag bundles are smooth, and the Plücker embedding and rank loci now exist. Layer 3 has started on relative Hom and Weil restriction. Layers 2, 6, 7 and 9 have first pieces, and Layers 5 and 8 have not begun.
 
 ### Named results
 
-- **Faithful flatness of Hopf inclusions** — over any field, an injective map of commutative Hopf algebras is faithfully flat, with no finite-type, reducedness or characteristic hypothesis. The full §4.22 target ([`faithfullyFlat_of_injective`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/CommHopfAlgCat/Injective.html#CommHopfAlgCat.Hom.faithfullyFlat_of_injective)).
-- **Band-preserving morphisms of gerbes are equivalences** — Olsson's Lemma 31.3, proved on an arbitrary site ([`BandedMorphism.equivalence`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Sites/Descent/Gerbe/Equivalence.html#CategoryTheory.Pseudofunctor.BandedMorphism.equivalence)).
-- **Coherent dévissage** — on a Noetherian scheme, a property of coherent modules that holds for zero, satisfies two-out-of-three in short exact sequences and is witnessed on each irreducible closed subset holds for all of them ([`induction_isFinitePresentation`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Modules/FinitePresentation/Devissage.html#AlgebraicGeometry.Scheme.Modules.induction_isFinitePresentation)).
-- **Overlap descent data are scalar-extension coalgebras** — for any R-algebra S, with no flatness hypothesis, modules with a cocycle-satisfying isomorphism `N ⊗_R S ≃ S ⊗_R N` form a category equivalent to the coalgebras for the comonad `S ⊗_R –`, with the coaction `n ↦ θ(n ⊗ 1)` ([`coalgebraEquivalence`](https://taucetiproject.org/docs/TauCeti/Algebra/Category/ModuleCat/TensorOverlap.html#TauCeti.ModuleOverlapDatum.coalgebraEquivalence)).
-- **The Hilbert–Serre theorem over Artinian coefficients** — a finitely generated graded module over a polynomial ring over an Artinian ring has Hilbert series `h(T)/(1−T)^e` with integral numerator ([`hilbertSerre`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/GradedModule/HilbertSerre.html#TauCeti.GradedModule.hilbertSerre)).
+- **The Plücker embedding**: for every quasi-coherent E on every scheme, `G(k, E) → P(⋀ᵏ E)` is a closed immersion pulling `O(1)` back to the determinant of the universal quotient ([`isClosedImmersion_pluckerEmbedding`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Grassmannian/Relative/Plucker/ProjectiveBundle.html#AlgebraicGeometry.Scheme.Modules.isClosedImmersion_pluckerEmbedding)).
+- **The functor of points of a rank locus**: a morphism factors through the locus where φ has rank at most r exactly when the pulled-back `(r+1)`-minors vanish, a scheme-theoretic and not a pointwise condition ([`existsUnique_comp_rankLocusι_iff`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/VectorBundle/MinorsIdeal.html#AlgebraicGeometry.Scheme.Modules.Hom.existsUnique_comp_rankLocusι_iff)).
+- **Smoothness of Grassmannians and flag bundles**: the Grassmannian of a vector bundle of constant rank n is smooth of relative dimension k(n−k) ([`smoothOfRelativeDimension_grassmannianToBase`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Grassmannian/Relative/Smooth.html#TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.smoothOfRelativeDimension_grassmannianToBase)), and flag bundles of vector bundles [are smooth too](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Schubert/RelativeFlag/Smooth.html#TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.smoothOfRelativeDimension_flagBundleToBase).
+- **The neutralization equivalence**: an object x of an A-gerbe over the terminal object makes `y ↦ Isom(x|U, y)` a band-preserving equivalence with the stack of A-torsors (Olsson, Remark 31.5; [`neutralizationTorsorEquivalence`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Sites/Descent/IsomTorsor/Neutralization.html#CategoryTheory.Pseudofunctor.AbelianBanding.neutralizationTorsorEquivalence)).
+- **Faithful flatness of Hopf inclusions**: over any field, an injective map of commutative Hopf algebras is faithfully flat ([`faithfullyFlat_of_injective`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/CommHopfAlgCat/Injective.html#CommHopfAlgCat.Hom.faithfullyFlat_of_injective)).
 
 ### Notable definitions and infrastructure
 
-- **Gerbes, bandings and change of band** — the [gerbe predicate](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Sites/Descent/IsGerbe.html#CategoryTheory.Pseudofunctor.IsGerbe) and [abelian bandings](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Sites/Descent/Banding.html#CategoryTheory.Pseudofunctor.AbelianBanding) come with Isom torsors, Hom sheaves and the intrinsic band. They support a [change-of-band prestack](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Sites/Descent/ChangeBand/Prestack.html#CategoryTheory.Pseudofunctor.AbelianBanding.changeBandPrestack), on which the `H²` classification would be built.
-- **The projective bundle with all integer twists** — [`projectiveBundle`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ProjectiveBundle/Basic.html#TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle) builds `P(E) = Proj Sym(E)` and comes with:
-  - base change, both the [cartesian square](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ProjectiveBundle/BaseChange.html#TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.isPullback) and the compatibility of the twists;
-  - a [classifying map](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ProjectiveBundle/Classifying.html#TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.classifyingMap) for invertible quotients;
-  - `O(m) ⊗ O(n) ≅ O(m + n)`.
-- **Relative very ampleness** — [`IsRelativelyVeryAmple`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/ProjectiveBundle/VeryAmple.html#TauCeti.AlgebraicGeometry.ProjectiveBundles.IsRelativelyVeryAmple) says that L is `i*O(1)` for an immersion i into some `P(E)`. It is stable under base change, and for proper maps the immersion can be taken closed.
+- **Gerbes, bandings and lifts of torsors**: the [gerbe predicate](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Sites/Descent/IsGerbe.html#CategoryTheory.Pseudofunctor.IsGerbe) and [abelian bandings](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Sites/Descent/Banding.html#CategoryTheory.Pseudofunctor.AbelianBanding) support Isom torsors, change of band with its coherences, contracted sums, and the [stack of lifts](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Sites/NonabelianCohomology/LiftingGerbe/Pseudofunctor.html#CategoryTheory.Sheaf.Torsor.isStack_liftingPseudofunctor) that carries §4.3's lifting gerbe.
+- **Relative Hom and Weil restriction**: for a representable `Z → B`, the presheaves `Mor_B(Z, X)` and `Res_{Z/B}(X)` come with their universal properties, [base change](https://taucetiproject.org/docs/TauCeti/CategoryTheory/MorphismProperty/Representable/WeilRestriction.html#CategoryTheory.Functor.relativelyRepresentable.isPullback_weilRestriction) and the [cartesian square](https://taucetiproject.org/docs/TauCeti/CategoryTheory/MorphismProperty/Representable/WeilRestriction.html#CategoryTheory.Functor.relativelyRepresentable.isPullback_weilRestrictionToRelativeHom) relating them. These are the objects whose algebraicity §3.4 asks for.
+- **Relative Grassmannians and projective bundles**: the [relative Grassmannian](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Grassmannian/Relative/Basic.html#AlgebraicGeometry.Scheme.Modules.grassmannian) of a quasi-coherent sheaf is proper and commutes with base change, and its rank-one case [is `P(E)`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Grassmannian/Relative/RankOne.html#AlgebraicGeometry.Scheme.Modules.grassmannianOneIso). Its [tangent space](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FunctorOfPoints/Infinitesimal/Tangent/Grassmannian.html#Module.Grassmannian.tangentSpaceLinearEquiv) at a point N is `Hom(N, Q)`, computed on the functor on algebras.
 
 ### Roadmap coverage
 
-**Layer 1** is partial.
-- Done: the projective bundle with its base change and classifying map, the coherence of its twists, the basics of relative very ampleness, and Hilbert–Serre.
-- Missing: uniqueness of the classifying map; the cohomology of twists and Serre's theorems (§1.2); coherent Grassmannians and flags (§1.3); the very-ampleness criteria; Hilbert polynomials and regularity; Chow parameters; determinantal loci.
-
-**Layer 3** is partial.
-- Done: the §3.2 overlap–coalgebra equivalence and descent of finite presentation along faithfully flat maps ([`of_finitePresentation_tensorProduct_of_faithfullyFlat`](https://taucetiproject.org/docs/TauCeti/RingTheory/Finiteness/Descent.html#Module.FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat)).
-- Partly done: finite local freeness descends along faithfully flat affine maps, but invertibility is the only case that descends along fpqc covers ([fpqc descent of invertible sheaves](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Descent/FiniteLocallyFreeSheaf/Fpqc.html#TauCeti.AlgebraicGeometry.Descent.exists_invertibleSheaf_nonempty_iso_of_mem_fpqcTopology)).
-- Missing: the canonical overlap comparison, the §3.3 chosen-pullback comparisons, algebraic-space descent, relative Hom, Weil restriction and polarized descent.
-
-**Layer 4** is partial.
-- Done: gerbes, neutralizations, relative gerbes, the intrinsic band, the equivalence theorem and the Hopf theorem.
-- Groundwork: the groupoid of lifts of a torsor, with its automorphisms identified with sections of the kernel.
-- Missing: the stackified change of band, lifting gerbes as gerbes, the `H²` classification, root gerbes, finite-stage gerbes and affine normal quotients.
-
-**Layers 2, 6 and 7** have only first pieces:
-- Layer 2 has dévissage.
-- Layer 6 has the Artin approximation predicate.
-- Layer 7 has a scheme-level Picard presheaf.
-
-**Layers 5, 8 and 9** are untouched.
+- **Layer 1** is partial.
+  - Done: `P(E)` and its twists, Hilbert–Serre, basic relative very ampleness, coherent Grassmannians and `Gr_1(E) ≅ P(E)`, smoothness of Grassmannians and flag bundles, the Plücker embedding, and the rank locus.
+  - Missing: the tangent sheaf `Hom(K, Q)` (only the algebra-level tangent space exists), the Plücker-relation description of the image, the cohomology of twists on `P(E)` (only vanishing statements are present), Serre generation for coherent sheaves (proved only for line bundles), the very-ampleness criteria, Hilbert polynomials of families, Chow parameters, and the incidence and Frobenius-stable loci.
+- **Layer 4** is partial.
+  - Done: gerbes, bands, change of band, contracted sums, BA, neutralization, and the stack of lifts.
+  - Missing: the lifting gerbe as a kernel-banded gerbe, the `H²` classification, self-equivalences of neutral gerbes, root gerbes as gerbes, and §§4.4–4.5.
+- **Layer 3** is partial.
+  - Done: §3.2's coalgebra comparison, affine fpqc descent, and descent of finite presentation, finite local freeness and polarizations. The presheaf half of §3.4 is also done.
+  - Missing: the §3.3 chosen-pullback comparison, descent for algebraic spaces, and §3.4's sheaf property, finite-source étale sections and algebraicity.
+- **Layers 2, 6, 7 and 9** each have first pieces:
+  - Layer 2: dévissage and a degree-d Hilbert functor.
+  - Layer 6: the Artin approximation predicate.
+  - Layer 7: a scheme Picard presheaf.
+  - Layer 9: relative SNC divisors and Cartier separation.
+- **Layers 5 and 8** are untouched.
 
 ## The frontier
 
-- **The canonical overlap and the chosen-pullback comparison** (§§3.2–3.3): build the canonical overlap on `S ⊗_R M` and match it with Mathlib's comparison functor, then identify overlap data with Mathlib's singleton descent data. Faithfully flat module descent already exists in another formulation ([`moduleFamily_isEquivalence_toDescentData_of_faithfullyFlat`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/FunctorOfPoints/Module/FaithfullyFlatDescent.html#TauCeti.CommAlgCat.moduleFamily_isEquivalence_toDescentData_of_faithfullyFlat)), but the roadmap's `affineModuleDescentEquivalence` with the explicit equalizer inverse waits on these comparisons.
-- **Uniqueness of the classifying map** (§1.1): prove that a map over S is the classifying map of q exactly when it pulls the tautological quotient back to q.
-- **Change of band and lifting gerbes** (§4.3): stackify the change-of-band prestack, then prove that it is a B-gerbe with the expected universal property. Promote the groupoid of lifts to an A-gerbe.
-- **Affine normal quotients** (§4.22): `affineNormalQuotient` and `affineGerbeImage` are unblocked, because Hopf inclusions are now known to be faithfully flat.
-- **Very-ampleness criteria** (§1.4): the evaluation criterion and `amplePowersAndFixedTwists`. The second needs `relativeSerre` from §1.2, which has not started.
+- **The lifting gerbe** (§4.3): the lifts form a stack, exist locally and have the kernel as automorphisms. What remains is to show that this stack is a gerbe banded by the kernel. Root gerbes and the `H²` classification wait on it.
+- **The Grassmannian tangent sheaf** (§1.3): the tangent space of the functor on algebras is `Hom(N, Q)`. What remains is to globalize this to `T = Hom(K, Q)` on `Gr_d(E)` with base change.
+- **Incidence and Frobenius-stable loci** (§1.7): both are defined in the README through `rankLocus`, which has now landed. Note that `rankLocus` is stated for a quasi-coherent source and a finite locally free target.
+- **Weil restriction as an algebraic space** (§3.4): the fppf sheaf property, finite-source étale sections and the algebraicity of `Mor_B(Z, X)` and `Res_{Z/B}(X)`. These need algebraic spaces from SchemeAndStackFoundations.
+- **The chosen-pullback comparison** (§3.3): match tensor-overlap data with Mathlib's descent data on chosen affine pullbacks.

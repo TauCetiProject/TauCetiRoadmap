@@ -1,0 +1,7 @@
+[[section]]
+key = "KTheoryLowDegrees.10.2"
+from_fp = "61dbcb8367a4"
+to_fp = "1902ae1b1f1e"
+fp_rule = 1
+kind = "strengthened"
+note = "The section asked for [b/a]=[c/d]⁻¹ for a matrix [[a,b],[c,d]] of GL₂(A,I), which is false unless every value of the symbol has order at most two. It now asks for [b/a]=[c/d]=[b/d]⁻¹: the second row gives the same symbol and the pair (d,b) gives the inverse. The transpose formula is unchanged and is derived from the corrected chain."

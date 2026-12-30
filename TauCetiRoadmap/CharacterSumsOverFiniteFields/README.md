@@ -211,7 +211,7 @@ endomorphism `σ` of `ℂ` with `σ(ζ_m) = ζ_m^t` for a primitive `m`-th root 
 read off at `γ`). The Galois conjugates of `χ`, its orbit under `Gal(ℚ(ζ_m)/ℚ)`, are exactly the
 characters `χ^t` with `gcd(t, m) = 1`, the generators of the subgroup `⟨χ⟩`: this is Tau Ceti's
 `MulChar.galoisOrbit` with `mem_galoisOrbit_iff_exists_pow` and `mem_galoisOrbit_iff_exists_algHom`,
-cited and not reproved. *Needs:* 0.3, Mathlib, Tau Ceti's `MulChar.GaloisOrbit`.
+cited and not reproved. *Needs:* 0.3, Mathlib, Tau Ceti's `MulChar.Galois.Orbit`.
 
 **Checks.**
 
@@ -308,7 +308,7 @@ factors of a character and the decomposition `ψ_15(x) = ψ_3(2 x₁) ψ_5(2 x�
 ### Dependencies
 
 Mathlib's finite fields, `MulChar`, `AddChar`, `quadraticChar`, `Algebra.trace`, `Algebra.norm`,
-`DirichletCharacter` and `ZMod.chineseRemainder`; Tau Ceti's `MulChar.GaloisOrbit` for 0.5 and
+`DirichletCharacter` and `ZMod.chineseRemainder`; Tau Ceti's `MulChar.Galois.Orbit` for 0.5 and
 `DirichletCharacter.conductor_mul_of_coprime` for 0.7. Nothing from another roadmap; 0.7 is
 independent of 0.1–0.6.
 
@@ -624,6 +624,33 @@ The supporting API comprises:
   sum is `(q − 1)q^{d−1}` for `d ≥ 1` and `L = (1 − T)/(1 − qT)`: over `𝔽_3`
   the expansion begins `1 + 2T + 6T²`. Polynomials with zero constant coefficient contribute zero.
 
+### 3.1a The number of monic irreducible polynomials (not a target)
+
+For `n ≥ 1` let `Π_q(n)` be the number of monic irreducible polynomials of degree `n` in `F[X]`.
+**Gauss's formula** `n·Π_q(n) = ∑_{d ∣ n} μ(n/d) q^d` (Rosen, *Number Theory in Function
+Fields*, Chapter 2) and the bounds `q^n − 2q^{⌊n/2⌋} ≤ n·Π_q(n) ≤ q^n` hold for every `n ≥ 1`;
+since `q^{⌊n/2⌋} ≤ q^{n/2}`, they give `(q^n − 2q^{n/2})/n ≤ Π_q(n) ≤ q^n/n` (for `F` of prime
+order: Bary-Soroker–Koukoulopoulos–Kozma, Proposition 8.1). Tau Ceti proves all three over every
+finite field, with `Π_q(n)` the cardinality of `Polynomial.monicIrreduciblesOfDegree F n`:
+`Polynomial.natCast_mul_ncard_monicIrreduciblesOfDegree` (Gauss's formula, in `ℤ`),
+`Polynomial.mul_ncard_monicIrreduciblesOfDegree_le` and
+`Polynomial.pow_sub_two_mul_pow_le_mul_ncard_monicIrreduciblesOfDegree` (*From Tau Ceti*). They
+are not targets of this roadmap, and nothing in it depends on them.
+
+All three follow from the degree identity `∑_{d ∣ n} d·Π_q(d) = q^n`
+(`Polynomial.sum_divisors_mul_ncard_monicIrreduciblesOfDegree`), which is the case `λ = 1` of the
+logarithmic derivative identity of 3.1 (3.1, Checks): Möbius inversion gives the formula, the term
+`d = n` gives the upper bound, and the terms with `d < n`, each with `d ≤ ⌊n/2⌋` and
+`d·Π_q(d) ≤ q^d`, total less than `2q^{⌊n/2⌋}`, which gives the lower bound.
+
+**Checks.**
+
+- (`q = 2`, `n = 4`) `4·Π_2(4) = μ(4)·2 + μ(2)·4 + μ(1)·16 = 12`, so `Π_2(4) = 3`. The three
+  polynomials are `X⁴ + X + 1`, `X⁴ + X³ + 1` and `X⁴ + X³ + X² + X + 1`, and the bounds read
+  `2 ≤ 3 ≤ 4`. Writing `μ(d) q^d` in place of `μ(n/d) q^d` gives `2 − 4 + 0 = −2`.
+- (`n = 1`) `Π_q(1) = q`: the `q` polynomials `X − a`, including `X`. Gauss's formula reads
+  `1·Π_q(1) = μ(1)·q`, and both bounds hold.
+
 ### 3.2 Lifted sums and the root-power identity
 
 For `E/F` of degree `n`, prove `S_n(λ) = ∑_{α ∈ E} λ(minpoly F α)^{n / deg(minpoly F α)}`: the monic
@@ -810,7 +837,8 @@ characters and every `m ∣ 12`).
 
 ### Dependencies
 
-3.1–3.2 are polynomial algebra over `F` and need Mathlib only; 3.3–3.5 need Layers 0 (0.6) and 1
+3.1 and 3.2 are polynomial algebra over `F`: 3.1 needs Mathlib only, and 3.2 needs 3.1 and Mathlib.
+3.1a records theorems of Tau Ceti and is not a target. 3.3–3.5 need Layers 0 (0.6) and 1
 (1.4), and 2.2; 3.4 consumes `ClassicalArithmeticCompletion` §7.29. 3.6 is background and not a
 target; nothing in this roadmap depends on it.
 
@@ -1044,7 +1072,7 @@ For `y² = x⁴ + x + 1` over `𝔽_p`, `p < 200`, `|N − p| ≤ 0.58 · 3√p`
 ### Dependencies
 
 4.1–4.4 need Mathlib only (Hasse derivatives, `AlgebraicClosure`, power series); 4.5–4.6 need
-3.1–3.2 and 0.3, 0.6; 4.7–4.9 need all of 4.1–4.6 and 3.2. Nothing from another roadmap.
+3.1, 3.2 and 0.3, 0.6; 4.7–4.9 need all of 4.1–4.6 and 3.2. Nothing from another roadmap.
 
 ## Layer 5: Kloosterman and Salié sums over a finite field
 
@@ -1200,7 +1228,7 @@ Over `𝔽_9`: `K(1; 1, b) ∈ {5, 2, 2, 2, −1, −1, −4, −4}` for the eig
 ### Dependencies
 
 5.1 needs 1.1 and `CongruenceSpectralGap` §4.2a; 5.2 needs 0.3; 5.3 needs 3.4, 1.4 and 2.1; 5.4
-needs 3.1–3.2 and 0.6; 5.5 needs 5.4, 4.3 (ii), 4.4 and `CongruenceSpectralGap` §4.2b for the
+needs 3.1, 3.2 and 0.6; 5.5 needs 5.4, 4.3 (ii), 4.4 and `CongruenceSpectralGap` §4.2b for the
 comparison at `χ = 1`; 5.6 needs 5.1.
 
 ## Layer 6: the Teichmüller character, Stickelberger's theorem and the Gross–Koblitz evaluation
@@ -2164,6 +2192,10 @@ smooth conic has zeta numerator `1` and two rational points at infinity.
   a character by its Conrey index, spelled out in prose for prime `q` (the character is determined
   by its value on the Conrey generator, the least primitive root modulo `q²`), and nothing depends
   on the name.
+- **The number `Π_q(n)` of monic irreducible polynomials** of degree `n` over `F`, Gauss's formula
+  for it and the bounds `q^n − 2q^{⌊n/2⌋} ≤ n·Π_q(n) ≤ q^n`: Tau Ceti's
+  `TauCeti.FieldTheory.Finite.Irreducible.Count` (*From Tau Ceti*), recorded in 3.1a and not
+  targets of this roadmap.
 
 ## Exact supplier contracts
 
@@ -2282,7 +2314,7 @@ unity, for a monoid with finitely many units and values in a domain), `ringHomCo
 (`χ.ringHomComp σ` lies in the orbit for an injective endomorphism `σ` of the value domain) and
 `mem_galoisOrbit_iff_exists_algHom` (over a field of characteristic zero the orbit is the set of
 conjugates `σ ∘ χ` under the `ℚ`-embeddings of the field generated by the values)
-(`TauCeti.NumberTheory.MulChar.GaloisOrbit`); consumed in 0.5 and 1.3.
+(`TauCeti.NumberTheory.MulChar.Galois.Orbit`); consumed in 0.5 and 1.3.
 
 Gauss sums: `TauCeti.norm_gaussSum` (`‖g(χ, ψ)‖ = √q` for `χ ≠ 1` and primitive `ψ`),
 `TauCeti.apply_pow_char_of_trace` (`ψ(x^p) = ψ(x)` for `ψ` factoring through the trace to `𝔽_p`)
@@ -2357,8 +2389,17 @@ quadratic Jacobi sum `TauCeti.sum_quadraticChar_mul_sub` (`∑_u η(u (c − u))
 Conrey labels: `TauCeti.conreyCharacter N : (ZMod N)ˣ ≃* DirichletCharacter ℂ N` with
 `conreyPairing`, `conreyGenerator` and `conreyCharacter_apply`
 (`TauCeti.NumberTheory.DirichletCharacter.Conrey`) and the orbit index
-`DirichletCharacter.galoisOrbitIndex` (`TauCeti.NumberTheory.DirichletCharacter.GaloisOrbitLabel`);
+`DirichletCharacter.galoisOrbitIndex` (`TauCeti.NumberTheory.DirichletCharacter.Galois.OrbitLabel`);
 7.7 and the worked examples name characters by them.
+
+Monic irreducible polynomials over `F` (`TauCeti.FieldTheory.Finite.Irreducible.Count`), with
+`Π_q(n)` the `ncard` of `Polynomial.monicIrreduciblesOfDegree F n`
+(`TauCeti.RingTheory.Polynomial.Monic.Irreducible`):
+`Polynomial.sum_divisors_mul_ncard_monicIrreduciblesOfDegree` (`∑_{d ∣ n} d·Π_q(d) = q^n` for
+`n ≠ 0`) and, for every `n`, `Polynomial.natCast_mul_ncard_monicIrreduciblesOfDegree`
+(`n·Π_q(n) = ∑_{d ∣ n} μ(n/d) q^d` in `ℤ`), `Polynomial.mul_ncard_monicIrreduciblesOfDegree_le`
+(`n·Π_q(n) ≤ q^n`) and `Polynomial.pow_sub_two_mul_pow_le_mul_ncard_monicIrreduciblesOfDegree`
+(`q^n − 2q^{⌊n/2⌋} ≤ n·Π_q(n)` in `ℤ`); recorded in 3.1a.
 
 ### From ClassicalArithmeticCompletion
 
@@ -2406,7 +2447,8 @@ Consumed in 2.5.
 **K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed., GTM 84.**
 - Ch. 8 §§1–3: multiplicative characters, Gauss sums, Jacobi sums (Layers 0–2). §7 and Ch. 10 §3:
   multiple Jacobi sums and diagonal equations (2.4).
-- Ch. 11 §4, Theorem 1: the Hasse–Davenport relation by the monic-polynomial `L`-series (3.1–3.3).
+- Ch. 11 §4, Theorem 1: the Hasse–Davenport relation by the monic-polynomial `L`-series (3.1, 3.2
+  and 3.3).
 - Ch. 14 §§1–4: the Stickelberger relation; §§3–4 contain the congruence
   `g(ω^{−a}) ≡ −π^{s(a)}/∏ a_i!` and the digit-sum valuation, the statements 6.2 consumes; §3 has the Jacobi-sum
   valuation (6.3).
@@ -2422,6 +2464,16 @@ Quadrate*, J. reine angew. Math. 132 (1907), 238–245.**
 - §2, formulas 2), 3) and 5), pp. 240–241: the scaling `φ(e) = (x/p) φ(e x²)`, the two-squares
   identity `p = (φ(r)/2)² + (φ(n)/2)²` and the sign `a ≡ (p − 3)/2 (mod 8)` of `a = φ(−1)/2`
   (2.5).
+
+**M. Rosen, *Number Theory in Function Fields*, Graduate Texts in Mathematics 210, Springer, 2002.**
+- Chapter 2: the number of monic irreducible polynomials of degree `n` over `𝔽_q` and Gauss's
+  formula (3.1a).
+
+**L. Bary-Soroker, D. Koukoulopoulos and G. Kozma, *Irreducibility of random polynomials: general
+measures*, Invent. Math. 233 (2023), 1041–1120, doi:10.1007/s00222-023-01193-6; cited in the
+numbering of arXiv:2007.14567v3 (2 June 2023).**
+- Proposition 8.1, p. 39: the two-sided bound of 3.1a over a prime field, with a reference to
+  Rosen, Proposition 2.1.
 
 **W. M. Schmidt, *Zur Methode von Stepanov*, Acta Arith. 24 (1973), 347–367.**
 - Satz, p. 347: for an absolutely irreducible `F(X, Y)` over `𝔽_Q` of degree `m > 0` in `X` and

@@ -1,0 +1,7 @@
+[[section]]
+key = "ModularCurves.0.5"
+from_fp = "5537e4fa87b5"
+to_fp = "640c66959c15"
+fp_rule = 1
+kind = "strengthened"
+note = "Main asked for a representable agreement locus of any two finitely presented maps, false for a flat source (see Check). Now: a closed locus for finite locally free (or affine, projective-sections) sources and maps agreeing after a separated map; enlargement needs quasi-compact S_i, LFT targets."

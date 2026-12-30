@@ -846,7 +846,7 @@ layout (Layer 4).
   first and the subspaces and their joint independence to the second.
 - The mean of a centred quadratic form in coordinates is already in the library:
   `TauCeti.integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix_map`
-  (`TauCeti/Probability/Moments/Covariance.lean`) gives, for a square-integrable random vector
+  (`TauCeti/Probability/Moments/Covariance/Basic.lean`) gives, for a square-integrable random vector
   `X` in `EuclideanSpace ℝ ι` and a matrix `B`, the mean of `⟪B (X − E X), X − E X⟫` as the
   trace of `B` times the covariance matrix. 2.2 above is the statement in a finite-dimensional
   inner product space, with the mean term `⟪μ, A μ⟫`. The moment generating function of a

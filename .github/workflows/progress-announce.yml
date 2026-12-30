@@ -27,10 +27,10 @@ permissions:
 jobs:
   announce:
     # Same full SHA as the gate in progress-merge-report.yml and sync-main.yml; bump them together.
-    uses: TauCetiProject/TauCetiProgress/.github/workflows/announce.yml@07b1a6ba97fc8d6b21094c6f9e21d654b6b5cd9c
+    uses: TauCetiProject/TauCetiProgress/.github/workflows/announce.yml@e6bb4e958a0f9c5130c500219bca63635310ba4c
     with:
       runs_on: '"ubuntu-latest"'
-      progress_ref: 07b1a6ba97fc8d6b21094c6f9e21d654b6b5cd9c
+      progress_ref: e6bb4e958a0f9c5130c500219bca63635310ba4c
       channel: Tau Ceti progress reports
       summaries: true
       # Only for a roadmap whose metadata.toml names no arXiv class, which check_roadmap_topics.py

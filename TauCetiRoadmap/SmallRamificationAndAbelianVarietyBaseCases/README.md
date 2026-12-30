@@ -2117,7 +2117,7 @@ and proof, pp. 15–18, and the proofs of Theorem 4.3, pp. 19–21; version of r
 244–245, and proof of Theorem 5.4, pp. 247–248. The terminal case at five also retains the
 crystalline or weight-two Steinberg member selected in Dieulefait–Pacetti, §2, Paso 6, p. 14.
 
-*Needs:* §§2.1 and 5.0a for level-one residual representations and condition (A1); §5.7 for the
+*Needs:* §§2.1 and 5.0a for the level-one residual hypotheses of the minimal-lift theorem; §5.7 for the
 residual weight and ordinarity alternatives; AlgebraicModularFormsAndSerreWeights §§4.1–4.5 for the
 Serre weight; AlgebraicModularFormsAndSerreWeights §6.2 for the classical attachments that carry
 modularity between members; ArithmeticGaloisRepresentations §§1.1, 1.2, 1.5, 1.6, 1.7, 1.9 and 1.10

@@ -972,9 +972,12 @@ These belong to separate roadmaps.
 
 - Perfect-set theorems, the `G₀` dichotomy, Silver's theorem, Borel reducibility, smoothness and
   `E₀`: the BorelEquivalenceRelations roadmap.
-- Burgess's dichotomy for analytic equivalence relations, the coanalytic form of Silver's
-  theorem, the general Glimm–Effros dichotomy of Harrington, Kechris and Louveau, and the
-  Gandy–Harrington effective topology: a separate roadmap.
+- Burgess's dichotomy for analytic equivalence relations:
+  [InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md) §1.5.
+- The coanalytic form of Silver's theorem and the Gandy–Harrington effective topology:
+  [HigherRecursionTheory](../HigherRecursionTheory/README.md) §§8.1–8.4.
+- The general Glimm–Effros dichotomy of Harrington, Kechris and Louveau:
+  [GlimmEffros](../GlimmEffros/README.md).
 - Counting countable models, Morley's theorem, stratification of model classes by Scott height
   and Vaught's conjecture: the CountableModelCounting roadmap, which consumes the interface listed
   under [scope and ownership](#scope-and-ownership).

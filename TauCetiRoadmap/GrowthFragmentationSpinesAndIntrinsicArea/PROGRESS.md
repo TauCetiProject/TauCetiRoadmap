@@ -1,0 +1,12 @@
+# Progress log: GrowthFragmentationSpinesAndIntrinsicArea
+
+An append-only record of what landed on the GrowthFragmentationSpinesAndIntrinsicArea roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"c43f982687c49c446b1f384f5c75f959c26c6e86","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#17992"],"roadmap":"GrowthFragmentationSpinesAndIntrinsicArea","to_sha":"02914fb202af6e52004f565026b67287c163bdb3"}-->
+## GrowthFragmentationSpinesAndIntrinsicArea: 2026-12-21 to 2026-12-21 (`c43f982` to `02914fb`)
+
+The roadmap's first result is the measure-theoretic step of Layer 3 (§3.3): its boundary is the space of rays, and finite measures on that space correspond exactly to flows on the Ulam–Harris tree. A [flow](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Constructions/RayMeasure.html#TauCeti.IsRayFlow) assigns masses in $[0,\infty]$ to words. The mass at the root is finite, every word containing the letter zero gets mass zero, and the mass at each word is the sum of the masses of its children. The [characterisation](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Constructions/RayMeasure.html#TauCeti.isRayFlow_iff_existsUnique) says a family of masses is a flow if and only if exactly one finite measure on rays gives each cylinder that mass. The [extension](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Constructions/RayMeasure.html#TauCeti.rayMeasure) is zero on invalid inputs and is [measurable in the whole array of masses](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Constructions/RayMeasure.html#TauCeti.measurable_rayMeasure) for the Giry σ-algebra, as the roadmap's `extend_flow` asks (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/17992).
+
+The supporting work covers ray addresses and cylinders: the cylinders form a π-system that generates the product σ-algebra on $\mathbb N^{\mathbb N}$, and Mathlib's `PiNat.cylinder` is matched to them. A few lemmas about gluing prefixes in the Ionescu-Tulcea maps split a sum over prefixes into an iterated sum. Nothing about growth-fragmentations themselves has landed yet. The intrinsic area measure of §3.4 will apply this extension to the subtree limits $A_u$, but those limits are not yet constructed.

@@ -29,12 +29,12 @@ of F0.2 and the finite-projective trace `LinearMap.projectiveTrace` of R3.8 are 
 pinned Tau Ceti and are not stated here. The theorem on formal functions and Grothendieck's
 existence theorem for proper schemes are SchemeAndStackFoundations' (§4.9, §4.10).
 
+Formal higher direct images, formal Serre vanishing, the proper-support existence theorem and
+formal GAGA (F0.4–F0.8) are stated in `README.md` and not here. Formal schemes and the coherent
+modules on them are Tau Ceti's `TauCeti.FormalScheme` and `TauCeti.FormalScheme.Coh`.
+
 Headline theorems that are not statable at the pins, with the carrier each lacks:
 
-* formal higher direct images, formal Serre vanishing, the proper-support existence theorem and
-  formal GAGA (F0.4–F0.8): a formal-scheme carrier (a locally ringed space locally isomorphic to
-  the formal spectrum of an adic ring) with coherent modules on it; the pins have only the
-  structure sheaf of the formal spectrum of one adic ring;
 * Raynaud's theorem, flattening and the generic fibre of an admissible formal scheme (R2.3–R2.7):
   admissible formal schemes, admissible blow-ups and the category of rigid spaces;
 * Kiehl's Theorems A and B on quasi-Stein spaces (R3.4), Kiehl's proper mapping theorem and the

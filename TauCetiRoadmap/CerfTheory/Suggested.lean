@@ -138,7 +138,7 @@ be a triad function with no critical point on the closure of the open frozen reg
 space of triad functions equal to `f₀` on `U`, with the subspace topology, the excellent ones form
 an open and dense subset. Openness is relative to that space: on a triad with nonempty boundary
 the triad functions do not form an open subset of all smooth functions. With `U = ∅` this is the
-absolute statement of GaugeQuiltFieldTheory §3.1. The hypothesis `hV` makes the whole boundary
+absolute statement, which GaugeQuiltFieldTheory §3.1 consumes. The hypothesis `hV` makes the whole boundary
 `V₀ ∪ V₁`; the relative triads of README §1.2 with part of the boundary in `U` are not covered by
 this signature. -/
 theorem isOpen_and_dense_excellent_rel {V₀ V₁ U : Set W}
@@ -158,7 +158,8 @@ functions, jointly smooth on `ℝ × W` and constant in time outside `(0, 1)`, w
 constant in time on an open frozen region `U` whose closure carries no critical point of `F 0`.
 Every weak Whitney neighbourhood of `F` contains a generic path of triad functions with the same
 ends, also constant in time outside `(0, 1)`, and equal to `F` on `ℝ × U`. With `U = ∅` this is the
-absolute theorem of GaugeQuiltFieldTheory §3.1, in the weak Whitney topology with fixed ends.
+absolute theorem, in the weak Whitney topology with fixed ends, which GaugeQuiltFieldTheory §3.1
+consumes; HeegaardFloer M.5 consumes its form on closed manifolds (README §2.5).
 The hypothesis `hV` makes the whole boundary `V₀ ∪ V₁`; the relative triads of README §1.2 with
 part of the boundary in `U` are not covered by this signature. -/
 theorem exists_isGenericPath_mem_nhds {V₀ V₁ U : Set W}
