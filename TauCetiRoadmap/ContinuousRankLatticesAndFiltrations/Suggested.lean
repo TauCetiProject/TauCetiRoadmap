@@ -26,8 +26,8 @@ Every headline theorem of the README is statable at the pins and is stated here:
   `exists_metricSpace_filtrationDist`, `completeSpace_and_dense_finite_range`;
 * sup-convolution and superadditivity (7.1, 8.2, 8.3): `isSquareIntegrableFiltration_supConv`,
   `degreeIntegral_add_le`, `integral_mul_add_integral_mul_le`;
-* finite-mass systems and congruence quotients (10.3, 11.2):
-  `IsFiniteMassSystem.isContinuousRankLattice`, `exists_surjective_isSystemHom`.
+* finite-mass systems (10.3):
+  `IsFiniteMassSystem.isContinuousRankLattice`.
 
 Conventions of the formal statements:
 
@@ -378,23 +378,6 @@ theorem IsFiniteMassSystem.isContinuousRankLattice {R : Type u} {W : Type v} [Co
       (rel ι ⊤ ⊥).toReal = Fintype.card ι * (rel Unit ⊤ ⊥).toReal ∧
       ∀ A ∈ D ι, ∀ B ∈ D ι,
         rel ι A B = ENNReal.ofReal ((rel ι A ⊥).toReal - (rel ι (A ⊓ B) ⊥).toReal) := by
-  sorry
-
-/-! ## Layer 11: Quotients -/
-
-/-- README 11.2: every congruence preorder `≼` on a submodule system is the kernel of a surjective
-morphism: there are a submodule system `D'` on some module `W'` and a morphism `φ : D → D'`, onto on
-distinguished subspaces, with `φ A ⊆ φ B` exactly when `A ≼ B`. -/
-theorem exists_surjective_isSystemHom {R : Type u} {W : Type v} [CommRing R] [AddCommGroup W]
-    [Module R W] {D : (ι : Type) → Set (Submodule R (ι → W))} (hD : IsSubmoduleSystem D)
-    {r : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W) → Prop}
-    (hr : IsCongruencePreorder D r) :
-    ∃ (W' : Type (max u v)) (_ : AddCommGroup W') (_ : Module R W')
-      (D' : (ι : Type) → Set (Submodule R (ι → W')))
-      (φ : (ι : Type) → Submodule R (ι → W) → Submodule R (ι → W')),
-      IsSubmoduleSystem D' ∧ IsSystemHom D D' φ ∧
-        (∀ (ι : Type) [Finite ι], ∀ B ∈ D' ι, ∃ A ∈ D ι, φ ι A = B) ∧
-        ∀ (ι : Type) [Finite ι], ∀ A ∈ D ι, ∀ B ∈ D ι, (φ ι A ≤ φ ι B ↔ r ι A B) := by
   sorry
 
 end TauCetiRoadmap.ContinuousRankLatticesAndFiltrations

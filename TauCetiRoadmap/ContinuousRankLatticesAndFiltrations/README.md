@@ -7,11 +7,11 @@ The headline theorems:
 - *Continuous rank lattices.* If val : L → ℝ on a lattice L is modular and strictly monotone and has the monotone sequential limits, then L is a modular lattice and rd(a, b) = val(a ⊔ b) − val(a ⊓ b) is a complete metric on L. If moreover L has ⊥ and ⊤ and val(⊥) = 0, every subset of L has a join, meets distribute over directed joins, and joins over codirected meets.
 - *Joint rank measures and the L² distance.* A bounded nonnegative function G on ℝ² that is 2-increasing, left-continuous in each variable and has vanishing marginal tails is ν([a, ∞) × [b, ∞)) for exactly one finite Borel measure ν on ℝ². Hence two square-integrable filtrations x, y have exactly one finite Borel measure ν_(x,y) on ℝ² with ν_(x,y)([a, ∞) × [b, ∞)) = val(x_a ⊓ y_b). The distance d(x, y) = (∫ (s − t)² dν_(x,y))^(1/2) is a complete metric on these filtrations, in which those with finitely many values are dense.
 - *Convolution and superadditivity.* The sup-convolution (x ∗ y)_c = ⨅_(c′<c) ⨆_b (x_b ⊓ y_(c′−b)) of two square-integrable filtrations is again one, with rank measure the image of ν_(x,y) under (s, t) ↦ s + t. If deg is supermodular on a sublattice P with deg(⊥) = 0, and x, y have finitely many values, all in P, the integrated degree is superadditive: ID_deg(x) + ID_deg(y) ≤ ID_deg(x ∗ y). In particular the mixed moments M(z, w) = ∫ st dν_(z,w) satisfy M(z, x) + M(z, y) ≤ M(z, x ∗ y) for every square-integrable z.
-- *Finite-mass submodule systems.* If the relative size is complete, strict and of finite mass, each lattice of distinguished submodules of W^ι, ranked by relative size over 0, is a continuous rank lattice of total rank card(ι)·mass. Every congruence preorder on a submodule system is the kernel of a surjective morphism onto another submodule system.
+- *Finite-mass submodule systems.* If the relative size is complete, strict and of finite mass, each lattice of distinguished submodules of W^ι, ranked by relative size over 0, is a continuous rank lattice of total rank card(ι)·mass.
 
-Four neighbours place the roadmap. Tau Ceti supplies the measure algebra of sets of finite measure, and lattices with an integer-valued modular rank, which are real-valued lattices. VonNeumannAlgebras supplies the projection lattices, Vigier's theorem and the traces behind the third example. CopulasAndDependenceBounds treats copulas as laws and leaves aside the function-level description that the survival-function theorem gives. ContinuousRankLatticesAndFiltrationsPartII continues the filtration strand with the CAT(0) geometry of the space of filtrations.
+Three neighbours place the roadmap. Tau Ceti supplies the measure algebra of sets of finite measure, and lattices with an integer-valued modular rank, which are real-valued lattices. VonNeumannAlgebras supplies the projection lattices, Vigier's theorem and the traces behind the third example. CopulasAndDependenceBounds treats copulas as laws and leaves aside the function-level description that the survival-function theorem gives.
 
-Below, Layer 1 treats real-valued lattices, the rank distance and the classical examples, and Layer 2 the two-chain identity for modular lattices. Layers 3–8 are the filtration strand: filtrations, the joint rank measure, the distance, completeness and density, convolution, and integrated degrees. Layers 9–13 are the submodule-system strand: submodule systems, measured and finite-mass systems, quotients, ultraproducts and completions, constructions of finite-mass systems, and the coordinate algebra. The two strands depend only on Layers 1–2, apart from one Check of 10.3, which applies 3.4 to power maps.
+Below, Layer 1 treats real-valued lattices, the rank distance and the classical examples, and Layer 2 the two-chain identity for modular lattices. Layers 3–8 are the filtration strand: filtrations, the joint rank measure, the distance, completeness and density, convolution, and integrated degrees. Layers 9–11 are the submodule-system strand: submodule systems, measured and finite-mass systems, and rank-preserving and lax morphisms. The two strands depend only on Layers 1–2, apart from one Check of 10.3, which applies 3.4 to power maps.
 
 ## Conventions
 
@@ -25,10 +25,8 @@ Below, Layer 1 treats real-valued lattices, the rank distance and the classical 
 - **Measures.** Measures on ℝ and ℝ² are finite Borel measures, and Leb is Lebesgue measure. Q(a, b) = [a, ∞) × [b, ∞) is the closed upper quadrant at (a, b). An upper set of ℝ is a set U with a ∈ U and a ≤ b imply b ∈ U.
 - **Supermodularity.** f is supermodular on a sublattice P if f(S) + f(T) ≤ f(S ⊔ T) + f(S ⊓ T) for S, T ∈ P. Equivalently, −f is Tau Ceti `TauCeti.IsSubmodular` on P.
 - **Partial objects.** The joint rank measure and the coupling of 4.1 are given by existence and uniqueness statements. The square-integrable filtrations form a set of functions ℝ → L cut out by a predicate, and convolution is a formula proved to satisfy it. A formalisation may give junk values outside the hypotheses, and no statement depends on them.
-- **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of VonNeumannAlgebras and earlier sections, with two exceptions, which name the step that carries the difficulty:
-  - 11.2 outlines the construction of congruence quotients;
-  - 11.5(a) outlines the diagonal choice of representatives along a countable family of members of the ultrafilter with empty intersection; its remaining case, an ultrafilter closed under countable intersections, is complete.
-- **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems and MU = P/MetricUltralimits under its folder projects/11-abc-roth-subspace-class-groups/src/. The terminology (real-valued lattices, L² filtrations, submodule systems, measured and finite-mass systems) and the letters val and rel are the source's; none of its machine-made theorem names is used, no declaration name of the companion file is one of its declaration names (a few field names that Mathlib's conventions dictate coincide), and the statements here are self-contained. Li21 and Loc10 are classical comparisons.
+- **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of VonNeumannAlgebras and earlier sections.
+- **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems under its folder projects/11-abc-roth-subspace-class-groups/src/. The terminology (real-valued lattices, L² filtrations, submodule systems, measured and finite-mass systems) and the letters val and rel are the source's; none of its machine-made theorem names is used, no declaration name of the companion file is one of its declaration names (a few field names that Mathlib's conventions dictate coincide), and the statements here are self-contained. Li21 and Loc10 are classical comparisons, and LSABC26 is cited where its Lean statements take another form.
 - **Formal statements.** The headline statements are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap, and each declaration is named at its section below. There:
   - real-valued and continuous rank lattices are predicates on a function val on a lattice, `IsRealValuedLattice` and `IsContinuousRankLattice`, with rd and rel as `rankDist` and `relRank`;
   - the filtration strand takes a continuous rank lattice with its complete-lattice structure, which exists and is unique by 1.3(d), so that the joins and meets of 3.1 and 7.1 are those of the lattice; L² filtrations are the functions ℝ → L satisfying `IsSquareIntegrableFiltration`, and `SquareIntegrableFiltration` is their set as a type;
@@ -48,7 +46,7 @@ A real-valued lattice is a lattice L with a function val : L → ℝ such that:
 - (iii) every increasing sequence a₀ ≤ a₁ ≤ ⋯ with val(a_n) bounded above has an upper bound b with val(a_n) → val(b);
 - (iv) every decreasing sequence with val(a_n) bounded below has a lower bound b with val(a_n) → val(b).
 
-A continuous rank lattice is a real-valued lattice that is a bounded lattice, with least element ⊥ and greatest element ⊤, such that val(⊥) = 0. Completeness as a lattice is then a theorem (1.3) rather than part of the definition. Lean: `IsRealValuedLattice` and `IsContinuousRankLattice`, with rd and rel as `rankDist` and `relRank`.
+A continuous rank lattice is a real-valued lattice that is a bounded lattice, with least element ⊥ and greatest element ⊤, such that val(⊥) = 0. Completeness as a lattice is then a theorem (1.3) rather than part of the definition. LSABC26 starts from the rank distance: its metric lattices are the lattices with a modular val for which rd is a metric, and its complete metric lattices are those with ⊥ and ⊤, val(⊥) = 0 and rd complete (src/Lib/ValuedLattice/Basic.lean, `MetricLattice` and `CompleteMetricLattice`). By 1.2(b) and 1.3(c) every continuous rank lattice is a complete metric lattice in that sense. Lean: `IsRealValuedLattice` and `IsContinuousRankLattice`, with rd and rel as `rankDist` and `relRank`.
 
 **Theorem.** A real-valued lattice is modular. Lean: `IsRealValuedLattice.isModularLattice`.
 
@@ -291,7 +289,7 @@ Route:
 **Checks.**
 
 - *Measure algebra.* For x the filtration of X, φ∘x is the filtration of φ(X), because φ(X) ≥ a exactly when X ∈ U_a. In particular 2·(3·x) = 6·x, and the truncation at A is the filtration of the clamped variable.
-- *Monotonicity of φ is needed.* For φ(s) = −s, U_a = (−∞, −a] and the formula gives ⊤ at every level, so (4) fails when val(⊤) > 0. Opposite filtrations lie outside this roadmap; they belong to ContinuousRankLatticesAndFiltrationsPartII, which continues it.
+- *Monotonicity of φ is needed.* For φ(s) = −s, U_a = (−∞, −a] and the formula gives ⊤ at every level, so (4) fails when val(⊤) > 0. Opposite filtrations lie outside this roadmap.
 - *Linear growth is needed.* Take X with density proportional to abs(s)^(−4) for abs(s) ≥ 1. Then E[X²] < ∞ but E[X⁶] = ∞, so (s ↦ s³)∘x is not an L² filtration.
 
 (AAC26, SS/L2Filtrations/CompStep.lean, SS/L2Filtrations/AntiIoiSubsetIoi.lean, SS/L2Filtrations/AddIdentity.lean.)
@@ -429,7 +427,7 @@ Route: (φ∘x)_a and (ψ∘y)_b are the joins of x over the upper set U = {c : 
 
 - m(t·x) = t·m(x), and m(shift_c(x)) = m(x) + c·val(⊤).
 - *Truncation.* μ of the truncation at A is the image of μ_x under s ↦ max(−A, min(s, A)).
-- *The case y = x.* ν_(φ∘x, ψ∘x) = (φ, ψ)_* μ_x is the case ContinuousRankLatticesAndFiltrationsPartII uses. For x = 1_ℓ in K² with normalised dimension, φ(s) = 2s and ψ the identity, it gives ν_(2·x, x) = (δ_(0,0) + δ_(2,1))/2.
+- *The case y = x.* ν_(φ∘x, ψ∘x) = (φ, ψ)_* μ_x. For x = 1_ℓ in K² with normalised dimension, φ(s) = 2s and ψ the identity, it gives ν_(2·x, x) = (δ_(0,0) + δ_(2,1))/2.
 
 (AAC26, SS/L2Filtrations/MixedMoment.lean, SS/L2Filtrations/IsClosedMembership.lean.)
 
@@ -600,6 +598,8 @@ For L² filtrations x, y of L, the convolution is
 
 It is an L² filtration. Its rank measure μ_(x∗y) is the image of ν_(x,y) under (s, t) ↦ s + t, and ν_(x, x∗y) is the image of ν_(x,y) under (s, t) ↦ (s, s + t). Lean: `supConv` and `isSquareIntegrableFiltration_supConv`.
 
+The convolution is the least L² filtration z with x_a ⊓ y_b ≤ z_(a+b) for all a, b: such a z satisfies z_c ≥ ⨆_b (x_b ⊓ y_(c−b)) for every c and is left-continuous, and x ∗ y has the property because ⨆_b (x_b ⊓ y_(c−b)) decreases in c. LSABC26 defines the sum of two filtrations by (x ∔ y)_c = ⨅_a (x_a ⊔ y_(c−a)) and proves the same characterisation for it (src/Lib/ValuedLattice/RealFiltration/Sum.lean, `step_inf_step_le_step_coneAdd` and `coneAdd_le`).
+
 Route:
 
 - *Quadrant unions.* For c ∈ ℝ put n_c = ⨆ {x_b ⊓ y_(c′) : b, c′ ∈ ℚ, b + c′ > c}. The set {s + t > c} is the union of the quadrants Q(b, c′) over such rational pairs.
@@ -661,7 +661,7 @@ Sums of random variables; the two-line configuration, whose convolution is const
 
 ## Layer 8: Integrated degrees
 
-For deg : L → ℝ and an L² filtration z, the integrated degree is ID_deg(z) = ∫_(a>0) deg(z_a) da + ∫_(a≤0) (deg(z_a) − deg(⊤)) da, when both integrals converge. Lean: `degreeIntegral`.
+For deg : L → ℝ and an L² filtration z, the integrated degree is ID_deg(z) = ∫_(a>0) deg(z_a) da + ∫_(a≤0) (deg(z_a) − deg(⊤)) da, when both integrals converge. Lean: `degreeIntegral`. When deg(⊥) = 0 this is ∫ (deg(z_a) − deg((const_0)_a)) da, the form in which LSABC26 states it (src/Lib/ValuedLattice/RealFiltration/Basic.lean, `lovasz`); for deg(⊥) ≠ 0 the two differ, because that integral subtracts deg(⊥) on a > 0.
 
 ### 8.1 Pairings with one-step filtrations
 
@@ -715,6 +715,8 @@ Route:
 
 For finite-step filtrations x, y and every L² filtration z, M(z, x) + M(z, y) ≤ M(z, x ∗ y). Lean: `integral_mul_add_integral_mul_le`, with each M(z, ·) the integral of st against a joint rank measure.
 
+LSABC26 proves the inequality for all L² filtrations x, y, by another route (src/Lib/ValuedLattice/RealFiltration/Sum.lean, `inner_add_inner_le`).
+
 Route: apply 8.2 with P = L and deg(S) = M(z, 1_S). This deg is supermodular by 8.1(a), and deg(⊥) = M(z, const_0) = 0. By 8.1(b) and the symmetry of M, M(z, w) = ID_deg(w) for every w.
 
 *Needs:* 8.1, 8.2, 7.1.
@@ -757,24 +759,22 @@ Then W^ι ∈ Sub(ι), as the preimage of 0 under the zero matrix, and Sub(ι) i
 
 ### 9.2 Constructions inside a submodule system
 
-For A ∈ Sub(ι), B ∈ Sub(κ), A_j ∈ Sub(ι) (j ∈ J), U ∈ Sub(1), v ∈ R^ι, S ∈ Sub(ι) and T ∈ Sub(κ), the following are distinguished:
+For A ∈ Sub(ι), B ∈ Sub(κ), A_j ∈ Sub(ι) (j ∈ J), U ∈ Sub(1) and v ∈ R^ι, the following are distinguished:
 
 - the direct sum A ⊕ B ∈ Sub(ι ⊕ κ);
 - the product ∏_j A_j ∈ Sub(ι × J), of the x with (x(i, j))_i ∈ A_j for every j;
 - the power U^ι ∈ Sub(ι);
-- the column image v·U = {(v_i·w)_i : w ∈ U} ∈ Sub(ι);
-- the rectangle product S ⊠ T ∈ Sub(ι × κ), of the arrays all of whose columns lie in S and all of whose rows lie in T.
+- the column image v·U = {(v_i·w)_i : w ∈ U} ∈ Sub(ι).
 
-Route: each is an image or a preimage under coordinate matrices, or an intersection of such. A ⊕ B and ∏_j A_j are intersections of preimages under restrictions, and U^ι is the case A_j = U with ι = 1. v·U is the image of U under the column v. S ⊠ T is the intersection of the preimages of S and T under the maps that read off each column and each row.
+Route: each is an image or a preimage under coordinate matrices, or an intersection of such. A ⊕ B and ∏_j A_j are intersections of preimages under restrictions, and U^ι is the case A_j = U with ι = 1. v·U is the image of U under the column v.
 
 *Needs:* 9.1; Mathlib `Submodule.pi`.
 
 **Checks.**
 
-- *Rectangle products.* For S = T = K·(1, 1) ⊆ K², S ⊠ T consists of the arrays [[a, a], [a, a]] and has dimension 1 = 1·1. For S = K² and T = K·(1, 1) it consists of the arrays [[a, a], [b, b]] and has dimension 2 = 2·1.
 - *Column images.* In the field system, v·K for v = (1, 2) is the line K·(1, 2), and K^ι is the power of U = K.
 
-(AAC26, SS/MeasuredSystems/MatrixActionAndDirectSum.lean for direct sums, SS/MeasuredSystems/SystemsOfSubmodules.lean for products, powers and column images, P/Framework/GaussianModelRealization/GaussianModels/BinaryGaussianModel.lean for rectangle products.)
+(AAC26, SS/MeasuredSystems/MatrixActionAndDirectSum.lean for direct sums, SS/MeasuredSystems/SystemsOfSubmodules.lean for products, powers and column images.)
 
 ### 9.3 Morphisms, actions and congruence preorders
 
@@ -822,7 +822,7 @@ Route:
 
 ### Examples
 
-Fields with all subspaces distinguished; the least submodule systems of ℤ/4 and of ℤ/2 × ℤ/4; rectangle products of lines in K²; automorphisms that preserve the distinguished subspaces.
+Fields with all subspaces distinguished; the least submodule systems of ℤ/4 and of ℤ/2 × ℤ/4; automorphisms that preserve the distinguished subspaces.
 
 ### Dependencies
 
@@ -933,161 +933,9 @@ Fields with dimension; modules of finite length with length; K[x] as a measured 
 
 10.1 uses 9.1 and 9.3. 10.2 uses 10.1 and 9.2. 10.3 uses 10.2 and Layer 1, and its Check uses 3.4.
 
-## Layer 11: Quotients, ultraproducts and completions
+## Layer 11: Rank-preserving and lax morphisms
 
-### 11.1 Realising a family of submodules
-
-Let M be a submodule system over R and F an R-module. Let ψ_ι : Sub_M(ι) → (submodules of F^ι) be maps such that, for all A, B ∈ Sub_M(ι), matrices t and suitable B′:
-
-- ψ(A ∩ B) = ψ(A) ∩ ψ(B);
-- ψ(t⁻¹B′) = t⁻¹ψ(B′);
-- ψ(tA) ⊆ tψ(A) + ψ(0).
-
-Put K = ψ₁(0) ⊆ F. Then the following hold.
-
-- The images φ(A) of the ψ(A) in (F/K)^ι are the distinguished subspaces of a submodule system N with module F/K.
-- φ is a surjective morphism M → N.
-- φ(A) ⊆ φ(B) exactly when ψ(A) ⊆ ψ(B).
-
-Route:
-
-- *The kernel.* ψ is monotone. Since 0 in W^ι is the intersection of the preimages of 0 under the coordinate maps, ψ(0) = K^ι, which lies in every ψ(A). Also ψ(W^ι) = F^ι, since W^ι is the preimage of 0 under the zero matrix.
-- *Images.* A ⊆ t⁻¹(tA) gives tψ(A) ⊆ ψ(tA), so ψ(tA) = tψ(A) + K^κ.
-- *Sums.* A + B is the image of A ⊕ B under the sum matrix, and ψ(A ⊕ B) = ψ(A) ⊕ ψ(B). So ψ(A + B) = ψ(A) + ψ(B) + K^ι.
-- Passing to the quotient by K^ι preserves these identities, and inclusions between submodules containing K^ι.
-
-*Needs:* 9.1–9.3; Mathlib `Submodule.mkQ`, `Submodule.map`, `Submodule.comap`.
-
-**Checks.**
-
-- *Identity.* For F = W and ψ the inclusion, K = 0, and N = M with φ the identity.
-- *A degenerate case.* For ψ constantly F^ι, K = F, the quotient module is 0, and φ is the morphism onto the zero system.
-
-(AAC26, SS/MeasuredSystems/SubApp.lean.)
-
-### 11.2 Congruence quotients
-
-For every congruence preorder ≼ on a submodule system M, there are a submodule system N and a surjective morphism φ : M → N with φ(A) ⊆ φ(B) exactly when A ≼ B. Lean: `exists_surjective_isSystemHom`, with the module of N in the universe of R and W.
-
-Route, as an outline. By 11.1 it suffices to build a module F and maps ψ with the three properties of 11.1 and with ψ(A) ⊆ ψ(B) exactly when A ≼ B.
-
-- *Witnesses.* F is the free R-module on a set X of formal witnesses, defined inductively. A witness records a finite tuple of earlier witnesses, a distinguished subspace T in n + m coordinates, and the index of one of m fresh coordinates. Each witness has a depth.
-- *Constraints.* A finite set of witnesses with the same data is a constraint. It asserts that the earlier witnesses and the fresh ones together lie in T, and it presupposes that the earlier ones lie in the projection of T. A finite set of constraints is admissible if the presupposition of each constraint is ≼-entailed by the assertions of constraints of smaller depth. Entailment is computed in M by pulling distinguished subspaces back along the evaluation of witnesses.
-- *The maps.* ψ(S) is the set of vectors v ∈ F^ι for which some admissible set of constraints ≼-entails that v lies in S.
-- *Easy properties.* Intersections, preimages and the image bound follow from the compatibility of ≼ with intersections, sums, images and preimages.
-- *The reflection.* The difficult step is the reverse direction: ψ(A) ⊆ ψ(B) implies A ≼ B. Introduce one constraint of depth 0 whose fresh witnesses form a generic point of A. If the resulting vector lies in ψ(B), an admissible set of constraints entails it. An elimination lemma then removes, one at a time, every constraint of maximal depth whose fresh witnesses do not occur in the conclusion. It uses that ≼ is preserved by images, the existential projection of the fresh coordinates. The process ends at A ≼ B.
-
-The elimination is an induction on depth (AAC26, SS/MeasuredSystems/DepthConj.lean, SS/MeasuredSystems/ElimInr.lean). Those files prove the statement for every commutative ring in the lowest universe and every congruence preorder, with witnesses built from finite tuples and no countability assumption, and with the module of N in the universe of W; the universe generality of the Lean statement (R in any universe, the module of N in the larger of the universes of R and W) is this roadmap's, and the free module on witnesses gives it.
-
-*Needs:* 9.1–9.4, 11.1; Mathlib `Finsupp`.
-
-**Checks.**
-
-- *Kernel preorders.* For the kernel preorder of a surjective morphism ψ : M → P, the quotient N is isomorphic to P.
-- *Inclusion.* For ≼ equal to inclusion, φ is injective, and N realises the lattices of M.
-- *Everything.* For ≼ the total preorder, N is the zero system.
-
-(AAC26, SS/MeasuredSystems/SurjectiveIff.lean, SS/MeasuredSystems/DepthConj.lean, SS/MeasuredSystems/ElimInr.lean, SS/MeasuredSystems/SubApp.lean.)
-
-### 11.3 Separation
-
-Every complete measured system M has a surjective morphism φ onto a strict complete measured system N with rel_N(φA, φB) = rel_M(A, B).
-
-Route:
-
-- Apply 11.2 to the congruence preorder rel(A, B) = 0 (10.1). Then rel_N(φA, φB) = rel_M(A, B) is well defined, by the triangle inequality of 10.1.
-- N is strict by construction, and complete because M is.
-
-*Needs:* 10.1, 11.2.
-
-**Checks.**
-
-- For rel ≡ 0, N is the zero system.
-- For a strict system, φ is an isomorphism.
-
-(AAC26, SS/MeasuredSystems/Congr.lean.)
-
-### 11.4 Ultraproducts of continuous rank lattices
-
-Let (L_i) be continuous rank lattices and 𝒰 an ultrafilter on the index set, such that the total ranks are bounded on a member of 𝒰. On ∏_i L_i put a ~ b when lim_𝒰 rd(a_i, b_i) = 0. Then ∏_i L_i/~, with the coordinatewise operations and val = lim_𝒰 val_i, is a continuous rank lattice. This holds for every ultrafilter.
-
-Route:
-
-- The operations pass to the quotient by the joint Lipschitz inequality (1.2(c)), and (i) passes to the limit.
-- For (ii): if a ≤ b and a ≁ b, then val(b) − val(a) = lim_𝒰 rd(a_i ⊓ b_i, b_i) > 0.
-- For (iii), replace the representatives a_n by the finite joins a₀ ⊔ ⋯ ⊔ a_n, which are equivalent and increase in each coordinate. Then split on 𝒰.
-  - *𝒰 closed under countable intersections* (`CountableInterFilter`). On a member of 𝒰, every val_i(a_(n,i)) equals its 𝒰-limit, for all n at once. There b_i = ⨆_n a_(n,i) works, by 1.3(b).
-  - *Otherwise.* Choose members t₁ ⊇ t₂ ⊇ ⋯ of 𝒰 with empty intersection, on which val_i(a_(k,i)) is within 1/n of its limit for k ≤ n. Put b_i = a_(n,i) for i ∈ t_n ∖ t_(n+1).
-- Condition (iv) is dual.
-
-*Needs:* 1.2, 1.3; Mathlib `Ultrafilter`, `Filter.Germ`, `CountableInterFilter`, `le_nhds_lim`.
-
-**Checks.**
-
-- *Constant families.* For L_i = [0, 1] and every ultrafilter, the ultraproduct contains [0, 1] through the constant families.
-- *Limits do not commute without the diagonal choice.* For L_i = [0, 1] with a nonprincipal ultrafilter on ℕ, let a_(n,i) be ⊥ for n < i and ⊤ for n ≥ i. Each a_n has val 0 in the ultraproduct. The coordinatewise join ⊤ is an upper bound with val 1, not the bound required by (iii). The diagonal choice gives b = ⊥.
-
-(AAC26, SS/FiniteMassSystems/AppUltrafilter.lean, MU/UltraproductsAndIdempotents/TransitionMap.lean.)
-
-### 11.5 Ultraproducts of measured and finite-mass systems
-
-Let (M_i) be measured systems over R and 𝒰 an ultrafilter on the index set. Suppose some countable family of members of 𝒰 has its intersection consisting only of indices i with M_i complete. This holds when 𝒰 is not closed under countable intersections, and when 𝒰-almost every M_i is complete.
-
-- (a) Form the product system: its module is ∏_i W_i, its distinguished subspaces are the products ∏_i S_i with S_i ∈ Sub_(M_i)(ι), and its rel is lim_𝒰 rel_i in [0, ∞]. It is a complete measured system. By 11.3 it has a strict complete quotient N with rel_N the 𝒰-limit.
-- (b) Suppose the M_i are finite-mass systems with mass bounded on a member of 𝒰. Then N is a finite-mass system, for every ultrafilter. The surjections ∏_i Sub_(M_i)(ι) → Sub_N(ι) commute with all operations, and rank_N is the 𝒰-limit of the ranks. Each lattice Sub_N(ι) is the ultraproduct of the lattices Sub_(M_i)(ι) of 11.4.
-
-Route:
-
-- (a) The axioms pass to 𝒰-limits, since addition is continuous on [0, ∞]. For completeness, let t be the intersection of the countable family, and split into three cases.
-  - *t ∉ 𝒰.* Intersect each member of the family with the complement of t. The new members lie in 𝒰 and have empty intersection.
-  - *t ∈ 𝒰, and 𝒰 not closed under countable intersections.* Take members of 𝒰 with empty intersection.
-  - In these two cases, choose the bound by a diagonal choice of representatives along the decreasing finite intersections of the family, as in the second case of 11.4. This step is outlined here.
-  - *t ∈ 𝒰, and 𝒰 closed under countable intersections.* On a member of 𝒰 inside t, every rel_i(A_(n,i), A_(0,i)) equals its 𝒰-limit, for all n at once. So the coordinatewise bounds given by completeness of the M_i work, as in the first case of 11.4.
-- (b) For finite-mass systems, inclusions in the product are coordinatewise and rel is a difference of ranks. So the route of 11.4 applies verbatim and gives completeness for every ultrafilter. In N, rel = 0 in both directions identifies exactly the families with lim_𝒰 rd_i = 0, which is the relation of 11.4.
-
-*Needs:* 10.1–10.3, 11.3, 11.4; Mathlib `Ultrafilter`, `Submodule.pi`.
-
-**Checks.**
-
-- *Fields.* For the field systems of fields K_i, each of mass 1, N has mass 1. If A_i ⊆ K_i² is a line for 𝒰-almost every i, the class of (A_i) has rank 1 in Sub_N(2), whose total rank is 2.
-- *Unbounded masses.* If the masses are unbounded on every member of 𝒰, rel(W, 0) = ∞ and N is not of finite mass.
-
-(AAC26, SS/MeasuredSystems/UltrafilterSubmoduleSystemProduct.lean, SS/MeasuredSystems/ProductSubmodules.lean, SS/MeasuredSystems/SymPartialSups.lean, SS/MeasuredSystems/OverValuationCondition.lean, SS/FiniteMassSystems/AppUltrafilter.lean.)
-
-### 11.6 Completion
-
-Every measured system M has a morphism φ into a strict complete measured system N with rel_N(φA, φB) = rel_M(A, B), and with dense image in every Sub_N(ι) for the distance rel(A, B) + rel(B, A). It has a universal property. Let ψ : M → P be a morphism into a strict complete system with rel_P(ψA, ψB) = c·rel_N(φA, φB) for a constant c ≥ 0. Then there is exactly one morphism χ : N → P with χ∘φ = ψ and rel_P(χA, χB) = c·rel_N(A, B).
-
-Route:
-
-- *Construction.* Take the ultrapower of M over a nonprincipal ultrafilter on ℕ, which is not closed under countable intersections. By 11.5(a) it has a strict complete quotient, and the diagonal map is rel-preserving. Let N be the closure of the image of the diagonal.
-  - The operations do not increase the distance (10.1), so the closure is closed under them.
-  - A closed subfamily of a complete system is complete.
-- *Universal property.* Define χ on the dense image by χ(φA) = ψA. This is well defined by strictness of P, and c-Lipschitz. Extend it by continuity into P, whose lattices Sub_P(ι) are complete for δ (10.1).
-  - The morphism laws pass to limits.
-  - Uniqueness holds because two such χ agree on a dense set and limits in P are unique.
-  - For c = 0, strictness forces P to be the zero system.
-
-*Needs:* 10.1, 11.3, 11.5.
-
-**Checks.**
-
-- *Complete strict input.* For M complete and strict, φ is an isomorphism onto N.
-- *Relative size 0.* For rel ≡ 0 on a nonzero system, rel_N(φA, φB) = 0 forces φ(W) = φ(0) by strictness, so N is the zero system.
-
-(AAC26, SS/MeasuredSystems/WittVector.lean, SS/MeasuredSystems/Congr.lean.) The construction parallels the completion of a von Neumann regular ring in the metric of a rank function; no statement here uses the comparison.
-
-### Examples
-
-The kernel preorders of surjective morphisms; the separation of rel ≡ 0; ultraproducts of [0, 1] and of field systems; completions of dense families.
-
-### Dependencies
-
-11.1 uses 9.1–9.3. 11.2 uses 9.1–9.4 and 11.1. 11.3 uses 10.1 and 11.2. 11.4 uses 1.2–1.3. 11.5 uses 10.1–10.3, 11.3 and 11.4. 11.6 uses 10.1, 11.3 and 11.5.
-
-## Layer 12: Constructions of finite-mass systems
-
-### 12.1 Rank-preserving morphisms and actions
+### 11.1 Rank-preserving morphisms and actions
 
 A morphism φ between finite-mass systems is rank-preserving if rank(φA) = rank(A) for all A. Such a φ:
 
@@ -1112,183 +960,21 @@ Route:
 
 (AAC26, SS/MeasuredSystems/FiniteMassSubmoduleSystemSub.lean for rank-preserving morphisms, SS/FiniteMassSystems/ComapSubmodule2.lean for actions by them.)
 
-### 12.2 Finite products
+### 11.2 Lax morphisms
 
-For finitely many finite-mass systems M_i over R, consider the module ∏ W_i, whose distinguished subspaces are the products of distinguished subspaces, with rel the sum of the rel_i. It is a finite-mass system of mass Σ mass_i.
+A lax morphism M → N of finite-mass systems is a family of monotone maps φ_ι : Sub_M(ι) → Sub_N(ι) with the following properties: rank(φ_ι A) = rank(A); φ_ι(W^ι) = W^ι; t(φ_ι A) ⊆ φ_κ(tA) and φ_ι(t⁻¹B) ⊆ t⁻¹(φ_κ B) for every κ × ι matrix t; and φ_(ι⊕κ)(A ⊕ B) = φ_ι(A) ⊕ φ_κ(B).
 
-Route: the axioms and completeness hold coordinatewise.
+*Needs:* 9.2, 10.1, 10.2.
 
-*Needs:* 10.1–10.2.
-
-**Checks.**
-
-- The product of the field systems of K and K has mass 2. Its Sub(1) consists of the products A₁ × A₂ of subspaces, not all subspaces of K²: the diagonal is not distinguished.
-
-(AAC26, SS/MeasuredSystems/ProductSubmodules.lean for the product submodule system of a family, SS/FiniteMassSystems/FiniteMassSubmoduleSystemLaxHom.lean for the finite-mass product with the summed relative size.)
-
-### 12.3 Sub-quotients
-
-Let M be a strict complete measured system, finite mass not assumed, and B ⊆ A in Sub(κ) with rel(A, B) < ∞. Write A^ι for the x ∈ W^(ι×κ) with (x(i, k))_k ∈ A for every i. The sub-quotient A/B is defined as follows.
-
-- Its module is A/B.
-- Its distinguished subspaces in ι coordinates are the subspaces of (A/B)^ι whose preimage in A^ι is distinguished. They correspond to the distinguished subspaces of M between B^ι and A^ι.
-- Its relative size is that of M.
-
-A/B is a finite-mass system of mass rel(A, B), with rank(S) = rel(S, B^ι). For a ι′ × ι matrix t acting on the first coordinates, the image of S corresponds to tS + B^(ι′), and the preimage of S′ to t⁻¹S′ ∩ A^ι. Its one-coordinate lattice is the interval [B, A] of Sub(κ) with val(S) = rel(S, B). When M has finite mass, this val is rank(S) − rank(B).
-
-Route:
-
-- t maps A^ι into A^(ι′), because each row of tx is a combination of rows of x.
-- Axiom (iv): the preimage of tS′ + D′ is tS + D, and that of t⁻¹D′ is t⁻¹D ∩ A^ι. Then (iv) of M and (ii) give rel(tS + D, D) = rel(S, t⁻¹D) = rel(S, t⁻¹D ∩ A^ι).
-- Strictness and completeness come from M, and the mass is rel(A, B).
-
-*Needs:* 10.1–10.3, 9.2.
-
-**Checks.**
-
-- *Fields.* For the field system of K, κ = 1, A = K and B = 0, A/B is the field system again.
-- *An infinite-mass ambient.* In K[x], with A = K[x]_(≤ 3) and B = K[x]_(≤ 1), the sub-quotient has mass 2. Here the ambient measured system has infinite mass.
-
-(AAC26, SS/FiniteMassSystems/FiniteMassSubmoduleSystemLaxHom.lean, over the submodule system of SS/MeasuredSystems/ProductSubmodules.lean; SS/FiniteMassSystems/IccSub.lean for the interval case κ = 1.)
-
-### 12.4 Lax morphisms and graded systems
-
-- (a) A lax morphism M → N of finite-mass systems is a family of monotone maps φ_ι : Sub_M(ι) → Sub_N(ι) with the following properties: rank(φ_ι A) = rank(A); φ_ι(W^ι) = W^ι; t(φ_ι A) ⊆ φ_κ(tA) and φ_ι(t⁻¹B) ⊆ t⁻¹(φ_κ B) for every κ × ι matrix t; and φ_(ι⊕κ)(A ⊕ B) = φ_ι(A) ⊕ φ_κ(B).
-- (b) Let M be a finite-mass system and C : W = c₀ ⊇ c₁ ⊇ ⋯ ⊇ c_n = 0 a finite chain in Sub(1), with J = {0, …, n − 1}. The graded system gr_C(M) is the sub-quotient (12.3) of ∏_(j∈J) c_j by ∏_(j∈J) c_(j+1) in Sub(J). Its module is ∏_j c_j/c_(j+1).
-  - The map S ↦ ∏_j (S ∩ c_j^ι + c_(j+1)^ι) is a lax morphism M → gr_C(M).
-  - The map (S_j)_j ↦ ∏_j S_j is a rank-preserving morphism from the product (12.2) of the sub-quotients c_j/c_(j+1) to gr_C(M). It sends the family of images of S in the c_j/c_(j+1) to the image of S under the lax morphism.
-
-Route:
-
-- *Rank of the lax map.* Modularity gives rank(S ∩ c_j^ι + c_(j+1)^ι) − rank(c_(j+1)^ι) = rank(S ∩ c_j^ι) − rank(S ∩ c_(j+1)^ι). The sum over j telescopes to rank(S).
-- *Lax conditions.* Image: t(S ∩ c_j^ι + c_(j+1)^ι) + c_(j+1)^κ ⊆ tS ∩ c_j^κ + c_(j+1)^κ, because t maps c_(j+1)^ι into c_(j+1)^κ. Preimages are similar. Direct sums are computed coordinatewise.
-- *The product morphism.* Products commute with ∩ and + in each j-coordinate, and with matrices acting on the ι-coordinates. Rank is additive on products (10.2). The image of S in c_j/c_(j+1) is S ∩ c_j^ι + c_(j+1)^ι.
-
-*Needs:* 12.2, 12.3, 10.2.
-
-**Checks.**
-
-- *Two-step chain.* Take the system of all subspaces of the powers of V = K², with rank the dimension (mass 2), and C : V ⊇ ℓ ⊇ 0. Then gr_C has module V/ℓ × ℓ, of mass 2. The lax map sends S to ((S + ℓ)/ℓ) × (S ∩ ℓ). So it sends a line ℓ′ ≠ ℓ to V/ℓ × 0 and sends ℓ to 0 × ℓ, both of rank 1.
-- *Lax, not a morphism.* For distinct lines ℓ′, ℓ″, both different from ℓ, the lax map sends ℓ′ ⊓ ℓ″ = 0 to 0, while the meet of the images of ℓ′ and ℓ″ is V/ℓ × 0. So it does not preserve meets.
-
-(AAC26, SS/FiniteMassSystems/FiniteMassSubmoduleSystemLaxHom.lean, MU/QuotientAndGradedSystems/SubBot.lean.) gr_C(M) is the analogue of the associated graded module of a filtered module; no statement here uses the comparison.
-
-### 12.5 Generated closures
-
-Let 𝒰 be a set of one-coordinate distinguished subspaces of a finite-mass system M. The rank-distance closure of the family generated by 𝒰 (9.4), with the module and relative size of M, is a finite-mass system.
-
-Route: intersection, sum, images and preimages do not increase rank distance (1.2(c), 10.2). So the closure of a family closed under them is again closed under them. By 1.3, increasing and decreasing sequences converge in rank distance to their joins and meets, which therefore lie in the closure.
-
-*Needs:* 9.4, 10.2, 10.3, 1.2, 1.3.
-
-**Checks.**
-
-- For 𝒰 = ∅ in the field system, the generated family is already closed and is the least system: in one coordinate it is {0, K}.
-- *One line.* In the system of all subspaces of the powers of K² with normalised dimension, the family generated by 𝒰 = {ℓ} is {0, ℓ, K²} in one coordinate. Rank distances are half-integers, so the family is closed, and ℓ has rank 1/2 in the resulting finite-mass system of mass 1.
-
-(AAC26, SS/FiniteMassSystems/GenClosure.lean.)
-
-### Examples
-
-Products of field systems; sub-quotients of K[x] of finite mass; the graded system of a line in K²; generated closures.
+(AAC26, SS/FiniteMassSystems/FiniteMassSubmoduleSystemLaxHom.lean.)
 
 ### Dependencies
 
-12.1 uses 9.3, 10.2–10.3 and 1.3. 12.2 uses 10.1–10.2. 12.3 uses 10.1–10.3 and 9.2. 12.4 uses 12.2–12.3. 12.5 uses 9.4, 10.2–10.3 and 1.2–1.3.
-
-## Layer 13: The coordinate algebra and independence
-
-### 13.1 The coordinate algebra
-
-For a submodule system M over R, let E(M) be the set of R-linear endomorphisms f of W whose graph {(w, f(w))} lies in Sub(2). It is an R-subalgebra of End(W). If A, B ∈ Sub(1) satisfy A ∩ B = 0 and A + B = W, there is exactly one idempotent e ∈ E(M) with e(W) = A and (1 − e)(W) = B.
-
-Every morphism φ : M → N of submodule systems over R (9.3) induces an R-algebra homomorphism E(M) → E(N), f ↦ f_φ, characterised by graph(f_φ) = φ(graph f). It is compatible with images: f_φ(φA) = φ(f(A)) for A ∈ Sub_M(1).
-
-Route:
-
-- *Subalgebra.* The graph of the identity is the image of W under the column (1, 1). The graph of r·f is the image of the graph of f under diag(1, r). The graph of f + g is the image under (w, u, v) ↦ (w, u + v) of the triples with (w, u) and (w, v) in the two graphs; this set of triples is an intersection of preimages. The graph of fg is obtained in the same way.
-- *Idempotents.* The graph of the projection onto A along B is the image of A ⊕ B under (a, b) ↦ (a + b, a). An idempotent is determined by its image and its kernel.
-- *Morphisms.* Let Γ = graph f. Its first projection is W, so the first projection of φ(Γ) is φ(W) = W_N. The subspace 0 × W is the preimage of 0 under the first projection, so φ(0 × W) = 0 × W_N, and φ(Γ) ∩ (0 × W_N) = φ(Γ ∩ (0 × W)) = φ(0) = 0. Hence φ(Γ) is the graph of an R-linear endomorphism of W_N, which lies in E(N) because φ(Γ) is distinguished. The identity, r·f, f + g and fg are obtained from W and the graphs of f and g by the same fixed images, preimages and intersections in every system, and φ commutes with all of them. f(A) is the second projection of Γ ∩ (A × W), which gives the compatibility with images.
-
-*Needs:* 9.1–9.3; Mathlib `Subalgebra`, `Module.End`, `AlgHom`.
-
-**Checks.**
-
-- *Fields.* For the field system of K^n, presented with W = K^n and all subspaces distinguished, E(M) is all of End(K^n).
-- *Least systems.* For W = ℤ/2 × ℤ/4 with the least system, the idempotent onto ℤ/2 × 0 along 0 × ℤ/4 is not in E(M), because ℤ/2 × 0 is not distinguished (9.4, Checks).
-- *The zero morphism.* For a field K, the field system with W = K has E(M) = End(K) = K. Its morphism onto the zero system induces K → 0, an R-algebra homomorphism that is neither injective nor ρ-preserving (compare 13.2(d)).
-
-(AAC26, SS/MeasuredSystems/KillScalar.lean, the algebra homomorphism of a morphism at the end of that file.)
-
-### 13.2 The rank metric on the coordinate algebra
-
-In a finite-mass system M, put ρ(f) = rank(f(W)) for f ∈ E(M).
-
-- (a) ρ(f + g) ≤ ρ(f) + ρ(g), ρ(fg) ≤ min(ρ(f), ρ(g)), and ρ(f) = 0 exactly when f = 0.
-- (b) *Graph criterion.* A distinguished Γ ⊆ W² whose first projection is W and with rank(Γ) = mass is the graph of an element of E(M).
-- (c) rd(graph f, graph g) = 2ρ(f − g). E(M) is complete for the metric ρ(f − g).
-- (d) For a rank-preserving morphism φ : M → N of finite-mass systems, the R-algebra homomorphism f ↦ f_φ of 13.1 preserves ρ and is injective.
-
-Route:
-
-- (a) (f + g)(W) ⊆ f(W) + g(W) and fg(W) ⊆ f(W). For distinguished A, f(A) is the second projection of graph(f) ∩ (A × W). That intersection has rank rank(A), by rank–nullity for the first projection, so rank(f(A)) ≤ rank(A) by rank–nullity for the second. With A = g(W) this gives ρ(fg) ≤ ρ(g). The last claim is strictness.
-- (b) By rank–nullity, Γ ∩ (0 × W) has rank mass − mass = 0, so it is 0 by strictness. Hence Γ is the graph of a function, which is linear because Γ is a submodule.
-- (c) graph f ∩ graph g projects isomorphically onto ker(f − g), which has rank mass − ρ(f − g). The graphs have rank mass. The graphs form a closed subset of the complete lattice Sub(2) (10.3, 1.3(c)), because the first projection and rank are continuous. Then (b) identifies the limits.
-- (d) By the compatibility with images in 13.1, f_φ(W_N) = φ(f(W)), so ρ(f_φ) = rank(φ(f(W))) = ρ(f). As f ↦ f_φ is additive, ρ(f_φ − g_φ) = ρ(f − g), which vanishes only for f = g by (a).
-
-*Needs:* 13.1, 10.2, 10.3, 12.1, 1.3.
-
-**Checks.**
-
-- *Matrices.* For n ≥ 1 and the field system of K^n with normalised dimension, ρ(f) = rank(f)/n. The metric ρ(f − g) is the normalised rank metric on matrices, which is complete because it is discrete.
-- *Rank-1 idempotents.* With n = 2, ρ(e₁₁) = ρ(e₂₂) = 1/2, ρ(e₁₁ + e₂₂) = 1 and ρ(e₁₁·e₂₂) = 0.
-
-(AAC26, SS/FiniteMassSystems/FinrankLeMinpoly.lean, SS/FiniteMassSystems/ExistsLimSig.lean.) E(M) with ρ parallels a rank function on a von Neumann regular ring, and the graph criterion parallels the coordinatisation of complemented modular lattices; no statement here uses the comparison.
-
-### 13.3 Independent families
-
-Let M be a finite-mass system over a commutative ring R, and 𝒰, 𝒰′ sets of one-coordinate distinguished subspaces. They are independent if rank(S ⊠ T) = rank(S)·rank(T) for all finite ι, κ, every S ∈ Sub(ι) in the family generated by 𝒰, and every T ∈ Sub(κ) in the family generated by 𝒰′.
-
-- (a) If some two families are independent, then W = 0 or the mass is 1.
-- (b) In one coordinate, S ⊠ T = S ∩ T. So independence gives rank(S ∩ T) = rank(S)·rank(T), as for independent events.
-
-Route:
-
-- (a) W lies in every generated family, as the preimage of 0 under the zero matrix, and W ⊠ W = W in one coordinate. So mass = mass², which forces mass 0 or 1, and mass 0 forces W = 0 by strictness.
-- (b) An array with one row and one column has its column in S and its row in T.
-
-*Needs:* 9.2, 9.4, 10.2.
-
-**Checks.**
-
-- *Tensor products.* For nonzero finite-dimensional spaces V, V′ over a field, W = V ⊗ V′ with all subspaces distinguished and rank = dim/(dim V·dim V′) is a finite-mass system of mass 1. The families {A ⊗ V′} and {V ⊗ B} are independent.
-  - Their generated subspaces in W^ι = V^ι ⊗ V′ and in W^κ = V ⊗ V′^κ are of the form A′ ⊗ V′ and V ⊗ B′.
-  - S ⊠ T = A′ ⊗ B′ in V^ι ⊗ V′^κ, of rank (dim A′/dim V)·(dim B′/dim V′).
-- *Mass 2.* In the product of two copies of a mass-1 system (12.2), no two families are independent.
-
-(AAC26, P/Framework/BinaryFormFiltrations/LocalConditionsAtPoints/Indep.lean, P/Framework/GaussianModelRealization/GaussianModels/BinaryGaussianModel.lean.) The source states independence for a finite-mass system over a field and without the mass hypothesis; the statement over a commutative ring is this roadmap's. (a) shows that it is satisfiable only at mass 0 or 1.
-
-### Examples
-
-Matrix algebras with the normalised rank metric; idempotents of complementary subspaces; tensor products V ⊗ V′ with their independent families.
-
-### Dependencies
-
-13.1 uses 9.1–9.3. 13.2 uses 13.1, 10.2–10.3, 12.1 and 1.3. 13.3 uses 9.2, 9.4 and 10.2.
+11.1 uses 9.3, 10.2–10.3 and 1.3. 11.2 uses 9.2 and 10.1–10.2.
 
 ## Downstream consumers
 
-ContinuousRankLatticesAndFiltrationsPartII continues the filtration strand. It is planned to use these sections:
-
-- 1.3(b), (c) and 1.4(b): directed joins as rank-distance limits, completeness of rd, and the measure algebra;
-- 3.1–3.4: square-integrable filtrations, the finite-step ones, reparametrisations and images;
-- 4.2–4.4: joint rank measures, marginals, slice measures and moments, and ν_(φ∘x, ψ∘y) as an image measure;
-- 5.1, 5.3, 6.2, 6.4: the distance with d² = ∫ (s − t)² dν_(x,y), the metric, completeness and density;
-- 7.1, 7.2: the sup-convolution and the moment identities M(x ∗ y, x ∗ y) = M(x, x) + M(y, y) + 2M(x, y) and M(x, x ∗ y) = M(x, x) + M(x, y) of 7.2(c);
-- 8.1, 8.3: supermodularity of S ↦ M(z, 1_S), the layer-cake identities, and the mixed-moment inequality;
-- 10.3, 12.1 and 11.4: the lattices Sub(ι), rank-preserving morphisms and actions, and ultraproducts of continuous rank lattices.
-
-LatticeSystemsWithRealScalingAndPlaces is planned to state lattice systems with a real shift and places as submodule systems and L² filtrations over them. RealisationOfMatrixRankFunctionals is planned to realise matrix rank functionals by submodule systems, using 1.2, 9.1–9.4, 10.1–10.3, 11.3, the outlined 11.5(a), 11.6 and the sub-quotient of 12.3.
+RealisationOfMatrixRankFunctionals uses 1.2, 9.1–9.4 and 10.1–10.3 for labelled matrices, column spans, lattice words and the rank formula.
 
 Existing roadmaps could cite results here:
 
@@ -1306,28 +992,19 @@ This roadmap owns:
 - bivariate survival functions on ℝ² and their measures (4.1);
 - submodule systems, morphisms, congruence preorders, generated families and the least system;
 - measured and finite-mass systems with their rank laws;
-- realisation of families of submodules, congruence quotients, separation, ultraproducts of continuous rank lattices and of measured systems, and completion;
-- rank-preserving and lax morphisms, finite products, sub-quotients, graded systems and generated closures;
-- the coordinate algebra, its rank metric, and independent families.
-
-Outside this roadmap, and belonging to ContinuousRankLatticesAndFiltrationsPartII, which continues it: Hadamard spaces and cones over them, the CAT(0) cone of L² filtrations, functional calculus, opposite filtrations, the canonical filtration of a supermodular degree, and ultralimits of filtrations. Outside this roadmap, and planned for later roadmaps of the source family (LatticeSystemsWithRealScalingAndPlaces for the first item, RealisationOfMatrixRankFunctionals for the second, and roadmaps planned under the names ArithmeticGaussianGeometriesPartII for the third and EntropyProfilesAndGaussianModels with its Part II for the fourth):
-
-- shift lattices, lattice systems with a real shift, closed systems over ℤ and places;
-- the realisation of labelled matrix rank functionals by submodule systems;
-- base change of finite-mass systems along algebraic field extensions;
-- partition paths and Gaussian models.
+- rank-preserving and lax morphisms.
 
 Roadmaps and libraries that use nearby words own other objects.
 
 - VonNeumannAlgebras V5.LatticeFinite owns the general theorem that the projections of a von Neumann algebra form a modular lattice exactly when it is finite. 1.4(c) uses only the faithful normal tracial case, and derives modularity from 1.1. VonNeumannAlgebras Layer 2 owns the measure algebra of a finite measure as a carrier of L² separability. 1.4(b) uses the Tau Ceti carrier directly.
-- Tau Ceti `TauCeti.RankDegree` treats lattices with an ℕ-valued strictly monotone modular rank and their Harder–Narasimhan filtrations. Its rank makes the lattice a real-valued lattice (1.1, Checks). Its filtrations bear on ContinuousRankLatticesAndFiltrationsPartII.
+- Tau Ceti `TauCeti.RankDegree` treats lattices with an ℕ-valued strictly monotone modular rank and their Harder–Narasimhan filtrations. Its rank makes the lattice a real-valued lattice (1.1, Checks).
 - CopulasAndDependenceBounds treats copulas and the Hoeffding covariance identity; 4.1 treats general survival functions.
 - MatroidOptimization and CooperativeGames own the greedy argument for set functions on all subsets of a finite set.
 - PadicFamilies uses "open-submodule system" for a different notion.
 
 Stated elsewhere and used here, not restated:
 
-- Mathlib: modular lattices, metric completeness, module length and dimension, Stieltjes measures, Radon–Nikodym derivatives, product and image measures, π-system uniqueness, Tonelli, Fubini and the layer-cake formula, convergence in measure, Fatou's lemma, dominated convergence, ultrafilters and filters closed under countable intersections.
+- Mathlib: modular lattices, metric completeness, module length and dimension, Stieltjes measures, Radon–Nikodym derivatives, product and image measures, π-system uniqueness, Tonelli, Fubini and the layer-cake formula, convergence in measure, Fatou's lemma and dominated convergence.
 - Tau Ceti: the measure algebra of sets of finite measure with its lattice operations and metric, and the submodularity predicate.
 - VonNeumannAlgebras: the complete projection lattice with Vigier's theorem and Kaplansky's parallelogram law (Layer 2), normal functionals (V4.Core) and the tracial predicate (V4.Normality), and the faithful normal trace of a II₁ factor with its values (Layer 5).
 
@@ -1349,15 +1026,14 @@ Stated elsewhere and used here, not restated:
 - `MeasureTheory/Integral/Bochner/Basic.lean`: `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`, used in 5.2 and 8.1.
 - `MeasureTheory/Function/ConvergenceInMeasure.lean`: `MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm_of_ne_top`, `MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae`, used in 6.1.
 - `MeasureTheory/Integral/Lebesgue/Add.lean`: `MeasureTheory.lintegral_liminf_le`, used in 6.2; `MeasureTheory/Integral/DominatedConvergence.lean`: `MeasureTheory.tendsto_integral_of_dominated_convergence`, used in 6.4.
-- `Algebra/Module/Pi.lean`: `LinearMap.pi`, `LinearMap.proj`; `LinearAlgebra/Pi.lean`: `Submodule.pi`; `Algebra/Module/Submodule/Map.lean`: `Submodule.map`, `Submodule.comap`; `LinearAlgebra/Quotient/Defs.lean`: `Submodule.mkQ`; used in Layers 9–13.
-- `Order/Hom/BoundedLattice.lean`: `BoundedLatticeHom`, used in 9.3; `Algebra/Algebra/Subalgebra/Basic.lean`: `Subalgebra`; `Algebra/Module/LinearMap/End.lean`: `Module.End`; `Algebra/Algebra/Hom.lean`: `AlgHom`; used in 13.1.
-- `Order/Filter/Ultrafilter/Defs.lean`: `Ultrafilter`; `Order/Filter/Germ/Basic.lean`: `Filter.Germ`; `Order/Filter/CountableInter.lean`: `CountableInterFilter`; `Topology/Basic.lean`: `le_nhds_lim`; used in 11.4–11.6.
+- `Algebra/Module/Pi.lean`: `LinearMap.pi`, `LinearMap.proj`; `LinearAlgebra/Pi.lean`: `Submodule.pi`; `Algebra/Module/Submodule/Map.lean`: `Submodule.map`, `Submodule.comap`; used in Layers 9–11.
+- `Order/Hom/BoundedLattice.lean`: `BoundedLatticeHom`, used in 9.3.
 - `Order/Bounds/Defs.lean`: `IsLUB`, `IsGLB`; `Order/Directed.lean`: `DirectedOn`; used in 1.3(d).
 - `Order/Sublattice.lean`: `Sublattice`, used in 8.2 and 10.3; `Order/BoundedOrder/Basic.lean`: `Subtype.boundedOrder`, used in 10.3.
 - `Topology/MetricSpace/Defs.lean`: `MetricSpace`, used in 1.2, 5.3 and 6.2; `Topology/Defs/Filter.lean`: `ContinuousWithinAt`, used in 4.1; `Analysis/Real/Sqrt.lean`: `Real.sqrt`, used in 5.1.
 - `MeasureTheory/Measure/Typeclasses/Finite.lean`: `MeasureTheory.IsFiniteMeasure`, used in 4.1–4.2; `MeasureTheory/Measure/Map.lean`: `MeasureTheory.Measure.map`, used in 4.4 and 7.1.
 - `Data/Matrix/Mul.lean`: `Matrix.mulVec`, which `matrixAct` agrees with for W = R, used in 9.1; `LinearAlgebra/Matrix/Module.lean`: `Matrix.Module.matrixModule`, `Matrix.Module.smul_apply`, the action of square matrices on ι → W, which `matrixAct` agrees with for κ = ι, used in 9.1; `Algebra/Module/Submodule/Map.lean`: `Submodule.comap_zero`, used in 10.3.
-- `ENNReal`, `MeasureTheory.IntegrableOn`, `Finsupp`, `Matrix`.
+- `ENNReal`, `MeasureTheory.IntegrableOn`, `Matrix`.
 
 ### From Tau Ceti
 
@@ -1374,6 +1050,7 @@ Stated elsewhere and used here, not restated:
 
 ## References
 
-- [AAC26] L. Alpöge, Anonymous and Claude, readable edition by A. V. Sutherland, *Lean proofs*, project 11-abc-roth-subspace-class-groups, GitHub repository AndrewVSutherland/alpoge-anon-claude, commit 91ea0fd, 2026; machine-written and unrefereed. Folders P/Framework/SubmoduleSystems and P/MetricUltralimits, with the two further files named in 9.2 and 13.3. Locators only.
+- [AAC26] L. Alpöge, Anonymous and Claude, readable edition by A. V. Sutherland, *Lean proofs*, project 11-abc-roth-subspace-class-groups, GitHub repository AndrewVSutherland/alpoge-anon-claude, commit 91ea0fd, 2026; machine-written and unrefereed. Folder P/Framework/SubmoduleSystems. Locators only.
+- [LSABC26] L. Sernau (repository owner), with Claude; proof credited to L. Alpöge et al., with Claude. *abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4*, a rewriting of the Lean proofs of the release of Alpöge et al., GitHub repository lsernau/abc-lean, commit 6b1a33c, 2026; machine-written and unrefereed. Files src/Lib/ValuedLattice/Basic.lean, src/Lib/ValuedLattice/RealFiltration/Basic.lean and src/Lib/ValuedLattice/RealFiltration/Sum.lean. Locators only.
 - [Li21] H. Li, *Bivariant and extended Sylvester rank functions*, J. Lond. Math. Soc. (2) 103 (2021), 222–249; arXiv 1901.07158v2, whose numbering is used. Definition 3.1 and Theorem 3.3; comparison for 10.1.
 - [Loc10] A. Lochmann, *Irreducible elements in metric lattices*, arXiv 1005.5155v1, 2010. Definition 3 and Lemma 4; comparison for 1.1–1.2.
