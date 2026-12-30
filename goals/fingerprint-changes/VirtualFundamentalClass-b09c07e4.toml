@@ -1,7 +1,7 @@
 [[section]]
 key = "VirtualFundamentalClass.4.1"
 from_fp = "a7f76491f87b"
-to_fp = "ac1f9578e50f"
+to_fp = "42fe20079719"
 fp_rule = 1
 kind = "strengthened"
 note = "The equivalence criterion is false if surjectivity of the action map is read as surjectivity of a morphism of schemes; the section now asks for it with an epimorphism of fppf sheaves."
