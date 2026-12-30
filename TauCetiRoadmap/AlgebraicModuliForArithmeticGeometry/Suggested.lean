@@ -20,9 +20,11 @@ Hilbert–Serre. Choosing degree-one algebra generators puts every standard fini
 algebra in the polynomial-ring formulation below. Geometric regularity of formal fibres and the
 approximation property have real definitions on Mathlib's rings, residue fields and completions.
 
-The geometric headlines need carriers beyond the pins. Layer 1's projective-bundle universal
-property and cohomology, coherent Grassmannians and flags, uniform regularity and boundedness
-need relative projective bundles with twists, relative ampleness and coherent Hilbert polynomials.
+The geometric headlines need carriers beyond the pins. The pinned Tau Ceti has the relative
+projective bundle with its twists, classifying maps and relative very ampleness; the uniqueness of
+the classifying map is still to prove. Layer 1's coherent Grassmannians and flags, uniform
+regularity and boundedness need relative Grassmannians of coherent sheaves and coherent Hilbert
+polynomials.
 Layer 2's Hom and automorphism representability need the corresponding parameter functors.
 Layer 3's effective descent on algebraic
 spaces and algebraicity of relative Hom and Weil restriction need algebraic spaces and their

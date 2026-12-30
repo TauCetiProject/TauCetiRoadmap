@@ -684,8 +684,11 @@ dimension.
 **Checks.**
 
 - `d = 2`: a tensor train with bond `(1, r, 1)` is a matrix of rank at most `r`.
-- A sum of two products of order `4` has all cut ranks `2`, and the TT-SVD returns bonds
-  `(1, 2, 2, 2, 1)`.
+- The sum `e₀⊗e₀⊗e₀⊗e₀ + e₁⊗e₁⊗e₁⊗e₁` has cut ranks `(2, 2, 2)` and minimal bonds
+  `(1, 2, 2, 2, 1)`: every cut has two ones in distinct rows and columns. For a general sum
+  of two product tensors, the cut ranks are at most `2`. For instance,
+  `e₀⊗e₀⊗e₀⊗e₀ + e₀⊗e₁⊗e₁⊗e₁` has cut ranks `(1, 2, 2)`: the two ones share the first
+  row at the first cut and occupy different rows and columns at the other two.
 - Negative control for `d ≥ 1`: with `d = 0`, a tensor train is the scalar `1`, while the cut
   condition is empty, so the characterization fails at every other scalar.
 

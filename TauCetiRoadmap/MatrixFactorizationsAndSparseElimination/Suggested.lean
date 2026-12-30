@@ -4,6 +4,7 @@ public import Mathlib
 public import TauCeti.Analysis.Normed.Ring.StableSequence
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
 public import TauCeti.LinearAlgebra.Matrix.Cholesky.Equiv
+public import TauCeti.Analysis.InnerProductSpace.LeastSquares.QR
 
 /-!
 # Matrix factorizations and sparse elimination: suggested target signatures
@@ -28,21 +29,19 @@ enumeration `α : Fin n → ℂ` of the roots of the characteristic polynomial w
 `spectralRadius ℂ A`, in `ℝ≥0∞`, and that of a real matrix is the one of `A.map (algebraMap ℝ ℂ)`.
 Every use of `⁻¹` on a matrix carries a determinant or unit hypothesis.
 
-`PerfectAndChordalGraphs` §1.1 owns `IsChordal` and `IsPerfectEliminationOrder`, and
-`GaussianLinearModels` §1.1 owns `IsLeastSquares`; they appear here as verbatim local copies whose
-docstrings name their owners.
+`PerfectAndChordalGraphs` §1.1 owns `IsChordal` and `IsPerfectEliminationOrder`. Their local
+copies name that roadmap in their docstrings.
 
-Eight declarations are proved here: they close in one step from Mathlib or Tau Ceti, or from a
-target of this file, and are Checks rather than targets (`l2OpNorm_eq_singularValues_zero`,
-`spectralRadius_map_le_l2OpNorm`, `spectralRadius_map_le_linftyOpNorm`,
-`isEigenvalueEnumeration_iff_map_univ`, `IsEigenvalueEnumeration.prod_eq_det_and_sum_eq_trace`,
-`isEigenvalueEnumeration_eigenvalues₀`, `isLeastSquaresSolution_iff_isLeastSquares`,
-`le_filledGraph`).
+The proved Checks are `l2OpNorm_eq_singularValues_zero`, `spectralRadius_map_le_l2OpNorm`,
+`spectralRadius_map_le_linftyOpNorm`, `isEigenvalueEnumeration_iff_map_univ`,
+`IsEigenvalueEnumeration.prod_eq_det_and_sum_eq_trace`, `isEigenvalueEnumeration_eigenvalues₀`,
+and `le_filledGraph`.
+
+The headlines of §§5.2, 6.1 and 6.2 are proved in the pinned Tau Ceti and are checked by name.
 
 Bold headlines of the README not stated here: the transport of the factorization of a matrix to
-its conjugate transpose (§2.1), the matrix form of the reordering theorem and the equality of fill
-counts (§7.3), and the identification of the reduced QR factor of a real matrix with the
-transposed Tau Ceti Cholesky factor of `Aᵀ A` (§5.2), each one step from a stated target.
+its conjugate transpose (§2.1), and the matrix form of the reordering theorem and the equality of
+fill counts (§7.3), each one step from a stated target.
 -/
 
 @[expose] public section
@@ -434,94 +433,6 @@ theorem exists_householder_mulVec_eq {m : ℕ} (x : Fin m → 𝕜) (i₀ : Fin 
       householder v *ᵥ x = Pi.single i₀ γ ∧ ‖γ‖ ^ 2 = ∑ i, ‖x i‖ ^ 2 := by
   sorry
 
-/-- 5.2: the full QR factorization: every matrix, of any shape and rank, is a unitary matrix
-times an upper trapezoidal one. -/
-theorem exists_unitary_mul_upperTrapezoidal {m n : ℕ} (A : Matrix (Fin m) (Fin n) 𝕜) :
-    ∃ Q ∈ unitary (Matrix (Fin m) (Fin m) 𝕜), ∃ R : Matrix (Fin m) (Fin n) 𝕜,
-      (∀ (i : Fin m) (j : Fin n), (j : ℕ) < i → R i j = 0) ∧ A = Q * R := by
-  sorry
-
-/-- 5.2: a reduced QR factorization: `Q` has orthonormal columns and `R` is upper triangular. -/
-def IsReducedQR {m n : ℕ} (A Q : Matrix (Fin m) (Fin n) 𝕜) (R : Matrix (Fin n) (Fin n) 𝕜) :
-    Prop :=
-  Qᴴ * Q = 1 ∧ R.IsUpperTriangular ∧ A = Q * R
-
-/-- 5.2: for `n ≤ m` every `m × n` matrix has a reduced QR factorization. -/
-theorem exists_isReducedQR {m n : ℕ} (A : Matrix (Fin m) (Fin n) 𝕜) (hnm : n ≤ m) :
-    ∃ Q R, IsReducedQR A Q R := by
-  sorry
-
-/-- 5.2: at full column rank the reduced QR factorization with positive real diagonal of `R` is
-unique. -/
-theorem existsUnique_isReducedQR {m n : ℕ} (A : Matrix (Fin m) (Fin n) 𝕜) (hA : A.rank = n) :
-    ∃! QR : Matrix (Fin m) (Fin n) 𝕜 × Matrix (Fin n) (Fin n) 𝕜,
-      IsReducedQR A QR.1 QR.2 ∧ ∀ i, 0 < RCLike.re (QR.2 i i) ∧ RCLike.im (QR.2 i i) = 0 := by
-  sorry
-
-/-- 5.2: in every reduced QR factorization `Rᴴ R = Aᴴ A`; at full column rank `R` is
-nonsingular and the columns of `Q` span the range of `A`. -/
-theorem IsReducedQR.gram_and_range {m n : ℕ} {A Q : Matrix (Fin m) (Fin n) 𝕜}
-    {R : Matrix (Fin n) (Fin n) 𝕜} (h : IsReducedQR A Q R) :
-    Rᴴ * R = Aᴴ * A ∧
-      (A.rank = n → R.det ≠ 0 ∧
-        LinearMap.range (Matrix.toEuclideanLin Q) = LinearMap.range (Matrix.toEuclideanLin A)) := by
-  sorry
-
-/-! ## Layer 6: linear least squares -/
-
-/-- 6.1: `x` minimizes the Euclidean residual `‖b - A x‖`. For `𝕜 = ℝ` this is
-`GaussianLinearModels`' `IsLeastSquares` of the linear map `Matrix.toEuclideanLin A`. -/
-def IsLeastSquaresSolution {m n : ℕ} (A : Matrix (Fin m) (Fin n) 𝕜)
-    (b : EuclideanSpace 𝕜 (Fin m)) (x : EuclideanSpace 𝕜 (Fin n)) : Prop :=
-  ∀ y, ‖b - Matrix.toEuclideanLin A x‖ ≤ ‖b - Matrix.toEuclideanLin A y‖
-
-/-- Local copy of `GaussianLinearModels` §1.1: `b` is a least-squares solution for the design `X`
-and the observation `y`: it minimizes the residual norm `‖y - X b‖` over the parameter space. -/
-def IsLeastSquares {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-    (X : E →ₗ[ℝ] F) (y : F) (b : E) : Prop :=
-  ∀ b' : E, ‖y - X b‖ ≤ ‖y - X b'‖
-
-/-- Check: over `ℝ` a least-squares solution is one in the sense of `GaussianLinearModels` §1.1
-for the design `Matrix.toEuclideanLin A`. -/
-theorem isLeastSquaresSolution_iff_isLeastSquares {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
-    (b : EuclideanSpace ℝ (Fin m)) (x : EuclideanSpace ℝ (Fin n)) :
-    IsLeastSquaresSolution A b x ↔ IsLeastSquares (Matrix.toEuclideanLin A) b x :=
-  Iff.rfl
-
-/-- 6.1: the characterizations of a least-squares solution over `ℝ` or `ℂ`: the normal equations,
-orthogonality of the residual to the range, and `A x = P b` for the orthogonal projector `P` onto
-the range. -/
-theorem isLeastSquaresSolution_tfae {m n : ℕ} (A : Matrix (Fin m) (Fin n) 𝕜)
-    (b : EuclideanSpace 𝕜 (Fin m)) (x : EuclideanSpace 𝕜 (Fin n)) :
-    List.TFAE
-      [IsLeastSquaresSolution A b x,
-        Matrix.toEuclideanLin (Aᴴ * A) x = Matrix.toEuclideanLin Aᴴ b,
-        ∀ y, inner 𝕜 (Matrix.toEuclideanLin A y) (b - Matrix.toEuclideanLin A x) = 0,
-        Matrix.toEuclideanLin A x =
-          (LinearMap.range (Matrix.toEuclideanLin A)).starProjection b] := by
-  sorry
-
-/-- 6.1: a least-squares solution exists; all of them have the same fitted value `A x`; and the
-solution is unique exactly when `A` has full column rank. -/
-theorem exists_isLeastSquaresSolution {m n : ℕ} (A : Matrix (Fin m) (Fin n) 𝕜)
-    (b : EuclideanSpace 𝕜 (Fin m)) :
-    (∃ x, IsLeastSquaresSolution A b x) ∧
-      (∀ x y, IsLeastSquaresSolution A b x → IsLeastSquaresSolution A b y →
-        Matrix.toEuclideanLin A x = Matrix.toEuclideanLin A y) ∧
-      ((∀ x y, IsLeastSquaresSolution A b x → IsLeastSquaresSolution A b y → x = y) ↔
-        A.rank = n) := by
-  sorry
-
-/-- 6.2: with a reduced QR factorization and nonsingular `R`, the least-squares solution is
-`R⁻¹ Qᴴ b`. -/
-theorem isLeastSquaresSolution_iff_of_isReducedQR {m n : ℕ} {A Q : Matrix (Fin m) (Fin n) 𝕜}
-    {R : Matrix (Fin n) (Fin n) 𝕜} (h : IsReducedQR A Q R) (hR : R.det ≠ 0)
-    (b : EuclideanSpace 𝕜 (Fin m)) (x : EuclideanSpace 𝕜 (Fin n)) :
-    IsLeastSquaresSolution A b x ↔
-      x = Matrix.toEuclideanLin R⁻¹ (Matrix.toEuclideanLin Qᴴ b) := by
-  sorry
-
 /-! ## Layer 7: sparse elimination -/
 
 section Sparse
@@ -671,5 +582,15 @@ end Sparse
 #check @TauCeti.one_le_conditionNumber
 #check @TauCeti.cholesky_mul_transpose
 #check @TauCeti.eq_cholesky_of_mul_transpose_self_eq
+#check @Matrix.IsReducedQR
+#check @Matrix.exists_unitary_mul_upperTrapezoidal
+#check @Matrix.exists_isReducedQR
+#check @Matrix.existsUnique_isReducedQR
+#check @Matrix.IsReducedQR.gram_and_range
+#check @Matrix.IsReducedQR.transpose_eq_cholesky
+#check @LinearMap.IsLeastSquares
+#check @Matrix.isLeastSquares_toEuclideanLin_tfae
+#check @Matrix.exists_isLeastSquares_toEuclideanLin
+#check @Matrix.isLeastSquares_toEuclideanLin_iff_of_isReducedQR
 
 end TauCetiRoadmap.MatrixFactorizationsAndSparseElimination

@@ -1849,7 +1849,7 @@ JacobianChallenge Layer A supplies `LineBundleClass X`, its tensor group, dual a
 
 ### Supplied algebraic constructions and categorical comparisons
 
-Use [AlgebraicKTheory, conventions and A0–A6](../AlgebraicKTheory/README.md#conventions-dependencies-and-ownership) for the following algebraic inputs.
+Use [AlgebraicKTheory, conventions and A0–A6](../AlgebraicKTheory/README.md#conventions) for the following algebraic inputs.
 
 | Local notation | Supplier and convention transport |
 | --- | --- |

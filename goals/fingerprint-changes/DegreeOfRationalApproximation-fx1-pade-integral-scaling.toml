@@ -1,0 +1,15 @@
+[[section]]
+key = "DegreeOfRationalApproximation.3m"
+from_fp = "5d2abef94145"
+to_fp = "1aeecf6c8477"
+fp_rule = 1
+kind = "editorial"
+note = "Only the proof route and a check change: the common scale in the negative-axis integrals is (4m)!, checked at m = 1 and x = 1. The statement is unchanged."
+
+[[section]]
+key = "DegreeOfRationalApproximation.5.3"
+from_fp = "3a7e09045c94"
+to_fp = "6d2e884332e1"
+fp_rule = 1
+kind = "editorial"
+note = "Only the proof route and a check change: the common scale in the negative-axis integrals is (4m)!, checked at m = 1 and x = 1. The statement is unchanged."

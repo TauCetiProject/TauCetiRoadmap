@@ -37,8 +37,8 @@ The fourth is the theorem of Frenkel and Zhu: for every connected reductive `G` 
 and distinct opers can have isomorphic connections, such as the `PGL₂`-opers `q = 0` and `q = 1`.
 For `G = GL_n` it is the cyclic-vector theorem, proved here in general: over a differential field of
 characteristic zero with nonzero derivation, every finite-dimensional differential module `(V, D)`
-has a vector `v` with `v, Dv, …, D^(n−1)v` a basis, `n = dim V`. `Suggested.lean` states the first
-two theorems and the cyclic-vector theorem.
+has a vector `v` with `v, Dv, …, D^(n−1)v` a basis, `n = dim V`. Tau Ceti has the cyclic-vector
+theorem (§6.2); `Suggested.lean` states the first two theorems.
 
 The roadmap builds on ReductiveGroups for reductive groups and their complex points,
 on ReductiveGroupsPartII for the Cartan and Iwahori–Bruhat decompositions over `ℂ((t))`, and on
@@ -1753,13 +1753,14 @@ subgroups.
 Define a differential module over a differential field `(F, ∂)` as a finite-dimensional
 `F`-vector space `V` with an additive map `D : V → V` satisfying `D(fv) = ∂(f)v + f·Dv`, and a
 cyclic vector of `V` as a `v ∈ V` whose iterates `v, Dv, …, D^(n−1)v`, `n = dim V`, form a basis.
-In `Suggested.lean` the differential field is a field with Mathlib's `Differential` structure,
-the Leibniz rule for `D : V →+ V` is the predicate `IsDifferentialModuleMap`, and the theorem is
-`exists_cyclicVector`. Prove the cyclic-vector theorem: if `F` has characteristic zero and
-`∂ ≠ 0`, every differential module over `F` has a cyclic vector (Deligne, *Équations
-différentielles à points singuliers réguliers*, Ch. II, Lemme 1.3, pp. 42–43: with `m` maximal such
-that some `e` has `e, De, …, D^(m−1)e` independent and `t ∈ F` with `∂t ≠ 0`, the vectors
-`e + λ t^k f` for rational `k` and scalars `λ` force `m = n`). Prove Katz's explicit form as a
+The differential field is a field with Mathlib's `Differential` structure, and the Leibniz rule for
+`D : V →+ V` is Tau Ceti's predicate `TauCeti.IsDifferentialModuleMap`. The cyclic-vector theorem
+is Tau Ceti's `TauCeti.exists_cyclicVector`; use it and do not prove it again: if `F` has
+characteristic zero and `∂ ≠ 0`, every differential module over `F` has a cyclic vector (Deligne,
+*Équations différentielles à points singuliers réguliers*, Ch. II, Lemme 1.3, pp. 42–43: with `m`
+maximal such that some `e` has `e, De, …, D^(m−1)e` independent and `t ∈ F` with `∂t ≠ 0`, the
+vectors `e + λ t^k f` for rational `k` and scalars `λ` force `m = n`). Prove Katz's explicit form as
+a
 second route: if `(n−1)!` is invertible in `F`, `∂t = 1`, `e` is a basis and `a_0, …, a_(n(n−1))`
 are distinct constants, then one of the explicit candidates `c(e, t − a_i)` is cyclic (Katz,
 *A simple algorithm for cyclic vectors*, Theorems 1 and 2, pp. 65–66).
@@ -1771,10 +1772,10 @@ condition, equivalently a cyclic vector up to the Borel gauge. Derive the lattic
 `ℂ`-subspaces commensurable with an `O`-lattice and prove finiteness of the horizontal kernel.
 FormalLaurentPuiseux supplies the field `ℂ((t))` and its derivation.
 
-- `exists_cyclicVector`: for a field `F` with `CharZero F` and a derivation `∂ ≠ 0`, every
-  finite-dimensional `F`-vector space `V` with an additive `D : V → V` satisfying
-  `IsDifferentialModuleMap` has a `v` whose iterates `v, Dv, …, D^(n−1)v`, `n = dim_F V`, are
-  linearly independent, hence a basis in which `D` is the companion matrix of one monic scalar
+- `TauCeti.exists_cyclicVector` (in Tau Ceti): for a field `F` with `CharZero F` and a derivation
+  `∂ ≠ 0`, every finite-dimensional `F`-vector space `V` with an additive `D : V → V` satisfying
+  `TauCeti.IsDifferentialModuleMap` has a `v` whose iterates `v, Dv, …, D^(n−1)v`, `n = dim_F V`,
+  are linearly independent, hence a basis in which `D` is the companion matrix of one monic scalar
   differential equation of order `dim V` (Deligne, Ch. II, p. 50); neither hypothesis can be
   dropped.
 - For `GL_n`, the oper reduction theorem is the cyclic-vector theorem; the Borel is the
@@ -1802,7 +1803,8 @@ FormalLaurentPuiseux supplies the field `ℂ((t))` and its derivation.
 - The horizontal kernel of `∂ + a` on `ℂ((t))` is `ℂ` if `a ∈ dlog(ℂ((t))ˣ)` and `0` otherwise,
   finite in both cases.
 
-*Needs:* FormalLaurentPuiseux L2; §2.2; Mathlib `Derivation` and `Module.Basis`.
+*Needs:* FormalLaurentPuiseux L2; §2.2; Tau Ceti `TauCeti.IsDifferentialModuleMap` and
+`TauCeti.exists_cyclicVector`; Mathlib `Derivation` and `Module.Basis`.
 
 ### 6.3 Schubert cycles, Borel–Moore homology and the Kazhdan–Lusztig involutions (F6.3)
 
@@ -2625,6 +2627,9 @@ intrinsic descriptions.
   manifold structure in which all the embeddings are local diffeomorphisms has the same maximal
   atlas. Applied to ReductiveGroups 3A.5d's charts on the fixed model (§2.4 and its §4.3 group
   application).
+- `TauCeti.IsDifferentialModuleMap` and `TauCeti.exists_cyclicVector` in
+  `TauCeti/RingTheory/Derivation/CyclicVector.lean`: the Leibniz predicate and the cyclic-vector
+  theorem of §6.2.
 - `ContinuousMonoidHom.exists_mem_nhds_one_forall_le_ker` in
   `TauCeti/Analysis/Normed/Algebra/NoSmallSubgroups.lean`: a neighbourhood of `1` in a normed
   algebra's unit group containing no nontrivial subgroup, for Layer 6.

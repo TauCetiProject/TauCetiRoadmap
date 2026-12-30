@@ -5,6 +5,7 @@ public import TauCeti.Analysis.Normed.Ring.StableSequence
 public import TauCeti.Analysis.InnerProductSpace.Sylvester.Basic
 public import TauCeti.LinearAlgebra.End.JordanChain.Basic
 public import TauCeti.LinearAlgebra.Matrix.Companion.Pencil
+public import TauCeti.LinearAlgebra.Matrix.SylvesterMap.Basic
 
 /-!
 # Matrix functions and matrix equations: suggested target signatures
@@ -27,6 +28,9 @@ of an eigenvalue `μ` of `A` is its multiplicity as a root of the minimal polyno
 
 Two definitions are verbatim local copies of those of LinearSystemsAndControl §1.1
 (`reachableSubspace`, `IsControllable`), over an arbitrary field.
+
+The three headlines of §5.1 are proved in the pinned Tau Ceti and are checked by name at the end of
+the file.
 
 Three declarations are proved here, as sanity checks, not targets: `commute_primaryFunction`,
 `isHermitian_of_lyapunov` and `reachabilityGramian_spec`.
@@ -431,22 +435,6 @@ theorem norm_padeBackwardError_le (m s : ℕ) {A : 𝔸}
 
 variable {m' : Type*} [Fintype m'] [DecidableEq m']
 
-/-- The Sylvester map `X ↦ A X - X B` on `m' × n` matrices. -/
-def sylvesterMap (A : Matrix m' m' ℂ) (B : Matrix n n ℂ) :
-    Matrix m' n ℂ →ₗ[ℂ] Matrix m' n ℂ :=
-  mulLeftLinearMap n ℂ A - mulRightLinearMap m' ℂ B
-
-/-- 5.1 The spectrum of the Sylvester map is the set of differences `λ - μ`. -/
-theorem spectrum_sylvesterMap (A : Matrix m' m' ℂ) (B : Matrix n n ℂ) :
-    spectrum ℂ (sylvesterMap A B) = image2 (· - ·) (spectrum ℂ A) (spectrum ℂ B) := by
-  sorry
-
-/-- 5.1 The Sylvester equation is uniquely solvable for every right side if and only if the
-spectra of `A` and `B` are disjoint. -/
-theorem bijective_sylvesterMap_iff (A : Matrix m' m' ℂ) (B : Matrix n n ℂ) :
-    Function.Bijective (sylvesterMap A B) ↔ Disjoint (spectrum ℂ A) (spectrum ℂ B) := by
-  sorry
-
 /-- 5.2 The contour solution on a circle separating the two spectra. -/
 theorem sylvesterMap_circleIntegral (A : Matrix m' m' ℂ) (B : Matrix n n ℂ) (C : Matrix m' n ℂ)
     {c : ℂ} {R : ℝ} (hA : spectrum ℂ A ⊆ Metric.ball c R)
@@ -483,7 +471,7 @@ theorem isHermitian_of_lyapunov {A X C : Matrix n n ℂ}
     (hA : Function.Bijective (sylvesterMap A (-Aᴴ))) (hC : C.IsHermitian)
     (hX : A * X + X * Aᴴ = C) : X.IsHermitian := by
   have key : ∀ Y : Matrix n n ℂ, sylvesterMap A (-Aᴴ) Y = A * Y + Y * Aᴴ := fun Y => by
-    simp [sylvesterMap, sub_eq_add_neg]
+    simp [sub_eq_add_neg]
   have hXH : A * Xᴴ + Xᴴ * Aᴴ = C := by
     have := congrArg conjTranspose hX
     rw [conjTranspose_add, conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose,
@@ -721,6 +709,10 @@ end TauCetiRoadmap.MatrixFunctionsAndMatrixEquations
 #check @TauCeti.companionPencil
 #check @TauCeti.det_companionPencil
 #check @ContinuousLinearMap.sylvester
+#check @Matrix.sylvesterMap
+#check @Matrix.sylvesterMap_apply
+#check @Matrix.spectrum_sylvesterMap
+#check @Matrix.bijective_sylvesterMap_iff
 #check @spectrum.map_polynomial_aeval
 #check @intervalIntegral.norm_integral_le_integral_norm
 #check @HasFDerivAt

@@ -612,9 +612,12 @@ The two cases stay separate: `1/(2 − 4θ)` at `θ = 1/2` is the junk value `0`
 `IsStarNormal`.
 
 **Checks.**
-- `θ = 0` (explicit Euler): the condition is `dτ/h² ≤ 1/2`; for `m = 9` the largest power norms
-  at the threshold are `0.951` (`θ = 0`), `0.975` (`θ = 1/4`), `0.990` (`θ = 2/5`), and at `1.05`
-  times the threshold `12651`, `112`, `6.6` (computed, powers up to `200`).
+- For explicit Euler the sufficient step condition is `dτ/h² ≤ 1/2`. Let `m = 9`, write `μ = dτ/h²`,
+  and consider `1 ≤ k ≤ 200`. At `μ = 1/(2 − 4θ)` the largest values of `‖R^k‖` are about `0.951057`,
+  `0.975225`, and `0.990016` for `θ = 0`, `1/4`, and `2/5`, respectively. At `μ = 1.05/(2 − 4θ)`
+  they are about `13266.1`, `115.102`, and `6.67422`. The step eigenvalues are
+  `r(−4μ sin²(jπ/20))` for `j = 1, …, 9`, so the largest positive-power norm is the maximum of
+  their absolute values at `k = 1` when this maximum is at most `1`, and its `200`th power otherwise.
 - `θ = 1/2, 3/4, 1` with `τ = 100`: every power has norm at most `1` (computed).
 - Negative control: `θ < 0` is excluded since `1 − θτA` can be singular; for `θ = −1`, `m = 1`,
   `d = h = 1`, `τ = 1/2`, `1 − θτA = 1 + (1/2)(−2) = 0`.

@@ -161,6 +161,7 @@ body:
         - BrownianSnakeExcursions
         - BunGAndNewtonStrata
         - CATZeroSpaces
+        - CATZeroSpacesPartII
         - CFSGBasicProperties
         - CFSGStatement
         - CMRankZeroConverse
@@ -309,6 +310,7 @@ body:
         - DiamondSixOperations
         - DiamondsAndVStacks
         - DiamondsAndVStacksPartII
+        - DiffeomorphismGroupsOfThreeManifolds
         - DifferentialEntropyAndEntropyPower
         - DifferentialGeometry
         - DifferentialPosets
@@ -384,6 +386,7 @@ body:
         - EquivalenceOfGaussianMeasuresAndInfillAsymptotics
         - EquivariantGlNLinkHomology
         - EquivariantIntersectionTheory
+        - EquivariantKhovanovHomology
         - EquivariantLayersAndConvolutionalNetworks
         - ErdosProgressionPowers
         - EtaleCohomologyFoundations
@@ -473,6 +476,7 @@ body:
         - FractionalIntegralsAndAbelIntegralEquations
         - FreeGroupsAndLimitGroups
         - FreeProbability
+        - FubiniStudyMeasure
         - FuchsianOrbifolds
         - FuchsianOrbifoldsPartII
         - FukayaTheory
@@ -521,6 +525,7 @@ body:
         - GeometricSatakeAndFusion
         - GeometricSatakeAndFusionPartII
         - GeometricTopology
+        - GeometricTopologyPartII
         - GeometricWaveEquations
         - GeometryOfNumbersAndQuadraticArithmetic
         - GeometryOfNumbersAndQuadraticArithmeticPartII
@@ -562,6 +567,7 @@ body:
         - GroupTheoreticMatrixMultiplication
         - GrowthFragmentationSpinesAndIntrinsicArea
         - GrowthFragmentations
+        - GuilleminKazhdan
         - HabiroCohomologyFoundations
         - HabiroCohomologyFoundationsPartII
         - HabiroCyclotomicCompletions
@@ -694,6 +700,7 @@ body:
         - KernelsAndSpectralMethods
         - KestenAmenabilityAndSpectralRadius
         - KestenStigumAndCriticalBranching
+        - KhovanovArcAlgebras
         - KhovanovHomology
         - KineticHypocoercivity
         - KleinianGroups
@@ -707,6 +714,7 @@ body:
         - LabelledPosetsAndRankSelection
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
+        - LanglandsOverFunctionFields
         - LanglandsParameterStacks
         - LanglandsParametersAndPacketsDictionary
         - LaplaceTransformConditionalConvergenceAndAbscissae
