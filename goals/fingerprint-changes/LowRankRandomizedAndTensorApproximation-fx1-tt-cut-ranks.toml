@@ -1,0 +1,7 @@
+[[section]]
+key = "LowRankRandomizedAndTensorApproximation.6.1"
+from_fp = "9b0eaedb5b2d"
+to_fp = "c93050d29997"
+fp_rule = 1
+kind = "strengthened"
+note = "The corrected check distinguishes cut rank at most two from minimal bonds and adds an explicit rank drop for a tensor that still needs two product terms."
