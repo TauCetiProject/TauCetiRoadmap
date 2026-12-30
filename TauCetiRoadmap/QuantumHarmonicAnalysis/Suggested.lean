@@ -8,6 +8,7 @@ import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import TauCeti.Analysis.InnerProductSpace.StrongUnitary.Basic
 import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Scale
 import TauCeti.Analysis.OperatorIdeal.Family.TraceClass.Trace
+import TauCeti.RepresentationTheory.Continuous.Unitary.Schur.Orthogonality
 import TauCeti.RepresentationTheory.ProjectiveRepresentation.Basic
 
 /-!
@@ -49,6 +50,16 @@ def translate (D : Lift G H) (x : G) (A : B) : B :=
 theorem translate_mul (D : Lift G H) (x y : G) (A : B) :
     translate D (x * y) A = translate D x (translate D y A) := sorry
 
+/-- §1.1. A coefficient normalization, also usable with a supplied Haar measure. -/
+def Moyal [MeasurableSpace G] (D : Lift G H) (μ : Measure G) : Prop :=
+  ∀ u v : H, MemLp (fun x => inner ℂ (D.U x v) u) 2 μ ∧
+    (∫ x, ‖inner ℂ (D.U x v) u‖ ^ 2 ∂μ) = ‖u‖ ^ 2 * ‖v‖ ^ 2
+
+/-- §1.1. Invariance of closed subspaces is insensitive to a scalar phase. -/
+def Lift.IsTopologicallyIrreducible (D : Lift G H) : Prop :=
+  Nontrivial H ∧ ∀ V : Submodule ℂ H, IsClosed (V : Set H) →
+    (∀ x : G, ∀ v ∈ V, D.U x v ∈ V) → V = ⊥ ∨ V = ⊤
+
 /-- §1.2. Lift conjugation to the normed trace class. -/
 theorem exists_traceAction (D : Lift G H) :
     ∃ α : G → S ≃ₗᵢ[ℂ] S, (∀ x T, (α x T).toContinuousLinearMap =
@@ -70,14 +81,49 @@ theorem exists_integrated_translate [IsTopologicalGroup G] [LocallyCompactSpace 
       ∀ u v : H, inner ℂ v (R.toContinuousLinearMap u) =
         ∫ x, f x * inner ℂ v (translate D x T.toContinuousLinearMap u) ∂μ := sorry
 
+section FormalDegree
+
+variable [MeasurableSpace G] (D : Lift G H) {μ : Measure G} {d : ℝ}
+
+/-- §1.4. The same extended-integral convention as ContRepresentation.HasFormalDegree. -/
+def HasProjectiveFormalDegree (D : Lift G H) (μ : Measure G) (d : ℝ) : Prop :=
+  0 < d ∧ ∀ v u : H, (∫⁻ x, ‖inner ℂ (D.U x v) u‖ₑ ^ 2 ∂μ) =
+    ENNReal.ofReal (‖v‖ ^ 2 * ‖u‖ ^ 2 / d)
+
+theorem hasProjectiveFormalDegree_iff (π : ContRepresentation ℂ G H)
+    (hπ : ∀ x v, π x v = D.U x v) :
+    HasProjectiveFormalDegree D μ d ↔ π.HasFormalDegree μ d := sorry
+
+theorem degree_smul_measure (hd : HasProjectiveFormalDegree D μ d) {c : ℝ} (hc : 0 < c) :
+    HasProjectiveFormalDegree D (ENNReal.ofReal c • μ) (d / c) := sorry
+
+variable [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G]
+  [SecondCountableTopology G] [BorelSpace G] [μ.IsHaarMeasure] [μ.Regular]
+
+/-- One nonzero pair suffices for unimodular groups. -/
+theorem existsUnique_projectiveFormalDegree [μ.IsInvInvariant]
+    (hirr : D.IsTopologicallyIrreducible) {u₀ v₀ : H} (hu : u₀ ≠ 0) (hv : v₀ ≠ 0)
+    (hsq : MemLp (fun x => inner ℂ (D.U x v₀) u₀) 2 μ) :
+    ∃! d : ℝ, HasProjectiveFormalDegree D μ d := sorry
+
+theorem projective_orthogonality (hd : HasProjectiveFormalDegree D μ d) (u v a b : H) :
+    MemLp (fun x => inner ℂ (D.U x v) u) 2 μ ∧
+    (∫ x, inner ℂ (D.U x v) u * conj (inner ℂ (D.U x b) a) ∂μ) =
+      inner ℂ a u * inner ℂ v b / (d : ℂ) := sorry
+
+theorem moyal_of_projectiveFormalDegree (hd : HasProjectiveFormalDegree D μ d) :
+    Moyal D (ENNReal.ofReal d • μ) := sorry
+
+theorem compact_projectiveFormalDegree [CompactSpace G] [IsProbabilityMeasure μ]
+    (hirr : D.IsTopologicallyIrreducible) :
+    FiniteDimensional ℂ H ∧ HasProjectiveFormalDegree D μ (Module.finrank ℂ H) := sorry
+
+end FormalDegree
+
 variable [LocallyCompactSpace X] [T2Space X] [SecondCountableTopology X]
   [MeasurableSpace X] [BorelSpace X] [Nontrivial H]
 
-/-- §1.4. Normalization at the coefficient level. -/
-def Moyal (D : Lift X H) (μ : Measure X) : Prop :=
-  ∀ u v : H, MemLp (fun x => inner ℂ (D.U x v) u) 2 μ ∧
-    (∫ x, ‖inner ℂ (D.U x v) u‖ ^ 2 ∂μ) = ‖u‖ ^ 2 * ‖v‖ ^ 2
-
+/-- §1.5. The scalar commutator on an abelian phase group. -/
 def commutator (D : Lift X H) (x ξ : X) : ℂ :=
   (D.m x ξ : ℂ) * conj (D.m ξ x : ℂ)
 

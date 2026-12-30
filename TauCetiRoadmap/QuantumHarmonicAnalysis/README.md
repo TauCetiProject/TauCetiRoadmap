@@ -6,7 +6,10 @@ bounded function gives a positive quantization map. Testing an observable
 against the same translates gives its Berezin transform. Which quantizations
 arise this way, and how much does one such measurement determine?
 
-Start with strongly continuous projective unitary actions. On a second-countable
+For a strongly continuous irreducible projective unitary action on a
+second-countable unimodular locally compact group, a single square-integrable
+coefficient of two nonzero vectors gives orthogonality of all coefficients
+after rescaling Haar measure by the formal degree. On a second-countable
 locally compact abelian phase group with normalized coefficient orthogonality,
 prove Young inequalities for averaging operators against functions, and classify normal
 positive unital translation-covariant maps between bounded functions and
@@ -23,7 +26,7 @@ supplies operator norms and finite-rank tests. HeisenbergImprimitivity
 supplies the phase-space shifts on a group and its dual. TimeFrequencyAnalysis
 identifies the Euclidean rank-one case with localization.
 
-Layer 1 builds translations and normalized models. Layer 2 establishes
+Layer 1 builds translations, formal degrees and normalized models. Layer 2 establishes
 convolution estimates. Layer 3 identifies the Fourier transforms and proves
 the algebra and module laws. Layer 4 develops mixed-state localization directly from Layer 2.
 Layer 5 proves approximation, injectivity and Tauberian theorems.
@@ -31,8 +34,8 @@ Layer 5 proves approximation, injectivity and Tauberian theorems.
 ## Conventions
 
 Groups are second-countable locally compact Hausdorff groups with Borel
-measurable spaces and fixed left Haar measures. Use a nonzero separable
-complex Hilbert space `H`. Inner products are linear in the second argument.
+measurable spaces and fixed left Haar measures. Use a nonzero complex
+Hilbert space `H`, assumed separable except in §1.4. Inner products are linear in the second argument.
 Write `u ⊗ v` for the rank-one map `w ↦ ⟪v,w⟫ u`, `B(H)` for bounded operators,
 `K(H)` for compact ones and `Sᵖ` for Schatten classes, `1 ≤ p < ∞`.
 Use the normed trace-class carrier for `S¹`. The library's Schatten class
@@ -49,7 +52,7 @@ membership or integrability assertion unless it is already a hypothesis.
 
 ## Layer 1: Translations and phase spaces
 
-### 1.1 Projective lifts and conjugation
+### 1.1 Projective lifts, conjugation and coefficient normalization
 
 Bundle `U : G → StrongUnitary ℂ H` and a continuous normalized multiplier
 `m : G × G → 𝕋` with `U` continuous in the strong topology. Use
@@ -66,7 +69,16 @@ Rephasing by a continuous `c : G → 𝕋` with `c(1)=1` replaces `m(x,y)` by
 `c(x)c(y)conj(c(xy))m(x,y)` and leaves `α` unchanged.
 Compare Luef–Skrettingland [LS], Lemma 3.1, p. 9.
 
-*Needs:* Tau Ceti `StrongUnitary.linearIsometryEquiv`, `StrongUnitary.continuous_iff_forall_continuous`, `IsProjectiveRep`, `IsProjectiveRep.rescale`, `ContRepresentation.IsUnitary`. Mathlib `InnerProductSpace.rankOne`.
+Define topological irreducibility by requiring the only closed linear
+subspaces invariant under all `Uₓ` to be zero and the whole space.
+For an honest representation prove agreement with
+`ContRepresentation.isTopologicallyIrreducible_iff_forall_closed_invariant`.
+For any Haar measure `μ` define `Moyal U μ` to mean that for all `u,v`
+the function `x ↦ ⟪Uₓv,u⟫` is in `L²(μ)` with squared norm `‖u‖² ‖v‖²`.
+Prove invariance under rephasing and uniqueness of this Haar scale when
+it exists. The phase-space theory takes this identity as an input.
+
+*Needs:* Tau Ceti `StrongUnitary.linearIsometryEquiv`, `StrongUnitary.continuous_iff_forall_continuous`, `IsProjectiveRep`, `IsProjectiveRep.rescale`, `ContRepresentation.IsUnitary` and `ContRepresentation.isTopologicallyIrreducible_iff_forall_closed_invariant`. Mathlib `InnerProductSpace.rankOne`, `MeasureTheory.MemLp` and uniqueness of regular Haar measure.
 
 ### 1.2 Ideal actions and trace correlations
 
@@ -115,12 +127,71 @@ no unweighted L¹ estimate on correlations for a general group.
 
 *Needs:* §§1.1–1.2. BanachAlgebras §§7.2–7.3. Mathlib Bochner integration, Haar inversion and Fubini.
 
-### 1.4 Normalized coefficients, duality and parity
+### 1.4 Projective square integrability and formal degree
+
+Let `G` be unimodular with fixed regular left Haar measure `μ`. Take a
+strongly continuous projective unitary lift as in §1.1 on a nonzero complex
+Hilbert space. Assume topological irreducibility. Here deduce separability
+from irreducibility. The orbit of each nonzero vector is separable by
+second countability and strong continuity, and its closed linear span is
+invariant and hence all of `H`. Assume explicitly that for some `u₀ ≠ 0` and `v₀ ≠ 0`,
+`x ↦ ⟪Uₓv₀,u₀⟫` lies in `L²(μ)`.
+
+Prove that all coefficients belong to `L²(μ)` and there is a unique
+`d_U(μ) > 0` such that for all `u,v,a,b`,
+
+    ∫ ⟪Uₓv,u⟫ conj(⟪Uₓb,a⟫) dμ(x) = ⟪a,u⟫ ⟪v,b⟫ / d_U(μ).
+
+Use the squared-norm identity with the nonnegative extended integral as
+the degree predicate. Prove its equivalence for a genuine lift to
+`ContRepresentation.HasFormalDegree`. Give separate results for existence
+and uniqueness from one coefficient, and the mixed identity from a supplied
+degree. Prove invariance under rephasing, and for `c > 0` prove
+
+    d_U(c μ) = d_U(μ)/c,      Moyal U (d_U(μ) μ).
+
+In particular this constructs the Moyal input of §1.1 on an abelian phase
+group independently of parity and self-duality. Conversely, Moyal gives
+degree one for the supplied Haar measure.
+
+Use the circle extension of OperatorAlgebraDynamics D1.BorelPrefix with
+
+    (z,x)(w,y) = (zw m(x,y), xy),      π(z,x) = z Uₓ.
+
+Specialize the product topology, regular left Haar measure `ν × μ` and
+strongly continuous genuine unitary lift of D1.BorelPrefix to our continuous
+multiplier, with `ν` Haar probability on the circle. For right invariance
+translate the circle coordinate at each fixed base point, then use right
+invariance of `μ`. Identify the closed invariant subspaces by restricting
+to `(1,x)` and using scalar invariance.
+The lifted coefficient gains the factor `conj(z)`. Its squared modulus and the
+paired integrand descend unchanged by Tonelli and Fubini, respectively.
+
+Apply the ordinary one-coefficient criterion to `π` with signal `u₀` and
+window `v₀`. Now `⟪π(·)v₀,w⟫` is in L² for all `w`. Use inversion
+invariance on the extension to put `v₀` in the second slot for the scalar
+formal-degree theorem. Descend the degree identity and polarized Schur
+orthogonality. Test a nonzero diagonal pair for uniqueness. Compare
+Aniello [A], (15)–(17) and Theorem 2, pp. 7–9. His multiplier is
+`conj(m)` in our notation and his central coordinate is `z⁻¹`.
+See Romero–van Velthoven [RV], §2.2, (2.3), p. 269 for the formal dimension
+with a dense set of admissible windows, and [FG], Theorem 2.2, p. 6
+for the LCA case with orthogonality constant `1/d_U(μ)`.
+
+*Needs:* §1.1. OperatorAlgebraDynamics D1.BorelPrefix. DufloMoore Layer 1. Tau Ceti `ContRepresentation.IsUnitary.lintegral_enorm_inner_sq_comm`, `ContRepresentation.IsTopologicallyIrreducible.exists_hasFormalDegree`, `ContRepresentation.HasFormalDegree.integral_conj_inner_mul_inner` and `ContRepresentation.HasFormalDegree.smul_measure`. Mathlib product Haar integration and Bessel inequality.
+
+Checks. For compact `G` with Haar probability every coefficient is bounded
+and square integrable. For a unit window, sum the squared coefficients over
+any `n` orthonormal signals and integrate to get `n/d_U ≤ 1`. Thus `H` is
+finite-dimensional, and equality on a basis gives `d_U = dim H`.
+On the noncompact group `ℝ`, the trivial one-dimensional representation
+has no nonzero square-integrable coefficient.
+
+### 1.5 Normalized coefficients, duality and parity
 
 For an abelian `X` keep three hypotheses separate.
 
-- **Moyal.** For every `u,v`, `x ↦ ⟪Uₓv,u⟫` belongs to L² and its squared
-  norm is `‖u‖² ‖v‖²`. This fixes Haar scale. By polarization in both variables
+- **Moyal.** Assume `Moyal U μ` from §1.1. By polarization in both variables
   prove the mixed identity with integrand `⟪Uₓv,u⟫ conj(⟪Uₓb,a⟫)` and
   integral `⟪a,u⟫ ⟪v,b⟫`. Show irreducibility by testing orthogonal
   invariant subspaces.
@@ -139,7 +210,7 @@ the Fourier identification and parity for the reflected product.
 
 *Needs:* §§1.1–1.2. Mathlib `PontryaginDual`, polarization and Haar uniqueness.
 
-### 1.5 Group and Euclidean models
+### 1.6 Group and Euclidean models
 
 For any second-countable LCA group `M` realize all three hypotheses on
 `X = M × M̂` with product of Haar and dual Haar, `H = L²(M)` and
@@ -160,7 +231,7 @@ Also use its centered lift `D(x,ω)=e(−x·ω/2) U_{(x,ω)}`. Prove
 `m_D(z,w)=e(σ(z,w)/2)` for `σ((x,ω),(y,η))=ω·y−x·η`.
 This centering is specific to the real model.
 
-*Needs:* §1.4. HeisenbergImprimitivity §1.1. LocallyCompactAbelianGroups §§1.7–1.8, §4.2. VonNeumannAlgebras §11.12. TimeFrequencyAnalysis §§1.1–1.3, §2.1.
+*Needs:* §1.5. HeisenbergImprimitivity §1.1. LocallyCompactAbelianGroups §§1.7–1.8, §4.2. VonNeumannAlgebras §11.12. TimeFrequencyAnalysis §§1.1–1.3, §2.1.
 
 Checks. For finite `M` of order `N` with counting measure, every phase point
 has mass `1/N`. Include `M=ℤ/2ℤ` where parity is the identity.
@@ -190,7 +261,7 @@ adjoint compatibility `conj(S ⋆ T)=S* ⋆ T*`, reflection and
 See Werner [W], Lemma 3.1 and Proposition 3.2, p. 1405, and [FG],
 Proposition 4.2 and Corollary 4.3, pp. 17–18.
 
-*Needs:* §§1.2, 1.4. Tau Ceti `ContinuousLinearMap.exists_hasSum_rankOne_of_mem_traceClass`, `ContinuousLinearMap.hasSum_inner_apply_trace` and positive trace. Mathlib Tonelli.
+*Needs:* §§1.2, 1.5. Tau Ceti `ContinuousLinearMap.exists_hasSum_rankOne_of_mem_traceClass`, `ContinuousLinearMap.hasSum_inner_apply_trace` and positive trace. Mathlib Tonelli.
 
 ### 2.2 The bounded endpoints
 
@@ -210,7 +281,7 @@ laws there. Prove the associated outputs have uniformly continuous representativ
 for scalar outputs and norm-continuous orbits for operator outputs by translating
 the trace-class factor. For `L¹ ⋆ L∞` and `L¹ ⋆ B(H)` translate the L¹ factor.
 
-*Needs:* §§1.3–1.4, 2.1. Mathlib `InnerProductSpace.toDual` and Bochner integration.
+*Needs:* §§1.3, 1.5, 2.1. Mathlib `InnerProductSpace.toDual` and Bochner integration.
 
 ### 2.3 The full Young range
 
@@ -294,7 +365,7 @@ Prove `W(T) ∈ C₀` under Moyal. For rank ones the squared modulus is a
 uniformly continuous L¹ overlap. Approximate in trace norm. Compare [FG],
 Proposition 6.16, p. 34.
 
-*Needs:* §§1.3–1.4, 2.1. Tau Ceti trace cyclicity and adjoint formula. Mathlib dominated convergence.
+*Needs:* §§1.3, 1.5, 2.1. Tau Ceti trace cyclicity and adjoint formula. Mathlib dominated convergence.
 
 ### 3.2 Haar scale and the two Plancherel theorems
 
@@ -376,7 +447,7 @@ cross-ambiguity function and `F` with the symplectic transform in
 TimeFrequencyAnalysis. Deduce `W(Op(a))=Fa` in L² for every L² Weyl symbol
 by the rank-one formula and density. Compare [LS], Lemma 6.1 and Proposition 6.2, pp. 17–18.
 
-*Needs:* §§1.5, 3.2. TimeFrequencyAnalysis §§2.1–2.3, §§3.2–3.3.
+*Needs:* §§1.6, 3.2. TimeFrequencyAnalysis §§2.1–2.3, §§3.2–3.3.
 
 ## Layer 4: Mixed-state localization
 
@@ -456,7 +527,7 @@ For the other direction of mapping apply the same extraction to the
 positive mass-preserving preadjoint from L¹ to S¹, using L¹ density in
 the last step.
 
-*Needs:* §§1.3–1.4, 4.1–4.2. VonNeumannAlgebras V4.Core. Tau Ceti `ContinuousLinearMapWOT.isCompact_image_ofCLM_closedBall`, `ContinuousLinearMap.IsPositive.positiveTrace_eq_tsum` and `ContinuousLinearMap.IsPositive.mem_traceClass_iff_positiveTrace_ne_top`.
+*Needs:* §§1.3, 1.5, 4.1–4.2. VonNeumannAlgebras V4.Core. Tau Ceti `ContinuousLinearMapWOT.isCompact_image_ofCLM_closedBall`, `ContinuousLinearMap.IsPositive.positiveTrace_eq_tsum` and `ContinuousLinearMap.IsPositive.mem_traceClass_iff_positiveTrace_ne_top`.
 
 ### 4.4 Pure and mixed windows in Euclidean space
 
@@ -468,7 +539,7 @@ For analysis window `g` and synthesis window `h`, identify
 Recover the single-window Berezin formula including its reflection.
 See [LS], Theorem 5.1 and Proposition 5.2, pp. 16–17.
 
-*Needs:* §§1.5, 4.1–4.2. TimeFrequencyAnalysis §§4.1, 4.3–4.4.
+*Needs:* §§1.6, 4.1–4.2. TimeFrequencyAnalysis §§4.1, 4.3–4.4.
 
 Checks. With `h=ig` both maps acquire a factor `i`. A convex combination
 of two orthogonal unit-window projectors gives the same convex combination
@@ -594,7 +665,7 @@ continuity here comes from translating the trace-class seed.
 
 ## Worked examples
 
-For the position vector `u=𝟙_{0}` on the two-element group of §1.5 with
+For the position vector `u=𝟙_{0}` on the two-element group of §1.6 with
 counting measure, the four translates of `T=u ⊗ u` consist of two copies
 of each coordinate projector. The sum with weights `1/2` is the identity.
 `W(T)(x,γ)` equals one at `x=0` and zero at the other position. The
@@ -624,12 +695,19 @@ Euclidean coefficients, Weyl symbols and single-pair localization.
 crossed products and classification of Weyl pairs.
 [HeisenbergImprimitivity](../HilbertModules/HeisenbergImprimitivity/README.md)
 owns the LCA Schrödinger family in lattice and imprimitivity theory together
-with OperatorAlgebraDynamics. The action comparison in §1.5 fixes the sign.
+with OperatorAlgebraDynamics. The action comparison in §1.6 fixes the sign.
+
+[DufloMoore](../RepresentationTheory/DufloMoore/README.md) owns admissible
+windows for genuine representations, the unbounded operator, its domain
+and modular covariance. Its §2.3 identifies the scalar window operator
+with `d_U⁻¹ᐟ² I` in the unimodular case. Here §1.4 transports the scalar
+relation to projective lifts using only the ordinary admissibility criterion
+and scalar Schur theory.
 
 General Schatten theory, Pontryagin duality, measure–operator convolution,
-lattice multipliers, spectral asymptotics and Duflo–Moore admissibility are
-outside this specification. The action in §§1.1–1.3 applies to non-unimodular
-groups. The phase-space estimates use the precise Moyal hypothesis in §1.4.
+lattice multipliers and spectral asymptotics are outside this specification.
+The action in §§1.1–1.3 applies to non-unimodular groups. The phase-space
+estimates use the Moyal hypothesis of §1.1, as do the arguments in §1.5.
 
 ## Exact supplier contracts
 
@@ -654,6 +732,18 @@ and commutative-codomain results in
 Related Mathlib designs include [Schatten norms](https://github.com/leanprover-community/mathlib4/pull/44525)
 and [trace on Hilbert spaces](https://github.com/leanprover-community/mathlib4/pull/44994).
 
+### From circle extensions and unitary representations
+
+OperatorAlgebraDynamics D1.BorelPrefix supplies the circle extension with
+product Borel structure and normalized central Haar factor. Use its topology
+uniqueness for the continuous cocycle. DufloMoore Layer 1 supplies the
+one-coefficient criterion for a fixed window. Use
+`ContRepresentation.IsTopologicallyIrreducible.mem_squareIntegrableVectors_of_memLp`
+for this step. The scalar results in `Continuous.Unitary.SquareIntegrable`
+and `Continuous.Unitary.Schur.Orthogonality` apply on the extension.
+In `HasFormalDegree.integral_conj_inner_mul_inner` take the window pair
+`(b,v)` and the signal pair `(a,u)` and commute the scalar factors.
+
 ### From group and Fourier analysis
 
 [BanachAlgebras](../BanachAlgebras/README.md) §§1.1, 3.1, 7.2–7.3 and 7.5
@@ -666,7 +756,7 @@ inversion, Plancherel and Pontryagin duality.
 Use `χ(·,ξ)` itself as the positive character at `ξ`.
 OperatorAlgebraDynamics D1.CentralTwists gives the projective multiplication
 and integrated law. HeisenbergImprimitivity §1.1 uses `t+x` before the
-position reflection in §1.5.
+position reflection in §1.6.
 
 ### From operator ideals and duality
 
@@ -687,6 +777,8 @@ conventions. Use §§2.3 and 3.2–3.3 for the unitary symbol correspondence,
 
 ## References
 
+- [A] P. Aniello, [*Square integrable projective representations and square integrable representations modulo a relatively central subgroup (I): basic results*](https://arxiv.org/pdf/quant-ph/0302200v3), §3 of the preprint. Int. J. Geom. Methods Mod. Phys. 3 (2006), 233–267.
+- [RV] J. L. Romero and J. T. van Velthoven, [*The density theorem for discrete series representations restricted to lattices*](https://doi.org/10.1016/j.exmath.2021.10.001), Expositiones Mathematicae 40 (2022), 265–301.
 - [W] R. F. Werner, [*Quantum harmonic analysis on phase space*](https://doi.org/10.1063/1.526310), J. Math. Phys. 25 (1984), 1404–1411.
 - [LS] F. Luef and E. Skrettingland, [*Convolutions for localization operators*](https://arxiv.org/pdf/1705.03253v2), §§3–7.
 - [FG] R. Fulsche and N. Galke, [*Quantum harmonic analysis on locally compact abelian groups*](https://arxiv.org/pdf/2308.02078v3), §§2, 4–6.
