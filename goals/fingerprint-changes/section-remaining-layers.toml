@@ -368,16 +368,16 @@ note = "the id named a list item or label and is now a section with that item's 
 
 [[section]]
 key = "VectorBundlesAndIsocrystals.Layer5"
-from_fp = "a32c9e4ce26b"
-to_fp = "256bb102c10a"
+from_fp = "e5385e1335dd"
+to_fp = "6f862d9eb3b8"
 fp_rule = 1
 kind = "strengthened"
 note = "slope-dependent cohomology vanishing moves here from Layer 6"
 
 [[section]]
 key = "PadicHodgeTheory.4.4"
-from_fp = "e997fb01c699"
-to_fp = "083fb14aadd9"
+from_fp = "3d1dae70679b"
+to_fp = "1cb0bce23f74"
 fp_rule = 1
 kind = "strengthened"
 note = "states Sen's theorem as a target, a route input before"
@@ -457,7 +457,7 @@ roadmap = "AutomorphicCongruences"
 kind = "editorial"
 fp_rule = 1
 sections = 15
-digest = "b3f4effcd772aa67b3c32fa311a4632a4529b2eb25f3580021332e7bd1e768f0"
+digest = "ee10d640263bb15941b5ec5b9b7fe6cb16be877838be907777b9158a1fde91ba"
 
 [[roadmap]]
 roadmap = "AutomorphicFormsOnReductiveGroups"
@@ -513,7 +513,7 @@ roadmap = "ClassicalSerreModularity"
 kind = "editorial"
 fp_rule = 1
 sections = 18
-digest = "1853d9c4e4c95581ada32d8c9a5f7af5543e050763aad977ed5693a9cd160adb"
+digest = "500be8cfc6a429a8a89f0c295e6482c59cd4807df806fdc5f080b795acd44fa5"
 
 [[roadmap]]
 roadmap = "ComplexMultiplicationAndExplicitReciprocity"
@@ -548,14 +548,14 @@ roadmap = "DiamondsAndVStacksPartII"
 kind = "editorial"
 fp_rule = 1
 sections = 94
-digest = "b42f649aba63efe910c466e9c5db938f8d145b1097078e99425e43b8d5a4d287"
+digest = "e40d3fd059ad5abf18b7b0ce1e40b8f5ce8e5a6596f3ddb57c6bee9316bcae8f"
 
 [[roadmap]]
 roadmap = "EffectiveClassNumbers"
 kind = "editorial"
 fp_rule = 1
 sections = 10
-digest = "42650dad3464702033b02e7a05c7fc8384ee4149a722ab8063eb06e4eef0e54c"
+digest = "b90749e8991884541e1e72007c9a4fb84e5a8c68af6bf05fe7dc686e513c535a"
 
 [[roadmap]]
 roadmap = "EllipticCohomology"
@@ -604,7 +604,7 @@ roadmap = "EnhancedDerivedSheaves"
 kind = "editorial"
 fp_rule = 1
 sections = 88
-digest = "c92072d0b8002b71e84453b136550e98ae130f8971a362816fff323ff27dbfc6"
+digest = "a4c10aafacb6e758a23b6feccf8ef27a18a917e068574a68cc7d51892f494ece"
 
 [[roadmap]]
 roadmap = "ErdosProgressionPowers"
@@ -681,7 +681,7 @@ roadmap = "GrossZagierAndArithmeticHeights"
 kind = "editorial"
 fp_rule = 1
 sections = 2
-digest = "857c89af7e76a74a508c92e1e9ac677331f10ff212899b142a815045e5d8ff3b"
+digest = "6a3c10e71ebf3af48da4a89233da7ff9a4364cb747969024bf1a198cd3b3c3fa"
 
 [[roadmap]]
 roadmap = "HabiroRings"
@@ -758,7 +758,7 @@ roadmap = "KLRAlgebras"
 kind = "editorial"
 fp_rule = 1
 sections = 8
-digest = "18823dcd6feaf7f7ba625a3ad2330d8309a8c8df60a3ebaf7fcc754bf6255271"
+digest = "d3deae5edc9fe69799253bd4486becf6d218c61f469aa4560d1c2a01c9053483"
 
 [[roadmap]]
 roadmap = "KloostermanMomentsAndPotentialAutomorphy"
@@ -779,7 +779,7 @@ roadmap = "ModularityAndLanglandsExtensions"
 kind = "editorial"
 fp_rule = 1
 sections = 3
-digest = "0e531def05edb8e588105513d07b28e1650f4dc90ac69ed29f05cb6c2c83197b"
+digest = "915de8f0d9106d19cb20ee372b10df59df9864a28fd22c5b8f01bb911c4f4337"
 
 [[roadmap]]
 roadmap = "ModularityAndLanglandsExtensionsPartII"
@@ -821,7 +821,7 @@ roadmap = "PadicDifferentialEquationsAndRigidCohomology"
 kind = "editorial"
 fp_rule = 1
 sections = 408
-digest = "2b535c5c80f941f41c21c1a11f92eaed9b7730ea0ee9aba34828a858c07f3e34"
+digest = "e64127eb174b1ee5fed4a97f686c60c65229127dbf029a2ad8d30955ae0d3207"
 
 [[roadmap]]
 roadmap = "PadicHodgeTheory"
@@ -835,7 +835,7 @@ roadmap = "PeriodsAndSpecialValues"
 kind = "editorial"
 fp_rule = 1
 sections = 9
-digest = "b5e56ac1cc7495688e40d997098cc0bbdd948f45e443b2d21323f31a974b5606"
+digest = "c3ef06a8163a1c04969ade9b75218c730d3cf5614915fa397c1e1ba0fcc028fc"
 
 [[roadmap]]
 roadmap = "PotentialAutomorphyDworkMotivesPartII"
@@ -876,8 +876,8 @@ digest = "1ba87f844a2ad82b27bd0b18fa69457931b6a87dc0f93072f0b2c0c43ec9cc8e"
 roadmap = "ReductiveGroups"
 kind = "editorial"
 fp_rule = 1
-sections = 148
-digest = "b95b591a73ffd5e9161ebf88e615442ed2f53498c74a1a8752961cf7f9f0e94d"
+sections = 149
+digest = "caab1a56add5252572cc58f6980e8b3e87bc1af2b53f238f1acb3cc691d5800c"
 
 [[roadmap]]
 roadmap = "RefinedTraceMethods"
@@ -968,7 +968,7 @@ roadmap = "VectorBundlesAndIsocrystals"
 kind = "editorial"
 fp_rule = 1
 sections = 12
-digest = "cd9c964e7e9c87649396c95557f703597a8e70ca900a17190a9426a194a30ee8"
+digest = "f5cb7045a8b5ecd71ba07b88e46d6d7151481388236f202918d246bd3cb0f161"
 
 [[roadmap]]
 roadmap = "WeightsInEtaleCohomology"

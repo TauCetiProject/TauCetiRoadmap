@@ -62,7 +62,7 @@ Prove the universal strict-lift uniqueness, functoriality on coefficient algebra
 
 ### 0.2 Relative annuli and their section rings
 
-For affinoid perfectoid `S = Spa(R,R⁺)` over `𝔽_q`, with topologically nilpotent unit `ϖ ∈ R`, construct the ramified Witt period annuli and their plus rings. On an expansion `x = Σ π^n[x_n]` use the Gauss norms `|x|_ρ = sup_n |π|^n |x_n|^ρ` and the maximum of the two endpoint norms on a compact interval `I ⊂ (0,∞)`. Complete the subring where these norms are finite, and take the integral closure of the image of the integral chart ring for the plus ring. Keep the valuation inequalities defining the radius at higher-rank points; these do not assign every point a real-valued radius. Prove `φ` carries radius `ρ` to `qρ` in this normalization, and give the reciprocal conversion to AdicSpaces §6's `κ`-windows. (FS §II.1, pp. 47–50; CS §3.3, Proposition 3.3.1 and Theorem 3.3.4, pp. 682–683; KL §§5.1–5.3 and §6.1.)
+For affinoid perfectoid `S = Spa(R,R⁺)` over `𝔽_q`, with topologically nilpotent unit `ϖ ∈ R`, construct the ramified Witt period annuli and their plus rings. On an expansion `x = Σ π^n[x_n]` use the Gauss norms `|x|_ρ = sup_n |π|^n |x_n|^ρ` and the maximum of the two endpoint norms on a compact interval `I = [r,s] ⊂ (0,∞)`. Complete the ring `W_𝒪_E(R⁺)[1/π, 1/[ϖ]]` for this maximum. This ring consists of the expansions with bounded coefficients `x_n` and finitely many negative powers of `π`, so it depends on neither `R⁺` nor `ϖ`, and every Gauss norm is finite on it. Equivalently, complete the expansions whose terms `|π|^n |x_n|^s` tend to zero at the larger endpoint `s`; the bounded ones are dense among them. The expansions on which the two endpoint norms are only finite form a strictly larger set, which is not the one to complete. Take the integral closure of the image of the integral chart ring for the plus ring. Keep the valuation inequalities defining the radius at higher-rank points; these do not assign every point a real-valued radius. Prove `φ` carries radius `ρ` to `qρ` in this normalization, and give the reciprocal conversion to AdicSpaces §6's `κ`-windows. (FS §II.1, pp. 47–50; CS §3.3, Proposition 3.3.1 and Theorem 3.3.4, pp. 682–683; KL §§5.1–5.3 and §6.1.)
 
 The relative annuli API consists of complete Hausdorff Huber pairs, the restriction maps for nested compact intervals, their rational-localization identifications, sheafiness, rational-base-change and overlap compatibility, coefficient-compatible Frobenius isomorphisms, and independence of `ϖ`. Prove that the increasing union of compact annuli is quasi-Stein with the stated dense restriction maps; for finite projective annular modules prove the inverse-limit section comparison and higher acyclicity, including the vanishing needed for the Čech-to-derived comparison. The relative rings need not be noetherian; use the perfectoid and sheafy Tate hypotheses of the suppliers. Absolute strongly noetherian interval results remain those of AdicSpaces §6.3.
 
@@ -70,6 +70,7 @@ The relative annuli API consists of complete Hausdorff Huber pairs, the restrict
 
 - For `E = ℚ_p` and a perfectoid field base, the annuli and their topology agree with AdicSpaces §6.3, including its reciprocal-radius dictionary.
 - Restriction from `I` to `I` is the identity; restriction through two nested subintervals is their composite. Endpoints `0` and `∞` are not compact intervals inside `(0,∞)`.
+- When `|ϖy| = |ϖ||y|` for every `y ∈ R` and `|ϖ|^s = |π|` for the larger endpoint `s` of `I`, the expansion `Σ_{n≥0} π^n[ϖ^(−n)]` has both endpoint norms equal to `1`, while each of its terms at `s` equals `1`. It lies at distance at least `1` from every expansion with bounded coefficients, so it has finite endpoint norms and is not in the closure of the ring that is completed.
 - Applying Frobenius to a Teichmüller element multiplies its radius exponent by `q`, while the norm of `π` remains fixed. This distinguishes coefficient Frobenius from a map raising `π` to `π^q`.
 
 *Needs:* PadicHodgeTheory §7.5 for the p-typical relative carriers and comparison maps; §0.1 for the coefficient target; AdicSpacesPartIII §§R3.1–R3.5; AdicSpacesPartII §§R0.3–R0.5; PerfectoidSpaces Layers P1–P3; SchemeAndStackFoundations §§2.2 and 2.5.
@@ -1369,7 +1370,7 @@ For the sympathetic-algebra realizations, retain the fixed-C/countability hypoth
 
 #### Curvature
 
-Use five curvature classes for `W∈BC`. Positive curvature means `Hom(W,V₁)=0`; nonnegative curvature means `Hom(W,BdR⁺)=0`. Curvature zero, also called affine, means a finite successive extension of `V₁`. Negative curvature means that W embeds in `BdR^d` for some d, equivalently in `(BdR⁺)^d`. Nonpositive curvature means an embedding into a `B⁺_dR-Module`, interpreted as a period Vector Space with a `B⁺_dR` action. The distinctions between strict and weak signs are part of the definition.
+Use five curvature classes for `W∈BC`. Positive curvature means `Hom(W,V₁)=0`; nonnegative curvature means `Hom(W,BdR⁺)=0`. Curvature zero, also called affine, means a finite successive extension of `V₁`. Negative curvature means that W embeds in `BdR^d` for some d, equivalently in `(BdR⁺)^d`. Nonpositive curvature means an embedding into a `B⁺_dR-Module`, meaning the period Vector Space `Λ↦M⊗_{B⁺_dR}B⁺_dR(Λ)` of a finitely generated `B⁺_dR`-module M with its `B⁺_dR` action. The module M is part of the condition: every W embeds by `w↦1⊗w` into `Λ↦B⁺_dR(Λ)⊗_{ℚ_p}W(Λ)`, on which `B⁺_dR` acts, so an embedding into an arbitrary Vector Space with a `B⁺_dR` action would be no condition. The distinctions between strict and weak signs are part of the definition.
 
 **API.**
 
@@ -1377,7 +1378,7 @@ Use five curvature classes for `W∈BC`. Positive curvature means `Hom(W,V₁)=0
 - Nonnegative curvature means `Hom_VS(W,BdR⁺)=0`.
 - Affine curvature means having a finite filtration with `V₁` quotients.
 - Negative curvature means admitting an injection into `(BdR⁺)^d` for some finite d, equivalently `BdR^d`.
-- Nonpositive curvature means admitting an injection into a VS carrying a `B_dR⁺`-Module structure.
+- Nonpositive curvature means admitting an injection into the period Vector Space `Λ↦M⊗_{B⁺_dR}B⁺_dR(Λ)` of a finitely generated `B⁺_dR`-module M.
 - Every curvature predicate is invariant under BC isomorphism.
 
 Affine curvature is the closure of zero and `V₁` under isomorphisms and successive short exact extensions with quotient `V₁`. It is a finite-filtration condition, rather than a condition on one numerical height. All five curvature predicates use the distinguished additive and period objects in the sympathetic Vector Space category, including the finite powers and the restriction-of-scalars functor for period modules. (CN author copy Definition 3.5, p. 13.)
@@ -1390,7 +1391,7 @@ Affine curvature is the closure of zero and `V₁` under isomorphisms and succes
 - At `x≠∞`, `U₁/ℚ_p t_x` has height zero and positive curvature but not curvature zero.
 - The zero object satisfies all five predicates; strict height inequalities require nonzero objects.
 
-([CN (author copy)][CN-author], Definition 3.5, p. 13.)
+([CN (author copy)][CN-author], Definition 3.5, p. 13; a `B⁺_dR-Module` is there a Vector Space obtained by base change from a `B⁺_dR`-module, as in Definition 4.4(i), p. 21, which takes modules killed by a power of t.)
 
 *Needs:* [Sympathetic Vector Spaces](#sympathetic-vector-spaces); [Finite-Dimensional Banach–Colmez presentations](#finite-dimensional-banachcolmez-presentations); [Completed local period rings](#06-completed-local-period-rings); PadicHodgeTheory §§0.2–0.5 and 2.2, with the period-functor extension specified in [Sympathetic Vector Spaces](#sympathetic-vector-spaces).
 

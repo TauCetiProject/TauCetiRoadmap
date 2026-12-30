@@ -13647,7 +13647,7 @@ The extraction theorem itself is `degreeFactorExtraction` of DeligneWeightsAndPu
 
 *Proof sketch.*
 
-1. Supersingular iff `p |` a is TauCetiRoadmap EllipticCurves §3.3.
+1. Supersingular iff `p |` a is Tau Ceti `WeierstrassCurve.isSupersingular_iff_dvd_frobeniusTrace` (EllipticCurves §3.3).
 2. For supersingular `E`, some power `π^m` of the Frobenius endomorphism is a power of `p` times a root of unity in `End(E)` (Deuring), so both eigenvalues of `π` have valuation `f/2`; equivalently Waterhouse's classification gives the listed values of `a²`.
 3. The root valuations of `T² − aT + q` then follow from §RD.1.60.
 
@@ -14531,7 +14531,7 @@ Each item below is used as stated; the targets that use it are listed after it.
 - PadicFunctionalAnalysis §§1.2, 1.3, 2.2: Banach-source mapping theorems, orthogonal families and topological bases; RD.5.40 extends the Banach-source uniform-boundedness theorem to barrelled locally convex spaces, and RD.0.47 asks for the algebraic-basis comparison with finite coordinate support, without assuming a complete ambient module.
 - ReductiveGroups, Layers 1–3: affine algebraic groups, their Lie algebras and the adjoint representation, components and quotients. Used in §RD.6.71.
 - EtaleCohomologyFoundations §§F.0.2, F.0.A2 (étale fundamental groups, fibre-functor equivalence and the arithmetic fundamental-group sequence) and InverseGaloisAndArithmeticFundamentalGroups §IG.0.T4 (for `X` separated of finite type over `𝔽_q` and `ℓ ≠ p`, the identity `#X(𝔽_{q^r}) = Σ_i (−1)^i Tr(Frob_q^r | Hⁱ_c(X_𝔽̄_q, ℚ_ℓ))` for every `r ≥ 1`); DeligneWeightsAndPurity §0.10 supplies the determinant expression of the zeta function. Used in §RD.3.43a and §RD.3.48 and in the `ℓ`-adic comparisons §RD.7.7 and §RD.7.8.
-- EtaleCohomologyFoundations §G.2 (*Nagata compactification over a qcqs base*): every separated morphism of finite type to a quasi-compact quasi-separated scheme factors as a quasi-compact open immersion followed by a proper morphism; in particular every separated finite-type `k`-scheme is an open subscheme of a proper `k`-scheme. Used in RD.3.1, RD.3.23, RD.3.24, RD.4.10 and RD.4.12.
+- EtaleCohomologyFoundations §G.2 (*Nagata compactification over a qcqs base*): every separated morphism of finite type to a quasi-compact quasi-separated scheme factors as a quasi-compact open immersion followed by a proper morphism; in particular every separated finite-type `k`-scheme is an open subscheme of a proper `k`-scheme. Used in RD.3.1, RD.3.24, RD.4.10 and RD.4.12.
 
 ### From other roadmaps
 

@@ -1,36 +1,55 @@
-<!--tauceti-status:v1 {"roadmap":"PlanarMaps","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760","ts":"2026-12-14T02:32:06Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"1.2–1.7: connectedness/Euler characteristic/planarity, relabelling and rooted classes, dual and mirror, bipartiteness, distance, contour maps","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"95b207fa6d4bd62d706cae314f53ad8aec2910406ec440f2c067c9f239790aba","roadmap":"PlanarMaps","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760"}-->
+<!--tauceti-status:v1 {"roadmap":"PlanarMaps","to_sha":"d89d081dfa4866acdec50b435b954df4ebe3b944","ts":"2026-12-27T20:23:46Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"1.8: total genus, edge contraction, same-face deletion, edgeDeletion_spec and edgeContraction_spec","state":"partial"},{"id":"Layer 2","remaining":"CVS quadrangulation property and bijection (2.3); distances from labels (2.4); BDG (2.5); label transfer through jsWhite (2.6)","state":"partial"},{"id":"Layer 3","remaining":"Tutte's formula and Schaeffer's form (3.2), 3.3, Krikun's count (3.4), root-edge decomposition (3.5), 3-orientations (3.6)","state":"partial"},{"id":"Layer 4","remaining":"sum_boltzmannWeight, tsum_classWeight and Boltzmann laws (4.1), map statements of 4.2, and 4.3–4.7","state":"partial"}],"readme_sha":"aa7d9849e95df38ad1c9f8ad54f262f3138d01f8b2a50dd322b8a8251904698e","roadmap":"PlanarMaps","to_sha":"d89d081dfa4866acdec50b435b954df4ebe3b944"}-->
 # Status: PlanarMaps
 
-This file documents the status of the PlanarMaps roadmap up until `2255146` (2026-12-14T02:32:06Z). There may have been subsequent updates.
+This file documents the status of the PlanarMaps roadmap up until `d89d081` (2026-12-27T20:23:46Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Only the foundation exists: combinatorial maps, their cells and their comparison with permutation triples (item 1.1). The rest of Layer 1 is open. None of the headline theorems has been started: the labelled-tree bijections, Tutte's and Krikun's formulas, the root-edge decomposition and the Boltzmann-map laws.
+**At a glance.** Tutte's bijection (3.1) is done, and so is everything in Layer 1 except the new item on deleting and contracting an edge (1.8). The successor closure is now built, so Layer 2 has every tree-side ingredient and the forward map of CVS. None of the map-from-tree bijections (CVS, BDG) is proved yet, and none of Layer 3's closed-form counts is either. Layer 4 has the Janson–Stefánsson BGW law and Boltzmann weights on maps, but no laws on maps.
 
 ### Named results
 
-- **Maps are map triples** — for any numbering of the darts by `Fin n`, combinatorial maps on `D` correspond exactly to permutation triples of degree `n` whose second permutation is a fixed-point-free involution ([`equivMapTriple`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Basic.html#TauCeti.CombinatorialMap.equivMapTriple)). This is the cell-level part of the roadmap's first headline theorem. Its compatibility with roots, relabelling and the Euler characteristic is still to come.
-- **Cells of a map versus orbits of its triple** — vertices, edges and faces are counted by the orbit counts of the triple's three components ([faces](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Basic.html#TauCeti.CombinatorialMap.orbitCount_toPermutationTriple_σinf)). The face of `d` is the cycle of the third component through the image of `α d`, and vertex and face degrees are the corresponding cycle lengths.
-- **Handshake identities** — [every edge has two darts](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Basic.html#TauCeti.CombinatorialMap.two_mul_edgeCount), and the [face degrees](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Basic.html#TauCeti.CombinatorialMap.sum_faceDegree) and vertex degrees each sum to the number of darts.
-- **The boundary walk of a face** — along the `φ`-orbit of a dart, each edge links the vertex of one dart to the vertex of the next ([`chain_periodicOrbit_facePerm`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Basic.html#TauCeti.CombinatorialMap.chain_periodicOrbit_facePerm)).
+- **Euler's formula for maps.** A connected map of genus `g` has `V − E + F = 2 − 2g` ([`IsConnected.vertexCount_sub_edgeCount_add_faceCount`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/EulerCharacteristic.html#TauCeti.CombinatorialMap.IsConnected.vertexCount_sub_edgeCount_add_faceCount)).
+- **Tutte's bijection.** Tutte's quadrangulation gives an equivalence from rooted planar maps with `n` edges to rooted planar quadrangulations with `n` faces ([`exists_rootedClass_equiv_quadrangulation`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Rooted/Quadrangulation.html#TauCeti.CombinatorialMap.exists_rootedClass_equiv_quadrangulation)). Each such quadrangulation has [`n + 2` pointed rooted classes](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Rooted/Quadrangulation.html#TauCeti.CombinatorialMap.natCard_pointedRootedClass_isQuadrangulation_eq).
+- **The bipartite criterion.** A planar map is bipartite iff all its faces have even degree ([`IsPlanar.isBipartite_iff`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Bipartite.html#TauCeti.CombinatorialMap.IsPlanar.isBipartite_iff)).
+- **The Janson–Stefánsson tree is a BGW tree.** For admissible face weights, the BGW tree of the JS offspring law [equals a finite tree `t` with probability `w(t)/Z`](https://taucetiproject.org/docs/TauCeti/Probability/CombinatorialMap/JansonStefanssonLaw.html#TauCeti.CombinatorialMap.bgwLaw_jsOffspringLaw_singleton). Conditioned on its size, it is [the simply generated tree](https://taucetiproject.org/docs/TauCeti/Probability/CombinatorialMap/JansonStefanssonLaw.html#TauCeti.CombinatorialMap.IsAdmissible.sizeConditionedLaw_jsOffspringLaw).
+- **Counting labelled trees.** There are `3ⁿ · catalan n` labelled trees with `n` edges ([`natCard_labelledTree`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/Labelling/Basic.html#TauCeti.natCard_labelledTree)), and a plane tree has `∏ N(kᵤ)` [bridge labellings](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/BridgeLabelling.html#TauCeti.PlaneTree.natCard_bridgeLabelling).
 
 ### Notable definitions and infrastructure
 
-- **[Combinatorial maps](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Basic.html#TauCeti.CombinatorialMap)** — two fields, a rotation and a fixed-point-free edge involution, with faces derived from `φ = σα`. Every later layer builds its maps on this carrier, on whatever dart type its construction produces.
-- **[The underlying multigraph](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Basic.html#TauCeti.CombinatorialMap.multigraph)** — a Mathlib `Graph` on the vertex and edge orbits, in which a loop is exactly an edge whose two darts start at the same vertex. The cycle-space argument for bipartiteness (1.5) and the bridge criterion (1.6) are planned on this graph.
+- **[Rooted classes](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Rooted/Basic.html#TauCeti.CombinatorialMap.RootedClass)** and their pointed version. Every count in Layer 3 goes through them. Rooted connected maps have no symmetry, so the classes are counted by [dividing labelled maps by `(|D| − 1)!`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Rooted/Basic.html#TauCeti.CombinatorialMap.natCard_rootedClass_mul). Both kinds of class are carried along bijections of darts.
+- **[The successor closure](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/SuccessorClosure/Closure.html#TauCeti.CombinatorialMap.closureMap)** has one arc for each active corner, and [its rotation is bijective on trees](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/SuccessorClosure/Closure.html#TauCeti.CombinatorialMap.bijective_closureRotation_tree). It is the common engine of CVS and BDG. For the inverse direction there is [the opening of a labelled quadrangulation](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/Opening.html#TauCeti.CombinatorialMap.cvsOpening).
+- **[Boltzmann weights](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/BoltzmannWeight.html#TauCeti.CombinatorialMap.boltzmannWeight)** on maps, with [class weights](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/BoltzmannWeight.html#TauCeti.CombinatorialMap.classWeight). Both are invariant under relabelling and mirroring. These are the objects that the partition-function identities of 4.1 sum.
 
 ### Roadmap coverage
 
-Layer 1 is partial. Item 1.1 is done, with its triple-comparison clauses proved as separate lemmas rather than bundled into `toPermutationTriple_spec`. Items 1.2–1.7 have nothing in the tree: connectedness, `eulerChar`, `IsPlanar`, relabelling and `RootedClass`, duality and the map mirror, `IsBipartite`, graph distance and the contour map of a plane tree. Layers 2 (labelled trees, the Cori–Vauquelin–Schaeffer, Bouttier–Di Francesco–Guitter and Janson–Stefánsson bijections), 3 (Tutte, Krikun, root-edge deletion, minimal 3-orientations) and 4 (Boltzmann maps, disk equations, geodesic slices) are untouched.
+- **Layer 1** is partial. Items 1.1–1.7 are done.
+  - 1.8, newly added to the README, has only [edge deletion](https://taucetiproject.org/docs/TauCeti/Combinatorics/CombinatorialMap/DeleteEdge.html#TauCeti.CombinatorialMap.deleteEdge) in the case where the two darts lie in different faces. There it merges the faces and preserves genus and planarity. Total genus, contraction, the same-face case and `edgeDeletion_spec`/`edgeContraction_spec` are absent.
+- **Layer 2** is partial.
+  - 2.1 is done, and so is 2.2 for trees; the mobile case belongs to 2.5.
+  - 2.3 has the closure and the opening, but neither the quadrangulation property nor the bijection.
+  - 2.4 is untouched.
+  - 2.5 has only the mobile-map predicate and its unit-drop property.
+  - 2.6 has `jsWhite` and the bridge-labelling count, but not the transfer of mobile labels.
+- **Layer 3** is partial.
+  - 3.1 is done.
+  - 3.2 has the [two-point-function recursion](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/Labelling/Positive.html#TauCeti.mk_positiveLabelCount_succ) and the pointing count, but not Tutte's formula or Schaeffer's form.
+  - 3.3 and 3.4 are open. Only the closed form [`krikunNumber`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/KrikunFormula.html#TauCeti.krikunNumber) exists, with no count of triangulations.
+  - 3.5 has only the merge case of deletion.
+  - 3.6 is untouched.
+- **Layer 4** is partial.
+  - 4.1 has the JS weights, admissibility and its criteria, Boltzmann weights and class weights. It lacks `sum_boltzmannWeight`, `tsum_classWeight` and the Boltzmann laws.
+  - 4.2 has its tree half.
+  - 4.3–4.7 are untouched.
 
 ## The frontier
 
-- **Connectedness, Euler characteristic and planarity of maps (1.2)** — define `IsConnected`, `eulerChar`, `genus` and `IsPlanar` through the triple, and prove that the Euler characteristic of the triple is independent of the numbering and equals `V − E + F`. The cell counts of 1.1 and the BelyiMaps results on triples supply both ingredients.
-- **Relabelling and rooted classes (1.3)** — `relabel`, `RootedClass` and `PointedRootedClass`, with rigidity of rooted connected maps and the counting identity `#RootedClass · (|D| − 1)! = #maps`. Every enumeration in Layer 3 depends on it.
-- **Duality and the mirror image (1.4)** — the map dual and the mirror of a map. A mirror exists for permutation triples, but no map-level version is in the tree yet.
-- **Bipartite maps and graph distance (1.5–1.6)** — the 𝔽₂ cycle-space proof that a planar map is bipartite iff its faces have even degree, together with `dist` and the connectivity comparison. Layer 2's distance statements need both.
-- **Plane trees as maps (1.7)** — the contour map of a plane tree and the count of rooted trees by Catalan numbers, which opens Layer 2.
+- **The Cori–Vauquelin–Schaeffer bijection (2.3).** Both directions now exist as constructions. What remains is `closureMap_tree_isPlanar_isQuadrangulation`, then `exists_cvs_equiv`, by showing that the opening inverts the closure.
+- **Tutte's formula (3.2).** Tutte's bijection and the `n + 2` pointing factor are both proved. Only the CVS count of pointed quadrangulations by `LabelledTree n × Bool` is missing. After it, Schaeffer's rooted form and `natCard_wellLabelledTree` follow the same inverse rule.
+- **Deleting and contracting an edge (1.8).** The remaining pieces are `totalGenus` with `two_mul_totalGenus`, the first-return predicate, contraction, and the same-face case of deletion. The face-merging case is in place.
+- **BDG and the label transfer (2.5, 2.6).** This needs `bijective_closureRotation_mobile`, the mobile label count, `exists_bdg_equiv`, and the transfer of mobile labels through `jsWhite`. The closure no longer blocks it.
+- **Boltzmann laws on maps (rest of 4.1, 4.2).** The weights are defined. `sum_boltzmannWeight`, `tsum_classWeight`, `boltzmannLaw` and `map_boltzmannLawOfEdges_eq_cond` still wait on BDG and the JS label transfer.

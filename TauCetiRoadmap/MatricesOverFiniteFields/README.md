@@ -775,7 +775,7 @@ finite rings other than fields.
   `TauCeti.qPochhammer`, `TauCeti.qPochhammerInvSeries`,
   `TauCeti.one_sub_X_mul_qPochhammerInvSeries`, `TauCeti.hasSum_inv_tprod_one_sub_mul_pow`.
 - **Subspaces** (`LinearAlgebra/Submodule/CardFinrank.lean`,
-  `Algebra/Module/Submodule/Quotient.lean`): `TauCeti.card_submodule_finrank_eq_gaussianBinomial`,
+  `Algebra/Module/Submodule/Quotient/Basic.lean`): `TauCeti.card_submodule_finrank_eq_gaussianBinomial`,
   `Submodule.iccOrderIsoQuotientOfMapEq`.
 - **The general linear group** (`LinearAlgebra/Matrix/GeneralLinearGroup/`): `TauCeti.natCard_GL`,
   `TauCeti.upperTriangularGroup`, `TauCeti.blockTriangularGroup`,
