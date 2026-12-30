@@ -10,12 +10,12 @@ headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, to
 definitions they need; every definition has a real body.
 
 Graphs are Mathlib's `SimpleGraph V` on a finite type. A plane graph is a graph with a rotation
-system of genus `0`, a permutation of `SimpleGraph.Dart`; rotation systems, the reversal of darts and
-twice the genus are the definitions of EdgeSeparatorsOfMinorSparseGraphs §3.1, restated here because a
-roadmap file imports no other. Faces are the cycles of `σ * dartReversal G`, and every theorem is
-stated for an arbitrary face, which plays the role of the outer face of the sources. The Tutte
-conditions are stated on vertex sets, through the components of `G − S` and their attachments; the
-README compares them with the bridges of a subgraph.
+system of genus `0`, a permutation of `SimpleGraph.Dart`; rotation systems, the reversal of darts
+and twice the genus are the definitions of EdgeSeparatorsOfMinorSparseGraphs §3.1, restated here
+because a roadmap file imports no other. Faces are the cycles of `σ * dartReversal G`, and every
+theorem is stated for an arbitrary face, which plays the role of the outer face of the sources. The
+Tutte conditions are stated on vertex sets, through the components of `G − S` and their attachments;
+the README compares them with the bridges of a subgraph.
 
 The headline theorems stated here are Ozeki's theorem (4.1, statements (I), (II-a) and (II-b)),
 Thomassen's theorem (4.2), the Hamiltonian-connectedness of 4-connected planar graphs (5.1),
@@ -83,8 +83,8 @@ def facePerm (G : SimpleGraph V) (σ : Equiv.Perm G.Dart) : Equiv.Perm G.Dart :=
 def faceSubgraph {G : SimpleGraph V} (σ : Equiv.Perm G.Dart) (d : G.Dart) : G.Subgraph :=
   ⨆ (d' : G.Dart) (_ : (facePerm G σ).SameCycle d d'), G.subgraphOfAdj d'.adj
 
-/-- 2.1 An arc of the face of `d`: a walk that starts at the first vertex of a dart `d₀` of that face
-and whose darts are `d₀` and its successors under the face permutation. -/
+/-- 2.1 An arc of the face of `d`: a walk that starts at the first vertex of a dart `d₀` of that
+face and whose darts are `d₀` and its successors under the face permutation. -/
 def IsFacialSegment {G : SimpleGraph V} (σ : Equiv.Perm G.Dart) (d : G.Dart) {u v : V}
     (q : G.Walk u v) : Prop :=
   ∃ d₀ : G.Dart, (facePerm G σ).SameCycle d d₀ ∧ d₀.fst = u ∧
@@ -117,8 +117,8 @@ theorem exists_relTutte_path_avoiding_one [Fintype V] {G : SimpleGraph V} (hG : 
 
 /-- 4.1 (II-b), the statement (2.4) of Thomas and Yu (Ozeki 2014, Theorem 1.2 (II-b)). If
 `z₁ ≠ z₂` are vertices of the face of `d` and `q` is a subpath of that face, in either direction,
-from `x` to `y ≠ x` avoiding both, some `x`–`y` path avoids `z₁` and `z₂` and together with them forms a
-`q`-Tutte set. -/
+from `x` to `y ≠ x` avoiding both, some `x`–`y` path avoids `z₁` and `z₂` and together with them
+forms a `q`-Tutte set. -/
 theorem exists_relTutte_path_avoiding_two [Fintype V] {G : SimpleGraph V} (hG : G.Connected)
     {σ : Equiv.Perm G.Dart} (hσ : IsPlaneRotation G σ) (d : G.Dart) {x y z₁ z₂ : V}
     (q : G.Walk x y) (hq : q.IsPath)
@@ -130,8 +130,8 @@ theorem exists_relTutte_path_avoiding_two [Fintype V] {G : SimpleGraph V} (hG : 
   sorry
 
 /-- 4.2 Thomassen's theorem (Thomassen 1983; Ozeki 2014, Theorem 1.1). In a 2-connected plane
-graph, for a vertex `x` and an edge `e` of the face `C` of `d` and any vertex `y ≠ x`, some `C`-Tutte
-`x`–`y` path passes through `e`. -/
+graph, for a vertex `x` and an edge `e` of the face `C` of `d` and any vertex `y ≠ x`, some
+`C`-Tutte `x`–`y` path passes through `e`. -/
 theorem exists_relTutte_path_of_isVertexConnected_two [Fintype V] {G : SimpleGraph V}
     (hG : G.IsVertexConnected 2) {σ : Equiv.Perm G.Dart} (hσ : IsPlaneRotation G σ)
     (d : G.Dart) {x y : V} (hx : x ∈ (faceSubgraph σ d).verts) (hxy : x ≠ y) {e : Sym2 V}
@@ -167,8 +167,9 @@ theorem exists_isHamiltonianCycle_of_mem_faceSubgraph [Fintype V] [DecidableEq V
 
 /-! ## Layer 6: Tutte paths and cycles through prescribed edges -/
 
-/-- 6.1 Thomas and Yu (Thomas–Yu 1994, (2.6)): in a 2-connected plane graph, if `q` is an arc of the face of `d` that is a
-path from `u` to `v`, any two edges of `q` lie on a `q`-Tutte `u`–`v` path. -/
+/-- 6.1 Thomas and Yu (Thomas–Yu 1994, (2.6)): in a 2-connected plane graph, if `q` is an arc of
+the face of `d` that is a path from `u` to `v`, any two edges of `q` lie on a `q`-Tutte `u`–`v`
+path. -/
 theorem exists_relTutte_path_two_edges [Fintype V] {G : SimpleGraph V}
     (hG : G.IsVertexConnected 2) {σ : Equiv.Perm G.Dart} (hσ : IsPlaneRotation G σ)
     (d : G.Dart) {u v : V} (q : G.Walk u v) (hq : q.IsPath) (hqC : IsFacialSegment σ d q)
@@ -177,8 +178,8 @@ theorem exists_relTutte_path_two_edges [Fintype V] {G : SimpleGraph V}
       IsRelTutteSet G q.toSubgraph {w | w ∈ p.support} := by
   sorry
 
-/-- 6.2 Thomas and Yu, Sanders (Thomas–Yu 1994, (2.7)): in a 2-connected plane graph, any three edges of the face `C` of `d`
-lie on a `C`-Tutte cycle. -/
+/-- 6.2 Thomas and Yu, Sanders (Thomas–Yu 1994, (2.7)): in a 2-connected plane graph, any three
+edges of the face `C` of `d` lie on a `C`-Tutte cycle. -/
 theorem exists_relTutte_cycle_three_edges [Fintype V] {G : SimpleGraph V}
     (hG : G.IsVertexConnected 2) {σ : Equiv.Perm G.Dart} (hσ : IsPlaneRotation G σ)
     (d : G.Dart) {e₁ e₂ e₃ : Sym2 V} (h₁ : e₁ ∈ (faceSubgraph σ d).edgeSet)
@@ -198,8 +199,8 @@ theorem exists_isHamiltonianCycle_three_edges_of_face [Fintype V] [DecidableEq V
       e₃ ∈ c.edges := by
   sorry
 
-/-- 6.3 Sanders' theorem (Sanders 1997): in a 2-connected plane graph, for an edge `e` of the face `C`
-of `d` and any distinct vertices `x` and `y`, some `C`-Tutte `x`–`y` path passes through `e`. -/
+/-- 6.3 Sanders' theorem (Sanders 1997): in a 2-connected plane graph, for an edge `e` of the face
+`C` of `d` and any distinct vertices `x` and `y`, some `C`-Tutte `x`–`y` path passes through `e`. -/
 theorem exists_relTutte_path_sanders [Fintype V] {G : SimpleGraph V}
     (hG : G.IsVertexConnected 2) {σ : Equiv.Perm G.Dart} (hσ : IsPlaneRotation G σ)
     (d : G.Dart) {x y : V} (hxy : x ≠ y) {e : Sym2 V} (he : e ∈ (faceSubgraph σ d).edgeSet) :

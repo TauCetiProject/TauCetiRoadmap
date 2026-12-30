@@ -20,11 +20,11 @@ The headline theorems are these.
   Hamiltonian-connected: any two distinct vertices are the ends of a Hamiltonian path. So every
   4-connected planar graph is Hamiltonian, and in a 4-connected plane graph any two edges of one face
   lie on a common Hamilton cycle.
-- *Prescribed edges on a face.* In a 2-connected plane graph, any two edges of an arc `W` of a face
-  that is a path lie on a `W`-Tutte path joining the ends of the arc, and any three edges of a face
-  `C` lie on a `C`-Tutte cycle (Thomas and Yu; Sanders); in a 4-connected plane graph, any three
-  edges of a face of length at least four lie on a common Hamilton cycle (Thomas and Yu). The first vertex of a `C`-Tutte path through an edge of
-  `C` may be any vertex of `G` (Sanders).
+- *Prescribed edges on a face.* In a 2-connected plane graph, any two edges of an arc `W` of a face,
+  where `W` is a path, lie on a `W`-Tutte path joining the ends of the arc, and any three edges of a
+  face `C` lie on a `C`-Tutte cycle (Thomas and Yu; Sanders); in a 4-connected plane graph, any
+  three edges of a face of length at least four lie on a common Hamilton cycle (Thomas and Yu). The
+  first vertex of a `C`-Tutte path through an edge of `C` may be any vertex of `G` (Sanders).
 
 The roadmap builds on PlanarMaps, whose combinatorial maps, Euler characteristic, mirror images and
 deletion of edges are the maps of plane graphs here; on EdgeSeparatorsOfMinorSparseGraphs, whose
@@ -269,22 +269,23 @@ the simple graph `H.coe`. Prove:
   PlanarMaps §1.6 for planar maps, a singleton edge cut being the same as a dual loop, read on the map
   of the restriction of `σ` to the component containing the edge: an edge of a simple graph is a
   bridge exactly when it alone is an edge cut of its component;
-- *merging:* for a plane rotation, deleting an edge that is not a bridge merges its two faces into one and leaves the other
-  faces as they are. Deleting a bridge cuts the face containing its two darts into `2 − δ` faces,
-  where `δ` is the number of ends of the bridge of degree one, as in PlanarMaps §1.8 (cells of the
-  deletion): an end of degree one becomes an isolated vertex, which has no dart and lies on no face,
-  and each part with an edge lies in its own component;
+- *merging:* for a plane rotation, deleting an edge that is not a bridge merges its two faces into
+  one and leaves the other faces as they are. Deleting a bridge cuts the face containing its two
+  darts into `2 − δ` faces, where `δ` is the number of ends of the bridge of degree one, as in
+  PlanarMaps §1.8 (cells of the deletion): an end of degree one becomes an isolated vertex, which
+  has no dart and lies on no face, and each part with an edge lies in its own component;
 - *faces of a connected subgraph:* for a plane rotation, if `H` is connected and has an edge, the
-  darts of `H` that lie on one face `F` of `G` lie on one face of the restriction, the face of `H` *containing* `F`;
+  darts of `H` that lie on one face `F` of `G` lie on one face of the restriction, the face of `H`
+  *containing* `F`;
 - *deleting vertices of a face:* for a plane rotation, let `X` be a set of vertices of a face `F` of
-  `G`, and `H` a component of `G − X` with at least one edge, with the restricted rotation. The darts of `H` that lie, in `G`,
-  on `F` or on a face containing a dart that starts at a vertex of `X` all lie on one face of `H`;
-  every vertex of `H` adjacent to `X`, and every vertex of `H` on `F`, lies on it (Ozeki 2014, p. 420,
-  where C_H is this face). A component of `G − X` with a single vertex has no dart and no face, and
-  nothing is asserted of it. Route: delete the edges at the vertices of `X` one at a time; the faces around one vertex of
-  `X` are merged through the edges between them, those around different vertices of `X` through `F`,
-  which meets them all, and a bridge cuts a face into parts lying in different components (the two
-  items above).
+  `G`, and `H` a component of `G − X` with at least one edge, with the restricted rotation. The
+  darts of `H` that lie, in `G`, on `F` or on a face containing a dart that starts at a vertex of
+  `X` all lie on one face of `H`; every vertex of `H` adjacent to `X`, and every vertex of `H` on
+  `F`, lies on it (Ozeki 2014, p. 420, where C_H is this face). A component of `G − X` with a single
+  vertex has no dart and no face, and nothing is asserted of it. Route: delete the edges at the
+  vertices of `X` one at a time; the faces around one vertex of `X` are merged through the edges
+  between them, those around different vertices of `X` through `F`, which meets them all, and a
+  bridge cuts a face into parts lying in different components (the two items above).
 
 **Checks.**
 
@@ -355,8 +356,9 @@ cycle of length four with a chord inserted into one of its faces.
 ### Dependencies
 
 PlanarMaps §§1.1, 1.2, 1.4, 1.6 and 1.8 (maps, Euler characteristic, mirror images, the bridge
-criterion, deletion of edges and total genus); EdgeSeparatorsOfMinorSparseGraphs §3.1 (rotation systems of simple graphs and their
-genus); Tau Ceti `SimpleGraph.IsVertexConnected`; Mathlib darts, subgraphs and bridges. No other layer.
+criterion, deletion of edges and total genus); EdgeSeparatorsOfMinorSparseGraphs §3.1 (rotation
+systems of simple graphs and their genus); Tau Ceti `SimpleGraph.IsVertexConnected`; Mathlib darts,
+subgraphs and bridges. No other layer.
 
 ## Layer 3: sides of cycles
 
@@ -483,11 +485,12 @@ Route for (I) (Ozeki 2014, §2, statement (i), pp. 420–424), assuming all four
   the resulting walk is a `C`-Tutte `x`–`y` path through `e` (pp. 423–424, by 1.2 and 3.3).
 
 Route for (II) (statement (ii), p. 424), assuming (I) for graphs with at most as many vertices: for
-(II-a), give `G` the edge `z y` so that `Q₁` and this edge bound a face (2.3), take by (I) a path from
-`z` to `x` through the edge `z y`, and delete `z`; for (II-b), with `x, z₁, z₂, y` in this order on `C`,
-delete `z₂`, whose neighbours then lie on the merged face (2.2), give the graph left the edge `z₁ x`
-inside that face (2.3; an edge `z₁ x` already present is first deleted, 2.2), take by (I) a path from `z₁` to `y` through that edge, delete `z₁`, and check
-the bridges attached at `z₂` by 3.3.
+(II-a), give `G` the edge `z y` so that `Q₁` and this edge bound a face (2.3), take by (I) a path
+from `z` to `x` through the edge `z y`, and delete `z`; for (II-b), with `x, z₁, z₂, y` in this
+order on `C`, delete `z₂`, whose neighbours then lie on the merged face (2.2), give the graph left
+the edge `z₁ x` inside that face (2.3; an edge `z₁ x` already present is first deleted, 2.2), take
+by (I) a path from `z₁` to `y` through that edge, delete `z₁`, and check the bridges attached at
+`z₂` by 3.3.
 
 **Checks.**
 
@@ -761,7 +764,8 @@ structure on a fixed vertex type with a rotation and a two-sides property of eve
 from Euler characteristic `2` (the content of 3.1). Its files `PlanarOzeki*.lean` prove (I), (II-a)
 and (II-b) of 4.1 for `y` on the face. In `PlanarThomasYu.lean`, `thomasYu_2_6` proves the
 two-edge path theorem of 6.1 and `thomasYu_2_7` proves the three-edge Tutte cycle theorem of 6.2.
-The Hamilton cycle conclusion in 6.2, Thomas–Yu (2.8), follows from the latter theorem and 1.4.
+The repository does not state Thomas–Yu (2.8), the Hamilton cycle conclusion of 6.2, which follows
+from the latter theorem and 1.4.
 `PlanarTutte.lean` proves Tutte's theorem. These files are sources for proofs. The statements
 above give the specification.
 
