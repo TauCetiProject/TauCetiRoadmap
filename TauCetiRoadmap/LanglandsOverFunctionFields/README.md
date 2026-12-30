@@ -377,8 +377,8 @@ AutomorphicFormsOnReductiveGroups §3.4 (the factorization of simple modules ove
 - The trivial group has one automorphic representation, the trivial one.
 - The automorphic representations of `GL₁` are the continuous characters of `C_F`. The two-dimensional
   span of 1 and deg in §2.1 is not irreducible; its two constituents are both trivial.
-- For every G the constant functions span an automorphic representation. For split `GL₂` it is not
-  cuspidal: the constant term of the function 1 is 1.
+- For every G the constant functions span an automorphic representation. For split `GL₂` the function 1 is
+  not a cuspidal function: its constant term is 1.
 - For `p ≠ 2`, every irreducible constituent of a representation induced from a character of the
   diagonal torus of `GL₂(𝔸)`, trivial on rational points, is automorphic. FunctionFieldArithmetic §7.7
   realizes it as a subquotient of `C^∞([GL₂])`, using finitely many Laurent coefficients of Eisenstein
@@ -956,10 +956,12 @@ Galois parameters σ. At a good place, a spherical Hecke operator attached to a 
 L-group acts on `H_σ` by the trace of `σ(Frob_v)` on V. This section proves that the representations occurring
 in `H_σ` match σ.
 
-Use the notation of that section: 𝒢 is a smooth model of G over the curve C with function field F, with
-connected fibres and reductive over a nonempty open U; N is a level; Ξ is a central lattice; and
-`Gal(F̃/F)` is the finite quotient through which `Γ_F` acts on Ĝ. For a place v in `U ∖ |N|`, let `Q_v` be the
-decomposition group of v in `Gal(F̃/F)`, and `^LG_v = Ĝ ⋊ Q_v`. For a finite-dimensional algebraic
+Use the hypotheses and notation of that section. Let 𝒢 be a connected parahoric model of G over the smooth
+projective curve C with function field F, reductive over a nonempty open U; let N be a level and Ξ a central
+lattice. Let F̃ be the fixed field of the kernel of the pinned action of `Γ_F` on the based root datum of G.
+It is the smallest extension of F through which the action on Ĝ factors, and it is unramified over U. For a
+place v in `U ∖ |N|`, let `Q_v` be the decomposition group of v in `Gal(F̃/F)`, which is cyclic and generated
+by the image of `Frob_v`, and let `^LG_v = Ĝ ⋊ Q_v`. For a finite-dimensional algebraic
 representation V of `^LG_v` over `ℚ̄_ℓ`, let `h_{V,v}` be the spherical function of §1.12 there. Its definition
 uses a square root of q in `ℚ̄_ℓ`, which is here `ι^{−1}(q^{1/2})`. A complex-valued spherical function h acts
 on the vectors of `π_v` fixed by `𝒢(O_v)` by `∫ h(g)π_v(g) dg`, where `𝒢(O_v)` has volume 1. Prove the
@@ -1005,6 +1007,9 @@ SR.4.1 (invariant functions on the Frobenius component) and SR.4.2 (the action o
 - Representations of `^LG_v`, and not only of `Ĝ ⋊ Gal(F̃/F)`, are needed. In the last Check of
   GlobalShtukasAndFunctionFieldLanglands §1.12, G is a product of two norm-one tori, and characters of the
   larger group do not distinguish the classes with coordinates z and `z^{−1}` at v.
+- F̃ cannot be replaced by an arbitrary larger extension. For split `GL₁` over `F = 𝔽₃(t)`, with its constant
+  model, U the projective line and N empty, `F̃ = F`. The trivial action also factors through `Gal(F(√t)/F)`,
+  but `F(√t)` is ramified at 0 and ∞, where `Frob_v` has no well-defined image in this group.
 - The choice of square root matters. For `GL₂`, using `−ι^{−1}(q^{1/2})` would multiply the function
   attached to the standard representation by `(−1)^{d_v}`.
 
