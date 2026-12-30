@@ -1,0 +1,31 @@
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.1.2"
+from_fp = "092a61863db1"
+to_fp = "5af38a6a29f1"
+fp_rule = 1
+kind = "strengthened"
+note = "The action of the operator at p was written as a sum of f(x g_i) over left cosets g_i U_a. It is now the sum of f(x g_i⁻¹) over right cosets U_a g_i, the action that commutes with pullback between levels. The statement that the ordinary projector kills norm-factoring forms is unchanged."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.1.5"
+from_fp = "91a8178eb304"
+to_fp = "12d56f9112d6"
+fp_rule = 1
+kind = "strengthened"
+note = "The section asked for the trace between the levels U_b and U_a to commute with every Hecke operator t and with its adjoint, hence with the ordinary projector, and rested on U_b being normal in U_a. U_b is not normal in U_a, and the trace does not commute with the operator at p in general. The section now asks for the trace to commute with the adjoint action and with the projector of the adjoint operator, with a coset proof that uses no normality."
+
+[[section]]
+key = "PadicFamilies.5.2"
+from_fp = "7b1e678d3cb6"
+to_fp = "7329b74333aa"
+fp_rule = 1
+kind = "strengthened"
+note = "The section asked for the ordinary projector to commute with both pullback and trace between levels, which fails for the trace. It now states the action of a double coset, asks for the projector to commute with pullback, and asks for the trace to commute with the projector of the adjoint operator."
+
+[[section]]
+key = "PadicFamilies.5.5"
+from_fp = "2c60b0f28410"
+to_fp = "b1c6a4a6a8b2"
+fp_rule = 1
+kind = "strengthened"
+note = "The adjoint pair of towers was formed along the pullbacks and traces, which do not preserve the ordinary parts involved. It is now formed along the pullbacks and traces conjugated by the right translations by (0 1; p^a 0), which do; these translations identify the adjoint pair with the first pair. The first pair and both dualities are unchanged."

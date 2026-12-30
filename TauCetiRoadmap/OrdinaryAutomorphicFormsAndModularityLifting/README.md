@@ -70,9 +70,9 @@ Let `I^D(U_a, ℤ) ⊆ H⁰(X(U_a), ℤ)` be the functions factoring through the
 
 a `≥ 1`, so that `U_{a,v}` is pro-p at each `v |` p.
 
-For `f = h ∘ ν_D` and `g = (1 0`; `0 ϖ_p), T₀(p)f(x) = Σ_i f(x g_i`) over `U_a g U_a = ⊔ g_i U_a`, and `ν_D(x g_i) ≡ ν_D(x)ν_D(ϖ_p) mod ν_D(U_a)` for all `i`.
+For `f = h ∘ ν_D` and `g = (1 0; 0 ϖ_p)`, `T₀(p)f(x) = Σ_i f(x g_i^{−1})` over `U_a g U_a = ⊔ U_a g_i`, the double-coset action of PadicFamilies §5.2, and `ν_D(x g_i^{−1}) ≡ ν_D(x)ν_D(g)^{−1} mod ν_D(U_a)` for all `i`.
 
-So `T₀(p)f = N·(f` translated by `ν_D(ϖ_p)`) with `N = [U_a` : `U_a ∩ gU_ag^{−1}]`, a positive power of p.
+So `T₀(p)f = N·(f` translated by `ν_D(g)^{−1}`) with `N = [U_a : U_a ∩ g^{−1}U_a g]`, the number of cosets `U_a g_i`, a positive power of p.
 
 First work on the finite 𝒪-lattice of norm-factoring forms, where repeated multiplication by the positive p-power `N` is topologically nilpotent and the ordinary projector is zero. The induced projector then annihilates its tensor product with every 𝒪-module `R`; no completeness or topology on an arbitrary `R` is assumed.
 
@@ -126,13 +126,13 @@ Provide the following operations and compatibility statements.
 
 ### 1.5 Trace maps between levels
 
-For `V ⊆ U` open compact and Ū `= ⊔_i V̄x_i, tr(V, U)` : `H⁰(X(V), R) → H⁰(X(U), R), tr(V, U)f(x) = Σ_i f(x x_i^{−1})`. For `V = U_b, U = U_a (b ≥ a)` it is independent of the coset representatives and commutes with `t` and `t⁺` for `t ∈ T₂(U_b, 𝒪)` (acting on level `U_a` through the transition map), hence with `e`; and whenever both pairings are defined, ⟨f, `tr(V, U)h⟩_U = ⟨f|_V, h⟩_V` for `f ∈ H⁰(X(U), R)` and `h ∈ H⁰(X(V), R)`: restriction and trace are adjoint.
+For `V ⊆ U` open compact and Ū `= ⊔_i V̄x_i, tr(V, U)` : `H⁰(X(V), R) → H⁰(X(U), R), tr(V, U)f(x) = Σ_i f(x x_i^{−1})`; it is independent of the coset representatives. For `V = U_b, U = U_a (b ≥ a ≥ 1)` it commutes with the adjoint action of §1.4: `tr(U_b, U_a) ∘ t⁺ = (t_a)⁺ ∘ tr(U_b, U_a)` for `t ∈ T(U_b, 𝒪)`, where `t_a` is the restriction of `t` to the forms of level `U_a`. Hence it commutes with `e⁺ = lim_n (T₀(p)⁺)^{n!}`, the operator by which `e` acts on `H⁰(X(U_a), R)⁺`, and maps `eH⁰(X(U_b), R)⁺` to `eH⁰(X(U_a), R)⁺`. It also commutes with `T(ℓ)`, `S(ℓ)` and `G(U_b)` themselves; for `b > a` it is not asserted to commute with `T₀(p)`, the `T₀(p_i)` or `e`. Whenever both pairings are defined, ⟨f, `tr(V, U)h⟩_U = ⟨f|_V, h⟩_V` for `f ∈ H⁰(X(U), R)` and `h ∈ H⁰(X(V), R)`: restriction and trace are adjoint.
 
-`b ≥` a (`U_b` is normal in `U_a`, so the representatives can be chosen in `U_a` and the sum is well defined).
+`b ≥ a ≥ 1`. The representatives `x_i` lie in `U`; `U_b` is not normal in `U_a` for `b > a`, and normality is not used.
 
-Independence: `U_b` is normal in `U_a` and `f` is right U_b-invariant.
+Independence: `f` is right `V`-invariant, so `f(x x_i^{−1})` depends only on the coset `V̄x_i`; right translation of `x` by `U` permutes these cosets, so the sum is right `U`-invariant.
 
-Hecke compatibility: `T₀(p), T₀(p_i), T(ℓ), S(ℓ)` and `G(U_b)` commute with right translation by `U_a/U_b`.
+Hecke compatibility: put `g = (1 0; 0 ϖ_p)` and `n_c(j) = (1 0; ϖ_p^c j 1)`, with `j` over the residues modulo `ϖ_p` at the places above p. At level `U_c`, `c ≥ 1`, the adjoint `T₀(p)⁺ = [U_c g^{−1} U_c]` is `f ↦ Σ_j f(x n_c(j) g)`. For `y` over representatives of `U_a/U_b`, the cosets `y n_b(j) g U_b` are pairwise distinct and are exactly the cosets `n_a(j) g y U_b` of `U_a g U_a`; so the trace commutes with `T₀(p)⁺`, and the same computation at one place gives each `T₀(p_i)⁺`. The operators `T(ℓ)`, `S(ℓ)` and their adjoints are double cosets at `ℓ ∤ p`, and the `x_i` can be taken at the places above p. Conjugation by an element of `U⁰_b` preserves `U_a` and `U_b`, so the trace commutes with `G(U_b)` through `G(U_b) → G(U_a)`; the adjoint of an element of `G(U_b)` is its inverse. These adjoints generate `T⁺(U_b, 𝒪)`. At levels where both pairings are perfect the statement is the transpose of the compatibility of pullback with `t` (PadicFamilies §5.2, §5.3).
 
 For `x∈X(U)` and `y` above `x`, the number of coset representatives giving `y` is `c_U(x)/c_V(y)`. Thus the arithmetic trace at `x` is `Σ_{y↦x}(c_U(x)/c_V(y))h(y)`, and division by `c_U(x)` gives precisely `Σ_{y↦x}h(y)/c_V(y)`. This proves weighted adjunction. For free effective stabilizers this is the unweighted finite-set trace.
 
@@ -150,6 +150,8 @@ Provide the following operations and compatibility statements.
 - For `π=id` on a finite type, every fibre is a singleton and the trace is `g`.
 - An empty source gives the zero function on every finite target.
 - The traces are the transition maps of `M_∞`; the pullbacks are those of `H_∞`.
+- For `b > a ≥ 1`, `k = (1 0; p^a 1) ∈ U_a` and `u = (1 1; 0 1) ∈ U_b` at a place above p give `k u k^{−1} = (1 − p^a, 1; −p^{2a}, 1 + p^a) ∉ U_b`: `U_b` is not normal in `U_a`.
+- For `b > a ≥ 1`, `T₀(p)⁺` at level `U_b` sends the pullback of a level-`U_a` form `f` to `N·f(x g)`, with `g` and `N` as in §1.2, because `g^{−1} n_b(j) g = n_{b−1}(j) ∈ U_a`. This differs in general from the pullback of `T₀(p)⁺f = Σ_j f(x n_a(j) g)`; so pullback is not asserted to commute with `T₀(p)⁺`, nor the trace with `T₀(p)`.
 - For one target class of stabilizer order 2 and one source class of order 1, the trace of value 3 is 6, not 3; the weighted target pairing is then `(1/2)·6=3`.
 
 ([SW99](<https://www.numdam.org/item/PMIHES_1999__89__5_0.pdf>) §3.2, p. 35 (Numdam PDF page 32; printed page `=` PDF page `+ 3).`)
