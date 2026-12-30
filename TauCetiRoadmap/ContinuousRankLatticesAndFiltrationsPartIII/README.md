@@ -9,12 +9,11 @@ Its headline statements:
 - *Closed sublattices and extension.* Let L and L′ be continuous rank lattices. Every nonempty closed sublattice of L, ranked by val minus its value at its least element, is again one. Let S be a dense sublattice of L, and g : S → L′ monotone with val′(g(a)) = val(a) for a ∈ S, and suppose val′(⊤) ≤ val(⊤). Then exactly one monotone f : L → L′ with val′∘f = val and f(⊤) = ⊤ agrees with g on S.
 - *Outer parts.* Let e assign to each pair of reals (u, v) an element e(u, v) of a continuous rank lattice. The outer part P_e(U) of a set U ⊆ ℝ is the meet of the elements lying above e(x − δ, x + δ) for every x ∈ U and all small enough δ > 0. Always P_e(U ∪ V) = P_e(U) ⊔ P_e(V). Suppose moreover that e(u, v) increases as the interval [u, v] grows, and that val(e(u, v)) ≤ c·ℓ_k whenever 0 < v − u < ℓ_k, for some c ≥ 0 and lengths ℓ_k > 0 tending to 0. Then val(P_e(U)) ≤ c·λ(U) in [0, ∞] for every U ⊆ ℝ, where λ is Lebesgue outer measure.
 
-Four neighbours place the roadmap.
+Three neighbours place the roadmap.
 
 - ContinuousRankLatticesAndFiltrations supplies real-valued and continuous rank lattices, their completeness and their complete-lattice structure. Its first layer states, for those lattices, the special cases of the rules here.
 - Mathlib supplies modular and topological lattices, the monotone convergence classes, the extension of uniformly continuous maps, and Besicovitch's covering theorem.
 - Tau Ceti supplies lattice operations on separation quotients and the measure algebra of sets of finite measure, which is the guiding example.
-- ContinuousRankLatticesAndFiltrationsPartII lets the same val-preserving maps act on filtrations.
 
 Below, Layer 1 treats the sorting inequality in a lattice with a pseudometric, and shows that a lattice with a metric satisfying it is complete as soon as its monotone Cauchy sequences converge. Layer 2 treats isotone valuations: relative ranks, the rank pseudometric and subadditivity. Layer 3 treats positive valuations: the characterisation of metric lattices, modularity and the metric lattice of an isotone valuation. Layer 4 relates metric lattices with complete metric to real-valued lattices, and treats monotone nets and joins of families. Layer 5 treats closed sets in complete lattices and closed sublattices, Layer 6 val-preserving maps and their extension from dense sublattices, and Layer 7 outer parts over subsets of the line.
 
@@ -602,8 +601,8 @@ Stated by ContinuousRankLatticesAndFiltrations and used here, not restated:
 
 Related statements elsewhere:
 
-- ContinuousRankLatticesAndFiltrationsPartII §8.2 takes the same maps, monotone with val′∘f = val and f(⊤) = ⊤, without naming the class. The finer bound rel′(f(u), f(v)) ≤ rel(u, v) and the action of these maps on square-integrable filtrations are stated there and not here. This roadmap owns the class of val-preserving maps and the facts of 6.1 and 6.2, among them f(⊥) = ⊥, derived in 6.1(a) from 3.1(a), and the bound for rank distances, derived in 6.1(b) from 2.2(h). The fact f(⊥) = ⊥ with which that section of ContinuousRankLatticesAndFiltrationsPartII opens is 6.1(a). ContinuousRankLatticesAndFiltrations §3.4 uses the same maps as one case of its maps of controlled rank, acting on square-integrable filtrations, and notes f(⊥) = ⊥ for them; it neither names the class nor states further facts about it, and the class and its facts are stated here. ContinuousRankLatticesAndFiltrationsPartII §10.2 takes, inside a route, a greatest element of a closed sublattice, which 5.3(a) provides in general. No section of this roadmap needs a section of ContinuousRankLatticesAndFiltrationsPartII.
-- Square-integrable filtrations, their distance, completeness, convolution and integrated degrees belong to ContinuousRankLatticesAndFiltrations, Layers 3–8. Their CAT(0) cone, functional calculus, opposite filtrations, canonical filtration and ultralimits belong to ContinuousRankLatticesAndFiltrationsPartII.
+- This roadmap owns the class of val-preserving maps and the facts of 6.1 and 6.2, among them f(⊥) = ⊥, derived in 6.1(a) from 3.1(a), and the bound for rank distances, derived in 6.1(b) from 2.2(h). ContinuousRankLatticesAndFiltrations §3.4 uses the same maps as one case of its maps of controlled rank, acting on square-integrable filtrations, and notes f(⊥) = ⊥ for them; it neither names the class nor states further facts about it, and the class and its facts are stated here.
+- Square-integrable filtrations, their distance, completeness, convolution and integrated degrees belong to ContinuousRankLatticesAndFiltrations, Layers 3–8.
 - VonNeumannAlgebras V5.LatticeFinite owns the modularity of the projection lattice of a finite von Neumann algebra, from a centre-valued trace; 3.2 is the real-valued computation.
 - Spectral measures and projection-valued measures are not treated. The outer part of 7.1 imitates a spectral subspace, but no operator enters.
 
