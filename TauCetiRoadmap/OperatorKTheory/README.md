@@ -1781,6 +1781,21 @@ at −∞ and +1 at +∞.
   the Cayley form `(x−i)/(x+i)` has winding +1.
 - For the identity automorphism the mapping torus is `C(𝕋,A)` and the boundary vanishes.
 
+### 7.8 Exterior tensor products of equivariant Kasparov classes
+
+*Needs:* §§6.2 and 7.1; HilbertModules §3.3.
+
+For separable graded G-algebras A, D and B, define σ_B : KK_G(A, D) → KK_G(A ⊗̂ B, D ⊗̂ B), graded spatial tensor products with the diagonal actions, on cycles by (E, φ, F) ↦ (E ⊗̂ B, φ ⊗̂ id, F ⊗̂ 1), E ⊗̂ B the external tensor product of E with B as a module over itself (HilbertModules §3.3) with the diagonal action, and the exterior product KK_G(A₁, B₁) × KK_G(A₂, B₂) → KK_G(A₁ ⊗̂ A₂, B₁ ⊗̂ B₂), x ⊠ y = σ_(A₂)(x) ⊗_(B₁ ⊗̂ A₂) σ_(B₁)(y), as the case D = ℂ of Kasparov's cup-cap product (Kasparov, *Equivariant KK-theory and the Novikov conjecture*, Invent. Math. 91 (1988), Theorem 2.14, p. 159).
+
+- σ_B is a well-defined homomorphism, natural in A, D and B, with σ_ℂ = id and σ_B(1_A) = 1_(A ⊗̂ B); σ_B ∘ σ_C = σ_(C ⊗̂ B) up to the associativity isomorphisms.
+- σ_B is compatible with the Kasparov product: σ_B(x ⊗_D y) = σ_B(x) ⊗_(D ⊗̂ B) σ_B(y).
+- The exterior product is bilinear, associative, unital for 1 ∈ KK_G(ℂ, ℂ), compatible with Kasparov products in each variable, and graded commutative after the flip isomorphisms.
+- σ_B and the exterior product commute with restriction along continuous homomorphisms, and with the degree shifts of §5.4.
+
+**Checks.**
+- For trivial G, σ_B(x) is the external product x ⊠ 1_B of §6.2.
+- For compact G acting trivially on A = D = ℂ and x = [V] ∈ KK_G(ℂ, ℂ) ≅ R(G) the class of a finite-dimensional representation V, σ_B(x) is the class of (V ⊗ B, id, 0) in KK_G(B, B): the action of the representation ring on KK_G(B, B), with σ_B([ℂ]) = 1_B for the trivial representation.
+
 ### Examples
 
 - K₀(Cr*(F_n))≅ℤ and K₁(Cr*(F_n))≅ℤⁿ, so Cr*(F_m)≇Cr*(F_n) for m≠n.

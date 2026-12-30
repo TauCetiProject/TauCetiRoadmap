@@ -6,15 +6,15 @@ For a separable real Hilbert space H the roadmap builds the C*-algebra A(H): the
 
 - *γ = 1.* Let G be a second countable locally compact group acting continuously and metrically properly by affine isometries on a separable real Hilbert space H. Then A(H) is a proper G-C*-algebra, and its dual-Dirac class b ∈ KK^G_1(ℂ, A(H)) and Dirac class d ∈ KK^G_1(A(H), ℂ) satisfy b ⊗_A(H) d = 1 in KK^G(ℂ, ℂ).
 - *K-amenability.* Every second countable locally compact a-T-menable group G is K-amenable. Consequently, for every separable G-C*-algebra B the quotient map from the full crossed product B ⋊ G onto the reduced crossed product B ⋊_r G is a KK-equivalence, and the two have isomorphic K-groups.
-- *The Baum–Connes conjecture with coefficients for discrete a-T-menable groups.* Let Γ be a countable discrete a-T-menable group, for instance a countable amenable group or a free group of countable rank. For every separable Γ-C*-algebra B the assembly maps from the topological K-theory RK^Γ_*(EΓ; B) to K_*(B ⋊ Γ) and to K_*(B ⋊_r Γ) are isomorphisms.
+- *The Baum–Connes conjecture with coefficients.* Let G be a second countable locally compact a-T-menable group, for instance a countable amenable group or a free group of countable rank. For every separable G-C*-algebra B the assembly maps from the topological K-theory RK^G_*(EG; B) to K_*(B ⋊ G) and to K_*(B ⋊_r G) are isomorphisms.
 
 OperatorKTheory supplies the equivariant Kasparov groups KK^G with their product, descent and the Green–Julg theorem, and the asymptotic morphisms of separable C*-algebras; HilbertModules supplies Hilbert modules, Kasparov stabilization, regular operators and C₀(X)-algebras; OperatorAlgebraDynamics supplies full and reduced crossed products, induced algebras and Green's imprimitivity theorem; UnboundedOperators supplies self-adjoint operators and their functional calculus; FactorRigidity and AmenableGroups supply the Haagerup property and Reiter's condition for discrete groups.
 
-Layer 1 treats affine isometric actions and a-T-menable groups, including the operators adapted to an action. Layers 2 and 3 build the Bott–Dirac operator, of a Euclidean space and then of a Hilbert space, with its functional calculus h ↦ h(B). Layer 4 develops proper G-C*-algebras: their crossed products, equivariant stabilization over them, and the equivariant Kasparov modules defined by their extensions. Layer 5 builds A(H) and proves that it is proper. Layer 6 makes asymptotic morphisms equivariant, and Layer 7 compares Kasparov classes with asymptotic morphisms, with a product formula over a proper middle algebra. Layer 8 constructs the continuous field of C*-algebras over [0, ∞) whose evaluation at 0 is the Dirac extension, and with it the Dirac class. Layer 9 proves γ = 1, Layer 10 K-amenability, and Layer 11 the Baum–Connes isomorphism for countable discrete groups through the assembly map for proper coefficient algebras.
+Layer 1 treats affine isometric actions and a-T-menable groups, including the operators adapted to an action. Layers 2 and 3 build the Bott–Dirac operator, of a Euclidean space and then of a Hilbert space, with its functional calculus h ↦ h(B). Layer 4 develops proper G-C*-algebras: their crossed products, equivariant stabilization over them, and the equivariant Kasparov modules defined by their extensions. Layer 5 builds A(H) and proves that it is proper. Layer 6 makes asymptotic morphisms equivariant, and Layer 7 compares Kasparov classes with asymptotic morphisms, with a product formula over a proper middle algebra. Layer 8 constructs the continuous field of C*-algebras over [0, ∞) whose evaluation at 0 is the Dirac extension, and with it the Dirac class. Layer 9 proves γ = 1 and Layer 10 K-amenability. Layer 11 builds the universal proper space, topological K-theory with coefficients and the assembly maps, treats proper coefficient algebras and the Poincaré duality of the γ-element, and proves the Baum–Connes isomorphism.
 
 ## Conventions
 
-1. **Groups.** G is a second countable, locally compact, Hausdorff topological group: `[Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G]`, with a left Haar measure and its modular function Δ. "As g → ∞" means along `Filter.cocompact G`. In §§1.2–1.3 and in Layer 11, Γ is a countable discrete group, `[Countable Γ] [DiscreteTopology Γ]`, for which `Filter.cocompact Γ` is the cofinite filter.
+1. **Groups.** G is a second countable, locally compact, Hausdorff topological group: `[Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G]`, with a left Haar measure and its modular function Δ. "As g → ∞" means along `Filter.cocompact G`. In §§1.2–1.3, and where Layer 11 says so, Γ is a countable discrete group, `[Countable Γ] [DiscreteTopology Γ]`, for which `Filter.cocompact Γ` is the cofinite filter.
 2. **Affine isometric actions.** H is a real Hilbert space, `[NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]`, separable where stated. An affine isometric action is a homomorphism `ρ : G →* (H ≃ᵃⁱ[ℝ] H)`. Its linear part π(g) is the linear isometry underlying ρ(g) (`AffineIsometryEquiv.linearIsometryEquiv`) and its cocycle is κ(g) = ρ(g)(0), so that ρ(g)v = π(g)v + κ(g) and κ(gh) = π(g)κ(h) + κ(g). The action is continuous when every orbit map g ↦ ρ(g)v is continuous. It is *metrically proper* when ‖κ(g)‖ → ∞ as g → ∞ (`IsMetricallyProper`), and G is *a-T-menable* when it has a continuous metrically proper affine isometric action on a separable real Hilbert space (`IsATMenable`).
 3. **Subspaces and forms.** A finite-dimensional affine subspace V ⊆ H is a nonempty `AffineSubspace ℝ H` with finite-dimensional direction V₀; it is linear when it contains 0. For affine subspaces V' ⊆ V the complement of V' in V is the orthogonal complement W of V'₀ in V₀; every v ∈ V is uniquely v' + w with v' ∈ V' the orthogonal projection of v and w ∈ W. Λ*(V₀) ⊗ ℂ is the complexified exterior algebra with the inner product for which the wedge products of an orthonormal basis are orthonormal, graded by the parity of the degree. V carries the Lebesgue measure of its Euclidean structure.
 4. **The scaling parameter.** α > 0 is a real parameter, fixed in Layers 2 and 3 and varying in Layer 8. For a linear subspace W of dimension m the Gaussian is ξ_W(w) = (πα)^(−m/4) exp(−‖w‖²/2α).
@@ -35,8 +35,9 @@ Decompose an affine isometric action ρ into its linear part π and cocycle κ a
 - The closed affine span of the orbit of 0 is invariant and, when G is second countable, separable, and the restricted action is metrically proper when ρ is; adding a summand with any orthogonal representation and zero cocycle preserves metric properness. So a-T-menability is witnessed on a separable infinite-dimensional Hilbert space.
 - Closed subgroups and finite products of a-T-menable groups are a-T-menable, by restriction (the cocompact filter of a closed subgroup maps into that of G) and by orthogonal sums; compact groups are a-T-menable, the cocompact filter of a compact group being ⊥.
 - The linear homotopy ρ_s(g)v = π(g)v + sκ(g), s ∈ [0, 1], is a continuous family of affine isometric actions joining ρ at s = 1 to its linear part at s = 0 (Higson–Kasparov, proof of Theorem 6.10, p. 57).
+- For a discrete group the relatively compact sets of the fourth form are the finite ones, so metric properness of ρ is metric properness of the isometric action on the metric space H in the sense of CoarseGeometryOfGroupsDictionary §2.2 (`IsMetricallyProperAction G H`); `IsMetricallyProper` extends that notion to affine isometric actions of locally compact groups.
 
-*Needs:* Mathlib `AffineIsometryEquiv`, `AffineIsometryEquiv.linearIsometryEquiv`, `Filter.cocompact`, `InnerProductSpace`.
+*Needs:* CoarseGeometryOfGroupsDictionary §2.2; Mathlib `AffineIsometryEquiv`, `AffineIsometryEquiv.linearIsometryEquiv`, `Filter.cocompact`, `InnerProductSpace`.
 
 **Checks.**
 - ℤ acting on ℝ by n·x = x + n has κ(n) = n and is metrically proper; ℤ acting on ℝ² by powers of an irrational rotation about the origin has κ = 0 and is not.
@@ -48,7 +49,7 @@ Prove that a countable discrete group Γ is a-T-menable exactly when it has the 
 
 - From an action to the property: for t > 0, φ_t(γ) = exp(−t‖κ(γ)‖²) is positive definite by Schoenberg's theorem (FactorRigidity §4.1) applied to the conditionally negative definite ψ of §1.1, vanishes at infinity by metric properness, takes the value 1 at the identity, and tends to 1 pointwise as t → 0.
 - From the property to an action: take positive-definite φ_n vanishing at infinity with φ_n(e) = 1 and |φ_n − 1| < 2^(−n) on the n-th set of an exhaustion of Γ by finite sets. Then ψ = Σ_n (1 − Re φ_n) converges pointwise, is conditionally negative definite with ψ(e) = 0 and ψ(γ⁻¹) = ψ(γ), and is proper: 1 − Re φ_n ≥ 1/2 off a finite set, so ψ ≥ N/2 off a finite set for every N. On the finitely supported real functions of sum zero the form ⟨f, f'⟩ = −½ Σ_(x,y) f(x) f'(y) ψ(x⁻¹y) is positive semidefinite; its completion is a separable real Hilbert space on which Γ acts by left translation, and κ(γ) = δ_γ − δ_e is a cocycle with ‖κ(γ)‖² = ψ(γ). The action is metrically proper.
-- Consequences: finite groups and free groups of countable rank (`TauCeti.hasHaagerupProperty_freeGroup`) are a-T-menable, and an infinite group with property (T) is not (`TauCeti.not_hasHaagerupProperty_of_relativePropertyT_top`).
+- Consequences: finite groups, free groups of countable rank (`TauCeti.hasHaagerupProperty_freeGroup`) and countable groups amenable for the discrete topology (`TauCeti.hasHaagerupProperty_of_amenable`) are a-T-menable, and an infinite group with property (T) is not (`TauCeti.not_hasHaagerupProperty_of_relativePropertyT_top`).
 
 *Needs:* §1.1; FactorRigidity §4.1.
 
@@ -56,9 +57,9 @@ Prove that a countable discrete group Γ is a-T-menable exactly when it has the 
 - For Γ = ℤ the construction from ψ(n) = n² returns the translation action of §1.1: ‖δ_n − δ_0‖² = −½(ψ(0) − ψ(n) − ψ(−n) + ψ(0)) = n².
 - ψ = 0 is conditionally negative definite and gives the zero action, which is not metrically proper: the properness of ψ, not its conditional negativity, gives metric properness.
 
-### 1.3 Countable amenable groups
+### 1.3 An explicit action of a countable amenable group
 
-Prove that a countable discrete group that is amenable for the discrete topology (`TauCeti.Amenable`) is a-T-menable (`IsATMenable.of_amenable`; Higson–Kasparov, Corollary 9.2 and its proof, p. 72, which cites Bekka, Cherix and Valette). Choose an exhaustion F₁ ⊆ F₂ ⊆ … of Γ by finite sets and, by Reiter's condition (AmenableGroups §5.2, `TauCeti.amenable_iff_exists_sum_tsum_abs_sub_lt`), finitely supported probability functions p_n with Σ_(γ ∈ F_n) ‖L_γ p_n − p_n‖₁ < 4^(−n). Put ξ_n = √p_n ∈ ℓ²(Γ, ℝ); then ‖λ(γ)ξ_n − ξ_n‖₂² ≤ ‖L_γ p_n − p_n‖₁, from |√a − √b|² ≤ |a − b|. On ℓ²(ℕ × Γ, ℝ), with the left regular representation in the second variable, κ(γ) = (n(λ(γ)ξ_n − ξ_n))_n converges, because γ ∈ F_n for large n and Σ n² 4^(−n) < ∞, and it is a cocycle. If γ lies outside the finite set S_n = (supp p_n)(supp p_n)⁻¹, then λ(γ)ξ_n ⊥ ξ_n and ‖λ(γ)ξ_n − ξ_n‖² = 2; so ‖κ(γ)‖² ≥ 2N² off S₁ ∪ … ∪ S_N, and the action is metrically proper.
+Construct, for a countable discrete group Γ that is amenable for the discrete topology (`TauCeti.Amenable`), an explicit metrically proper affine isometric action on ℓ²(ℕ × Γ, ℝ) (Higson–Kasparov, Corollary 9.2 and its proof, p. 72, which cites Bekka, Cherix and Valette). That such a group is a-T-menable also follows from §1.2 and `TauCeti.hasHaagerupProperty_of_amenable`; the construction here gives the action itself from Reiter functions, with no positive-definite functions. Choose an exhaustion F₁ ⊆ F₂ ⊆ … of Γ by finite sets and, by Reiter's condition (AmenableGroups §5.2, `TauCeti.amenable_iff_exists_sum_tsum_abs_sub_lt`), finitely supported probability functions p_n with Σ_(γ ∈ F_n) ‖L_γ p_n − p_n‖₁ < 4^(−n). Put ξ_n = √p_n ∈ ℓ²(Γ, ℝ); then ‖λ(γ)ξ_n − ξ_n‖₂² ≤ ‖L_γ p_n − p_n‖₁, from |√a − √b|² ≤ |a − b|. On ℓ²(ℕ × Γ, ℝ), with the left regular representation in the second variable, κ(γ) = (n(λ(γ)ξ_n − ξ_n))_n converges, because γ ∈ F_n for large n and Σ n² 4^(−n) < ∞, and it is a cocycle. If γ lies outside the finite set S_n = (supp p_n)(supp p_n)⁻¹, then λ(γ)ξ_n ⊥ ξ_n and ‖λ(γ)ξ_n − ξ_n‖² = 2; so ‖κ(γ)‖² ≥ 2N² off S₁ ∪ … ∪ S_N, and the action is metrically proper.
 
 *Needs:* §1.1; AmenableGroups §5.2.
 
@@ -82,7 +83,7 @@ Let G act continuously by affine isometries on a separable real Hilbert space H.
 
 ### Dependencies
 
-Mathlib affine isometries and inner product spaces; FactorRigidity §4.1; AmenableGroups §5.2; UnboundedOperators UO-A01–UO-A03.
+Mathlib affine isometries and inner product spaces; CoarseGeometryOfGroupsDictionary §2.2; FactorRigidity §4.1; AmenableGroups §5.2; UnboundedOperators UO-A01–UO-A03.
 
 ## Layer 2: exterior algebras and the Bott–Dirac operator of a Euclidean space
 
@@ -172,14 +173,15 @@ Let s(H) be the algebraic inductive limit of the s(W) over the finite-dimensiona
 For a self-adjoint operator h on H with an orthogonal decomposition H = W₁ ⊕ W₂ ⊕ … into eigenspaces with eigenvalues λ_j, define h(B) = λ₁B_(W₁) + λ₂B_(W₂) + … on lim s(W₁ ⊕ … ⊕ W_j) (Higson–Kasparov, Definition 3.1, p. 32). For a general self-adjoint h with domain H_h, define h(B) on s(H_h), the inductive limit of the s(W) over finite-dimensional W ⊆ H_h, by h(B_W) = Σ_i (α c̄(hw_i) ∂/∂x_i + c(hw_i) x_i) with values in s(H) (Higson–Kasparov, Definitions 3.4–3.5, p. 34). Prove the following.
 
 - h(B) is well defined and symmetric, agrees with the first definition when h is diagonalizable (Higson–Kasparov, Lemma 3.6, p. 34), and 1(B) = B.
-- For diagonalizable h, h(B) is essentially self-adjoint, with compact resolvent when h has compact resolvent (Higson–Kasparov, Lemma 3.2, p. 32).
+- For diagonalizable h, h(B) is essentially self-adjoint, and it has compact resolvent when h has compact resolvent and 0 is not an eigenvalue of h (Higson–Kasparov, Lemma 3.2, p. 32, where the second hypothesis is implicit: every operator to which the lemma is applied satisfies h² ≥ 1). The eigenvalues of h(B)² are the finite sums Σ_j λ_j² · 2αk_j, k_j ∈ ℕ, which have finite multiplicities exactly when the eigenspaces are finite-dimensional, |λ_j| → ∞ and no λ_j is 0.
 - If h has compact resolvent and h² ≥ 1, the self-adjoint domain of h(B) lies in that of B and ‖h(B)ξ‖ ≥ ‖Bξ‖ on it (Higson–Kasparov, Lemma 3.3, p. 33).
-- For bounded h, ‖h(B)ξ‖ ≤ ‖h‖‖Bξ‖ on s(H); if h₁ − h₂ is bounded with h₁², h₂² ≥ 1, then ‖h₁(B)ξ − h₂(B)ξ‖ ≤ ‖h₁ − h₂‖‖Bξ‖ on s(H_h) (Higson–Kasparov, Lemmas 3.7–3.8, p. 35).
+- For bounded h, ‖h(B)ξ‖ ≤ ‖h‖‖Bξ‖ on s(H) (Higson–Kasparov, Lemma 3.7, p. 35). The map h ↦ h(B) is linear on s(H_h), so if h₁ − h₂ is bounded then h₁(B) − h₂(B) = (h₁ − h₂)(B) there and ‖h₁(B)ξ − h₂(B)ξ‖ ≤ ‖h₁ − h₂‖‖Bξ‖ for ξ ∈ s(H_h) (Higson–Kasparov, Lemma 3.8, p. 35, which assumes also h₁², h₂² ≥ 1, a hypothesis that this inequality does not use).
 
 *Needs:* §3.2; UnboundedOperators UO-A01–UO-A03 and UO-E01.
 
 **Checks.**
-- For h = λ·1, h(B) = λB. For h the orthogonal projection onto an infinite-dimensional closed subspace W₁ with infinite-dimensional complement, h(B) is the Bott–Dirac operator of W₁ acting on the first factor of H(H) ≅ H(W₁) ⊗̂ H(W₁^⊥), and its kernel ξ_(W₁) ⊗ H(W₁^⊥) is infinite-dimensional: compact resolvent of h(B) needs compact resolvent of h.
+- For h = λ·1, h(B) = λB. For h the orthogonal projection onto an infinite-dimensional closed subspace W₁ with infinite-dimensional complement, h(B) is the Bott–Dirac operator of W₁ acting on the first factor of H(H) ≅ H(W₁) ⊗̂ H(W₁^⊥), and its kernel ξ_(W₁) ⊗ H(W₁^⊥) is infinite-dimensional.
+- Injectivity of h is needed for compact resolvent: for H = ℝ, h = 0 has compact resolvent, while h(B) = 0 on the infinite-dimensional H(ℝ); for h = diag(0, 1, 2, …) on ℓ²(ℕ, ℝ) the kernel of h(B) contains H(ℝe₀) ⊗ ξ, ξ the Gaussian of the other coordinates.
 
 ### 3.4 Small-parameter estimates and asymptotic equivariance
 
@@ -204,14 +206,14 @@ Layer 2; UnboundedOperators UO-A01–UO-A03 and UO-E01; Mathlib L² spaces.
 
 A proper G-space is a second countable locally compact Hausdorff space X with a continuous action of G for which (g, x) ↦ (gx, x) is a proper map (Mathlib `ProperSMul`). A cutoff function is a continuous c : X → [0, ∞) whose support meets the saturation GK of every compact K ⊆ X in a compact set and with ∫_G c(g⁻¹x) dg = 1 for every x (Kasparov–Skandalis, p. 175; Guentner–Higson–Trout, Definition 9.1). A G-C*-algebra A is proper over X when it is a G-C₀(X)-algebra, an equivariant nondegenerate *-homomorphism C₀(X) → ZM(A) being given (HilbertModules §5.1), for a proper G-space X (Higson–Kasparov, p. 41; Kasparov–Skandalis, Definition 5.6, p. 181; Guentner–Higson–Trout, Definition 8.2). Prove the following.
 
-- Every proper G-space has a cutoff function, and any two are joined by the segment between them.
+- Every proper G-space has a cutoff function, and any two are joined by the segment between them. For a discrete group Γ, with counting measure, the cutoff functions of a proper Γ-space are those of `TauCeti.MulAction.IsCutoff`, the two finiteness conditions being equivalent for proper actions, and `TauCeti.MulAction.isCutoff_div_finsum` constructs them; the notion here extends it to locally compact groups.
 - C₀(X) is proper over X; if A is proper over X, so is the ideal C₀(U)A for every invariant open U ⊆ X, and so is the spatial tensor product A ⊗ B with the diagonal action for every G-C*-algebra B.
 - If G = Γ is discrete, every point of a proper Γ-space X has an invariant open neighbourhood Γ-homeomorphic to Γ ×_F U for its finite stabilizer F and an F-invariant open U, and such a neighbourhood admits an equivariant map to Γ/F.
 
 *Needs:* HilbertModules §5.1; Mathlib `ProperSMul`, `ZeroAtInftyContinuousMap`.
 
 **Checks.**
-- G acting on itself by left translation is proper, with cutoff functions the nonnegative continuous compactly supported functions of integral one; G acting trivially on a point is proper exactly when G is compact.
+- G acting on itself by left translation is proper; substituting h = g⁻¹x, its cutoff functions are the nonnegative continuous compactly supported c with ∫_G c(h) Δ(h)⁻¹ dh = 1, integral one for the right Haar measure, which for a non-unimodular group such as the ax + b group is not integral one for the left Haar measure. G acting trivially on a point is proper exactly when G is compact.
 
 ### 4.2 Crossed products of proper algebras
 
@@ -282,7 +284,7 @@ For a finite-dimensional affine V put C(V) = C₀(V₀ × V, L(V)), C̃(V) = C�
 
 An affine isometry u of H maps A(V) to A(uV) through Λ(u₀) and composition with u₀⁻¹ × u⁻¹, compatibly with the ι; a continuous affine isometric action of G thus makes A(H) and Ã(H) G-C*-algebras (Higson–Kasparov, p. 41). Prove the following (Higson–Kasparov, Proposition 4.9 and its proof, pp. 41–42).
 
-- For nonzero V the centre of A(V) is S^ev ⊗ C₀(V₀ × V) ≅ C₀([0, ∞) × V₀ × V), S^ev the even functions; the ι carry centres into centres, and the limit Z(H) of the centres satisfies Z(H) · A(H) dense in A(H).
+- For nonzero V the subalgebra S^ev ⊗ C₀(V₀ × V) ≅ C₀([0, ∞) × V₀ × V), S^ev the even functions, is central in A(V): it is the even part of the centre. The ι carry these subalgebras into each other, f(X ⊗̂ 1 + 1 ⊗̂ C_W) being for even f a function of x² + ‖w₁‖² + ‖w₂‖², and their limit Z(H) is a central subalgebra of A(H) with Z(H) · A(H) dense in A(H) (Higson–Kasparov, pp. 41–42, where this subalgebra is called the centre).
 - The spectrum of Z(H) is Z = [0, ∞) × H × H with the weakest topology for which the projection to H × H is weakly continuous and (t, v₁, v₂) ↦ t² + ‖v₁‖² + ‖v₂‖² is continuous; Z is locally compact and second countable, and G acts on it by the linear part on the first factor H and by the given action on the second.
 - If the action on H is metrically proper, the action on Z is proper, so A(H) and Ã(H) are proper G-C*-algebras in the sense of §4.1.
 
@@ -290,6 +292,7 @@ An affine isometry u of H maps A(V) to A(uV) through Λ(u₀) and composition wi
 
 **Checks.**
 - For ℤ acting on ℝ by translations, Z = [0, ∞) × ℝ × ℝ with ℤ translating the last factor, a proper action; for the trivial action the action on Z is trivial and not proper, matching §1.1.
+- The centre of A(V) is larger than S^ev ⊗ C₀(V₀ × V): for the grading operator ε of Λ*(V₀) ⊗ ℂ and g ∈ C₀(V₀ × V), the odd element v ⊗̂ gε commutes with every f ⊗̂ m, since the Koszul sign of moving v past m cancels the sign of moving ε past m. Because the grading of L(V) is inner (§5.2), the whole centre is S ⊗ C₀(V₀ × V) ≅ C₀(ℝ × V₀ × V); properness needs only the central copy of C₀(Z).
 - In infinite dimensions the weak topology alone does not suffice: no point of H has a weakly compact weak neighbourhood, whereas the sublevel sets of t² + ‖v₁‖² + ‖v₂‖² are open with weakly compact closures.
 
 ### Examples
@@ -413,7 +416,7 @@ Fix a positive self-adjoint operator h on H with compact resolvent. For a finite
 *Needs:* §§3.4, 5.1, 5.2 and 8.1; HilbertModules §5.1.
 
 **Checks.**
-- If f is supported in [−αN, αN] and h_V ≥ N, the embedding sends f ⊗̂ T to f ⊗̂ P_αV ⊗̂ T, with P_αV the projection onto the Gaussian of H_α(V^⊥) (Higson–Kasparov, p. 47): the sections near α = 0 concentrate on the ground state of the Bott–Dirac operator.
+- If h_V ≥ N and f is supported in the open interval of radius √(2α)·(1 + αN) about 0, the embedding sends f ⊗̂ T to f ⊗̂ P_αV ⊗̂ T, with P_αV the projection onto the Gaussian of H_α(V^⊥) (compare Higson–Kasparov, p. 47): by §§2.3 and 3.3 the nonzero eigenvalues μ of h_αV(B)² are at least 2α(1 + αN)², and (X ⊗̂ 1 + 1 ⊗̂ h_αV(B))² is x² + μ on the eigenspace of μ, where f vanishes. Support in [−αN, αN] does not suffice in this normalization: for α = 0.01 and N = 1000, f may be nonzero at 5 > √(0.02)·11 ≈ 1.56, and then f(X ⊗̂ 1 + 1 ⊗̂ h_αV(B)) has a nonzero component on the first excited states.
 
 ### 8.3 Equivariance and independence of the adapted operator
 
@@ -480,9 +483,9 @@ Layer 1, Layer 3, Layer 5, Layer 6, Layer 7 and Layer 8; OperatorKTheory §§5.4
 
 ### 10.1 K-amenable groups
 
-A second countable locally compact group G is K-amenable when the unit 1 ∈ KK^G(ℂ, ℂ) is represented by a cycle (K, F) on a graded G-Hilbert space K whose unitary representation is weakly contained in the left regular representation (Cuntz for discrete groups, Julg–Valette in general; Higson–Kasparov, p. 26). Prove that for K-amenable G and every separable G-C*-algebra B the quotient map λ_B : B ⋊ G → B ⋊_r G is a KK-equivalence. Route: the descent of such a cycle (OperatorKTheory §7.2) is a cycle for B ⋊ G whose left action factors through B ⋊_r G, because a covariant representation tensored with a representation weakly contained in the regular one is weakly contained in a regular representation (OperatorAlgebraDynamics D2); this gives x_r ∈ KK(B ⋊_r G, B ⋊ G) with [λ_B] ⊗ x_r = 1 and x_r ⊗ [λ_B] = 1. Amenable groups are K-amenable, with the cycle (ℂ, 0) whose trivial representation is weakly contained in λ (OperatorAlgebraDynamics D2).
+A second countable locally compact group G is K-amenable when the unit 1 ∈ KK^G(ℂ, ℂ) is represented by a cycle (K, F) on a graded G-Hilbert space K whose unitary representation is weakly contained in the left regular representation (Cuntz for discrete groups, Julg–Valette in general; Higson–Kasparov, p. 26). Prove that for K-amenable G and every separable G-C*-algebra B the quotient map λ_B : B ⋊ G → B ⋊_r G is a KK-equivalence. Route: for such a cycle x, the full descent (OperatorKTheory §7.2) of its exterior tensor product σ_B(x) ∈ KK^G(B, B) (OperatorKTheory §7.8) is a cycle for B ⋊ G whose left action factors through B ⋊_r G, because a covariant representation tensored with a representation weakly contained in the regular one is weakly contained in a regular representation (OperatorAlgebraDynamics D2); this gives x_r ∈ KK(B ⋊_r G, B ⋊ G) with [λ_B] ⊗ x_r = j_G(σ_B(1)) = 1, and x_r ⊗ [λ_B] = 1 by the reduced descent of σ_B(1) and its full-to-reduced comparison law (OperatorKTheory §7.3). This is the general form of the factorization that OperatorKTheory §7.3 proves for the free-group cycle. Amenable groups are K-amenable, with the cycle (ℂ, 0) whose trivial representation is weakly contained in λ (OperatorAlgebraDynamics D2).
 
-*Needs:* OperatorKTheory §§7.1 and 7.2; OperatorAlgebraDynamics D2.
+*Needs:* OperatorKTheory §§7.1, 7.2, 7.3 and 7.8; OperatorAlgebraDynamics D2.
 
 **Checks.**
 - For compact G every representation is contained in a multiple of λ, so every compact group is K-amenable, and λ_B is an isomorphism already.
@@ -494,7 +497,7 @@ Prove that every second countable locally compact a-T-menable group is K-amenabl
 *Needs:* §§4.2, 5.3, 9.3 and 10.1; OperatorKTheory §5.1.
 
 **Checks.**
-- Free groups of countable rank are K-amenable and not amenable (§1.2), so their full and reduced group C*-algebras have the same K-theory although they are not isomorphic.
+- Free groups of countable rank at least two are K-amenable and not amenable (§1.2), so their full and reduced group C*-algebras have the same K-theory although they are not isomorphic.
 
 ### Examples
 
@@ -502,53 +505,73 @@ Prove that every second countable locally compact a-T-menable group is K-amenabl
 
 ### Dependencies
 
-Layer 4, Layer 5 and Layer 9; OperatorKTheory §§5.1, 7.1 and 7.2; OperatorAlgebraDynamics D2.
+Layer 4, Layer 5 and Layer 9; OperatorKTheory §§5.1, 7.1, 7.2, 7.3 and 7.8; OperatorAlgebraDynamics D2.
 
-## Layer 11: the Baum–Connes assembly map of a countable discrete group
+## Layer 11: the Baum–Connes assembly map
 
-### 11.1 The universal proper Γ-space
+### 11.1 The universal proper space
 
-For a proper Γ-space X let M(X) be the space of finite positive measures on X of total mass in (1/2, 1], with the topology of duality with the compactly supported continuous functions. Prove that M(X) is locally compact, that Γ acts on it properly, and that every proper Γ-space maps equivariantly to M(X), uniquely up to equivariant homotopy, by convexity (Kasparov–Skandalis, Lemma 4.1, p. 175); M(Γ) is a universal proper Γ-space EΓ. For a proper left-invariant metric on Γ, given by a proper length function, prove that the subspaces M_k of probability measures whose support has diameter at most k are closed, Γ-compact, and locally finite simplicial complexes with simplicial action (Rips complexes), that every Γ-compact proper Γ-space maps equivariantly into some M_k, and that two such maps are equivariantly homotopic in some M_N (Kasparov–Skandalis, pp. 175–177).
+For a second countable locally compact group G and a proper G-space X, let M(X) be the space of finite positive measures on X of total mass in (1/2, 1], with the topology of duality with the compactly supported continuous functions. Prove that M(X) is locally compact, that G acts on it properly, and that every proper G-space maps equivariantly to M(X), uniquely up to equivariant homotopy by convexity (Kasparov–Skandalis, Lemma 4.1, p. 175); so M(G) is a universal proper G-space EG. A universal proper G-space restricted to a closed subgroup H is a universal proper H-space (Chabert–Echterhoff, Lemma 2.4). For a countable discrete group Γ with a proper left-invariant metric, given by a proper length function, prove that the subspaces M_k of probability measures whose support has diameter at most k are closed, Γ-compact, locally finite simplicial complexes with simplicial action (Rips complexes), that every Γ-compact proper Γ-space maps equivariantly into some M_k, and that two such maps are equivariantly homotopic in some M_N (Kasparov–Skandalis, pp. 175–177).
 
 *Needs:* §4.1; Mathlib `ProperSMul`.
 
 **Checks.**
-- For finite Γ the point is a universal proper Γ-space, and M(Γ) contracts equivariantly to the uniform probability measure.
-- For Γ = ℤ with the word length, M₁ is the real line with vertices at the integers and edges between neighbours: EΓ = ℝ.
+- For compact G the point is a universal proper G-space, and M(G) contracts equivariantly to the normalized Haar measure.
+- For Γ = ℤ with the word length, M₁ is the real line with vertices at the integers and edges between neighbours, so EΓ = ℝ.
 
 ### 11.2 Topological K-theory and the assembly maps
 
-For a Γ-compact proper Γ-space Y and a cutoff function c, p_Y = Σ_γ c^(1/2) γ(c^(1/2)) u_γ is a projection in C₀(Y) ⋊ Γ whose class λ_Y does not depend on c, with λ_(Y₁) = f*(λ_(Y₂)) for equivariant maps f (Kasparov–Skandalis, p. 178). Define RK^Γ_*(Z; B) = lim KK^Γ_*(C₀(Y), B) over the closed invariant Γ-compact Y ⊆ Z, the assembly map μ^B : RK^Γ_*(EΓ; B) → K_*(B ⋊ Γ) on each term by x ↦ λ_Y ⊗ j_Γ(x), and μ^B_r = (λ_B)_* ∘ μ^B (Kasparov–Skandalis, Definition 5.1, p. 179). Prove the following.
+For a G-compact proper G-space Y with cutoff function c, complete C_c(Y) for the C₀(Y) ⋊ G-valued inner product ⟨h₁, h₂⟩(g) = Δ(g)^(−1/2) h̄₁ · g(h₂) to the Hilbert module E_Y, whose compact operators are C₀(Y/G) = C(Y/G); E_Y is finitely generated projective and defines λ_Y ∈ K₀(C₀(Y) ⋊ G), with λ_(Y₁) = f*(λ_(Y₂)) for equivariant maps f (Kasparov–Skandalis, p. 178). For discrete G = Γ, λ_Y is the class of the projection p_Y = Σ_γ c^(1/2) γ(c^(1/2)) u_γ. Define RK^G_*(Z; B) = lim KK^G_*(C₀(Y), B) over the closed invariant G-compact Y ⊆ Z, the assembly map μ^B : RK^G_*(EG; B) → K_*(B ⋊ G) on each term by x ↦ λ_Y ⊗ j_G(x), and μ^B_r = (λ_B)_* ∘ μ^B, λ_B the quotient map onto B ⋊_r G (Kasparov–Skandalis, Definition 5.1, p. 179). Prove the following.
 
-- μ^B is well defined and does not depend on the universal proper Γ-space chosen; RK^Γ_*(EΓ; B) = lim_k KK^Γ_*(C₀(M_k), B).
-- For a ∈ KK^Γ_i(B, B') and x ∈ RK^Γ_*(EΓ; B), μ^B(x) ⊗ j_Γ(a) = μ^(B')(x ⊗_B a); hence if μ^(B') is an isomorphism and a has a left inverse a' ∈ KK^Γ_(−i)(B', B) with a ⊗_(B') a' = 1_B, then μ^B is an isomorphism (Kasparov–Skandalis, Proposition 5.3, p. 179).
+- μ^B is well defined and does not depend on the universal proper G-space chosen; for countable discrete Γ, RK^Γ_*(EΓ; B) = lim_k KK^Γ_*(C₀(M_k), B).
+- For a ∈ KK^G_i(B, B') and x ∈ RK^G_*(EG; B), μ^B(x) ⊗ j_G(a) = μ^(B')(x ⊗_B a). Hence, if a has a left inverse a' ∈ KK^G_(−i)(B', B), a ⊗_(B') a' = 1_B, then μ^B is a retract of μ^(B'): it is injective, surjective or bijective when μ^(B') is (Kasparov–Skandalis, Proposition 5.3, p. 179).
 
 *Needs:* §§4.1 and 11.1; OperatorKTheory §§6.2, 7.1 and 7.2; OperatorAlgebraDynamics D1 and D2.
 
 **Checks.**
-- For finite Γ and Y the point, p_Y is the projection (1/|Γ|) Σ_γ u_γ of the trivial representation and μ^B is the Green–Julg map of OperatorKTheory §7.2.
+- For finite Γ and Y the point, c = 1/|Γ|, p_Y = (1/|Γ|) Σ_γ u_γ is the projection of the trivial representation, and μ^B is the Green–Julg map of OperatorKTheory §7.2.
 
-### 11.3 Induction from finite subgroups
+### 11.3 Representable Kasparov groups and the descent isomorphism
 
-For a finite subgroup F ⊆ Γ and an F-C*-algebra D, the induced algebra Ind_F^Γ D (OperatorAlgebraDynamics D3) is proper over Γ/F, and every Γ-C*-algebra proper over Γ/F is induced from its fibre pD, p the indicator of the identity coset (Guentner–Higson–Trout, Definition 12.2 and Lemma 12.3). Prove that induction RK^F_*(EF; D) = KK^F_*(ℂ, D) → RK^Γ_*(EΓ; Ind_F^Γ D) is an isomorphism, through the adjunction KK^Γ(C₀(Y), Ind_F^Γ D) ≅ KK^F(C₀(Y), D) for proper Y and the fact that EΓ is a universal proper F-space (Guentner–Higson–Trout, Proposition 12.9; Chabert–Echterhoff, Theorem 2.2 and Lemma 2.4), and that it carries μ^D for F, the Green–Julg isomorphism of OperatorKTheory §7.2, to μ^(Ind D) for Γ, through the Morita equivalence (Ind_F^Γ D) ⋊ Γ ∼ D ⋊ F of Green's imprimitivity theorem (OperatorAlgebraDynamics D3; Guentner–Higson–Trout, Lemma 13.2; Chabert–Echterhoff, Proposition 2.3). Hence μ^(Ind_F^Γ D) is an isomorphism.
+For a σ-compact locally compact G-space Z and G-C₀(Z)-algebras A and B, define ℛKK^G(Z; A, B) as KK^G(A, B) with the additional condition (fa)ξb = aξ(fb) on cycles, for f ∈ C₀(Z), a ∈ A, b ∈ B and ξ in the module, and RKK^G(Z; A₁, B₁) = ℛKK^G(Z; C₀(Z) ⊗ A₁, C₀(Z) ⊗ B₁) (Kasparov, Definition 2.19, p. 161). Prove that these groups are contravariant in Z (Kasparov, Proposition 2.20, p. 162), that the cup-cap product of OperatorKTheory §§7.1 and 7.8 extends to them with the same properties (Kasparov, Proposition 2.21, p. 162), that p : Z → point induces p* : KK^G(A₁, B₁) → RKK^G(Z; A₁, B₁), and the descent isomorphism: for a proper G-space Y and a G-C₀(Y)-algebra B, x ↦ Λ_Y ⊗ j_G(x), with Λ_Y the class of E_Y in RKK(Y/G; C₀(Y/G), C₀(Y) ⋊ G), is an isomorphism RKK^G_i(Y; C₀(Y), B) ≅ RKK_i(Y/G; C₀(Y/G), B ⋊ G), which is K_i(B ⋊ G) when Y/G is compact (Kasparov–Skandalis, Theorem 5.4, p. 180, through the equivariant stabilization of §4.3).
+
+*Needs:* §§4.1, 4.3 and 11.2; OperatorKTheory §§7.1, 7.2 and 7.8.
+
+**Checks.**
+- For Z a point, RKK^G(Z; A, B) = KK^G(A, B); for trivial G and A₁ = B₁ = ℂ, RKK(Z; ℂ, ℂ) is the representable K-theory of Z, which for compact Z is K⁰(Z).
+
+### 11.4 Induction from finite subgroups
+
+For a finite subgroup F of a countable discrete group Γ and an F-C*-algebra D, the induced algebra Ind_F^Γ D (OperatorAlgebraDynamics D3) is proper over Γ/F, and every Γ-C*-algebra proper over Γ/F is induced from its fibre pD, p the indicator of the identity coset (Guentner–Higson–Trout, Definition 12.2 and Lemma 12.3). Prove that induction RK^F_*(EF; D) = KK^F_*(ℂ, D) → RK^Γ_*(EΓ; Ind_F^Γ D) is an isomorphism, through the adjunction KK^Γ(C₀(Y), Ind_F^Γ D) ≅ KK^F(C₀(Y), D) and the fact that EΓ is a universal proper F-space (§11.1; Guentner–Higson–Trout, Proposition 12.9; Chabert–Echterhoff, Theorem 2.2), and that it carries μ^D for F, the Green–Julg isomorphism of OperatorKTheory §7.2, to μ^(Ind D) for Γ, through the Morita equivalence (Ind_F^Γ D) ⋊ Γ ∼ D ⋊ F of Green's imprimitivity theorem (OperatorAlgebraDynamics D3; Guentner–Higson–Trout, Lemma 13.2; Chabert–Echterhoff, Proposition 2.3). Hence μ^(Ind_F^Γ D) is an isomorphism.
 
 *Needs:* §§4.1, 11.1 and 11.2; OperatorKTheory §7.2; OperatorAlgebraDynamics D3; HilbertModules §3.5.
 
-### 11.4 Assembly for proper coefficient algebras
+### 11.5 Assembly for proper coefficient algebras
 
-Prove that for a countable discrete group Γ and a separable Γ-C*-algebra D proper over X, μ^D and μ^D_r are isomorphisms (Guentner–Higson–Trout, Theorem 13.1, in E-theory; Kasparov–Skandalis, Proposition 5.11, p. 184). Route: X is a union of invariant open sets Γ ×_F U (§4.1), over which the ideals C₀(U)D are induced (§11.3). For invariant open U, U' the extensions of the ideals C₀(U)D give six-term sequences on both sides compatible with μ: on the topological side by the half-exactness of KK^Γ(C₀(Y), ·) for Γ-compact proper Y (Kasparov–Skandalis, Proposition 5.7, p. 181) and its compatibility with boundary maps (Kasparov–Skandalis, Remark 5.10, p. 184), on the analytic side by exactness of full crossed products and the six-term sequence (OperatorAlgebraDynamics D1; OperatorKTheory §3.2). Both sides commute with increasing unions of invariant open sets, the analytic side by continuity of K-theory (OperatorKTheory §2.3), the topological side through the Rips complexes of §11.1 by induction on cells Γ/F × Δⁿ. Induction on the number of open sets and the five lemma conclude; μ^D_r = μ^D because D ⋊ Γ = D ⋊_r Γ (§4.2).
+Let D be a separable G-C*-algebra proper over X. Prove that μ^D and μ^D_r are split surjective, with the right inverse defined through the descent isomorphism of §11.3 on the ideals C₀(U)D, U open invariant with U/G relatively compact (Kasparov–Skandalis, Proposition 5.11, p. 184), and μ^D_r = μ^D because D ⋊ G = D ⋊_r G (§4.2). Prove that for a countable discrete group Γ they are isomorphisms (Guentner–Higson–Trout, Theorem 13.1, in E-theory; Kasparov–Skandalis, Proposition 5.11). Route in the discrete case: X is a union of invariant open sets Γ ×_F U (§4.1), over which the ideals C₀(U)D are induced (§11.4). For invariant open U, U' the extensions of the ideals C₀(U)D give six-term sequences on both sides compatible with μ: on the topological side by the half-exactness of KK^Γ(C₀(Y), ·) for Γ-compact proper Y (Kasparov–Skandalis, Proposition 5.7, p. 181) and its compatibility with boundary maps (Kasparov–Skandalis, Remark 5.10, p. 184), on the analytic side by exactness of full crossed products and the six-term sequence (OperatorAlgebraDynamics D1; OperatorKTheory §3.2). Both sides commute with increasing unions of invariant open sets, the analytic side by continuity of K-theory (OperatorKTheory §2.3), the topological side through the Rips complexes of §11.1 by induction on cells Γ/F × Δⁿ; induction on the number of open sets and the five lemma conclude.
 
-*Needs:* §§4.1, 4.2, 11.1 and 11.3; OperatorKTheory §§2.3, 3.2 and 7.2; OperatorAlgebraDynamics D1.
+*Needs:* §§4.1, 4.2, 11.1, 11.3 and 11.4; OperatorKTheory §§2.3, 3.2 and 7.2; OperatorAlgebraDynamics D1.
 
-### 11.5 The Baum–Connes isomorphism for a-T-menable discrete groups
+### 11.6 The γ-element and Poincaré duality for the universal proper space
 
-Prove the theorem: for a countable discrete a-T-menable group Γ and every separable Γ-C*-algebra B, μ^B : RK^Γ_*(EΓ; B) → K_*(B ⋊ Γ) and μ^B_r : RK^Γ_*(EΓ; B) → K_*(B ⋊_r Γ) are isomorphisms (Higson–Kasparov, Theorem 1.1, p. 25, and Theorem 9.1, p. 72, for countable discrete groups). Route: with H the Hilbert space of a metrically proper action, A(H) is proper (§5.3) and so is A(H) ⊗ B (§4.1), whence μ^(A(H) ⊗ B) is an isomorphism (§11.4); the external products b ⊗ 1_B ∈ KK^Γ_1(B, A(H) ⊗ B) and d ⊗ 1_B ∈ KK^Γ_1(A(H) ⊗ B, B) have product 1_B by §9.3, so μ^B is an isomorphism by §11.2; and μ^B_r = (λ_B)_* ∘ μ^B with (λ_B)_* an isomorphism by §10.2. In particular the conclusion holds for countable amenable groups (§1.3), free groups of countable rank (§1.2), and their subgroups.
+Let Z be a universal proper G-space, A a separable G-C*-algebra proper over a proper G-space, η ∈ KK^G(ℂ, A) and D ∈ KK^G(A, ℂ), with γ = η ⊗_A D and p*(γ) = 1 in RKK^G(Z; ℂ, ℂ). Prove that γ and E = D ⊗_ℂ η ∈ KK^G(A, A) are idempotents and that γ is determined by these properties (Tu, Proposition 5.20 and Remark 5.21, p. 169); that, with θ = p*(η) and E' = j_G(σ_F(E)) for the exterior tensor product σ_F of OperatorKTheory §7.8, the assembly map identifies K^top_*(G; F) = RK^G_*(EG; F) with the part K_*((A ⊗ F) ⋊ G)E' for every separable G-C*-algebra F (Tu, Theorem 5.19, p. 168, the second Poincaré duality, proved through Tu, Proposition 5.12, and §11.3); and that μ^F and μ^F_r are injective, with left inverse given by η (Tu, Proposition 5.23, p. 169).
 
-*Needs:* §§1.2, 1.3, 4.1, 5.3, 9.3, 10.2, 11.2 and 11.4; OperatorKTheory §7.1.
+*Needs:* §§4.1, 11.2 and 11.3; OperatorKTheory §§7.1, 7.2 and 7.8.
 
 **Checks.**
-- For finite Γ both maps are the Green–Julg isomorphism and the theorem holds for every finite group, with or without §9.3.
-- For Γ = ℤ and B = ℂ, EΓ = ℝ and μ is an isomorphism K^ℤ_*(ℝ) ≅ K_*(𝕋) → K_*(C*(ℤ)) = K_*(C(𝕋)), both groups ℤ in each degree.
+- If A is itself ℂ with a proper action, that is if G is compact, then γ = 1, E = 1 and the identification is the Green–Julg isomorphism.
+
+### 11.7 The Baum–Connes isomorphism for a-T-menable groups
+
+Prove the theorem: for a second countable locally compact a-T-menable group G and every separable G-C*-algebra B, μ^B : RK^G_*(EG; B) → K_*(B ⋊ G) and μ^B_r : RK^G_*(EG; B) → K_*(B ⋊_r G) are isomorphisms (Higson–Kasparov, Theorem 1.1, p. 25, and Theorem 9.1, p. 72). Route: with H the Hilbert space of a metrically proper action, A(H) is proper (§5.3) and b ⊗_A(H) d = 1 (§9.3), so the hypotheses of §11.6 hold for the proper algebra A(H) ⊗̂ Cl₁, through which the odd classes b and d become even ones (OperatorKTheory §5.4), with γ = 1 and p*(γ) = 1 automatic (Tu, Remark 5.21, p. 169); then j_G(σ_B(γ)) is the identity of K_*(B ⋊ G), η gives a right inverse of μ^B as well as a left one, and μ^B is bijective; μ^B_r = (λ_B)_* ∘ μ^B is bijective because (λ_B)_* is (§10.2) (Tu, Proposition 5.23, p. 169; Higson–Kasparov, Theorem 7.1, p. 60). In particular the conclusion holds for countable amenable groups (§1.3), free groups of countable rank (§1.2), and closed subgroups of a-T-menable groups (§1.1).
+
+For a countable discrete group the isomorphism also follows from §11.5 and the retraction of §11.2: b ⊗ 1_B ∈ KK^Γ_1(B, A(H) ⊗ B) has the left inverse d ⊗ 1_B (OperatorKTheory §7.8), and μ^(A(H) ⊗ B) is bijective.
+
+*Needs:* §§1.1, 1.2, 1.3, 5.3, 9.3, 10.2 and 11.6; OperatorKTheory §§5.4 and 7.8.
+
+**Checks.**
+- For compact G both maps are the Green–Julg isomorphism.
+- For Γ = ℤ and B = ℂ, EΓ = ℝ and μ is an isomorphism K^ℤ_*(ℝ) ≅ K_*(𝕋) → K_*(C*(ℤ)) = K_*(C(𝕋)), both groups being ℤ in each degree.
 
 ### Examples
 
@@ -556,22 +579,23 @@ Prove the theorem: for a countable discrete a-T-menable group Γ and every separ
 
 ### Dependencies
 
-Layer 1, Layer 4, Layer 5, Layer 9 and Layer 10; OperatorKTheory §§2.3, 3.2, 6.2, 7.1 and 7.2; OperatorAlgebraDynamics D1, D2 and D3; HilbertModules §3.5; Mathlib proper actions.
+Layer 1, Layer 4, Layer 5, Layer 9 and Layer 10; OperatorKTheory §§2.3, 3.2, 6.2, 7.1, 7.2 and 7.8; OperatorAlgebraDynamics D1, D2 and D3; HilbertModules §3.5; Mathlib proper actions.
+
 
 ## Scope and ownership
 
-This roadmap owns: a-T-menability of second countable locally compact groups, defined by metrically proper affine isometric actions, with its comparison to the Haagerup property of countable discrete groups, the a-T-menability of countable amenable groups, and operators adapted to an affine action (Layer 1); the Bott–Dirac operator of a Euclidean space and of a Hilbert space with its functional calculus (Layers 2 and 3); proper G-C*-algebras, their crossed products, equivariant stabilization over them and the Kasparov modules of their extensions (Layer 4); the C*-algebra A(H) of a Hilbert space (Layer 5); equivariant asymptotic morphisms, their composition, central invariants and the groups {A, B}_G (Layer 6); the comparison maps η and ρ and the product formula over a proper algebra (Layer 7); the continuous field of an adapted operator, the Dirac extension and the Dirac class (Layer 8); the dual-Dirac class and γ = 1 (Layer 9); K-amenability (Layer 10); and, for countable discrete groups, the universal proper space, topological K-theory with coefficients, the assembly maps and the Baum–Connes isomorphism for proper coefficients and for a-T-menable groups (Layer 11).
+This roadmap owns: a-T-menability of second countable locally compact groups, defined by metrically proper affine isometric actions, with its comparison to the Haagerup property of countable discrete groups, the a-T-menability of countable amenable groups, and operators adapted to an affine action (Layer 1); the Bott–Dirac operator of a Euclidean space and of a Hilbert space with its functional calculus (Layers 2 and 3); proper G-C*-algebras, their crossed products, equivariant stabilization over them and the Kasparov modules of their extensions (Layer 4); the C*-algebra A(H) of a Hilbert space (Layer 5); equivariant asymptotic morphisms, their composition, central invariants and the groups {A, B}_G (Layer 6); the comparison maps η and ρ and the product formula over a proper algebra (Layer 7); the continuous field of an adapted operator, the Dirac extension and the Dirac class (Layer 8); the dual-Dirac class and γ = 1 (Layer 9); K-amenability (Layer 10); and the universal proper space, topological K-theory with coefficients, representable Kasparov groups with the descent isomorphism, the assembly maps for proper coefficients, the Poincaré duality of a γ-element and the Baum–Connes isomorphism for a-T-menable groups (Layer 11). The metric properness of §1.1 extends that of CoarseGeometryOfGroupsDictionary §2.2 from discrete groups, and the cutoff functions of §4.1 extend `TauCeti.MulAction.IsCutoff` from discrete groups.
 
 It consumes and does not rebuild:
 
-- OperatorKTheory: K-theory of C*-algebras, Bott periodicity, the six-term sequence, graded Kasparov theory, the Kasparov product, equivariant Kasparov theory, descent to full crossed products, the Green–Julg theorem, and asymptotic morphisms of separable C*-algebras with their composition (OperatorKTheory §§2.3, 3.1, 3.2, 4.3, 5.1, 5.2, 5.4, 6.1, 6.2, 7.1, 7.2 and 9.1–9.3). Layer 6 adds the group action to OperatorKTheory's asymptotic morphisms; the equivariant E-theory groups E_G built from them are not treated.
+- OperatorKTheory: K-theory of C*-algebras, Bott periodicity, the six-term sequence, graded Kasparov theory, the Kasparov product, equivariant Kasparov theory, descent to full and to reduced crossed products, the Green–Julg theorem, the exterior tensor product of equivariant classes, and asymptotic morphisms of separable C*-algebras with their composition (OperatorKTheory §§2.3, 3.1, 3.2, 4.3, 5.1, 5.2, 5.4, 6.1, 6.2, 7.1, 7.2, 7.3, 7.8 and 9.1–9.3). Layer 6 adds the group action to OperatorKTheory's asymptotic morphisms; the equivariant E-theory groups E_G built from them are not treated.
 - HilbertModules: Hilbert modules and adjointable and compact operators, imprimitivity bimodules, countable generation and Kasparov stabilization, C₀(X)-algebras and continuous fields, regular operators and their functional calculus.
 - OperatorAlgebraDynamics: full and reduced crossed products and regular representations (D1, D2), induced algebras and Green's imprimitivity theorem (D3), and the translation crossed products of D4.LCAWeyl.
 - CStarAlgebras: approximate units, inductive limits, nuclearity and the Choi–Effros lifting theorem.
 - UnboundedOperators: self-adjoint operators, their Borel calculus, cores and tensor operators.
 - FactorRigidity: positive-definite and conditionally negative definite functions, Schoenberg's theorem and the Haagerup property of discrete groups; AmenableGroups: amenability and Reiter's condition.
 
-The following results of the Higson–Kasparov article are not treated here: the E-theoretic Dirac–dual-Dirac theorem and the E-theoretic assembly map (Theorems 6.5 and 6.8, Corollary 6.9), the reverse product d ⊗_ℂ b = 1 (Theorems 6.11 and 8.6), the description of the Bott–Dirac operator as a de Rham operator (Lemma 2.9), and the computation γ = 1 for SU(n, 1) (Theorem 9.3). The Baum–Connes isomorphism for non-discrete a-T-menable groups, and the a-T-menability of non-discrete amenable groups, are not treated either; Layers 9 and 10 hold for all second countable locally compact groups. Classifying spaces of discrete groups for families of subgroups as G-CW-complexes, and assembly maps in L-theory, belong to AssemblyMapsAndNovikovConjecture; the universal proper space of §11.1 is the locally compact model used for Kasparov theory.
+The following results of the Higson–Kasparov article are not treated here: the E-theoretic Dirac–dual-Dirac theorem and the E-theoretic assembly map (Theorems 6.5 and 6.8, Corollary 6.9), the reverse product d ⊗_ℂ b = 1 (Theorems 6.11 and 8.6), the description of the Bott–Dirac operator as a de Rham operator (Lemma 2.9), and the computation γ = 1 for SU(n, 1) (Theorem 9.3). The a-T-menability of non-discrete amenable groups is not treated either. Classifying spaces of discrete groups for families of subgroups as G-CW-complexes, and assembly maps in L-theory, belong to AssemblyMapsAndNovikovConjecture; the universal proper space of §11.1 is the locally compact model used for Kasparov theory.
 
 ## Exact supplier contracts
 
@@ -588,10 +612,12 @@ The following results of the Higson–Kasparov article are not treated here: the
 - `TauCeti.HasHaagerupProperty` (`TauCeti/GroupTheory/HaagerupProperty/Basic.lean`): positive-definite functions vanishing along the cofinite filter approximating 1 on finite sets; `TauCeti.hasHaagerupProperty_freeGroup` (`TauCeti/GroupTheory/HaagerupProperty/FreeGroup.lean`, countable rank); `TauCeti.not_hasHaagerupProperty_of_relativePropertyT_top` (`TauCeti/GroupTheory/HaagerupProperty/PropertyT.lean`).
 - `TauCeti.Amenable` (`TauCeti/GroupTheory/Amenable/Basic.lean`) and `TauCeti.amenable_iff_exists_sum_tsum_abs_sub_lt` (`TauCeti/GroupTheory/Amenable/DiscreteFoelner.lean`), Reiter's condition for discrete groups.
 - `TauCeti.CStarAction` (`TauCeti/Analysis/CStarAlgebra/Action/Basic.lean`): point-norm continuous actions on C*-algebras.
+- `TauCeti.hasHaagerupProperty_of_amenable` (`TauCeti/GroupTheory/HaagerupProperty/Amenable.lean`): amenable discrete groups have the Haagerup property.
+- `TauCeti.MulAction.IsCutoff` and `TauCeti.MulAction.isCutoff_div_finsum` (`TauCeti/Topology/Algebra/GroupAction/Cutoff.lean`): cutoff functions for actions of discrete groups, ∑ᶠ g, c (g • x) = 1 with finitely many translates of each compact set meeting the support, and their construction.
 
 ### From TauCetiRoadmap.OperatorKTheory
 
-§2.3 (continuity of K-theory), §3.1 (Bott periodicity and the Bott projection), §3.2 (the six-term sequence), §4.3 (Kasparov's Stinespring theorem for Hilbert modules), §5.1 (gradings, graded tensor products, Clifford algebras and the parity reduction), §5.2 (Kasparov cycles and KK), §5.4 (degrees and periodicity), §6.1 (quasicentral approximate units and the technical theorem), §6.2 (the Kasparov product), §7.1 (equivariant Kasparov theory and its product), §7.2 (descent and the Green–Julg theorem), §§9.1–9.3 (asymptotic morphisms, uniform representatives and composition). Assumed as stated there, with its conventions.
+§2.3 (continuity of K-theory), §3.1 (Bott periodicity and the Bott projection), §3.2 (the six-term sequence), §4.3 (Kasparov's Stinespring theorem for Hilbert modules), §5.1 (gradings, graded tensor products, Clifford algebras and the parity reduction), §5.2 (Kasparov cycles and KK), §5.4 (degrees and periodicity), §6.1 (quasicentral approximate units and the technical theorem), §6.2 (the Kasparov product), §7.1 (equivariant Kasparov theory and its product), §7.2 (descent and the Green–Julg theorem), §7.3 (reduced descent with its identity, product, homotopy and full-to-reduced comparison laws), §7.8 (the exterior tensor product σ_B : KK_G(A, D) → KK_G(A ⊗ B, D ⊗ B) and its compatibility with products), §§9.1–9.3 (asymptotic morphisms, uniform representatives and composition). Assumed as stated there, with its conventions.
 
 ### From TauCetiRoadmap.HilbertModules
 
@@ -608,6 +634,10 @@ D1 (covariant representations and full crossed products, exactness for invariant
 ### From TauCetiRoadmap.OperatorTheory
 
 UnboundedOperators UO-A01–UO-A03 (spectral integrals, adjoints, sums and products), UO-E01 (cores), UO-F01 (tensor operators).
+
+### From TauCetiRoadmap.CoarseGeometryOfGroupsDictionary
+
+§2.2 (`IsMetricallyProperAction`: metrically proper actions of a group on a pseudometric space).
 
 ### From TauCetiRoadmap.FactorRigidity
 
@@ -628,5 +658,7 @@ A Lean 4 formalization of the dual-Dirac and Dirac construction and of the retra
 - E. Guentner, N. Higson and J. Trout, *Equivariant E-theory for C*-algebras*, Mem. Amer. Math. Soc. 148 (2000), no. 703. Cited as Guentner–Higson–Trout, by statement number.
 - J. Chabert and S. Echterhoff, *Permanence properties of the Baum–Connes conjecture*, Doc. Math. 6 (2001), 127–183. Cited as Chabert–Echterhoff.
 - M. E. B. Bekka, P.-A. Cherix and A. Valette, *Proper affine isometric actions of amenable groups*, in *Novikov conjectures, index theorems and rigidity*, London Math. Soc. Lecture Note Ser., Cambridge University Press, 1995, 1–4.
+- G. G. Kasparov, *Equivariant KK-theory and the Novikov conjecture*, Invent. Math. 91 (1988), 147–201. Cited as Kasparov.
+- J.-L. Tu, *La conjecture de Novikov pour les feuilletages hyperboliques*, K-Theory 16 (1999), 129–184. Cited as Tu.
 - J. Cuntz, *K-theoretic amenability for discrete groups*, J. Reine Angew. Math. 344 (1983), 180–195.
 - P. Julg and A. Valette, *K-theoretic amenability for SL₂(ℚ_p), and the action on the associated tree*, J. Funct. Anal. 58 (1984), 194–215.

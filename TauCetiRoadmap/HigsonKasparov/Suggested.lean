@@ -8,7 +8,6 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Normed.Affine.Isometry
 import Mathlib.Topology.Bases
 import TauCeti.GroupTheory.HaagerupProperty.Basic
-import TauCeti.GroupTheory.Amenable.Basic
 
 /-!
 # The Higson–Kasparov theorem: target signatures
@@ -17,8 +16,9 @@ The roadmap is `README.md`; this file is not the roadmap. It states, each with `
 theorems of the README that are statable against the pinned Mathlib and Tau Ceti, together with the
 two definitions they need: metric properness of an affine isometric action and a-T-menability of a
 topological group (README, Conventions 2). Stated here: a countable discrete group is a-T-menable
-exactly when it has the Haagerup property `TauCeti.HasHaagerupProperty` (README §1.2), and a
-countable amenable discrete group is a-T-menable (README §1.3).
+exactly when it has the Haagerup property `TauCeti.HasHaagerupProperty` (README §1.2). With
+`TauCeti.hasHaagerupProperty_of_amenable` this gives the a-T-menability of countable amenable groups,
+whose explicit action README §1.3 constructs; that consequence is not restated here.
 
 Headline theorems of the README that are not statable at the pins, and the carrier each lacks:
 
@@ -29,9 +29,9 @@ Headline theorems of the README that are not statable at the pins, and the carri
 * K-amenability of a-T-menable groups (README §10.2), and the KK-equivalence of the full and the
   reduced crossed product it gives (README §10.1): there are no Kasparov groups and no K-groups of
   C*-algebras.
-* The Baum–Connes isomorphism with coefficients for countable discrete a-T-menable groups (README
-  §11.5): there are no K-groups of C*-algebras, no equivariant Kasparov groups, and no topological
-  K-theory RK^Γ(EΓ; B) of a universal proper Γ-space.
+* The Baum–Connes isomorphism with coefficients for second countable locally compact a-T-menable
+  groups (README §11.7): there are no K-groups of C*-algebras, no equivariant Kasparov groups, and no
+  topological K-theory RK^G(EG; B) of a universal proper G-space.
 -/
 
 namespace TauCetiRoadmap.HigsonKasparov
@@ -66,14 +66,6 @@ its Hilbert space. -/
 theorem isATMenable_iff_hasHaagerupProperty (Γ : Type*) [Group Γ] [TopologicalSpace Γ]
     [DiscreteTopology Γ] [Countable Γ] :
     IsATMenable Γ ↔ TauCeti.HasHaagerupProperty Γ := by
-  sorry
-
-/-- **Countable amenable groups are a-T-menable** (README §1.3; Higson–Kasparov, Corollary 9.2,
-after Bekka, Cherix and Valette): square roots of Reiter functions give a metrically proper cocycle
-for the regular representation on `ℓ²(ℕ × Γ, ℝ)`. -/
-theorem IsATMenable.of_amenable (Γ : Type*) [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ]
-    [DiscreteTopology Γ] [Countable Γ] [TauCeti.Amenable Γ] :
-    IsATMenable Γ := by
   sorry
 
 end TauCetiRoadmap.HigsonKasparov
