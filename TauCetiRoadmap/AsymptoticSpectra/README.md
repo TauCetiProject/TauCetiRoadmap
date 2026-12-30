@@ -473,8 +473,11 @@ Route of `lovaszTheta_mem_asymptoticSpectrum`.
 Define `fracCliqueCover G`: the infimum of `∑ C, x C` over `x : Finset V → ℝ` that are fractional
 covers of the system of all finite sets (`IsFractionalCover`, copied verbatim from
 ApproximationGuarantees 1.1) and vanish off the cliques of `G`. It is `0` on the empty vertex
-type, where the only set is `∅`. Mathlib and Tau Ceti have no fractional chromatic number; in the
-usual notation `fracCliqueCover G = χ_f(Gᶜ)`.
+type, where the only set is `∅`. In the usual notation `fracCliqueCover G = χ_f(Gᶜ)`, and Tau Ceti
+has the fractional chromatic number, `SimpleGraph.fractionalChromaticNumber`: the fractional
+colourings of `Gᶜ` are exactly these covers of the vertices of `G`. So `fracCliqueCover G` stands
+for `Gᶜ.fractionalChromaticNumber` here, in 2.4 and in `Suggested.lean`; state the results for that
+and do not add a second definition.
 
 Prove `fracCliqueCover_spec`: the infimum is attained, and it equals the largest `∑ v, y v` over
 `y ≥ 0` with `∑ v ∈ C, y v ≤ 1` for every clique `C`. (Proved here.)
@@ -519,7 +522,8 @@ Route.
   weight `1`, so the value of every nonempty graph would be `1`.
 
 *Needs:* 2.1; ConvexAnalysisAndDuality 5.3 (`linearProgramming_duality`); ApproximationGuarantees
-1.1 (`IsFractionalCover`, copied); Mathlib `Finset.product`.
+1.1 (`IsFractionalCover`, copied); Tau Ceti `SimpleGraph.fractionalChromaticNumber`; Mathlib
+`Finset.product`.
 
 ### 2.4 The asymptotic clique cover number
 

@@ -1,0 +1,7 @@
+[[section]]
+key = "AsymptoticSpectra.2.3"
+from_fp = "dc53f01ec227"
+to_fp = "8bf14d26874f"
+fp_rule = 1
+kind = "editorial"
+note = "The section names Tau Ceti's SimpleGraph.fractionalChromaticNumber, whose value at the complement is fracCliqueCover; what must be proved is unchanged."
