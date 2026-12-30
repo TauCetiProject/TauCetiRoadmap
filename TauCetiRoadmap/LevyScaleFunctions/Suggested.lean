@@ -223,13 +223,4 @@ theorem critical (h : Driver Q) (h0 : phi Q 0 = 0) (hw : IsScale Q 0 W)
       ∫ w, pay 0 (down (t * u) w) (up (t * u) t w) ∂Q)
       atTop (𝓝 (Real.log u⁻¹)) := by sorry
 
-/-- §3.3. A critical example obtained by mixing stable Lévy measures. -/
-theorem logarithmic :
-    ∃ (Q : Measure (Cadlag ℝ)) (W : ℝ → ℝ), Driver Q ∧ IsScale Q 0 W ∧
-      (∀ s > (0 : ℝ), psi Q s = ∫ a in Ioo (1 : ℝ) 2, s ^ a) ∧
-      Tendsto (fun t ↦ W t - Real.log t) atTop (𝓝 Real.eulerMascheroniConstant) ∧
-      ∀ u ∈ Ioo (0 : ℝ) 1, Tendsto (fun t ↦ Real.log t *
-        ∫ w, pay 0 (down (t * u) w) (up (t * u) t w) ∂Q)
-        atTop (𝓝 (Real.log u⁻¹)) := by sorry
-
 end TauCetiRoadmap.LevyScaleFunctions

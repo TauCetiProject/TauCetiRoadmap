@@ -10,8 +10,7 @@ and occupation densities even at zero discount, and determine the
 large-barrier asymptotics. At the critical index one the usual power
 limit can say only that the lower exit probability tends to zero.
 Under a logarithmic increment condition we recover its first
-nonzero term and give a process for which it is
-asymptotic to `log(1/u)/log b` when `x = ub`, `0 < u < 1`.
+nonzero term for starts at a fixed fraction of the interval.
 
 Layer 1 builds on the Laplace exponent in SpectrallyPositiveLevyProcesses.
 Layer 2 uses its one-sided passage law, the restart property from
@@ -349,36 +348,53 @@ give `liminf H/L ≥ M` for every `M > 0`. Hence `H` varies slowly,
 **Check.** Positive deterministic drift has constant `H` and fails
 the increment hypothesis. Index one alone permits `D` identically zero.
 
-### 3.3 A logarithmic exit law
+## Worked examples
 
-Construct a driver with `ψ(s) = ∫₁² s^a da` for `s > 0`. For this
-driver prove `W(t) − log t → γ` and `log(t) D(t,u) → log(1/u)`.
+**Checking the critical correction on a uniform mixture.** Veillette and
+Taqqu (§4.3.3) compute the renewal function $F$ of the subordinator
+whose exponent is $\phi(s)=\int_0^1 s^\beta\,d\beta$. For $s,t>0$ their
+formulas give
 
-**Route.** Mix the positive jump densities
-`c(a) z^(−1−a)`, `c(a) = a(a−1)/Γ(2−a)`, over Lebesgue measure on
-`1 < a < 2`. Use zero Gaussian term and drift minus the large-jump
-first moment of the mixture. The small-jump second and large-jump
-first moments integrate `c(a)/(2−a)` and `c(a)/(a−1)`, respectively.
-Both extend continuously to the endpoints by the gamma recurrence.
+$$
+\widehat F(s)=\frac{1}{s\phi(s)},\qquad
+F(t)=\log t+\gamma+R(t),\qquad
+R(t)=e^t\Gamma(0,t).
+$$
 
-The strictly negative drift in the triplet violates the subordinator
-criterion. Its jumps are positive, so the spectral characterization
-applies before we evaluate the exponent. Use Tonelli on `exp(−sz)−1+sz` and integrate twice by parts to recover
-`s^a` for each `a`. Hence `ψ(s) > 0` at all positive arguments and `Φ(0) = 0`.
-For `s ≠ 1`, `ψ(s) = (s²−s)/log s`, so
-`H(t) = log(t)/(1−1/t) = log t + o(1)`. Apply §3.2 with `L = 1`.
+Substituting $z=t(1+r)$ in the integral for the incomplete gamma
+function gives $F'(t)=R(t)=\int_0^\infty e^{-tr}/(1+r)\,dr$, a completely
+monotone function. Since $F$ is nonnegative and increasing,
+$0\le F(0+)\le s\widehat F(s)=1/\phi(s)\to 0$ as $s\to\infty$.
+Thus $F$ extends to a Bernstein function with $F(0)=0$.
+By Kuznetsov, Kyprianou and Rivero,
+Corollary 4.11, it is the zero-scale function $W$ on $[0,\infty)$
+of a spectrally negative Lévy process with exponent
 
-*Needs:* §3.2, InfinitelyDivisibleLawsAndTriangularArrays §§3.1–3.2, SkorokhodSpace §4.4, SpectrallyPositiveLevyProcesses §§1.1–1.2, Mathlib gamma integral.
+$$
+\psi(s)=1/\widehat F(s)=s\phi(s)=\int_1^2 s^a\,da.
+$$
 
-**Check.** The integral gives `ψ(1) = 1`. The quotient at one would
-give zero under Lean's convention for division by zero. The mixture
-is at the level of Lévy measures. Randomly choosing one index for
-the entire path generally destroys independence of increments.
+This mixes Lévy measures. Choosing one random index for the whole
+path would generally destroy independence of increments. The exponent
+is positive for $s>0$, so $\Phi(0)=0$. For $s>0$ other than one it is
+$(s^2-s)/\log s$. The integral gives $\psi(1)=1$, whereas the quotient
+would give zero at one under Lean's convention for division by zero.
+
+For $t>1$ we get $H(t)=\log(t)/(1-1/t)=\log t+o(1)$ as $t\to\infty$.
+Thus §3.2 applies with $L=1$. The explicit formula checks both the
+constant and the sign. Since $0<R(t)\le 1/t$, we have
+$W(t)-\log t\to\gamma$ and $W(t)-W(ut)\to-\log u$ for fixed $0<u<1$.
+The lower exit identity of §2.3 at zero discount gives
+
+$$
+\log(t)D(t,u)=\frac{\log t}{W(t)}\bigl(W(t)-W(ut)\bigr)
+\longrightarrow\log(1/u).
+$$
 
 ## Scope and ownership
 
-The construction, both killed kernels, exit laws and the critical
-example belong here. The underlying spectral theory owns first passage
+The construction, both killed kernels, exit laws and large-barrier
+asymptotics belong here. The underlying spectral theory owns first passage
 in the direction without jumps. LevyFluctuationTheory §3.3 uses
 the same driver assumptions and exponent, by integration against the
 time-one law. Its ladder-height potentials use a clock normalization.
@@ -474,6 +490,14 @@ local proof obligations.
   for the two potentials. The survey excludes monotone paths.
   Pure upward drift and the start at the upper boundary are treated
   directly here. The proof uses duality to avoid excursion theory.
+  Corollary 4.11 and the paragraph following it identify the parent
+  process in the worked example. The exit ratio there is (2.31) at
+  zero discount.
 - N. H. Bingham, C. M. Goldie and J. L. Teugels, *Regular Variation*
   (1987), Theorems 1.7.1 and 3.9.1 for the two Tauberian inputs.
-  The mixed jump example is an application worked out here.
+- M. Veillette and M. S. Taqqu,
+  [Numerical Computation of First-Passage Times of Increasing Lévy Processes](https://doi.org/10.1007/s11009-009-9158-y),
+  *Methodology and Computing in Applied Probability* 12 (2010), 695–729.
+  See [§4.3.3, (78)–(79) and (82) of the preprint](https://arxiv.org/pdf/0904.4232#page=16)
+  for the uniform mixture, its renewal function and its derivative.
+  The logarithmic exit limit follows by substitution in the exit ratio.
