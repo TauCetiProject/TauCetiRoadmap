@@ -27,10 +27,12 @@ Headline theorems of the README that are not statable at the pins, and the carri
   C*-algebra A(H), which is a proper G-C*-algebra (README §5.3). There are no equivariant Kasparov
   groups, no spatial graded tensor product of C*-algebras, and no C*-algebra A(H).
 * K-amenability of a-T-menable groups (README §10.2), and the KK-equivalence of the full and the
-  reduced crossed product it gives (README §10.1): there are no Kasparov groups and no K-groups of
-  C*-algebras.
+  reduced crossed product it gives (README §10.1): there are no equivariant Kasparov groups and no
+  reduced crossed product. Tau Ceti has the K-groups `TauCeti.UnitizationKZero` and
+  `TauCeti.UnitizationKOne` of nonunital C*-algebras, so the K-theory comparison of full and
+  reduced crossed products lacks only the reduced crossed product.
 * The Baum–Connes isomorphism with coefficients for second countable locally compact a-T-menable
-  groups (README §11.7): there are no K-groups of C*-algebras, no equivariant Kasparov groups, and no
+  groups (README §11.7): there are no equivariant Kasparov groups, no reduced crossed product, and no
   topological K-theory RK^G(EG; B) of a universal proper G-space.
 -/
 

@@ -1783,14 +1783,14 @@ at −∞ and +1 at +∞.
 
 ### 7.8 Exterior tensor products of equivariant Kasparov classes
 
-*Needs:* §§6.2 and 7.1; HilbertModules §3.3.
+*Needs:* §§5.1, 5.4, 6.2 and 7.1; HilbertModules §3.3.
 
-For separable graded G-algebras A, D and B, define σ_B : KK_G(A, D) → KK_G(A ⊗̂ B, D ⊗̂ B), graded spatial tensor products with the diagonal actions, on cycles by (E, φ, F) ↦ (E ⊗̂ B, φ ⊗̂ id, F ⊗̂ 1), E ⊗̂ B the external tensor product of E with B as a module over itself (HilbertModules §3.3) with the diagonal action, and the exterior product KK_G(A₁, B₁) × KK_G(A₂, B₂) → KK_G(A₁ ⊗̂ A₂, B₁ ⊗̂ B₂), x ⊠ y = σ_(A₂)(x) ⊗_(B₁ ⊗̂ A₂) σ_(B₁)(y), as the case D = ℂ of Kasparov's cup-cap product (Kasparov, *Equivariant KK-theory and the Novikov conjecture*, Invent. Math. 91 (1988), Theorem 2.14, p. 159).
+For separable graded G-algebras A, D and B, define σ_B : KK_G(A, D) → KK_G(A ⊗̂ B, D ⊗̂ B), graded spatial tensor products (§5.1) with the diagonal actions, on cycles by (E, φ, F) ↦ (E ⊗̂ B, φ ⊗̂ 1, F ⊗̂ 1), E ⊗̂ B the graded external tensor product of E with B as a module over itself (§5.1, built on HilbertModules §3.3) with the diagonal action; this is the map τ_B of Blackadar, 17.8.5, p. 159, with the group action carried along. Define σ'_B : KK_G(A, D) → KK_G(B ⊗̂ A, B ⊗̂ D) on cycles by (B ⊗̂ E, 1 ⊗̂ φ, 1 ⊗̂ F), and the exterior product KK_G(A₁, B₁) × KK_G(A₂, B₂) → KK_G(A₁ ⊗̂ A₂, B₁ ⊗̂ B₂) by x ⊠ y = σ_(A₂)(x) ⊗_(B₁ ⊗̂ A₂) σ'_(B₁)(y), the case D = ℂ of the pairing ⊗_D of Blackadar, Theorem 20.3.1, p. 208 (Kasparov, *Equivariant KK-theory and the Novikov conjecture*, Invent. Math. 91 (1988), Theorem 2.14, p. 159).
 
-- σ_B is a well-defined homomorphism, natural in A, D and B, with σ_ℂ = id and σ_B(1_A) = 1_(A ⊗̂ B); σ_B ∘ σ_C = σ_(C ⊗̂ B) up to the associativity isomorphisms.
-- σ_B is compatible with the Kasparov product: σ_B(x ⊗_D y) = σ_B(x) ⊗_(D ⊗̂ B) σ_B(y).
-- The exterior product is bilinear, associative, unital for 1 ∈ KK_G(ℂ, ℂ), compatible with Kasparov products in each variable, and graded commutative after the flip isomorphisms.
-- σ_B and the exterior product commute with restriction along continuous homomorphisms, and with the degree shifts of §5.4.
+- σ_B and σ'_B are well-defined homomorphisms, natural in A, D and B (Blackadar, 17.8.5, p. 159), with σ_ℂ = id and σ_B(1_A) = 1_(A ⊗̂ B). σ'_B is σ_B conjugated by the flips A ⊗̂ B ≅ B ⊗̂ A and D ⊗̂ B ≅ B ⊗̂ D, a ⊗ b ↦ (−1)^(∂a·∂b) b ⊗ a, and σ_B ∘ σ_C = σ_(C ⊗̂ B) up to the associativity isomorphisms, by associativity of external tensor products.
+- σ_B is compatible with the Kasparov product: σ_B(x ⊗_D y) = σ_B(x) ⊗_(D ⊗̂ B) σ_B(y) (Blackadar, Proposition 18.9.1(c), p. 180, with Theorem 20.3.1, p. 208, for the equivariant case).
+- The exterior product is bilinear, associative and functorial in each variable, with unit 1 ∈ KK_G(ℂ, ℂ) (Blackadar, Theorem 20.3.1, p. 208).
+- σ_B, σ'_B and the exterior product commute with restriction along continuous homomorphisms, since on cycles they are given by the same modules and operators (§7.1), and with the degree shifts of §5.4, through the flip D ⊗̂ Cl_i ⊗̂ B ≅ D ⊗̂ B ⊗̂ Cl_i.
 
 **Checks.**
 - For trivial G, σ_B(x) is the external product x ⊠ 1_B of §6.2.

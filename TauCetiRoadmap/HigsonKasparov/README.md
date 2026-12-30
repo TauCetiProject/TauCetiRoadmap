@@ -173,7 +173,7 @@ Let s(H) be the algebraic inductive limit of the s(W) over the finite-dimensiona
 For a self-adjoint operator h on H with an orthogonal decomposition H = W₁ ⊕ W₂ ⊕ … into eigenspaces with eigenvalues λ_j, define h(B) = λ₁B_(W₁) + λ₂B_(W₂) + … on lim s(W₁ ⊕ … ⊕ W_j) (Higson–Kasparov, Definition 3.1, p. 32). For a general self-adjoint h with domain H_h, define h(B) on s(H_h), the inductive limit of the s(W) over finite-dimensional W ⊆ H_h, by h(B_W) = Σ_i (α c̄(hw_i) ∂/∂x_i + c(hw_i) x_i) with values in s(H) (Higson–Kasparov, Definitions 3.4–3.5, p. 34). Prove the following.
 
 - h(B) is well defined and symmetric, agrees with the first definition when h is diagonalizable (Higson–Kasparov, Lemma 3.6, p. 34), and 1(B) = B.
-- For diagonalizable h, h(B) is essentially self-adjoint, and it has compact resolvent when h has compact resolvent and 0 is not an eigenvalue of h (Higson–Kasparov, Lemma 3.2, p. 32, where the second hypothesis is implicit: every operator to which the lemma is applied satisfies h² ≥ 1). The eigenvalues of h(B)² are the finite sums Σ_j λ_j² · 2αk_j, k_j ∈ ℕ, which have finite multiplicities exactly when the eigenspaces are finite-dimensional, |λ_j| → ∞ and no λ_j is 0.
+- For diagonalizable h, h(B) is essentially self-adjoint, and it has compact resolvent when h has compact resolvent and 0 is not an eigenvalue of h (Higson–Kasparov, Lemma 3.2, p. 32, where the second hypothesis is implicit: every operator to which the lemma is applied satisfies h² ≥ 1). The eigenvalues of h(B)² are the finite sums Σ_j λ_j² · 2αk_j, k_j ∈ ℕ; there are only finitely many of them, counted with multiplicity, below each finite bound, which is compact resolvent of h(B), exactly when the eigenspaces are finite-dimensional, |λ_j| → ∞ and no λ_j is 0.
 - If h has compact resolvent and h² ≥ 1, the self-adjoint domain of h(B) lies in that of B and ‖h(B)ξ‖ ≥ ‖Bξ‖ on it (Higson–Kasparov, Lemma 3.3, p. 33).
 - For bounded h, ‖h(B)ξ‖ ≤ ‖h‖‖Bξ‖ on s(H) (Higson–Kasparov, Lemma 3.7, p. 35). The map h ↦ h(B) is linear on s(H_h), so if h₁ − h₂ is bounded then h₁(B) − h₂(B) = (h₁ − h₂)(B) there and ‖h₁(B)ξ − h₂(B)ξ‖ ≤ ‖h₁ − h₂‖‖Bξ‖ for ξ ∈ s(H_h) (Higson–Kasparov, Lemma 3.8, p. 35, which assumes also h₁², h₂² ≥ 1, a hypothesis that this inequality does not use).
 
@@ -181,6 +181,7 @@ For a self-adjoint operator h on H with an orthogonal decomposition H = W₁ ⊕
 
 **Checks.**
 - For h = λ·1, h(B) = λB. For h the orthogonal projection onto an infinite-dimensional closed subspace W₁ with infinite-dimensional complement, h(B) is the Bott–Dirac operator of W₁ acting on the first factor of H(H) ≅ H(W₁) ⊗̂ H(W₁^⊥), and its kernel ξ_(W₁) ⊗ H(W₁^⊥) is infinite-dimensional.
+- Finite multiplicity of each eigenvalue does not give compact resolvent: for α = 1/2 and h e_j = √(1 + τ^j) e_j on ℓ²(ℕ, ℝ) with τ ∈ (0, 1) transcendental, distinct occupation vectors have distinct energies Σ_j k_j(1 + τ^j), so every eigenvalue of h(B)² has finite multiplicity, while the eigenvalues 1 + τ^j accumulate at 1.
 - Injectivity of h is needed for compact resolvent: for H = ℝ, h = 0 has compact resolvent, while h(B) = 0 on the infinite-dimensional H(ℝ); for h = diag(0, 1, 2, …) on ℓ²(ℕ, ℝ) the kernel of h(B) contains H(ℝe₀) ⊗ ξ, ξ the Gaussian of the other coordinates.
 
 ### 3.4 Small-parameter estimates and asymptotic equivariance
@@ -206,7 +207,7 @@ Layer 2; UnboundedOperators UO-A01–UO-A03 and UO-E01; Mathlib L² spaces.
 
 A proper G-space is a second countable locally compact Hausdorff space X with a continuous action of G for which (g, x) ↦ (gx, x) is a proper map (Mathlib `ProperSMul`). A cutoff function is a continuous c : X → [0, ∞) whose support meets the saturation GK of every compact K ⊆ X in a compact set and with ∫_G c(g⁻¹x) dg = 1 for every x (Kasparov–Skandalis, p. 175; Guentner–Higson–Trout, Definition 9.1). A G-C*-algebra A is proper over X when it is a G-C₀(X)-algebra, an equivariant nondegenerate *-homomorphism C₀(X) → ZM(A) being given (HilbertModules §5.1), for a proper G-space X (Higson–Kasparov, p. 41; Kasparov–Skandalis, Definition 5.6, p. 181; Guentner–Higson–Trout, Definition 8.2). Prove the following.
 
-- Every proper G-space has a cutoff function, and any two are joined by the segment between them. For a discrete group Γ, with counting measure, the cutoff functions of a proper Γ-space are those of `TauCeti.MulAction.IsCutoff`, the two finiteness conditions being equivalent for proper actions, and `TauCeti.MulAction.isCutoff_div_finsum` constructs them; the notion here extends it to locally compact groups.
+- Every proper G-space has a cutoff function, and any two are joined by the segment between them. For a discrete group Γ, with counting measure, the cutoff functions of a proper Γ-space are the continuous functions satisfying `TauCeti.MulAction.IsCutoff`, the two finiteness conditions being equivalent for proper actions, and `TauCeti.MulAction.isCutoff_div_finsum` applied to a continuous β constructs them, the quotient being continuous because the sum of translates is locally finite; the predicate itself does not ask for continuity. The notion here extends this one to locally compact groups.
 - C₀(X) is proper over X; if A is proper over X, so is the ideal C₀(U)A for every invariant open U ⊆ X, and so is the spatial tensor product A ⊗ B with the diagonal action for every G-C*-algebra B.
 - If G = Γ is discrete, every point of a proper Γ-space X has an invariant open neighbourhood Γ-homeomorphic to Γ ×_F U for its finite stabilizer F and an F-invariant open U, and such a neighbourhood admits an equivariant map to Γ/F.
 
@@ -214,6 +215,7 @@ A proper G-space is a second countable locally compact Hausdorff space X with a 
 
 **Checks.**
 - G acting on itself by left translation is proper; substituting h = g⁻¹x, its cutoff functions are the nonnegative continuous compactly supported c with ∫_G c(h) Δ(h)⁻¹ dh = 1, integral one for the right Haar measure, which for a non-unimodular group such as the ax + b group is not integral one for the left Haar measure. G acting trivially on a point is proper exactly when G is compact.
+- Continuity is part of the definition: for ℤ/2 acting on ℝ by x ↦ −x, the function equal to 1 on (0, ∞), 1/2 at 0 and 0 on (−∞, 0) satisfies `TauCeti.MulAction.IsCutoff`, but it is not a cutoff function in the sense of §4.1.
 
 ### 4.2 Crossed products of proper algebras
 
@@ -533,11 +535,12 @@ For a G-compact proper G-space Y with cutoff function c, complete C_c(Y) for the
 
 ### 11.3 Representable Kasparov groups and the descent isomorphism
 
-For a σ-compact locally compact G-space Z and G-C₀(Z)-algebras A and B, define ℛKK^G(Z; A, B) as KK^G(A, B) with the additional condition (fa)ξb = aξ(fb) on cycles, for f ∈ C₀(Z), a ∈ A, b ∈ B and ξ in the module, and RKK^G(Z; A₁, B₁) = ℛKK^G(Z; C₀(Z) ⊗ A₁, C₀(Z) ⊗ B₁) (Kasparov, Definition 2.19, p. 161). Prove that these groups are contravariant in Z (Kasparov, Proposition 2.20, p. 162), that the cup-cap product of OperatorKTheory §§7.1 and 7.8 extends to them with the same properties (Kasparov, Proposition 2.21, p. 162), that p : Z → point induces p* : KK^G(A₁, B₁) → RKK^G(Z; A₁, B₁), and the descent isomorphism: for a proper G-space Y and a G-C₀(Y)-algebra B, x ↦ Λ_Y ⊗ j_G(x), with Λ_Y the class of E_Y in RKK(Y/G; C₀(Y/G), C₀(Y) ⋊ G), is an isomorphism RKK^G_i(Y; C₀(Y), B) ≅ RKK_i(Y/G; C₀(Y/G), B ⋊ G), which is K_i(B ⋊ G) when Y/G is compact (Kasparov–Skandalis, Theorem 5.4, p. 180, through the equivariant stabilization of §4.3).
+For a σ-compact locally compact G-space Z and G-C₀(Z)-algebras A and B, define ℛKK^G(Z; A, B) as KK^G(A, B) with the additional condition (fa)ξb = aξ(fb) on cycles, for f ∈ C₀(Z), a ∈ A, b ∈ B and ξ in the module, and RKK^G(Z; A₁, B₁) = ℛKK^G(Z; C₀(Z) ⊗ A₁, C₀(Z) ⊗ B₁) (Kasparov, Definition 2.19, p. 161). Prove that these groups are contravariant in Z (Kasparov, Proposition 2.20, p. 162), that the cup-cap product of OperatorKTheory §§7.1 and 7.8 (Kasparov, Theorem 2.14, p. 159) extends to them with the same properties (Kasparov, Proposition 2.21, p. 162), that p : Z → point induces p* : KK^G(A₁, B₁) → RKK^G(Z; A₁, B₁), and the descent isomorphism: for a proper G-space Y and a G-C₀(Y)-algebra B, x ↦ Λ_Y ⊗ j_G(x), with Λ_Y the class of E_Y in ℛKK(Y/G; C₀(Y/G), C₀(Y) ⋊ G), is an isomorphism ℛKK^G_i(Y; C₀(Y), B) ≅ ℛKK_i(Y/G; C₀(Y/G), B ⋊ G), for the given C₀(Y)-structure of B and the C₀(Y/G)-structures of the crossed products, and the right side is K_i(B ⋊ G) when Y/G is compact (Kasparov–Skandalis, Theorem 5.4, p. 180, through the equivariant stabilization of §4.3).
 
 *Needs:* §§4.1, 4.3 and 11.2; OperatorKTheory §§7.1, 7.2 and 7.8.
 
 **Checks.**
+- The descent isomorphism uses ℛKK, not the constant-coefficient groups: for trivial G, Y two points and B = C(Y) = ℂ², ℛKK(Y; C(Y), B) = ℤ² = K₀(ℂ²), while RKK(Y; C(Y), B) = ℛKK(Y; ℂ⁴, ℂ⁴) = ℤ⁸.
 - For Z a point, RKK^G(Z; A, B) = KK^G(A, B); for trivial G and A₁ = B₁ = ℂ, RKK(Z; ℂ, ℂ) is the representable K-theory of Z, which for compact Z is K⁰(Z).
 
 ### 11.4 Induction from finite subgroups
@@ -554,7 +557,7 @@ Let D be a separable G-C*-algebra proper over X. Prove that μ^D and μ^D_r are 
 
 ### 11.6 The γ-element and Poincaré duality for the universal proper space
 
-Let Z be a universal proper G-space, A a separable G-C*-algebra proper over a proper G-space, η ∈ KK^G(ℂ, A) and D ∈ KK^G(A, ℂ), with γ = η ⊗_A D and p*(γ) = 1 in RKK^G(Z; ℂ, ℂ). Prove that γ and E = D ⊗_ℂ η ∈ KK^G(A, A) are idempotents and that γ is determined by these properties (Tu, Proposition 5.20 and Remark 5.21, p. 169); that, with θ = p*(η) and E' = j_G(σ_F(E)) for the exterior tensor product σ_F of OperatorKTheory §7.8, the assembly map identifies K^top_*(G; F) = RK^G_*(EG; F) with the part K_*((A ⊗ F) ⋊ G)E' for every separable G-C*-algebra F (Tu, Theorem 5.19, p. 168, the second Poincaré duality, proved through Tu, Proposition 5.12, and §11.3); and that μ^F and μ^F_r are injective, with left inverse given by η (Tu, Proposition 5.23, p. 169).
+Let Z be a universal proper G-space, A a separable G-C*-algebra proper over a proper G-space, η ∈ KK^G(ℂ, A) and D ∈ KK^G(A, ℂ), with γ = η ⊗_A D and p*(γ) = 1 in RKK^G(Z; ℂ, ℂ). Prove that γ and E = D ⊗_ℂ η ∈ KK^G(A, A) are idempotents and that γ is determined by these properties (Tu, Proposition 5.20 and Remark 5.21, p. 169); that, with E' = j_G(σ_F(E)) for the exterior tensor product σ_F of OperatorKTheory §7.8, the map x ↦ μ^(A ⊗ F)(x ⊗_F σ_F(η)), from K^top_*(G; F) = RK^G_*(EG; F) to K_*((A ⊗ F) ⋊ G), is an isomorphism onto the part K_*((A ⊗ F) ⋊ G)E', with inverse on that part built from D and the descent isomorphism of §11.3, for every separable G-C*-algebra F (Tu, Theorem 5.19, p. 168, the second Poincaré duality, proved through Tu, Lemma 5.11 and Proposition 5.12, pp. 163–164); and that μ^F and μ^F_r are injective, because μ^F(x) ⊗ j_G(σ_F(η)) = μ^(A ⊗ F)(x ⊗_F σ_F(η)) by §11.2 (Tu, Proposition 5.23, p. 169).
 
 *Needs:* §§4.1, 11.2 and 11.3; OperatorKTheory §§7.1, 7.2 and 7.8.
 
@@ -613,7 +616,7 @@ The following results of the Higson–Kasparov article are not treated here: the
 - `TauCeti.Amenable` (`TauCeti/GroupTheory/Amenable/Basic.lean`) and `TauCeti.amenable_iff_exists_sum_tsum_abs_sub_lt` (`TauCeti/GroupTheory/Amenable/DiscreteFoelner.lean`), Reiter's condition for discrete groups.
 - `TauCeti.CStarAction` (`TauCeti/Analysis/CStarAlgebra/Action/Basic.lean`): point-norm continuous actions on C*-algebras.
 - `TauCeti.hasHaagerupProperty_of_amenable` (`TauCeti/GroupTheory/HaagerupProperty/Amenable.lean`): amenable discrete groups have the Haagerup property.
-- `TauCeti.MulAction.IsCutoff` and `TauCeti.MulAction.isCutoff_div_finsum` (`TauCeti/Topology/Algebra/GroupAction/Cutoff.lean`): cutoff functions for actions of discrete groups, ∑ᶠ g, c (g • x) = 1 with finitely many translates of each compact set meeting the support, and their construction.
+- `TauCeti.MulAction.IsCutoff` and `TauCeti.MulAction.isCutoff_div_finsum` (`TauCeti/Topology/Algebra/GroupAction/Cutoff.lean`): cutoff functions for actions of discrete groups, ∑ᶠ g, c (g • x) = 1 with finitely many translates of each compact set meeting the support, with no continuity condition, and their construction.
 
 ### From TauCetiRoadmap.OperatorKTheory
 
