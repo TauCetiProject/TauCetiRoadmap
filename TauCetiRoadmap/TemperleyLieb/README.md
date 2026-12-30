@@ -569,6 +569,14 @@ category `δ • 𝟙 (𝟙_ C)` acts as `δ • 𝟙 V` from both sides (Tau Ce
 `TauCeti.circlesCommuteAt_smul_id`; Mathlib `MonoidalLinear`, `Functor.Linear`, `ExactPairing`,
 `NatTrans.IsMonoidal`.
 
+**Checks.**
+
+- Without `[G.Additive]` TLCat.lift_unique is false. Over `R = 𝔽₂` with `δ = 0`, let `V = 𝔽₂²` with
+  `η = e₁ ⊗ e₂ + e₂ ⊗ e₁` and the dual evaluation, and let `E` be its lift. The functor sending `f`
+  to `E f ⊗ E f` is strong monoidal and commutes with scalars, because `r² = r` in `𝔽₂`, but it
+  sends the sum of `𝟙` and the cup–cap diagram on two strands to the sum of their images plus two
+  cross terms that do not cancel. It is therefore not isomorphic to a lift.
+
 ### 3.2 Pivotal and spherical instances
 
 The general theory of pivotal and spherical categories is Tau Ceti's (the double dual
