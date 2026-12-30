@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "FormalConnectionsOpers"
+kind = "editorial"
+fp_rule = 1
+sections = 57
+digest = "c860488a49fd8798bc3194b4cd7f09899185351ccb7c6dcbe2884322df12e1ee"
+note = "The overview and section 6.2 name Tau Ceti's TauCeti.IsDifferentialModuleMap and TauCeti.exists_cyclicVector, which already prove the cyclic-vector theorem as stated; what remains to be proved is unchanged."
