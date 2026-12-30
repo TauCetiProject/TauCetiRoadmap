@@ -1,14 +1,12 @@
 import Mathlib
 import TauCeti.Probability.Distributions.NoncentralT.Basic
+import TauCeti.Analysis.InnerProductSpace.LeastSquares.Estimable
 
 /-!
 # Gaussian linear models: target signatures
 
-**This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
-definitions they need; every definition has a real body. Every headline theorem of the README is
-statable at the pins and is stated here. The README's remaining targets, API lists and Checks are
-not restated.
+The roadmap is `README.md`. This file gives suggested signatures and definitions for its
+implementation targets and checks declarations supplied by the pinned libraries.
 
 The conventions of the README are used throughout: `E` is the parameter space and `F` the
 observation space, both finite-dimensional real inner product spaces; a design is a linear map
@@ -35,31 +33,26 @@ variable {E F G : Type*}
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
 
-/-- 1.1: `b` is a least-squares solution for the design `X` and the observation `y`: it
-minimizes the residual norm `‖y - X b‖` over the parameter space. -/
-def IsLeastSquares (X : E →ₗ[ℝ] F) (y : F) (b : E) : Prop :=
-  ∀ b' : E, ‖y - X b‖ ≤ ‖y - X b'‖
-
-/-- 1.1: the normal equations. For a design of any rank, `b` is a least-squares solution exactly
-when `X† (X b) = X† y`. -/
-theorem isLeastSquares_iff_adjoint_apply (X : E →ₗ[ℝ] F) (y : F) (b : E) :
-    IsLeastSquares X y b ↔ X.adjoint (X b) = X.adjoint y := by
-  sorry
-
-/-- 1.3: estimable functionals. For a design of any rank and any observation `y`, the functional
-`⟪c, ·⟫` takes one value on all least-squares solutions exactly when `c` lies in the range of the
-adjoint of the design. -/
-theorem mem_range_adjoint_iff_forall_isLeastSquares (X : E →ₗ[ℝ] F) (y : F) (c : E) :
-    c ∈ LinearMap.range X.adjoint ↔
-      ∀ b b' : E, IsLeastSquares X y b → IsLeastSquares X y b' → ⟪c, b⟫ = ⟪c, b'⟫ := by
-  sorry
+#check @LinearMap.IsLeastSquares
+#check @LinearMap.isLeastSquares_iff_adjoint_apply
+#check @LinearMap.isLeastSquares_iff_apply_eq_starProjection
+#check @LinearMap.exists_isLeastSquares
+#check @LinearMap.IsLeastSquares.isLeastSquares_iff_sub_mem_ker
+#check @LinearMap.existsUnique_isLeastSquares_iff_injective
+#check @LinearMap.existsUnique_isLeastSquares_mem_orthogonal_ker
+#check @LinearMap.IsLeastSquares.norm_le_of_mem_orthogonal_ker
+#check @LinearMap.IsLeastSquares.eq_of_norm_le
+#check @LinearMap.mem_range_adjoint_iff_forall_isLeastSquares_inner_eq
+#check @LinearMap.IsLeastSquares.mem_orthogonal_ker_iff_forall_inner_eq
+#check @LinearMap.IsLeastSquares.inner_adjoint_eq_inner_starProjection_right
+#check @LinearMap.IsLeastSquares.inner_adjoint_eq_inner_starProjection
 
 /-- 1.4: least squares under the linear constraint `C b = d`, in multiplier form. If `bh` is a
 least-squares solution and `u`, `w` solve `X† (X u) = C† w` and `C u = C bh - d`, then the least
 constrained residual sum of squares is the unconstrained one plus `⟪w, C bh - d⟫`. No rank
 assumption is made on `X` or `C`. -/
 theorem isLeast_image_sq_norm_sub_of_adjoint_apply_eq (X : E →ₗ[ℝ] F) (C : E →ₗ[ℝ] G) (d : G)
-    (y : F) {bh u : E} {w : G} (hbh : IsLeastSquares X y bh)
+    (y : F) {bh u : E} {w : G} (hbh : X.IsLeastSquares y bh)
     (hu : X.adjoint (X u) = C.adjoint w) (hw : C u = C bh - d) :
     IsLeast ((fun b : E ↦ ‖y - X b‖ ^ 2) '' {b | C b = d})
       (‖y - X bh‖ ^ 2 + ⟪w, C bh - d⟫) := by

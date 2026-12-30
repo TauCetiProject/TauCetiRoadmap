@@ -95,26 +95,19 @@ Everything in this layer is deterministic.
 
 ### 1.1 Least-squares solutions and the fitted value
 
-Define `IsLeastSquares X y b`: for every `b' : E`, `‖y − X b‖ ≤ ‖y − X b'‖`.
+Use `LinearMap.IsLeastSquares` for the residual-minimizing predicate. Tau Ceti's
+`TauCeti/Analysis/InnerProductSpace/LeastSquares/Basic.lean` supplies the following results for
+the finite-dimensional setting here:
 
-- **Normal equations** (`isLeastSquares_iff_adjoint_apply`). For every design `X`, observation
-  `y` and `b : E`: `b` is a least-squares solution if and only if `X†(X b) = X† y`
-  (Chua, §3.1, p. 39, for a matrix of full column rank; the form for a design of any rank is
-  proved here).
-- `b` is a least-squares solution if and only if `X b = P_L y`.
-- A least-squares solution exists for every `y`. If `b` is one, the set of all of them is
-  `b + ker X`. Hence the solution is unique for one `y`, equivalently for every `y`, exactly
-  when `X` is injective; the fitted value `X b = P_L y` is the same for all solutions in every
-  case.
-- Among the least-squares solutions exactly one lies in `(ker X)ᗮ`, and it is the one of least
-  norm.
-
-The proof is the characterization of the nearest point of a subspace by orthogonality of the
-residual, with `⟪X b', y − X b⟫ = ⟪b', X†(y − X b)⟫`.
-
-*Needs:* Mathlib `Submodule.starProjection`, `Submodule.starProjection_minimal`,
-`Submodule.norm_eq_iInf_iff_real_inner_eq_zero`, `LinearMap.adjoint`,
-`LinearMap.adjoint_inner_left`.
+- `LinearMap.isLeastSquares_iff_adjoint_apply` gives the normal equations
+  [Chua, §3.1, p. 39, for a matrix of full column rank].
+- `LinearMap.isLeastSquares_iff_apply_eq_starProjection` identifies the fit with `P_L y`.
+  `LinearMap.exists_isLeastSquares` gives existence, and
+  `LinearMap.IsLeastSquares.isLeastSquares_iff_sub_mem_ker` gives the affine solution set.
+  `LinearMap.existsUnique_isLeastSquares_iff_injective` gives the uniqueness criterion.
+- `LinearMap.existsUnique_isLeastSquares_mem_orthogonal_ker` gives the solution in `(ker X)ᗮ`.
+  `LinearMap.IsLeastSquares.norm_le_of_mem_orthogonal_ker` and
+  `LinearMap.IsLeastSquares.eq_of_norm_le` identify it as the unique minimum-norm solution.
 
 **Checks.**
 
@@ -151,20 +144,20 @@ The hat operator of a design is `H = P_L`.
 
 ### 1.3 Estimable functionals
 
-- **Estimability** (`mem_range_adjoint_iff_forall_isLeastSquares`). For every design `X`, every
-  observation `y` and every `c : E`: `c` lies in the range of `X†` if and only if
-  `⟪c, b⟫ = ⟪c, b'⟫` for all least-squares solutions `b`, `b'` for `y`.
-- The condition of the previous bullet does not depend on `y`, and it is equivalent to
-  `c ∈ (ker X)ᗮ`.
-- If `c = X† a` with `a : F`, then `⟪c, b⟫ = ⟪a, P_L y⟫ = ⟪P_L a, y⟫` for every least-squares
-  solution `b` for `y`.
+- **Estimability.** Use `LinearMap.mem_range_adjoint_iff_forall_isLeastSquares_inner_eq` and
+  `LinearMap.IsLeastSquares.mem_orthogonal_ker_iff_forall_inner_eq`. Constancy of `⟪c, b⟫` on
+  the least-squares solutions is equivalent to `c ∈ range X†` and `c ∈ (ker X)ᗮ`, independently
+  of the observation.
+- For `c = X† a`, use `LinearMap.IsLeastSquares.inner_adjoint_eq_inner_starProjection_right`
+  and `LinearMap.IsLeastSquares.inner_adjoint_eq_inner_starProjection` to evaluate
+  `⟪c, b⟫` as `⟪a, P_L y⟫` and `⟪P_L a, y⟫`.
+
 - A linear function `y ↦ ⟪a, y⟫` satisfies `⟪a, X β⟫ = ⟪c, β⟫` for every `β` if and only if
   `c = X† a`. So `c` is estimable exactly when `⟪c, β⟫` is the mean of some linear function of
   the observation, for every `β` and every error with mean zero.
 - Every `c` is estimable if and only if `X` is injective.
 
-*Needs:* 1.1; Mathlib `LinearMap.orthogonal_ker`, `Submodule.inner_starProjection_left_eq_right`.
-(Proved here.)
+*Needs:* Tau Ceti's `LeastSquares/Estimable.lean` and Mathlib `LinearMap.orthogonal_ker`.
 
 **Checks.**
 
@@ -230,8 +223,9 @@ proved here.)
 
 ### Dependencies
 
-Mathlib only: orthogonal projections, adjoints and traces in finite-dimensional inner product
-spaces. 1.2, 1.3 and 1.4 use 1.1; 1.4 also uses 1.2.
+Tau Ceti's least-squares and estimability declarations of §§1.1 and 1.3, and Mathlib's
+orthogonal projections, adjoints and traces in finite-dimensional inner product spaces.
+§1.4 also uses §1.2.
 
 ## Layer 2: second-order theory
 
@@ -820,8 +814,8 @@ the standard Gaussian vector with independent standard normal coordinates.
 
 ## Scope and ownership
 
-**Owned here.** Least-squares solutions for a design of any rank, the hat operator, estimable
-functionals, the sums of squares of nested models and of linear constraints (Layer 1); errors
+**Owned here.** The hat operator, the statistical interpretation of estimable functionals,
+and the sums of squares of nested models and of linear constraints (Layer 1); errors
 with a covariance operator, means of quadratic forms, the Gauss–Markov and Aitken theorems
 (Layer 2); Cochran's theorem in its algebraic and distributional forms with a mean, the
 characterization of chi-squared quadratic forms, the laws of the fitted value, the residual sum
@@ -832,6 +826,8 @@ layout (Layer 4).
 
 **Not owned here.**
 
+- The deterministic least-squares and estimability results supplied by the pinned Tau Ceti
+  declarations in §§1.1 and 1.3.
 - The distributions: the chi-squared, Student and Fisher–Snedecor laws and their
   representations by Gaussian squares and ratios (StandardDistributions, 4.1 and 4.2), the
   noncentral chi-squared, `t` and `F` laws (StandardDistributions, 10.5 and 10.6), all already
@@ -920,8 +916,12 @@ layout (Layer 4).
 
 ### From Tau Ceti
 
-All in `TauCeti/Probability/Distributions/`; `F` is a finite-dimensional real inner product
-space with its Borel σ-algebra.
+The least-squares declarations of §1.1 and estimability declarations of §1.3 are in
+`TauCeti/Analysis/InnerProductSpace/LeastSquares/Basic.lean` and
+`TauCeti/Analysis/InnerProductSpace/LeastSquares/Estimable.lean`.
+
+The distribution declarations below are in `TauCeti/Probability/Distributions/`. Here `F`
+is a finite-dimensional real inner product space with its Borel σ-algebra.
 
 - `TauCeti.Probability.chiSquaredMeasure k` (`ChiSquared/Basic.lean`): Dirac at `0` for
   `k = 0`, a gamma law for `k > 0`; `mgf_id_chiSquaredMeasure`: for `k ≥ 0` and `t < 1/2` its
