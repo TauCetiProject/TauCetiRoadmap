@@ -1,11 +1,11 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.InnerProductSpace.CourantFischer
+public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 public import TauCeti.Analysis.InnerProductSpace.KyFan
 public import TauCeti.Combinatorics.Graph.Serre.Cycle.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity
-public import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity
+public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Vertex.Connectivity
 public import TauCeti.LinearAlgebra.ExteriorPower.Plucker
 public import TauCeti.LinearAlgebra.FreeModule.CardQuotient
 public import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible

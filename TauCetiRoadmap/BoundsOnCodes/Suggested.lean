@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.InformationTheory.Coding.Krawtchouk
+import TauCeti.InformationTheory.Coding.Krawtchouk.Basic
 import TauCeti.InformationTheory.Coding.InformationSet
 import TauCeti.InformationTheory.Coding.Binary.Golay.Punctured
 import TauCeti.InformationTheory.Coding.TernaryGolay

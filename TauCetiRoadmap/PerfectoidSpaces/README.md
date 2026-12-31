@@ -4466,19 +4466,25 @@ specified in prose.
 
 ### P1.25 perfectoid Tate rings and integral perfectoid rings
 
-**`R perfectoid Tate ⇔ R⁺ integral perfectoid and bounded`.** (*integral-perfectoid-comparison*) Let
+**`R perfectoid Tate ⇔ R⁺ integral perfectoid and bounded, with a pseudo-uniformizer ϖ ∈ R⁺ of R, ϖ^p | p`.** (*integral-perfectoid-comparison*) Let
 `R` be a complete Hausdorff Tate ring and `R⁺` a ring of integral elements. If `R` is a perfectoid
 Tate ring, then `R⁺` (and `R°`) is an integral perfectoid ring in the sense of P1.24: `π`-adically
 complete for some `π ∈ R⁺` with `π^p | p` in `R⁺` (exact divisibility, as in P1.24; such a `π`
 exists by *frobenius-surjective-on-plus-ring* (b), and may be taken a pseudo-uniformizer of `R`),
 Frobenius surjective on `R⁺/p`, and the kernel of `θ : A_inf(R⁺) → R⁺` principal. Conversely, if
-`R⁺` is integral perfectoid and bounded in `R`, then `R` is a perfectoid Tate ring; boundedness of
-`R⁺` is necessary for the converse (a non-bounded `R⁺` cannot occur inside a uniform `R`; conversely
-`ϖR° ⊆ R⁺` for a bounded open integrally closed `R⁺`, so `R` is uniform), and the point of the
-converse is to produce a pseudo-uniformizer `ϖ'` of `R` with `ϖ'^p | p`: the given `π` is one when
-`p` is a unit of `R`, but need not be a unit of `R` in general (`K × K♭` with `R⁺ = K° × K♭°` is
-integral perfectoid for `π = (π_K, 0)`, and a perfect `𝔽_p`-algebra for `π = 0`) ([BMS] §3.2, Lemma 3.20 with its proof and the text before it, pp. 26–27; [BMS]
-Definition 3.5, p. 21; [BMS] Lemma 3.10(ii), p. 22). The forward
+`R⁺` is integral perfectoid and bounded in `R`, and some pseudo-uniformizer `ϖ` of `R` lies in `R⁺`
+with `ϖ^p | p` in `R⁺`, then `R` is a perfectoid Tate ring. Boundedness of `R⁺` is necessary for the
+converse (a non-bounded `R⁺` cannot occur inside a uniform `R`; conversely `ϖR° ⊆ R⁺` for a bounded
+open integrally closed `R⁺`, so `R` is uniform). The pseudo-uniformizer `ϖ` is a hypothesis of the
+converse and does not follow from the other two conditions: the element `π` of the integral
+perfectoid structure need not be a unit of `R` (`K × K♭` with `R⁺ = K° × K♭°` is integral perfectoid
+for `π = (π_K, 0)`, and a perfect `𝔽_p`-algebra for `π = 0`), and when it is a unit of `R` it need
+not be topologically nilpotent (last example below). Given `ϖ`, replace it by a unit multiple in
+`R⁺` with a `p`-th root `ϖ_1 ∈ R⁺`; every element of `R⁺/pϖR⁺` is a `p`-th power, so for `x ∈ R°`
+the element `ϖx ∈ R⁺` is `y^p + pϖz` with `y, z ∈ R⁺`; then `(y/ϖ_1)^p = x − pz` lies in `R°`, hence
+`y/ϖ_1 ∈ R°`, and Frobenius is surjective on `R°/p`, which with uniformity and `ϖ^p | p` in `R°` is
+the perfectoid Tate condition ([BMS] §3.2, Lemma 3.20 with its proof and the text before it, pp. 26–27, where the converse is stated without the condition on `ϖ`; [BMS]
+Definition 3.5, p. 21; [BMS] Lemma 3.9, p. 22; [BMS] Lemma 3.10(ii), p. 22). The forward
 direction is *frobenius-surjective-on-plus-ring* (P1.17) together with the primitive-kernel theorem
 (P1.18); what is proved here is the converse. Together with
 *perfectoid-tate-ring-from-integral-perfectoid* ([BMS] Lemma 3.21, P1.20) this compares the integral
@@ -4486,14 +4492,21 @@ notion with the Tate-ring notion of this layer.
 `ℤ_p^cycl`, `𝒪_{ℂ_p}` and the `p`-adic completion of `ℤ_p^cycl[T^{1/p^∞}]` are integral perfectoid
 ([BMS] Example 3.6) and `ℚ_p^cycl`, `ℂ_p`, `ℚ_p^cycl⟨T^{1/p^∞}⟩` are perfectoid Tate rings; perfect
 `𝔽_p`-algebras are integral perfectoid with `π = 0`, but with the discrete topology they are not
-Tate, so the comparison needs `R` Tate. *Needs:* P1.1; P1.24; *perfectoid-tate-ring-from-integral-perfectoid*;
+Tate, so the comparison needs `R` Tate. The condition on `ϖ` cannot be dropped: for
+`A = ∏_{n ≥ 1} 𝒪_{ℂ_p}` and `t = (p^n)_{n ≥ 1}`, the ring `R = A[1/t]` with the `t`-adic topology on
+`A` is a complete Hausdorff Tate ring in which `R° = A` is bounded and integral perfectoid (with
+`π = p^{1/p}`), and `R` is not a perfectoid Tate ring: an element `ϖ = (ϖ_n)` of `A` with `ϖ^p | p`
+has `v_p(ϖ_n) ≤ 1/p` for every `n`, while `ϖ^k ∈ tA` requires `k·v_p(ϖ_n) ≥ n` for every `n`. In
+this `R` the element `p` is a unit that is not topologically nilpotent, whereas in every perfectoid
+Tate ring `p ∈ ϖ^pR°` is topologically nilpotent. *Needs:* P1.1; P1.24; *perfectoid-tate-ring-from-integral-perfectoid*;
 *frobenius-surjective-on-plus-ring*; *integral-elements-adically-complete*.
 
 The reverse criterion of P1.24 holds
 with a nonzerodivisor `π`, `π^p ∣ p`, and completeness for that same `π` ([BMS] Lemma 3.10(ii)):
 bijectivity of Frobenius `R/π → R/π^p` then gives integral perfectoidness.
 `isPerfectoidTateRing_iff_integral P` states the comparison for a complete Hausdorff Tate ring
-and its actual ring of integral elements, with boundedness retained on the integral side.
+and its actual ring of integral elements, with boundedness and the pseudo-uniformizer `ϖ ∈ R⁺`
+retained on the integral side.
 
 Lean: `isPerfectoidTateRing_iff_integral`.
 

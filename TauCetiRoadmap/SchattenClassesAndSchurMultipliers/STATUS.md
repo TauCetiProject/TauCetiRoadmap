@@ -1,53 +1,55 @@
-<!--tauceti-status:v1 {"roadmap":"SchattenClassesAndSchurMultipliers","to_sha":"205ff033d96894445680797044cd2d741c4fcc4e","ts":"2026-12-22T14:26:29Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.2 for 1 \u003c p \u003c ∞; the interpolation estimate of §1.3; the transpose Check ‖t‖_{cb,∞} = n in §1.4; all of §1.5","state":"partial"},{"id":"Layer 2","remaining":"Tr(Aᵀ) = Tr(A) and the matrix case (§2.3); all of §2.4","state":"partial"},{"id":"Layer 3","remaining":"Hadamard norm and 2/√3 (§3.4); Kronecker form in §3.5; §3.6; §3.7 beyond ‖S_{Mᵗ}‖_p; §3.8","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"}],"readme_sha":"b38bd20ab285905bd95e6a9db13cc5b62433d6aa1d1412e5d9cb2f016c08ad25","roadmap":"SchattenClassesAndSchurMultipliers","to_sha":"205ff033d96894445680797044cd2d741c4fcc4e"}-->
+<!--tauceti-status:v1 {"roadmap":"SchattenClassesAndSchurMultipliers","to_sha":"aa5dd2c1ea44a2807f18a11e6cd3bf0d4290318c","ts":"2026-12-28T10:20:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the interpolation estimate of §1.3; the transpose Check ‖t‖_{cb,∞} = n in §1.4; all of §1.5","state":"partial"},{"id":"Layer 2","remaining":"Tr(Aᵀ) = Tr(A) and the identification with Matrix.transpose (§2.3)","state":"partial"},{"id":"Layer 3","remaining":"Kronecker form in §3.5; §3.6; §3.7 beyond ‖S_{Mᵗ}‖_p; §3.8","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","remaining":"§11.2–§11.5: Littlewood–Paley estimates, twisted multipliers, the BMO endpoint and the theorem","state":"partial"}],"readme_sha":"992f2a1a36333d081784c6650a53825937aafbb530d496a857aed97d8ebb73d1","roadmap":"SchattenClassesAndSchurMultipliers","to_sha":"aa5dd2c1ea44a2807f18a11e6cd3bf0d4290318c"}-->
 # Status: SchattenClassesAndSchurMultipliers
 
-This file documents the status of the SchattenClassesAndSchurMultipliers roadmap up until `205ff03` (2026-12-22T14:26:29Z). There may have been subsequent updates.
+This file documents the status of the SchattenClassesAndSchurMultipliers roadmap up until `aa5dd2c` (2026-12-28T10:20:19Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Several foundations are built: the Schatten scale with its compact endpoint, the Hilbert–Schmidt kernel correspondence with its trace formula, and Schur multipliers with their norms, bounded extensions and completely bounded norms (§3.1–§3.3, §3.5). Partial: norming, interpolation, transposition, the finite case and the invariances. None of the four main theorems (Layers 4–11) has been started.
+**At a glance.** Most of the general theory is built: the Schatten scale with its compact endpoint, norming by finite-rank operators, completely bounded maps, the Hilbert–Schmidt kernel calculus with change of measure and sub-σ-algebras, and Schur multipliers with their norms, extensions, completely bounded norms and the finite case. Transposition, interpolation and the remaining invariances are partial. The Hörmander–Mikhlin–Schur norm of Layer 11 is defined, but none of the four main theorems has been started (Layers 4–10, and §11.2–§11.5).
 
 ### Named results
 
-- **The Schur multiplier norm on `S₂`** — `S_M` acts on Hilbert–Schmidt operators with norm equal to the essential supremum of its symbol, and `M ↦ S_M` is an injective algebra homomorphism ([`norm_schurMultiplierOperator`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/SchurMultiplier/Basic.html#TauCeti.norm_schurMultiplierOperator)).
-- **Hilbert–Schmidt operators are the `L²`-kernel integral operators** — a bounded operator `L²(ν) → L²(μ)` has a square-integrable kernel exactly when its Schatten `2`-gauge is finite, and the kernel is then unique ([`exists_isKernelOperatorL2_iff`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/Integral/Kernel/HilbertSchmidt.html#TauCeti.exists_isKernelOperatorL2_iff)).
-- **The completely bounded Hilbert–Schmidt endpoint** — `‖S_M‖_{cb,2} = ‖M‖_∞` ([`schurMultiplierCbNorm_two`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/SchurMultiplier/CompletelyBounded.html#TauCeti.schurMultiplierCbNorm_two)), which together with `‖S_M‖₂ = ‖M‖_∞` is the roadmap's `schurNorm_two_eq`. The multiplier norm built from amplified symbols is [the completely bounded norm of the map `S_M`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/SchurMultiplier/CompletelyBounded.html#TauCeti.schurMultiplierCbNorm_eq_schattenMapCbNorm).
-- **The bounded extension of a multiplier to `S_p`** — when `‖S_M‖_p < ∞`, `S_M` extends uniquely to a continuous operator on `S_p` [of norm exactly `‖S_M‖_p`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/SchurMultiplier/Extension.html#MeasureTheory.Lp.norm_schurMultiplierExtension), multiplicative in the symbol.
-- **Transposing the symbol preserves the norm** — `‖S_{Mᵗ}‖_p = ‖S_M‖_p` for `1 ≤ p ≤ ∞` ([`schurMultiplierNorm_swapKernel`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/SchurMultiplier/Transpose.html#TauCeti.schurMultiplierNorm_swapKernel)), because `S_M(A)ᵀ = S_{Mᵗ}(Aᵀ)` and the transpose preserves every Schatten gauge.
+- **The Schur multiplier norm on `S₂`.** `S_M` acts on Hilbert–Schmidt operators with norm equal to the essential supremum of its symbol, and `M ↦ S_M` is an injective algebra homomorphism ([`norm_schurMultiplierOperator`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/SchurMultiplier/Basic.html#TauCeti.norm_schurMultiplierOperator)).
+- **Hilbert–Schmidt operators are the `L²`-kernel integral operators.** A bounded operator `L²(ν) → L²(μ)` has a square-integrable kernel exactly when its Schatten `2`-gauge is finite, and the kernel is then unique ([`exists_isKernelOperatorL2_iff`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/Integral/Kernel/HilbertSchmidt.html#TauCeti.exists_isKernelOperatorL2_iff)).
+- **The completely bounded Hilbert–Schmidt endpoint.** `‖S_M‖_{cb,2} = ‖M‖_∞` ([`schurMultiplierCbNorm_two`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/SchurMultiplier/CompletelyBounded.html#TauCeti.schurMultiplierCbNorm_two)). Together with the `S₂` norm above, this is the roadmap's `schurNorm_two_eq`.
+- **The triangular truncation of `2 × 2` matrices has norm `2/√3` on `S_∞`.** This is the roadmap's opening example of a multiplier whose `S_∞` norm exceeds the supremum of its symbol ([`schurMultiplierNorm_top_triangle`](https://taucetiproject.org/docs/TauCeti/Examples/MeasureTheory/Function/Lp/Operator/SchurMultiplier/Finite.html#TauCeti.Examples.FiniteSchurMultiplier.schurMultiplierNorm_top_triangle)). It rests on the identification of `‖S_M‖_p` [with the norm of the Hadamard product](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/SchurMultiplier/Finite.html#TauCeti.schurMultiplierNorm_schurSymbol_le_iff) for the matrix Schatten norms.
+- **Norming the Schatten gauges by finite-rank operators.** For conjugate exponents, `‖X‖_p` is the supremum of `|Tr(XB)|` over finite-rank `B` with `‖B‖_q ≤ 1` ([`schattenGauge_eq_iSup_trace_comp`](https://taucetiproject.org/docs/TauCeti/Analysis/OperatorIdeal/Family/Schatten/Norming.html#ContinuousLinearMap.schattenGauge_eq_iSup_trace_comp)). This is the dual side of [Hölder's inequality for the trace pairing](https://taucetiproject.org/docs/TauCeti/Analysis/OperatorIdeal/Family/Schatten/Norming.html#ContinuousLinearMap.enorm_trace_comp_le_schattenGauge_mul_schattenGauge).
 
 ### Notable definitions and infrastructure
 
-- **The Schatten class with its compact endpoint.** [`SchattenClass`](https://taucetiproject.org/docs/TauCeti/Analysis/OperatorIdeal/Family/Schatten/Scale.html#TauCeti.SchattenClass) carries the extended gauge, so `S_∞` consists of the compact operators. Finite-rank operators are dense in every class, and all the extension arguments rest on that density.
-- **Norms of maps on `S₂`.** [`schattenMapNorm`](https://taucetiproject.org/docs/TauCeti/Analysis/OperatorIdeal/Family/Schatten/MapNorm.html#TauCeti.schattenMapNorm) and [`schattenMapCbNorm`](https://taucetiproject.org/docs/TauCeti/Analysis/OperatorIdeal/Family/Schatten/CompletelyBounded.html#TauCeti.schattenMapCbNorm) give `‖T‖_p` and `‖T‖_{cb,p}` in `[0, ∞]`, with the composition bounds and the bounded extension of §1.4. Multiplier norms are read off from them.
-- **The amplified symbol.** [`amplifySymbol`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/SchurMultiplier/CompletelyBounded.html#TauCeti.amplifySymbol) amplifies over arbitrary s-finite factors, not just `Fin m`. The block change of variables `L²(μ ⊗ count) ≅ L²(μ)^ι` ties it to the amplifications of §1.4.
+- **The Schatten class with its compact endpoint.** [`SchattenClass`](https://taucetiproject.org/docs/TauCeti/Analysis/OperatorIdeal/Family/Schatten/Scale.html#TauCeti.SchattenClass) carries the extended gauge, so `S_∞` consists of the compact operators. Finite-rank operators are dense in every class, which every extension argument uses.
+- **Change of measure and sub-σ-algebras on `L²`.** The [square-root-density isometry](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/RnDerivL2Isometry.html#TauCeti.rnDerivL2Isometry) and the [inclusion of a sub-σ-algebra](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/ConditionalExpectation/Trim/Inclusion.html#MeasureTheory.Lp.trimInclusion) come with kernel formulas for the conjugations they induce. They are what the invariances of §3.7 and the conditional expectations of Layer 5 need.
+- **The Hörmander–Mikhlin–Schur norm.** [`hmsNorm`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/SchurMultiplier/HormanderMikhlin/Basic.html#TauCeti.hmsNorm) has row and column parts, the symmetries of §11.1 and the multi-index comparison. On Toeplitz symbols it is [twice the Mihlin norm](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/Lp/Operator/SchurMultiplier/HormanderMikhlin/Basic.html#TauCeti.hmsNorm_toeplitz).
 
 ### Roadmap coverage
 
 - **Layer 1 is partial.**
-  - §1.1 and §1.4 are done, except for the transpose Check `‖t‖_{cb,∞} = n`.
-  - §1.2 covers only `p = 1` and the operator norm.
+  - §1.1 and §1.2 are done.
+  - §1.4 is done except for the transpose Check `‖t‖_{cb,∞} = n`.
   - Of §1.3 only the compatibility of extensions across exponents is in.
   - §1.5 is untouched.
 - **Layer 2 is partial.**
-  - §2.1, §2.2 and §2.5 are done.
-  - §2.3 has the transpose's algebra, its kernel, and the invariance of approximation numbers, Schatten gauges and compactness. It lacks `Tr(Aᵀ) = Tr(A)` and the matrix case.
-  - §2.4 is untouched.
+  - §2.1, §2.2, §2.4 and §2.5 are done.
+  - In §2.4 the complete-contraction claims follow from the conjugation bounds of §1.4 and are not restated.
+  - §2.3 lacks `Tr(Aᵀ) = Tr(A)` and the identification with `Matrix.transpose`.
 - **Layer 3 is partial.**
-  - §3.1–§3.3 are done.
+  - §3.1–§3.4 are done.
   - §3.5 is done except the Kronecker-product description for finite index sets.
-  - §3.4 has the entrywise action on matrices, but not the Hadamard-norm identification or `2/√3`.
   - Of §3.7 only `‖S_{Mᵗ}‖_p = ‖S_M‖_p` is in.
   - §3.6 and §3.8 are untouched.
-- **Layers 4–11 are untouched.**
+- **Layers 4–10 are untouched.**
+- **Layer 11 is partial.**
+  - §11.1 is done, with its Checks.
+  - The Littlewood–Paley estimates, twisted multipliers, the BMO endpoint and the theorem itself (§11.2–§11.5) are not begun.
 
 ## The frontier
 
-- **Finite index sets (§3.4).** Two things remain: identifying `‖S_M‖_p` with the norm of the Hadamard product on `Matrix ι ι ℂ`, and computing the `2/√3` norm of the `2 × 2` triangular truncation on `S_∞`. These also give the Kronecker form of §3.5.
-- **Finishing transposition (§1.4, §2.3).** `Tr(Aᵀ) = Tr(A)`, the identification with `Matrix.transpose`, and the Check `‖t‖_{cb,∞} = n` on `M_n` remain.
-- **Invariances (§3.7).** Still to come: transpose invariance of the completely bounded norm (via `(Mᵗ)_m = (M_m)ᵗ`), conjugate symbols, measure-preserving isomorphisms, change of measure and restriction. All but the first two wait on §2.4.
-- **Change of measure and sub-σ-algebras (§2.4).** The kernel formulas for `√h`-unitaries, composition unitaries and the compressions `ι`, `P` are not begun. Layer 5 also needs them.
-- **Norming and interpolation (§1.2, §1.3).** Norming by finite-rank operators for `1 < p < ∞` rests on NoncommutativeIntegration's `Lᵖ` duality, and the interpolation estimate also remains. §1.5, §3.6, §3.8 and Layer 4 wait on these.
+- **Invariances (§3.7).** The kernel formulas of §2.4 are now available. They should give invariance under measure-preserving isomorphisms, the change-of-measure comparison and restriction, for both `‖·‖_p` and `‖·‖_{cb,p}`. Conjugate symbols and the transpose invariance of the completely bounded norm also remain.
+- **The pairing formula and lower semicontinuity (§3.8).** Norming is now available at every exponent, and the finite-rank formula of §3.3 is in. With the trace formula of §2.2 they should give the pairing formula and lower semicontinuity.
+- **Finishing transposition and the finite case (§1.4, §2.3, §3.5).** Three things remain: `Tr(Aᵀ) = Tr(A)`, the identification with `Matrix.transpose`, and the Check `‖t‖_{cb,∞} = n` for the Schatten completely bounded norm. The C*-algebraic counterpart, [that the transpose on `M_n(ℂ)` has cb norm `n`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/CompletelyBounded/Basic.html#CStarMatrix.cbNorm_transposeₗ), may help. With §3.4 done, the Kronecker form of the amplified symbol is also within reach.
+- **Interpolation and duality (§1.3, §1.5, Layer 4).** Two pieces remain: the interpolation estimate with the compact endpoint, and the duality `‖T‖_p = ‖T^♯‖_{p'}` of completely bounded maps. Both rest on NoncommutativeIntegration's complex interpolation, and Layer 4 and §3.6 wait on them.
+- **The Hörmander–Mikhlin–Schur theorem (§11.2–§11.5).** The norm is ready. The theorem itself needs trace duality (Layer 4), norm equal to completely bounded norm on atomless spaces (Layer 7) and matrix BMO interpolation (Layer 10), none of which has begun.

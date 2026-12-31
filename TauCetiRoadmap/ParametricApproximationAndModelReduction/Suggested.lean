@@ -542,8 +542,9 @@ theorem charpoly_mul_gramians {A : Matrix (Fin n) (Fin n) ℝ} {B : Matrix (Fin 
       (P * Q).charpoly = ∏ i, (Polynomial.X - Polynomial.C (η i ^ 2)) := by
   sorry
 
-/-- 5.2 Square-root balancing: for positive `η`, `Wᵀ V = I_r`, and the reduced system
-`(Wᵀ A V, Wᵀ B, C V)` is balanced, with both Gramians `S_r = diag(η₀, …, η_(r−1))`. -/
+/-- 5.2 Square-root balancing: for positive `η`, `Wᵀ V = I_r` and
+`S_r = diag(η₀, …, η_(r−1))` solves both Lyapunov equations of `(Wᵀ A V, Wᵀ B, C V)`.
+For a Hurwitz reduced state matrix this common solution equals both infinite-horizon Gramians. -/
 theorem balancedTruncation_spec {A : Matrix (Fin n) (Fin n) ℝ} {B : Matrix (Fin n) (Fin m) ℝ}
     {C : Matrix (Fin q) (Fin n) ℝ} {P Q U L Z Y : Matrix (Fin n) (Fin n) ℝ} {η : Fin n → ℝ}
     (hP : A * P + P * Aᵀ + B * Bᵀ = 0) (hQ : Aᵀ * Q + Q * A + Cᵀ * C = 0)

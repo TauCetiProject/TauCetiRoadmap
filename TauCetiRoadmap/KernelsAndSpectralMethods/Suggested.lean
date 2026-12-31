@@ -5,12 +5,12 @@ public import TauCeti.Analysis.PositiveDefinite.Kernel.MeanEmbedding
 public import TauCeti.Analysis.Bochner.BochnerTheorem
 public import TauCeti.Analysis.Bochner.Gaussian.Basic
 public import TauCeti.Analysis.InnerProductSpace.KyFan
-public import TauCeti.Analysis.InnerProductSpace.CourantFischer
+public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Procrustes
 public import TauCeti.Analysis.Matrix.HoffmanWielandt
 public import TauCeti.Analysis.Normed.Module.CoveringNumber
 public import TauCeti.Probability.McDiarmid.Basic
-public import TauCeti.Probability.Moments.Covariance
+public import TauCeti.Probability.Moments.Covariance.Basic
 public import TauCeti.Probability.Process.EmpiricalMeasure
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.KantorovichRubinstein
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.BoundedLipschitz

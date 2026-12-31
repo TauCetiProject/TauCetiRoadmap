@@ -236,7 +236,7 @@ completions and their Berkovich spectra. The general facts are the suppliers': t
 (AdicSpacesPartII §§R0.5 and R0.23), pushouts and spectra (TropicalAndBerkovichArithmetic §§0.1,
 0.7, 0.8, 0.12–0.16, 0.25 and 0.33), completed algebraic closures
 (PadicDifferentialEquationsAndRigidCohomology §RD.0.33) and idempotents of tensor products over a
-field (SchemeAndStackFoundations §0.32). This layer states the three consequences the later layers
+field (SchemeAndStackFoundations §0.36). This layer states the three consequences the later layers
 use.
 
 ### 2.1 Points of the spectrum in algebraically closed fields
@@ -293,7 +293,7 @@ the least number of pure tensors with sum `z` (OAI26lib, NA/Tensor/Idempotent.le
 exists_separable_decomposition).
 
 This is the form, in characteristic `p` and with shortest decompositions, of
-SchemeAndStackFoundations §0.32(b): there every idempotent lies in `S_s ⊗_K T`, `S_s`
+SchemeAndStackFoundations §0.36(b): there every idempotent lies in `S_s ⊗_K T`, `S_s`
 being the subalgebra of elements of `S` separable over `K`, in every characteristic.
 
 Route: by that section `z ∈ S_s ⊗_K T`. The slices `(id ⊗ λ)(z)`, `λ` a linear form on `T`, span a
@@ -303,7 +303,7 @@ with `r` terms, which is shortest. OAI26lib routes the same statement through Fr
 stay in the finite-dimensional span of the left factors, and for large `m`, `x^(p^m)` lies in the
 span of the later powers, a root of a separable polynomial `X − h` with `h′ = 0`.
 
-*Needs:* SchemeAndStackFoundations §0.32; Mathlib `TensorProduct`,
+*Needs:* SchemeAndStackFoundations §0.36; Mathlib `TensorProduct`,
 `IsIdempotentElem`, `IsSeparable`.
 
 **Checks.**
@@ -315,7 +315,7 @@ span of the later powers, a root of a separable polynomial `X − h` with `h′ 
 - *Inseparable factors carry none.* For `K = 𝔽_p(t)` and `S = T = K(t^(1/p))`,
   `S ⊗_K T ≅ S[X]/((X − t^(1/p))^p)` is local, with idempotents `0` and `1 = 1 ⊗ 1`.
 
-*Status:* T1, given SchemeAndStackFoundations §0.32; the route of
+*Status:* T1, given SchemeAndStackFoundations §0.36; the route of
 OAI26lib T2.
 
 ### 2.3 Completion creates no idempotents
@@ -368,7 +368,7 @@ kernel `pℤ`.
 
 2.1 uses TropicalAndBerkovichArithmetic §§0.1 and 0.12–0.15,
 PadicDifferentialEquationsAndRigidCohomology §RD.0.33 and Mathlib's spectral norm. 2.2 uses
-SchemeAndStackFoundations §0.32. 2.3 uses AdicSpacesPartII §§R0.5 and R0.23,
+SchemeAndStackFoundations §0.36. 2.3 uses AdicSpacesPartII §§R0.5 and R0.23,
 PadicFunctionalAnalysis §§2.2 and 2.4 and Tau Ceti's `t`-orthogonal bases of spaces of countable
 type over every complete normed field.
 
@@ -1848,7 +1848,7 @@ It leaves to named owners:
   TropicalAndBerkovichArithmetic §0.33. *Completed algebraic closures* are
   PadicDifferentialEquationsAndRigidCohomology §RD.0.33.
 - *Idempotents of tensor products over a field and geometric connectedness* are
-  SchemeAndStackFoundations §0.32; GroupSchemesOverABase §4.7 (the largest étale subalgebra and
+  SchemeAndStackFoundations §0.36; GroupSchemesOverABase §4.7 (the largest étale subalgebra and
   `π₀` for schemes of finite type) and Tau Ceti's
   `IsIdempotentElem.exists_isIdempotentElem_eq_tmul_one` (over an algebraically closed field) are
   its special cases.
@@ -1943,7 +1943,7 @@ It leaves to named owners:
 - `IsIdempotentElem.exists_isIdempotentElem_eq_tmul_one` (over an algebraically closed field, the
   idempotents of `B ⊗ A` with `Spec A` connected are the `c ⊗ 1`), in
   `TauCeti/RingTheory/Idempotents/Connected/ScalarExtension.lean`, the comparison for
-  SchemeAndStackFoundations §0.32.
+  SchemeAndStackFoundations §0.36.
 
 ### From TauCetiRoadmap.ResolutionInPositiveCharacteristicPartIV
 
@@ -2005,7 +2005,7 @@ It leaves to named owners:
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
-- §0.32, *idempotents of tensor products over a field and geometric connectedness*: for a field
+- §0.36, *idempotents of tensor products over a field and geometric connectedness*: for a field
   `K` and commutative `K`-algebras `S`, `T`, (a) the elements of `S` separable over `K` form a
   subalgebra `S_s`; (b) every idempotent of `S ⊗_K T` lies in `S_s ⊗_K T`; (c) if `S ≠ 0` and
   `S_s = K`, the idempotents of `S ⊗_K T` are the `1 ⊗ t` and `Spec S → Spec K` is geometrically
@@ -2094,4 +2094,4 @@ It leaves to named owners:
   of frames of bounded series.
 - [Stacks] The Stacks Project Authors, *The Stacks Project*, chapter Commutative Algebra, Section
   10.48 (tag 05DV), Definition 10.48.3 and Lemmas 10.48.2 (tag 037S) and 10.48.6 (tag 037W), cited
-  for SchemeAndStackFoundations §0.32, on which 2.2 rests.
+  for SchemeAndStackFoundations §0.36, on which 2.2 rests.

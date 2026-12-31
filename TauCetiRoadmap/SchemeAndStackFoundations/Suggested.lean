@@ -537,7 +537,7 @@ theorem universalHomeomorphismEtaleEquivalence_baseChange {X Y Y' : Scheme.{u}}
         (e.hom.app V).left ≫ pullback.snd (pullback.snd V.hom g) (pullback.snd f g) =
           pullback.snd (pullback.snd V.hom f) (pullback.fst f g) := by sorry
 
-/-! ### §0.32 Idempotents of tensor products over a field and geometric connectedness -/
+/-! ### §0.36 Idempotents of tensor products over a field and geometric connectedness -/
 
 /-- The elements of a commutative algebra over a field whose minimal polynomials are
 separable form a subalgebra, without a reducedness or finite-type hypothesis. -/

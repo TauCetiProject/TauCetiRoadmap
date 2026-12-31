@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "DenseEigenvalueAlgorithms"
+kind = "editorial"
+fp_rule = 1
+sections = 27
+digest = "6bb994f34b5f5d0767f6cdf6a8e3a69498e4a5bba74a145bb3867c15ed1fd76a"
+note = "Name the declarations of the pinned Tau Ceti that prove 2.1 and 2.3. The statements are unchanged."

@@ -474,7 +474,10 @@ at the ends, whose absorption time has mean at most `n²/4`. (LPW, Section 5.3.2
 - `n = 6`, `p = 1/2`: the largest value of `4 t d(t)` over `t` is `27/8 ≤ 36`, and
   `t_mix(1/4) = 4`.
 - `n = 2`: `x + 1 = x − 1`, the walk moves with probability `1/2`, and `d(t) = 0` for `t ≥ 1`.
-- `p = 1`: the walk is not reversible and the bound holds unchanged.
+- At `p = 1` and `n ≥ 3`, `P(x, x + 1) = 1/2` and `P(x + 1, x) = 0`, so detailed balance
+  with the uniform law fails. The bound still holds. At `n = 2`, both directions coincide and
+  all four transition probabilities are `1/2`, giving detailed-balance products `1/4`.
+  At `n = 1`, the sole transition is `P(0, 0) = 1`, so the chain is reversible.
 
 *Needs:* 4.1; Mathlib `bernoulliMeasure`, `Measure.uniformOfFinset`, `Kernel.ofFunOfCountable`.
 
@@ -785,7 +788,7 @@ Monte Carlo.
   distance, exponent at least `1`, a finite middle measure and a standard Borel space)
   (`TauCeti/MeasureTheory/OptimalTransport/Wasserstein/Basic.lean`).
 - `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`, the Courant–Fischer formula
-  (`TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`).
+  (`TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`).
 
 ### From TauCetiRoadmap.MarkovChainsAndRenewal
 

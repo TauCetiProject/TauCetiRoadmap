@@ -178,7 +178,8 @@ class CheckSectionsTest(unittest.TestCase):
         code, output = run("--all", "--layer-limit", "400")
         self.assertEqual(code, 1, output)
         for kind in cs.KINDS:
-            self.assertIn(f"\n{kind}: ", "\n" + output)
+            if kind != "PENDING":
+                self.assertIn(f"\n{kind}: ", "\n" + output)
         self.assertEqual(run("--roadmap", "Omega")[0], 2)
         self.assertEqual(run()[0], 2)
         self.assertEqual(run("--base", "HEAD", "--all")[0], 2)
@@ -738,6 +739,86 @@ Kato §1.4 and the bound, 1.3.
             (5, "Alpha §2.3", "section line 5"), (5, "Alpha §2.1", "section line 5"),
         ])
 
+
+    def side(self, root: pathlib.Path, env: dict, branch: str, active: dict[str, str]) -> str:
+        """A commit on `branch`, off HEAD, that writes the READMEs `active`, as the head of a supplier's pull
+        request; the work tree and the index are left alone. Its id."""
+        env = dict(env, GIT_INDEX_FILE=str(self.base / f"{branch}.index"), GIT_AUTHOR_NAME="t", GIT_COMMITTER_NAME="t",
+                   GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_EMAIL="t@example.invalid")
+
+        def git(*args, data=None):
+            return subprocess.run(["git", "-C", str(root), *args], check=True, env=env, capture_output=True,
+                                  input=data, text=True).stdout.strip()
+        git("read-tree", "HEAD")
+        for rel, text in active.items():
+            blob = git("hash-object", "-w", "--stdin", data=text)
+            git("update-index", "--add", "--cacheinfo", f"100644,{blob},TauCetiRoadmap/{rel}/README.md")
+        sha = git("commit-tree", git("write-tree"), "-p", "HEAD", "-m", branch)
+        git("update-ref", f"refs/heads/{branch}", sha)
+        return sha
+
+    def test_pending(self) -> None:
+        # Delta cites NewSupply, a roadmap that only an open pull request adds: with its head as --pending, the citation
+        # is PENDING, not an error; without, the output is as it was
+        supp = "# Roadmap: supp\n\n### 1.1 Supplied\n\n*Needs:* none.\n"
+        delta = "# Roadmap: delta\n\n### 1.1 Uses supp\n\n*Needs:* Beta §1.1; NewSupply §1.1.\n"
+        root = self.tree("pending", {"Beta": BETA})
+        run, env = self.command(root)
+        self.commit(root, env)
+        sha = self.side(root, env, "supplier", {"NewSupply": supp})
+        self.assertFalse((root / "TauCetiRoadmap" / "NewSupply").exists())
+        self.write(root, "Delta", delta)
+        unresolved = "UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: NewSupply §1.1: no roadmap has that name\n"
+        code, output = run("--roadmap", "Delta")
+        self.assertEqual((code, output[:output.rindex(" (")]), (1, unresolved + "check_sections: TauCetiRoadmap/Delta: "
+                         "0 CYCLE, 1 UNRESOLVED, 0 HELD, 0 NO-NEEDS, 0 UNSECTIONED, 0 SLUG; 1 error."))
+        pending = f"PENDING: TauCetiRoadmap/Delta/README.md:5: NewSupply §1.1: resolves to NewSupply.1.1 in NewSupply at {sha[:12]}\n"
+        for args in (("--roadmap", "Delta"), ("--all",), ("--roadmap", "Delta", "--strict")):
+            code, output = run(*args, "--pending", sha)
+            self.assertEqual(code, 0, (args, output))
+            self.assertIn(pending, output)
+            self.assertIn("0 CYCLE, 0 UNRESOLVED, 1 PENDING, 0 HELD", output)
+        # a new README: PENDING is not an error there either, nor with --strict
+        code, output = run("--base", "HEAD", "--pending", "supplier")
+        self.assertEqual((code, output.splitlines()), (0, [pending.rstrip(), "check_sections: new against HEAD in 1 "
+                         "changed README: 0 CYCLE, 0 UNRESOLVED, 1 PENDING, 0 HELD, 0 NO-NEEDS, 0 UNSECTIONED, 0 SLUG; "
+                         "0 errors."]), output)
+        self.assertEqual(run("--base", "HEAD", "--strict", "--pending", sha)[0], 0)
+        self.assertEqual(run("--base", "HEAD")[0], 1)
+        # a changed README
+        self.commit(root, env)
+        self.write(root, "Delta", delta + "\nMore text.\n")
+        self.assertEqual(run("--base", "HEAD", "--pending", sha)[0], 0)
+        self.assertEqual(run("--pending", "no-such-commit", "--roadmap", "Delta")[0], 2)
+        # a cycle that only the supplier closes is an error, through the supplier
+        cyclic = self.side(root, env, "cyclic", {"NewSupply": supp.replace("*Needs:* none.", "*Needs:* Delta §1.1.")})
+        code, output = run("--roadmap", "Delta", "--pending", cyclic)
+        self.assertEqual(code, 1, output)
+        self.assertIn("CYCLE: Delta.1.1 -> NewSupply.1.1 -> Delta.1.1 (TauCetiRoadmap/Delta/README.md:5; "
+                      f"TauCetiRoadmap/NewSupply/README.md:5) (through pending NewSupply at {cyclic[:12]})\n", output)
+        self.assertIn("1 CYCLE, 0 UNRESOLVED, 1 PENDING", output)
+        self.assertEqual(run("--base", "HEAD", "--pending", cyclic)[0], 1)
+        # two heads that add NewSupply differently: neither is read
+        code, output = run("--roadmap", "Delta", "--pending", sha, "--pending", cyclic)
+        self.assertEqual(code, 1, output)
+        self.assertIn(unresolved, output)
+        self.assertIn("add NewSupply differently", output)
+        self.assertEqual(run("--roadmap", "Delta", "--pending", sha, "--pending", sha)[0], 0)
+
+    def test_pending_not_resolved(self) -> None:
+        # the supplier's README lacks the unit cited: still unresolved, though the reference may be read otherwise
+        # once a roadmap of that name exists; a supplier that only revises a roadmap the checkout has is not read
+        supp = "# Roadmap: supp\n\n### 1.1 Supplied\n\n*Needs:* none.\n"
+        delta = "# Roadmap: delta\n\n### 1.1 Uses supp\n\n*Needs:* NewSupply §1.2; Beta §2.1.\n"
+        root = self.tree("pending-not", {"Beta": BETA, "Delta": delta})
+        run, env = self.command(root)
+        self.commit(root, env)
+        sha = self.side(root, env, "supplier", {"NewSupply": supp, "Beta": BETA + "\n### 2.1 Revised\n\n*Needs:* none.\n"})
+        code, output = run("--roadmap", "Delta", "--pending", sha)
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: NewSupply §1.2: ", output)
+        self.assertIn("UNRESOLVED: TauCetiRoadmap/Delta/README.md:5: Beta §2.1: ", output)
+        self.assertIn("0 CYCLE, 2 UNRESOLVED, 0 PENDING", output)
 
 if __name__ == "__main__":
     unittest.main()

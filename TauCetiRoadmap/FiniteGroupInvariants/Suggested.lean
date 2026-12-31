@@ -672,8 +672,12 @@ def IsConjSubgroup {Γ : Type*} [Group Γ] (H K : Subgroup Γ) : Prop :=
 def FiniteSubgroupClasses (Γ : Type) [Group Γ] : Type :=
   Quotient (⟨fun H K : {H : Subgroup Γ // Finite H} => IsConjSubgroup H.1 K.1,
     ⟨fun H => ⟨1, by ext; simp⟩,
-      fun ⟨g, h⟩ => ⟨g⁻¹, by rw [← h, Subgroup.map_map]; ext; simp [mul_assoc]⟩,
-      fun ⟨g, h⟩ ⟨g', h'⟩ => ⟨g' * g, by rw [← h', ← h, Subgroup.map_map]; ext; simp [mul_assoc]⟩⟩⟩ :
+      by
+        rintro _ _ ⟨g, h⟩
+        exact ⟨g⁻¹, by rw [← h, Subgroup.map_map]; ext; simp [mul_assoc]⟩,
+      by
+        rintro _ _ _ ⟨g, h⟩ ⟨g', h'⟩
+        exact ⟨g' * g, by rw [← h', ← h, Subgroup.map_map]; ext; simp [mul_assoc]⟩⟩⟩ :
     Setoid _)
 
 /-- The `ℤ`-classes in dimension `n` (arithmetic crystal classes) (README 10.3). -/

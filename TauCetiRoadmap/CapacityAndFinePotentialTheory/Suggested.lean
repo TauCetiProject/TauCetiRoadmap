@@ -4,7 +4,7 @@ public import Mathlib
 public import TauCeti.Analysis.PDE.Ellipticity.Basic
 public import TauCeti.Analysis.PDE.FundamentalSolution.Euclidean.Basic
 public import TauCeti.Analysis.PDE.GreenFunction.Ball
-public import TauCeti.Analysis.PDE.GreenFunction.HalfSpace
+public import TauCeti.Analysis.PDE.GreenFunction.HalfSpace.Basic
 public import TauCeti.Analysis.PDE.Perron.Barrier
 public import TauCeti.Analysis.PDE.Perron.Basic
 public import TauCeti.Analysis.Sobolev.W1p.Extension

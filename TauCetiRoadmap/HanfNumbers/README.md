@@ -1151,9 +1151,12 @@ The following belong to separate roadmaps.
 - **[CountableStructureSpaces](../CountableStructureSpaces/README.md), [BorelEquivalenceRelations](../BorelEquivalenceRelations/README.md) and [CountableModelCounting](../CountableModelCounting/README.md)**: spaces of
   countable structures, López–Escobar, Borel equivalence relations, and counting countable models,
   including Morley's counting theorem and Vaught's conjecture.
-- The general Glimm–Effros dichotomy of Harrington, Kechris and Louveau and Gandy–Harrington
-  effective topology; the coanalytic form of Silver's theorem and Burgess's dichotomy for analytic
-  equivalence relations: a separate roadmap.
+- **[GlimmEffros](../GlimmEffros/README.md)**: the general Glimm–Effros dichotomy of Harrington,
+  Kechris and Louveau.
+- **[HigherRecursionTheory](../HigherRecursionTheory/README.md)** §§8.1–8.4: the Gandy–Harrington
+  effective topology and the coanalytic form of Silver's theorem.
+- **[InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md)** §1.5: Burgess's
+  dichotomy for analytic equivalence relations.
 - Admissible sets, Barwise compactness and Nadel's bound; Scott processes; Lκλ for `κ > ω₁` beyond
   what L∞ω gives; many-sorted logic; effective and computable Scott analysis.
 - Transfer of Karp theory, back-and-forth analysis and Scott ranks across the graph translation of

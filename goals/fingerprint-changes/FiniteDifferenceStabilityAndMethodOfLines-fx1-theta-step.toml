@@ -1,0 +1,7 @@
+[[section]]
+key = "FiniteDifferenceStabilityAndMethodOfLines.5.3"
+from_fp = "7d344b1f0350"
+to_fp = "1a1f08bb5bf3"
+fp_rule = 1
+kind = "strengthened"
+note = "Require the correctly evaluated finite-grid power norms and specify the positive powers used in the check."

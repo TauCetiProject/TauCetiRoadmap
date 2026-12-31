@@ -2574,7 +2574,8 @@ Hamiltonian Monte Carlo, the zig-zag process, the bouncy particle sampler) would
 roadmap, downstream of Layers 9, 11 and 12, which prove convergence in total variation and in
 Wasserstein distance only: hypocoercivity in `L²`, convergence in relative entropy under Poincaré
 and logarithmic Sobolev inequalities and its obstructions, and the splitting schemes that
-discretize these processes, with their bias.
+discretize these processes, with their bias. KineticHypocoercivity treats the first of these,
+hypocoercivity in `L²`, for an abstract kinetic semigroup and the Langevin dynamics, not for PDMPs.
 
 Contributors should not work on these from this roadmap.
 
@@ -2596,7 +2597,7 @@ present at the pin `9a422c5`.
 
 ### From Tau Ceti
 
-At the pin `f98bd9c`: `TauCeti.Semigroups.StronglyContinuousSemigroup`, `ContractionSemigroup`,
+At the pin `9843f4f`: `TauCeti.Semigroups.StronglyContinuousSemigroup`, `ContractionSemigroup`,
 `StronglyContinuousSemigroup.generator` (`TauCeti/Analysis/Semigroups/Generator/Basic.lean`),
 `IsDissipative`, `IsMDissipative` (`Dissipative/Basic.lean`), `hilleYosida_generation_iff`
 (`Generation/HilleYosida/Generation.lean`), `exists_contractionSemigroup_generator_eq_iff`
