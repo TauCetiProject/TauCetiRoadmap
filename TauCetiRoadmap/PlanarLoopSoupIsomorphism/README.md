@@ -453,16 +453,19 @@ construct its square by §3.2 and prove the full coordinate identity
 (`leJan_disk_all`). Project it onto every finite family of tests
 (`leJan_disk`). The two real kernels in §1.2 agree on the entire disk
 product, including the diagonal where both are zero. Use this identity
-inside the area integrals. The coordinate process
-of §3.1 realizes this covariance. Thus the usual zero-boundary planar
-Gaussian free field with unit logarithmic covariance on smooth compactly
-supported tests is covered after the mean-square extension of §3.1.
-Prove the required density on the disk (`smoothTests`, `smooth_dense`)
-by first restricting to smaller closed disks, approximating the zero extensions in $L^2$ by smooth
-compactly supported functions and multiplying by a smooth cutoff equal
-to one on the smaller disk and supported inside the unit disk.
+inside the area integrals. The coordinate process of §3.1 realizes this
+covariance.
 
-*Needs:* §§1.2, 3.1–3.2, 4.1. Mathlib smooth approximation and smooth cutoffs.
+For the zero-boundary Gaussian free field with unit logarithmic
+singularity, start with smooth real tests compactly supported in the
+disk (`smoothTests`). Tau Ceti's `TestFunction.exists_seq_tendsto_eLpNorm_sub`
+gives the density in $L^2(\mathbb D)$ required by §3.1. The approximants
+are continuous with compact support, hence bounded and Borel as required
+by `Test`. Use `testField_extend_of_dense` to extend the field in mean
+square to all bounded Borel tests on the original probability space,
+then form its square by §3.2.
+
+*Needs:* §§1.2, 3.1–3.2, 4.1. Tau Ceti density of test functions in $L^2$ on open sets.
 
 **Check.** On the soup side the covariance is $B_{\mathbb D}(G^2;f,g)/(2\pi^2)$.
 On the field side the multiplier is $2/(2\pi)^2$. Replacing $1/(2\pi)$
@@ -486,7 +489,7 @@ decomposition and circle averages belong to
 [PlanarGaussianFreeField](../PlanarGaussianFreeField/README.md).
 On the disk, its `green_disk` (§1.2) agrees with `diskGreen` off
 the diagonal. Its `test_cov` (§2.1) therefore gives exactly the
-smooth-test covariance used in §4.2 here. This comparison is optional.
+smooth-test covariance used in §4.2 here.
 The construction of `IsTestField` in §3.1 applies on arbitrary
 bounded open sets without a distribution-valued realization.
 The isonormal powers in WienerChaosAndMalliavinCalculus §1.2 concern one
@@ -534,6 +537,11 @@ we only use the bounded finite-window case described in its §1.5.
   on proper simply connected open sets. Use `TauCeti.planarGreenKernel_comm`,
   `TauCeti.planarGreenKernel_def` and `TauCeti.planarNewtonianKernel_def`
   for the factor $2\pi$ in the unit disk.
+- For §4.2 use [`TestFunction.exists_seq_tendsto_eLpNorm_sub`](https://github.com/TauCetiProject/TauCeti/blob/cfcbe3fbcc2f79cbc65825f61a23f7f969c61212/TauCeti/Analysis/Distribution/TestFunction/Lp.lean#L503)
+  with ambient Lebesgue area on $\mathbb C$, open set $\mathbb D$, real
+  values, $p=2$ and smoothness order `⊤`. The norm uses area restricted
+  to the disk. Taking a term with error below each positive tolerance
+  gives `DenseTests` for `smoothTests`.
 - The concrete Poisson API under `TauCeti.Probability.IsPoissonRandomMeasure`
   includes `isProbabilityMeasure`, `ae_lintegral_eq_top` for divergence,
   `ae_integrable`, `integrable_integral`, `integral_integral`,
@@ -555,23 +563,30 @@ we only use the bounded finite-window case described in its §1.5.
 Use `Measure.pi`, Tonelli, Fubini, dominated convergence, finite
 permutations, `MemLp`, `eLpNorm` and completeness of `Lp`. Use the
 density of continuous compactly supported functions for finite Radon
-measures, uniform smooth approximation on the plane with compact support,
-and smooth bump functions. Use `IsGaussianProcess`, `covariance`,
+measures in §3.2. Use `IsGaussianProcess`, `covariance`,
 `Matrix.PosSemidef`, matrix square roots, orthogonal diagonalization,
 `integrableExpSet`, `cgf` and `Measure.ext_of_charFun`.
 
 ## References
 
 - **LJ.** Yves Le Jan, [*Markov loops and renormalization*, arXiv:0802.2478v3](https://arxiv.org/pdf/0802.2478v3#page=38),
-  pp. 37–39, Theorem 26 and Corollary 27. The source uses a regularized
+  §9, pp. 36–39, Theorem 26 and Corollary 27. The source uses a regularized
   determinant for the compensated transform and a sum of independent
   Gaussian squares at half-integer intensities. Here the comparison
   uses power series, one field, and arbitrary shrinking cell partitions.
+  For the Wick square, the two Gaussian pairings in §3.2 give the
+  covariance kernel $2K^2$ for a field with kernel $K$, correcting
+  the exponent and factor on p. 36. Two corrections apply just before
+  Theorem 26 (p. 38). The variance includes the intensity factor
+  $\theta$ (§2.1). For nonnegative $f$ the log Laplace transform uses
+  $+\theta\int(e^{-A_f}+A_f-1)\,d\Lambda_D$, with the sign in §2.2.
 - **ALS.** Juhan Aru, Titus Lupu and Avelio Sepúlveda,
   [*The first passage sets of the 2D Gaussian free field: convergence and isomorphisms*, arXiv:1805.09204v1](https://arxiv.org/pdf/1805.09204v1#page=15),
   pp. 12–15, especially Proposition 3.7. Their planar clock uses generator
   $\Delta$ and their Gaussian covariance matches its occupation kernel.
-  In our clock times double. With covariance $q_D$ the coefficient of
+  By the generator in §3.4 (p. 12), duration $t$ there corresponds to
+  $2t$ for our generator $\Delta/2$, correcting the time change in
+  footnote 2 on p. 13. With covariance $q_D$ the coefficient of
   the Wick square is $1/2$. Rescaling the field by $\sqrt\pi$ gives §4.2.
 - For comparison, the Lean development of Le Jan's *Loop clusters on
   complete graphs* uses a Green matrix on a finite state space

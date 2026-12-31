@@ -2,9 +2,10 @@ module
 
 public import Mathlib
 public import TauCeti.Analysis.PDE.GreenFunction.Planar
-public import TauCetiRoadmap.PlanarBrownianLoopSoup.Suggested
-public import TauCeti.Probability.RandomField.GaussianField.Basic
 public import TauCeti.Probability.Moments.Determinacy
+public import TauCeti.Probability.PointProcess.Poisson.Basic
+public import TauCeti.Probability.RandomField.GaussianField.Basic
+public import TauCetiRoadmap.PlanarBrownianLoopSoup.Suggested
 
 /-!
 # Centered loop occupation and Le Jan's isomorphism
@@ -12,9 +13,14 @@ public import TauCeti.Probability.Moments.Determinacy
 **This file is not the roadmap.** The README is the definitive specification.
 The signatures illustrate the targets, including the two constructions in mean square,
 the joint law `leJan` and its unit-disk form `leJan_disk`. Theorems with `sorry` are proof
-obligations. The import of PlanarBrownianLoopSoup keeps the very same loop carrier,
-occupation clock, measures and normalization throughout. Only its definitions are used
-in the statements. The short proof of `one_test` checks how the proposed
+obligations.
+
+The pinned Poisson API takes a measurable space as an argument. For `occupation_exists`,
+`leJan` and the disk laws this is the oriented `Loop` space of PlanarBrownianLoopSoup.
+The pin lacks this carrier. We import that prototype for its definitions alone, so the
+occupation clock, arc kernel `Q` and soup intensity use the supplier's spaces throughout.
+
+The short proof of `one_test` checks how the proposed
 expansions combine with the moment determinacy theorem. The disk reductions
 use the general joint-law target and the two proposed kernel evaluations.
 -/
@@ -360,13 +366,9 @@ theorem leJan (hD : IsOpen D) (hb : Bornology.IsBounded D)
     P.map (fun ω f => X f ω) = P'.map (fun ω f => W f ω / (2 * Real.pi)) := by
   sorry
 
-/-- §4.2. Smooth compactly supported tests in a given open set. -/
+/-- §4.2. The smooth tests used as the initial index set in `testField_extend_of_dense`. -/
 def smoothTests (D : Set ℂ) : Set Test :=
   {f | (∀ n : ℕ, ContDiff ℝ n f.val) ∧ HasCompactSupport f.val ∧ tsupport f.val ⊆ D}
-
-/-- §4.2. The smooth tests of a distribution suffice to start the extension. -/
-theorem smooth_dense : DenseTests (Metric.ball 0 1) (smoothTests (Metric.ball 0 1)) := by
-  sorry
 
 /-- §4.2. The full coordinate law in the disk normalization. -/
 theorem leJan_disk_all [IsProbabilityMeasure P']
