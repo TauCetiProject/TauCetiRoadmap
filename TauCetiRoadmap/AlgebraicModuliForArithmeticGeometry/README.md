@@ -47,7 +47,7 @@ ModularCurvesPartII uses rigidification, finite correspondences and normalizatio
 Deligne–Mumford stacks. AbelianSchemesAndArithmeticModuli uses the Picard sheaves, framed
 deformations and rigid level structures.
 
-The nine layers follow the order of construction. Layer 1 builds projective bundles, Grassmannians
+The nine layers follow the order of construction. Layer 1 develops projective bundle comparisons, Grassmannians
 and flag bundles, with Hilbert polynomials and Castelnuovo–Mumford regularity. Layer 2 constructs
 Hom, Isom and automorphism schemes and proves coherent dévissage on Noetherian schemes. Layer 3
 treats descent and Weil restriction. Layer 4 develops gerbes and proves that every injective map of
@@ -122,7 +122,7 @@ history; local-isomorphism comparisons omit precisely the steps with empty centr
 
 ### 1.1 Projective quotients and all integer twists
 
-Define `ProjectiveBundles.projectiveBundle`. For a quasi-coherent module E on S, form `P_S(E)=Proj_S Sym(E)`, using the quotient convention: a T-point over S is an invertible quotient `f*E→L`, modulo isomorphism of its line target. The tautological quotient `π*E→O(1)` is surjective and commutes with arbitrary base change. For E finite type the projection is projective locally on S, and for E finitely presented it is finitely presented. Construct it as SchemeAndStackFoundations §0.3's `relativeProj` of the symmetric algebra `Sym E`, a graded quasi-coherent algebra generated in degree one (AlgebraicVectorBundles L0C). When `Sym E` is finitely generated this is StableReduction Layer 2's relative Proj, by §0.3's `relativeProj_eq_stableReduction`; for finite locally free `E` it is SchemeAndStackFoundations §5.4's `projectiveBundle` of `E^∨`, by `projectiveBundle_dual_convention`.
+For a quasi-coherent module E on S, use Tau Ceti's `TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle` for `P_S(E)=Proj_S Sym(E)`, using the quotient convention: a T-point over S is an invertible quotient `f*E→L`, modulo isomorphism of its line target. Tau Ceti also supplies `projectiveBundle.projection`, `projectiveBundle.twistingSheaf`, `projectiveBundle.universalQuotient` and `projectiveBundle.epi_universalQuotient`. The tautological quotient `π*E→O(1)` is surjective and commutes with arbitrary base change. For E finite type the projection is projective locally on S, and for E finitely presented it is finitely presented. The supplied carrier is the `relativeProj` of the symmetric algebra `Sym E`, a graded quasi-coherent algebra generated in degree one (AlgebraicVectorBundles L0C). When `Sym E` is finitely generated this is StableReduction Layer 2's relative Proj, by §0.3's `relativeProj_eq_stableReduction`; for finite locally free `E` it is SchemeAndStackFoundations §5.4's `projectiveBundle` of `E^∨`, by `projectiveBundle_dual_convention`.
 
 Here S arbitrary; E quasi-coherent. Projectivity and finite presentation have the finiteness hypotheses in the statement.
 
@@ -138,6 +138,17 @@ The API provides:
 - Construct the classifying map of an invertible quotient of `f*E`.
 - The classifying map composed with the projection is f.
 - The universal quotient is an epimorphism of module sheaves.
+
+*In Tau Ceti:* besides the declarations above, in the namespace
+`TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle`: base change `pullbackHom`,
+`isPullback` and `pullbackHom_pullback_universalQuotient`; the classifying map of an invertible
+quotient `classifyingMap`, with `classifyingMap_projection` and, for sections,
+`pullback_universalQuotient_sectionOfQuotient`; the rank-one comparison `rankOne` and
+`isIso_universalQuotient_of_isInvertible`; and for the projection `isSeparated_projection`,
+`isProper_projection` (E finite type) and `locallyOfFinitePresentation_projection` (E finitely
+presented). For E of finite type the projection is projective over S, by the instance for
+`projection` of `TauCeti.AlgebraicGeometry.IsProjective`. The uniqueness of the classifying map is
+not there.
 
 *Needs:* SchemeAndStackFoundations §0.3, StableReduction Layer 2, AlgebraicVectorBundles L0C, Mathlib `SymmetricAlgebra`, Mathlib `AlgebraicGeometry.Scheme.Modules`, Mathlib `AlgebraicGeometry.Scheme.Modules.pullback`, Mathlib `AlgebraicGeometry.Scheme.Modules.pullbackComp`, Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`, SchemeAndStackFoundations §5.4.
 
@@ -160,6 +171,14 @@ The API provides:
 - `O(0)≅O`.
 - `O(a)⊗O(b)≅O(a+b)`, with unit and associativity coherence.
 - Every projective-bundle base-change isomorphism carries `O(m)` to `O(m)`.
+
+*In Tau Ceti:* in the same namespace, the invertible sheaves `twistingSheaf`, the comparisons
+`unitIsoTwistingSheafZero`, `twistingSheafTensorProductIso` and `pullbackHomTwistingSheafIso`, and
+`lineBundleClass_twistingSheaf_eq_zpow`. On sections, `twistingSheafTensorProductIso_hom_tmul` says
+that the tensor comparison is multiplication, and in `CategoryTheory.CommMon` the laws
+`relativeProjTwistingSheafMul_assoc`, `relativeProjTwistingSheafMul_comm` and
+`relativeProjTwistingSheafMul_relativeProjUnitIsoTwistingSheafZero_hom_app` give associativity,
+commutativity and the unit. The coherence diagrams for the isomorphisms are not there.
 
 *Needs:* `ProjectiveBundles.projectiveBundle`, StableReduction Layer 2, Tau Ceti `TauCeti.AlgebraicGeometry.InvertibleSheaf`, Tau Ceti `AlgebraicGeometry.Scheme.Modules.instMonoidalCategory`, Mathlib `AlgebraicGeometry.Scheme.Modules.pullback`.
 
@@ -185,9 +204,14 @@ For the proof, both constructions represent invertible quotients of `f*E`, modul
 The intended carrier `ProjectiveBundles.LineQuotient f E` records an invertible module `line` on
 `T`, a morphism `quotient : f^*E → line` and the proof `surjective` that it is an epimorphism. It retains
 the quotient map, not only the isomorphism class of the line, and is the data of a `T`-point of
-`P(E)` over `f`. The projective bundle itself, its structure map, universal quotient, classifying
-maps, base change and rank-one comparison (§1.1), the integer twists with their unit, tensor and
-pullback comparisons, the cup products (§1.2), relative very ampleness and its evaluation map
+`P(E)` over `f`. The carrier, structure map, twists and universal quotient are supplied by
+`TauCeti.AlgebraicGeometry.ProjectiveBundles` in
+[`ProjectiveBundle/Basic.lean`](https://github.com/TauCetiProject/TauCeti/blob/9843f4fa61c9aac863f258e8f4542716b8e7bc39/TauCeti/AlgebraicGeometry/ProjectiveBundle/Basic.lean#L71-L115);
+the base change, the rank-one comparison, the unit, tensor and pullback comparisons of the twists
+(§1.1) and `IsRelativelyVeryAmple` (§1.4) are in the other files of `ProjectiveBundle`, and are not
+repeated here. The classifying
+map of a `LineQuotient` (§1.1), which is Tau Ceti's `projectiveBundle.classifyingMap` on its
+quotient, the cup products (§1.2), the evaluation map of relative very ampleness
 (§1.4), regularity (§1.5) and the comparison of `P^n` with the Laurent basis (§1.2) are targets with
 the following intended signatures. `ProjectiveBundles.projectiveSpace S n` is the projective bundle
 of the free module of rank `n + 1`. (Stacks, §27.21, Definition 27.21.1 and the following
@@ -200,59 +224,22 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Scheme.Modules
 
 open TauCeti.AlgebraicGeometry TauCeti.AlgebraicGeometry.Scheme.Modules
 
+open TauCeti.AlgebraicGeometry.ProjectiveBundles
 open scoped TensorProduct ZeroObject
 
 noncomputable section
-
-def projectiveBundle (S : Scheme.{u}) (E : S.Modules) [E.IsQuasicoherent] : Scheme.{u}
 
 namespace projectiveBundle
 
 variable (S : Scheme.{u}) (E : S.Modules) [E.IsQuasicoherent]
 
-def projection : projectiveBundle S E ⟶ S
-
-def twistingSheaf (m : ℤ) : InvertibleSheaf (projectiveBundle S E)
-
-def universalQuotient :
-    (Scheme.Modules.pullback (projection S E)).obj E ⟶ (twistingSheaf S E 1).obj
-
 def fromQuotient {T : Scheme.{u}} (f : T ⟶ S) (q : LineQuotient f E) :
     T ⟶ projectiveBundle S E
-
-def baseChange (T : Scheme.{u}) (f : T ⟶ S)
-    [((Scheme.Modules.pullback f).obj E).IsQuasicoherent] :
-    projectiveBundle T ((Scheme.Modules.pullback f).obj E) ≅
-      Limits.pullback (projection S E) f
-
-def rankOne (L : InvertibleSheaf S) [L.obj.IsQuasicoherent] :
-    projectiveBundle S L.obj ≅ S
 
 end projectiveBundle
 
 abbrev projectiveSpace (S : Scheme.{u}) (n : ℕ) :=
   projectiveBundle S (SheafOfModules.free (R := S.ringCatSheaf) (ULift.{u} (Fin (n + 1))))
-
-namespace projectiveBundle.twistingSheaf
-
-variable (S : Scheme.{u}) (E : S.Modules) [E.IsQuasicoherent]
-
-def zero : (projectiveBundle.twistingSheaf S E 0).obj ≅
-    SheafOfModules.unit (projectiveBundle S E).ringCatSheaf
-
-def add (a b : ℤ) :
-    MonoidalCategory.tensorObj (projectiveBundle.twistingSheaf S E a).obj
-      (projectiveBundle.twistingSheaf S E b).obj ≅
-      (projectiveBundle.twistingSheaf S E (a + b)).obj
-
-def pullback {T : Scheme.{u}} (f : T ⟶ S) [((Scheme.Modules.pullback f).obj E).IsQuasicoherent]
-    (m : ℤ) :
-    (Scheme.Modules.pullback (projectiveBundle.baseChange S E T f).hom).obj
-      ((Scheme.Modules.pullback (Limits.pullback.fst
-        (projectiveBundle.projection S E) f)).obj (projectiveBundle.twistingSheaf S E m).obj) ≅
-      (projectiveBundle.twistingSheaf T ((Scheme.Modules.pullback f).obj E) m).obj
-
-end projectiveBundle.twistingSheaf
 
 def twistMultiplication (S : Scheme.{u}) (E : S.Modules) [E.IsQuasicoherent]
     (a b : ℤ) (i j : ℕ) :
@@ -272,11 +259,6 @@ def sectionProduct (a b : ℤ) :
 def unit : Cohomology (projectiveBundle.twistingSheaf S E 0).obj 0
 
 end twistMultiplication
-
-def IsRelativelyVeryAmple {S X : Scheme.{u}} (f : X ⟶ S) (L : InvertibleSheaf X) : Prop :=
-  ∃ (E : S.Modules) (_ : E.IsQuasicoherent) (i : X ⟶ projectiveBundle S E),
-    IsImmersion i ∧ i ≫ projectiveBundle.projection S E = f ∧
-      Nonempty ((Scheme.Modules.pullback i).obj (projectiveBundle.twistingSheaf S E 1).obj ≅ L.obj)
 
 namespace IsRelativelyVeryAmple
 
@@ -529,6 +511,12 @@ The API provides:
 - For quasi-compact quasi-separated f, relative very ampleness makes the actual adjunction counit `f*f_*L→L` an epimorphism.
 - Given epimorphic evaluation, form the invertible quotient using the adjunction counit and L.
 - Classify the actual evaluation quotient, with the quasi-coherent pushforward supplied under quasi-compact/quasi-separated hypotheses.
+
+*In Tau Ceti:* `TauCeti.AlgebraicGeometry.ProjectiveBundles.IsRelativelyVeryAmple`, with
+`isRelativelyVeryAmple_iff`, `IsRelativelyVeryAmple.of_isImmersion`, stability under base change
+`IsRelativelyVeryAmple.of_isPullback`, the closed immersion
+`IsRelativelyVeryAmple.exists_isClosedImmersion` for universally closed f, and
+`projectiveBundle.isRelativelyVeryAmple_twistingSheaf_one`.
 
 *Needs:* `ProjectiveBundles.projectiveBundle`, `integerTwists`, StableReduction Layer 2, Mathlib `AlgebraicGeometry.IsImmersion`, Mathlib `AlgebraicGeometry.IsClosedImmersion`, Mathlib `AlgebraicGeometry.IsProper`, Mathlib `AlgebraicGeometry.QuasiCompact`, Mathlib `AlgebraicGeometry.QuasiSeparated`, Mathlib `AlgebraicGeometry.Scheme.Modules.pushforward`, Mathlib `AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction`.
 
@@ -877,7 +865,243 @@ For the proof, describe τ on the finite monomial basis by `u^j↦u^(pj)`; its m
 - At `p=0`, the vector `(a,b)` with two source
   coefficients maps to the sole target coefficient `a+b`; the single-monomial formula still holds.
 
-### 1.10 Powers and composites of relatively very ample line bundles
+### 1.8 Regularity for an ample line bundle, with uniform constants
+
+Call `(X, L)` *polarised* if `X` is proper over a Noetherian ring and `L` is an ample line bundle on
+`X` (Tau Ceti `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`). Line bundles are Tau Ceti's
+`TauCeti.AlgebraicGeometry.InvertibleSheaf`, with integer powers
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorZPow`, and cohomology is Tau Ceti's
+`TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`.
+
+Define `ProjectiveParameterSpaces.IsRegularAt`: an `O_X`-module `M` is *`L`-regular at `b ∈ ℤ`* if
+`H^i(X, M ⊗ L^n) = 0` for all `i > 0` and all integers `n ≥ b`. There is no shift by the dimension.
+Define `ProjectiveParameterSpaces.HasBound`: `M` *has bound `b`* if `M` and its dual
+`M^∨ = Hom(M, O_X)`, the internal Hom into the structure sheaf, are both `L`-regular at `b`. Bounds
+are used for vector bundles (finite locally free modules), where `M^∨` is the dual bundle (Tau Ceti
+`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.dual`).
+
+The API provides:
+
+- Regularity is monotone: `L`-regular at `b` gives `L`-regular at every `b′ ≥ b`, and the same holds
+  for bounds.
+- The zero module is `L`-regular at every `b`, and isomorphic modules are regular at the same `b`.
+- `M ⊗ L^t` is `L`-regular at `b − t` when `M` is `L`-regular at `b`.
+
+Global generation of an `O_X`-module is the existence of a family of global sections generating it
+(Mathlib `SheafOfModules.GeneratingSections`). Prove the following, with every constant depending
+only on the polarised schemes and maps named before it, never on the module or its rank.
+
+- (a) *Existence.* Every coherent `M` is `L`-regular at some `b`; this is Serre vanishing, Tau Ceti
+  `TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple`.
+  A least such `b` need not exist (for `M = 0`). Every vector bundle has a bound.
+- (b) *Generation* (`ProjectiveParameterSpaces.exists_generatingSections_of_isRegularAt`). For
+  `(X, L)` polarised there is `C ≥ 0` such that, for every coherent `M` that is `L`-regular at `b`,
+  `M ⊗ L^t` is globally generated for all `t ≥ b + C`.
+- (c) *Tensor rule* (`ProjectiveParameterSpaces.exists_isRegularAt_tensor`). For `(X, L)` polarised
+  there is `C ≥ 0` such that `M ⊗ N` is `L`-regular at `a + b + C` whenever `M` is finite locally
+  free and `L`-regular at `a` and `N` is coherent and `L`-regular at `b`. So the tensor product of
+  vector bundles of bounds `a` and `b` has bound `a + b + C`.
+- (d) *Pull-back rule* (`ProjectiveParameterSpaces.exists_isRegularAt_pullback`). For `(X, L)` and
+  `(Y, K)` polarised, over possibly different Noetherian rings, there is `C ≥ 0` such that, for every
+  morphism `f : Y → X` and every `q > 0` with `f^*L ≅ K^q`, and every finite locally free `M` on `X`
+  that is `L`-regular at `b`, `f^*M` is `K`-regular at `q(b + C)`. The same holds for coherent `M`
+  when `f` is flat.
+- (e) *Push rule* (`ProjectiveParameterSpaces.exists_hasBound_pushforward`). Let `f : X → Y` be
+  finite and flat, `(Y, K)` polarised, and `L` a line bundle on `X` with `f^*K ≅ L^r`, `r > 0`; then
+  `X` is proper over the same ring, being finite over `Y`, and `L` is ample, since `L^r` is the
+  pull-back of an ample line bundle along a finite morphism. There is `C ≥ 0` such that, for every
+  finite locally free `M` on `X` with bound `r·d` for `L`, the direct image `f_*M` has bound `d + C`
+  for `K`.
+
+  *Iterates* (`ProjectiveParameterSpaces.exists_hasBound_pushforward_iterate`). For `(X, L)`
+  polarised and a finite flat endomorphism `Q` of `X` with `Q^*L ≅ L^q` and `q ≥ 2`, one `C ≥ 0`
+  serves all iterates: for every `n ≥ 0`, every finite locally free `M` with bound `q^n·d` has
+  direct image `Q^n_*M` of bound `d + C`.
+- (f) *Thickening rule.* For `(X, L)` polarised and a surjective closed immersion `i : Z → X`
+  there is `C ≥ 0` such that a vector bundle `M` on `X` has bound `b + C` whenever `i^*M` has bound
+  `b` for `i^*L`.
+- (g) *Comparison.* On `ℙ^N_k` over a field with `L = O(1)`, a coherent module that is `m`-regular in
+  the sense of `cmRegularity` (§1.5) is `L`-regular at `m − 1`, and one that is `L`-regular at `b` is
+  `(b + N)`-regular in that sense.
+
+`Suggested.lean` states (b)–(e) and the iterate rule as the five theorems named there, on Tau Ceti's
+invertible sheaves, ampleness and cohomology.
+
+For the proof:
+
+- *Koszul step.* Ampleness and quasi-compactness give `d > 0` and sections `s_0, …, s_N` of `L^d`
+  whose non-vanishing loci are affine and cover `X`. So quasi-coherent cohomology vanishes above
+  degree `N` (Tau Ceti
+  `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_isAffineOpen_of_card_le`; `X` is
+  separated).
+- *Generation (b).* The Koszul complex of `(s_i) : (L^{−d})^{N+1} → O_X` is exact. Twisting it by
+  `M ⊗ L^t` and splitting it into short exact sequences shows that
+  `H⁰(L^d) ⊗ H⁰(M ⊗ L^t) → H⁰(M ⊗ L^{t+d})` is onto once `t ≥ b + (N + 1)d`. Global generation
+  for very large `t` (Serre) then descends one step of `d` at a time, dividing by `s_i` on the
+  non-vanishing locus of `s_i`.
+- *Regular resolutions.* Let `X` be proper over the Noetherian ring `A`. Fix `C₀ ≥ 0` at least the
+  constant of (b) and at least `(N + 1)d`. A coherent `M` that is regular at `a` is the quotient of
+  a finite sum of line bundles `L^{−c}` with `a + C₀ ≤ c ≤ a + C₀ + d − 1`: for each such `c`, the
+  `A`-module `H⁰(X, M ⊗ L^c)` is finite (SchemeAndStackFoundations §2.6), and a finite set of its
+  generators as an `A`-module gives maps `L^{−c} → M`. These sections generate the sheaf
+  `M ⊗ L^c` by (b), since `c ≥ a + C₀`. Since the multiplication maps
+  `H⁰(L^d) ⊗_A H⁰(M ⊗ L^t) → H⁰(M ⊗ L^{t+d})` of the Koszul step are onto for `t ≥ a + C₀`, these
+  generators and their products with sections of powers of `L^d` span `H⁰(M ⊗ L^n)` over `A` for
+  every `n ≥ a + C₀`. So the kernel `K` is coherent and regular at `a + C″` for a constant `C″`
+  that makes every `L^{n−c}` occurring acyclic: the long exact sequence gives
+  `H^i(K ⊗ L^n) ≅ H^{i−1}(M ⊗ L^n) = 0` for `i ≥ 2`, and `H¹(K ⊗ L^n)` is the cokernel of the map
+  on `H⁰`, which is onto. `K` is locally free when `M` is. Iterating gives, for every length `ℓ`,
+  a resolution of length `ℓ` by sums of line bundles `L^{−c}` whose twists and kernels are
+  controlled by constants depending on `(X, L)` and `ℓ` only.
+- *Tensor (c) and pull-back (d).* Take a resolution of length larger than the cohomological
+  dimension bounds of `X` and `Y`. Tensor it with `N`, which keeps it exact because `M` and the
+  kernels are locally free, or pull it back along `f`, which keeps it exact because the kernels are
+  locally free or, for coherent `M`, because `f` is flat. Then shift dimensions, using the
+  cohomological dimension bound and the regularity of the line bundles `L^{−c} ⊗ N` or
+  `f^*L^{−c} = K^{−qc}`: for `n ≥ q(b + C)` every `K^{n−qc}` occurring has no higher cohomology, as
+  `q ≥ 1`. No constant depends on `f` or `q`.
+- *Push (e).* `H^i(Y, f_*M ⊗ K^n) = H^i(X, M ⊗ L^{rn})` by the projection formula and the affine
+  comparison (SchemeAndStackFoundations §0.33), so `f_*M` is regular at `d`. For the dual,
+  `(f_*M)^∨ = f_*(M^∨ ⊗ ω_f)` (SchemeAndStackFoundations §0.33). The tensor rule bounds
+  `M^∨ ⊗ ω_f` by `rd + b(ω_f) + C`, using that `M^∨` is locally free, which gives `d + C(f)`. For
+  iterates, put `c = C(Q)` (`r = q`) and induct on `n`, starting from `Q^0_*M = M`. If `M` has bound
+  `q^{n+1}·d`, the induction hypothesis, applied with `qd` in place of `d`, gives `Q^n_*M` the bound
+  `qd + 2c`, which is at most `q(d + c)` since `q ≥ 2`. One more push by `Q` gives
+  `Q^{n+1}_*M = Q_*(Q^n_*M)` the bound `d + 2c`. So `2c` serves every iterate. Only vector bundles
+  are pushed, and no dualizing module of an iterate is used.
+- *Thickening (f).* Filter `M` by `I^jM`, where `I` is the nilpotent ideal of `Z`. The graded pieces
+  are `i^*M ⊗ I^j/I^{j+1}` on `Z`, which are bounded by the tensor rule on `(Z, i^*L)`; do the same
+  for `M^∨`.
+- *Comparison (g).* Castelnuovo's lemma in Nitsure's form (Nitsure, Lemma 2.1(b), p. 10) gives
+  `H^i(F(r)) = 0` for `r ≥ m − i`. Conversely, regularity at `b` gives the vanishing of
+  `H^i(F(b + N − i))` for `1 ≤ i ≤ N`, and `H^i = 0` for `i > N`.
+
+*Needs:* §1.5 (`cmRegularity`); SchemeAndStackFoundations §§0.33 and 2.6; Mathlib
+`SheafOfModules.GeneratingSections`, `AlgebraicGeometry.Scheme.Modules.pullback`,
+`AlgebraicGeometry.Scheme.Modules.pushforward`; Tau Ceti
+`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`,
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorZPow`,
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.pullback`,
+`TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology`,
+`AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree`,
+`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.dual`,
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple`,
+`TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_exists_generatingSections_tensor_tensorPow_of_isAmple`,
+`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_isAffineOpen_of_card_le`.
+
+**Checks.**
+
+- On `ℙ¹_k` with `L = O(1)`, `O(−1)` is `L`-regular at `0` but not at `−1`, since
+  `H¹(O(−2)) = k ≠ 0`, while it is `1`-regular in the sense of `cmRegularity`. The plausible
+  identification "`L`-regular at `b` iff `b`-regular" fails by the shift of (g).
+- *A bound needs the dual.* On `ℙ¹_k` with `L = O(1)`, `O(a)` is `L`-regular at `b` iff
+  `b ≥ −a − 1`, and `O(−a)` iff `b ≥ a − 1`. For `a = 5` the least bound is `4`, while `O(5)` alone
+  is regular at `−6`. Negative vanishing (§1.9, with `e = 1`, `i = 0`) asks `H⁰(O(a + n)) = 0`,
+  which holds exactly for `n ≤ −a − 1`. Measured by the regularity `a − 1` of the dual, this is
+  `n ≤ −(b + 2)` for every `a`, with the one constant `2`; measured by the regularity `−a − 1` of
+  `O(a)` alone, as the plausible definition "a bound is a regularity of `M`" would have it, it is
+  `n ≤ −(b + 2a + 2)`, and no constant serves every `a`.
+- *Twists of a regular resolution.* On `ℙ¹_k` with `L = O(1)`, take `d = 2` with the sections
+  `x², y²` of `O(2)` (`N = 1`), and `C₀ = 4 = (N + 1)d`. `M = O` is regular at `a = 0`; its
+  resolution takes the sections of `O(4)` and of `O(5)`, five summands `O(−4)` and six summands
+  `O(−5)`, so `c` runs over `4 ≤ c ≤ 5 = a + C₀ + d − 1`. The range `a ≤ c ≤ a + C₀` would omit
+  the summands `O(−5)`.
+- *Generators of the module, not of the sheaf.* In the same case, `x⁴, y⁴` generate the sheaf
+  `O(4)` and `x⁵, y⁵` generate `O(5)`. Their products with sections of powers of `O(2)` span in
+  degree 4 only `x⁴, y⁴` (dimension 2, while `h⁰(O(4)) = 5`), and in degree 6 only `x⁶`, `x⁵y`,
+  `x⁴y²`, `x²y⁴`, `xy⁵`, `y⁶` (dimension 6, while `h⁰(O(6)) = 7`; `x³y³` is missed). For the
+  kernel `K` of `O(−4)² ⊕ O(−5)² → O` this gives `H¹(K ⊗ O(6)) = k`. Generators of `H⁰` as a
+  `k`-module, five and six monomials, span every degree from 4 on.
+- On `ℙ¹_k`, `k` perfect of characteristic 2, with absolute Frobenius `F` (`F^*O(1) = O(2)`,
+  `r = 2`), `O(1)` is regular at `−2 = 2·(−1)`, and `F_*O(1) ≅ O ⊕ O` (rank 2, `χ = 2`, and
+  `H¹(F_*O(1) ⊗ O(−1)) = H¹(O(−1)) = 0`), which is regular at `−1`, as the first step of the route
+  of (e) predicts. Over the imperfect field `𝔽₂(s)` the absolute Frobenius has rank `2·[k : k²] = 4`
+  and `F_*O(1)` has rank 4.
+
+### 1.9 Negative vanishing on Cohen–Macaulay proper schemes
+
+Prove `negativeVanishing`. Let `X` be proper over a field, Cohen–Macaulay of
+pure dimension `e` (height plus coheight equals `e` at every point), and `L` ample. There is
+`C ≥ 0`, depending only on `(X, L)`, such that every vector bundle `M` whose dual is `L`-regular at
+`b` in the sense of §1.8 has `H^i(X, M ⊗ L^n) = 0` for all `i < e` and all `n ≤ −(b + C)`. `C`
+depends neither on `M` nor on its rank.
+
+The hypotheses serve the route: Serre duality needs `X` Cohen–Macaulay of pure dimension `e`, and
+the tensor rule of §1.8 needs `L` ample. Only degrees `i < e` are claimed; the first Check below
+shows that the top degree must be excluded.
+
+For the proof, Serre duality (SchemeAndStackFoundations §2.20, `cm_serre_duality`) identifies
+`H^i(M ⊗ L^n)` with the dual of `H^{e−i}(M^∨ ⊗ ω_X ⊗ L^{−n})`, with `e − i > 0`. The tensor rule of
+§1.8 makes `M^∨ ⊗ ω_X` regular at `b + b(ω_X) + C_⊗`, where `b(ω_X)` is a regularity of the coherent
+`ω_X`.
+
+*Needs:* §1.8; SchemeAndStackFoundations §2.20.
+
+**Checks.**
+
+- On `ℙ²` with `L = O(1)` and `M = O`, `M^∨` is regular at `−2`, and `H⁰(O(n))`, `H¹(O(n))` vanish
+  for `n ≤ −1`, as the statement requires for `C ≥ 3`. `H²(O(n)) ≠ 0` for `n ≤ −3`, so the bound
+  `i < e` cannot be relaxed.
+- On `ℙ¹` with `L = O(1)` and `M = O(a)`, the dual `O(−a)` is regular at `b = a − 1`, and
+  `H⁰(O(a + n)) = 0` exactly for `n ≤ −a − 1 = −(b + 2)`: the constant `2` serves every `a`.
+
+### 1.10 Detection of cohomology on thickenings
+
+Let `X` be proper over a field, Cohen–Macaulay of pure dimension `e`, `L` ample, and `t` a section of
+`L` that is a nonzerodivisor in every local ring. For `m ≥ 1` let `X_m = {t^m = 0}`. Let `P` be a
+vector bundle on `X` and `σ` a section of `P` whose value in the fibre `P(x)` is nonzero at every
+point `x`. Prove:
+
+- (a) `thickeningDetection`. For every `b ∈ ℤ` and every integer `i < e`
+  there is `m₀`, depending only on `X`, `L`, `t`, `P`, `σ`, `b` and `i`, with the following property.
+  For every `m ≥ m₀` and every vector bundle `M` on `X` that has bound `b` (§1.8) and satisfies
+  `H^i(X, M) = 0`, multiplication by `σ`, `H^i(X_m, M|_{X_m}) → H^i(X_m, (P ⊗ M)|_{X_m})`, is
+  injective.
+- (b) *Sections of a line bundle.* Let `s_1, …, s_r` be sections of a line bundle `N` on `X` with no
+  common zero. Then (a) applies to `P = N^{⊕r}` and `σ = (s_1, …, s_r)`: for `m ≥ m₀`, a class of
+  `H^i(X_m, M|_{X_m})` that every `s_j` sends to 0 in `H^i(X_m, (M ⊗ N)|_{X_m})` is 0.
+- (c) *A finite flat cover.* Let `g : Y → X` be finite, flat and surjective, `Y_m = g^{−1}(X_m)` and
+  `g_m : Y_m → X_m` the base change. Then (a) applies to `P = g_*O_Y` and `σ = 1`: for `m ≥ m₀`,
+  pull-back `H^i(X_m, M|_{X_m}) → H^i(Y_m, g_m^*(M|_{X_m}))` is injective.
+
+In each case `m₀` is chosen before `M`.
+
+For the proof:
+
+- `σ` gives `O_X → P` with a left inverse at every stalk, since a vector of a free module over a
+  local ring that is nonzero modulo the maximal ideal has a unit coordinate. So its cokernel `R` is
+  a vector bundle, and `0 → M → P ⊗ M → R ⊗ M → 0` is exact and locally split, also on `X_m`.
+- `R^∨` has a bound `b_R` (§1.8(a)), so the dual `R^∨ ⊗ M^∨` of `R ⊗ M` is regular at
+  `b + b_R + C_⊗` (§1.8(c)), a value that does not depend on `M`. By §1.9, as `i < e`,
+  `H^i(X, R ⊗ M ⊗ L^{−m}) = 0` for all large `m`. The sequence
+  `0 → R ⊗ M ⊗ L^{−m} → R ⊗ M → (R ⊗ M)|_{X_m} → 0` (multiplication by `t^m`,
+  SchemeAndStackFoundations §2.29) then makes restriction
+  `H^{i−1}(X, R ⊗ M) → H^{i−1}(X_m, (R ⊗ M)|_{X_m})` surjective.
+- `H^{i−1}(X, P ⊗ M) → H^{i−1}(X, R ⊗ M)` is surjective because `H^i(X, M) = 0`. Its composite with
+  restriction to `X_m` is therefore surjective, and it factors through
+  `H^{i−1}(X_m, (P ⊗ M)|_{X_m})`. So `H^{i−1}(X_m, (P ⊗ M)|_{X_m}) → H^{i−1}(X_m, (R ⊗ M)|_{X_m})` is
+  surjective, the connecting map into `H^i(X_m, M|_{X_m})` is zero, and (a) follows.
+- (b) At every point some `s_j` generates `N`, so `σ` is nonzero in the fibre.
+- (c) `g_*O_Y` is a vector bundle whose fibre at `x` is the ring of the nonempty fibre `Y_x`, so
+  `1 ≠ 0` there (SchemeAndStackFoundations §0.33). By base change and the projection formula,
+  `(g_*O_Y ⊗ M)|_{X_m} = g_{m*}g_m^*(M|_{X_m})`, whose cohomology is that of `g_m^*(M|_{X_m})` because
+  `g_m` is affine (SchemeAndStackFoundations §0.33). Through these identifications multiplication by
+  `1` is pull-back.
+
+*Needs:* §§1.8 and 1.9; SchemeAndStackFoundations §§0.33 and 2.29.
+
+**Checks.**
+
+- *Detection is not vanishing.* On `ℙ²` over a field, with `L = O(1)`, `t = x`, `M = O` and
+  `i = 1`, `H¹(ℙ², O) = 0`, while `H¹(O_{X_4}) ≅ H²(O(−4))` has dimension 3. Multiplication by a
+  linear form `ℓ` into `H¹(O_{X_4}(1)) ≅ H²(O(−3))`, of dimension 1, is Serre dual to
+  `ℓ : H⁰(O) → H⁰(O(1))`. For `x`, `y`, `w` the three maps are jointly dual to the surjection
+  `(a, b, c) ↦ ax + by + cw`, so they are jointly injective, here already for `m = 4`. The section
+  `y` alone has zeros, and multiplication by it, from dimension 3 to dimension 1, is not injective.
+- *The cover must be surjective.* The empty scheme over `ℙ²` is finite and flat, and pull-back to it
+  kills `H¹(O_{X_4})`, of dimension 3.
+
+### 1.11 Powers and composites of relatively very ample line bundles
 
 Prove that relative very ampleness through trivial projective bundles of finite rank is stable under positive powers and under composition. Let `f:X→Y` and `g:Y→Z` be morphisms of schemes, I and J finite sets, `a:X→P^I` and `b:Y→P^J` morphisms to projective spaces over ℤ such that `(f,a):X→Y×P^I` and `(g,b):Y→Z×P^J` are immersions, `L=a*O(1)`, `N=b*O(1)` and `n≥1`. Let `v:P^I→P^{I_n}` be the n-th Veronese embedding, `I_n` the set of monomials of degree n in the variables indexed by I (the closed immersion of `Proj` of the n-th Veronese subring, which is `P^I`, given by the surjection onto that subring from the polynomial ring on `I_n`), and `σ:P^I×P^J→P^{I×J}` the Segre embedding; both are closed immersions, with `v*O(1)≅O(n)` and `σ*O(1)≅O(1)⊠O(1)`. Then `(f,v∘a):X→Y×P^{I_n}` is an immersion with `(v∘a)*O(1)≅L^n`, and `(g∘f,σ∘(a,b∘f)):X→Z×P^{I×J}` is an immersion with `(σ∘(a,b∘f))*O(1)≅L⊗f*N`. So L^n is very ample relative to f, and `L⊗f*N` is very ample relative to `g∘f`, in the sense of §1.4, each through an immersion into a trivial projective bundle of finite rank.
 
@@ -898,7 +1122,7 @@ The rank-zero bundle has empty projectivization. An invertible bundle has `P(L)=
 
 ### Dependencies
 
-Mathlib graded rings, projective spectra and the module Grassmannian; AlgebraicVectorBundles L0C (symmetric and exterior powers, determinants); SchemeAndStackFoundations §0.3 (relative Proj), §2.6 (projective-space cohomology and Serre vanishing), §4.12 (generic flatness) and §§5.3–5.4 (Chern classes, projective bundles of locally free sheaves); StableReduction Layer 2; ModularCurves §0.7.
+Mathlib graded rings, projective spectra and the module Grassmannian; AlgebraicVectorBundles L0C (symmetric and exterior powers, determinants); SchemeAndStackFoundations §0.3 (relative Proj), §2.6 (projective-space cohomology and Serre vanishing), §4.12 (generic flatness) and §§5.3–5.4 (Chern classes, projective bundles of locally free sheaves); StableReduction Layer 2; ModularCurves §0.7. §§1.8–1.10 also use SchemeAndStackFoundations §§0.33 (direct images along affine and finite locally free morphisms), 2.20 (Serre duality) and 2.29 (divisor sequences along nilpotent ideals).
 
 ## Layer 2: Hom, Isom and coherent dévissage
 
@@ -10406,12 +10630,14 @@ of §§9.10–9.11, and the division theorem of §9.12, remain exports of this r
 (Joyal–Tierney) form of module descent and reads its descent data through the dictionary of
 §§3.2–3.3; §3.1 is its faithfully flat case. EnriquesSurfacesAndIntegralNonexistence uses §7.10.3 in its §§2.3 and 8.2 for flatness of the Picard space of a family of Enriques surfaces and for its étale numerical quotient.
 ShimuraVarietiesPartII uses the smooth charts through rational points of §7.10.5 for its curves over the original residue field.
+RankGapsOnThickCrosses uses regularity for an ample line bundle with uniform constants, negative vanishing and detection of cohomology on thickenings (§§1.8–1.10), and gerbes, bandings, neutralizations and the classification of banded gerbes by `H²` (§§4.1–4.3 and 4.20).
 
 ## Scope and ownership
 
 **This roadmap owns** the projective bundle `P(E) = Proj Sym E` of an arbitrary quasi-coherent
-module with its twists, cup products and direct images; coherent Grassmannians of finite-type
-modules, the Plücker embedding, partial and complete flag bundles, and smoothness and tangent spaces
+module, realised by Tau Ceti's `projectiveBundle`, with its comparison theorems, twists, cup
+products and direct images; coherent Grassmannians of finite-type modules,
+the Plücker embedding, partial and complete flag bundles, and smoothness and tangent spaces
 of the Grassmannians of locally free modules; relative very ampleness over an arbitrary base;
 Hilbert–Serre, Hilbert polynomials, Castelnuovo–Mumford regularity, Chow parameters,
 characteristic-free bounded-support parameters, bigness and numerical boundedness; determinantal and
@@ -10604,6 +10830,8 @@ here needs one of their carriers, the README states it and the Lean does not. §
 | Compatible perfect ring-complex systems | DerivedModuleAlgebra §1.E.1 / `perfectInverseSystemEffectivity` | Derived-limit effectivity for surjective inverse ring systems with locally nilpotent transition kernels |
 | Characteristic-zero resolution and boundary geometry | ResolutionOfSingularitiesCharacteristicZero Layers 1–6 and §7.8 / `exists_resolution` (§7.8) and the statements of §§5.6, 6.2 and 6.3 | Common scheme, blowup and labelled SNC carriers; §§9.1–9.7 consume the supplier statements by section, and §§9.10, 9.11 and 9.12 construct their vanishing, numerical and division applications |
 | Matlis duality and completion | DerivedModuleAlgebra §1.M.2 / *Matlis duality and completion inputs* | §7.5 uses the arbitrary-residue-field duality in `ArithmeticCoefficients.dvrTorsionCofiniteCriterion` and `ko_cohomology_cofinite` |
+
+§§1.8–1.10 use SchemeAndStackFoundations §0.33 (cohomology and base change of affine direct images, the projection formula, and direct images of vector bundles along morphisms that are finite, flat and locally of finite presentation, with their duals `(f_*M)^∨ ≅ f_*(M^∨ ⊗ ω_f)`), SchemeAndStackFoundations §2.20 (Serre duality on a scheme proper over a field and Cohen–Macaulay of pure dimension) and SchemeAndStackFoundations §2.29 (the exact sequence `0 → M(−nD) → M → M|_{nD} → 0` of a vector bundle `M` and an effective Cartier divisor `D`). §1.8 also uses, from the Tau Ceti library, `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorZPow`, `TauCeti.AlgebraicGeometry.InvertibleSheaf.pullback`, `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree`, `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.dual`, Serre vanishing `TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_subsingleton_cohomology_tensor_tensorPow_of_isAmple`, Serre's global generation theorem `TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_exists_generatingSections_tensor_tensorPow_of_isAmple` and the vanishing of quasi-coherent cohomology in degrees at least the number of affine opens of a cover of a scheme with affine diagonal, `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_of_isAffineOpen_of_card_le`, and from Mathlib `SheafOfModules.GeneratingSections`.
 
 ## References
 

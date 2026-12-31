@@ -21,7 +21,7 @@ theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together wi
 definitions they need.
 
 Partial operators are Mathlib's `LinearPMap`s; resolvents, resolvent sets and spectra are Tau
-Ceti's `LinearPMap.resolvent`, `LinearPMap.resolventSet` and `LinearPMap.spectrum`, with
+Ceti's `LinearPMap.resolvent`, `LinearPMap.continuousResolventSet` and `LinearPMap.spectrum`, with
 `R(z) = (z − A)⁻¹`, and `LinearPMap.smulSub z A` is the shift `x ↦ z x − A x` on `dom A`.
 Projection-valued measures are Tau Ceti's `TauCeti.ProjValMeasure`, with diagonal measures
 `μ_f = P.diag f`. The spectral measure `P_A` of a given self-adjoint operator is not a

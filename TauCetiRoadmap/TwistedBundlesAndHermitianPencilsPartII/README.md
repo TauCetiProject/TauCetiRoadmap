@@ -105,7 +105,7 @@ coordinate sections `projCoord`; the plane over a field is `planeScheme`, with c
 **(iii) Classical inputs are theorems.** Five classical results enter the routes below as cited
 theorems and never as hypotheses: existence of spectral covers (AlgebraicVectorBundles §4.3);
 connectedness of the zero scheme of a regular section of an ample line bundle
-(SchemeAndStackFoundations §4.27); injectivity of H²(−, 𝔾_m) at the
+(SchemeAndStackFoundations §4.28); injectivity of H²(−, 𝔾_m) at the
 generic point of a noetherian integral regular scheme (TwistedBundlesAndHermitianPencils §3.1);
 homotopy invariance, H^i(𝔸^m_k, ℤ/n) = 0 for i > 0 over an algebraically closed field k with n
 invertible in k (LefschetzPencilsAndVanishingCycles §2.5); and finiteness of étale cohomology with
@@ -429,11 +429,11 @@ isomorphism over a neighbourhood of f(b), so their pullbacks vanish only at b an
 ideal of b there. Let p : R → T be the blow-up of b (Tau Ceti
 `AlgebraicGeometry.Scheme.IdealSheafData.isProjective_blowupToBase`) and E the line bundle O(E) of
 its exceptional divisor. By the embedding of a blow-up by generators of its centre
-(SchemeAndStackFoundations §4.26), those sections embed R in ℙ^N_T over T
+(SchemeAndStackFoundations §4.27), those sections embed R in ℙ^N_T over T
 with O(1) restricting to p^*f^*H ⊗ E^(−1), which is therefore very ample relative to p; R is
 smooth of relative dimension 2 (Tau Ceti
 `AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp_of_closedPoint`),
-integral, and projective over k (AlgebraicModuliForArithmeticGeometry §1.10, applied to
+integral, and projective over k (AlgebraicModuliForArithmeticGeometry §1.11, applied to
 p^*f^*H ⊗ E^(−1) and a very ample line bundle on T). The exceptional divisor is a
 projective line over k on which E^(−1) restricts to O(1) (Tau Ceti
 `AlgebraicGeometry.Scheme.IdealSheafData.exists_blowupExceptionalIsoProjectiveLine_of_closedPoint`),
@@ -446,7 +446,7 @@ that (r, D) is *reached* if some surface T, f : T → S birational over k and ve
 - For r < m, (S, id, H^(m−r)) reaches (r, h·m²).
 - If (T, f, A) reaches (n + r, D) with n > 0, then (r, D − n²) is reached: apply (a) to f and H,
   and put A′ = (p^*f^*H ⊗ E^(−1))^n ⊗ p^*A, very ample by AlgebraicModuliForArithmeticGeometry
-  §1.10 (a positive power of a line bundle very ample relative to p, tensored with the pullback of
+  §1.11 (a positive power of a line bundle very ample relative to p, tensored with the pullback of
   a very ample one). With K = f^*H^(n+r) ⊗ A one has p^*f^*H^r ⊗ A′ = p^*K ⊗ E^(−n), whose square
   is K·K − 2n(E·p^*K) + n²(E·E) = K·K − n², since p^* keeps intersection numbers
   (CyclotomicClassGroupsAndStickelberger §4.3, degree 1 for a birational p), E·p^*K = 0 and
@@ -529,7 +529,7 @@ affine morphism p (StacksMorphisms Lemma 38.7, tag 0892, p. 85); p^*x is a nonze
 every local ring (p flat); and at every closed point ξ of X the local ring has depth at least 2: a
 regular system of parameters (f_1, f_2) of the regular local ring of ℙ²_k at p(ξ) stays a regular
 sequence in the flat extension O_(X,ξ). So the zero scheme D_X of p^*x is connected
-(SchemeAndStackFoundations §4.27). The local rings of a normal scheme are
+(SchemeAndStackFoundations §4.28). The local rings of a normal scheme are
 domains, so the irreducible components of a normal noetherian scheme are disjoint and open, and a
 connected one is integral. (c) T2: X integral is connected, and D_X smooth over k is normal, so
 (f) applies. (d) T2. S has a very ample H, and H·H > 0 by (a). For large d, 2.1(b) gives (T, f, A)
@@ -618,12 +618,12 @@ collection's Lean development.
 
 ### Dependencies
 
-2.1 needs SchemeAndStackFoundations §§0.3 and 4.11 for blow-ups, SchemeAndStackFoundations §4.26
+2.1 needs SchemeAndStackFoundations §§0.3 and 4.11 for blow-ups, SchemeAndStackFoundations §4.27
 for their embedding by generators of the centre, SchemeAndStackFoundations §5.9 for the
 intersection pairing, StableReduction §4.1, AlgebraicModuliForArithmeticGeometry §§1.4 and 1.10
 for relative very ampleness and its powers and composites, CyclotomicClassGroupsAndStickelberger
 §4.3 and NeronModelsAndSemistableAbelianVarietiesPartII §4.0. 2.2 needs 1.1, 1.2 and 2.1,
-SchemeAndStackFoundations §4.13 for Bertini's theorem, SchemeAndStackFoundations §4.27 for the
+SchemeAndStackFoundations §4.13 for Bertini's theorem, SchemeAndStackFoundations §4.28 for the
 connectedness of ample divisors, ModularCurves §0.9, StableReduction §2.5
 and CyclotomicClassGroupsAndStickelberger §4.3. 2.3 needs 1.1 and 1.2.
 
@@ -1114,9 +1114,9 @@ the lattice and the endpoint specification (4.3).
 The general statements on which its routes rest and which belong to its suppliers are stated
 there and owned there, in the suppliers' generality, and summarised below under Exact supplier
 contracts: AlgebraicVectorBundles §4.3 (spectral covers, characteristic polynomials and the local
-isomorphism criterion), SchemeAndStackFoundations §4.26 (the embedding of a blow-up by generators
-of its centre), SchemeAndStackFoundations §4.27 (connectedness of zero schemes of regular sections
-of ample line bundles) and AlgebraicModuliForArithmeticGeometry §1.10 (powers and composites of
+isomorphism criterion), SchemeAndStackFoundations §4.27 (the embedding of a blow-up by generators
+of its centre), SchemeAndStackFoundations §4.28 (connectedness of zero schemes of regular sections
+of ample line bundles) and AlgebraicModuliForArithmeticGeometry §1.11 (powers and composites of
 relatively very ample line bundles).
 
 What it leaves to other roadmaps, by section:
@@ -1304,13 +1304,13 @@ another route; against 2.1–4.3:
   §4.13 (regular schemes, Serre's criterion and Bertini's smoothness theorem over an infinite
   field), §5.9 (the intersection pairing on a smooth projective surface, symmetric and bilinear,
   written with Euler characteristics), §5.11 (comparison only).
-- §4.26 (the embedding of a blow-up by generators of its centre). Used in 2.1. For a
+- §4.27 (the embedding of a blow-up by generators of its centre). Used in 2.1. For a
   quasi-coherent ideal I of finite type on a scheme X, an invertible sheaf H and sections
   t_0, …, t_n of H generating I·H, the blow-up b : X′ → X of I is a closed subscheme of ℙ^n_X over X
   on which 𝒪(1) restricts to b^*H ⊗ 𝒪(−E); if moreover X is smooth over a field k of relative
   dimension m ≥ 1 at a k-rational point whose ideal is I, then X′ is smooth over k of relative
   dimension m along E and E ≅ ℙ^(m−1)_k with 𝒪(−E)|_E ≅ 𝒪(1).
-- §4.27 (connectedness of zero schemes of regular sections of ample line bundles). Used in 2.2(f)
+- §4.28 (connectedness of zero schemes of regular sections of ample line bundles). Used in 2.2(f)
   and, through it, in 2.2(c)–(d). (a) On a connected proper k-scheme of
   depth at least 2 at every closed point, the zero scheme of a section of an ample invertible sheaf
   that is a nonzerodivisor in every local ring is connected (StacksVarieties Lemma 0FD9); (b) for X
@@ -1322,7 +1322,7 @@ another route; against 2.1–4.3:
 - §1.4 (relative very ampleness: L ≅ i^*𝒪(1) for an immersion i over Y into the projective bundle
   of a quasi-coherent module; high powers of a relatively ample line bundle are relatively very
   ample, with closed embeddings for proper morphisms).
-- §1.10 (powers and composites of relatively very ample line bundles). Used in 2.1. For
+- §1.11 (powers and composites of relatively very ample line bundles). Used in 2.1. For
   f : X → Y, g : Y → Z,
   finite sets I and J, a : X → ℙ^I and b : Y → ℙ^J with (f, a) and (g, b) immersions, L = a^*𝒪(1),
   N = b^*𝒪(1) and n ≥ 1: L^n is very ample relative to f through the n-th Veronese embedding, and

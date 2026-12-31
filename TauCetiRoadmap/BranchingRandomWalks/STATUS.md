@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"BranchingRandomWalks","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359","ts":"2026-12-29T08:33:28Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.3 comparison of the pruned degree field with the Bienaymé–Galton–Watson law","state":"partial"},{"id":"Layer 2","remaining":"§2.3 the minimum M_n, the left-finiteness bound and attainment","state":"partial"},{"id":"Layer 3","remaining":"§3.3 the marked law with a distinguished path and §3.4 the densities on the past","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"abc2704769589978b4e00f4ae43a5069315f548bfa57b19fa2a7c019e6f00217","roadmap":"BranchingRandomWalks","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359"}-->
+# Status: BranchingRandomWalks
+
+This file documents the status of the BranchingRandomWalks roadmap up until `400c973` (2026-12-29T08:33:28Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The genealogy, first-moment and martingale layers are mostly in place. The spatial field, the branching property, extinction, the offspring intensity, the many-to-one formula, the additive martingale and its smoothing equation are all proved. Three things are missing: the comparison with Bienaymé–Galton–Watson trees, the leftmost particle of §2.3, and the spine of §§3.3–3.4. Biggins's theorem (Layer 4) and the speed of the leftmost particle (Layer 5) have not begun.
+
+### Named results
+
+- **The many-to-one formula** — a weighted sum over generation n of a function of the ancestral path has the same expectation as that function of a random walk with steps of the tilted law ([`lintegral_lintegral_weight_mul_pathMeasure`](https://taucetiproject.org/docs/TauCeti/Probability/BranchingRandomWalk/ManyToOne.html#TauCeti.BranchingRandomWalk.lintegral_lintegral_weight_mul_pathMeasure)). The untilted identity, that the expected sum of e^{-tV(u)} over generation n is m(t)^n for every real t, is also proved ([`lintegral_lintegral_exp_population`](https://taucetiproject.org/docs/TauCeti/Probability/BranchingRandomWalk/ManyToOne.html#TauCeti.BranchingRandomWalk.lintegral_lintegral_exp_population)).
+- **The branching property at a generation** — given the families strictly below generation n, the subtree fields at generation n are independent copies of the whole field, even for infinitely many parents ([`fieldLaw_restrict_map_subtrees`](https://taucetiproject.org/docs/TauCeti/Probability/BranchingRandomWalk/BranchingProperty.html#TauCeti.BranchingRandomWalk.fieldLaw_restrict_map_subtrees)).
+- **Extinction as the least fixed point** — the extinction probability is the least fixed point of the offspring generating function, which may have a jump at one ([`isLeast_fieldLaw_extinction`](https://taucetiproject.org/docs/TauCeti/Probability/BranchingRandomWalk/Extinction.html#TauCeti.BranchingRandomWalk.isLeast_fieldLaw_extinction)). In the supercritical case it is the unique fixed point below one, and amplification on survival holds ([`ae_eq_extinction_of_ae_forall_subtree_mem`](https://taucetiproject.org/docs/TauCeti/Probability/BranchingRandomWalk/Extinction.html#TauCeti.BranchingRandomWalk.ae_eq_extinction_of_ae_forall_subtree_mem)).
+- **The smoothing equation** — almost surely the limit of the additive martingale is the sum over the root's children of their normalised weights times the limits in their subfields ([`ae_additiveMartingaleLimit_eq_tsum`](https://taucetiproject.org/docs/TauCeti/Probability/BranchingRandomWalk/SmoothingEquation.html#TauCeti.BranchingRandomWalk.ae_additiveMartingaleLimit_eq_tsum)).
+- **The zero event of the limit** — when the mean number of children exceeds one, the event that the martingale limit vanishes agrees almost surely with extinction ([`setOf_additiveMartingaleLimit_eq_zero_ae_eq_extinction`](https://taucetiproject.org/docs/TauCeti/Probability/BranchingRandomWalk/SmoothingEquation.html#TauCeti.BranchingRandomWalk.setOf_additiveMartingaleLimit_eq_zero_ae_eq_extinction)). It is the last clause of Biggins's criterion.
+
+### Notable definitions and infrastructure
+
+- **The family filtration** ([`familyFiltration`](https://taucetiproject.org/docs/TauCeti/Probability/BranchingRandomWalk/BranchingProperty.html#TauCeti.BranchingRandomWalk.familyFiltration)) sees the families at every address shorter than n, unused addresses included, and generates the field σ-algebra. The martingale is adapted to it, and §3.4's density identity will use it.
+- **The tilted step law** ([`stepLaw`](https://taucetiproject.org/docs/TauCeti/Probability/BranchingRandomWalk/Intensity.html#TauCeti.BranchingRandomWalk.stepLaw)) is the exponential tilt ν_t of the offspring intensity, with Campbell's formula for both. It is a probability law at admissible t. The spine's displacements and the one-family test of §4.1 are expressed through it.
+- **The additive martingale** ([`additiveMartingale`](https://taucetiproject.org/docs/TauCeti/Probability/BranchingRandomWalk/AdditiveMartingale.html#TauCeti.BranchingRandomWalk.additiveMartingale)) has mean one and converges almost surely. Its limit is a measurable liminf version, which vanishes outside the admissible parameters. Biggins's theorem is a statement about this object.
+
+### Roadmap coverage
+
+Layer 1 is done except for §1.3, the comparison with Bienaymé–Galton–Watson trees. §1.1, the branching property of §1.2 and the extinction theory of §1.4 are proved, including the roadmap's checks. The tree index holds the supplier law [`bgwLaw`](https://taucetiproject.org/docs/TauCeti/Probability/GaltonWatson/Tree.html#MeasureTheory.Measure.bgwLaw) and the pruning API, but no comparison for this field. Layer 2 is done except for §2.3. The intensity, the tilt and the many-to-one identities of §§2.1–2.2 are in the tree index, although the previous snapshot called them missing. There is no minimum M_n, left-finiteness bound or attainment result. Layer 3 is partial. The martingale, its convergence and the smoothing equation with its zero event (§§3.1–3.2) are proved. The marked law with a distinguished path (§3.3) and the densities on the past (§3.4) are not. Layers 4 and 5 are untouched: the tree index has no uniform-integrability criterion, one-family log test or leftmost-particle speed. A derivative martingale and stopping lines also appear in this namespace, but the README places both outside this roadmap's scope.
+
+## The frontier
+
+- **The spine (§3.3)** — build the marked law in which a size-biased family carries a selected child at each step, show the selected displacements are independent with law ν_t, and show the sibling subfields stay independent copies of the field. Its prerequisites are in place.
+- **Left finiteness and the minimum (§2.3)** — define M_n in the extended reals, bound the expected count below b by e^{tb}m(t)^n, and deduce local finiteness and attainment. This needs only §2.2 and unlocks §5.1.
+- **Densities on the past (§3.4)** — prove that the field marginal of the spine law has density Z_n on the family filtration, along with the first-departure formula. Needs §3.3.
+- **Speed lower bound (§5.1)** — show that the speed v is finite and use Borel–Cantelli to get eventual strict inequality above every line of slope less than v. Needs §2.3.
+- **Comparison with Bienaymé–Galton–Watson trees (§1.3)** — identify the pruned degree field with the present addresses under the finite, initial-segment hypothesis, and match its law with `bgwLaw`.

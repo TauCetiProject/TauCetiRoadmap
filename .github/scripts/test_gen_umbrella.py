@@ -1125,10 +1125,11 @@ class GenUmbrellaTest(unittest.TestCase):
         code, output = self.run_script("--fix")
         assert code == 0, output
 
-    def items(self) -> dict[str, dict]:
-        """slug -> {area, desc, serves, needs} of the generated target list."""
+    def items(self, root: pathlib.Path | None = None) -> dict[str, dict]:
+        """slug -> {area, desc, serves, needs} of the generated target list of `root` (this test's tree
+        when none is given)."""
         out, area = {}, None
-        text = (self.root / "umbrellas" / "GRH-targets.md").read_text(encoding="utf-8")
+        text = ((root or self.root) / "umbrellas" / "GRH-targets.md").read_text(encoding="utf-8")
         for line in text.splitlines():
             if line.startswith("## "):
                 area = line[3:]
@@ -1294,11 +1295,9 @@ class GenUmbrellaTest(unittest.TestCase):
         return root
 
     def items_of(self, root: pathlib.Path) -> dict[str, dict]:
-        self.root, saved = root, self.root
-        try:
-            return self.items()
-        finally:
-            self.root = saved
+        """`items` of another tree. It reads only `root` and never touches `self.root`, so the tests that
+        call it from worker threads each read their own tree."""
+        return self.items(root)
 
     def test_needs_are_written_in_full(self) -> None:
         reduced = self.root / "reduced"
@@ -1330,11 +1329,7 @@ class GenUmbrellaTest(unittest.TestCase):
 """})
         code, output = self.run_script("--fix", root=reduced)
         assert code == 0, output
-        self.root, saved = reduced, self.root
-        try:
-            items = self.items()
-        finally:
-            self.root = saved
+        items = self.items(reduced)
         # every stated need is written, the one another need implies too
         assert items["Fam.1.1"]["needs"] == ["Fam.1.2", "Fam.1.3"], items["Fam.1.1"]
         assert items["Fam.2.1"]["needs"] == ["Fam.2.2", "Fam.2.3", "Fam.2.4"], items["Fam.2.1"]
@@ -1495,12 +1490,8 @@ Delta §1.1; 1.5; Layer 2.
 """})
         code, output = self.run_script("--fix", root=colon)
         assert code == 0, output
-        self.root, saved = colon, self.root
-        try:
-            items = self.items()
-            umbrella = tomllib.loads((colon / "umbrellas" / "GRH.toml").read_text(encoding="utf-8"))
-        finally:
-            self.root = saved
+        items = self.items(colon)
+        umbrella = tomllib.loads((colon / "umbrellas" / "GRH.toml").read_text(encoding="utf-8"))
         assert sorted(s for s in items if s.startswith("Colon.")) == [
             "Colon.X.0-alpha.1", "Colon.X.0-alpha.2", "Colon.X.0-beta.1", "Colon.X.0-beta.2"], sorted(items)
         assert items["Colon.X.0-alpha.1"]["desc"] == "§X.0:alpha.1 First", items["Colon.X.0-alpha.1"]

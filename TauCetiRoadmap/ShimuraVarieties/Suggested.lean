@@ -42,7 +42,8 @@ carriers:
 
 * Layers 0–1's component decomposition, abelianized component formula and
   analytic tower require pure Shimura data, their Hermitian domains and the
-  effective arithmetic analytic quotients.
+  effective arithmetic analytic quotients; of these, pure Shimura data are at the pin
+  (`TauCeti.Shimura.PureDatum`, in `TauCeti/Geometry/Shimura/ShimuraData/Pure.lean`).
 * Layers 2–3's Baily–Borel compactification, finite generation, Koecher principle
   and Borel algebraicity require those quotients, the admissible automorphic
   section ring, complex analytic spaces and scheme analytification. The

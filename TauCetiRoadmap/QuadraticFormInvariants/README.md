@@ -272,7 +272,7 @@ holds it.
 ### 0C. Binary forms in normal form
 
 - **Binary forms in normal form** (Tau Ceti's, consumed;
-  `TauCeti/LinearAlgebra/QuadraticForm/Binary.lean`), both about units `a b c d`:
+  `TauCeti/LinearAlgebra/QuadraticForm/Binary/Basic.lean`), both about units `a b c d`:
   - **representation normal form** (Lam I.2.3 (2)),
     `TauCeti.mem_unitValueSet_binary_iff_equivalent`: `c` is represented by `⟨a,b⟩` if and
     only if `⟨a,b⟩ ≅ ⟨c, abc⟩`. The second coefficient is `abc` because its square class must
@@ -398,7 +398,7 @@ they are not isometric, because one is positive definite and the other is negati
 
 - Chain equivalence in one instance: `⟨1,1⟩ ≅ ⟨2,2⟩` over `ℚ`, because both forms represent
   `2` and both have discriminant `1`, exhibited as a single binary step. Tau Ceti checks the
-  isometry in `TauCeti/LinearAlgebra/QuadraticForm/Binary.lean`.
+  isometry in `TauCeti/LinearAlgebra/QuadraticForm/Binary/Basic.lean`.
 - The rank-one boundary: `⟨1⟩ ≅ ⟨4⟩` over `ℚ`, and no diagonal chain joins them
   (`TauCeti.exists_rankOne_equivalent_not_diagonalChain`); and the function that reads off
   the coefficient in rank one and is `1` in every other rank is invariant under both kinds of
@@ -413,7 +413,7 @@ they are not isometric, because one is positive definite and the other is negati
 Mathlib's `QuadraticMap`, `weightedSumSquares`, `QuadraticMap.Equivalent`,
 `QuadraticMap.Anisotropic`, `Equiv.Perm` and `Relation.ReflTransGen`. Tau Ceti's
 `TauCeti/FieldTheory/SquareClassGroup/`, `TauCeti/LinearAlgebra/QuadraticForm/Representation.lean`,
-`TauCeti/LinearAlgebra/QuadraticForm/Binary.lean`,
+`TauCeti/LinearAlgebra/QuadraticForm/Binary/Basic.lean`,
 `TauCeti/LinearAlgebra/QuadraticForm/Diagonal/` and
 `TauCeti/LinearAlgebra/QuadraticForm/RegularFormClass/`. No other roadmap. Each section states its
 own needs.
@@ -2103,7 +2103,7 @@ The crossed-product theory and the comparison built from it are Tau Ceti's
   (`TauCeti.TwoCocycle.inflateClass_quadratic_eq_h2MuToUnits_cup`). Hence `(a) ∪ (b) = 0` if and
   only if `b` is a norm from `L`. The case where `a` is a square is separate and trivial.
 
-  *Needs:* milestone 2.8; Layer 7A.
+  *Needs:* milestone 2 (its inflation theorem), and milestone 3 for the converse; Layer 7A.
 
 Surjectivity holds on both sides, `TauCeti.BrauerGroup.exists_galoisCocycle_brauerClass_eq` for
 Brauer classes and `TauCeti.exists_galoisCocycle_inflateClass` for cohomology classes, and the two
@@ -2909,7 +2909,7 @@ roadmap declares no copy of it. One line per cited name or section, old → new:
 
   | Layer | Native files | Principal declarations |
   |---|---|---|
-  | 0 | `FieldTheory/SquareClassGroup/{Basic,Multiplicative}.lean`, `LinearAlgebra/QuadraticForm/RegularFormClass/{Basic,Descent,Semiring}.lean`, `LinearAlgebra/QuadraticForm/Diagonal/`, `LinearAlgebra/QuadraticForm/{Representation,Binary}.lean` | `TauCeti.SquareClassGroup`, `TauCeti.RegularFormClass`, `TauCeti.formClass`, `TauCeti.RegularFormClass.liftDiagonal`, `TauCeti.DiagonalChain`, `QuadraticMap.unitValueSet` |
+  | 0 | `FieldTheory/SquareClassGroup/{Basic,Multiplicative}.lean`, `LinearAlgebra/QuadraticForm/RegularFormClass/{Basic,Descent,Semiring}.lean`, `LinearAlgebra/QuadraticForm/Diagonal/`, `LinearAlgebra/QuadraticForm/{Representation,Binary/Basic}.lean` | `TauCeti.SquareClassGroup`, `TauCeti.RegularFormClass`, `TauCeti.formClass`, `TauCeti.RegularFormClass.liftDiagonal`, `TauCeti.DiagonalChain`, `QuadraticMap.unitValueSet` |
   | 1 | `LinearAlgebra/QuadraticForm/Hyperbolic.lean`, `Witt/{Decomposition,Cancellation,Extension}.lean`, `OrthogonalGroup/Basic.lean`, `CartanDieudonne/Basic.lean` | `TauCeti.hyperbolicPlane`, `TauCeti.exists_hyperbolicPlane_prod_equivalent` |
   | 2 | `Algebra/Quaternion/{NormForm,Split,SquareSplit,Steinberg,SymbolEquiv,AlgEquiv,SplittingCriterion,Binary}.lean` | `QuaternionAlgebra.normForm`, `TauCeti.QuaternionAlgebra.nonempty_algEquiv_matrix_tfae` |
   | 3 | `LinearAlgebra/QuadraticForm/RegularFormClass/{Discriminant,BaseChange}.lean` | `TauCeti.RegularFormClass.discr`, `TauCeti.RegularFormClass.signedDiscr` |

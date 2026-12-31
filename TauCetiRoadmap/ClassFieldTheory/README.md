@@ -1164,6 +1164,51 @@ Tau Ceti `normGroup`, `index_normGroup_of_isMulCommutative`, `Subgroup.signIndic
   `N(y) = y² + y = t⁻¹` and `η(t) = 1`. The conductor exponent is `2` (§7.1, Checks), so `η` is
   trivial on `U(K,2)` and not on `U(K,1) = ⟨1 + t⟩·U(K,2)`, whence `η(1 + t) = −1`.
 
+### 7.3 Uniqueness of the local Artin map
+
+Let `K` be a nonarchimedean local field, in either characteristic, and `r : Kˣ → G_K^ab` a
+homomorphism such that
+
+- (Frobenius) for every uniformizer `π`, every lift `σ ∈ G_K` of `r(π)` is an arithmetic Frobenius
+  lift (`IsArithFrobeniusLift K σ`);
+- (norms) for every finite abelian Galois `L/K` inside `AlgebraicClosure K`, `x ∈ Kˣ` and lift
+  `σ` of `r(x)`, if the restriction of `σ` to `L` is trivial then `x ∈ normGroup K L`.
+
+Then `r = artinMap K` (`eq_artinMap_of_isArithFrobeniusLift_of_normGroup`). `artinMap K` itself
+satisfies both conditions: the first is `isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`, and
+the second, even as an equivalence, is
+`mem_normGroup_iff_restrictNormalHom_eq_one_of_mk_eq_artinMap`. Only the stated direction of the
+norm condition, and only at uniformizers, enters the argument below; a consumer has the weaker
+hypothesis to verify. This is the uniqueness clause of [Milne, *Class Field Theory*, I Theorem 1.1];
+the proof there (I Theorem 1.13) uses the local existence theorem, which the following argument does
+not, so it holds in either characteristic. The uniformizers generate `Kˣ`, and `G_K^ab` is the limit
+of the `Gal(L/K)` over finite abelian `L/K`, so it suffices that `r(π)` and `artinMap K π` agree on
+every such `L`. Let `d` be divisible by `[L : K]`, `K_d` the unramified extension of degree `d`
+(`existsUnique_isUnramified_finrank_eq`), and `M` the fixed field of `r(π)` in `LK_d`. The order of
+`r(π)` on `LK_d` is the least common multiple of its orders on `L`, which divides `[L : K]`, and on
+`K_d`, which is `d` by the Frobenius condition; so it is `d`. Hence `M ∩ K_d = K` and `MK_d = LK_d`.
+By the norm condition for `M`, `π ∈ N_{M/K}Mˣ`, so `artinMap K π` is trivial on `M`; it is Frobenius
+on `K_d`, and so agrees with `r(π)`, which is also trivial on `M` and Frobenius on `K_d`, on `MK_d =
+LK_d ⊇ L`.
+
+**Checks.**
+
+- The geometric Artin map `geometricArtinMap` satisfies the norm condition but not the Frobenius
+  condition, and differs from `artinMap`: the Frobenius condition cannot be dropped.
+- The norm condition cannot be dropped either. Choose a unit `ε` with `artinMap K ε ≠ 1` (the norm
+  group of a totally ramified quadratic `L/K` has index `2` and contains a uniformizer, so it
+  omits a unit), and put `r(x) = artinMap K (x · ε^{v(x)})`. Then `r` is a homomorphism,
+  `π ↦ πε` permutes the uniformizers, so `r` satisfies the Frobenius condition, and
+  `r(π) = artinMap K π · artinMap K ε ≠ artinMap K π`; by this section it fails the norm
+  condition.
+- The trivial homomorphism satisfies the Frobenius condition for no `K` and fails the norm
+  condition at the unramified quadratic extension `L`, whose norm group has index `2` in `Kˣ`.
+
+*Needs:* §7.1; Tau Ceti `TauCeti.ClassFieldTheory.artinMap`,
+`mem_normGroup_iff_restrictNormalHom_eq_one_of_mk_eq_artinMap`,
+`isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`, `existsUnique_isUnramified_finrank_eq`,
+`TauCeti.IsArithFrobeniusLift`, `TauCeti.normGroup`, `TauCeti.IsUniformizer`.
+
 ### Examples
 
 In ℚ₃(ζ₉)/ℚ₃ at depth 2 the finite image of the absolute unit image is 1, and G² = 1, whereas the lower group has order 3. The conductor sum is 9 and the maximum is 2.
@@ -2276,6 +2321,9 @@ GlobalQuadraticForms §4.2 consumes the first fundamental inequality of Layer 10
 quadratic Hasse norm theorem of Layer 13. QuadraticFormInvariants consumes the cohomological
 Hilbert symbol of Layer 5 and Tau Ceti's comparisons of its norm-equation symbol with it. PadicPeriodRings and LocalAnabelianGeometry use the absolute
 unit-filtration comparison; none supplies an input to this roadmap.
+HigherLocalClassFieldTheoryFesenko §4.7 and HigherLocalClassFieldTheoryKato §2.4 consume the
+characterization of `artinMap` of §7.3 to compare their reciprocity maps with it in dimension
+one.
 ExplicitNumberFields consumes the change of base field of §11.2, AutomorphicPadicLFunctionsPartII the ray class tower of §13.2, and ComplexMultiplicationAndExplicitReciprocityPartII the norm image of §13.3.
 FunctionFieldArithmetic §4.11 builds the quadratic character of a function field from the local
 norm characters of §7.2.
@@ -2787,7 +2835,7 @@ The declarations below supply the native arithmetic and cohomology contracts.
 | class fields as subfields | `classField`, `classField_le_classField_iff`, `galClassFieldEquiv` |
 | the local Brauer group and invariant | `Br`, `invMap`, `unitsRep` |
 | local class formation and finite local reciprocity | `localClassFormation`, `localArtinEquiv`, `localArtinMap`, `normResidue`, `normGroup` |
-| the absolute local Artin map | `artinMap`, `artinMap_restrict`, `artinMap_norm`, `artinMap_congr`, `continuous_artinMap`, `denseRange_artinMap`, `ker_artinMap_eq_iInf`, `inertiaSubgroup`, `mem_inertiaSubgroup_of_mk_eq_artinMap`, `map_artinMap_unitFiltration_zero` |
+| the absolute local Artin map | `artinMap`, `mem_normGroup_iff_restrictNormalHom_eq_one_of_mk_eq_artinMap`, `existsUnique_isUnramified_finrank_eq`, `artinMap_restrict`, `artinMap_norm`, `artinMap_congr`, `continuous_artinMap`, `denseRange_artinMap`, `ker_artinMap_eq_iInf`, `inertiaSubgroup`, `mem_inertiaSubgroup_of_mk_eq_artinMap`, `map_artinMap_unitFiltration_zero` |
 | local norm subgroups and abelian layers | `localNormSubgroup`, `isOpen_localNormSubgroup`, `finiteIndex_localNormSubgroup`, `localNormSubgroup_mono`, `localNormSubgroup_sup`, `localNormSubgroup_inf_of_isAbelian`, `localNormSubgroup_maximalAbelianLayer`, `localAbelianGaloisEquiv`, `index_localNormSubgroup` |
 | local coefficients and local Tate duality | `GalRep`, `muNRep`, `tateDual`, `tateDualityPairing`, `dualityMap0_kummerCoeff_bijective`, `dualityMap1_kummerCoeff_bijective`, `dualityMap2_kummerCoeff_bijective`, `subsingleton_h3_unitsRep` |
 | ramification and conductors | `unitFiltration`, `LocalFieldsRamification.upperRamificationGroup`, `discriminantExponent` |

@@ -1,0 +1,39 @@
+[[section]]
+key = "AlgebraicTopology.Layer7"
+from_fp = "036c340470fc"
+to_fp = "25af5db58f22"
+fp_rule = 1
+kind = "strengthened"
+note = "Layer 7 gains section 7.3a, the signed Euler valuation of polyhedral partitions, and its Needs line now names GeometricTopology 11.1a for it."
+
+[[section]]
+key = "AlgebraicTopology.7.1"
+from_fp = "79d3399c4725"
+to_fp = "18f898224c02"
+fp_rule = 1
+kind = "editorial"
+note = "The layer's Needs line gains the joint triangulation of GeometricTopology 11.1a, which only the new section 7.3a uses. What this section requires is unchanged."
+
+[[section]]
+key = "AlgebraicTopology.7.2"
+from_fp = "2a81458221bd"
+to_fp = "d486fda5db9a"
+fp_rule = 1
+kind = "editorial"
+note = "The layer's Needs line gains the joint triangulation of GeometricTopology 11.1a, which only the new section 7.3a uses. What this section requires is unchanged."
+
+[[section]]
+key = "AlgebraicTopology.7.3"
+from_fp = "439a0d1f58c1"
+to_fp = "e0ca615e9a8f"
+fp_rule = 1
+kind = "editorial"
+note = "The layer's Needs line gains the joint triangulation of GeometricTopology 11.1a, which only the new section 7.3a uses. What this section requires is unchanged."
+
+[[section]]
+key = "AlgebraicTopology.7.4"
+from_fp = "c8cb86ac925b"
+to_fp = "c68aac31ff05"
+fp_rule = 1
+kind = "editorial"
+note = "The layer's Needs line gains the joint triangulation of GeometricTopology 11.1a, which only the new section 7.3a uses. What this section requires is unchanged."

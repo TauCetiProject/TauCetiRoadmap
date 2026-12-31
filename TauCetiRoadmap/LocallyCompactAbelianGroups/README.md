@@ -51,8 +51,8 @@ the same way. The Poisson summation formula for the closed subgroup `H` says tha
 discrete subgroup with compact quotient this is the summation formula with the covolume factor.
 
 The Pontryagin duality theorem itself, Fourier inversion and the Plancherel theorem are
-[VonNeumannAlgebras](../VonNeumannAlgebras/README.md) Layer 11's, proved there from the
-commutative reduced group C*-algebra without any structure theory; this roadmap consumes them.
+proved in [VonNeumannAlgebras §11.12](../VonNeumannAlgebras/README.md#1112-fourier-inversion-plancherel-and-pontryagin-duality)
+from the commutative reduced group C*-algebra without using the LCA structure theorem.
 [BanachAlgebras](../BanachAlgebras/README.md) Layer 7 supplies the identification of the
 characters of `L¹(G)` with the dual group and the duals of `ℝ`, `ℤ` and the circle.
 [AnalyticNumberTheoryPartII](../AnalyticNumberTheoryPartII/README.md) supplies quotient measures
@@ -86,7 +86,7 @@ targets are §0.7, §1.4, §2.2, §2.3 and §4.1.
 
 ### Generality and encoding
 
-- **Hausdorff.** Layers 1 to 4 assume `[T2Space G]`, as VonNeumannAlgebras Layer 11 does. Nothing
+- **Hausdorff.** Layers 1 to 4 assume `[T2Space G]`, as VonNeumannAlgebras §11.12 does. Nothing
   is lost: §1.3 proves that the dual of a locally compact group is the dual of its Hausdorff
   quotient. Layer 0 states each result with the separation it uses.
 - **Multiplicative convention.** The general theory is stated for multiplicative groups,
@@ -122,12 +122,12 @@ targets are §0.7, §1.4, §2.2, §2.3 and §4.1.
   preimage in `G` of a null set of `G ⧸ H` need not be null, so statements that hold for almost
   every coset are not restated as holding for almost every element of `G`.
 - **Fourier convention.** The transform is `f̂(χ) = ∫ f(x) χ(x) dμ(x)`, without conjugation, and
-  inversion carries the conjugate, as in VonNeumannAlgebras Layer 11 and BanachAlgebras §7.5. The
+  inversion carries the conjugate, as in VonNeumannAlgebras §11.12 and BanachAlgebras §7.5. The
   Poisson formula therefore has `conj(χ(x))` on the dual side.
 - **Lie groups.** The class of groups `ℝ^m × 𝕋^n × D` is characterized by the absence of small
   subgroups, and §2.5 shows that these are the locally compact abelian groups that carry a Lie
-  group structure. The statement that a locally Euclidean group has no small subgroups is not
-  proved here.
+  group structure. The statement that a locally Euclidean group has no small subgroups is proved
+  in LocallyCompactGroupsAndGleasonYamabe §4.1.
 
 ### Notation
 
@@ -140,9 +140,9 @@ targets are §0.7, §1.4, §2.2, §2.3 and §4.1.
   compact when `G` is discrete and discrete when `G` is compact. The dual of a continuous
   homomorphism `f : G →ₜ* H` is `PontryaginDual.map f : Ĥ →ₜ* Ĝ`, `χ ↦ χ ∘ f`, written `f̂`.
 - **Evaluation.** `ev : G → PontryaginDual (PontryaginDual G)`, `ev(x)(χ) = χ(x)`. For an LCA
-  group VonNeumannAlgebras Layer 11 proves that `ev` is an isomorphism of topological groups,
-  natural in `G`. This is *the duality theorem*. The same layer's earlier statement, that `ev` is
-  injective, is *point separation*: for `x ≠ 1` there is `χ` with `χ(x) ≠ 1`.
+  group VonNeumannAlgebras §11.12 proves that `ev` is an isomorphism of topological groups,
+  natural in `G`. This is *the duality theorem*. The injectivity of `ev` in VonNeumannAlgebras
+  V11.DoubleDualEmbedding is *point separation*: for `x ≠ 1` there is `χ` with `χ(x) ≠ 1`.
 - **Standard groups.** `ℝ^n` is `Multiplicative (Fin n → ℝ)`, `ℤ^n` is
   `Multiplicative (Fin n → ℤ)`, `𝕋` is Mathlib's `Circle` and `𝕋^n` is `Fin n → Circle`, with
   `𝕋^I` for `I → Circle`. The covering `ℝ → 𝕋` is `Circle.exp`, `t ↦ e^(it)`, with kernel `2πℤ`.
@@ -166,7 +166,7 @@ targets are §0.7, §1.4, §2.2, §2.3 and §4.1.
 - **Fourier transform.** For a Haar measure `μ` on `G` and `f ∈ L¹(μ)`, `f̂(χ) = ∫ f(x) χ(x) dμ(x)`
   for `χ ∈ Ĝ` (`fourierTransform μ f χ`). The *dual measure* `μ̂` is the Haar measure on `Ĝ` for
   which `f(x) = ∫ f̂(χ) conj(χ(x)) dμ̂(χ)` whenever `f ∈ L¹(μ)` is continuous and `f̂ ∈ L¹(μ̂)`; it
-  is VonNeumannAlgebras Layer 11's.
+  is defined in VonNeumannAlgebras §11.12.
 - **Names.** Lean names for targets are suggestions for declarations in Tau Ceti under
   `TauCeti/Topology/Algebra/PontryaginDual/` (Layers 1 and 3),
   `TauCeti/Topology/Algebra/Group/` (Layers 0 and 2) and `TauCeti/Analysis/Fourier/Pontryagin/`
@@ -351,6 +351,12 @@ trivial one. Prove, for topological groups not necessarily commutative:
 (Tao, *Hilbert's fifth problem and related topics*, author's draft, Definition 1.5.6 and
 Exercises 1.5.6 and 1.5.8.)
 
+*In Tau Ceti:* `TauCeti.HasNoSmallSubgroups` (the predicate); `TauCeti.HasNoSmallSubgroups.subgroup`,
+`TauCeti.hasNoSmallSubgroups_prod_iff`, `TauCeti.hasNoSmallSubgroups_of_discreteTopology`,
+`TauCeti.hasNoSmallAddSubgroups_of_normedAddCommGroup` (the first bullet, the normed case in
+additive form, for a normed additive group with `‖n • x‖ = |n| ‖x‖` for `n : ℤ`);
+`TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup` (the last bullet).
+
 **Checks.**
 
 - `ℤ_p` has small subgroups: every neighbourhood of `0` contains some `p^nℤ_p`.
@@ -491,8 +497,8 @@ Mathlib has `PontryaginDual` with `PontryaginDual.map`, `map_one`, `map_comp`, `
 
 - For an LCA group `G`, `PontryaginDual.eval : G →ₜ* PontryaginDual (PontryaginDual G)` and
   `PontryaginDual.evalEquiv : G ≃ₜ* PontryaginDual (PontryaginDual G)`, with naturality
-  `map (map f) ∘ eval = eval ∘ f`. These package VonNeumannAlgebras Layer 11's theorems as
-  declarations; no proof of duality is given here.
+  `map (map f) ∘ eval = eval ∘ f`. These declarations package the evaluation map and duality
+  theorem from VonNeumannAlgebras V11.DoubleDualEmbedding and §11.12.
 - `ContinuousMulEquiv.pontryaginDual : (G ≃ₜ* H) → (Ĥ ≃ₜ* Ĝ)`.
 - `PontryaginDual.prodEquiv : PontryaginDual (G × H) ≃ₜ* PontryaginDual G × PontryaginDual H`,
   `χ ↦ (χ ∘ inl, χ ∘ inr)`, for arbitrary commutative topological groups (`exists_prodEquiv`
@@ -514,7 +520,8 @@ Mathlib has `PontryaginDual` with `PontryaginDual.map`, `map_one`, `map_comp`, `
 - For `F = ℤ/4`, `F̂` is cyclic of order `4`, generated by `j ↦ i^j`.
 - The dual of `ℝ × ℤ/2` is isomorphic to `ℝ × ℤ/2`, and the dual of `ℝ × ℤ` to `ℝ × 𝕋`.
 
-*Needs:* VonNeumannAlgebras Layer 11 (V11.DoubleDualEmbedding and the duality theorem);
+*Needs:* VonNeumannAlgebras V11.DoubleDualEmbedding (the closed embedding);
+VonNeumannAlgebras §11.12 (biduality and naturality);
 BanachAlgebras A7.StandardDuals; Mathlib `PontryaginDual`, `PontryaginDual.map`,
 `ContinuousMonoidHom.inl`, `ContinuousMonoidHom.inr`,
 `CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity`; Tau Ceti
@@ -564,7 +571,8 @@ written `S^⊥` and `T_⊥`. Prove:
 - `G = ℤ/6` and `H` generated by `2`: `H^⊥` is the group of characters `j ↦ ζ^j` with
   `ζ² = 1`, of order `2`, the index of `H`.
 
-*Needs:* §1.1; VonNeumannAlgebras Layer 11 (point separation and the duality theorem); Mathlib
+*Needs:* §1.1; VonNeumannAlgebras V11.DoubleDualEmbedding (point separation);
+VonNeumannAlgebras §11.12 (biduality); Mathlib
 `PontryaginDual`, `Subgroup.topologicalClosure`, `QuotientGroup`.
 
 ### 1.3 The dual of a quotient
@@ -641,7 +649,7 @@ commutative topological group extends to the group, by divisibility of the circl
   homeomorphism (§0.1).
 - Extension is not unique: the extensions of a character of `H` form a coset of `H^⊥`.
 
-*Needs:* §§1.1–1.3; VonNeumannAlgebras Layer 11 (the duality theorem and its naturality); Mathlib
+*Needs:* §§1.1–1.3; VonNeumannAlgebras §11.12 (the duality theorem and its naturality); Mathlib
 `IsOpenQuotientMap`, `Module.Baer.of_divisible`.
 
 ### 1.5 Compact, open and discrete
@@ -790,7 +798,7 @@ For an LCA group `G` prove:
 - `(ℤ/2)^I` for uncountable `I` is compact and not metrizable; its dual, the direct sum of `I`
   copies of `ℤ/2`, is uncountable.
 
-*Needs:* §1.1; VonNeumannAlgebras Layer 11 (the duality theorem); Mathlib
+*Needs:* §1.1; VonNeumannAlgebras §11.12 (the duality theorem); Mathlib
 `ContinuousMonoidHom.locallyCompactSpace_of_hasBasis`, `SigmaCompactSpace`,
 `TopologicalSpace.MetrizableSpace`, `SecondCountableTopology`,
 `IsUniformGroup.uniformity_countably_generated`, `UniformSpace.metrizableSpace`.
@@ -837,8 +845,8 @@ Deduce:
   small subgroups.
 - For `K = 𝕋 × ℤ/2` the dual is `ℤ × ℤ/2`, generated by two elements.
 
-*Needs:* §§0.4, 1.1, 1.4, 1.7; VonNeumannAlgebras Layer 11 (point separation and the duality
-theorem); Mathlib `AddCommGroup.equiv_free_prod_directSum_zmod`.
+*Needs:* §§0.4, 1.1, 1.4, 1.7; VonNeumannAlgebras V11.DoubleDualEmbedding (point separation);
+VonNeumannAlgebras §11.12 (biduality); Mathlib `AddCommGroup.equiv_free_prod_directSum_zmod`.
 
 ### 2.2 The principal structure theorem
 
@@ -851,8 +859,8 @@ annihilator `N^⊥` is the dual of `G ⧸ N` (§1.3), hence discrete, and `Ĝ �
 `Δ` discrete and `a + b = n`. By the duality theorem and §1.1, `G` is isomorphic to the dual of
 that group, `ℝ^a × ℤ^b × Δ̂`, and `Δ̂` is compact.
 
-The route is not circular. The duality theorem is VonNeumannAlgebras Layer 11's, proved there
-from the Plancherel theorem for the commutative C*-algebra `C*_r(G)` with no structure theory.
+VonNeumannAlgebras §11.12 proves this duality theorem from the Plancherel theorem for the
+commutative C*-algebra `C*_r(G)` without using the LCA structure theorem.
 §§1.3 and 1.4 use that theorem and Layer 0. §§0.6 and 0.7 use no characters. Rudin, Ch. 2, and
 Deitmar–Echterhoff, Ch. 3–4, take the same route. Hewitt–Ross (§9, then §24) and Morris prove
 the structure theorem first, by a longer argument inside the group, and deduce the duality
@@ -877,7 +885,7 @@ compact and connected.
   `ℚ_p`, which is not compact.
 - `G = ℝ^×`, the nonzero reals: `a = 1`, `b = 0`, `K = {±1}`.
 
-*Needs:* §§0.3, 0.6, 0.7, 1.1, 1.3, 1.4; VonNeumannAlgebras Layer 11 (the duality theorem).
+*Needs:* §§0.3, 0.6, 0.7, 1.1, 1.3, 1.4; VonNeumannAlgebras §11.12 (the duality theorem).
 
 ### 2.3 Injectivity, projectivity and splitting
 
@@ -936,7 +944,7 @@ Ch. VII §3, for groups with a proper homomorphism to the positive reals.)
 - `G = ℝ^×` with `N = |·|`: the kernel is `{±1}` and `G ≅ {±1} × ℝ`. `G = ℚ_p^×` with
   `N = |·|_p`: the range is `{pⁿ}`, the kernel is `ℤ_p^×`, compact, and `G ≅ ℤ_p^× × ℤ`.
 
-*Needs:* §§0.1, 0.5, 0.6, 1.1, 1.4, 2.2; VonNeumannAlgebras Layer 11 (the duality theorem and
+*Needs:* §§0.1, 0.5, 0.6, 1.1, 1.4, 2.2; VonNeumannAlgebras §11.12 (the duality theorem and
 its naturality); Mathlib `isProperMap_iff_isClosedMap_and_compact_fibers`, `Real.log`; Tau Ceti
 `ContinuousMulEquiv.kerProdOfRightInverse`.
 
@@ -1024,7 +1032,7 @@ Prove:
 - `G = ℝ × ℤ`: `m = 1`, `n = 0`, `D ≅ ℤ`, and the dual `ℝ × 𝕋` is generated by the compact set
   `[−1, 1] × 𝕋`.
 
-*Needs:* §§0.4, 0.5, 0.6, 1.1, 2.1, 2.2, 2.4; VonNeumannAlgebras Layer 11 (the duality theorem);
+*Needs:* §§0.4, 0.5, 0.6, 1.1, 2.1, 2.2, 2.4; VonNeumannAlgebras §11.12 (the duality theorem);
 Mathlib `LieGroup`, `ChartedSpace`; Tau Ceti `TauCeti.lieExpAddMonoidHom`,
 `TauCeti.isOpenMap_lieExp`, `TauCeti.range_lieExp`,
 `TauCeti.discreteTopology_ker_lieExpAddMonoidHom`.
@@ -1080,7 +1088,7 @@ hypothesis are the elementary groups.
 - `ℤ ≤ ℝ`: `ℝ` has `(a, b) = (1, 0)` and `ℤ` has `(a', b') = (0, 1)`, so `b' ≤ b` is false while
   `a' + b' ≤ a + b` holds.
 
-*Needs:* §§0.1, 0.2, 0.3, 0.5, 1.1, 1.4, 2.2, 2.3, 2.5; VonNeumannAlgebras Layer 11 (the duality
+*Needs:* §§0.1, 0.2, 0.3, 0.5, 1.1, 1.4, 2.2, 2.3, 2.5; VonNeumannAlgebras §11.12 (the duality
 theorem).
 
 ### 2.7 Approximation by elementary groups
@@ -1314,18 +1322,17 @@ Reiter–Stegeman, §3.3–3.4; Deitmar–Echterhoff, §1.5.)
 
 ### 4.2 Dual measures
 
-The dual measure `μ̂` of a Haar measure `μ` on `G` is VonNeumannAlgebras Layer 11's: the Haar
+The dual measure `μ̂` of a Haar measure `μ` on `G` is defined in VonNeumannAlgebras §11.12: the Haar
 measure on `Ĝ` for which Fourier inversion and the Plancherel theorem hold. Introduce the
 predicate `IsDualHaar μ ν`, for Haar measures `μ` on `G` and `ν` on `Ĝ`:
 `∫ ‖f̂‖² ∂ν = ∫ ‖f‖² ∂μ` for every continuous compactly supported `f`. Prove:
 
 - for each `μ` exactly one `ν` satisfies `IsDualHaar μ ν` (`existsUnique_isDualHaar`), and it is
-  Layer 11's dual measure;
+  the dual measure of VonNeumannAlgebras §11.12;
 - `IsDualHaar (c • μ) (c⁻¹ • ν)` for `c > 0`;
 - `IsDualHaar ν μ'`, where `μ'` is the image of `μ` under `evalEquiv`: the dual of the dual
   measure is the original measure. *Route:* the dual `ν̂` of `ν` is `c • μ'` for some `c > 0`,
-  and Layer 11's Plancherel theorem for `(ν, ν̂)` holds on `L¹(ν) ∩ L²(ν)`, not only on
-  continuous compactly supported functions. For `f = g * h ≠ 0` with `g`, `h` continuous with
+  and VonNeumannAlgebras §11.12 gives Plancherel for `(ν, ν̂)` on `L¹(ν) ∩ L²(ν)`. For `f = g * h ≠ 0` with `g`, `h` continuous with
   compact support, `f̂ = ĝ ĥ` lies in `L¹(ν) ∩ L²(ν)` and the transform of `f̂` at `eval x` is
   `f(x⁻¹)` by inversion, so `∫ ‖f‖² ∂μ = ∫ ‖f̂‖² ∂ν = c ∫ ‖f‖² ∂μ` and `c = 1`;
 - for an isomorphism `e : G ≃ₜ* G'`, the dual of the image of `μ` is the image of `μ̂` under the
@@ -1349,7 +1356,7 @@ Plancherel theorem for it.)
 - `G` compact with `μ(G) = c` and `f = 1`: `f̂` is `c` at the trivial character and `0`
   elsewhere, `∫ |f̂|² dμ̂ = c² · c⁻¹ = c = ∫ |f|² dμ`.
 
-*Needs:* §1.1; VonNeumannAlgebras Layer 11 (inversion, the Plancherel theorem, the dual Haar
+*Needs:* §1.1; VonNeumannAlgebras §11.12 (inversion, the Plancherel theorem, the dual Haar
 measure and its rescaling); BanachAlgebras A7.CharactersAndUniqueness and A7.StandardDuals;
 Mathlib `MeasureTheory.Measure.IsHaarMeasure`, `MeasureTheory.Measure.prod`.
 
@@ -1369,7 +1376,7 @@ Prove:
   ∫ h : H, f (x * h) ∂μ_H = ∫ χ : H^⊥, f̂(χ) * conj (χ x) ∂ν.
   ```
 
-  *Route:* Fourier inversion on the LCA group `G ⧸ H` (VonNeumannAlgebras Layer 11) applied to
+  *Route:* Fourier inversion on the LCA group `G ⧸ H` (VonNeumannAlgebras §11.12) applied to
   `f^H`.
 - **Poisson summation, pointwise.** `poisson_summation`: if moreover `h ↦ f (x * h)` is
   `μ_H`-integrable for every `x` and `x ↦ ∫ h : H, f (x * h) ∂μ_H` is continuous on `G`, the
@@ -1404,7 +1411,7 @@ Prove:
   measure: an open set containing it meets uncountably many of the sets `ℝ × {y}` in sets of
   positive measure.
 
-*Needs:* §§1.3, 4.1, 4.2; VonNeumannAlgebras Layer 11 (Fourier inversion on `G ⧸ H`).
+*Needs:* §§1.3, 4.1, 4.2; VonNeumannAlgebras §11.12 (Fourier inversion on `G ⧸ H`).
 
 ### 4.4 Compatibility of the dual measures
 
@@ -1444,7 +1451,7 @@ quotient has total mass `c⁻¹`.
 - Covolume: `ℤ ≤ ℝ` has covolume `1`; `2πℤ ≤ ℝ` has covolume `2π · (1/(2π)) = 1` for
   `dy/(2π)`.
 
-*Needs:* §§1.3, 1.4, 4.1–4.3; VonNeumannAlgebras Layer 11 (Fourier inversion).
+*Needs:* §§1.3, 1.4, 4.1–4.3; VonNeumannAlgebras §11.12 (Fourier inversion).
 
 ### 4.5 Lattices and the existing special cases
 
@@ -1520,9 +1527,9 @@ groups (Layer 3). Weil's formula for closed subgroups of LCA groups without coun
 predicate for dual measures and its API, the Poisson summation formula for a closed subgroup and the
 compatibility of dual measures (Layer 4).
 
-**Owned elsewhere.** The duality theorem, point separation, Fourier inversion, the Plancherel
-theorem and the dual Haar measure are VonNeumannAlgebras Layer 11's. The correspondence between
-characters of `L¹(G)` and the dual group, the uniqueness theorems for the transform and the
+**Owned elsewhere.** The duality theorem, Fourier inversion, the Plancherel
+theorem and the dual Haar measure are in VonNeumannAlgebras §11.12, with point separation in
+V11.DoubleDualEmbedding. The correspondence between characters of `L¹(G)` and the dual group, the uniqueness theorems for the transform and the
 duals of `ℝ`, `ℤ` and `𝕋` are BanachAlgebras §7.5's. Quotient measures on second countable
 groups, not necessarily commutative, are AnalyticNumberTheoryPartII §5.3k's; the duality of
 restricted products, local and adelic self-duality and the adelic Poisson formula are its
@@ -1533,16 +1540,18 @@ Character duality for the groups of bounded exponent of arithmetic duality is
 ArithmeticGaloisDuality's. Schwartz–Bruhat functions on elementary groups and Poisson summation
 for lattices in them are HilbertModules/HeisenbergImprimitivity §§2.1–2.3's. The Peter–Weyl
 theorem is RepresentationTheory/CompactGroups Layer 5's; it is not used here, point separation
-for compact abelian groups being a case of Layer 11's. The exponential of a Lie group and its
-local invertibility, used in §0.4, are Tau Ceti's. The elementary criteria for strict maps and
+for compact abelian groups being a case of VonNeumannAlgebras V11.DoubleDualEmbedding. The
+exponential of a Lie group and its local invertibility, used in §0.4, are Tau Ceti's. The elementary criteria for strict maps and
 the closedness of the quotient map by a compact subgroup are Mathlib's (§0.1).
 
 **Not in this roadmap.** Schwartz–Bruhat spaces and distributions on LCA groups. The Bohr
 compactification, almost periodic functions and the duality between the discrete and the Bohr
 topologies, beyond the example `ℝ_d` used in Checks. The converse of §2.3, that `ℝ^n × 𝕋^I` and
 `ℝ^n` times a free discrete group are the only injective and projective LCA groups. The theorem
-that a locally Euclidean topological group has no small subgroups, and the structure theory of
-locally compact groups that are not commutative. Cardinal invariants (weight, density,
+that a locally Euclidean topological group has no small subgroups, the theorem that a locally
+compact group with no small subgroups is a Lie group beyond the commutative case of §2.5, and the
+Gleason–Yamabe structure theory of locally compact groups that are not commutative, which belong
+to LocallyCompactGroupsAndGleasonYamabe. Cardinal invariants (weight, density,
 dimension) and their behaviour under duality. Locally connected and arcwise connected groups.
 Self-dual groups and their classification. Mackey's theory of induced representations and of
 group extensions. Spectral synthesis. Bochner's theorem and positive definite functions, which
@@ -1624,14 +1633,13 @@ about one particular arithmetic group is not.
 
 ### From TauCetiRoadmap.VonNeumannAlgebras
 
-Layer 11, the harmonic-analysis paragraphs for an arbitrary locally compact Hausdorff abelian
-group. **V11.DoubleDualEmbedding**: `ev` is an injective continuous homomorphism and a topological
-embedding with closed range; consumed as point separation by §§1.2 and 2.1. The closing paragraph
-of that block: Fourier inversion for `f ∈ L¹` with `f̂ ∈ L¹`, with the dual Haar measure
-normalized by it; the Plancherel theorem; that `ev` is an isomorphism of topological groups, with
-its naturality; and the compatibility of the dual measure with rescaling. The duality theorem is
-consumed by §§1.1, 1.2, 1.4–1.6, 1.8, 2.1–2.6 and 3.1; inversion and the Plancherel theorem by
-§§4.2–4.4. The Fourier convention `f̂(γ) = ∫ f(x) γ(x) dμ(x)` is that layer's.
+For an arbitrary locally compact Hausdorff abelian group, **V11.DoubleDualEmbedding** proves
+that `ev` is an injective continuous homomorphism and a topological embedding with closed range.
+Sections 1.2 and 2.1 use point separation from this result. **§11.12** supplies the natural
+biduality isomorphism used in §§1.1, 1.2, 1.4–1.6, 1.8, 2.1–2.6 and 3.1. It also supplies
+Fourier inversion for `f ∈ L¹` with `f̂ ∈ L¹`, the Plancherel theorem, and the normalization and
+rescaling of the dual Haar measure used in §§4.2–4.4. The Fourier transform uses
+`f̂(γ) = ∫ f(x) γ(x) dμ(x)`.
 
 ### From TauCetiRoadmap.BanachAlgebras
 

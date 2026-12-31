@@ -2,19 +2,20 @@ module
 
 public import Mathlib
 public import TauCeti.SetTheory.Cardinal.Partition.Basic
-public import TauCetiRoadmap.TransitiveModelsAndAbsoluteness.Suggested
+public import TauCeti.ModelTheory.SetTheory.ZFC
+public import TauCeti.ModelTheory.SetTheory.ZFSet
 
 /-!
 # Measurable cardinals and ultrapowers of the universe: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's principal
 definitions and headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`.
-Every definition has a real body except the ultrapower embedding `embedding`, which is data
-whose construction is the content of README 2.2 (Łoś's theorem for the collapsed ultrapower).
-Every other target, with its API and its Checks, is specified in `README.md` only.
+Every definition has a real body. Every other target, with its API and its Checks, is specified
+in `README.md` only.
 
-Transitive classes, inner models and the structure on a class are those of the
-TransitiveModelsAndAbsoluteness roadmap, whose signatures are imported.
+Transitive classes, the structure on a class, inner models and the transitive collapse are those
+of the TransitiveModelsAndAbsoluteness roadmap (its README 0.1, 2.4 and 4.1); this file imports
+no other roadmap's module, so the four definitions below repeat them with the same bodies.
 -/
 
 @[expose] public section
@@ -24,7 +25,31 @@ universe u v
 namespace TauCetiRoadmap.MeasurableCardinalsAndUltrapowers
 
 open FirstOrder FirstOrder.Language Cardinal Ordinal Filter
-open TauCetiRoadmap.TransitiveModelsAndAbsoluteness
+
+/-- A class is transitive when it contains every member of each of its members
+(TransitiveModelsAndAbsoluteness, README 0.1). -/
+def ZFClass.IsTransitive (C : ZFClass.{u}) : Prop :=
+  ∀ ⦃x⦄, x ∈ C → ∀ ⦃y⦄, y ∈ x → y ∈ C
+
+/-- The elements of a class form a structure for the language of set theory, with membership
+inherited from `ZFSet` (TransitiveModelsAndAbsoluteness, README 0.1). -/
+instance instStructureClass (C : Set ZFSet.{u}) : Language.set.Structure C where
+  RelMap | .mem => fun x ↦ (x 0 : ZFSet.{u}) ∈ (x 1 : ZFSet.{u})
+
+/-- An inner model: a transitive class containing all ordinals and satisfying ZF
+(TransitiveModelsAndAbsoluteness, README 2.4). -/
+structure IsInnerModel (C : Set ZFSet.{u}) : Prop where
+  isTransitive : ZFClass.IsTransitive C
+  toZFSet_mem : ∀ α : Ordinal.{u}, α.toZFSet ∈ C
+  model_zf : C ⊨ Theory.zf
+
+/-- The collapsing map of a well-founded relation whose predecessor sets are small
+(TransitiveModelsAndAbsoluteness, README 4.1). -/
+noncomputable def collapse {X : Type*} (r : X → X → Prop) (hwf : WellFounded r)
+    (hsmall : ∀ x, Small.{u} {y // r y x}) : X → ZFSet.{u} :=
+  hwf.fix fun x ih ↦
+    haveI := hsmall x
+    ZFSet.range fun y : {y // r y x} ↦ ih y.1 y.2
 
 /-- The set of the ordinals of the elements of a subset of `o.ToType` (README, Conventions). -/
 noncomputable def toZFSet {o : Ordinal.{u}} (X : Set o.ToType) : ZFSet.{u} :=
@@ -154,17 +179,15 @@ theorem realize_mk_iff {n : ℕ} (φ : Language.set.Formula (Fin n)) (f : Fin n 
     φ.Realize (fun k ↦ (⟨mk U (f k), Set.mem_range_self _⟩ : ultrapowerClass.{u} U)) ↔
       ∀ᶠ i in U, φ.Realize fun k ↦ f k i := sorry
 
-/-- The ultrapower embedding `j_U` (README 2.2). Its underlying function is `embedding_apply`;
-the body is `sorry` because supplying it is the proof of Łoś's theorem for the collapsed
-ultrapower, which README 2.2 specifies. -/
-noncomputable def embedding : ZFSet.{u} ↪ₑ[Language.set] ultrapowerClass.{u} U := sorry
-
-theorem embedding_apply (x : ZFSet.{u}) : (embedding U x : ZFSet.{u}) = mk U fun _ ↦ x := sorry
+/-- The ultrapower embedding `j_U` (README 2.2): the map `x ↦ mk U fun _ ↦ x` is an elementary
+embedding of the universe into the collapsed ultrapower. -/
+theorem exists_embedding : ∃ e : ZFSet.{u} ↪ₑ[Language.set] ultrapowerClass.{u} U,
+    ∀ x : ZFSet.{u}, (e x : ZFSet.{u}) = mk U fun _ ↦ x := sorry
 
 /-- The ultrapower embedding moves a set exactly when the ultrafilter is nonprincipal
 (README 2.2). -/
 theorem exists_embedding_ne_iff :
-    (∃ x : ZFSet.{u}, (embedding U x : ZFSet.{u}) ≠ x) ↔ ∀ a, U ≠ pure a := sorry
+    (∃ x : ZFSet.{u}, (mk U fun _ ↦ x) ≠ x) ↔ ∀ a, U ≠ pure a := sorry
 
 end Ultrapower
 
@@ -177,8 +200,8 @@ variable {κ : Cardinal.{u}} (U : Ultrafilter κ.ord.ToType)
 (README 2.3). -/
 theorem embedding_measure (hc : CardinalInterFilter (U : Filter κ.ord.ToType) κ)
     (hU : ∀ a, U ≠ pure a) :
-    (embedding.{u} U κ.ord.toZFSet : ZFSet.{u}) ≠ κ.ord.toZFSet ∧
-      ∀ x ∈ ZFSet.vonNeumann κ.ord, (embedding.{u} U x : ZFSet.{u}) = x := sorry
+    (mk.{u} U fun _ ↦ κ.ord.toZFSet) ≠ κ.ord.toZFSet ∧
+      ∀ x ∈ ZFSet.vonNeumann κ.ord, (mk.{u} U fun _ ↦ x) = x := sorry
 
 /-- A measure is normal exactly when the identity represents `κ` (README 2.3). -/
 theorem isNormal_iff_mk_id (hc : CardinalInterFilter (U : Filter κ.ord.ToType) κ)
