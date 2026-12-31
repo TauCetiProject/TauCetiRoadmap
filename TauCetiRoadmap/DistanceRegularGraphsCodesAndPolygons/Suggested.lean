@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.InformationTheory.Coding.Krawtchouk
+public import TauCeti.InformationTheory.Coding.Krawtchouk.Basic
 
 /-!
 # Distance-regular graphs, perfect codes and generalized polygons: suggested statements

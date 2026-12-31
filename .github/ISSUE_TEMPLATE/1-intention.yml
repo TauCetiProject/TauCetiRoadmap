@@ -191,6 +191,7 @@ body:
         - ChernSimonsMatrixModels
         - ChernoffBoundsForBoundedSums
         - ChevalleyGroups
+        - ChordalSchrammLoewnerEvolution
         - ChromaticHomotopyTheory
         - CircleMethodThreePrimes
         - CircularDataInference
@@ -740,6 +741,7 @@ body:
         - LevyFluctuationTheory
         - LevyItoDecomposition
         - LevyProcesses
+        - LevyProcessesConditionedToStayPositive
         - LiCoefficientsArithmeticFormula
         - LieGroupoidsPoisson
         - LieGroupsPartII
@@ -978,6 +980,8 @@ body:
         - PeriodsAndSpecialValues
         - PhiGammaModulesAndIwasawaCohomology
         - PivotalSpherical
+        - PlanarBrownianLoopSoup
+        - PlanarGaussianFreeField
         - PlanarMaps
         - PlanarQuasiconformalMaps
         - PlanePartitions
@@ -1053,6 +1057,7 @@ body:
         - QuantumGroupModularData
         - QuantumGroups
         - QuantumGroupsAtRootsOfUnity
+        - QuantumHarmonicAnalysis
         - QuantumHarmonicOscillator
         - QuantumOptimization
         - QuantumTypeAWebs
@@ -1358,6 +1363,7 @@ body:
         - Trusses
         - TurningPointsAndUniformAiryExpansions
         - TuttePolynomialAndArrangements
+        - TweedieDistributions
         - TwistedAutomorphicDescents
         - TwistedBundlesAndHermitianPencils
         - TwoKacMoodyAlgebras

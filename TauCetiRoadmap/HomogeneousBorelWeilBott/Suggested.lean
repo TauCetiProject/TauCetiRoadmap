@@ -16,7 +16,7 @@ public import TauCeti.Algebra.Homology.ModuleCat.FlatQuotient
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.FlatBaseChange
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.ProjectionFormula
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.Quasicoherent
-public import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Separated
+public import TauCeti.AlgebraicGeometry.Modules.Pullback.Fpqc
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Invertible
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Section
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Power

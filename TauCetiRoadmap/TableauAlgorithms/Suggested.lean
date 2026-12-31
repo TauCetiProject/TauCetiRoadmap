@@ -3,8 +3,8 @@ import TauCeti.Combinatorics.Young.Addable
 import TauCeti.Combinatorics.Young.Interlacing
 import TauCeti.Combinatorics.Young.KnuthCorrespondence
 import TauCeti.Combinatorics.Young.RSK
-import TauCeti.Combinatorics.Young.SkewTableau
-import TauCeti.Combinatorics.Young.StandardTableau.Skew
+import TauCeti.Combinatorics.Young.SkewTableau.Basic
+import TauCeti.Combinatorics.Young.StandardTableau.Skew.Basic
 
 /-!
 # Promotion, insertion and jeu de taquin: target signatures

@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Positive
-public import TauCeti.MeasureTheory.Measure.ProjectiveLimit.Countable
+public import TauCeti.MeasureTheory.Measure.ProjectiveLimit.StandardBorel
 public import TauCeti.Probability.Distributions.ChiSquared.Basic
 public import TauCeti.Probability.Moments.Covariance.Basic
 public import TauCeti.Probability.Process.MarkovChain
@@ -900,7 +900,7 @@ end Layer5
 #check @TopologicalSpace.induced
 #check @Matrix.exists_mulVec_eq_smul_of_pos
 #check @Matrix.exists_eq_smul_of_mulVec_eq_smul
-#check @TauCeti.Measure.exists_isProjectiveLimit_of_countable
+#check @TauCeti.Measure.exists_isProjectiveLimit
 #check @TauCeti.Probability.markovChainLaw
 #check @TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton
 #check @TauCeti.covMatrix

@@ -7,7 +7,7 @@ public import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
 public import TauCeti.Algebra.AlgebraicGroup.FiniteType.CommHopfAlgCat
 public import TauCeti.Algebra.Coalgebra.Comodule.PointsAction
 public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Basic
-public import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
+public import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.BaseChange
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
@@ -16,7 +16,7 @@ public import TauCeti.Topology.Algebra.PointTopology.Group
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.ClassFunction.Basic
 public import TauCeti.Algebra.AlgebraicGroup.PrimeUnit
 public import TauCeti.Algebra.AlgebraicGroup.Representation.PrimeWeilPoint
-public import TauCeti.Algebra.AlgebraicGroup.Representation.NeatPoint
+public import TauCeti.Algebra.AlgebraicGroup.Representation.NeatPoint.Basic
 
 /-!
 # Reductive groups, part III: target signatures

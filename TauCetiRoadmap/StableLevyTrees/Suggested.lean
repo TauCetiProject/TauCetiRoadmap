@@ -52,7 +52,7 @@ open TauCetiRoadmap.GromovHausdorffProkhorov TauCetiRoadmap.ContinuumRandomTrees
 
 /-- 1.1 The restriction to `[0, 1]` of a path of `C(ℝ≥0, ℝ)`, as a coding function. -/
 def toUnit (g : C(ℝ≥0, ℝ)) : C(I, ℝ) :=
-  g.comp ⟨fun s : I ↦ ⟨(s : ℝ), s.2.1⟩, continuous_induced_dom.subtype_mk _⟩
+  g.comp ⟨fun s : I ↦ ⟨(s : ℝ), s.2.1⟩, by fun_prop⟩
 
 /-- 1.1 **The stable tree** of the normalized excursion `ω`: the rooted measured class of the
 tree `T_{H^exc(ω)}` coded by its height (ContinuumRandomTrees 2.1). -/

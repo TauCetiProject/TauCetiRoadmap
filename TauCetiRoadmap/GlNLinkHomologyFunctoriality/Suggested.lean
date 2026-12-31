@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
-import TauCeti.Geometry.Manifold.Instances.Sphere
+import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.KnotTheory.Cobordism.Basic
 import TauCeti.KnotTheory.Slice.Genus
 import TauCeti.KnotTheory.SmoothCircle
