@@ -1,18 +1,18 @@
 [[section]]
 key = "OrdinaryAutomorphicFormsAndModularityLifting.1.2"
 from_fp = "092a61863db1"
-to_fp = "5af38a6a29f1"
+to_fp = "34740c0b3f0d"
 fp_rule = 1
 kind = "strengthened"
-note = "The action of the operator at p was written as a sum of f(x g_i) over left cosets g_i U_a. It is now the sum of f(x g_i⁻¹) over right cosets U_a g_i, the action that commutes with pullback between levels. The statement that the ordinary projector kills norm-factoring forms is unchanged."
+note = "T₀(p) is now the sum of f(x g_i⁻¹) over right cosets U_a g_i (the action of PadicFamilies §5.2), not of f(x g_i) over left cosets, and g = (1 0; 0 p_p) replaces ϖ_p, so e is the projector of another operator. The claim that e kills I^D ⊗ R is unchanged."
 
 [[section]]
 key = "OrdinaryAutomorphicFormsAndModularityLifting.1.5"
 from_fp = "91a8178eb304"
-to_fp = "12d56f9112d6"
+to_fp = "119b3eb89c5c"
 fp_rule = 1
 kind = "strengthened"
-note = "The section asked for the trace between the levels U_b and U_a to commute with every Hecke operator t and with its adjoint, hence with the ordinary projector, and rested on U_b being normal in U_a. U_b is not normal in U_a, and the trace does not commute with the operator at p in general. The section now asks for the trace to commute with the adjoint action and with the projector of the adjoint operator, with a coset proof that uses no normality."
+note = "The trace from U_b to U_a was asked to commute with every t and t⁺, hence with e, resting on U_b normal in U_a, which is false. It now commutes with t⁺ (so with e⁺), T(ℓ), S(ℓ), G(U_b), not with T₀(p) or e; the proof is by cosets with g = (1 0; 0 p_p) and no normality."
 
 [[section]]
 key = "PadicFamilies.5.2"
