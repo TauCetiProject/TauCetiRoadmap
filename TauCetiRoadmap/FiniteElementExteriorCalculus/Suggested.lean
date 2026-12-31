@@ -19,6 +19,7 @@ independently of how the pinned library bundles its domain.
 namespace TauCetiRoadmap.FiniteElementExteriorCalculus
 open TauCeti
 
+/-- §1.1. Forms whose evaluations on every constant tuple belong to the scalar space P. -/
 noncomputable def formsWithCoeffs (E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (k : ℕ)
     (P : Submodule ℝ (E → ℝ)) : Submodule ℝ (E → Covector E k) :=
@@ -27,6 +28,7 @@ noncomputable def formsWithCoeffs (E : Type*) [NormedAddCommGroup E]
        map_add' := by intros; funext x; simp
        map_smul' := by intros; funext x; simp } : (E → Covector E k) →ₗ[ℝ] (E → ℝ))
 
+/-- §4.2. A commuting projection makes every ambient boundary in T a boundary from S. -/
 theorem map_eq_range_inf {V U : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup U] [NormedSpace ℝ U]
@@ -47,7 +49,10 @@ theorem map_eq_range_inf {V U : Type*}
 
 noncomputable section
 
+/-- The oriented coordinate model for cells of dimension n. -/
 abbrev Eucl (n : ℕ) := EuclideanSpace ℝ (Fin n)
+
+/-- A pointwise k-form in n coordinates, before imposing regularity. -/
 abbrev Form (n k : ℕ) := Eucl n → Covector (Eucl n) k
 
 /-- §1.1. Realize the scalar coefficient condition using the library polynomial space. -/
@@ -70,6 +75,7 @@ def faceTrace {n m k : ℕ} (b : Eucl n) (B : Eucl m →L[ℝ] Eucl n)
     (u : Form n k) : Form m k :=
   fun x => Covector.toCovector ((u (B x + b)).ofCovector.compContinuousLinearMap B)
 
+/-- The two polynomial families available at a given source index. -/
 inductive Family where
   | full
   | trimmed
@@ -92,10 +98,6 @@ def preceding (k : ℕ) (source : Family) (target : Order) : Order :=
   | 0, _ => .full target.sourceIndex
   | _ + 1, .full => .full target.sourceIndex
   | _ + 1, .trimmed => .trimmed (target.sourceIndex - 1)
-
-example : preceding 1 .trimmed (.full 0) = .trimmed 0 := rfl
-example : preceding 1 .full (.trimmed 2) = .full 3 := rfl
-example : preceding 0 .trimmed (.trimmed 0) = .full 1 := rfl
 
 /-- §2.1. Signed test order, checked before any conversion to natural numbers.
 The terminal constant top form uses its separate cell integral. -/
@@ -261,12 +263,15 @@ def inclusionIsoCriterion {V : Type*} [AddCommGroup V] [Module ℝ V]
 section DeRham
 variable {n : ℕ}
 
+/-- Square-integrable k-forms with the ambient L² inner product. -/
 abbrev Ambient (Ω : Set (Eucl n)) (k : ℕ) : Type :=
   MeasureTheory.Lp (Covector (Eucl n) k) 2 (volume.restrict Ω)
 
+/-- One subspace of value-derivative pairs per form degree. -/
 abbrev Graphs (Ω : Set (Eucl n)) :=
   ∀ k : ℕ, Submodule ℝ (Ambient Ω k × Ambient Ω (k + 1))
 
+/-- Graded value subspaces of the ambient L² spaces. -/
 abbrev Spaces (Ω : Set (Eucl n)) :=
   ∀ k : ℕ, Submodule ℝ (Ambient Ω k)
 
@@ -282,6 +287,7 @@ def weakPair (Ω : Set (Eucl n)) (k : ℕ) (u : Ambient Ω k) (v : Ambient Ω (k
         (extDeriv (fun y => (φ y).ofCovector) x) (frame n ∘ Fin.cast (by omega)))
   else v = 0
 
+/-- The pairs in G are exactly the graphs of maximal weak exterior differentiation. -/
 def realizesGraph (Ω : Set (Eucl n)) (G : Graphs Ω) : Prop :=
   ∀ k (u : Ambient Ω k) (v : Ambient Ω (k + 1)), (u, v) ∈ G k ↔ weakPair Ω k u v
 
@@ -289,6 +295,7 @@ def realizesGraph (Ω : Set (Eucl n)) (G : Graphs Ω) : Prop :=
 def compatible (n : ℕ) (o : ℕ → Order) : Prop :=
   (∃ s, o n = .full s) ∧ ∀ k < n, ∃ t, o k = preceding k t (o (k + 1))
 
+/-- Local polynomial forms for an order, decoding the positive trimmed index. -/
 def localSpace (n k : ℕ) : Order → Submodule ℝ (Form n k)
   | .full r => fullSpace n k r
   | .trimmed t => trimmedSpace n k (t + 1)
@@ -304,7 +311,7 @@ def realizesSpace (Ω : Set (Eucl n)) (G : Graphs Ω) (T : SimplicialMesh n)
           ∀ᵐ x ∂volume.restrict (T.cell i).closedInterior, u x = p.val x
     else u = 0
 
-/-- §3.2. Existence of the bundled subspaces used in the two analytic statements. -/
+/-- §3.2. Existence of the graph and assembled value spaces used in Layers 6 and 7. -/
 theorem exists_realizations [NeZero n] (Ω : Set (Eucl n)) (hopen : IsOpen Ω)
     (hlip : Ω.IsLipschitzDomain (Eucl (n - 1))) :
     ∃ G : Graphs Ω, realizesGraph Ω G ∧
@@ -327,13 +334,14 @@ theorem exists_uniform_projections [NeZero n] (Ω : Set (Eucl n))
       hasUniformCochainProjections (W := Ambient Ω) G S C := by
   sorry
 
-/-- §7.1. Boundaries and cycles in a common ambient space, including the left endpoint. -/
+/-- §7.1. Images of the incoming differential, with zero boundaries in degree zero. -/
 def boundaries (Ω : Set (Eucl n)) (G : Graphs Ω) (S : Spaces Ω) :
     (k : ℕ) → Submodule ℝ (Ambient Ω k)
   | 0 => ⊥
   | k + 1 => (G k ⊓ (S k).prod (S (k + 1))).map
       (LinearMap.snd ℝ (Ambient Ω k) (Ambient Ω (k + 1)))
 
+/-- §7.1. Values in S with weak derivative zero. -/
 def cycles (Ω : Set (Eucl n)) (G : Graphs Ω) (S : Spaces Ω) : Spaces Ω :=
   fun k => S k ⊓ (G k).comap (LinearMap.inl ℝ (Ambient Ω k) (Ambient Ω (k + 1)))
 
@@ -347,6 +355,76 @@ theorem inclusion_iso [NeZero n] (Ω : Set (Eucl n))
     (S : Spaces Ω) (hs : realizesSpace Ω G T o S) (k : ℕ) (hk : k ≤ n) :
     inclusionIsoCriterion (boundaries Ω G (fun _ => ⊤) k) (cycles Ω G (fun _ => ⊤) k)
       (boundaries Ω G S k) (cycles Ω G S k) := by
+  sorry
+
+open Filter
+open scoped Topology
+
+/-- §7.3. Harmonic forms in the value space S, using ambient orthogonality. -/
+def harmonics (Ω : Set (Eucl n)) (G : Graphs Ω) (S : Spaces Ω) (k : ℕ) :
+    Submodule ℝ (Ambient Ω k) :=
+  cycles Ω G S k ⊓ (boundaries Ω G S k)ᗮ
+
+/-- The last two equations of §5.1 with prescribed flux derivative ds.
+For the continuous problem S is the whole ambient family. At degree zero ds is zero. -/
+def SolvesField {Ω : Set (Eucl n)} (G : Graphs Ω) (S : Spaces Ω) (k : ℕ)
+    (f ds u p : Ambient Ω k) (du : Ambient Ω (k + 1)) : Prop :=
+  u ∈ S k ∧ (u, du) ∈ G k ∧ p ∈ harmonics Ω G S k ∧
+  (∀ (v : Ambient Ω k) (dv : Ambient Ω (k + 1)), v ∈ S k → (v, dv) ∈ G k →
+    ⟪ds, v⟫_ℝ + ⟪du, dv⟫_ℝ + ⟪p, v⟫_ℝ = ⟪f, v⟫_ℝ) ∧
+  ∀ q ∈ harmonics Ω G S k, ⟪u, q⟫_ℝ = 0
+
+/-- The three equations of §5.1 at degree k + 1, with flux s in degree k. -/
+def SolvesAt {Ω : Set (Eucl n)} (G : Graphs Ω) (S : Spaces Ω) (k : ℕ)
+    (f : Ambient Ω (k + 1)) (s : Ambient Ω k) (ds u p : Ambient Ω (k + 1))
+    (du : Ambient Ω (k + 1 + 1)) : Prop :=
+  s ∈ S k ∧ (s, ds) ∈ G k ∧
+  (∀ (t : Ambient Ω k) (dt : Ambient Ω (k + 1)), t ∈ S k → (t, dt) ∈ G k →
+    ⟪s, t⟫_ℝ = ⟪dt, u⟫_ℝ) ∧
+  SolvesField G S (k + 1) f ds u p du
+
+/-- §7.3. Convergence in both graph norms and in L² for the multiplier, including
+the top degree. The sum of the value and derivative norms gives an equivalent graph norm. -/
+theorem mixed_convergence [NeZero n] (Ω : Set (Eucl n))
+    (hne : Ω.Nonempty) (hopen : IsOpen Ω) (hb : Bornology.IsBounded Ω)
+    (hlip : Ω.IsLipschitzDomain (Eucl (n - 1)))
+    (o : ℕ → Order) (ho : compatible n o) (σ τ : ℝ) (hτ : 1 ≤ τ)
+    (T : ℕ → SimplicialMesh n) (hd : ∀ j, ((T j).domainOpens : Set (Eucl n)) = Ω)
+    (hshape : TauCeti.IsShapeRegular T σ)
+    (hadj : n = 1 → ∀ (j : ℕ) (i l : Fin (T j).numCells),
+      (((T j).cell i).closedInterior ∩ ((T j).cell l).closedInterior).Nonempty →
+      Metric.diam ((T j).cell i).closedInterior ≤ τ * Metric.diam ((T j).cell l).closedInterior)
+    (hsize : Tendsto (fun j => (T j).meshSize) atTop (𝓝 0))
+    (G : Graphs Ω) (S : ℕ → Spaces Ω) (hg : realizesGraph Ω G)
+    (hs : ∀ j, realizesSpace Ω G (T j) o (S j))
+    (k : ℕ) (hk : k + 1 ≤ n) (f : Ambient Ω (k + 1))
+    (s : Ambient Ω k) (ds u p : Ambient Ω (k + 1)) (du : Ambient Ω (k + 1 + 1))
+    (sh : ℕ → Ambient Ω k) (dsh uh ph : ℕ → Ambient Ω (k + 1))
+    (duh : ℕ → Ambient Ω (k + 1 + 1))
+    (hc : SolvesAt G (fun _ => ⊤) k f s ds u p du)
+    (hh : ∀ j, SolvesAt G (S j) k f (sh j) (dsh j) (uh j) (ph j) (duh j)) :
+    Tendsto (fun j => ‖s - sh j‖ + ‖ds - dsh j‖ + ‖u - uh j‖ + ‖du - duh j‖ + ‖p - ph j‖)
+      atTop (𝓝 0) := by
+  sorry
+
+/-- §7.3. In degree zero there is no incoming variable or flux equation. -/
+theorem mixed_convergence_zero [NeZero n] (Ω : Set (Eucl n))
+    (hne : Ω.Nonempty) (hopen : IsOpen Ω) (hb : Bornology.IsBounded Ω)
+    (hlip : Ω.IsLipschitzDomain (Eucl (n - 1)))
+    (o : ℕ → Order) (ho : compatible n o) (σ τ : ℝ) (hτ : 1 ≤ τ)
+    (T : ℕ → SimplicialMesh n) (hd : ∀ j, ((T j).domainOpens : Set (Eucl n)) = Ω)
+    (hshape : TauCeti.IsShapeRegular T σ)
+    (hadj : n = 1 → ∀ (j : ℕ) (i l : Fin (T j).numCells),
+      (((T j).cell i).closedInterior ∩ ((T j).cell l).closedInterior).Nonempty →
+      Metric.diam ((T j).cell i).closedInterior ≤ τ * Metric.diam ((T j).cell l).closedInterior)
+    (hsize : Tendsto (fun j => (T j).meshSize) atTop (𝓝 0))
+    (G : Graphs Ω) (S : ℕ → Spaces Ω) (hg : realizesGraph Ω G)
+    (hs : ∀ j, realizesSpace Ω G (T j) o (S j))
+    (f u p : Ambient Ω 0) (du : Ambient Ω 1)
+    (uh ph : ℕ → Ambient Ω 0) (duh : ℕ → Ambient Ω 1)
+    (hc : SolvesField G (fun _ => ⊤) 0 f 0 u p du)
+    (hh : ∀ j, SolvesField G (S j) 0 f 0 (uh j) (ph j) (duh j)) :
+    Tendsto (fun j => ‖u - uh j‖ + ‖du - duh j‖ + ‖p - ph j‖) atTop (𝓝 0) := by
   sorry
 
 end DeRham

@@ -300,6 +300,22 @@ needs no weak derivative of `g`.
 - `n = 1`: `d(g) = g′ dx`.
 - `g = id` on `ℝⁿ`: `tr G = n`.
 
+### 3.7 Weak divergence without a full weak derivative
+
+On an oriented open subset `Ω` of `ℝⁿ`, `n ≥ 1`, take a locally integrable vector field `g`
+and locally integrable scalar `f`. Prove that `d(⋆g♭) = f vol` weakly if and only if `g`
+has weak divergence `f`. The theorem
+[`Orientation.hasWeakExtDerivOn_covectorHodgeStar_iff_hasWeakDivergenceOn`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Divergence.lean)
+realizes this equivalence. Identify the scalar tests in both directions. Since
+`dφ ∧ ⋆g♭ = ⟪∇φ, g⟫ vol`, the weak exterior equation on every smooth compactly supported
+scalar `φ` reads `∫_Ω f φ = −∫_Ω ⟪g, ∇φ⟫`. This recovers §3.6 when the full derivative exists.
+
+*Needs:* §1.2, §2.1; IncompressibleFluids §1.1; Tau Ceti `HasWeakDivergenceOn`.
+
+**Checks.** On `(−1,1)²` take `g(x,y) = (0, sign x)`. Its divergence and the weak exterior
+derivative of `−sign(x) dx` vanish. The distributional x-derivative of its second component
+is twice line measure on the vertical axis.
+
 ### Examples
 
 `Ω = (0,1)`, with `WᵖΛ⁰ = W^{1,p}`, `WᵖΛ¹ = Lᵖ`, and `d` the derivative.
@@ -580,10 +596,11 @@ Layers 2 to 6; Tau Ceti's Lipschitz domains and Rellich.
 
 ## Downstream consumers
 
-FiniteElementExteriorCalculus uses the Gram fibre, weak derivative and gluing theorem for its assembled
-spaces (§§1.1 and 3.2), weak pullback for smoothing (§6.3), and Hodge theory and finite-dimensional
-harmonics for cohomology and convergence (§§7.1 and 7.3). MixedAndNonconformingFiniteElements §8.1
-uses the continuous Poincaré inequality from §7.4.
+FiniteElementExteriorCalculus §§1.1 and 3.2 use the Gram fibre, weak derivative and gluing theorem
+for assembly. Its §3.3 uses the weak divergence equivalence of §3.7 here, its §6.3 uses weak
+pullback for smoothing and its §§7.1 and 7.3 use Hodge theory and finite-dimensional harmonics
+for cohomology and convergence. MixedAndNonconformingFiniteElements §8.1 uses the continuous
+Poincaré inequality from §7.4 of this roadmap.
 
 ## Scope and ownership
 
@@ -680,6 +697,11 @@ Lipschitz domain** for `n ≥ 1` means the image of such a bounded set under a l
 
 G6: Gauss–Green with the outward normal, BV traces, integration by parts with the trace term on Lipschitz
 domains, and gluing across a Lipschitz interface.
+
+### From TauCetiRoadmap.IncompressibleFluids
+
+Use its §1.1 definition of weak divergence by scalar test functions in §3.7 here, as
+implemented by `TauCeti.HasWeakDivergenceOn` with Lebesgue measure.
 
 ## References
 

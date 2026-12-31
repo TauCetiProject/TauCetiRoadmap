@@ -31,20 +31,20 @@ compares cohomology and derives convergence and rates.
 - Work over `ℝ`. Take `E_n` to be `EuclideanSpace ℝ (Fin n)` with Lebesgue measure and the standard
   orientation. Use `TauCeti.Covector E k` with its Gram norm and evaluate via `ofCovector`. The increasing
   coordinate wedges are orthonormal. Use the shuffle wedge with `vol(e_1, …, e_n) = 1`.
-- Put `P_r^k = 𝒫_rΛ^k` and `T_r^k = 𝒫_r⁻Λ^k`. Use total degree, `P_r^k = 0` for `r < 0` and `T_r^k = 0`
-  for `r < 1`, including `T_0^0 = 0` in moment tables. Test the bounds before natural subtraction. Terms
-  outside the form degrees `0, …, n` are zero. Model degree lowering by `k + 1 → k` and a separate zero
-  endpoint.
+- Write `P_r^k` for full and `T_r^k` for trimmed polynomial `k`-forms of order `r`. Use total degree.
+  Set `P_r^k = 0` for `r < 0` and `T_r^k = 0` for `r < 1`, including `T_0^0 = 0` in moment tables.
+  Test the bounds before natural subtraction. Terms outside the form degrees `0, …, n` are zero.
+  Model degree lowering by `k + 1 → k` and a separate zero endpoint.
 - Count the whole simplex among its faces. Use its intrinsic dimension and parametrize `[a_0, …, a_m]` by
   the affine map taking `0, e_1, …, e_m` to these vertices. Order global vertices once and use this order
   for face homotopies. Deleting position `i` gives sign `(−1)^i`, counting from zero.
 - Use `TauCeti.SimplicialMesh n`, `n ≥ 1`, with closed cells `K`, diameters `h_K` and `h = max_K h_K`
   (`meshSize`). On bare meshes assume `HasConnectedStars` for facet assembly. In domain results
   `domainOpens` equals a fixed nonempty bounded polyhedral open set `Ω` satisfying `Set.IsLipschitzDomain`
-  (locally one side of a Lipschitz graph). Deduce connected stars in §3.1. For estimates assume
-  `IsShapeRegular`, `h_K ≤ 2σ r_in(K)`. In dimension one assume `h_K ≤ τ h_L` for every ordered pair of
-  adjacent intervals, uniformly over the sequence. A fixed mesh gives a constant sequence. No nesting is
-  needed.
+  (locally one side of a Lipschitz graph). Use the connected-stars implication in §3.1. For estimates
+  assume `IsShapeRegular`, `h_K ≤ 2σ r_in(K)`. In dimension one assume `h_K ≤ τ h_L` for every ordered
+  pair of adjacent intervals, uniformly over the sequence. A fixed mesh gives a constant sequence. No
+  nesting is needed.
 - Quantify constants before the meshes and functions. Family bounds may depend on `Ω, n, σ`, fixed orders
   and the stated `τ`. Display dependence on any free smoothing parameter. Best errors use
   `Metric.infDist`.
@@ -65,6 +65,7 @@ import TauCeti.Analysis.InnerProductSpace.Covector
 namespace TauCetiRoadmap.FiniteElementExteriorCalculus
 open TauCeti
 
+/-- §1.1. Forms whose evaluations on every constant tuple belong to the scalar space P. -/
 noncomputable def formsWithCoeffs (E : Type*) [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (k : ℕ)
     (P : Submodule ℝ (E → ℝ)) : Submodule ℝ (E → Covector E k) :=
@@ -79,7 +80,9 @@ end TauCetiRoadmap.FiniteElementExteriorCalculus
 Give the linear equivalence with tuples of `MvPolynomial.restrictTotalDegree` indexed by increasing
 `k`-tuples, extensionality, basis independence and injectivity of restriction to any nonempty open set
 even modulo almost-everywhere equality. Prove `dim P_r^k = binom(n, k) binom(n + r, n)` for `r ≥ 0` and
-decompose it by homogeneous coefficient degree into `H_s^k`, `0 ≤ s ≤ r`.
+decompose it by homogeneous coefficient degree into `H_s^k`, `0 ≤ s ≤ r`. For `n > 0` count homogeneous
+monomials to get `dim H_s^k = binom(n + s − 1, n − 1) binom(n, k)`. The covector factor still uses all `n`
+coordinate directions.
 
 Show that `∑_(j, I) ∂_j u_I dx^j ∧ dx^I` evaluates to `extDeriv` of `∑_I u_I dx^I`. Bundle
 `d : P_r^k → P_(r − 1)^(k + 1)`, including the zero map on constants. Prove `d² = 0`, the graded product
@@ -138,6 +141,11 @@ by constants on a cell and on each face after restriction and truncation at its 
 **Checks.** `P_1^0 → P_1^1 → P_0^2` on a triangle fails exactness since `x dx` has no affine primitive.
 For `s = 0` in three dimensions the all-trimmed choice has dimensions `4, 6, 4, 1`. On `z = 0` the trace
 of `dz` vanishes.
+
+Check the indexing of `preceding`, where `.trimmed t` encodes order `t + 1`.
+In degree one, `preceding 1 .trimmed (.full 0) = .trimmed 0` and
+`preceding 1 .full (.trimmed 2) = .full 3`. In degree zero the two families agree, so
+`preceding 0 .trimmed (.trimmed 0) = .full 1`.
 
 ## Layer 2: Face moments and canonical interpolation
 
@@ -227,16 +235,15 @@ space with one dual moment block per global face, using the global ordering on b
 dimensions and construct the dual basis supported in closed face stars. Give the change of coordinates under
 vertex reordering.
 
-For a Lipschitz domain obtain `HasConnectedStars` from
-`TauCeti.SimplicialMesh.hasConnectedStars_of_isLipschitzDomain`. Use connected stars to show that
-matching on shared facets suffices. At a relative interior point of a common face take a chain of
-incident cells joined across facets and prove that each intervening facet contains the whole face.
-Deduce matching on that face by restricting along the chain. Prove closure under cellwise `d`.
+On a Lipschitz domain apply GalerkinMethodsAndLagrangeFiniteElements §2.2.1 to get
+`HasConnectedStars`. Show that matching on shared facets suffices. At a relative interior point of a
+common face take a chain of incident cells joined across facets. Show that each intervening facet
+contains the face. Deduce matching by restricting along the chain. Prove closure under cellwise `d`.
 Assemble `I_h` on compatible piecewise continuous forms and prove commutation on compatible piecewise smooth
 forms (each piece smooth on a neighbourhood of its closed cell). AFW06 §§5.1–5.2, AFW10 §5.2.
 
-*Needs:* §2.3; GalerkinMethodsAndLagrangeFiniteElements §2.2; Tau Ceti `SimplicialMesh.toSimplicialComplex`,
-`SimplicialMesh.HasConnectedStars`, `SimplicialMesh.hasConnectedStars_of_isLipschitzDomain`.
+*Needs:* §2.3; GalerkinMethodsAndLagrangeFiniteElements §2.2, §2.2.1;
+Tau Ceti `SimplicialMesh.toSimplicialComplex`, `SimplicialMesh.HasConnectedStars`.
 
 **Checks.** Two triangles sharing an edge have four vertex and five Whitney edge unknowns. Reversing the
 common edge negates its integral in both local descriptions, leaving the assembled field unchanged.
@@ -244,9 +251,11 @@ common edge negates its integral in both local descriptions, leaving the assembl
 ### 3.2 Realization in the weak complex
 
 Map broken polynomial families to `W^k = L²Λ^k(Ω)` by their values on open cells. Prove injectivity,
-and compute inner products by summing over cells. Use
-`Affine.Simplex.isLipschitzDomain_interior_closedInterior` for each full-dimensional cell and apply the
-gluing criterion with a separate representative on each closed cell. Identify the approximate tangent
+and compute inner products by summing over cells. For a full-dimensional simplex prove its interior
+is a Lipschitz domain. At a boundary point take the inward direction towards the barycentre. Each
+active facet inequality describes a half-space above an affine graph in this direction. Their finite
+maximum is Lipschitz and inactive inequalities stay strict locally. Apply the gluing criterion with
+a separate representative on each closed cell. Identify the approximate tangent
 with the facet direction on relative interiors and show that lower-dimensional intersections are
 surface-null. A shared facet's relative interior lies in `Ω` by the opposite half-space descriptions.
 Continuity upgrades almost-everywhere tangential equality to polynomial equality.
@@ -256,23 +265,22 @@ cellwise `d`. For necessity first restrict the weak derivative to each open cell
 for compatible piecewise smooth forms. Write `V_h^k` for the image of `A_h^k` in `V^k`, `S_h^k` for its
 value image in `W^k`. Prove finite dimensionality and closedness in the respective norms and identify the
 graph of the restricted derivative. Construct the graph and value subspaces of `exists_realizations`.
-Identify `TauCeti.HForm` isometrically with the graph space of `TauCeti.weakExtDerivPMap` by value and
-derivative. AFW06 Lemma 5.1, AFW10 Theorem 5.7.
+Identify the degree-`k` Sobolev space of forms at `p = 2` isometrically with the graph by value and
+derivative. Use SobolevDifferentialForms §§2.1 and 3.4 to identify the graph test in `weakPair` with the
+maximal differential. AFW06 Lemma 5.1, AFW10 Theorem 5.7.
 
 *Needs:* §3.1; SobolevDifferentialForms §2.1, §3.1, §3.4, §5.1, §5.4; MixedAndNonconformingFiniteElements §4.2;
-Tau Ceti `Affine.Simplex.isLipschitzDomain_interior_closedInterior`, `SimplicialMesh.restrict_domainOpens`,
-`SimplicialMesh.restrict_domain`, `TauCeti.hasWeakExtDerivOn_sign_smul_iff`.
+Tau Ceti `Set.IsLipschitzDomain`, `SimplicialMesh.restrict_domainOpens`, `SimplicialMesh.restrict_domain`.
 
-**Checks.** On a planar domain meeting `x = 0`, apply `TauCeti.hasWeakExtDerivOn_sign_smul_iff`.
-The form `sign(x) dx` has matching tangential traces and weak derivative zero since
-`dx ∧ dx = 0`. Replacing `dx` by `dy` gives a singular derivative on the interface since
-`dx ∧ dy ≠ 0`.
+**Checks.** Split a square along `x = 0`. The form `sign(x) dx` has matching tangential
+traces and weak derivative zero since `dx ∧ dx = 0`. Replacing `dx` by `dy` gives unequal traces
+and a singular derivative on the interface since `dx ∧ dy ≠ 0`.
 
 ### 3.3 Classical elements and vector proxies
 
-Use `TauCeti.W1p.equivWpForm` at `p = 2` to identify the assembled zero-forms with continuous Lagrange
-elements of the same degree. Under `TauCeti.WpForm.valueEquivOfFinrankLE` identify the assembled
-top forms with broken polynomials times volume.
+Under the endpoint identifications of SobolevDifferentialForms §3.5 at `p = 2`, identify the
+assembled zero-forms with continuous Lagrange elements of the same degree and the assembled top
+forms with broken polynomials times volume.
 
 For `n ≥ 2` use `v ↦ ι_v vol` to identify `T_r^(n − 1)` with Raviart–Thomas order `r − 1`. For a facet
 oriented by a chosen normal first, trace gives the normal flux. For a positively ordered cell and an
@@ -282,22 +290,21 @@ facet. For `n = 1` the proxy is scalar multiplication of the unit `0`-form, `RT_
 matching endpoint values, and divergence is differentiation.
 
 Verify `ι_v vol = ⋆ v♭` with the chosen orientation. Apply
-`Orientation.hasWeakExtDerivOn_covectorHodgeStar_iff_hasWeakDivergenceOn` to identify the graph of
-weak `d` in degree `n − 1` with the divergence graph on `L²` fields. Restrict this identification to
-the assembled Raviart–Thomas space and recover `rtDivergenceGraph` without assuming a full weak gradient.
+SobolevDifferentialForms §3.7 to identify the graph of weak `d` in degree `n − 1` with the
+divergence graph on `L²` fields. Its §3.6 treats fields with a full weak derivative.
+Under the proxy prove that the assembled value space is exactly the `L²` image of `rtFamilies`
+and the graph is the set of pairs of such fields and their cellwise divergences. Use normal
+continuity and uniqueness of weak divergence for both inclusions.
 
 In three dimensions use `v♭` in degree one. Identify `T_r^1` with Nédélec order `r − 1` by the highest
-homogeneous part's `x · v = 0` test. Intertwine the trimmed sequence with
-`TauCeti.polynomial_deRham_exact`. For invertible `F(x) = Bx + b` derive pullbacks `Bᵀ(v ∘ F)` and
-`det(B)B⁻¹(v ∘ F)` in degrees one and two. Identify assembled one-forms with the tangentially continuous
-space. Show the weak curl equation is `∫ w · φ = ∫ v · curl φ` for all compactly supported smooth vector
-tests. Match both graph norms. AFW10 §§4.1–4.2, 5.2.
+homogeneous part's `x · v = 0` test. Intertwine the trimmed sequence with the polynomial de Rham sequence
+of MixedAndNonconformingFiniteElements §4.3. For invertible `F(x) = Bx + b` derive pullbacks `Bᵀ(v ∘ F)`
+and `det(B)B⁻¹(v ∘ F)` in degrees one and two. Identify assembled one-forms with the tangentially
+continuous space. Show the weak curl equation is `∫ w · φ = ∫ v · curl φ` for all compactly supported
+smooth vector tests. Match both graph norms. AFW10 §§4.1–4.2, 5.2.
 
 *Needs:* §3.2; GalerkinMethodsAndLagrangeFiniteElements §4.1, §4.2; MixedAndNonconformingFiniteElements
-§§4.1–4.3, §6.1; SobolevDifferentialForms §1.2, §3.5, §3.6; IncompressibleFluids §1.1;
-Tau Ceti `W1p.equivWpForm`, `WpForm.valueEquivOfFinrankLE`,
-`Orientation.hasWeakExtDerivOn_covectorHodgeStar_iff_hasWeakDivergenceOn`,
-`SimplicialMesh.mem_rtDivergenceGraph_of_hasWeakDivergenceOn`.
+§§4.1–4.3, §6.1; SobolevDifferentialForms §1.2, §3.5, §3.7; IncompressibleFluids §1.1.
 
 **Checks.** Across `z = 0` a nonzero jump parallel to `e_3` is allowed in `H(curl)` and excluded in
 `H(div)`. A nonzero jump parallel to `e_1` reverses this. A reflection negates the volume form.
@@ -366,6 +373,7 @@ import TauCeti.NumericalAnalysis.Galerkin.CochainProjection
 
 namespace TauCetiRoadmap.FiniteElementExteriorCalculus
 
+/-- §4.2. A commuting projection makes every ambient boundary in T a boundary from S. -/
 theorem map_eq_range_inf {V U : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup U] [NormedSpace ℝ U]
@@ -435,16 +443,16 @@ Use §4.1 and let `d_0 : V^(k − 1) → V^k`, `d_1 : V^k → V^(k + 1)` be the 
 (u, q) = 0.
 ```
 
-Use `ContinuousLinearMap.mixedHodgeForm` for `B` on `V^(k − 1) × V^k × V^k`.
-Identify `ContinuousLinearMap.mixedHodgeSpace` at `⊤, ⊤` with `X`. Expand `mixedHodgeForm_apply`.
-Subtracting `(d_0 σ, d_0 τ)_V` from `(σ, τ)_V` recovers the ambient flux pairing.
-Graph pairings against boundaries and harmonic fields reduce to ambient ones. Hence on these triples the
-form adds the first two left sides and subtracts the third, also for tests with a different closed multiplier.
+Bundle the sum of the first two left sides minus the third as a bounded bilinear form `B` on
+`V^(k − 1) × V^k × V^k`. Use graph pairings in the extension, subtracting `(d_0 σ, d_0 τ)_V` from
+`(σ, τ)_V` to recover the ambient flux pairing. Pairings against boundaries and harmonic fields reduce to
+ambient ones. Restrict to `X` for the continuous problem.
 
-Apply `TauCeti.infSup_restrict_mixedHodgeForm` at `⊤, ⊤`. Use §4.1 for contractivity, a bounded lift
-of each boundary and Poincaré on the kernel complement. The kernels and boundary space are closed, so the
-orthogonal projections exist. For a common bound `c_P ≥ 1` obtain
-`‖B(x, ·)|_X‖ ≥ (3(1 + c_P^2) + 1)⁻¹‖x‖_X`.
+Prove `‖B(x, ·)|_X‖ ≥ (3(1 + c_P^2) + 1)⁻¹‖x‖_X`. For `x = (σ, u, p)` write `u = b + q + z`
+as boundary, harmonic and orthogonal-to-cycles parts. Lift `b = d_0 w` with `‖w‖_V ≤ c_P‖b‖`
+and use `‖z‖_V ≤ c_P‖d_1 u‖` by §4.1. Put `K = 1 + c_P^2`, `τ = Kσ − 2w` and test against
+`y = (τ, Ku + d_0 τ + p, Kp − q)`. Prove `‖y‖_X ≤ (3K + 1)‖x‖_X` by contractivity and
+`B(x, y) ≥ ‖x‖_X^2` by absorbing `2|(σ, w)_V|` into `c_P^2‖σ‖_V^2 + ‖b‖²`.
 Use `B(y, x) = B(Jx, Jy)` for `J(σ, u, p) = (σ, −u, p)` to separate the other slot. Apply
 Banach–Nečas–Babuška to obtain the continuous linear solution operator and `‖x‖_X ≤ C‖f‖`.
 
@@ -453,8 +461,7 @@ adjoint domains from the test equations and prove the converse with `LinearPMap.
 (18)–(22), Theorems 3.1–3.2.
 
 *Needs:* §4.1; GalerkinMethodsAndLagrangeFiniteElements §1.1; Tau Ceti
-`TauCeti.infSup_restrict_mixedHodgeForm`, `ContinuousLinearMap.bijective_iff_infSup`,
-`LinearPMap.mem_graph_hodgeLaplacian_iff`.
+`ContinuousLinearMap.bijective_iff_infSup`, `LinearPMap.mem_graph_hodgeLaplacian_iff`.
 
 **Checks.** If `f` is harmonic the triple is `(0, 0, f)`. Dropping the constraint permits every harmonic
 translate of `u`. In degree zero the incoming variable is absent.
@@ -462,22 +469,21 @@ translate of `u`. In degree zero the incoming variable is absent.
 ### 5.2 Discrete equations and harmonic constraints
 
 For a family as in §4.2 with `‖π_h^j‖_(V → V) ≤ M` in the relevant degrees, use the three equations of
-§5.1 on `X_h = V_h^(k − 1) × V_h^k × ℌ_h^k`. Identify this space with
-`ContinuousLinearMap.mixedHodgeSpace` at the two discrete subspaces. Restrict the same
-`ContinuousLinearMap.mixedHodgeForm`. Apply `TauCeti.infSup_restrict_mixedHodgeForm_of_cochainProjection`
-(Arnold, Theorem 5.4) with `C = c_P M`. Verify that the middle and next projections fix the two discrete
-images. Finite dimensionality gives the required projections onto discrete cycles and boundaries. Repeat
-the slot argument of §5.1 and convert the maximum to a sum with factor at most three. Obtain unique
-solvability and `‖σ_h‖_V + ‖u_h‖_V + ‖p_h‖ ≤ C(c_P, M)‖f‖`. With adjoints in the discrete ambient inner
-products prove `p_h = P_(ℌ_h) f`, `σ_h = d_h^* u_h` and `Δ_h u_h = P_(S_h^k) f − p_h`.
+§5.1 on `X_h = V_h^(k − 1) × V_h^k × ℌ_h^k`. Restrict the same form `B`. For the discrete inf-sup estimate
+of MixedAndNonconformingFiniteElements §8.1 (Arnold, Theorem 5.4), apply the test of §5.1 inside the
+discrete spaces with `c_P` replaced by `c_P M`. Use §4.2 for the discrete lift and Poincaré bound. Verify
+that the middle and next projections fix the two discrete images. The discrete cycles and boundaries are
+finite dimensional. Repeat the slot argument of §5.1 and convert the maximum to a sum with factor at most
+three. Obtain unique solvability and `‖σ_h‖_V + ‖u_h‖_V + ‖p_h‖ ≤ C(c_P, M)‖f‖`. With adjoints in the discrete
+ambient inner products prove `p_h = P_(ℌ_h) f`, `σ_h = d_h^* u_h` and `Δ_h u_h = P_(S_h^k) f − p_h`.
 
 Prove the following kernel test by testing with the unknowns. In the homogeneous first two equations with
 `p_h = 0` and no third equation, precisely `(0, q_h)` with `q_h ∈ ℌ_h` solve the system. Thus with
 derivative matrices `D_j` and mass matrices `M_j` the harmonic space is the simultaneous kernel of `D_k` and
 `D_(k − 1)ᵀM_k`. AFW10 (31), Theorem 3.8 and Lemma 3.10.
 
-*Needs:* §4.2, §5.1; MixedAndNonconformingFiniteElements §8.1; Tau Ceti
-`TauCeti.infSup_restrict_mixedHodgeForm_of_cochainProjection`; Mathlib `LinearMap.toMatrix`, `Matrix.transpose`.
+*Needs:* §4.2, §5.1; MixedAndNonconformingFiniteElements §8.1;
+Mathlib `LinearMap.toMatrix`, `Matrix.transpose`.
 
 **Checks.** With incoming column `(1, 1)ᵀ`, outgoing zero and `M_k = diag(1, 2)`, `(2, −1)`
 is harmonic and `(1, −1)` is not.
@@ -601,7 +607,7 @@ a different answer.
 
 ### 6.4 Near-identity estimate and correction
 
-Use the interval pair below for `n = 1`. For `n ≥ 2` prove for `v_h ∈ S_h^k` that
+For `n ≥ 1` and `v_h ∈ S_h^k` prove
 
 ```text
 ‖(1 − Q_(ε,h)^k) v_h‖_(2,K) ≤ C ε ‖v_h‖_(2,ω_K).
@@ -613,33 +619,33 @@ values must agree. Use the inverse gradient bound on the displacement and multil
 `‖DΦ_y − I‖ ≤ Cε` on the pushed tangents. On the strip use the uniform inverse bound times the strip
 measure. Scale back and sum squares by bounded overlap. For boundary faces show explicitly that displaced
 points remain inside `Ω` and all comparisons off the strip are within a single closed cell. This addresses
-the boundary issue in Licht, Remark 7.12. Compare AFW06 Lemmas 5.4–5.5, CW §5 and EG Lemma 6.1.
+the boundary issue in Licht, Remark 7.12. In dimension one the vertex strip is empty. Each displaced
+endpoint is in an incident interval by §6.1, whose length is comparable by the adjacent-length bound. For
+interval moments the exceptional set has length at most `Cε h_K`. Compare AFW06 Lemmas 5.4–5.5, CW §5 and
+EG Lemma 6.1.
 
 Choose one `ε` for all degrees and meshes with `‖(1 − Q^k)|_(S_h^k)‖ ≤ 1/2`. Prove `Q^k|_(S_h^k)`
-invertible with inverse norm at most two. Set `π_h^k = (Q^k|_(S_h^k))⁻¹ Q^k`, included in `W^k`. Prove it
+bounded below by `1/2`. By finite dimensionality it is invertible with inverse norm at most two.
+Set `π_h^k = (Q^k|_(S_h^k))⁻¹ Q^k`, included in `W^k`. Prove it
 fixes `S_h^k`, has that range and is uniformly bounded on `W^k`. For `u ∈ V^k` prove
 `dπ_h^k u = π_h^(k + 1) du` by applying `Q^(k + 1)` to both sides and using injectivity on `S_h^(k + 1)`.
 Give the graph restriction and uniform bound (`exists_uniform_projections`). AFW06 Theorem 5.6, AFW10
 Theorem 5.9 and CW Corollary 5.3.
 
-**Compatibility with Raviart–Thomas elements.** In dimension one every compatible sequence reduces to
-`P_(k + 1)^0 → P_k^1`. For `exists_uniform_projections` use
-`SimplicialMesh.exists_boundedCommutingProjection_div_one` with the adjacent-length bound `τ`.
-Transport the pair through §3.3 to get the two cochain projections with the same uniform bound.
-The smoothing in §6.3 still applies to weak cycles in §7.1.
+**Compatibility with Raviart–Thomas elements.** In dimension one every compatible sequence
+is `P_(k + 1)^0 → P_k^1`. Transport the two projections through §3.3 to obtain a commuting
+flux and pressure pair under the adjacent-length bound `τ`. Conversely the interval pair gives
+the whole cochain projection with the same bound. Use this identification to reuse Tau Ceti's
+interval pair directly.
 
 For `n ≥ 2`, when the sequence ends in `T_(k + 1)^(n − 1) → P_k^n`, transport the last two
-projections through §3.3. Show that they project onto `rtFamiliesL2 k` and
-`brokenPolyLp 2 k` and send weak divergence pairs into `rtDivergenceGraph`. Use
-`mem_rtFamiliesL2_iff` and `mem_rtDivergenceGraph_iff` to recover the cellwise identities.
-These are the properties of the pair in `SimplicialMesh.exists_boundedCommutingProjection_div`
-on shape-regular meshes with connected stars. Here the same flux projection must also commute
-with the preceding differential.
+projections through §3.3. Prove that their images are the `L²` flux space and the broken
+pressure space and that every weak divergence pair maps into the discrete divergence graph.
+This recovers the projection property of MixedAndNonconformingFiniteElements §6.2 for `n ≥ 2`.
+The same flux projection must also commute with the preceding differential. No standalone
+divergence projection is needed as an input.
 
-*Needs:* §§6.1–6.3, §3.3, §4.2; Tau Ceti `ContinuousLinearMap.exists_isProj_of_mul_norm_le`,
-`ContinuousLinearMap.exists_commutingProjection_of_mul_norm_le`, `SimplicialMesh.mem_rtFamiliesL2_iff`,
-`SimplicialMesh.mem_rtDivergenceGraph_iff`, `SimplicialMesh.exists_boundedCommutingProjection_div_one`,
-`SimplicialMesh.exists_isShapeRegular_not_exists_bounded_divergence_projection`.
+*Needs:* §§6.1–6.3, §3.3, §4.2; Mathlib `LinearMap.injective_iff_surjective`.
 
 **Checks.** If `Q = 3P/4` for a projection `P`, correction gives `P`. The corrected top map cannot in
 general be the orthogonal projection of §2.3. On one interval with Whitney elements that would force the
@@ -653,8 +659,9 @@ For `w = √δ`, `‖v_w − v_δ‖_2 = (w − δ)/√(12w)`. If both projectio
 by `C`, endpoint evaluation on the two outer affine pieces bounds the change in the middle endpoint
 difference by `O(Cδ^(1/4))`. Commutation bounds that difference for the projected `v_w` by
 `C√δ ‖v_w'‖_2 = Cδ^(1/4)`. Hence `1 ≤ C' Cδ^(1/4)` for a fixed `C'`.
-Thus shape regularity alone cannot give the uniform bounds. For the obstruction at every fixed
-Raviart–Thomas order use `SimplicialMesh.exists_isShapeRegular_not_exists_bounded_divergence_projection`.
+Thus shape regularity alone cannot give the uniform bounds. For each fixed higher order the same argument uses
+bounded endpoint evaluation on the outer polynomial spaces. The scalar space still contains
+the piecewise affine ramp.
 
 ## Layer 7: Cohomology, approximation and convergence
 
@@ -721,7 +728,9 @@ supplier's index `m − 1`. When `a_j ≥ 1` its continuous result belongs to th
 §6.1, reproduction of constants and scalar approximation by constants to get
 `‖v − I_Kv‖_(2, K) ≤ Ch_K‖∇ v‖_(2, K)`. Sum and use the Scott–Zhang gradient estimate at index zero. For
 `m = 0` use stability. This proves the integer bounds in AFW10 Theorem 5.9 by an alternative to the
-Clément estimate in Theorem 5.8.
+Clément estimate in Theorem 5.8. Use AFW06 Theorem 5.6 for the projection construction. For trimmed
+forms of positive degree the full polynomial subspace stops at degree `r − 1`, so the general
+approximation bound stops at order `r`.
 
 Deduce strong convergence for all `w ∈ W^j` by density as `h → 0`. For `w ∈ V^j`, `j < n`, use commutation
 to prove the same convergence for `dw` and the bound `‖d(w − π_h^j w)‖ ≤ Ch^t|dw|_t` for
@@ -739,8 +748,10 @@ zero.
 ### 7.3 Convergence of the mixed Hodge method
 
 For the maximal weak complex and `f ∈ L²Λ^k(Ω)` prove uniform stability, the estimate of §5.3 and
-convergence of all three unknowns as `h → 0` without extra regularity. Deduce `μ_h → 0` and gap convergence by
-finite dimensionality. For `1 ≤ m ≤ a_k + 1`, if every harmonic `q` has coefficients in `W^(m, 2)` with
+convergence as `h → 0` without extra regularity. Use `mixed_convergence` for the flux and solution
+in graph norm and the multiplier in L², and `mixed_convergence_zero` for the solution and multiplier
+when the flux is absent. Deduce `μ_h → 0` and gap convergence by finite dimensionality.
+For `1 ≤ m ≤ a_k + 1`, if every harmonic `q` has coefficients in `W^(m, 2)` with
 `|q|_m ≤ A‖q‖`, prove `μ_h ≤ CAh^m`.
 
 With integer indices and the respective coefficient regularities of §7.2, write
@@ -759,8 +770,9 @@ domain regularity. The displayed estimate assumes the indicated coefficient regu
 
 *Needs:* §4.3, §5.3, §7.2; SobolevDifferentialForms §6.2, §7.4.
 
-**Checks.** For `k = 0` on a connected domain the mean-zero Neumann problem has `p` equal to the mean of
-`f`. For `f = 1` both solutions have `u = 0, p = 1`. At top degree `(du, dv)` vanishes identically.
+**Checks.** For `k = 0` on a connected domain the Neumann problem with mean-zero solution has `p` equal to
+the mean of `f`. For `f = 1` both solutions have `u = 0, p = 1`. At top degree `(du, dv)` vanishes
+identically.
 
 ## Worked examples
 
@@ -805,9 +817,9 @@ before implementation and coordinate with the author before any port. No code re
 
 ### From SobolevDifferentialForms
 
-- §1.1 supplies the Gram fibre to §1.1 here. For §3.3 use §§1.2 and 2.1 for the Hodge star and weak
-  differentiation, §3.5 for the scalar and top-degree isometries, and the weak divergence equivalence in
-  Tau Ceti's implementation of §3.6. Section 3.3 identifies the finite element subspaces under these maps.
+- §1.1 supplies the Gram fibre to §1.1 here. For §3.3 use its §§1.2 and 2.1 for the Hodge star and weak
+  differentiation, §3.5 for both endpoint isometries and §3.7 for the weak divergence equivalence. The
+  finite element identifications belong to §3.3 here.
 - §§3.1, 3.4, 5.1 and 5.4 supply the domain, closed operator, trace and gluing criterion in §3.2. §§2.1
   and 4.1 supply restriction and weak pullback on each deformation image in §6.3.
 - §6.1 supplies Hodge theory to §4.1. §§6.2 and 7.4 give the maximal complex, closed ranges and finite
@@ -816,15 +828,16 @@ before implementation and coordinate with the author before any port. No code re
 ### From MixedAndNonconformingFiniteElements
 
 §4.2 supplies simplex facet geometry in §3.2. §§4.1–4.3 and 6.1 supply the polynomial proxies, flux
-interpolation and normal-continuous assembly in §3.3. Use §8.1 through the library's discrete Poincaré
-bound in §4.2 and mixed Hodge transfer in §5.2. For the divergence square in §6.4 use the Tau Ceti
-declarations below with their dimension-specific mesh hypotheses.
+interpolation and normal-continuous assembly in §3.3. Use §8.1 for the discrete Poincaré bound in
+§4.2 and the mixed Hodge transfer in §5.2. Section 6.4 here compares the last square with the
+standalone projection in the supplier's §6.2 under the mesh assumptions of this roadmap.
 
 ### From GalerkinMethodsAndLagrangeFiniteElements
 
-Use §1.1 for solvability in §5.1, §§2.1–2.2 for reference cells, incidence and overlap in §§2.1, 3.1 and 6.1,
-§§4.1–4.2 for scalar assembly in §§3.3, 6.1 and 7.2, §5.1 for interval nodal interpolation and §5.2 for
-Scott–Zhang at `p = 2` in §7.2. Use §5.3 for the inverse estimates in §6.1.
+Use §1.1 for solvability in §5.1, §§2.1–2.2 for reference cells, incidence and overlap in §§2.1, 3.1 and
+6.1, and §2.2.1 for connected stars in §3.1. Use §§4.1–4.2 for scalar assembly in §§3.3, 6.1 and 7.2.
+For §7.2 use §5.1 for interval nodal interpolation and §5.2 for Scott–Zhang at `p = 2`. Use §5.3
+for the inverse estimates in §6.1.
 
 ### From SobolevPolynomialApproximation
 
@@ -858,58 +871,49 @@ to zero.
 
 ### From Tau Ceti
 
-- For Layers 1–3 use `TauCeti.Covector.coefficientCLM`, `Covector.inner_eq_sum` and `Covector.ofCovectorL`. The
-  bundled `Covector.pullback` is for isometric equivalences. For general affine maps compose the underlying
-  alternating map with the derivative. Use `TauCeti.extDeriv_pairedWedge` and
-  `ContDiffOn.integral_extDerivWithin_fullSimplex` for Stokes on `TauCeti.fullSimplex`.
+- For Layers 1–3 use `TauCeti.Covector.coefficientCLM`, `Covector.inner_eq_sum` and
+  `Covector.ofCovectorL`. The bundled `Covector.pullback` is for isometric equivalences. For general
+  affine maps compose the underlying alternating map with the derivative. Use
+  `TauCeti.extDeriv_pairedWedge` and `ContDiffOn.integral_extDerivWithin_fullSimplex` for Stokes on
+  `TauCeti.fullSimplex`.
 - In `TauCeti.SimplicialMesh` use `toSimplicialComplex`, `restrict_domainOpens`, `restrict_domain`,
   `ncard_cells_meeting_le` and `cellDiam_le_pow_mul_cellDiam_of_inter_nonempty`. Use
-  `TauCeti.OrderedSimplicialChain.boundary` for incidence signs and `Set.IsLipschitzDomain.exists_segment_chain`
-  for the path bound.
-- For §3.1 use
-  [`TauCeti.SimplicialMesh.hasConnectedStars_of_isLipschitzDomain`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/ConnectedStars.lean)
-  to pass from the domain hypothesis to facet connectivity. For §3.2 use
-  [`Affine.Simplex.isLipschitzDomain_interior_closedInterior`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Sobolev/LipschitzDomain/Simplex.lean)
-  to apply the trace and gluing results on simplex interiors.
-- Use [`TauCeti.hasWeakExtDerivOn_sign_smul_iff`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Sobolev/DifferentialForm/Jump.lean)
-  for the jump check in §3.2. In §3.3 use
-  [`TauCeti.W1p.equivWpForm`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Sobolev/DifferentialForm/Endpoints.lean)
-  and [`TauCeti.WpForm.valueEquivOfFinrankLE`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Sobolev/DifferentialForm/Wp.lean)
-  at the endpoints. Apply
-  [`Orientation.hasWeakExtDerivOn_covectorHodgeStar_iff_hasWeakDivergenceOn`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Sobolev/DifferentialForm/Divergence.lean)
-  with Lebesgue measure, then use `SimplicialMesh.mem_rtDivergenceGraph_of_hasWeakDivergenceOn`
-  for the discrete graph.
+  `TauCeti.OrderedSimplicialChain.boundary` for incidence signs and
+  `Set.IsLipschitzDomain.exists_segment_chain` for the path bound.
 - In `LinearPMap` use `graphSpace`, `inner_toGraphSpace`, `harmonicSpaceEquivCohomology` and
   `mem_graph_hodgeLaplacian_iff`. Use `TauCeti.norm_le_of_cochainProjection` and
   `TauCeti.exists_mem_apply_eq_and_norm_le_of_cochainProjection` for graph estimates and
   `ContinuousLinearMap.bijective_iff_infSup` for the mixed system.
-- On Tau Ceti's **main branch**, use the [mixed Hodge API](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/Galerkin/Mixed/HodgeLaplacian.lean)
-  in §§5.1–5.2. It supplies `ContinuousLinearMap.mixedHodgeForm`, `ContinuousLinearMap.mixedHodgeSpace`,
-  `TauCeti.infSup_restrict_mixedHodgeForm` and `TauCeti.infSup_restrict_mixedHodgeForm_of_cochainProjection`.
-- Also on **main**, use
-  [`WpForm.value`, `WpForm.extDeriv` and `weakExtDerivPMap_apply_value`](https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/Analysis/Sobolev/DifferentialForm)
-  for §3.2,
-  [`TauCeti.polynomial_deRham_exact`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/MvPolynomial/Nedelec.lean)
-  and
-  [`rtFamiliesL2` and `rtDivergenceGraph`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/CommutingProjection.lean)
-  for §§3.3 and 6.4, and
-  [projection correction](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Normed/Operator/ObliqueProjection.lean)
-  for §6.4. Apply the commuting-pair result to the graph of the discrete differential. Uniqueness of the inverse
-  on its range makes adjacent squares agree.
-- For §6.4 use the following results in `TauCeti.SimplicialMesh` on **main**.
-  [`exists_boundedCommutingProjection_div_one`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/Interval.lean)
-  supplies the interval pair. The need for a mesh restriction follows from
-  [`exists_isShapeRegular_not_exists_bounded_divergence_projection`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/GradedInterval.lean).
-  For `n ≥ 2` compare the last square with
-  [`exists_boundedCommutingProjection_div`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/BoundedProjection.lean).
-- For a characterization of the standalone pair see
-  [`TauCeti.SimplicialMesh.exists_commutingProjection_iff_exists_pressureReconstruction`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/PressureReconstruction.lean).
-  The criterion asks for an `L²`-bounded linear reconstruction `R` of broken pressures in `H^1_0`
-  that preserves their moments and satisfies `‖∇ Rq‖_2 ≤ C‖P_(RT)∇ Rq‖_2`, where
-  `P_(RT)` is the `L²`-orthogonal projection onto the flux space. The simultaneous construction
-  in §§6.1–6.4 is independent of this criterion.
 
 ## References
+
+### Tau Ceti implementations
+
+These links identify proofs and interfaces for the preceding targets. Each section specifies its
+prerequisites separately in its *Needs* paragraph.
+
+- For §§3.1–3.2 see [connected stars](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/FiniteElement/ConnectedStars.lean),
+  [simplex interiors](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/LipschitzDomain/Simplex.lean) and
+  [the jump criterion](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Jump.lean).
+  Identify `HForm` with the graph using [`WpForm.value` and `WpForm.extDeriv`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Wp.lean)
+  and [`weakExtDerivPMap_apply_value`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/ClosedOperator.lean).
+- In §3.3 use [`W1p.equivWpForm`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Endpoints.lean),
+  [`WpForm.valueEquivOfFinrankLE`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Wp.lean),
+  [the weak divergence equivalence](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Divergence.lean),
+  [`polynomial_deRham_exact`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/RingTheory/MvPolynomial/Nedelec.lean) and
+  [`rtFamiliesL2` and `rtDivergenceGraph`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/CommutingProjection.lean).
+- In §§5.1–5.2 use the [mixed Hodge form and space](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/Galerkin/Mixed/HodgeLaplacian.lean)
+  `ContinuousLinearMap.mixedHodgeForm` and `ContinuousLinearMap.mixedHodgeSpace`. The estimates are
+  `TauCeti.infSup_restrict_mixedHodgeForm` at the two full spaces and
+  `TauCeti.infSup_restrict_mixedHodgeForm_of_cochainProjection` at the discrete ones.
+- Section 6.4 corresponds to [projection correction](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Normed/Operator/ObliqueProjection.lean) and
+  [`SimplicialMesh.exists_boundedCommutingProjection_div_one`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/Interval.lean)
+  for the interval pair. See also the [graded interval obstruction](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/GradedInterval.lean)
+  and the [higher-dimensional divergence square](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/BoundedProjection.lean).
+- For the standalone pair see the [pressure reconstruction criterion](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/PressureReconstruction.lean).
+  It characterizes the two projections independently of the simultaneous construction in §6.4.
+
+### Literature and related Lean work
 
 - **AFW10.** D. N. Arnold, R. S. Falk and R. Winther,
   [Finite element exterior calculus: from Hodge theory to numerical stability](https://arxiv.org/pdf/0906.4325),

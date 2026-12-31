@@ -319,6 +319,27 @@ u_h ∈ X.
   edges (a hanging node) violates `conforming`: the two cells meet in a segment whose endpoint is
   not a vertex of the first.
 
+### 2.2.1 Connected stars on Lipschitz domains
+
+For a simplicial mesh in dimension `d ≥ 1`, prove `M.HasConnectedStars` if `M.domainOpens`
+is a Lipschitz domain. No global connectedness or shape bound is needed. The theorem
+[`SimplicialMesh.hasConnectedStars_of_isLipschitzDomain`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/FiniteElement/ConnectedStars.lean)
+realizes this implication.
+
+At a point `x` of the closed mesh, shrink a neighbourhood to miss every cell omitting `x`.
+Inside it take a smaller neighbourhood whose intersection with the open domain is connected,
+using an interior ball or a flattened boundary chart. This open intersection meets the interior
+of every cell containing `x`. Any two such interior points can be joined there by a polygonal
+path, since each class of points reachable by polygonal paths is relatively open. Perturb
+the path inside the open set to avoid the finitely many faces of codimension at least two and
+cross facet hyperplanes transversely. The cells visited give the required chain. In dimension
+one the common endpoint itself is a facet.
+
+*Needs:* §2.2; Tau Ceti `Set.IsLipschitzDomain`.
+
+**Checks.** The two triangles touching only at a vertex in §2.2 fail the domain hypothesis.
+Two disjoint closed triangles at positive distance have connected stars.
+
 ## Layer 3: finite elements
 
 ### 3.1 Ciarlet elements
@@ -675,6 +696,7 @@ generalization.
 
 ### From Tau Ceti
 
+- For §2.2.1 use `Set.IsLipschitzDomain` and its local graph charts at the boundary.
 - **Sobolev spaces** (`TauCeti/Analysis/Sobolev/`): `TauCeti.W1p`, `TauCeti.W1p0`, `TauCeti.Wkp`,
   `TauCeti.W1p.value`, `TauCeti.W1p.gradient`, `TauCeti.W1p.value_add_ae`,
   `TauCeti.W1p.restrictL`, `TauCeti.Wkp.value`, `TauCeti.Wkp.firstOrder`,
