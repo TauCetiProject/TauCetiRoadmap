@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-public import Mathlib.Order.ModularLattice
 public import Mathlib.Order.Sublattice
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Order.Lattice
@@ -21,10 +20,11 @@ Every headline theorem of the README is statable at the pins and is stated here:
 * isotone valuations (2.2): `IsIsotoneValuation.exists_pseudoMetricSpace`,
   `IsIsotoneValuation.satisfiesSortingInequality`;
 * metric lattices (3.1–3.3): `strictMono_iff_exists_metricSpace`,
-  `IsPositiveValuation.isModularLattice`,
+  `sup_inf_eq_of_strictMonoOn_Icc`,
   `IsIsotoneValuation.exists_isPositiveValuation_separationQuotient`;
 * completeness (4.1, 4.2): `IsPositiveValuation.isRealValuedLattice_iff_completeSpace`,
   `IsPositiveValuation.exists_isLUB_tendsto_of_monotone`;
+* closed sets (5.1(a)): `IsClosed.isLUB_mem_of_supClosed`, `IsClosed.isGLB_mem_of_infClosed`;
 * closed sublattices (5.3): `IsContinuousRankLattice.isContinuousRankLattice_of_isClosed`;
 * extension from a dense sublattice (6.2): `existsUnique_isValPreserving_extension`;
 * outer parts (7.1, 7.2): `IsContinuousRankLattice.intervalOuterPart_union`,
@@ -41,8 +41,9 @@ Conventions of the formal statements:
   (`IsRealValuedLattice`, `IsContinuousRankLattice`, `rankDist`) are restated with the same bodies,
   since this file cannot import another roadmap.
 * Layers 5 and 7 take a continuous rank lattice with its complete-lattice structure, the one whose
-  order, `⊔`, `⊓`, `⊥` and `⊤` are the given ones (README Conventions). Layer 6 takes continuous
-  rank lattices with their bounded-lattice structure only.
+  order, `⊔`, `⊓`, `⊥` and `⊤` are the given ones (README Conventions), apart from 5.1(a), which
+  takes a join- or meet-semilattice with a topology having the convergence class. Layer 6 takes
+  continuous rank lattices with their bounded-lattice structure only.
 * The separation quotient of 3.3 carries the lattice structure of Tau Ceti
   (`SeparationQuotient.instLattice`), which asks for a `TopologicalLattice` instance on `L`. For an
   isotone valuation and its rank pseudometric that instance always exists (README 2.2(e) and
@@ -145,9 +146,13 @@ theorem strictMono_iff_exists_metricSpace {L : Type*} [Lattice L] {val : L → �
     StrictMono val ↔ ∃ m : MetricSpace L, ∀ a b, m.dist a b = rankDist val a b := by
   sorry
 
-/-- README 3.2: a lattice that carries a positive valuation is modular. -/
-theorem IsPositiveValuation.isModularLattice {L : Type*} [Lattice L] {val : L → ℝ}
-    (h : IsPositiveValuation val) : IsModularLattice L := by
+/-- README 3.2: let `f` map a lattice to a preordered type with a right-cancellative addition, with
+`f (a ⊔ b) + f (a ⊓ b) = f a + f b` for all `a`, `b`. If `f` is strictly monotone on the interval
+`[x, z]`, the modular identity holds at `x ≤ z` for every `y`. Strict monotonicity on the whole
+lattice gives Tau Ceti `StrictMono.isModularLattice`. -/
+theorem sup_inf_eq_of_strictMonoOn_Icc {L M : Type*} [Lattice L] [Add M] [IsRightCancelAdd M]
+    [Preorder M] {f : L → M} (hf : ∀ a b, f (a ⊔ b) + f (a ⊓ b) = f a + f b) {x z : L}
+    (hxz : x ≤ z) (hs : StrictMonoOn f (Icc x z)) (y : L) : (x ⊔ y) ⊓ z = x ⊔ (y ⊓ z) := by
   sorry
 
 /-- README 3.3(a)–(c): for an isotone valuation with its rank pseudometric, `val` descends to a
@@ -181,6 +186,22 @@ theorem IsPositiveValuation.exists_isLUB_tendsto_of_monotone {L : Type*} [Lattic
   sorry
 
 /-! ## Layer 5: Closed sets -/
+
+/-- README 5.1(a): in a join-semilattice with a topology having `SupConvergenceClass`, a closed set
+that is closed under `⊔` contains every least upper bound of each of its nonempty subsets. In a
+complete lattice this gives `sSup A ∈ C`, with `isLUB_sSup A`. -/
+theorem IsClosed.isLUB_mem_of_supClosed {K : Type*} [SemilatticeSup K] [TopologicalSpace K]
+    [SupConvergenceClass K] {C : Set K} (hC : IsClosed C) (hsup : SupClosed C) {A : Set K}
+    (hAC : A ⊆ C) (hA : A.Nonempty) {a : K} (ha : IsLUB A a) : a ∈ C := by
+  sorry
+
+/-- README 5.1(a), dual half: in a meet-semilattice with a topology having `InfConvergenceClass`, a
+closed set that is closed under `⊓` contains every greatest lower bound of each of its nonempty
+subsets. -/
+theorem IsClosed.isGLB_mem_of_infClosed {K : Type*} [SemilatticeInf K] [TopologicalSpace K]
+    [InfConvergenceClass K] {C : Set K} (hC : IsClosed C) (hinf : InfClosed C) {A : Set K}
+    (hAC : A ⊆ C) (hA : A.Nonempty) {a : K} (ha : IsGLB A a) : a ∈ C := by
+  sorry
 
 /-- README 5.3(a), (b): a nonempty closed sublattice `S` of a continuous rank lattice contains its
 meet `s₀` and its join, and `S`, with these as least and greatest elements and with

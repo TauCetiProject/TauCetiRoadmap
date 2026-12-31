@@ -4,7 +4,7 @@
 
 Its headline statements:
 
-- *Metric lattices.* Let val be a modular function on a lattice L. If val is increasing, rd is a pseudometric satisfying the sorting inequality rd(a ⊓ a′, b ⊓ b′) + rd(a ⊔ a′, b ⊔ b′) ≤ rd(a, b) + rd(a′, b′), and val descends to a strictly increasing modular function on the separation quotient of rd. Moreover rd is a metric exactly when val is strictly increasing, and then L is a modular lattice.
+- *Metric lattices.* Let val be a modular function on a lattice L. If val is increasing, rd is a pseudometric satisfying the sorting inequality rd(a ⊓ a′, b ⊓ b′) + rd(a ⊔ a′, b ⊔ b′) ≤ rd(a, b) + rd(a′, b′), and val descends to a strictly increasing modular function on the separation quotient of rd. Moreover rd is a metric exactly when val is strictly increasing, and then L is a modular lattice. More generally, the modular law (x ⊔ y) ⊓ z = x ⊔ (y ⊓ z) holds at x ≤ z whenever a modular function, with values in ℝ or in any preordered set with a right-cancellative addition, is strictly increasing on the interval [x, z].
 - *Completeness.* A modular strictly increasing val has the limits along bounded monotone sequences exactly when rd is complete. Then every increasing net with val bounded above converges to its least upper bound, and dually.
 - *Closed sublattices and extension.* Let L and L′ be continuous rank lattices. Every nonempty closed sublattice of L, ranked by val minus its value at its least element, is again one. Let S be a dense sublattice of L, and g : S → L′ monotone with val′(g(a)) = val(a) for a ∈ S, and suppose val′(⊤) ≤ val(⊤). Then exactly one monotone f : L → L′ with val′∘f = val and f(⊤) = ⊤ agrees with g on S.
 - *Outer parts.* Let e assign to each pair of reals (u, v) an element e(u, v) of a continuous rank lattice. The outer part P_e(U) of a set U ⊆ ℝ is the meet of the elements lying above e(x − δ, x + δ) for every x ∈ U and all small enough δ > 0. Always P_e(U ∪ V) = P_e(U) ⊔ P_e(V). Suppose moreover that e(u, v) increases as the interval [u, v] grows, and that val(e(u, v)) ≤ c·ℓ_k whenever 0 < v − u < ℓ_k, for some c ≥ 0 and lengths ℓ_k > 0 tending to 0. Then val(P_e(U)) ≤ c·λ(U) in [0, ∞] for every U ⊆ ℝ, where λ is Lebesgue outer measure.
@@ -15,7 +15,7 @@ Three neighbours place the roadmap.
 - Mathlib supplies modular and topological lattices, the monotone convergence classes, the extension of uniformly continuous maps, and Besicovitch's covering theorem.
 - Tau Ceti supplies lattice operations on separation quotients and the measure algebra of sets of finite measure, which is the guiding example.
 
-Below, Layer 1 treats the sorting inequality in a lattice with a pseudometric, and shows that a lattice with a metric satisfying it is complete as soon as its monotone Cauchy sequences converge. Layer 2 treats isotone valuations: relative ranks, the rank pseudometric and subadditivity. Layer 3 treats positive valuations: the characterisation of metric lattices, modularity and the metric lattice of an isotone valuation. Layer 4 relates metric lattices with complete metric to real-valued lattices, and treats monotone nets and joins of families. Layer 5 treats closed sets in complete lattices and closed sublattices, Layer 6 val-preserving maps and their extension from dense sublattices, and Layer 7 outer parts over subsets of the line.
+Below, Layer 1 treats the sorting inequality in a lattice with a pseudometric, and shows that a lattice with a metric satisfying it is complete as soon as its monotone Cauchy sequences converge. Layer 2 treats isotone valuations: relative ranks, the rank pseudometric and subadditivity. Layer 3 treats positive valuations: the characterisation of metric lattices, modularity and the metric lattice of an isotone valuation. Layer 4 relates metric lattices with complete metric to real-valued lattices, and treats monotone nets and joins of families. Layer 5 treats closed sets in preordered spaces with the convergence classes, closed sublattices and closures in topological lattices, Layer 6 val-preserving maps and their extension from dense sublattices, and Layer 7 outer parts over subsets of the line.
 
 ## Conventions
 
@@ -34,9 +34,9 @@ Below, Layer 1 treats the sorting inequality in a lattice with a pseudometric, a
   - Isotone and positive valuations are predicates on a function val on a lattice, `IsIsotoneValuation` and `IsPositiveValuation`.
   - A metric lattice is a positive valuation together with a metric space structure on L and the hypothesis that its distance is rd. A pseudometric space structure is used in the same way for an isotone valuation. That these structures exist is stated on its own, in 2.2 and 3.1.
   - The equivalence of 4.1 is between the real-valued-lattice predicate of ContinuousRankLatticesAndFiltrations §1.1 and completeness of that metric.
-  - Layers 5 and 7 take a continuous rank lattice with its complete-lattice structure, as the filtration strand of ContinuousRankLatticesAndFiltrations does. Layer 6 takes continuous rank lattices with their bounded-lattice structure only.
+  - Layers 5 and 7 take a continuous rank lattice with its complete-lattice structure, as the filtration strand of ContinuousRankLatticesAndFiltrations does, apart from 5.1(a), which takes a join- or meet-semilattice with a topology having the convergence class. Layer 6 takes continuous rank lattices with their bounded-lattice structure only.
   - The definitions of ContinuousRankLatticesAndFiltrations that the statements use are restated with identical bodies: `IsRealValuedLattice`, `IsContinuousRankLattice` and `rankDist`.
-  - The stated sections are 1.2, 2.2(b) and (e), 3.1, 3.2, 3.3(a)–(c), 4.1, 4.2(a), 5.3(a) and (b), 6.2, 7.1(d) and 7.2, with the definitions of 1.1, 6.1 and 7.1 that they need. The other parts are the rules and API these theorems rest on, or general lemmas on closed sets (5.1, 5.2), and the README alone states them, with their Checks.
+  - The stated sections are 1.2, 2.2(b) and (e), 3.1, 3.2, 3.3(a)–(c), 4.1, 4.2(a), 5.1(a), 5.3(a) and (b), 6.2, 7.1(d) and 7.2, with the definitions of 1.1, 6.1 and 7.1 that they need. The other parts are the rules and API these theorems rest on, or general lemmas on closed sets and closures (5.1 apart from (a), 5.2, 5.4), and the README alone states them, with their Checks.
 - **Sources.** LSABC26 locates the statements, by file under its folder src/Lib/ValuedLattice at commit 6b1a33c and by declaration. Its names "valued lattice", "dimension" and "part" are not used: the first is too close to the "real-valued lattice" of ContinuousRankLatticesAndFiltrations, which assumes more, and the others collide with the module rank and with Lean's `Part`. No declaration name of the companion Lean file is one of its declaration names. Loc10 is a classical comparison for Layers 2 and 3. The statements here are self-contained.
 
 ## Layer 1: Sorting lattices
@@ -197,10 +197,10 @@ For a continuous rank lattice, (a) is the remark after the theorem of Continuous
 Route:
 
 - (a) is (V2).
-- (b) (V1) and val(a ⊓ b) ≥ 0. The finite form follows by induction on s.
+- (b) (V1) and val(a ⊓ b) ≥ 0. The finite form is `Finset.apply_sup_le_sum`, with val(⊥) = 0 and the bound for two elements.
 - (c) rel(a, b) ≤ rel(a, c ⊔ b) + rel(c ⊔ b, b) by 2.1(d). By 2.1(b), rel(c ⊔ b, b) = rel(c, b) = val(c) − val(c ⊓ b), which is at most val(c) by (a).
 
-*Needs:* 2.1; Mathlib `OrderBot`, `Finset.sup`.
+*Needs:* 2.1; Mathlib `OrderBot`, `Finset.sup`, `Finset.apply_sup_le_sum`.
 
 **Checks.**
 
@@ -249,18 +249,21 @@ Route:
 
 ### 3.2 Modularity
 
-A lattice that carries a positive valuation is modular (Mathlib `IsModularLattice`): x ≤ z implies (x ⊔ y) ⊓ z = x ⊔ (y ⊓ z). For a real-valued lattice, this is the theorem of ContinuousRankLatticesAndFiltrations §1.1. Lean: `IsPositiveValuation.isModularLattice`.
+Let L be a lattice, M a preordered set with a right-cancellative addition (Mathlib `IsRightCancelAdd`: s + u = t + u implies s = t), and f : L → M a map with f(a ⊔ b) + f(a ⊓ b) = f(a) + f(b) for all a, b ∈ L. Let x ≤ z be such that f is strictly increasing on the interval [x, z]. Then (x ⊔ y) ⊓ z = x ⊔ (y ⊓ z) for every y ∈ L. If f is strictly increasing on all of L, then L is modular; this case is Tau Ceti `StrictMono.isModularLattice`. A function val with (V1) is the case M = ℝ and f = val. In particular, a lattice that carries a positive valuation is modular (Mathlib `IsModularLattice`): x ≤ z implies (x ⊔ y) ⊓ z = x ⊔ (y ⊓ z). For a real-valued lattice, this is the theorem of ContinuousRankLatticesAndFiltrations §1.1. Lean: `sup_inf_eq_of_strictMonoOn_Icc`.
 
-Route. Let x ≤ z, and put u = x ⊔ (y ⊓ z) and v = (x ⊔ y) ⊓ z, so u ≤ v. Both u ⊔ y and v ⊔ y equal x ⊔ y, and both u ⊓ y and v ⊓ y equal y ⊓ z. So (V1) gives val(u) = val(v), and 3.1(a) gives u = v.
+Route. Let x ≤ z, and put u = x ⊔ (y ⊓ z) and v = (x ⊔ y) ⊓ z, so u ≤ v. Both u ⊔ y and v ⊔ y equal x ⊔ y, and both u ⊓ y and v ⊓ y equal y ⊓ z. So the identity for the pairs (u, y) and (v, y) gives f(u) + f(y) = f(v) + f(y), and cancellation gives f(u) = f(v). Both u and v lie in [x, z], where f is strictly increasing, so u = v. A function strictly increasing on all of L, such as a positive valuation, is so on every interval.
 
-*Needs:* 3.1; Mathlib `IsModularLattice`.
+*Needs:* Mathlib `IsModularLattice`, `IsRightCancelAdd`; Tau Ceti `StrictMono.isModularLattice`.
 
-**Checks.**
+**Checks.** The first and the third Check also use the isotone valuation of 2.1, Checks, and the fourth the pentagon defined there; 3.2 itself does not.
 
 - *The pentagon.* There (V1) forces val(a) = val(c) although a < c, so the pentagon carries no positive valuation. It is not modular: (a ⊔ b) ⊓ c = c but a ⊔ (b ⊓ c) = a. It does carry the isotone valuation of 2.1, Checks, so modularity needs strict increase.
 - *Subgroups of ℤ.* This lattice is modular, and it carries the positive valuation val(nℤ) = Σ_p 2^(−p)·2^(−v_p(n)) for n ≥ 1 and val(0) = 0, summed over the primes p, with v_p the p-adic valuation. This valuation is from the Checks of ContinuousRankLatticesAndFiltrations §1.1.
+- *Strictness on [x, z] is what is used.* Order the product of the pentagon with the chain 0 < 1 coordinatewise, and let val(p, i) be the value of p under the isotone valuation of 2.1, Checks, plus i. It satisfies (V1), but the lattice is not modular and val is not strictly increasing. On [(a, 0), (a, 1)] val is strictly increasing, and at x = (a, 0), z = (a, 1) both sides of the identity equal (a, j) for every y = (p, j). On [(a, 0), (c, 0)] it is not, and there the identity fails at y = (b, 0): the left side is (c, 0) and the right side (a, 0).
+- *Cancellation is needed.* Give {0, 1, 2, 3} its usual order and the addition s ⊕ t = min(s + t, 3), which is not right-cancellative: 1 ⊕ 2 = 2 ⊕ 2. On the pentagon, the map f with values 0, 1, 2, 2, 3 at 0, a, c, b, 1 is strictly increasing and satisfies f(p ⊔ q) ⊕ f(p ⊓ q) = f(p) ⊕ f(q): this is clear for comparable p and q, and for the incomparable pairs, with join 1 and meet 0, both sides are 3. But the identity fails at x = a, z = c and y = b, as in the first Check.
+- *Values outside ℝ.* The subsets of an uncountable set X carry no positive valuation: (V1) and strict increase would make the val({t}) − val(∅), t ∈ X, uncountably many positive numbers whose finite sums are at most val(X) − val(∅). But A ↦ 1_A, with values in the functions X → ℤ under the pointwise order and addition, satisfies the identity and is strictly increasing, so 3.2 applies at every x ≤ z.
 
-(LSABC26, Lib/ValuedLattice/Basic.lean, the IsModularLattice instance of metric lattices.)
+(LSABC26, Lib/ValuedLattice/Basic.lean, the IsModularLattice instance of metric lattices. The form on one interval is this roadmap's.)
 
 ### 3.3 The metric lattice of an isotone valuation
 
@@ -291,11 +294,11 @@ Route:
 
 ### Examples
 
-Chains with strictly increasing functions. The subspaces of 𝔽₂² and of K² with the dimension. The pentagon, which carries an isotone but no positive valuation. The subgroups of ℤ. The measure algebra as the separation quotient of the sets of finite measure.
+Chains with strictly increasing functions. The subspaces of 𝔽₂² and of K² with the dimension. The pentagon, which carries an isotone but no positive valuation. The subgroups of ℤ. The measure algebra as the separation quotient of the sets of finite measure. The product of the pentagon with a two-element chain, with a modular function strictly increasing on some intervals only. The pentagon with values under a truncated addition, which is not cancellative. The subsets of an uncountable set, with their indicator functions as values.
 
 ### Dependencies
 
-3.1 uses 2.1 and 2.2. 3.2 uses 3.1. 3.3 uses 1.1, 2.2 and 3.1, and Tau Ceti's lattice structure on separation quotients.
+3.1 uses 2.1 and 2.2. 3.2 uses only lattice theory; its case of strict increase on all of L is Tau Ceti `StrictMono.isModularLattice`. 3.3 uses 1.1, 2.2 and 3.1, and Tau Ceti's lattice structure on separation quotients.
 
 ## Layer 4: Metric lattices with complete metric
 
@@ -381,35 +384,54 @@ The rational chain and the subgroups of ℤ, two metric lattices whose metrics a
 
 ### 5.1 Closed sets and directed families
 
-Let K be a complete lattice with a topology having Mathlib's `InfConvergenceClass`. Then a closed set C ⊆ K contains the meet of every nonempty codirected subset of C. Dually, under `SupConvergenceClass`, a closed set contains the join of every nonempty directed subset.
+Let K be a preordered set with a topology having Mathlib's `InfConvergenceClass`. Then a closed set C ⊆ K contains every greatest lower bound of each nonempty codirected subset of C. Dually, under `SupConvergenceClass`, a closed set contains every least upper bound of each nonempty directed subset of it; that is, it is Mathlib `DirSupClosed`. In particular, if K is a complete lattice with a topology having Mathlib's `InfConvergenceClass`, then a closed set C ⊆ K contains the meet of every nonempty codirected subset of C. Dually, under `SupConvergenceClass`, a closed set contains the join of every nonempty directed subset.
 
-Route. A nonempty codirected s ⊆ C, as a net indexed by itself, converges to its meet. So the meet lies in the closure of C, which is C (`IsClosed.mem_of_tendsto`).
+- (a) Let K be a join-semilattice with a topology having `SupConvergenceClass`, and C ⊆ K a closed set closed under ⊔ (Mathlib `SupClosed`). Then C contains every least upper bound of each of its nonempty subsets. Dually, in a meet-semilattice with `InfConvergenceClass`, a closed set closed under ⊓ (`InfClosed`) contains every greatest lower bound of each of its nonempty subsets. In particular, if K is a complete lattice with `SupConvergenceClass`, a closed set closed under ⊔ contains the join of each of its nonempty subsets, and dually, under `InfConvergenceClass`, a closed set closed under ⊓ contains the meet of each of its nonempty subsets. Lean: `IsClosed.isLUB_mem_of_supClosed`, `IsClosed.isGLB_mem_of_infClosed`.
+- (b) Let K be a complete lattice with a topology having both convergence classes. Then a closed set closed under ⊔ and ⊓ that contains ⊥ and ⊤ is a complete sublattice of K (Mathlib `CompleteSublattice`).
+- (c) Let K be a complete lattice with a topology. Then K has `SupConvergenceClass` exactly when, for every set A ⊆ K, the joins of the finite subsets of A, ordered by inclusion, converge to the join of A. Dually, K has `InfConvergenceClass` exactly when, for every set A ⊆ K, the meets of the finite subsets of A converge to the meet of A.
 
-*Needs:* Mathlib `CompleteLattice`, `InfConvergenceClass`, `SupConvergenceClass`, `IsClosed.mem_of_tendsto`.
+Route. A nonempty codirected s ⊆ C, as a net indexed by itself, converges to each of its greatest lower bounds. So each of them lies in the closure of C, which is C (`IsClosed.mem_of_tendsto`). In a complete lattice the meet of s is its greatest lower bound.
 
-Instances are complete linear orders with their order topologies and, by 4.2, continuous rank lattices with their rank distances. In a complete linear order every nonempty subset is codirected, and the case s = C is Mathlib's `IsClosed.sInf_mem`.
+- (a) Let A ⊆ C be nonempty with a least upper bound a. The joins of the nonempty finite subsets of A (Mathlib `supClosure`) lie in C, as C is closed under ⊔ (`supClosure_min`). They form a nonempty directed set (`SupClosed.directedOn`) with the same upper bounds as A, so a is its least upper bound too (`isLUB_supClosure`), and a ∈ C by the statement for directed sets. Meets are dual. In a complete lattice the join of A is its least upper bound.
+- (b) By (a), C contains the join and the meet of each nonempty subset, and ⊥ and ⊤ are the join and the meet of the empty subset.
+- (c) Under `SupConvergenceClass` the joins of the finite subsets of A converge to the join of A (`tendsto_finsetSup_iSup`). Conversely, suppose they do for every A, and let s be nonempty and directed with join a, and U a neighbourhood of a. Choose a finite F₀ ⊆ s such that every finite F with F₀ ⊆ F ⊆ s has its join in U, and an upper bound x₀ ∈ s of F₀. Every y ∈ s with x₀ ≤ y is the join of F₀ ∪ {y}, so it lies in U, and the inclusion of s converges to a. For s empty or not directed the filter of tails is trivial (`Filter.atTop_neBot_iff`), so there is nothing to show. Meets are dual, with `tendsto_finsetInf_iInf`.
 
-**Checks.**
+*Needs:* Mathlib `CompleteLattice`, `InfConvergenceClass`, `SupConvergenceClass`, `IsClosed.mem_of_tendsto`, `DirSupClosed`, `SupClosed`, `InfClosed`, `supClosure`, `supClosure_min`, `SupClosed.directedOn`, `isLUB_supClosure`, `CompleteSublattice`, `tendsto_finsetSup_iSup`, `tendsto_finsetInf_iInf`, `Filter.atTop_neBot_iff`.
+
+Instances are linear orders with their order topologies (Mathlib `LinearOrder.supConvergenceClass`, `LinearOrder.infConvergenceClass`) and, by 4.2, metric lattices whose metric is complete, continuous rank lattices with their rank distances among them. In a complete linear order every nonempty subset is codirected, and the case s = C is Mathlib's `IsClosed.sInf_mem`. In a linear order every set is closed under ⊔ and ⊓, and the case A = C of (a) is Mathlib's `IsLUB.mem_of_isClosed`.
+
+**Checks.** The third Check also uses 4.1, 4.2(b) and ContinuousRankLatticesAndFiltrations §1.4(b); 5.1 itself does not.
 
 - *Closedness is needed.* In [0, 1], the set (1/3, 2/3] is codirected, and its meet 1/3 does not lie in it.
-- *Codirectedness is needed.* In the subspaces of K², whose rank distance is discrete (two distinct subspaces are at distance at least 1), so that every set is closed, the set {ℓ₁, ℓ₂} has meet 0, which does not lie in it.
+- *Codirectedness is needed.* In the subspaces of 𝔽₂², whose rank distance is discrete (two distinct subspaces are at distance at least 1), so that every set is closed, the set {ℓ₁, ℓ₂} has meet 0, which does not lie in it.
+- *Without a greatest element.* The measure algebra of Lebesgue measure on ℝ, the classes of sets of finite measure, is a real-valued lattice (ContinuousRankLatticesAndFiltrations §1.4(b)). By 4.1 and 4.2(b) it has both convergence classes, but it is not a complete lattice: the classes of [0, n] have no upper bound. The classes [A] with λ(A ∩ (−∞, 0)) = 0 form a closed set C, as [A] ↦ λ(A ∩ (−∞, 0)) is 1-Lipschitz for rd, and C is closed under ⊔ and ⊓. By (a), C contains the least upper bound of each nonempty subset of C that has one. For instance, the classes of the intervals [n, n + 2^(−n)], n ≥ 0, are not directed, and their least upper bound is the class of their union, of measure 2.
+- *⊥ and ⊤ in (b).* In the subspaces of 𝔽₂², with the discrete topology, the set {ℓ₁} is closed, closed under ⊔ and ⊓, and contains the join and the meet of its only nonempty subset. But it does not contain the join 0 of its empty subset, so it is not a complete sublattice.
+- *Beyond continuous rank lattices.* Let K be the set of all functions [0, 1] → [0, 1], with the pointwise order and the product topology, [0, 1] carrying its order topology. Its ⊔ and ⊓ are pointwise, hence continuous, and K has both convergence classes (Mathlib `LinearOrder.supConvergenceClass`, `LinearOrder.infConvergenceClass`, `Pi.supConvergenceClass`, `Pi.infConvergenceClass`).
+  - The increasing functions form a closed set, closed under ⊔ and ⊓ and containing ⊥ and ⊤. By (b) it is a complete sublattice of K: pointwise joins and meets of increasing functions are increasing.
+  - K carries no positive valuation, so it is not a continuous rank lattice for any val. The indicators e_t of the points t ∈ [0, 1] are pairwise disjoint, so (V1) and strict increase would make the val(e_t) − val(⊥) uncountably many positive numbers whose finite sums are at most val(⊤) − val(⊥), which is impossible.
+- *(c) for a set that is not directed.* The subspaces of 𝔽₂², with the discrete topology, have both convergence classes, as a nonempty directed set of them has a greatest element. In them A = {ℓ₁, ℓ₂} is not directed, so the class says nothing about its inclusion. Its finite subsets have joins 0, ℓ₁, ℓ₂ and 𝔽₂², and for F ⊇ A the join is 𝔽₂², the join of A.
+- *The discrete topology on [0, 1].* Give [0, 1] the discrete topology. For A = [0, 1/2) the joins of finite subsets are maxima, all below 1/2, so they do not converge to 1/2. By (c), `SupConvergenceClass` fails, as it does directly at the directed set A, whose inclusion never takes the value 1/2.
 
-(LSABC26, Lib/ValuedLattice/Closure.lean, IsClosed.sInf_mem_of_directedOn.)
+(LSABC26, Lib/ValuedLattice/Closure.lean, IsClosed.sInf_mem_of_directedOn, stated there for complete lattices. The form for preordered sets and (a)–(c) are this roadmap's.)
 
 ### 5.2 Minimal and maximal elements of closed sets
 
-In the setting of 5.1, below every element of a closed set C lies a minimal element of C. That is, for b ∈ C there is a ∈ C with a ≤ b and no element of C strictly below a. Dually, under `SupConvergenceClass`, above every element of a closed set lies a maximal element of it.
+Let K be a preordered set with a topology having `InfConvergenceClass`, in which every nonempty chain has a greatest lower bound. Then below every element of a closed set C lies a minimal element of C. That is, for b ∈ C there is a ∈ C with a ≤ b and no element of C strictly below a. Dually, if K has `SupConvergenceClass` and every nonempty chain has a least upper bound, above every element of a closed set lies a maximal element of it. A complete lattice with `InfConvergenceClass` is an instance of the first, and one with `SupConvergenceClass` of the second. By 4.2, a metric lattice whose metric is complete is an instance of the first when val is bounded below, and of the second when val is bounded above: it has both classes by 4.2(b), and a nonempty chain, as a decreasing or an increasing net indexed by itself, has a greatest lower bound, respectively a least upper bound, by 4.2(a).
 
-Route. Use Zorn's lemma (`zorn_ge_nonempty₀`). A chain in C that contains an element is nonempty and codirected, so its meet lies in C by 5.1, and the meet is a lower bound of the chain. The dual uses `zorn_le_nonempty₀`.
+Route. Use Zorn's lemma (`zorn_ge_nonempty₀`, stated for preorders), which asks for a lower bound in C of each chain in C that contains an element. Such a chain is nonempty and codirected, and it has a greatest lower bound in K by hypothesis. Each of its greatest lower bounds lies in C by 5.1, and it is a lower bound of the chain. The dual uses `zorn_le_nonempty₀`.
 
-*Needs:* 5.1; Mathlib `zorn_ge_nonempty₀`, `zorn_le_nonempty₀`, `Minimal`, `Maximal`.
+*Needs:* 5.1; Mathlib `InfConvergenceClass`, `SupConvergenceClass`, `zorn_ge_nonempty₀`, `zorn_le_nonempty₀`, `Minimal`, `Maximal`.
 
-**Checks.** The second Check also uses 2.2(f) and 3.1(a); 5.2 itself does not.
+**Checks.** The second and the third Check also use 2.2(f) and 3.1(a), and the third also 4.1, 4.2 and ContinuousRankLatticesAndFiltrations §1.4(b); 5.2 itself does not.
 
 - *Closedness is needed.* In [0, 1], the set (1/3, 2/3] has no minimal element; its maximal element is 2/3.
 - *Measure algebra.* In the measure algebra of Lebesgue measure on [0, 1], the set C of classes with val ≥ 1/2 is closed, as val is continuous (2.2(f)).
   - The minimal elements of C below [A] are the classes [B] ≤ [A] with λ(B) = 1/2. An element of C below such [B] has value 1/2, so it equals [B] by 3.1(a).
   - The only maximal element of C is ⊤.
+- *Not a complete lattice.* The measure algebra of Lebesgue measure on ℝ, the classes of sets of finite measure, is a real-valued lattice whose rank distance is its metric (ContinuousRankLatticesAndFiltrations §1.4(b)), so its metric is complete by 4.1. It is not a complete lattice, but val ≥ 0, so by 4.2 it is an instance of the first statement. The set C of classes with val ≥ 1/2 is closed, as val is continuous (2.2(f)).
+  - For [A] ∈ C, the minimal elements of C below [A] are the classes [B] ≤ [A] with λ(B) = 1/2. An element of C below such a [B] has value 1/2, so it equals [B] by 3.1(a). If instead [B] ∈ C and λ(B) > 1/2, then t ↦ λ(B ∩ (−∞, t]) is 1-Lipschitz and tends to 0 as t → −∞ and to λ(B) as t → ∞, so it takes the value 1/2 at some t; the class of B ∩ (−∞, t] lies in C and strictly below [B]. For B = A this gives a minimal element below [A] when λ(A) > 1/2, and [A] is one when λ(A) = 1/2.
+  - Neither C nor the whole lattice, which is closed, has a maximal element: for n > λ(A), the class of A ∪ [0, n] lies above [A] and has val at least n > λ(A), so it is strictly above [A], and it lies in C when [A] does. So the conclusion of the second statement fails here, although the lattice has `SupConvergenceClass` (4.2(b)): the chain of the classes of [0, n] has no upper bound, as in the Checks of 5.1.
+- *The hypothesis on chains is needed.* ℤ is a linear order, so with its order topology it has both convergence classes (5.1, Instances). The closed set ℤ has neither a minimal nor a maximal element, and the nonempty chain ℤ has neither a greatest lower bound nor a least upper bound.
 
 (LSABC26, Lib/ValuedLattice/Closure.lean, CompleteMetricLattice.exists_minimal_of_isClosed, stated there for continuous rank lattices; its route uses only 5.1.)
 
@@ -417,35 +439,58 @@ Route. Use Zorn's lemma (`zorn_ge_nonempty₀`). A chain in C that contains an e
 
 Let L be a continuous rank lattice, and S a nonempty closed sublattice: a closed set that is closed under ⊔ and ⊓.
 
-- (a) S contains the join and the meet of each of its nonempty subsets. In particular it has a least element s₀ and a greatest element s₁.
+- (a) S contains the join and the meet of each of its nonempty subsets. In particular it has a least element s₀ and a greatest element s₁. This is the case K = L, C = S of 5.1(a).
 - (b) S, with the restricted order and metric and with val − val(s₀), is a continuous rank lattice. If S contains ⊥ and ⊤, the ranking is val itself. Lean: `IsContinuousRankLattice.isContinuousRankLattice_of_isClosed`, for (a) at the meet s₀ and the join of S and for (b), in the form: S contains s₀ and its join, and S has a least and a greatest element for which S with val − val(s₀) is a continuous rank lattice. The constant val(s₀) does not affect conditions (i)–(iv); it gives the least element the value 0.
-- (c) For every nonempty set A ⊆ L, the closure of the sublattice generated by A (Mathlib `latticeClosure`) is a closed sublattice. So (a) and (b) apply to it.
+- (c) For every nonempty set A ⊆ L, the closure of the sublattice generated by A (Mathlib `latticeClosure`) is a closed sublattice. So (a) and (b) apply to it. This is the case K = L of 5.4(a). If the sublattice generated by A is distributive, so is its closure, by 5.4(b), as a metric space is Hausdorff.
 
 For an interval S = [b, a], (b) is ContinuousRankLatticesAndFiltrations §1.3, part (e).
 
 Route:
 
-- (a) The metric of L is complete by 4.1, and L has the convergence classes by 4.2. For a nonempty A ⊆ S, the finite joins of A form a nonempty directed subset of S with the same join, which lies in S by 5.1. Meets are dual.
+- (a) The metric of L is complete by 4.1, and L has the convergence classes by 4.2. So 5.1(a) applies, with K = L and C = S.
 - (b) (V1) and strict increase restrict to S. The function val − val(s₀) vanishes at s₀, and its rank distance is rd. S is closed in a complete space, hence complete (`IsClosed.completeSpace_coe`), and 4.1 applies.
-- (c) The sublattice generated by A is closed under ⊔ and ⊓. These are continuous (2.2(e), 1.1(b)), so its closure is closed under them too (`map_mem_closure₂`).
+- (c) The sublattice generated by A is closed under ⊔ and ⊓. These are continuous (2.2(e), 1.1(b)), so its closure is closed under them too, by 5.4(a). For the distributive case, 5.4(b) applies.
 
-*Needs:* 1.1, 2.2, 4.1, 4.2, 5.1; ContinuousRankLatticesAndFiltrations §§1.1 and 1.3; Mathlib `Sublattice`, `latticeClosure`, `map_mem_closure₂`, `IsClosed.completeSpace_coe`.
+*Needs:* 1.1, 2.2, 4.1, 4.2, 5.1, 5.4; ContinuousRankLatticesAndFiltrations §§1.1 and 1.3; Mathlib `Sublattice`, `latticeClosure`, `IsClosed.completeSpace_coe`.
 
 **Checks.**
 
 - *Closedness is needed.* In [0, 1], the set ℚ ∩ [0, 1] is a sublattice containing 0 and 1, but not a continuous rank lattice (4.1, Checks). Its closure [0, 1] is one.
 - *A chain of intervals.* In the measure algebra of Lebesgue measure on [0, 1], the classes of [0, q] for rational q ∈ [0, 1] form a sublattice. Its closure is the set of classes of [0, t] for t ∈ [0, 1], a continuous rank lattice isomorphic to [0, 1].
-- *A one-point sublattice.* For A = {ℓ₁} in the subspaces of K², S = {ℓ₁} and s₀ = s₁ = ℓ₁. With val − val(ℓ₁) = 0, S is a continuous rank lattice of total rank 0. With val itself the least element would have value 1, which is why (b) subtracts val(s₀).
+- *A one-point sublattice.* For A = {ℓ₁} in the subspaces of 𝔽₂², S = {ℓ₁} and s₀ = s₁ = ℓ₁. With val − val(ℓ₁) = 0, S is a continuous rank lattice of total rank 0. With val itself the least element would have value 1, which is why (b) subtracts val(s₀).
 
 (LSABC26, Lib/ValuedLattice/Closure.lean, CompleteMetricLattice.ofClosure, for a set containing ⊥ and ⊤.)
 
+### 5.4 Closures in topological lattices
+
+Let K be a lattice with a topology.
+
+- (a) If ⊔ is continuous on K × K (Mathlib `ContinuousSup`), the closure of a set closed under ⊔ is closed under ⊔. Dually, if ⊓ is continuous (Mathlib `ContinuousInf`), the closure of a set closed under ⊓ is closed under ⊓. The first statement holds in every join-semilattice with a topology in which ⊔ is continuous, and the second in every meet-semilattice with a topology in which ⊓ is continuous. So if both are continuous (Mathlib `TopologicalLattice`), the closure of a set closed under ⊔ and ⊓ is again closed under ⊔ and ⊓.
+- (b) Let ⊔ and ⊓ be continuous and the topology Hausdorff (Mathlib `T2Space`). Let ι be any index set, and T the sublattice of the functions (ι → K) → K, with the pointwise ⊔ and ⊓, generated by the coordinate maps p ↦ p(i) (Mathlib `latticeClosure`). For ι = {1, …, n} its members are the maps given by the lattice terms in n variables, the expressions built from x₁, …, xₙ with ⊔ and ⊓. Every member of T is continuous for the product topology. Let f, g ∈ T, and let C ⊆ K be any set. If f(c) = g(c) for every family c with all c(i) ∈ C, the same holds for every family with all c(i) in the closure of C. In particular, the closure of a distributive sublattice of K is distributive: if C is closed under ⊔ and ⊓ and x ⊓ (y ⊔ z) = (x ⊓ y) ⊔ (x ⊓ z) for all x, y, z ∈ C, the same holds for all x, y, z in the closure of C. Likewise, the closure of a modular sublattice of K is modular.
+
+Route:
+
+- (a) Let C be closed under ⊔, and x, y in its closure. As ⊔ is continuous on K × K and maps C × C into C, x ⊔ y lies in the closure of C (`map_mem_closure₂`). Meets are dual, and a set closed under ⊔ and ⊓ is the case of both.
+- (b) The continuous functions (ι → K) → K form a sublattice (`Continuous.inf` and its dual) that contains the coordinate maps (`continuous_apply`), so every member of T is continuous (`latticeClosure_min`). For ι = {1, …, n}, the maps given by lattice terms form a sublattice that contains the coordinate maps, so they include T (`latticeClosure_min`), and each of them lies in T by induction on the term. The maps f and g agree on the set of families with all c(i) ∈ C, so they agree on its closure (`Set.EqOn.closure`, which uses that K is Hausdorff), and this closure is the set of families with all c(i) in the closure of C (`closure_pi_set`). A sublattice C is distributive exactly when x ⊓ (y ⊔ z) = (x ⊓ y) ⊔ (x ⊓ z) for all x, y, z ∈ C. It is modular exactly when ((x ⊓ z) ⊔ y) ⊓ z = (x ⊓ z) ⊔ (y ⊓ z) for all x, y, z ∈ C, as x ⊓ z ≤ z, and x ⊓ z = x when x ≤ z. For ι = {1, 2, 3}, the two sides of each identity, as maps of the family (x, y, z), are members of T, as T is a sublattice that contains the coordinate maps. The closure of a sublattice is a sublattice by (a), so the identity on it makes it distributive, respectively modular.
+
+*Needs:* Mathlib `ContinuousSup`, `ContinuousInf`, `TopologicalLattice`, `SupClosed`, `InfClosed`, `map_mem_closure₂`, `T2Space`, `Set.EqOn.closure`, `closure_pi_set`, `continuous_apply`, `Continuous.inf`, `latticeClosure`, `latticeClosure_min`.
+
+**Checks.** The last Check also uses the pentagon of 2.1, Checks; 5.4 itself does not.
+
+- *A lattice without ⊥ and ⊤.* In ℝ² with the coordinatewise order and the usual topology, ⊔ and ⊓ are continuous. The rational points (q, q′) with q ≤ q′ form a sublattice, and its closure, the set of (u, v) with u ≤ v, is again closed under ⊔ and ⊓.
+- *Closed under ⊔ only.* In the same ℝ², the rational points (q, q′) with q + q′ ≥ 0 form a set closed under ⊔ but not under ⊓, as (1, −1) ⊓ (−1, 1) = (−1, −1). By (a) its closure, the half-plane of (u, v) with u + v ≥ 0, is closed under ⊔.
+- *Continuity is needed in (a).* Give the four-element Boolean lattice {⊥, a, b, ⊤} the topology whose open sets are ∅, {⊥, ⊤}, {a, b} and the whole lattice. The closure of the sublattice {a} is {a, b}, which contains neither a ⊔ b = ⊤ nor a ⊓ b = ⊥.
+- *A Hausdorff topology is needed in (b).* Give the subspaces of 𝔽₂² the indiscrete topology, for which every map into them is continuous. The closure of the distributive sublattice {0} is the whole lattice, which is not distributive: ℓ₁ ⊓ (ℓ₂ ⊔ ℓ₃) = ℓ₁ but (ℓ₁ ⊓ ℓ₂) ⊔ (ℓ₁ ⊓ ℓ₃) = 0. In the same way, the pentagon with the indiscrete topology is the closure of the modular sublattice {0}, and it is not modular.
+
+(LSABC26, Lib/ValuedLattice/Closure.lean, CompleteMetricLattice.ofClosure, whose lattice structure on the closure of a sublattice is (a) for a continuous rank lattice. The form of (a) for a general K, and (b), are this roadmap's.)
+
 ### Examples
 
-Intervals and closures of chains in the measure algebra of Lebesgue measure on [0, 1]. The set of classes of measure at least 1/2 and its minimal elements. Finite lattices, in which every set is closed. Complete linear orders.
+Intervals and closures of chains in the measure algebra of Lebesgue measure on [0, 1]. The set of classes of measure at least 1/2 and its minimal elements. Finite lattices, in which every set is closed. Complete linear orders. The measure algebra of Lebesgue measure on ℝ, which has both convergence classes but is not a complete lattice. The increasing functions [0, 1] → [0, 1], a complete sublattice of a lattice without a positive valuation. [0, 1] with the discrete topology, which lacks the convergence classes. Sets closed under ⊔, or under ⊔ and ⊓, in ℝ² and their closures. Finite lattices with topologies that are not Hausdorff, where closures lose ⊔, ⊓, distributivity or modularity.
 
 ### Dependencies
 
-5.1 uses Mathlib's monotone convergence classes. 5.2 uses 5.1. 5.3 uses 1.1, 2.2, 4.1, 4.2 and 5.1, and ContinuousRankLatticesAndFiltrations §§1.1 and 1.3.
+5.1 uses Mathlib's monotone convergence classes. 5.2 uses 5.1. 5.3 uses 1.1, 2.2, 4.1, 4.2, 5.1 and 5.4, and ContinuousRankLatticesAndFiltrations §§1.1 and 1.3. 5.4 uses Mathlib's topological lattices.
 
 ## Layer 6: Val-preserving maps
 
@@ -586,9 +631,9 @@ This roadmap owns:
 
 - the sorting inequality of exponent p > 0 for lattices with a pseudometric, and the completeness criterion through monotone Cauchy sequences;
 - isotone valuations: the rules of relative rank, the rank pseudometric with its triangle relations, monotone maps and order duals, subadditivity, and the separation quotient as a metric lattice;
-- positive valuations and metric lattices without limit conditions: the characterisation through the metric, and modularity;
+- positive valuations and metric lattices without limit conditions: the characterisation through the metric, and the modular law on an interval where a modular function is strictly increasing;
 - the equivalence of real-valued lattices with metric lattices whose metric is complete, the convergence of monotone nets, Mathlib's convergence classes for these lattices, and the val of joins of arbitrary families;
-- closed sets in complete lattices with the convergence classes, minimal and maximal elements of closed sets, and closed sublattices of continuous rank lattices;
+- closed sets in preordered spaces with the convergence classes, closed sets closed under ⊔ or ⊓ and the characterisation of the classes by finite joins and meets, minimal and maximal elements of closed sets, closures of sets closed under ⊔ or ⊓ and identities between lattice terms on closures in topological lattices, and closed sublattices of continuous rank lattices;
 - val-preserving maps and their extension from dense sublattices;
 - outer parts of interval families over subsets of ℝ, their union law, and their bound by Lebesgue outer measure.
 
@@ -603,22 +648,27 @@ Related statements elsewhere:
 
 - This roadmap owns the class of val-preserving maps and the facts of 6.1 and 6.2, among them f(⊥) = ⊥, derived in 6.1(a) from 3.1(a), and the bound for rank distances, derived in 6.1(b) from 2.2(h). ContinuousRankLatticesAndFiltrations §3.4 uses the same maps as one case of its maps of controlled rank, acting on square-integrable filtrations, and notes f(⊥) = ⊥ for them; it neither names the class nor states further facts about it, and the class and its facts are stated here.
 - Square-integrable filtrations, their distance, completeness, convolution and integrated degrees belong to ContinuousRankLatticesAndFiltrations, Layers 3–8.
-- VonNeumannAlgebras V5.LatticeFinite owns the modularity of the projection lattice of a finite von Neumann algebra, from a centre-valued trace; 3.2 is the real-valued computation.
+- VonNeumannAlgebras V5.LatticeFinite owns the modularity of the projection lattice of a finite von Neumann algebra, from a centre-valued trace; 3.2 is the same computation, for values in any preordered set with a right-cancellative addition.
 - Spectral measures and projection-valued measures are not treated. The outer part of 7.1 imitates a spectral subspace, but no operator enters.
 
-Mathlib supplies modular and topological lattices, order-closed topologies, the monotone convergence classes, Zorn's lemma, the extension of uniformly continuous maps, separation quotients, Lebesgue measure and Besicovitch's covering theorem. Tau Ceti supplies the lattice operations on separation quotients, the sets of finite measure of a measure, used in Checks, and the submodularity predicate, used in a remark.
+Mathlib supplies modular and topological lattices, order-closed topologies, the monotone convergence classes, Zorn's lemma, the extension of uniformly continuous maps, separation quotients, Lebesgue measure and Besicovitch's covering theorem. Tau Ceti supplies the lattice operations on separation quotients, the modularity of a lattice with a strictly increasing modular function, which is the case of 3.2 on all of L, the sets of finite measure of a measure, used in Checks, and the submodularity predicate, used in a remark.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
-- `Order/ModularLattice.lean`: `IsModularLattice`, used in 3.2.
-- `Topology/Order/Lattice.lean`: `TopologicalLattice`, used in 1.1, 2.2 and 3.3.
+- `Order/ModularLattice.lean`: `IsModularLattice`; `Algebra/Group/Semigroup.lean`: `IsRightCancelAdd`; used in 3.2.
+- `Topology/Order/Lattice.lean`: `TopologicalLattice`, used in 1.1, 2.2, 3.3 and 5.4, and `ContinuousSup`, `ContinuousInf`, `Continuous.inf`, used in 5.4.
 - `Topology/Order/OrderClosed.lean`: `OrderClosedTopology`, `isClosed_le`, used in 1.1 and 6.2.
-- `Topology/Order/MonotoneConvergence.lean`: `SupConvergenceClass`, `InfConvergenceClass`, `isLUB_of_tendsto_atTop`, used in 1.2, 4.1, 4.2, 5.1 and 5.2; `Order/Directed.lean`: `IsDirectedOrder`, the index preorders of the nets of 4.2; `Topology/UniformSpace/Cauchy.lean`: `cauchySeq_tendsto_of_complete`, for any preorder as index, used in 4.2.
+- `Topology/Order/MonotoneConvergence.lean`: `SupConvergenceClass`, `InfConvergenceClass`, `isLUB_of_tendsto_atTop`, used in 1.2, 4.1, 4.2, 5.1 and 5.2, and `tendsto_finsetSup_iSup`, `tendsto_finsetInf_iInf`, used in 5.1; `LinearOrder.supConvergenceClass`, `LinearOrder.infConvergenceClass`, used in 5.1, and `Pi.supConvergenceClass`, `Pi.infConvergenceClass`, used in the Checks of 5.1; `Order/Filter/AtTopBot/Basic.lean`: `Filter.atTop_neBot_iff`, used in 5.1; `Order/Directed.lean`: `IsDirectedOrder`, the index preorders of the nets of 4.2; `Topology/UniformSpace/Cauchy.lean`: `cauchySeq_tendsto_of_complete`, for any preorder as index, used in 4.2.
 - `Order/Zorn.lean`: `zorn_ge_nonempty₀`, `zorn_le_nonempty₀`; `Order/Defs/Unbundled.lean`: `Minimal`, `Maximal`; used in 5.2.
-- `Order/SupClosed.lean`: `latticeClosure`; `Order/Sublattice.lean`: `Sublattice`; `Topology/Constructions/SumProd.lean`: `map_mem_closure₂`; used in 5.3, and `Sublattice` also in 6.2.
-- `Topology/Separation/Hausdorff.lean`: `isClosed_eq`, `Continuous.ext_on`, used in 1.1, 6.1 and 6.2.
+- `Order/SupClosed.lean`: `SupClosed`, `InfClosed`, used in 5.1 and 5.4; `supClosure`, `supClosure_min`, `SupClosed.directedOn`, `isLUB_supClosure`, used in 5.1; `latticeClosure`, used in 5.3 and 5.4; `latticeClosure_min`, used in 5.4.
+- `Order/DirSupClosed.lean`: `DirSupClosed`; `Order/CompleteSublattice.lean`: `CompleteSublattice`; used in 5.1.
+- `Order/Sublattice.lean`: `Sublattice`, used in 5.3 and 6.2.
+- `Topology/Constructions/SumProd.lean`: `map_mem_closure₂`; `Topology/NhdsWithin.lean`: `closure_pi_set`; `Topology/Constructions.lean`: `continuous_apply`; used in 5.4.
+- `Topology/Separation/Hausdorff.lean`: `isClosed_eq`, `Continuous.ext_on`, used in 1.1, 6.1 and 6.2; `T2Space`, `Set.EqOn.closure`, used in 5.4.
+- `Topology/Order/IsLUB.lean`: `IsLUB.mem_of_isClosed`; `Topology/Order/Monotone.lean`: `IsClosed.sInf_mem`; the cases of 5.1 for linear orders, named there.
+- `Algebra/Order/BigOperators/Group/Finset.lean`: `Finset.apply_sup_le_sum`, the finite form of a bound f(a ⊔ b) ≤ f(a) + f(b) for f with f(⊥) = 0, used in 2.3.
 - `Topology/Neighborhoods.lean`: `IsClosed.mem_of_tendsto`, used in 5.1.
 - `Topology/EMetricSpace/Lipschitz.lean`: `LipschitzWith.uncurry`; `Analysis/SpecialFunctions/Pow/Real.lean`: `Real.zero_rpow`, `Real.rpow_le_rpow_iff`; `Topology/MetricSpace/Pseudo/Defs.lean`: `dist_triangle`; used in 1.1.
 - `Topology/MetricSpace/Cauchy.lean`: `Metric.complete_of_convergent_controlled_sequences`; `Analysis/SpecificLimits/Basic.lean`: `cauchySeq_of_le_geometric_two`, `dist_le_of_le_geometric_two_of_tendsto₀`; used in 1.2.
@@ -632,6 +682,7 @@ Mathlib supplies modular and topological lattices, order-closed topologies, the 
 - `TauCeti/Topology/Algebra/SeparationQuotient/Lattice.lean`: `SeparationQuotient.instLattice` (the lattice on the separation quotient of a topological lattice), `SeparationQuotient.mk_sup`, `SeparationQuotient.mk_inf`, `SeparationQuotient.monotone_mk`, used in 3.3.
 - `TauCeti/MeasureTheory/Measure/FiniteMeasuredSets.lean`: `TauCeti.FiniteMeasuredSets`, `TauCeti.FiniteMeasuredSets.dist_def`, used in the Checks of 2.2 and 3.3.
 - `TauCeti/Order/Lattice/Submodular.lean`: `TauCeti.IsSubmodular`, used in a remark of 2.1.
+- `TauCeti/Order/ModularLattice/Grade.lean`: `StrictMono.isModularLattice`, the case of 3.2 for strict increase on all of L, with values in a preordered set with a right-cancellative addition.
 
 ### From TauCetiRoadmap.ContinuousRankLatticesAndFiltrations
 
