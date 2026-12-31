@@ -364,6 +364,10 @@ below `u'`. The interval `[s, x]` is smaller, so `μ(s, x) = 0` by induction. Th
 are exactly the `x ∈ [s, u]`. The last sum is `0` because `s ≠ u`
 (`IncidenceAlgebra.sum_Icc_mu_right`).
 
+*In Tau Ceti:* all of this section, in `TauCeti/Combinatorics/Enumerative/IncidenceAlgebra.lean`
+(Tau Ceti `main` commit `38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99`, line 430):
+`IncidenceAlgebra.mu_eq_zero_of_forall_covBy_le`.
+
 *Needs:* Mathlib `IncidenceAlgebra.mu_eq_neg_sum_Ico_of_ne`, `IncidenceAlgebra.sum_Icc_mu_right`.
 
 **Checks.**
