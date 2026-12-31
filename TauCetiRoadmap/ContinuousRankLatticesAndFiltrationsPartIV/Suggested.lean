@@ -30,11 +30,12 @@ Every headline theorem of the README is statable at the pins; these are stated h
 Conventions of the formal statements:
 
 * The definitions of ContinuousRankLatticesAndFiltrations (real-valued and continuous rank
-  lattices, `rankDist`, `relRank`, L² filtrations, `constFiltration`, `filtrationDist`, `supConv`,
-  `degreeIntegral`), of LatticeSystemsWithRealScalingAndPlaces (`IsShiftLattice`,
-  `IsSquareIntegrablePoint`, `shiftDist`) and of MatroidOptimization (`lovaszExtension`) that the
-  statements use are restated with the same bodies, since this file cannot import another
-  roadmap. `constFiltration` is restated as LatticeSystemsWithRealScalingAndPlaces restates it.
+  lattices, `rankDist`, `relRank`, L² filtrations, `filtrationDist`, `supConv`, `degreeIntegral`)
+  and of MatroidOptimization (`lovaszExtension`) that the statements use are restated with the
+  same bodies, since this file cannot import another roadmap. `constFiltration` is const_c of
+  ContinuousRankLatticesAndFiltrations §3.2, written as a function `ℝ → L`.
+* Shift lattices (`IsShiftLattice`), their L² points (`IsSquareIntegrablePoint`) and their
+  distance (`shiftDist`) are this roadmap's own definitions, those of README 2.2(a), (b) and (e).
 * A continuous rank lattice carries its complete-lattice structure, the one whose order, `⊔`,
   `⊓`, `⊥` and `⊤` are the given ones (README Conventions). Levelwise order, meets and joins of
   filtrations are Mathlib's pointwise structure on `ℝ → L`.
@@ -127,12 +128,12 @@ def supConv {L : Type*} [CompleteLattice L] (x y : ℝ → L) : ℝ → L :=
 def degreeIntegral {L : Type*} [CompleteLattice L] (deg : L → ℝ) (z : ℝ → L) : ℝ :=
   (∫ a in Ioi 0, deg (z a)) + ∫ a in Iic 0, (deg (z a) - deg ⊤)
 
-/-! ## Definitions of LatticeSystemsWithRealScalingAndPlaces, restated -/
+/-! ## Shift lattices, their L² points and their distance (README 2.2) -/
 
-/-- LatticeSystemsWithRealScalingAndPlaces §1.1: a shift lattice is a real-valued lattice with a
-real `rank`, a flow of order automorphisms `shift s` (`shift 0` is the identity,
-`shift (s + t) = shift s ∘ shift t`, and each `shift s` preserves and reflects the order) raising
-`val` by `s · rank`, and a base point of `val` zero with `base ≤ shift s base` for `s ≥ 0`. -/
+/-- README 2.2(a): a shift lattice is a real-valued lattice with a real `rank`, a flow of order
+automorphisms `shift s` (`shift 0` is the identity, `shift (s + t) = shift s ∘ shift t`, and each
+`shift s` preserves and reflects the order) raising `val` by `s · rank`, and a base point of `val`
+zero with `base ≤ shift s base` for `s ≥ 0`. -/
 structure IsShiftLattice {L : Type*} [Lattice L] (val : L → ℝ) (rank : ℝ) (shift : ℝ → L → L)
     (base : L) : Prop extends IsRealValuedLattice val where
   shift_zero : ∀ a, shift 0 a = a
@@ -142,15 +143,15 @@ structure IsShiftLattice {L : Type*} [Lattice L] (val : L → ℝ) (rank : ℝ) 
   val_base_eq_zero : val base = 0
   base_le_shift_base : ∀ s, 0 ≤ s → base ≤ shift s base
 
-/-- LatticeSystemsWithRealScalingAndPlaces §1.2: `F` is an L² point if `F ≤ shift s F` for `s ≥ 0`
-and both `r ↦ rel(F, shift_r base)` and `r ↦ rel(base, shift_r F)` are integrable on `(0, ∞)`. -/
+/-- README 2.2(b): `F` is an L² point if `F ≤ shift s F` for `s ≥ 0` and both
+`r ↦ rel(F, shift_r base)` and `r ↦ rel(base, shift_r F)` are integrable on `(0, ∞)`. -/
 structure IsSquareIntegrablePoint {L : Type*} [Lattice L] (val : L → ℝ) (shift : ℝ → L → L)
     (base F : L) : Prop where
   le_shift : ∀ s, 0 ≤ s → F ≤ shift s F
   integrableOn_relRank_shift_base : IntegrableOn (fun r => relRank val F (shift r base)) (Ioi 0)
   integrableOn_relRank_base_shift : IntegrableOn (fun r => relRank val base (shift r F)) (Ioi 0)
 
-/-- LatticeSystemsWithRealScalingAndPlaces §1.4: the distance
+/-- README 2.2(e): the distance
 `d(F, G) = (2 ∫_0^∞ (rel(F, shift_r G) + rel(G, shift_r F)) dr)^(1/2)` of two L² points. -/
 def shiftDist {L : Type*} [Lattice L] (val : L → ℝ) (shift : ℝ → L → L) (F G : L) : ℝ :=
   Real.sqrt (2 * ∫ r in Ioi 0, (relRank val F (shift r G) + relRank val G (shift r F)))
