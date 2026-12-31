@@ -1,7 +1,7 @@
 [[section]]
 key = "MobiusFunctionsOfLattices.5.1"
 from_fp = "b989ee666190"
-to_fp = "b0a36f631708"
+to_fp = "47ae4e8210f0"
 fp_rule = 1
 kind = "editorial"
-note = "Name the declaration on Tau Ceti main (38ecd6e1) that proves section 5.1 in full generality. The mathematical statement is unchanged."
+note = "Name the declarations on Tau Ceti main (38ecd6e1) that prove the indicated parts of 5.1, and state what is not covered. The mathematical statements are unchanged."
