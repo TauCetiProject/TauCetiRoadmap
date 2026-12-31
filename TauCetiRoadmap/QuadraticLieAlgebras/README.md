@@ -1,0 +1,293 @@
+# Roadmap: quadratic Lie algebras and bi-invariant metrics
+
+**Summary.** Which Lie groups carry a metric invariant under both left and right translations? This
+is a question of geometry, and it has an algebraic answer: a connected Lie group has a bi-invariant
+semi-Riemannian metric exactly when its Lie algebra is *quadratic*, that is, has a nondegenerate
+symmetric invariant bilinear form `B`. Positive-definite metrics exist only for products of
+abelian and compact semisimple algebras; allowing indefinite signature opens a much larger class,
+including solvable and nilpotent groups. Each such group is a semi-Riemannian symmetric space with
+explicit connection, curvature and geodesics, so classifying quadratic Lie algebras classifies a
+basic family of homogeneous geometries. Among them are the oscillator groups, which are Lorentzian,
+and, in the nilpotent case, Ricci-flat metrics that are not flat. The same forms are the input of
+Chern–Simons theory and of the symplectic structure on moduli spaces of flat connections.
+
+This roadmap builds the geometry and the structure theory that describes which spaces occur. Its
+headline theorems are:
+
+- for a real quadratic Lie algebra, the form `B` defines a bi-invariant metric on every connected
+  Lie group with that Lie algebra, and on its local group in exponential coordinates it is
+  `g_x(u, v) = B(u, (2 (cosh (ad x) - 1) / (ad x)²) v)`;
+- the Medina–Revoy theorem: over a field of characteristic zero, a finite-dimensional
+  indecomposable quadratic Lie algebra is simple, one-dimensional, or a double extension of a
+  quadratic Lie algebra by a simple or a one-dimensional Lie algebra;
+- the Benito–de-la-Concepción–Laliena correspondence: the nilpotent quadratic Lie algebras with
+  `d` generators and nilpotency index `t` are exactly the quotients `n_{d,t} / rad B` of the free
+  `t`-step nilpotent Lie algebra by the radical of a symmetric invariant form `B`, possibly
+  degenerate, with `rad B ⊆ [n_{d,t}, n_{d,t}]` and `C^t(n_{d,t}) ⊄ rad B`, where `C^t` is the
+  `t`-th term of the lower central series, counted from `C^1 = n_{d,t}`.
+
+The roadmap builds on Mathlib's invariant forms (`Mathlib/Algebra/Lie/InvariantForm.lean`); on Tau
+Ceti's Levi decomposition, used for double extensions by simple algebras;
+NilpotentLieHeightsAndFiltrations supplies free nilpotent Lie algebras; SemiRiemannianFoundations
+supplies metrics, connections and geodesics; RepresentationTheory/LieGroups supplies the
+exponential map, the Baker–Campbell–Hausdorff germ and Lie's third theorem.
+
+Layer 0 is the basic theory of invariant forms and quadratic Lie algebras. Layer 1 constructs
+double extensions. Layer 2 proves the structure theorem. Layer 3 treats nilpotent algebras through
+free nilpotent ones. Layer 4 is the geometry.
+
+## Conventions
+
+- **Invariance.** `B ⁅x, y⁆ z = -B y ⁅x, z⁆`, Mathlib's `LinearMap.BilinForm.lieInvariant`. For
+  symmetric `B` this is `B ⁅x, y⁆ z = B x ⁅y, z⁆`.
+- **Data, not a class.** A Lie algebra carries many invariant scalar products, so a quadratic
+  structure is a structure bundling the form with its symmetry, invariance and nondegeneracy, and
+  is passed explicitly. Symmetric invariant forms are Tau Ceti's
+  `TauCeti.LieModule.invariantForms K L L`.
+- **Radical.** `rad B` is `LieAlgebra.InvariantForm.orthogonal B hB ⊤`, a Lie ideal.
+- **Isometry** means a Lie algebra isomorphism preserving the forms.
+- **Indecomposable** means nonzero and not isometric to an orthogonal direct sum of two nonzero
+  quadratic Lie algebras.
+- **Generality.** Layers 0 and 1 hold over a commutative ring or a field as each target states.
+  Layer 2 is over a field of characteristic zero, not assumed algebraically closed, in finite
+  dimension. Layer 4 is over `ℝ` in finite dimension.
+- **Lower central series.** Mathlib's `LieModule.lowerCentralSeries K L L k` starts at `k = 0`, so
+  `C^t(L)` is `lowerCentralSeries K L L (t - 1)`.
+- **Curvature.** `R(X, Y)Z = ∇_X ∇_Y Z - ∇_Y ∇_X Z - ∇_[X,Y] Z`.
+
+## Layer 0: invariant forms and quadratic Lie algebras
+
+### 0.1 Radicals, orthogonals and quotients
+
+For a symmetric invariant form `B`, possibly degenerate, prove that the orthogonal of an ideal is
+an ideal; that `rad B` is an ideal; that `B` descends to `L ⧸ I` exactly when `I ≤ rad B`, and that
+the descended form is symmetric, invariant, and nondegenerate exactly when `I = rad B`. Prove that
+the pullback of an invariant form along a surjective homomorphism `f` is invariant with radical the
+preimage of the radical.
+
+*Needs:* Mathlib `LinearMap.BilinForm.lieInvariant`, `LieAlgebra.InvariantForm.orthogonal`.
+
+### 0.2 Quadratic Lie algebras
+
+Define quadratic structures and isometries, the orthogonal direct sum, restriction to a
+nondegenerate ideal, and base change. In finite dimension prove: `center L` is the orthogonal of
+`[L, L]`, so `dim (center L) + dim [L, L] = dim L`; a nondegenerate ideal `I` gives an isometry of
+`L` with `I ⊕ Iᗮ`; hence every finite-dimensional quadratic Lie algebra is an orthogonal direct
+sum of indecomposable ones. An isometric embedding of the adjoint into the coadjoint module is the
+same datum as the form: `L` admits a quadratic structure iff there is an isomorphism of `L`-modules
+`L ≃ L*` whose associated bilinear form is symmetric.
+
+*Needs:* §0.1; Mathlib `LinearMap.BilinForm.orthogonal`; Tau Ceti
+`TauCeti.LieModule.invariantForms`.
+
+**Checks.**
+- The Killing form of a semisimple algebra and every nondegenerate symmetric form on an abelian
+  algebra are quadratic structures.
+- The two-dimensional non-abelian algebra `⁅x, y⁆ = y` admits none: its centre is zero and its
+  derived algebra is one-dimensional. The Heisenberg algebra of dimension three admits none.
+
+## Layer 1: double extensions
+
+### 1.1 The construction
+
+Let `(w, B_w)` be a quadratic Lie algebra, `b` a finite-dimensional Lie algebra with a symmetric
+invariant form `γ`, possibly zero, and `π : b →ₗ⁅K⁆ LieDerivation K w w` a homomorphism into
+derivations skew-adjoint for `B_w`. Set `φ(x, y)(a) = B_w(π a x, y)`. On `b × w × b*` define
+
+`⁅(a, x, f), (a', x', f')⁆ = (⁅a, a'⁆, ⁅x, x'⁆ + π a x' - π a' x, a · f' - a' · f + φ(x, x'))`,
+
+where `a · f = -f ∘ ad a` is the coadjoint action, and
+
+`B((a, x, f), (a', x', f')) = γ(a, a') + B_w(x, x') + f(a') + f'(a)`.
+
+Prove that this is a quadratic Lie algebra of dimension `dim w + 2 dim b`, that `b*` is an
+isotropic ideal with orthogonal `w × b*`, that `w × b* / b*` is isometric to `w`, and that `b` is a
+subalgebra.
+
+*Needs:* §0.2; Mathlib `LieDerivation`, `Module.Dual`.
+
+**Checks.**
+- `w = 0`, `γ = 0`: the result is `b ⋉ b*`, the coadjoint semidirect product, with the pairing.
+- `b = K e`, `w = K² = ⟨p, q⟩` with the standard form, `π e` the rotation `p ↦ q ↦ -p`: with `c`
+  the dual vector of `e`, `⁅e, p⁆ = q`, `⁅e, q⁆ = -p`, `⁅p, q⁆ = c`. This is the *diamond* (or
+  oscillator) algebra, solvable, not nilpotent, indecomposable.
+
+### 1.2 Recognition
+
+Let `L` be a finite-dimensional quadratic Lie algebra, `I` an isotropic ideal and `s` a subalgebra
+with `L = s ⊕ Iᗮ` as vector spaces. Prove that `I` is central in `Iᗮ`, that `Iᗮ ⧸ I` is quadratic,
+that `B` identifies `I` with `s*`, and that `L` is isometric to the double extension of `Iᗮ ⧸ I` by
+`s` with `γ = B` restricted to `s`. The action of `s` on `Iᗮ ⧸ I` is the adjoint one.
+
+*Needs:* §§0.1, 1.1.
+
+### 1.3 One-dimensional extensions
+
+Prove that a finite-dimensional quadratic Lie algebra with a nonzero isotropic central element is
+a double extension by the one-dimensional algebra. Deduce that every solvable quadratic Lie algebra
+of dimension at least two which is indecomposable is such an extension of a solvable quadratic Lie
+algebra of dimension two less.
+
+*Needs:* §1.2.
+
+## Layer 2: the structure theorem
+
+### 2.1 Minimal ideals
+
+Let `L` be indecomposable, finite-dimensional quadratic, neither simple nor one-dimensional. Prove
+that a minimal nonzero ideal `I` is isotropic and abelian, that `Iᗮ` is a maximal ideal, and that
+`L ⧸ Iᗮ` is simple or one-dimensional.
+
+*Needs:* §0.2.
+
+### 2.2 The Medina–Revoy theorem
+
+Over a field of characteristic zero, prove that a finite-dimensional indecomposable quadratic Lie
+algebra is simple, one-dimensional, or isometric to a double extension of a quadratic Lie algebra
+by a simple or a one-dimensional Lie algebra. In the simple case the complement `s` of §1.2 is a
+simple factor of a Levi subalgebra. Deduce the inductive description: the finite-dimensional
+quadratic Lie algebras form the smallest class closed under isometry which contains `0`, the
+simple and the one-dimensional quadratic Lie algebras, and is closed under orthogonal direct sums
+and double extensions by simple or one-dimensional Lie algebras. The solvable ones are obtained
+from `0` and the one-dimensional ones using one-dimensional double extensions and orthogonal sums.
+
+*Needs:* §§1.2, 1.3, 2.1; Tau Ceti `LieAlgebra` Levi decomposition
+(`TauCeti/Algebra/Lie/LeviDecomposition/Solvable.lean`, `exists_leviComplement`).
+
+## Layer 3: nilpotent quadratic Lie algebras
+
+Throughout, `n_{d,t} = FreeLieAlgebra K (Fin d) ⧸ C^{t+1}` is the free `t`-step nilpotent Lie
+algebra on `d` generators, `t ≥ 1`, over a field of characteristic zero. The *type* of a nilpotent
+Lie algebra `n` is `dim n ⧸ [n, n]`, and its *index* is the least `t` with `C^{t+1}(n) = 0`.
+
+### 3.1 The correspondence
+
+Prove that a nilpotent Lie algebra of type `d` and index `t` is a quotient `n_{d,t} ⧸ I` with
+`I ≤ [n_{d,t}, n_{d,t}]` and `C^t(n_{d,t}) ⊄ I`, and conversely. Then prove that quadratic
+structures on such a quotient correspond, by pullback, to symmetric invariant forms `B` on
+`n_{d,t}` with `rad B = I`. Hence every nilpotent quadratic Lie algebra of type `d` and index `t`
+is `n_{d,t} ⧸ rad B` with the descended form, for a symmetric invariant `B` with
+`rad B ≤ [n_{d,t}, n_{d,t}]` and `C^t(n_{d,t}) ⊄ rad B`; and every such `B` gives one.
+
+*Needs:* §§0.1–0.2; NilpotentLieHeightsAndFiltrations §5.3.
+
+### 3.2 Isometry classes
+
+For forms `B`, `B'` as in §3.1 prove that the two quotients are isometric iff there is an
+automorphism `θ` of `n_{d,t}` with `B'(x, y) = B(θ x, θ y)`. The proof lifts an isomorphism of
+quotients to an endomorphism of `n_{d,t}`, which is an automorphism because it is invertible modulo
+`[n_{d,t}, n_{d,t}]`.
+
+*Needs:* §3.1.
+
+**Checks.**
+- `d = 2`, `t = 2`: every invariant form on the Heisenberg algebra has the centre in its radical,
+  so there is no nilpotent quadratic Lie algebra of type 2 and index 2.
+- `d = 2`, `t = 3`: with `z = ⁅x, y⁆`, `u = ⁅z, x⁆`, `v = ⁅z, y⁆`, the symmetric invariant forms
+  are four-dimensional, with parameters `B(x, x)`, `B(x, y)`, `B(y, y)` and `λ = B(z, z)`, and
+  `B(y, u) = λ = -B(x, v)`. The conditions hold iff `λ ≠ 0`, and then `rad B = 0`. Isometry
+  classes are parametrized by `Kˣ ⧸ (Kˣ)²`.
+- `d = 3`, `t = 2`: `n_{3,2} ≅ V ⊕ Λ²V` with `dim V = 3`, and pairing `V` with `Λ²V` by the
+  determinant is a quadratic structure. There is one isometry class.
+
+## Layer 4: the geometry
+
+Here `L` is a finite-dimensional real quadratic Lie algebra with form `B`, and `G` is a Lie group
+with Lie algebra `L`.
+
+### 4.1 The metric on the group
+
+Prove that left translation of `B` is a smooth nondegenerate metric on `G`, of the signature of
+`B`; that it is bi-invariant iff `B` is `Ad`-invariant, which holds for connected `G`; and that
+inversion is an isometry. Conversely the value at `1` of a bi-invariant metric on a connected group
+is a quadratic structure on its Lie algebra, and the two constructions are inverse.
+
+*Needs:* §0.2; RepresentationTheory/LieGroups §§0.1, 1.1, 1.2; Tau Ceti
+`TauCeti.Manifold.ContMDiffNondegenerateMetric`.
+
+### 4.2 The metric on the local group
+
+For `x : L` let `θ_x = (1 - exp (-ad x)) / ad x`, the entire function of `ad x`, and define on `L`
+the field of forms `g_x(u, v) = B(θ_x u, θ_x v)`. Prove that
+`g_x(u, v) = B(u, (2 (cosh (ad x) - 1) / (ad x)²) v)`, that `g_0 = B`, that `g_{-x} = g_x`, and
+that `g_x` is nondegenerate iff `ad x` has no eigenvalue in `2πiℤ ∖ {0}`. On this open set `g` is a
+smooth metric, and it is the pullback by `exp : L → G` of the metric of §4.1. Deduce that on a
+neighbourhood of `0` the left and right translations of the Baker–Campbell–Hausdorff local group
+are local isometries of `g`. For nilpotent `L`, `g` is a polynomial metric on all of `L`,
+bi-invariant for the Baker–Campbell–Hausdorff group law.
+
+*Needs:* §4.1; RepresentationTheory/LieGroups §§1.4, 3.3, 4.2, 5.3; Tau Ceti
+`TauCeti.lieLocalBCH`.
+
+**Checks.**
+- Abelian `L`: `g` is the constant metric `B`.
+- `g_x(u, v) = B(u, v) + B(u, (ad x)² v) / 12 + O(‖x‖⁴)`.
+- `L = su(2)` with `B` minus the Killing form: `g` degenerates on the spheres where the eigenvalues
+  of `ad x` are `±2πik`.
+
+### 4.3 Connection, curvature and geodesics
+
+For left-invariant fields prove `∇_X Y = ⁅X, Y⁆ / 2` and `R(X, Y)Z = -⁅⁅X, Y⁆, Z⁆ / 4`; that
+`Ric = -κ / 4` with `κ` the Killing form; that the geodesics through `1` are the one-parameter
+subgroups, so the metric is geodesically complete; and that it is flat iff `⁅⁅L, L⁆, L⁆ = 0`.
+
+*Needs:* §4.1; SemiRiemannianFoundations §§2.4, 2.5, 3.2; RepresentationTheory/LieGroups §0.3.
+
+**Checks.**
+- The diamond algebra of §1.1 with `γ = 0` gives a Lorentzian metric, of signature `(3, 1)`.
+- `n_{2,3}` gives a metric which is not flat.
+
+### 4.4 Symmetric spaces and Ricci-flat examples
+
+Prove that a connected Lie group with a bi-invariant metric is a semi-Riemannian symmetric space:
+`y ↦ x y⁻¹ x` is an isometry fixing `x` with differential `-1` there, and `∇R = 0`. For nilpotent
+`L` prove `Ric = 0`; hence the metric is Ricci-flat, and it is flat only when `L` has nilpotency
+index at most two. For a discrete subgroup `Γ` of `G`, the metric descends to `Γ \ G`, which is
+locally symmetric with the same curvature.
+
+*Needs:* §§4.1, 4.3.
+
+**Checks.**
+- The simply connected group of `n_{2,3}` is a five-dimensional Ricci-flat symmetric space which
+  is not flat.
+- For a compact semisimple algebra with `B = -κ`, `Ric = g / 4`: positive, not zero.
+
+## Scope and ownership
+
+This roadmap owns quadratic structures on Lie algebras, double extensions, the structure theorem,
+the free nilpotent description of nilpotent quadratic algebras, and the bi-invariant metric defined
+by a quadratic structure. Compact Lie-algebra metrics obtained by averaging belong to
+RepresentationTheory/LieGroups §5A; invariant forms as levels of affine algebras belong to
+AffineLieAlgebras.
+
+## Exact supplier contracts
+
+### From NilpotentLieHeightsAndFiltrations
+
+§5.3: the free nilpotent Lie algebra and its universal property.
+
+### From SemiRiemannianFoundations
+
+§§2.4–2.5 and §3.2: the Levi-Civita connection, curvature, Ricci contraction and geodesics of a
+metric of arbitrary signature.
+
+### From RepresentationTheory/LieGroups
+
+§§0.1 and 0.3, 1.1–1.2 and 1.4: the Lie algebra, one-parameter subgroups, adjoint representations
+and the derivative of the exponential. §§3.3, 4.2 and 5.3: the Baker–Campbell–Hausdorff germ, a
+Lie group for each finite-dimensional real Lie algebra, and global nilpotent coordinates.
+
+## References
+
+- A. Medina, P. Revoy, *Algèbres de Lie et produit scalaire invariant*, Ann. Sci. École Norm. Sup.
+  (4) 18 (1985), 553–561.
+- J. M. Figueroa-O'Farrill, S. Stanciu, *On the structure of symmetric self-dual Lie algebras*, J.
+  Math. Phys. 37 (1996), 4121–4134.
+- P. Benito, D. de-la-Concepción, J. Laliena, *Free nilpotent and nilpotent quadratic Lie
+  algebras*, Linear Algebra Appl. 519 (2017), [arXiv:1604.02923](https://arxiv.org/abs/1604.02923).
+- G. Favre, L. J. Santharoubane, *Symmetric, invariant, non-degenerate bilinear form on a Lie
+  algebra*, J. Algebra 105 (1987), 451–464.
+- B. O'Neill, *Semi-Riemannian Geometry*, Academic Press, 1983, Chapter 11.
+- A. Medina, *Groupes de Lie munis de métriques bi-invariantes*, Tôhoku Math. J. (2) 37 (1985),
+  405–421.
+- J. Milnor, *Curvatures of left invariant metrics on Lie groups*, Adv. Math. 21 (1976), 293–329.
