@@ -304,9 +304,7 @@ needs no weak derivative of `g`.
 
 On an oriented open subset `Ω` of `ℝⁿ`, `n ≥ 1`, take a locally integrable vector field `g`
 and locally integrable scalar `f`. Prove that `d(⋆g♭) = f vol` weakly if and only if `g`
-has weak divergence `f`. The theorem
-[`Orientation.hasWeakExtDerivOn_covectorHodgeStar_iff_hasWeakDivergenceOn`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Divergence.lean)
-realizes this equivalence. Identify the scalar tests in both directions. Since
+has weak divergence `f`. Identify the scalar tests in both directions. Since
 `dφ ∧ ⋆g♭ = ⟪∇φ, g⟫ vol`, the weak exterior equation on every smooth compactly supported
 scalar `φ` reads `∫_Ω f φ = −∫_Ω ⟪g, ∇φ⟫`. This recovers §3.6 when the full derivative exists.
 
@@ -322,7 +320,8 @@ is twice line measure on the vertical axis.
 
 ### Dependencies
 
-Layers 1 and 2; Tau Ceti `W1p`, `W1p0`.
+Layers 1 and 2; Tau Ceti `W1p`, `W1p0`. §3.7 also uses IncompressibleFluids §1.1 and
+Tau Ceti `HasWeakDivergenceOn`.
 
 ## Layer 4: pullback and change of variables
 

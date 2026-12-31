@@ -634,9 +634,9 @@ Theorem 5.9 and CW Corollary 5.3.
 
 **Compatibility with Raviart–Thomas elements.** In dimension one every compatible sequence
 is `P_(k + 1)^0 → P_k^1`. Transport the two projections through §3.3 to obtain a commuting
-flux and pressure pair under the adjacent-length bound `τ`. Conversely the interval pair gives
-the whole cochain projection with the same bound. Use this identification to reuse Tau Ceti's
-interval pair directly.
+flux and pressure pair under the adjacent-length bound `τ`. Conversely, any such pair gives
+the whole cochain projection with the same bound. The interval pair at Tau Ceti revision
+`38ecd6e11b53` is an example (see References).
 
 For `n ≥ 2`, when the sequence ends in `T_(k + 1)^(n − 1) → P_k^n`, transport the last two
 projections through §3.3. Prove that their images are the `L²` flux space and the broken
@@ -889,20 +889,21 @@ to zero.
 
 ### Tau Ceti implementations
 
-These links identify proofs and interfaces for the preceding targets. Each section specifies its
-prerequisites separately in its *Needs* paragraph.
+The links below point to Tau Ceti revision `38ecd6e11b53`. Some of these implementations
+postdate the revision pinned by this repository. Each section lists its prerequisites in its
+*Needs* paragraph. `Suggested.lean` uses no declarations that require the newer revision.
 
 - For §§3.1–3.2 see [connected stars](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/FiniteElement/ConnectedStars.lean),
   [simplex interiors](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/LipschitzDomain/Simplex.lean) and
   [the jump criterion](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Jump.lean).
-  Identify `HForm` with the graph using [`WpForm.value` and `WpForm.extDeriv`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Wp.lean)
+  The identification of `HForm` with the graph uses [`WpForm.value` and `WpForm.extDeriv`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Wp.lean)
   and [`weakExtDerivPMap_apply_value`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/ClosedOperator.lean).
-- In §3.3 use [`W1p.equivWpForm`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Endpoints.lean),
+- For §3.3 see [`W1p.equivWpForm`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Endpoints.lean),
   [`WpForm.valueEquivOfFinrankLE`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Wp.lean),
   [the weak divergence equivalence](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/Analysis/Sobolev/DifferentialForm/Divergence.lean),
   [`polynomial_deRham_exact`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/RingTheory/MvPolynomial/Nedelec.lean) and
   [`rtFamiliesL2` and `rtDivergenceGraph`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/CommutingProjection.lean).
-- In §§5.1–5.2 use the [mixed Hodge form and space](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/Galerkin/Mixed/HodgeLaplacian.lean)
+- For §§5.1–5.2 see the [mixed Hodge form and space](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/Galerkin/Mixed/HodgeLaplacian.lean)
   `ContinuousLinearMap.mixedHodgeForm` and `ContinuousLinearMap.mixedHodgeSpace`. The estimates are
   `TauCeti.infSup_restrict_mixedHodgeForm` at the two full spaces and
   `TauCeti.infSup_restrict_mixedHodgeForm_of_cochainProjection` at the discrete ones.
@@ -947,8 +948,7 @@ prerequisites separately in its *Needs* paragraph.
   homotopy convention there is projection minus identity.
 - **Lean interfaces.** The
   [Zulip discussion of wedges](https://leanprover-community.github.io/archive/stream/116395-maths/topic/Properties.20of.20wedge.20product.20of.20differential.20forms.html)
-  concerns continuous alternating maps and their product laws. Mathlib
-  [#45314](https://github.com/leanprover-community/mathlib4/pull/45314),
-  [#45317](https://github.com/leanprover-community/mathlib4/pull/45317) and
-  [#45315](https://github.com/leanprover-community/mathlib4/pull/45315) address elementary exterior derivative
-  operations and manifold forms. Follow Mathlib's interfaces for these operations.
+  concerns continuous alternating maps and their product laws. Follow the proposed Mathlib interfaces
+  for [zero and negation of alternating maps](https://github.com/leanprover-community/mathlib4/pull/45314),
+  [`extDerivWithin_zero` and `extDerivWithin_neg`](https://github.com/leanprover-community/mathlib4/pull/45317)
+  and [`Manifold.DifferentialForm` and its exterior derivative](https://github.com/leanprover-community/mathlib4/pull/45315).

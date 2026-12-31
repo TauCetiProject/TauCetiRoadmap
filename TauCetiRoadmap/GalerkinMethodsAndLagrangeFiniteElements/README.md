@@ -322,9 +322,7 @@ u_h ∈ X.
 ### 2.2.1 Connected stars on Lipschitz domains
 
 For a simplicial mesh in dimension `d ≥ 1`, prove `M.HasConnectedStars` if `M.domainOpens`
-is a Lipschitz domain. No global connectedness or shape bound is needed. The theorem
-[`SimplicialMesh.hasConnectedStars_of_isLipschitzDomain`](https://github.com/TauCetiProject/TauCeti/blob/38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99/TauCeti/NumericalAnalysis/FiniteElement/ConnectedStars.lean)
-realizes this implication.
+is a Lipschitz domain. No global connectedness or shape bound is needed.
 
 At a point `x` of the closed mesh, shrink a neighbourhood to miss every cell omitting `x`.
 Inside it take a smaller neighbourhood whose intersection with the open domain is connected,
@@ -659,6 +657,8 @@ and a family of meshes has `(T n).domainOpens = Ω` for all `n`.
   a stable projection.
 - Finite element eigenvalue approximation and adaptive finite elements: the error estimates of
   Layer 6, the bounded overlap of 2.2 and the local estimates of 5.2.
+- FiniteElementExteriorCalculus §3.1 uses the connected stars of 2.2.1 to deduce agreement of
+  tangential traces on all common faces from agreement on shared facets.
 - Multilevel solvers and model reduction: the global inverse estimate and the abstract Galerkin
   bounds.
 

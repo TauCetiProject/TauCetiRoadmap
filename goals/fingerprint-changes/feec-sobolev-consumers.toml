@@ -1,7 +1,8 @@
-# Only the description of the downstream users changed in the opening material.
+# The overview names FEEC as a consumer. Layer 3 lists the inputs of the new §3.7 only.
+# The targets and prerequisites of all existing sections are unchanged.
 [[roadmap]]
 roadmap = "SobolevDifferentialForms"
 kind = "editorial"
 fp_rule = 1
 sections = 31
-digest = "2972fd750b26d75f37b02f05b14f7f4f65b70e1cac655da11ff73f3cdc7a78a5"
+digest = "1988148d0f05c23044196a604a4e069f611e3f57c3c7b324b1b84d43e996f849"
