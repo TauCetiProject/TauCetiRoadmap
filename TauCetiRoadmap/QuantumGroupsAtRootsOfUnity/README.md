@@ -54,7 +54,8 @@ factor is the Verlinde category of `G`. At `q = −1` the sign comparison of
 QuantumEnvelopingAlgebras 5.3 identifies `Rep_(−1)(G)` with `Rep_1(G)` as a `k`-linear category
 (1.6), though not as a monoidal one. In semisimple rank one, 10.2 gives
 `Karoubi (Mat_ TL(k, −[2]_q)) ≌ Tilt_q(SL₂)` for every `q ∈ kˣ`, and 10.3 identifies
-`Tilt_q(PGL₂)` with its even part and `Tilt_q(GL₂)` with its parity-matched `ℤ`-graded objects.
+`Tilt_q(PGL₂)` with its even part and `Tilt_q(GL₂)` with its parity-matched, finitely supported
+`ℤ`-graded objects.
 At `q = ±1`, 10.4–10.7 derive from them, over every field, the Rumer–Teller–Weyl basis and the
 equivalences of the Temperley–Lieb envelopes (at `δ = ∓2`, determinant-graded, and even) with the
 tilting modules of the algebraic groups `SL₂`, `GL₂` and `PGL₂`, and in characteristic zero with
@@ -96,11 +97,16 @@ The work is sequenced in three milestones.
 
 - **Milestone A (semisimple rank one, no canonical bases):** Layers 0–4 with 1.7, then Layers
   7–10, for the data `SL₂`, `PGL₂` and `GL₂`.
-  This needs QuantumEnvelopingAlgebras Layers 0, 1, 3 and 4 in rank one only, with 5.3's sign
-  comparison and 1.8 (from ReductiveGroups §10A.2) for `q = ±1`, and KacMoodyPartII §7.5 for the
-  quasi-R-matrix of 2.1, which uses no crystal bases. In rank one, 7.1 is a direct
-  computation with `H^•_q` of `B_k(sl₂)` and needs no crystal bases. 10.4–10.7 then need only
-  10.2, 10.3, 1.8 and TemperleyLieb's evaluation functors (its §§8.4–8.6).
+  This needs QuantumEnvelopingAlgebras Layers 0–4 and §§5.3, 6.1 and 7.1 in rank one only (5.3 for
+  `U̇_A` and, at `q = ±1`, for the sign comparison), 1.8 (from ReductiveGroups §10A.2) for
+  `q = ±1`, KacMoodyPartII §§1.2, 1.3 and 1.5 for Layer 3, and its §§0.1 and 7.5 for the
+  quasi-R-matrix of 2.1, which uses no crystal bases. It also needs ReductiveGroups §§9B, 9C,
+  10B and Layer 6, QuantumGroups 8.5, ArtinAlgebras §0.2 and TemperleyLieb Layers 3 and 7. In
+  rank one, 7.1 is a direct computation with `H^•_q` of `B_k(sl₂)` and needs no crystal bases;
+  at `q = 1` its comparison with the cohomology of line bundles on the flag variety `ℙ¹` needs
+  SchubertGeometry S3.2 and S5.5–S5.6.
+  10.4–10.7 then need only Layers 1, 3, 8 and 10 here and TemperleyLieb §§8.1–8.6, with its
+  §§3.4, 4.2 and 7.4.
 - **Milestone B (type `A`, no canonical bases):** the same route for `SL_n`, `GL_n` and, through
   1.7, `PGL_n` and the intermediate forms, with 4.1's reduction to generators of `X⁺`.
 - **Milestone C (all types):** Layers 5 and 6, then Layers 7–9 in general. Layer 5 takes the PBW lattices,
@@ -387,7 +393,7 @@ Chapter 3, and 31.1.3 for the presentation of `U̇` over a ring, as restated in 
   `X⁺ ≃ SimpleClasses (Rep_q(G))`.
 - Over a subfield of `ℂ`, `L(λ)` is QuantumEnvelopingAlgebras 6.1's `L_ζ(λ)`.
 
-*Needs:* 1.3; Tau Ceti `TauCeti.SimpleClasses`.
+*Needs:* 1.3; QuantumEnvelopingAlgebras 6.1; Tau Ceti `TauCeti.SimpleClasses`.
 
 ### 1.5 Highest-weight structure
 
@@ -476,14 +482,17 @@ homomorphism with `ι(αᵢ) = α'ᵢ` and `⟨ι(x), h'ᵢ⟩ = ⟨x, hᵢ⟩` 
 `Y' → Y` sends `h'ᵢ` to `hᵢ`): a map of data in the sense of QuantumEnvelopingAlgebras 0.1, with
 the roles of the two data exchanged.
 
-- Coset decomposition: `Rep_q(G)` is the product of its full subcategories `Rep_q(G)_c` of modules
+- Coset decomposition: `Rep_q(G)` is the direct sum of its full subcategories `Rep_q(G)_c` of modules
   with weights in a coset `c ∈ X/ℤΦ`, since each `Eᵢ^(n)1_λ`, `Fᵢ^(n)1_λ` moves weights within a
-  coset. Every `Hom` and `Ext` between modules in different factors vanishes.
+  coset: every module is the direct sum of its components in the `Rep_q(G)_c`, only finitely many of
+  them nonzero, and every `Hom` and `Ext` between modules in different summands vanishes. When
+  `X/ℤΦ` is infinite, as for `GL₂`, this is not the product of categories, which also contains
+  families with infinitely many nonzero components.
 - The relations of QuantumEnvelopingAlgebras 5.3's presentation of `U̇_A` among the idempotents of
   one coset involve only the `αᵢ` and the integers `⟨λ, hᵢ⟩`. So `ι` identifies the block of
   `U̇_A(G)` on a coset `c` with the block of `U̇_A(G')` on `ι(c)`, and pullback along `ι` is a
   `k`-linear equivalence from `Rep_q(G)` to the full subcategory `Rep_q(G')_X` of modules with
-  weights in `ι(X)`, a sum of coset factors of `Rep_q(G')`.
+  weights in `ι(X)`, a direct sum of coset summands of `Rep_q(G')`.
 - This equivalence is monoidal (the coproducts of the blocks agree), preserves duals and the
   pivotal element (`K_(−2ρ)` acts on weight `μ` by `q^(−(2ρ, μ))` on both sides), and sends `Δ(λ)`,
   `∇(λ)`, `L(λ)` and the `T(λ)` of 8.1 to `Δ(ιλ)`, `∇(ιλ)`, `L(ιλ)`, `T(ιλ)`; it preserves `Ext`
@@ -497,7 +506,7 @@ the roles of the two data exchanged.
   the torus `X̄`. `Rep_q(G̃)` is the category of finitely supported `X̄`-graded objects of
   `Rep_q(G_sc)`, with the graded tensor product and, when braided, the braiding of `G_sc` times the
   bicharacter `q^((x̄, ȳ))` of the form on `X^W_ℚ`.
-- Hence every statement about `Rep_q(G)` that is a statement about each coset factor and does not
+- Hence every statement about `Rep_q(G)` that is a statement about each coset summand and does not
   involve the braiding (characters, filtrations, linkage, tilting multiplicities) follows from the
   same statement for `G_sc`, and conversely each statement below proved directly for `G` specializes
   to `G_sc`.
@@ -691,8 +700,7 @@ let `N` be any object. Define the linear map `τ_A : A ⊗ N → N` by `τ_A(a �
 ### Dependencies
 
 Layer 0 for weights; QuantumEnvelopingAlgebras §§0.1, 1.2, 2.1, 2.3, 3.1, 3.2, 3.3, 4.1, 4.2, 5.3,
-7.1;
-QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Ceti
+6.1, 7.1; QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Ceti
 `TauCeti.FiniteHopfModuleCat`; Mathlib `CategoryTheory.Abelian.Ext`.
 
 ## Layer 2: quasi-R-matrix, braiding and twist (any field containing `s`, any `q`)
@@ -715,7 +723,7 @@ QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Cet
 - The linearity and hexagon identities hold in `U̇_A^(⊗2)` and `U̇_A^(⊗3)`, so they specialize to
   every `k`.
 
-*Needs:* QuantumEnvelopingAlgebras §§1.2, 1.4, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5.
+*Needs:* QuantumEnvelopingAlgebras §§1.2, 1.4, 2.2, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5.
 
 ### 2.2 The braiding
 
@@ -752,7 +760,7 @@ QuantumGroups 8.5; ReductiveGroups §§9B, 9C, 10A.2 (items 1–3), 10B; Tau Cet
 
 ### Dependencies
 
-Layer 1; QuantumEnvelopingAlgebras §§1.2, 1.4, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5;
+Layer 1; QuantumEnvelopingAlgebras §§1.2, 1.4, 2.2, 3.1, 5.3; KacMoodyPartII §§0.1, 7.5;
 QuantumGroups 8.5; Tau Ceti's pivotal, spherical and balanced categories (supplier contracts).
 
 ## Layer 3: the semisimple case `ℓ = ∞` (`q` not a root of unity, or `q = ±1` in characteristic `0`)
@@ -1773,7 +1781,8 @@ For every field `k` and every `q ∈ kˣ`, including `q = ±1`:
   `Karoubi (Mat_ TL(k, −[2]_q)_even) ≌ Tilt_q(PGL₂)`, where `TL(k, δ)_even` is the full subcategory
   on the even objects: the functor of 10.2 sends `of n` to `Δ(ω)^⊗n`, whose weights are even
   exactly when `n` is, and every `T(n)` with `n` even is a summand of `Δ(ω)^⊗n`.
-- **`GL₂`.** 1.7 identifies `Rep_q(GL₂)` with the `ℤ`-graded objects of `Rep_q(SL₂)` whose degree-`c`
+- **`GL₂`.** 1.7 identifies `Rep_q(GL₂)` with the finitely supported `ℤ`-graded objects of
+  `Rep_q(SL₂)` whose degree-`c`
   part has weights congruent to `c` mod `2`, monoidally, and `Tilt_q(GL₂)` with those whose
   components are tilting. The standard module `V = Δ(ε₁)` is `Δ(ω)` in degree `1`, and the
   determinant `D = Δ(ε₁ + ε₂)` is the unit object in degree `2`, invertible with `D^⊗d` in degree
@@ -1967,7 +1976,8 @@ independent, and over every infinite field they span the commutant of the conjug
 category. Over every field `k` and for every `q ∈ kˣ`, including `q = ±1`, prove that
 `Karoubi (Mat_ (TLDetCat k (−[2]_q))) ≌ Tilt_q(GL₂)` as `k`-linear monoidal categories, sending
 `(n, a)` to `V^⊗n ⊗ D^⊗a`, where `V = Δ(ε₁)` and `D = Δ(ε₁ + ε₂)` is the invertible determinant
-module. *Route.* 10.3 identifies `Tilt_q(GL₂)` with the parity-matched `ℤ`-graded objects of
+module. *Route.* 10.3 identifies `Tilt_q(GL₂)` with the parity-matched, finitely supported
+`ℤ`-graded objects of
 `Tilt_q(SL₂)`, so that `Hom(V^⊗n ⊗ D^⊗a, V^⊗m ⊗ D^⊗b)` is `Hom_(SL₂)(Δ(ω)^⊗n, Δ(ω)^⊗m)` when
 `n + 2a = m + 2b` and `0` otherwise, with the cup and cap of 10.2 becoming `D → V ⊗ V` and
 `V ⊗ V → D`. The functor is defined on diagrams by 10.2's functor with the determinant lines
@@ -2064,8 +2074,9 @@ SchurWeyl roadmap's §9.3 for a comparison Check.
 - **The quantum group.** Only the big quantum group is used: Lusztig's divided-power form
   `U_k = k ⊗_A U_A` (QuantumEnvelopingAlgebras 3.2). Quantum Frobenius, the Steinberg theorem and
   Frobenius contraction (QuantumEnvelopingAlgebras Layers 5–7) are not used; of those layers only
-  5.1, 5.3 and the weight laws of 7.1 are consumed. The braiding is
-  defined on weight modules, so no completed Hopf algebra is built.
+  5.1, 5.3, the simple heads `L_ζ(λ)` of 6.1 (for the comparison in 1.4) and the weight laws of
+  7.1 are consumed. The braiding is defined on weight modules, so no completed Hopf algebra is
+  built.
 - **Parameters.**
   - `k` is a field and `q ∈ kˣ` is arbitrary, including `q = ±1`, an `A`-algebra by `v ↦ q`.
   - `ℓ` is as in the Conventions: `ord(q²)` for `q² ≠ 1`, `char k` for `q² = 1`. Layers 7–9 use

@@ -1,0 +1,15 @@
+[[section]]
+key = "AsymptoticSpectra.2.3"
+from_fp = "dc53f01ec227"
+to_fp = "4b46a4d987c1"
+fp_rule = 1
+kind = "editorial"
+note = "The section identifies fracCliqueCover with Tau Ceti's SimpleGraph.fractionalChromaticNumber at the complement, and Suggested.lean states the results for it instead of a local copy of the definition; what must be proved is unchanged."
+
+[[section]]
+key = "AsymptoticSpectra.2.4"
+from_fp = "58bfb97eef18"
+to_fp = "a70c0f41dcd2"
+fp_rule = 1
+kind = "editorial"
+note = "The section identifies fracCliqueCover with Tau Ceti's SimpleGraph.fractionalChromaticNumber at the complement, and Suggested.lean states the results for it instead of a local copy of the definition; what must be proved is unchanged."

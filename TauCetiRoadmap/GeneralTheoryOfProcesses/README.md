@@ -3252,8 +3252,10 @@ martingales of finite variation.
    `hasFiniteVariation_const_fun`, `hasFiniteVariation_of_monotone`), and processes constant in time
    have locally integrable variation (`hasLocallyIntegrableVariation_const_fun`,
    `hasLocallyIntegrableVariation_zero`). On a locally finite order with its order topology (for
-   example `ℕ`), every path is càdlàg and every process has finite variation
-   (`isCadlag_of_locallyFiniteOrder`, `hasFiniteVariation_of_locallyFiniteOrder`). A process with
+   example `ℕ`), every path is càdlàg and every process with values in a pseudometric space has
+   finite variation (`isCadlag_of_locallyFiniteOrder`, `hasFiniteVariation_of_locallyFiniteOrder`).
+   Finite distances are needed: a path on `ℕ` that alternates between two points at distance `∞` has
+   infinite variation on `[0, 1]`. A process with
    finite variation on a conditionally complete `ι`, with complete values, is càdlàg
    (`HasFiniteVariation.isCadlag`). `𝒱` is closed under `+`, `−`, negation, real scalars,
    subtracting the initial value and continuous linear maps (`HasFiniteVariation.add`, `.neg`,

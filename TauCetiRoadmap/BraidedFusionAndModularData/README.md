@@ -8,8 +8,11 @@ relations and the resulting projective action of the modular group. For an
 arbitrary fusion category, §4.7 proves the cyclotomic character-value theorem
 for its Grothendieck ring by passing through its centre.
 
-Layers 0 and the pivot-free part of 1.2 work over any algebraically
-closed field `k` of characteristic zero. Trace/matrix Layers 1.1, 2 and §§3.1–3.2 work over `ℂ`;
+Layer 0, the pivot-free part of 1.2 and §1.5 work over any algebraically
+closed field `k` of characteristic zero; §1.5 identifies the invertible objects of a
+nondegenerate braided fusion category with the tensor automorphisms of its identity functor,
+so that such a category with no nontrivial invertible object has at most one pivotal
+structure, and that one is spherical. Trace/matrix Layers 1.1, 2 and §§3.1–3.2 work over `ℂ`;
 §3.3 proves the pre-modular fusion-character and transparent-centre
 criteria, followed by the modular matrix identities over general `k`,
 without a square-root normalization. Braided fusion categories need not start with a
@@ -18,7 +21,8 @@ structure and its ribbon twist. PivotalSpherical supplies traces, dimensions,
 ribbon compatibility and the fusion centre. Existing braided and centre APIs
 are reused. TensorMoritaAndCentres supplies broader centre comparisons but
 is not needed to derive Verlinde from a modular category. Layers 0–1 build
-centralizers and S-data; Layers 2–3 prove modular identities and the centre
+centralizers, S-data and the invertible-object results of §1.5; Layers 2–3
+prove modular identities and the centre
 example, followed by Gauss sums and the projective modular-group action. Layer 4 proves finite-order twists and projective character estimates: its pivot-free assertions are over algebraically closed characteristic-zero fields, and its positive spherical S-entry assertions are over ℂ.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
@@ -184,6 +188,67 @@ equal to its transparent centre.
   dimensions `1, 3, 3, 4, 5`, no product of two nontrivial simples is simple, and the standard
   braiding equals its reverse.
 - `Vec_k` has one braiding.
+
+### 1.5 Invertible objects, the identity functor and pivotal structures
+
+Let k be algebraically closed of characteristic zero. No pivotal structure, positivity or
+S-matrix is assumed in this section, except where a pivotal structure is the subject of a statement.
+Write Aut_⊗(id_C) for the group of monoidal natural automorphisms of the identity functor, and
+Inv(C) for the group of isomorphism classes of invertible objects.
+
+**Half-braidings on the unit.** For a fusion category C over k, prove that a ↦ (𝟙, a), using
+the unitors to read a as a half-braiding on 𝟙, is an injective group homomorphism from
+Aut_⊗(id_C) to Inv(Z(C)). Prove that its image is the kernel of the map Inv(Z(C)) → Inv(C) induced
+by the forgetful functor ([EGNO] Exercise 9.2.5, stated there for the invertible subobjects of
+the induction of 𝟙 to Z(C)).
+
+**Double braiding with an invertible object.** For a braided fusion category C and an invertible
+object Y, the double braiding on Y ⊗ X has the form id_Y ⊗ α(Y)_X for a unique automorphism
+α(Y)_X of X. Prove that α(Y) is a monoidal natural automorphism of id_C, that it depends only on the
+isomorphism class of Y, and that α : Inv(C) → Aut_⊗(id_C) is a group homomorphism whose kernel
+consists of the transparent invertible classes ([DGNO] Lemma 3.31(i)–(ii); the kernel is the
+first step of the proof of (iii)).
+
+**The nondegenerate case.** If C′ ≃ Vec_k, prove that α is an isomorphism ([DGNO]
+Lemma 3.31(iii)). Injectivity is the preceding kernel computation. For surjectivity, take
+a ∈ Aut_⊗(id_C). By 1.2 the invertible object (𝟙, a) of Z(C) is the image of a simple object Y ⊠ Z of
+C ⊠ C^revBraided. Forgetting the half-braiding gives Y ⊗ Z ≅ 𝟙, so Y and Z are inverse invertible
+objects. Take half-braidings in the direction A ⊗ X → X ⊗ A, as in Mathlib's `HalfBraiding`, so that
+0.2 uses β_(Y,X) on Y and β^rev_(Z,X) = (β_(X,Z))⁻¹ on Z. By naturality of β at Y ⊗ Z ≅ 𝟙, the
+half-braiding on Y ⊗ Z is the inverse of the double braiding with Z, so a = α(Z)⁻¹ = α(Y).
+Combine α with `TauCeti.monoidalAutCharacterEquiv` to obtain a perfect pairing between Inv(C) and
+the universal grading group of C, with values in kˣ ([DGNO] §3.3.4, pairing (47); [EGNO] (8.96)).
+
+**Pivotal structures.** By `TauCeti.PivotalCategory.instTorsor`, the pivotal structures on a fusion
+category form an empty set or a torsor under Aut_⊗(id_C) ([EGNO] Exercise 4.7.16). Deduce that a nondegenerate
+braided fusion category that admits a pivotal structure has exactly |Inv(C)| of them, and that a
+nondegenerate braided fusion category with no nontrivial invertible object has at most one.
+
+For a pivotal structure j on a fusion category C, let s_j = j ≫ jᘁᘁ ≫ (radfordIso C)⁻¹ be the
+monoidal automorphism of id_C from PivotalSpherical §6.7. Use the trace characterization
+there to prove that on a simple object it is the ratio of the two dimensions, and hence that j is
+spherical iff s_j = id. Deduce that if Aut_⊗(id_C) is trivial, then C has at most one pivotal
+structure and any pivotal structure on C is spherical. This applies when C is nondegenerate
+braided with no nontrivial invertible object, where the structure is also ribbon, and when C
+is any fusion category such that Z(C) has no nontrivial invertible object.
+
+All hypotheses here concern only the braided monoidal category. They do not include
+pseudo-unitarity, or that dimensions of simple objects are positive.
+
+*Needs:* 0.1–0.2, 1.2; PivotalSpherical §§6.1, 6.7, 10.1; FiniteTensorAndExactModuleCategories §0.4;
+Mathlib `CategoryTheory.Center`; Tau Ceti `TauCeti.PivotalCategory.instTorsor`,
+`TauCeti.monoidalAutCharacterEquiv` and `TauCeti.universalGradingGroup`.
+
+**Checks.**
+
+- The Yang–Lee and Fibonacci braided categories have no nontrivial invertible object, so
+  each has a unique pivotal structure. Over ℂ, the nontrivial simple object of Yang–Lee has
+  dimension (1−√5)/2 < 0 in it.
+- An Ising braided category has invertible classes 𝟙 and ψ, and exactly two pivotal structures.
+  Both are spherical, and they give the third simple object the dimensions √2 and −√2.
+- For Rep(C₂) with its symmetric braiding, α is trivial although Inv and Aut_⊗(id) both have
+  order two. Nondegeneracy cannot be dropped.
+- Vec_k has trivial Aut_⊗(id) and one pivotal structure.
 
 ## Layer 2: modular identities
 
@@ -514,14 +579,14 @@ Source: [GN] Theorem 6.8, Corollaries 6.9–6.10, Theorem 4.16 and Remark 4.7(6)
 
 ### 4.6 Universal grading and invertible monodromy characters
 
-For the pseudounitary modular category over ℂ of 4.4 construct the canonical group isomorphism G(C)≃Aut_⊗(Id_C), sending an invertible Y to the natural tensor automorphism whose scalar on a simple X is S_XY/(d_Xd_Y). Derive this scalar from the actual double braiding, extend through finite simple decompositions, and prove naturality, tensor compatibility, the unit and product law from the braided hexagons. The automorphism's multiplication is composition, not an arbitrary choice of a character table.
+For the pseudounitary modular category over ℂ of 4.4, §1.5 already supplies the canonical group isomorphism α : G(C) = Inv(C) ≃ Aut_⊗(Id_C) from the double braiding with an invertible object, and its perfect pairing with the universal grading group; consume them and do not construct a second isomorphism. Prove that the scalar of α(Y) on a simple X is S_XY/(d_Xd_Y). Derive the formula from the actual double braiding and the trace definition of the S-matrix, extend it through finite simple decompositions, and check it against the unit and product laws of α.
 
-Conversely a tensor automorphism has root-of-unity simple scalars Φ_X from the finite universal grading. The rule [X]↦Φ_Xd_X is a unital fusion-ring character. Use §3.3's exhaustive character theorem to select its unique S-column, and prove that column represents an invertible object: |S_XY|=d_Xd_Y for all X, the actual S-column squared norm is D=FPdim(C), hence d_Y²=1, and positivity plus the dimension-one/basis-inverse theorem gives Y invertible. Establish the needed conjugate-duality and normalized S-unitarity identities from the actual positive ribbon S-data; a unitary category structure or dagger is not assumed. Prove the two constructions inverse and compare their simple scalars.
+Conversely, a tensor automorphism Φ has root-of-unity simple scalars Φ_X from the finite universal grading, and the rule [X]↦Φ_Xd_X is a unital fusion-ring character. Prove that the unique S-column selected by §3.3's exhaustive character theorem is the column of the invertible object α⁻¹(Φ). Equivalently, an S-column with |S_XY|=d_Xd_Y for all X is the column of an invertible object: the actual S-column squared norm is D=FPdim(C), hence d_Y²=1, and positivity plus the dimension-one/basis-inverse theorem gives Y invertible. Establish the needed conjugate-duality and normalized S-unitarity identities from the actual positive ribbon S-data; a unitary category structure or dagger is not assumed.
 
-Through the universal-grading character description identify Aut_⊗(Id_C)≃U(C)∨, where the dual is the finite group of complex-valued unit characters. Use finite abelian biduality to construct U(C)≃G(C)∨, with degree of X sent to the character Y↦S_XY/(d_Xd_Y). Prove the evaluation pairing is perfect and this formula is independent of representatives and compatible with tensor degrees. Keep U(C), G(C), their dual groups and their specified isomorphisms distinct; no noncanonical identification with the dual is silently chosen.
+Through the universal-grading character description `TauCeti.monoidalAutCharacterEquiv`, identify Aut_⊗(Id_C)≃U(C)∨, where the dual is the finite group of complex-valued unit characters. Prove that the perfect pairing of §1.5 between G(C) and U(C) sends (Y, degree of X) to S_XY/(d_Xd_Y). Hence the resulting U(C)≃G(C)∨ sends the degree of X to the character Y↦S_XY/(d_Xd_Y), independently of representatives and compatibly with tensor degrees. Keep U(C), G(C), their dual groups and their specified isomorphisms distinct; no noncanonical identification with the dual is silently chosen.
 
 Source: [GN] Lemmas 6.1–6.2, Theorem 6.3 and equations (16)–(17). The source's dual-first-index S convention is transported to the actual native monodromy character here. This scope retains positive modular hypotheses for the column-norm proof.
-*Needs:* §§0.1, 1.1–1.2, 3.3, 4.1, 4.4; BasedRingsAndFusionGradings §§1.2, 3.2; PivotalSpherical §6.3; Mathlib finite abelian characters and biduality; Tau Ceti universal gradings, monoidal natural automorphisms and `TauCeti.monoidalAutCharacterEquiv`.
+*Needs:* §§0.1, 1.1–1.2, 1.5, 3.3, 4.1, 4.4; BasedRingsAndFusionGradings §§1.2, 3.2; PivotalSpherical §6.3; Mathlib finite abelian characters and biduality; Tau Ceti universal gradings, monoidal natural automorphisms and `TauCeti.monoidalAutCharacterEquiv`.
 
 **Checks.** The semion category has G=U=C₂, with nontrivial monodromy character -1. For Rep(D(S₃)) both groups have order two, consistent with its adjoint dimension 18 and total dimension 36. Symmetric Rep(C₂) has invertible objects but trivial monodromy characters, so modular nondegeneracy is essential. S-unitarity here does not assert unitarizability of the category.
 
@@ -588,7 +653,8 @@ classification, nonsemisimple factorizability or congruence results.
 
 Squared norms, characteristic-zero nonvanishing, ribbon compatibility and
 centre fusion/global-dimension statements are used under their specified
-hypotheses. Section 11.6 supplies the pivot-free fusion centre FP-dimension
+hypotheses. Sections 6.1 and 6.7 supply the double-dual traces and the Radford
+isomorphism used in 1.5. Section 11.6 supplies the pivot-free fusion centre FP-dimension
 square for 1.2; 11.4's squared-norm/categorical formula is different.
 The FP formula uses the induction and positive-character comparisons
 of 11.1/11.6, independently of module-dual FP invariance.
@@ -660,7 +726,8 @@ Proposition 8.14.2, Corollary 8.14.4 and Proposition 8.20.12.
 
 - [DGNO] V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik,
   *On braided fusion categories I*, arXiv:0906.0620, Proposition 3.7 and §3
-  for the pivot-free general characteristic-zero criterion.
+  for the pivot-free general characteristic-zero criterion, and Lemma 3.31
+  for invertible objects and tensor automorphisms of the identity.
 - [Nik19] D. Nikshych, *Classifying braidings on fusion categories*, in
   *Tensor Categories and Hopf Algebras*, Contemporary Mathematics 728,
   AMS, 2019, 155–167, arXiv:1801.06125, Corollary 4.8.

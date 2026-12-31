@@ -34,6 +34,7 @@ body:
         - AdicSpacesPartV
         - AdjointFunctorsAndLocalizations
         - AdmissiblePairsAndPadicHodgeStructures
+        - AdvancedTauberianTheory
         - AffineHeckePolynomialRepresentations
         - AffineLieAlgebras
         - AffineMorseLefschetz
@@ -124,6 +125,7 @@ body:
         - BanachAlgebras
         - BanachSpaceTheory
         - BanachValuedMartingales
+        - BastianiCalculus
         - BayesianInverseProblemsAndGaussianPriors
         - BeilinsonFlach
         - BellPolynomialsAndRiordanArrays
@@ -159,6 +161,7 @@ body:
         - BrownianSnakeExcursions
         - BunGAndNewtonStrata
         - CATZeroSpaces
+        - CATZeroSpacesPartII
         - CFSGBasicProperties
         - CFSGStatement
         - CMRankZeroConverse
@@ -179,6 +182,7 @@ body:
         - CharacteristicPolynomialsAndStarComplements
         - CharacterizationsOfTheNormalLaw
         - ChebyshevSeriesAndRationalApproximation
+        - ChernSimonsMatrixModels
         - ChernoffBoundsForBoundedSums
         - ChevalleyGroups
         - ChromaticHomotopyTheory
@@ -204,6 +208,7 @@ body:
         - ColemanIntegration
         - ColemanIntegrationPartII
         - ColemanPowerSeries
+        - CombinatorialConvexPolytopes
         - CombinatorialDiscrepancy
         - CombinatorialHeegaardFloer
         - CombinatoricsOfWords
@@ -277,6 +282,7 @@ body:
         - DGAInfinity
         - DGFloer
         - DGFloerPartII
+        - DeHaanTheory
         - DeRhamCohomologyAndDuality
         - DecisionTreeComplexity
         - DecisionTreeComplexityPartII
@@ -304,6 +310,7 @@ body:
         - DiamondSixOperations
         - DiamondsAndVStacks
         - DiamondsAndVStacksPartII
+        - DiffeomorphismGroupsOfThreeManifolds
         - DifferentialEntropyAndEntropyPower
         - DifferentialGeometry
         - DifferentialPosets
@@ -379,6 +386,7 @@ body:
         - EquivalenceOfGaussianMeasuresAndInfillAsymptotics
         - EquivariantGlNLinkHomology
         - EquivariantIntersectionTheory
+        - EquivariantKhovanovHomology
         - EquivariantLayersAndConvolutionalNetworks
         - ErdosProgressionPowers
         - EtaleCohomologyFoundations
@@ -468,6 +476,7 @@ body:
         - FractionalIntegralsAndAbelIntegralEquations
         - FreeGroupsAndLimitGroups
         - FreeProbability
+        - FubiniStudyMeasure
         - FuchsianOrbifolds
         - FuchsianOrbifoldsPartII
         - FukayaTheory
@@ -502,6 +511,7 @@ body:
         - GeneralEllipticBoundaryProblems
         - GeneralTheoryOfProcesses
         - GeneralizedCohomology
+        - GeneralizedInversesOfMatrices
         - GenericDoublePointInterpolation
         - GenericQuantumGroupTensorCategories
         - GenusOneCurvesAndJacobians
@@ -515,6 +525,7 @@ body:
         - GeometricSatakeAndFusion
         - GeometricSatakeAndFusionPartII
         - GeometricTopology
+        - GeometricTopologyPartII
         - GeometricWaveEquations
         - GeometryOfNumbersAndQuadraticArithmetic
         - GeometryOfNumbersAndQuadraticArithmeticPartII
@@ -556,6 +567,7 @@ body:
         - GroupTheoreticMatrixMultiplication
         - GrowthFragmentationSpinesAndIntrinsicArea
         - GrowthFragmentations
+        - GuilleminKazhdan
         - HabiroCohomologyFoundations
         - HabiroCohomologyFoundationsPartII
         - HabiroCyclotomicCompletions
@@ -576,6 +588,7 @@ body:
         - HarmonicMapsDictionary
         - HartreeFockTheory
         - HeatEquationOnTheLineAndWidder
+        - HeatKernelsOnCompactLieGroups
         - HeavyTrafficLimitsOfSingleServerQueues
         - HeckeStacksAndLocalShtukas
         - HeckeStacksAndLocalShtukasPartII
@@ -687,6 +700,7 @@ body:
         - KernelsAndSpectralMethods
         - KestenAmenabilityAndSpectralRadius
         - KestenStigumAndCriticalBranching
+        - KhovanovArcAlgebras
         - KhovanovHomology
         - KineticHypocoercivity
         - KleinianGroups
@@ -700,6 +714,7 @@ body:
         - LabelledPosetsAndRankSelection
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
+        - LanglandsOverFunctionFields
         - LanglandsParameterStacks
         - LanglandsParametersAndPacketsDictionary
         - LaplaceTransformConditionalConvergenceAndAbscissae
@@ -715,6 +730,8 @@ body:
         - LefschetzPencilsAndVanishingCyclesPartII
         - LengthSpacesAndPointedLimitsDictionary
         - LevelOneAutomorphicFormsForClassicalGroups
+        - LevyExponentialFunctionals
+        - LevyFluctuationTheory
         - LevyItoDecomposition
         - LevyProcesses
         - LiCoefficientsArithmeticFormula
@@ -1065,6 +1082,7 @@ body:
         - RandomWalksOnFiniteGroups
         - RandomizedSmoothing
         - Rank24LatticeConstructions
+        - RankGapsOnThickCrosses
         - RankOneConverse
         - RankZeroOneBSDPartII
         - RationalAnalyticPrismatization
@@ -1143,11 +1161,14 @@ body:
         - SecondKindIntegralEquations
         - SecondOrderArithmetic
         - SecondOrderRandomFields
+        - SecondOrderRegularVariation
         - SeibergWittenTheory
+        - SelfDualAutomorphicRepresentationsWithPrescribedRamification
         - SelfSimilarFragmentations
         - SelmerIwasawaCohomology
         - SelmerIwasawaCohomologyPartII
         - SemiRiemannianFoundations
+        - SemiclassicalAnalysis
         - SemilinearWaveEquations
         - SemimartingaleIntegration
         - SemiringSchemes
