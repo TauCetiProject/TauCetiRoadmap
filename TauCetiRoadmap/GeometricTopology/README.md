@@ -8610,14 +8610,21 @@ of infinite fundamental group (orientable of genus at least one, or non-orientab
 fibre is bicollared and incompressible (`TauCeti.IsIncompressible`), `π₁` of the infinite cyclic
 cover injecting, and the manifold is irreducible, its universal cover being `ℝ³`, by the
 argument of the irreducibility bullet of 7.3; so the fibering theorem implies the Haken one.
-Prove that a space that fibers over the circle has `π₁` surjecting onto `ℤ`, so that a closed
-manifold with finite fundamental group is not virtually fibered.
+Prove that a space with a mapping-torus presentation whose fibre is path-connected has `π₁`
+surjecting onto `ℤ` (the hypothesis on the fibre is needed: `ℝ` is the mapping torus of the
+shift on the discrete space `ℤ` and is simply connected), so that a closed connected manifold
+with finite fundamental group is not virtually fibered. For the corollary, the fibre of a
+mapping-torus presentation of a compact connected manifold is compact and locally path-connected
+(its product with an open interval is open in the manifold), hence has finitely many components,
+each path-connected, which the monodromy permutes transitively; the manifold is the mapping
+torus of a power of the monodromy on one of them.
 
 - Agol's statements: `∀ M` closed hyperbolic, `IsVirtuallyFibered M`
   (`TauCeti.VirtualFiberingConjecture`); `VirtualHakenConjecture`; and for aspherical `M`,
   `IsVirtuallyHaken M`.
-- `FibersOverCircle M → ∃ x, Function.Surjective (π₁(M, x) → ℤ)`; `IsVirtuallyFibered M` implies
-  `π₁(M)` infinite.
+- For `p : MappingTorusPresentation M` with `PathConnectedSpace p.Fiber`: `∃ x` and a surjective
+  group homomorphism `π₁(M, x) →* ℤ`; for a compact connected manifold `M`,
+  `IsVirtuallyFibered M` implies `π₁(M)` infinite.
 
 **Checks.**
 - *Weeks homology.* The `(5, 1), (5, 2)` filling of the Whitehead link exterior has
@@ -8661,9 +8668,9 @@ manifold with finite fundamental group is not virtually fibered.
   identity of `Σ₂`), so it is virtually fibered through the identity cover
   (`TauCeti.FibersOverCircle.isVirtuallyFibered`); it is not hyperbolic (its `π₁` contains `ℤ²`),
   so the theorem's hypothesis is not necessary for its conclusion.
-- *Finite fundamental group.* `S³` is not virtually fibered: every connected finite cover of `S³`
-  is `S³`, whose `π₁` is trivial and does not surject onto `ℤ`; the lens space `L(5, 1)` likewise
-  has finite `π₁`.
+- *Finite fundamental group.* `S³` is not virtually fibered, by the corollary of 7.4, `S³` being
+  a closed connected manifold with finite `π₁` (every connected finite cover of `S³` is `S³`); the
+  lens space `L(5, 1)` likewise has finite `π₁`.
 - *"Virtually" is not removable.* A closed hyperbolic manifold with `b₁ > 0` need not fiber itself:
   there are closed hyperbolic manifolds with `b₁ = 1` that do not fiber.
 - *Cusped fibering.* Agol's Theorem 9.2 is stated for closed hyperbolic manifolds; the
