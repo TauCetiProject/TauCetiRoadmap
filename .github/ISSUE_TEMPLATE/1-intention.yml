@@ -166,6 +166,7 @@ body:
         - BrownianSnake
         - BrownianSnakeExcursions
         - BunGAndNewtonStrata
+        - CATZeroCubeComplexes
         - CATZeroSpaces
         - CATZeroSpacesPartII
         - CFSGBasicProperties
@@ -186,6 +187,7 @@ body:
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
         - CharacteristicPolynomialsAndStarComplements
+        - CharacteristicSubmanifoldsOfThreeManifolds
         - CharacterizationsOfTheNormalLaw
         - ChebyshevSeriesAndRationalApproximation
         - ChernSimonsMatrixModels
@@ -768,6 +770,7 @@ body:
         - LocalLanglandsCorrespondenceForG2
         - LocalLimitTheorems
         - LocalPurity
+        - LocalRigidityOfRepresentations
         - LocalUniformization
         - LocalVariationalFieldTheory
         - LocalWeakConvergenceOfGraphs
@@ -1208,6 +1211,7 @@ body:
         - SimulatedAnnealing
         - SingularPerturbationOfODEs
         - SingularRicciFlows
+        - SkeinLasagnaModules
         - SkorokhodSpace
         - SmallRamificationAndAbelianVarietyBaseCases
         - SmallRamificationAndAbelianVarietyBaseCasesPartII
@@ -1336,6 +1340,7 @@ body:
         - TensorFibreFunctorsAndReconstruction
         - TensorGroupActionsAndEquivariantization
         - TensorMoritaAndCentres
+        - TensorProductAlgebrasAndKnotHomology
         - TensorProductCombinatorics
         - TensorTriangularGeometryDictionary
         - ThetaSeries
@@ -1407,6 +1412,7 @@ body:
         - WidthsOfFunctionClasses
         - WienerChaosAndMalliavinCalculus
         - WilksLambdaAndMANOVA
+        - WindingQuotientsAndUniformTorsionBounds
         - WordAndPermutationStatistics
         - WrappedFukayaCategoriesDictionary
         - Yamabe

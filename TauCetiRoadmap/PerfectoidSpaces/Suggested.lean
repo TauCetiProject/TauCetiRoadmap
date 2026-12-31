@@ -682,9 +682,14 @@ theorem IsIntegralPerfectoid.of_perfectRing [CharP A p] [PerfectRing A p] :
 variable {p} {R : Type*} [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R]
   [IsTateRing R] [CompleteSpace R] [T2Space R]
 
-/-- `R` is perfectoid iff `R⁺` is bounded and integral perfectoid (BMS Lemma 3.20, pp. 26–27). -/
+/-- `R` is perfectoid iff `R⁺` is bounded and integral perfectoid and some pseudouniformiser of
+`R` lying in `R⁺` has `ϖ ^ p ∣ p` in `R⁺` (BMS Lemma 3.20 with its proof, pp. 26–27). The last
+clause does not follow from the first two: in `(∏ₙ 𝒪_{ℂ_p})[1/t]` with `t = (pⁿ)ₙ` the ring
+`R° = ∏ₙ 𝒪_{ℂ_p}` is bounded and integral perfectoid, and `p` is a unit that is not topologically
+nilpotent. -/
 theorem isPerfectoidTateRing_iff_integral (P : Pair R) :
-    IsPerfectoidTateRing p R ↔ IsBounded (P.plus : Set R) ∧ IsIntegralPerfectoid p P.plus :=
+    IsPerfectoidTateRing p R ↔ IsBounded (P.plus : Set R) ∧ IsIntegralPerfectoid p P.plus ∧
+      ∃ ϖ : P.plus, IsPseudoUniformizer (ϖ : R) ∧ ϖ ^ p ∣ (p : P.plus) :=
   sorry
 
 end IntegralPerfectoid
