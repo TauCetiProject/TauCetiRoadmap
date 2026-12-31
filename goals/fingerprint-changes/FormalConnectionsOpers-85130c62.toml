@@ -1,0 +1,7 @@
+[[section]]
+key = "FormalConnectionsOpers.5.1"
+from_fp = "4929da8fbc1f"
+to_fp = "1f4d5aa1b13d"
+fp_rule = 1
+kind = "strengthened"
+note = "The coordinates of the canonical representatives have no lower-order gauge corrections: every coordinate other than that of e is a primary differential. The section now asks for this exact law."

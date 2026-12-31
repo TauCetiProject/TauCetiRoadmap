@@ -1286,7 +1286,7 @@ the self-adjoint estimates.
   bijection from `dom A` onto `X`. The resolvent set `ρ(A)` is the set of resolvent points. If
   `A ≤ B` and some `z` lies in both `ρ(A)` and `ρ(B)`, then `A = B`; and `R(z)(A x) = A(R(z) x)` for
   `x ∈ dom A`.
-  *In Tau Ceti:* `LinearPMap.IsResolventAt`, `LinearPMap.resolventSet`, `LinearPMap.mem_resolventSet_iff`, `LinearPMap.IsResolventAt.smul_sub_bijective`, `LinearPMap.eq_of_le_of_mem_resolventSet`, `LinearPMap.resolvent_apply_comm`.
+  *In Tau Ceti:* `LinearPMap.IsResolventAt`, `LinearPMap.continuousResolventSet`, `LinearPMap.mem_continuousResolventSet_iff`, `LinearPMap.IsResolventAt.smul_sub_bijective`, `LinearPMap.eq_of_le_of_mem_continuousResolventSet`, `LinearPMap.resolvent_apply_comm`.
 - **SA-D02 — Spectrum of a partial operator.** `σ(A)` is the complement of `ρ(A)` in `𝕜`.
   *In Tau Ceti:* `LinearPMap.spectrum`, `LinearPMap.mem_spectrum_iff`.
 - **SA-D03 — Named resolvent.** For `z ∈ ρ(A)`, `R(z)` is the bounded two-sided inverse of
@@ -1311,7 +1311,7 @@ the self-adjoint estimates.
   *In Tau Ceti:* `TauCeti.LinearPMap.notMem_spectrum_resolvent_iff`.
 - **SA-D11 — Openness of the resolvent set.** On a Banach space, `ρ(A)` is open: if `w ∈ ρ(A)` and
   `‖z − w‖ ‖R(w)‖ < 1`, then `z ∈ ρ(A)`.
-  *In Tau Ceti:* `LinearPMap.isOpen_resolventSet`, `TauCeti.LinearPMap.mem_resolventSet_of_norm_mul_lt_one`.
+  *In Tau Ceti:* `LinearPMap.isOpen_continuousResolventSet`, `TauCeti.LinearPMap.mem_continuousResolventSet_of_norm_mul_lt_one`.
 - **SA-D12 — Closedness of the spectrum.** On a Banach space, `σ(A)` is closed.
   *In Tau Ceti:* `LinearPMap.isClosed_spectrum`.
 - **SA-D13 — Measurability of the real spectrum.** For a complex partial operator on a Banach space,
@@ -1334,7 +1334,7 @@ sharp resolvent bound. Real spectral gaps give the corresponding shifted inverse
   *In Tau Ceti:* `IsSelfAdjoint.denseRange_smul_sub`.
 - **SA-D17 — Nonreal points are resolvent points.** If `A` is self-adjoint and `Im z ≠ 0`, then
   `z ∈ ρ(A)`; `z • 1 − A` is then a bijection from `dom A` onto `H`.
-  *In Tau Ceti:* `IsSelfAdjoint.mem_resolventSet_of_im_ne_zero`, `IsSelfAdjoint.smul_sub_surjective`, `IsSelfAdjoint.smul_sub_bijective`.
+  *In Tau Ceti:* `IsSelfAdjoint.mem_continuousResolventSet_of_im_ne_zero`, `IsSelfAdjoint.smul_sub_surjective`, `IsSelfAdjoint.smul_sub_bijective`.
 - **SA-D18 — Reality of the spectrum.** The spectrum of a self-adjoint partial operator lies in the
   real axis.
   *In Tau Ceti:* `IsSelfAdjoint.spectrum_subset_im_eq_zero`.
@@ -1343,14 +1343,14 @@ sharp resolvent bound. Real spectral gaps give the corresponding shifted inverse
   *In Tau Ceti:* `IsSelfAdjoint.norm_resolvent_le`, `LinearPMap.IsFormalAdjoint.norm_resolvent_le`.
 - **SA-D20 — Adjoint of the resolvent.** For self-adjoint `A` and `z ∈ ρ(A)`, `conj z ∈ ρ(A)` and
   `R(z)* = R(conj z)`.
-  *In Tau Ceti:* `IsSelfAdjoint.conj_mem_resolventSet`, `IsSelfAdjoint.adjoint_resolvent`.
+  *In Tau Ceti:* `IsSelfAdjoint.conj_mem_continuousResolventSet`, `IsSelfAdjoint.adjoint_resolvent`.
 - **SA-D21 — Real resolvents are self-adjoint.** At a real resolvent point of self-adjoint `A`,
   `R(z)` is self-adjoint.
   *In Tau Ceti:* `IsSelfAdjoint.isSelfAdjoint_resolvent`.
 - **SA-D22 — Resolvent from a lower bound.** Let `A` be self-adjoint on a complete Hilbert space over
   `𝕜` and `z ∈ 𝕜` (in particular `z` real). If `c > 0` and `c ‖x‖ ≤ ‖z x − A x‖` for every `x ∈ dom A`,
   then `z ∈ ρ(A)` and `‖R(z)‖ ≤ c⁻¹`.
-  *In Tau Ceti:* `IsSelfAdjoint.mem_resolventSet_of_norm_le`, `IsSelfAdjoint.norm_resolvent_le_of_norm_le`.
+  *In Tau Ceti:* `IsSelfAdjoint.mem_continuousResolventSet_of_norm_le`, `IsSelfAdjoint.norm_resolvent_le_of_norm_le`.
 - **SA-D23 — Shifted inverse across a spectral gap.** For self-adjoint `A` on a complex Hilbert
   space, real `c` and `s > 0`, if `σ(A)` is disjoint from `(c − s, c + s)`, then `c ∈ ρ(A)`,
   `‖R(c)‖ ≤ s⁻¹`, and `s ‖x‖ ≤ ‖c x − A x‖` for every `x ∈ dom A`.
@@ -1406,14 +1406,14 @@ bounded-operator bridges connect it to Mathlib's Banach-algebra spectrum.
   injective with closed dense range and its inverse on the range extends to a bounded operator;
   equivalently, when the range of `z • 1 − A` is closed and dense and `c ‖x‖ ≤ ‖z x − A x‖` on `dom A`
   for some `c > 0`. Then `A` is closed.
-  *In Tau Ceti:* `LinearPMap.mem_resolventSet_iff_isClosed_denseRange_norm_le`, `LinearPMap.mem_resolventSet_iff_isClosed_denseRange_apply_smul_sub`, `LinearPMap.isClosed_of_mem_resolventSet`.
+  *In Tau Ceti:* `LinearPMap.mem_continuousResolventSet_iff_isClosed_denseRange_norm_le`, `LinearPMap.mem_continuousResolventSet_iff_isClosed_denseRange_apply_smul_sub`, `LinearPMap.isClosed_of_mem_continuousResolventSet`.
 - **SA-D36 — Analyticity of the resolvent.** On a Banach space, `z ↦ R(z)` is analytic in operator
   norm on `ρ(A)`.
   *In Tau Ceti:* `LinearPMap.analyticOnNhd_resolvent`, `TauCeti.LinearPMap.analyticAt_resolvent`.
 - **SA-D37 — Bounded-operator resolvent-set bridge.** For a bounded operator `T` regarded as a
   total partial operator, `ρ(T)` is the complement of Mathlib's Banach-algebra spectrum of `T`, and
   the two spectra agree.
-  *In Tau Ceti:* `ContinuousLinearMap.mem_resolventSet_toPMap_top_iff`, `ContinuousLinearMap.spectrum_toPMap_top`.
+  *In Tau Ceti:* `ContinuousLinearMap.mem_continuousResolventSet_toPMap_top_iff`, `ContinuousLinearMap.spectrum_toPMap_top`.
 - **SA-D38 — Bounded-operator resolvent bridge.** Under SA-D37, `R(z)` is the Banach-algebra
   resolvent `(z − T)⁻¹`.
   *In Tau Ceti:* `ContinuousLinearMap.resolvent_toPMap_top`.

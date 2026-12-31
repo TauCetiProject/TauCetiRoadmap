@@ -1,6 +1,6 @@
 import Mathlib
-import TauCeti.Combinatorics.Young.SkewTableau
-import TauCeti.Combinatorics.Young.StandardTableau.Skew
+import TauCeti.Combinatorics.Young.SkewTableau.Basic
+import TauCeti.Combinatorics.Young.StandardTableau.Skew.Basic
 import TauCeti.Combinatorics.Young.StandardTableau.LatticeWord
 import TauCeti.Combinatorics.Young.StandardTableau.Rows
 import TauCeti.Combinatorics.Young.LittlewoodRichardson.Basic

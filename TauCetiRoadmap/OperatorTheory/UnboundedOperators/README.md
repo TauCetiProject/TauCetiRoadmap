@@ -442,9 +442,9 @@ Consume H6's Hilbert-space API for `dom S* = dom S ⊕ N₊ ⊕ N₋`, the bound
 
 ### 4.1 Deficiency functions on half-planes (UO-D01)
 
-For closed densely defined symmetric S, prove `dim_H ker(S*−z)` is constant on each open half-plane and invariant under the resolvent/Cayley identifications; `dim_H` is BanachSpaceTheory B5's Hilbert dimension, the cardinality of a Hilbert basis, which B5 proves independent of the basis. Define n₊,n₋ as the Hilbert dimensions of `N₊=ker(S*−i)` and `N₋=ker(S*+i)`. Import HilbertModules H6’s existence criterion for closed densely defined symmetric S: a self-adjoint extension exists iff its deficiency Hilbert spaces N₊,N₋ are unitarily isomorphic (Teschl (2009), Theorem 2.26, p.82, and Lemma 2.27, p.83; the surjectivity criterion below is Lemma 2.3, p.63). B5's unitary classification turns this into the cardinal criterion: a self-adjoint extension exists iff n₊=n₋, including infinite cardinals; the unitary criterion itself is an H6 input and the classification a B5 input. Use `finrank` only in the finite-dimensional case. Use SAST SA-A21, Tau Ceti's `LinearPMap.isSelfAdjoint_of_surjective_addSub`, for the sufficient criterion that a symmetric operator with both `S+i` and `S−i` surjective is self-adjoint, with no separate density hypothesis; use SA-D17, Tau Ceti's `IsSelfAdjoint.mem_resolventSet_of_im_ne_zero`, for the converse resolvent/surjectivity statement for self-adjoint S. State the closed symmetric hypotheses and prove the resulting equivalence.
+For closed densely defined symmetric S, prove `dim_H ker(S*−z)` is constant on each open half-plane and invariant under the resolvent/Cayley identifications; `dim_H` is BanachSpaceTheory B5's Hilbert dimension, the cardinality of a Hilbert basis, which B5 proves independent of the basis. Define n₊,n₋ as the Hilbert dimensions of `N₊=ker(S*−i)` and `N₋=ker(S*+i)`. Import HilbertModules H6’s existence criterion for closed densely defined symmetric S: a self-adjoint extension exists iff its deficiency Hilbert spaces N₊,N₋ are unitarily isomorphic (Teschl (2009), Theorem 2.26, p.82, and Lemma 2.27, p.83; the surjectivity criterion below is Lemma 2.3, p.63). B5's unitary classification turns this into the cardinal criterion: a self-adjoint extension exists iff n₊=n₋, including infinite cardinals; the unitary criterion itself is an H6 input and the classification a B5 input. Use `finrank` only in the finite-dimensional case. Use SAST SA-A21, Tau Ceti's `LinearPMap.isSelfAdjoint_of_surjective_addSub`, for the sufficient criterion that a symmetric operator with both `S+i` and `S−i` surjective is self-adjoint, with no separate density hypothesis; use SA-D17, Tau Ceti's `IsSelfAdjoint.mem_continuousResolventSet_of_im_ne_zero`, for the converse resolvent/surjectivity statement for self-adjoint S. State the closed symmetric hypotheses and prove the resulting equivalence.
 
-*Needs:* BanachSpaceTheory B5 Hilbert dimension and unitary classification; PolarDecomposition PD-B29 and PD-B32; HilbertModules Layer 6 unitary extension criterion; SelfAdjointSpectralTheory SA-A21 and SA-D17 (Tau Ceti's `LinearPMap.isSelfAdjoint_of_surjective_addSub` and `IsSelfAdjoint.mem_resolventSet_of_im_ne_zero`).
+*Needs:* BanachSpaceTheory B5 Hilbert dimension and unitary classification; PolarDecomposition PD-B29 and PD-B32; HilbertModules Layer 6 unitary extension criterion; SelfAdjointSpectralTheory SA-A21 and SA-D17 (Tau Ceti's `LinearPMap.isSelfAdjoint_of_surjective_addSub` and `IsSelfAdjoint.mem_continuousResolventSet_of_im_ne_zero`).
 
 **API.**
 
@@ -460,7 +460,7 @@ For closed densely defined symmetric S, prove `dim_H ker(S*−z)` is constant on
 
 ### 4.2 Spectrum alternatives (UO-D01a)
 
-For a closed symmetric S, prove the spectrum is either all of `ℂ`, the closed upper half-plane, the closed lower half-plane, or a subset of `ℝ`; prove `S` is self-adjoint iff its spectrum is contained in `ℝ` (Teschl (2009), Theorem 2.18, p.77), and every eigenvalue is real (Teschl Lemma 2.20, p.77). The four-way alternative is proved here. For nonreal z the identity `‖(S−z)x‖²=‖(S−Re z)x‖²+(Im z)²‖x‖²` (Teschl (2009), (2.44), in the proof of Lemma 2.7, p.66; Tau Ceti's `LinearPMap.IsFormalAdjoint.norm_smul_sub_sq`) makes `S−z` injective with closed range (`LinearPMap.IsFormalAdjoint.isClosed_range_smul_sub`), so z is a resolvent point exactly when `ker(S*−z̄)=0`: a vector orthogonal to `ran(zI−S)` lies in `ker(S*−z̄)` by Tau Ceti's `LinearPMap.exists_adjoint_apply_eq_of_inner_smul_sub_eq_zero`, and the reverse inclusion is the adjoint pairing. By §4.1 that dimension is n₋ on the open upper half-plane and n₊ on the open lower half-plane, and the spectrum is closed. State this for the closed operator and the partial-operator spectrum convention fixed by SAST. The headline `resolventSet_alternatives_of_isClosed_symmetric` states the alternative and the self-adjointness criterion for a closed densely defined symmetric S on a complex Hilbert space through Tau Ceti's `LinearPMap.resolventSet`: z lies in it when `zI−S` has a bounded two-sided inverse with values in the domain, `LinearPMap.IsResolventAt`. The four alternatives read: the resolvent set is empty, exactly the open lower half-plane, exactly the open upper half-plane, or contains every nonreal point.
+For a closed symmetric S, prove the spectrum is either all of `ℂ`, the closed upper half-plane, the closed lower half-plane, or a subset of `ℝ`; prove `S` is self-adjoint iff its spectrum is contained in `ℝ` (Teschl (2009), Theorem 2.18, p.77), and every eigenvalue is real (Teschl Lemma 2.20, p.77). The four-way alternative is proved here. For nonreal z the identity `‖(S−z)x‖²=‖(S−Re z)x‖²+(Im z)²‖x‖²` (Teschl (2009), (2.44), in the proof of Lemma 2.7, p.66; Tau Ceti's `LinearPMap.IsFormalAdjoint.norm_smul_sub_sq`) makes `S−z` injective with closed range (`LinearPMap.IsFormalAdjoint.isClosed_range_smul_sub`), so z is a resolvent point exactly when `ker(S*−z̄)=0`: a vector orthogonal to `ran(zI−S)` lies in `ker(S*−z̄)` by Tau Ceti's `LinearPMap.exists_adjoint_apply_eq_of_inner_smul_sub_eq_zero`, and the reverse inclusion is the adjoint pairing. By §4.1 that dimension is n₋ on the open upper half-plane and n₊ on the open lower half-plane, and the spectrum is closed. State this for the closed operator and the partial-operator spectrum convention fixed by SAST. The headline `resolventSet_alternatives_of_isClosed_symmetric` states the alternative and the self-adjointness criterion for a closed densely defined symmetric S on a complex Hilbert space through Tau Ceti's `LinearPMap.continuousResolventSet`: z lies in it when `zI−S` has a bounded two-sided inverse with values in the domain, `LinearPMap.IsResolventAt`. The four alternatives read: the resolvent set is empty, exactly the open lower half-plane, exactly the open upper half-plane, or contains every nonreal point.
 
 **Checks.**
 
@@ -1422,10 +1422,11 @@ equivalence `V ≃L[ℝ] V`. Its inverse, composed with the inverse Riesz map
 boundedness principle used for strongly convergent operator sequences.
 
 **From Tau Ceti.** Use `LinearPMap.IsResolventAt`,
-`LinearPMap.resolventSet` and `LinearPMap.resolvent` from
+`LinearPMap.continuousResolventSet` and `LinearPMap.resolvent` from
 `TauCeti/Topology/Algebra/Module/LinearPMap/Resolvent/Basic.lean`: `IsResolventAt A z R`
 says that the continuous linear `R` takes values in the domain and inverts `zI−A` on both
-sides, `resolventSet A` is the set of `z` admitting such an `R`, and `resolvent A z` is that
+sides, `continuousResolventSet A` is the set of `z` admitting such an `R`, and `resolvent A z` is
+that
 inverse, specified only on the resolvent set. §4.2 and §5.3 state their resolvent
 conclusions through these declarations; Layer 5 obtains membership from
 self-adjointness and nonreal parameters. Analyticity of the resolvent in the spectral
@@ -1449,7 +1450,8 @@ unitary C₀-group with complex generator `i•A`, the group `U(t)=exp(itA)`, an
 declarations. The self-adjoint resolvent results of SelfAdjointSpectralTheory
 are implemented in `TauCeti/Analysis/InnerProductSpace/LinearPMap/Resolvent.lean`: every nonreal
 scalar is a resolvent point of a self-adjoint partial operator
-(`IsSelfAdjoint.mem_resolventSet_of_im_ne_zero`, SA-D17), its spectrum lies in the real axis
+(`IsSelfAdjoint.mem_continuousResolventSet_of_im_ne_zero`, SA-D17), its spectrum lies in the real
+axis
 (`IsSelfAdjoint.spectrum_subset_im_eq_zero`, SA-D18), and the adjoint of its resolvent at z is
 its resolvent at `conj z` (`IsSelfAdjoint.adjoint_resolvent`, SA-D20), an instance of
 `LinearPMap.IsFormalAdjoint.adjoint_resolvent_eq`: for formally adjoint A and B with

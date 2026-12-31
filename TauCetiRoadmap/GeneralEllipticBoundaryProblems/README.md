@@ -68,7 +68,8 @@ Morrey (1966), Galdi (2011) and Ladyzhenskaya and Ural'tseva (1968).
   acting on complex-valued functions is read as the real system of their real and imaginary
   parts. In §6.2, where the spectral parameter is complex, these real systems carry the complex
   structure `(a, b) ↦ (−b, a)` of multiplication by `i`, so that `Lᵖ(Ω)^N` and `W^{k,p}(Ω)^N`
-  with complex values are complex Banach spaces and Tau Ceti's `LinearPMap.resolventSet` is taken
+  with complex values are complex Banach spaces and Tau Ceti's `LinearPMap.continuousResolventSet`
+  is taken
   over `ℂ`.
 - **Fourier transform.** `ĝ(ξ) = ∫ e^{−i⟨x, ξ⟩}g(x) dx`, on `ℝ^d`, on `E` (the partial transform
   in `x′`) or on `ℝ`: Mathlib's `𝓕`, whose kernel is `e^{−2πi⟨x, ξ⟩}`, composed with the dilation
@@ -808,11 +809,11 @@ and Section 6, no. 4, for the index):
   `{u ∈ W^{2q,p}(Ω)^N : B_hu = 0 for every h}`, is a closed densely defined operator whose
   resolvent set contains `{λ ∈ S : |λ| ≥ λ₀}`, with `‖(λ − A_B)^{−1}‖ ≤ C/|λ|` there; its resolvent
   is compact, and its spectrum consists of isolated eigenvalues of finite algebraic multiplicity
-  (Tau Ceti's `resolventSet` and `HasCompactResolvent` of a `LinearPMap`).
+  (Tau Ceti's `continuousResolventSet` and `HasCompactResolvent` of a `LinearPMap`).
 
 *Needs:* §1.2, §4.2, §5.1, §6.1; FunctionSpacesOnDomainsAndBoundaries §5.1 (the boundary spaces in
 charts); Tau Ceti `ContinuousLinearMap.index`,
-`ContinuousLinearMap.index_add_of_isCompactOperator`, `LinearPMap.resolventSet`,
+`ContinuousLinearMap.index_add_of_isCompactOperator`, `LinearPMap.continuousResolventSet`,
 `LinearPMap.resolvent` and `LinearPMap.HasCompactResolvent`.
 
 **Checks.**
@@ -1373,7 +1374,7 @@ At the revision `2fd255d` pinned by the content repository's `lake-manifest.json
 - `Continuous.index_eq_of_preconnectedSpace`
   (`Analysis/Fredholm/ContinuousFamily.lean`): the index is constant along continuous families,
   used in §5.2.
-- `LinearPMap.resolventSet` and `LinearPMap.resolvent`
+- `LinearPMap.continuousResolventSet` and `LinearPMap.resolvent`
   (`Topology/Algebra/Module/LinearPMap/Resolvent/Basic.lean`), and
   `LinearPMap.HasCompactResolvent` (`Topology/Algebra/Module/LinearPMap/Resolvent/Compact.lean`):
   the resolvent of an unbounded operator, used in §6.2.

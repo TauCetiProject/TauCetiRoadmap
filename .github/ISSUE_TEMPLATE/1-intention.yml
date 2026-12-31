@@ -167,6 +167,7 @@ body:
         - BrownianSnakeExcursions
         - BunGAndNewtonStrata
         - CATZeroSpaces
+        - CATZeroSpacesPartII
         - CFSGBasicProperties
         - CFSGStatement
         - CMRankZeroConverse
@@ -190,6 +191,7 @@ body:
         - ChernSimonsMatrixModels
         - ChernoffBoundsForBoundedSums
         - ChevalleyGroups
+        - ChordalSchrammLoewnerEvolution
         - ChromaticHomotopyTheory
         - CircleMethodThreePrimes
         - CircularDataInference
@@ -252,6 +254,7 @@ body:
         - ConnectedLayerFamilies
         - ConstructiveFieldTheoryPhi4
         - ConsumerTheoryDuality
+        - ContinuousRankLatticesAndFiltrations
         - ContinuousTimeMarkovChains
         - ContinuumRandomTrees
         - ControlledPermutationNetworks
@@ -315,6 +318,7 @@ body:
         - DiamondSixOperations
         - DiamondsAndVStacks
         - DiamondsAndVStacksPartII
+        - DiffeomorphismGroupsOfThreeManifolds
         - DifferentialEntropyAndEntropyPower
         - DifferentialGeometry
         - DifferentialPosets
@@ -390,6 +394,7 @@ body:
         - EquivalenceOfGaussianMeasuresAndInfillAsymptotics
         - EquivariantGlNLinkHomology
         - EquivariantIntersectionTheory
+        - EquivariantKhovanovHomology
         - EquivariantLayersAndConvolutionalNetworks
         - ErdosProgressionPowers
         - EtaleCohomologyFoundations
@@ -479,6 +484,7 @@ body:
         - FractionalIntegralsAndAbelIntegralEquations
         - FreeGroupsAndLimitGroups
         - FreeProbability
+        - FubiniStudyMeasure
         - FuchsianOrbifolds
         - FuchsianOrbifoldsPartII
         - FukayaTheory
@@ -527,6 +533,7 @@ body:
         - GeometricSatakeAndFusion
         - GeometricSatakeAndFusionPartII
         - GeometricTopology
+        - GeometricTopologyPartII
         - GeometricWaveEquations
         - GeometryOfNumbersAndQuadraticArithmetic
         - GeometryOfNumbersAndQuadraticArithmeticPartII
@@ -568,6 +575,7 @@ body:
         - GroupTheoreticMatrixMultiplication
         - GrowthFragmentationSpinesAndIntrinsicArea
         - GrowthFragmentations
+        - GuilleminKazhdan
         - HabiroCohomologyFoundations
         - HabiroCohomologyFoundationsPartII
         - HabiroCyclotomicCompletions
@@ -636,6 +644,7 @@ body:
         - HypergeometricMotives
         - HypergeometricTermsAndCreativeTelescoping
         - HypergradientsAndBilevelOptimization
+        - HyperkahlerAndQuaternionKahlerGeometryDictionary
         - HypothesisTestingExponents
         - IgusaVarietiesAndTorsionConcentration
         - IgusaVarietiesAndTorsionConcentrationPartII
@@ -700,6 +709,7 @@ body:
         - KernelsAndSpectralMethods
         - KestenAmenabilityAndSpectralRadius
         - KestenStigumAndCriticalBranching
+        - KhovanovArcAlgebras
         - KhovanovHomology
         - KineticHypocoercivity
         - KleinianGroups
@@ -713,6 +723,7 @@ body:
         - LabelledPosetsAndRankSelection
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
+        - LanglandsOverFunctionFields
         - LanglandsParameterStacks
         - LanglandsParametersAndPacketsDictionary
         - LaplaceTransformConditionalConvergenceAndAbscissae
@@ -732,6 +743,7 @@ body:
         - LevyFluctuationTheory
         - LevyItoDecomposition
         - LevyProcesses
+        - LevyProcessesConditionedToStayPositive
         - LiCoefficientsArithmeticFormula
         - LieGroupoidsPoisson
         - LieGroupsPartII
@@ -970,6 +982,8 @@ body:
         - PeriodsAndSpecialValues
         - PhiGammaModulesAndIwasawaCohomology
         - PivotalSpherical
+        - PlanarBrownianLoopSoup
+        - PlanarGaussianFreeField
         - PlanarMaps
         - PlanarQuasiconformalMaps
         - PlanePartitions
@@ -1045,6 +1059,7 @@ body:
         - QuantumGroupModularData
         - QuantumGroups
         - QuantumGroupsAtRootsOfUnity
+        - QuantumHarmonicAnalysis
         - QuantumHarmonicOscillator
         - QuantumOptimization
         - QuantumTypeAWebs
@@ -1117,6 +1132,7 @@ body:
         - RepresentationTheory
         - ResidualFinitenessAndSubgroupSeparability
         - ResolutionInPositiveCharacteristic
+        - ResolutionInPositiveCharacteristicPartV
         - ResolutionOfSingularitiesCharacteristicZero
         - RestrictedBoltzmannMachines
         - RestrictedPowerSeries
@@ -1350,6 +1366,7 @@ body:
         - Trusses
         - TurningPointsAndUniformAiryExpansions
         - TuttePolynomialAndArrangements
+        - TweedieDistributions
         - TwistedAutomorphicDescents
         - TwistedBundlesAndHermitianPencils
         - TwoKacMoodyAlgebras

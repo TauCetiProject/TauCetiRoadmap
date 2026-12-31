@@ -5,7 +5,7 @@ public import TauCeti.Analysis.Calculus.ContDiff.SymbolClass.Semiclassical
 public import TauCeti.Analysis.Calculus.Morse.Basic
 public import TauCeti.Analysis.Matrix.Hermitian.Signature.Basic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Basic
-public import TauCeti.Geometry.Symplectic.StandardCompatible
+public import TauCeti.Geometry.Symplectic.Standard.Compatible
 
 /-!
 # Semiclassical analysis: suggested target signatures

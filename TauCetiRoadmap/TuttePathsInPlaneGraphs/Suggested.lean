@@ -1,6 +1,8 @@
-import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
-import TauCeti.Combinatorics.SimpleGraph.Connectivity.Vertex.Connectivity
-import TauCeti.GroupTheory.Perm.OrbitCount.Basic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
+public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Vertex.Connectivity
+public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 
 /-!
 # Tutte paths in plane graphs: target signatures
@@ -24,6 +26,8 @@ and Yu on two edges of an arc and three edges of a face, with the Hamilton cycle
 edges of a face with at least four edges (6.1, 6.2), and Sanders' theorem (6.3). All are statable at
 the pins.
 -/
+
+@[expose] public section
 
 noncomputable section
 

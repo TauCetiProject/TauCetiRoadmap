@@ -1319,7 +1319,8 @@ a unit), `ContinuousLinearMap.norm_ringInverse_le_of_forall_norm_le` (a unit `A`
 `InnerProductSpace/LaxMilgram.lean`.
 
 *Partial operators* (`TauCeti/Topology/Algebra/Module/LinearPMap/`, `InnerProductSpace/LinearPMap/`,
-`Normed/Operator/LinearPMap/`): `LinearPMap.resolventSet` and `LinearPMap.spectrum` (Convention 2),
+`Normed/Operator/LinearPMap/`): `LinearPMap.continuousResolventSet` and `LinearPMap.spectrum`
+(Convention 2),
 `ContinuousLinearMap.spectrum_toPMap_top`; `LinearPMap.realSpectrum` and
 `LinearPMap.SpectralSetsSeparated A B s t d` (`d ≤ |a − b|` for real spectral points `a ∈ s` of
 `A` and `b ∈ t` of `B`); `IsSelfAdjoint.spectrum_subset_im_eq_zero`;

@@ -1,13 +1,14 @@
 import Mathlib
+import TauCeti.Combinatorics.SimpleGraph.Coloring.Fractional.Basic
 
 /-!
 # Asymptotic spectra: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-headline theorems against the pinned Mathlib, each with `sorry`, together with the definitions
-they need; every definition has a real body. Every headline theorem of the README is statable at
-the pins and is stated here. The README's remaining targets, API lists and Checks are not
-restated.
+headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
+definitions they need; every definition has a real body. Every headline theorem of the README is
+statable at the pins and is stated here. The README's remaining targets, API lists and Checks are
+not restated.
 
 The abstract theory is stated for a relation `le` on a type with `0`, `1`, `+` and `*`, with no
 semiring laws assumed: `IsStrassenPreorder le` asks for the commutative-semiring identities only
@@ -289,33 +290,31 @@ theorem lovaszTheta_mem_asymptoticSpectrum :
     (fun G : FinGraph => lovaszTheta G.G) ∈ asymptoticSpectrum cohomLE := by
   sorry
 
-/-- 2.3 The fractional clique cover number: the least total weight of nonnegative weights on
-the cliques under which every vertex lies in cliques of total weight at least `1`. -/
-def fracCliqueCover {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) : ℝ :=
-  sInf {s : ℝ | ∃ x : Finset V → ℝ, IsFractionalCover (fun C => C) x ∧
-    (∀ C, x C ≠ 0 → G.IsClique (C : Set V)) ∧ ∑ C, x C = s}
-
-/-- 2.3 Linear-programming duality for the fractional clique cover number: the infimum is
-attained, and it equals the largest total weight of nonnegative weights on the vertices under
-which every clique has weight at most `1`. -/
+/-- 2.3 Linear-programming duality for the fractional clique cover number, which is Tau Ceti's
+fractional chromatic number of the complement: it is the least total weight of nonnegative weights
+on the cliques under which every vertex lies in cliques of total weight at least `1`, and the
+largest total weight of nonnegative weights on the vertices under which every clique has weight at
+most `1`. -/
 theorem fracCliqueCover_spec {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) :
     IsLeast {s : ℝ | ∃ x : Finset V → ℝ, IsFractionalCover (fun C => C) x ∧
-        (∀ C, x C ≠ 0 → G.IsClique (C : Set V)) ∧ ∑ C, x C = s} (fracCliqueCover G) ∧
+        (∀ C, x C ≠ 0 → G.IsClique (C : Set V)) ∧ ∑ C, x C = s}
+        Gᶜ.fractionalChromaticNumber ∧
       IsGreatest {s : ℝ | ∃ y : V → ℝ, (∀ v, 0 ≤ y v) ∧
         (∀ C : Finset V, G.IsClique (C : Set V) → ∑ v ∈ C, y v ≤ 1) ∧ ∑ v, y v = s}
-        (fracCliqueCover G) := by
+        Gᶜ.fractionalChromaticNumber := by
   sorry
 
 /-- 2.3 The fractional clique cover number is a point of the asymptotic spectrum of graphs. -/
 theorem fracCliqueCover_mem_asymptoticSpectrum :
-    (fun G : FinGraph => fracCliqueCover G.G) ∈ asymptoticSpectrum cohomLE := by
+    (fun G : FinGraph => G.Gᶜ.fractionalChromaticNumber) ∈ asymptoticSpectrum cohomLE := by
   sorry
 
 /-- 2.4 The asymptotic clique cover number is the fractional clique cover number (McEliece and
 Posner), which is the largest value at the graph of a point of the asymptotic spectrum. -/
 theorem asympRank_cohomLE (G : FinGraph) :
-    asympRank cohomLE G = fracCliqueCover G.G ∧
-      IsGreatest ((fun φ => φ G) '' asymptoticSpectrum cohomLE) (fracCliqueCover G.G) := by
+    asympRank cohomLE G = G.Gᶜ.fractionalChromaticNumber ∧
+      IsGreatest ((fun φ => φ G) '' asymptoticSpectrum cohomLE)
+        G.Gᶜ.fractionalChromaticNumber := by
   sorry
 
 /-! ## Layer 3: the asymptotic spectrum of tensors -/

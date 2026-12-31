@@ -1040,7 +1040,7 @@ def ofGridSeq (τ : ℕ → ι) (n : ℕ) (a : ℕ → Ω → E) (hτ : Monotone
     refine Finset.stronglyMeasurable_sum _ fun j hj ↦ ?_
     rw [Finsupp.single_apply]
     split_ifs with h
-    · rw [← h]
+    · rw [h]
       exact ha j (Finset.mem_range.1 hj)
     · exact stronglyMeasurable_zero
   bounded_valueBot := ⟨0, by simp⟩

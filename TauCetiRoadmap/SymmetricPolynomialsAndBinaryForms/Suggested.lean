@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Data.Fintype.Fiber
+import TauCeti.Data.Fintype.Fiber.Basic
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Derivation.Jacobian
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Homogeneous
 import TauCeti.RepresentationTheory.Pseudoreflection
@@ -291,7 +291,7 @@ Newton's identities for a multiset, Tau Ceti's `Multiset.mul_esymm_eq_sum`
 (`TauCeti/RingTheory/MvPolynomial/Symmetric/NewtonIdentities.lean`), which give equal elementary
 symmetric functions since `k ≠ 0` in `D` for `1 ≤ k ≤ n`; then `∏ (X - aᵢ) = ∏ (X - bᵢ)`, equal
 multisets of roots, and Tau Ceti's `Function.exists_perm_of_map_univ_eq`
-(`TauCeti/Data/Fintype/Fiber.lean`). -/
+(`TauCeti/Data/Fintype/Fiber/Basic.lean`). -/
 theorem exists_perm_of_sum_pow_eq {D : Type*} [CommRing D] [IsDomain D] {n : ℕ}
     (hn : (n.factorial : D) ≠ 0) {a b : Fin n → D}
     (h : ∀ k ∈ Finset.Icc 1 n, ∑ i, a i ^ k = ∑ i, b i ^ k) :

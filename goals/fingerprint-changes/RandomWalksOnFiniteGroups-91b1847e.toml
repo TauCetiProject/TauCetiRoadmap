@@ -1,0 +1,7 @@
+[[section]]
+key = "RandomWalksOnFiniteGroups.3.3"
+from_fp = "a056afe552a4"
+to_fp = "49009a6509ba"
+fp_rule = 1
+kind = "editorial"
+note = "The distinguishing-statistic bound, an input of the route, gains the hypothesis that the two means differ, without which it is false when both variances vanish; the targets of the section are unchanged."

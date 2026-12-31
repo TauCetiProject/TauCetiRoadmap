@@ -258,7 +258,7 @@ theorem jetList_isRegular_localization_of_det_pderiv_notMem (f : Fin r → MvPol
       (Matrix.of fun j i : Fin r ↦ MvPolynomial.pderiv (e i) (f j)).det ∉ p)
     (m : ℕ) (q : Ideal (MvPolynomial (σ × Fin (m + 1)) K)) [q.IsPrime]
     (hq : Ideal.ofList (jetList K f m) ≤ q)
-    (hqp : q.comap (MvPolynomial.rename fun i : σ ↦ (i, (0 : Fin (m + 1)))) = p) :
+    (hqp : q.comap (MvPolynomial.rename fun i : σ ↦ (i, (0 : Fin (m + 1)))).toRingHom = p) :
     RingTheory.Sequence.IsRegular (Localization.AtPrime q)
       ((jetList K f m).map (algebraMap _ (Localization.AtPrime q))) :=
   sorry
