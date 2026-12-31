@@ -115,7 +115,7 @@ their projections (`Code.unique_iso`). Transport a presentation along an isomorp
 any two presented structures at the same tuple satisfy exactly the same sentences. See
 [DM, Definitions 9–11 and Proposition 1] for admissibility.
 
-*Needs:* §0.1; Mathlib `Setoid`, `Quotient`, `FirstOrder.Language.Equiv`; Tau Ceti `Setoid.structureOfInvariantGraphs`.
+*Needs:* §0.1; LogicAndDefinabilityInNumberTheory §0.1; Mathlib `Setoid`, `Quotient`, `FirstOrder.Language.Equiv`.
 
 **Checks.** On a two-point domain with universal equivalence, the constant graph containing both
 points is valid. With actual equality it violates uniqueness. With universal equivalence, a graph
@@ -192,7 +192,8 @@ of representatives, preservation of the derived Boolean operations and agreement
 For simultaneous substitution of terms, prove that evaluating the translated substitution agrees
 with evaluating the translation under any legal representatives of the substituted term values.
 State these laws on legal assignments, with no restriction that the variable index be finite. This
-is the native-syntax version of [DM, §2.7, Theorem 1].
+is the native-syntax version of the translation in [DM, §2.7] and reduction in
+[DM, §2.8, Theorem 1].
 
 *Needs:* §1.1; Mathlib `BoundedFormula.Realize`, `Formula.iAlls`, `Formula.realize_iAlls`, `Term.subst`, `BoundedFormula.subst` and their realization lemmas.
 
@@ -333,15 +334,18 @@ graphs. Deduce agreement of the one-step and two-step translations on legal assi
 
 Prove agreement of the associated structure interpretation with `Interpretation.compWithReps` for
 these **specified representatives**, including parameter list, domain and projection after the
-coordinate identifications. Replacing $q$ by pointwise equivalent blocks preserves legality,
+coordinate identifications [DM, Lemma 10]. Replacing $q$ by pointwise equivalent blocks preserves legality,
 domain and projection. Identify the induced quotient isomorphism by its action on classes.
 
-Prove unit and associativity laws on presentations. For three composable presentations and chosen
+Prove the unit laws on presentations by deleting the singleton coordinate. Compare the
+unit laws up to equivalence of codes in [DM, Lemma 9(1)].
+
+Also prove associativity on presentations. For three composable presentations and chosen
 parameter representatives, use the same array of triply nested blocks for both parenthesizations.
 Reassociate the parameter list by levels, with all indices of the innermost parameters expanded
 into outer blocks. Prove equality of legal arrays and of their images under the iterated
-projections. For units delete the singleton coordinate. Deduce the induced quotient isomorphisms
-and equality of truth values, without equating formula syntax [DM, Lemmas 9–10].
+projections. For both the unit and associativity laws, deduce the induced quotient isomorphisms
+and equality of truth values, without equating formula syntax.
 
 *Needs:* §1.3, §3.1; LogicAndDefinabilityInNumberTheory §0.2.
 
@@ -663,7 +667,7 @@ preservation of identity and composition. Prove compatibility with changes of pr
 with §3.2 and with every comparison graph. If $I;J$ recovers the $U$ side, two host
 automorphisms inducing the same action on $I(A)$ coincide (`Witness.detects_aut`).
 Indeed they then agree on $J(I(A))$ and the comparison commutes with both actions.
-This is the injectivity argument behind the automorphism invariant in [FV, pp. 2, 13].
+This is the injectivity argument behind the automorphism invariant in [FV, pp. 972, 983].
 
 Prove that the pure equality theories $T_2$ and $T_4$ of §3.3 are mutually interpretable
 but admit **no** parameter-free bi-interpretation (`mutual_not_bi`). For an arbitrary alleged
@@ -749,20 +753,35 @@ changes that test. No automatic homotopy for preassigned projections is claimed.
 
 ### From Tau Ceti
 
-- `TauCeti.ModelTheory.Quotients` supplies `Setoid.structureOfInvariantGraphs`,
-  `Setoid.relMap_structureOfInvariantGraphs_mk` and
-  `Setoid.funMap_structureOfInvariantGraphs_mk_iff` for §0.2.
+The quotient and interpretation API names below refer to
+[Tau Ceti at `301569e5`](https://github.com/TauCetiProject/TauCeti/tree/301569e5a4701de7424ab19826b61b2d1971270b/TauCeti/ModelTheory).
+The [Roadmap dependency at `9843f4fa`](https://github.com/TauCetiProject/TauCeti/tree/9843f4fa61c9aac863f258e8f4542716b8e7bc39/TauCeti/ModelTheory)
+predates these modules.
+
+- For §0.2, the quotient construction of LogicAndDefinabilityInNumberTheory §0.1 uses
+  the native setoid quotient. In `TauCeti.ModelTheory.Quotients`,
+  `Setoid.structureOfInvariantGraphs` puts a structure on the quotient from invariant
+  relations and invariant, total, single-valued-modulo-equivalence function graphs.
+  `Setoid.relMap_structureOfInvariantGraphs_mk` evaluates a relation on classes and
+  `Setoid.funMap_structureOfInvariantGraphs_mk_iff` characterizes the output class of a
+  function by its graph on representatives.
 
 ### From LogicAndDefinabilityInNumberTheory
 
 - §0.1 supplies the structure interpretation and quotient map. In
-  `TauCeti.ModelTheory.Interpretation.Basic` use `TauCeti.ModelTheory.Interpretation`,
-  `ofDefinableGraphs`, `mapEquiv`, `definable_domain`, `definable_kernelSet`, `definable_relGraph`
-  and `definable_funGraph`.
-- §0.2 supplies the semantic comparison and composition in
-  `TauCeti.ModelTheory.Interpretation.Semantics`, in particular `repTuple`, `exists_formula_term`,
-  `exists_formula`, `exists_formula_of_params_nil`, `exists_sentence`, `compWithReps` and its
-  projection equations.
+  `TauCeti.ModelTheory.Interpretation.Basic`, `TauCeti.ModelTheory.Interpretation` records a
+  definable domain of tuples and a surjective projection onto the specified structure.
+  `ofDefinableGraphs` constructs the interpretation from definable graphs and `mapEquiv`
+  transports it along an isomorphism of the target. The lemmas `definable_domain`,
+  `definable_kernelSet`, `definable_relGraph` and `definable_funGraph` give definability of
+  the domain, projection kernel and pulled-back relation and function graphs, respectively.
+- §0.2 supplies semantic comparison and composition. In
+  `TauCeti.ModelTheory.Interpretation.Semantics`, `repTuple` expands an assignment into
+  representative coordinates. `exists_formula_term` defines the term graph there.
+  `exists_formula` and `exists_sentence` give translations with the same truth values on
+  representatives, and `exists_formula_of_params_nil` gives the parameter-free version.
+  `compWithReps` composes using the specified representatives of the inner parameters.
+  Its projection first maps the blocks, then applies the inner projection.
 
 ### From SequentCalculusAndCutElimination
 
@@ -803,8 +822,9 @@ Use §2.4, `TauCeti.SequentCalculus.models_iff_exists_cutRank_eq_zero` in
   264–322. For §4.2, apply compactness to the host axioms and the negations of the cover.
 - [F] H. M. Friedman,
   [*Interpretations, According to Tarski*](https://cpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/Tarski1052407-13do0b2.pdf#page=3),
-  notes for the first Tarski lecture, expanded May 24, 2007, §1, Proposition 1.1 (p. 1) and
-  Theorem 1.3 (pp. 3–4). The latter supplies the finite-cover and case-split argument.
+  notes for the [first 2007 Tarski lecture at Berkeley](https://math.berkeley.edu/node/1045),
+  delivered April 9 and expanded May 24, 2007. See §1, Proposition 1.1 (p. 1) and Theorem 1.3
+  (pp. 3–4). The latter supplies the finite-cover and case-split argument.
   Section 4.4 states the changes in the domain and parameter conventions.
 - [V] A. Visser, [*Peano Downstairs*](https://www.impan.pl/~kz/KR/slides/Visser_PeanoDownstairs.pdf#page=9),
   Kotlarski–Ratajczyk Conference, 2012, slide 4, “Reduction Relations”. The slide records
@@ -839,12 +859,12 @@ Use §2.4, `TauCeti.SequentCalculus.models_iff_exists_cutRank_eq_zero` in
   [`DirectTranslation`](https://github.com/FormalizedFormalLogic/Foundation/blob/9a1b8963da1e9669ce60034a7fa761ea9593bc2c/Foundation/FirstOrder/LK/Interpretation.lean#L15-L26)
   allows a relativizing domain and requires actual equality there. The directness convention of
   [FV] additionally uses the whole carrier.
-- Relevant Mathlib designs include
+- The following Mathlib design discussions provide context for the interfaces above. See
   [syntax to definability](https://github.com/leanprover-community/mathlib4/pull/38231),
   [transitivity of definability](https://github.com/leanprover-community/mathlib4/pull/28700),
   [theory-level functional formulas](https://github.com/leanprover-community/mathlib4/pull/46313),
   [nonempty theories](https://github.com/leanprover-community/mathlib4/pull/42513) and
-  [bundling empty models](https://github.com/leanprover-community/mathlib4/pull/42515). Use the
-  library bridges for definability. Unique output tuples apply directly in the full-domain,
-  actual-equality case. Retain nonempty carriers explicitly if the bundled model type allows empty
-  ones.
+  [bundling empty models](https://github.com/leanprover-community/mathlib4/pull/42515).
+  No section depends on any of these PRs landing. Use the library bridges for definability.
+  Unique output tuples apply directly in the full-domain, actual-equality case. Retain
+  nonempty carriers explicitly if the bundled model type allows empty ones.

@@ -344,6 +344,7 @@ theorem Interprets.trans (h : Interprets U V) (g : Interprets V W) : Interprets 
 theorem InterpretsWithParams.trans (h : InterpretsWithParams U V)
     (g : InterpretsWithParams V W) : InterpretsWithParams U W := by sorry
 
+/-- Corollary of `Interprets.trans` applied in the two opposite directions. -/
 theorem MutuallyInterpretable.trans (h : MutuallyInterpretable U V)
     (g : MutuallyInterpretable V W) : MutuallyInterpretable U W := by sorry
 
@@ -510,13 +511,16 @@ def BiInterpretable (U : L.Theory) (V : K.Theory) : Prop := Nonempty (BiWitness 
 def BiWitness.symm (h : BiWitness U V) : BiWitness V U :=
   ⟨h.back, h.forth, h.target, h.host⟩
 
+/-- Corollary of `Witness.entails_iff_of_recovery` using the target-side comparison. -/
 theorem BiWitness.entails_iff (b : BiWitness U V) (σ : K.Sentence) :
     (V ⊨ᵇ σ) ↔ (U ⊨ᵇ b.forth.code.conclusion σ) := by sorry
 
+/-- Corollary obtained by retaining the two witnesses and forgetting the recovery graphs. -/
 theorem BiInterpretable.mutual (h : BiInterpretable U V) : MutuallyInterpretable U V := by sorry
 
 theorem BiInterpretable.refl (U : L.Theory) : BiInterpretable U U := by sorry
 
+/-- Corollary of exchanging the two directions with `BiWitness.symm`. -/
 theorem BiInterpretable.symm (h : BiInterpretable U V) : BiInterpretable V U := by sorry
 
 theorem BiInterpretable.trans (h : BiInterpretable U V) (g : BiInterpretable V W) :
