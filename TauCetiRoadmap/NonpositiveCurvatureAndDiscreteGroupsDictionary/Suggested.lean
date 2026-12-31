@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
-public import TauCeti.Topology.MetricSpace.Busemann
+public import TauCeti.Topology.MetricSpace.Busemann.Basic
 public import TauCeti.Topology.MetricSpace.CATZero
 
 /-!
