@@ -20,7 +20,7 @@ headline theorems are:
 - the Medina–Revoy theorem: over a field of characteristic zero, a finite-dimensional
   indecomposable quadratic Lie algebra is simple, one-dimensional, or a double extension of a
   quadratic Lie algebra by a simple or a one-dimensional Lie algebra;
-- the Benito–de-la-Concepción–Laliena correspondence: the nilpotent quadratic Lie algebras with
+- a description of the nilpotent case: the nilpotent quadratic Lie algebras with
   `d` generators and nilpotency index `t` are exactly the quotients `n_{d,t} / rad B` of the free
   `t`-step nilpotent Lie algebra by the radical of a symmetric invariant form `B`, possibly
   degenerate, with `rad B ⊆ [n_{d,t}, n_{d,t}]` and `C^t(n_{d,t}) ⊄ rad B`, where `C^t` is the
