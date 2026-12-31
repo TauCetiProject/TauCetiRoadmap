@@ -2568,7 +2568,7 @@ the reader could not settle.
 - [ ] `PerfectoidSpaces.P1.22` — §P1.22 marked untilts (fp: 9fe689f85a52; needs: PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.19, PerfectoidSpaces.P1.21)
 - [ ] `PerfectoidSpaces.P1.23` — §P1.23 strict inclusions under tilting (fp: b2a181872167; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.3, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.7)
 - [ ] `PerfectoidSpaces.P1.24` — §P1.24 integral perfectoid rings (fp: 9e5bf7055771; needs: none)
-- [ ] `PerfectoidSpaces.P1.25` — §P1.25 perfectoid Tate rings and integral perfectoid rings (fp: e378abf1a759; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.24)
+- [ ] `PerfectoidSpaces.P1.25` — §P1.25 perfectoid Tate rings and integral perfectoid rings (fp: 3e6604cf0a55; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.24)
 - [ ] `PerfectoidSpaces.P1.26` — §P1.26 flat deformation of perfectoid algebras modulo ϖ (fp: 3afa95c263be; needs: PerfectoidSpaces.P0.16, PerfectoidSpaces.P0.19, PerfectoidSpaces.P0.20, PerfectoidSpaces.P0.22)
 - [ ] `PerfectoidSpaces.P1.27` — §P1.27 the tilting equivalence (fp: cd73089f9926; needs: PerfectoidSpaces.P1.1, PerfectoidSpaces.P1.6, PerfectoidSpaces.P1.19, PerfectoidSpaces.P1.20, PerfectoidSpaces.P1.21)
 - [ ] `PerfectoidSpaces.P1.28` — §P1.28 the equivalence through the mod-ϖ category (fp: eb00262f3d7b; needs: PerfectoidSpaces.P0.6, PerfectoidSpaces.P0.8, PerfectoidSpaces.P0.16, PerfectoidSpaces.P0.22, PerfectoidSpaces.P1.9, PerfectoidSpaces.P1.26)
