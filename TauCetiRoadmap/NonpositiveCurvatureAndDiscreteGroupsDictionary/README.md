@@ -1724,7 +1724,7 @@ strongly transitive action, Davis's CAT(0) metric) are cited remarks.
 ### From Tau Ceti
 
 - `TauCeti.IsCATZeroSpace`; `TauCeti.busemann`, `TauCeti.tendsto_busemannApprox`,
-  `TauCeti.lipschitzWith_busemann` (`Topology/MetricSpace/Busemann.lean`), with the sign of the
+  `TauCeti.lipschitzWith_busemann` (`Topology/MetricSpace/Busemann/Basic.lean`), with the sign of the
   Conventions.
 - `TauCeti.UpperHalfSpace`; `TauCeti.UpperHalfPlane.idealBoundary`,
   `TauCeti.UpperHalfPlane.idealConvexHull`.
