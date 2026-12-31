@@ -138,7 +138,7 @@ by `δ_n(dp₁ m) = dp_n m`, for an arbitrary module `M` (README PD.5; Stacks, L
 Remark 23.5.2 for free `M`; Roby 1963, Proposition IV.8, for the descent to a quotient). -/
 theorem existsUnique_dividedPowers_augmentationIdeal :
     ∃! δ : DividedPowers (RingHom.ker (DividedPowerAlgebra.lift (dividedPowersBot R)
-      (0 : M →ₗ[R] R) (fun _ ↦ by simp))),
+      (0 : M →ₗ[R] R) (fun _ ↦ by simp)).toRingHom),
       ∀ (n : ℕ) (m : M), δ.dpow n (DividedPowerAlgebra.dp R 1 m) =
         DividedPowerAlgebra.dp R n m := by
   sorry

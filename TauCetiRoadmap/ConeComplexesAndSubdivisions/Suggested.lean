@@ -2,7 +2,7 @@ module
 
 import Mathlib
 import TauCeti.Geometry.Toric.Algebraic.Cone.Sublattice
-import TauCeti.Geometry.Toric.Algebraic.Fan.Subdivision
+import TauCeti.Geometry.Toric.Algebraic.Fan.Subdivision.Basic
 import TauCeti.Geometry.Toric.Algebraic.Regular
 
 /-!

@@ -70,12 +70,13 @@ variable {ι : Type*} [DecidableEq ι]
 with all symmetrizers `1` (README Conventions). -/
 def quiverCartan (Γ : LooplessQuiver ι) : SymmetrizableDatum ι where
   cartan i j := if i = j then 2 else -((Γ.h i j + Γ.h j i : ℕ) : ℤ)
-  diag i := by simp
-  offDiag_nonpos i j hij := by simp [hij]
-  zero_comm i j := by
-    by_cases hij : i = j
-    · subst hij; rfl
-    · simp [hij, Ne.symm hij, add_comm]
+  isGeneralizedCartan :=
+    { diag i := by simp
+      offDiag_nonpos i j hij := by simp [hij]
+      zero_comm i j := by
+        by_cases hij : i = j
+        · subst hij; rfl
+        · simp [hij, Ne.symm hij, add_comm] }
   symmetrizer _ := 1
   symmetrizer_pos _ := Nat.one_pos
   symmetrizes i j := by

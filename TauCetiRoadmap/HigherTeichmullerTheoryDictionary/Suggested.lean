@@ -168,7 +168,7 @@ fraction field `K` and `ϖ` is the image of a uniformiser, every `g` has exactly
 the uniformiser. -/
 def IsCartanExponents (R : Type*) [CommRing R] {K : Type*} [Field K] [Algebra R K] (ϖ : Kˣ)
     {d : ℕ} (g : GL (Fin d) K) (a : Fin d → ℤ) : Prop :=
-  Monotone a ∧ g ∈ DoubleCoset.doubleCoset (TauCeti.diagGL fun i ↦ ϖ ^ a i)
+  Monotone a ∧ g ∈ DoubleCoset.doubleCoset (Matrix.GeneralLinearGroup.diagonal fun i ↦ ϖ ^ a i)
     (Matrix.GeneralLinearGroup.map (n := Fin d) (algebraMap R K)).range
     (Matrix.GeneralLinearGroup.map (n := Fin d) (algebraMap R K)).range
 

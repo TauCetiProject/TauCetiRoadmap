@@ -68,7 +68,7 @@ namespace TauCetiRoadmap.LowRankRandomizedAndTensorApproximation
 #check @TauCeti.Probability.stdGaussian_map_norm
 #check @TauCeti.Probability.integral_id_inverseWishartMeasure
 #check @ContinuousLinearMap.nnnorm_sub_comp_rightSingularBasis_starProjection
-#check @ContinuousLinearMap.exists_rank_le_nnnorm_sub_eq_singularValue
+#check @IsCompactOperator.exists_rank_le_nnnorm_sub_eq_singularValue
 #check @TauCeti.Probability.hasLaw_wishartGram_gaussian_nonsingularWishartMeasure
 #check @TauCeti.Probability.ae_posDef_wishartGramMeasure
 #check @Matrix.isClosed_setOfPred_rank_le

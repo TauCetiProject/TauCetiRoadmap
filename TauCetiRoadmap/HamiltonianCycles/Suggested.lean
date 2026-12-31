@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity
+import TauCeti.Combinatorics.SimpleGraph.Connectivity.Vertex.Connectivity
 
 /-!
 # Hamiltonian cycles: target signatures

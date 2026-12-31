@@ -397,8 +397,10 @@ theorem isMultiplyPretransitive_two_nonzeroVectors_A7 :
           !![1, 1, 1, 1; 0, 0, 1, 1; 1, 0, 1, 0; 0, 1, 0, 0] ∨
         (g : Matrix (Fin 4) (Fin 4) (ZMod 2)) = !![1, 1, 0, 0; 1, 0, 0, 0; 0, 0, 1, 1; 0, 0, 1, 0]}
     Nonempty (H ≃* alternatingGroup (Fin 7)) ∧
-      IsMultiplyPretransitive H (TauCeti.nonzeroVectors (Fin 4) (ZMod 2)) 2 ∧
-      ¬ IsMultiplyPretransitive H (TauCeti.nonzeroVectors (Fin 4) (ZMod 2)) 3 := sorry
+      IsMultiplyPretransitive H
+        (Units.nonZeroSubMul (Matrix (Fin 4) (Fin 4) (ZMod 2)) (Fin 4 → ZMod 2)) 2 ∧
+      ¬ IsMultiplyPretransitive H
+        (Units.nonZeroSubMul (Matrix (Fin 4) (Fin 4) (ZMod 2)) (Fin 4 → ZMod 2)) 3 := sorry
 
 /-- The automorphism group of `PSL₂(8)` has order `1512`, and it is 2-transitive and not
 3-transitive on the `28` Sylow 3-subgroups of `PSL₂(8)` (README 4.6). -/

@@ -10,8 +10,8 @@ public import TauCeti.Probability.PointProcess.Poisson.Sampling.Counts
 public import TauCeti.Probability.Process.SkorokhodSpace.Basic
 public import TauCeti.Probability.LevyProcesses.PathLaw
 public import TauCeti.Probability.InfinitelyDivisible.Exponent
-public import TauCeti.Probability.LevyProcesses.LaplaceExponent
-public import TauCeti.MeasureTheory.Measure.ProjectiveLimit.Countable
+public import TauCeti.Probability.InfinitelyDivisible.LaplaceExponent
+public import TauCeti.MeasureTheory.Measure.ProjectiveLimit.StandardBorel
 public import TauCeti.MeasureTheory.Measure.NNReal
 public import TauCetiRoadmap.ExchangeablePartitions.Suggested
 public import TauCetiRoadmap.PositiveSelfSimilarMarkovProcesses.Suggested

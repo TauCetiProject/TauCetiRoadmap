@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.Combinatorics.Young.SemistandardTableau
 import TauCeti.Combinatorics.Young.HookLength.Basic
-import TauCeti.Combinatorics.Young.FrobeniusCoordinates
+import TauCeti.Combinatorics.Young.Frobenius.Coordinates
 import TauCeti.Combinatorics.Tiling.Lozenge.Tiling
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 
