@@ -4,7 +4,7 @@ public import Mathlib.RingTheory.Henselian
 public import TauCeti.AlgebraicGeometry.AbelianScheme.Product
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
 public import TauCeti.AlgebraicGeometry.LineBundle.RelativelyAmple
-public import TauCeti.AlgebraicGeometry.Morphisms.Projective
+public import TauCeti.AlgebraicGeometry.Morphisms.Projective.Basic
 
 /-!
 # Abelian duality and lifting, part II: target signatures
