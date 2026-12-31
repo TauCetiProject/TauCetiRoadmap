@@ -1865,9 +1865,14 @@ def _cue_text(text: str) -> str:
 # after one, the id that ends it
 RANGE_GAP = re.compile(r"\s*(?:–|--?)\s*(?:§§?\s?|Sections?\s+|[Ll]ayers?\s+)?")
 RANGE_START = re.compile(r"(?:(?P<sign>§§?\s?|\bSections?\s+)|(?P<layer>\b[Ll]ayers?\s+)|(?<![\w.-]))"
-                         r"(?P<id>" + HYPH + "|" + SIGNED_TOK + r")(?:–|--?)(?P<space>)$")
+                         r"(?P<id>" + HYPH + "|" + SIGNED_TOK + r")(?=(?P<space>\s*))" + RANGE_GAP.pattern + "$")
 RANGE_END = re.compile(r"\s*(?:–|--?)(?P<space>\s*)(?:(?P<sign>§§?\s?|Sections?\s+)|(?P<layer>[Ll]ayers?\s+))?"
                        r"(?P<id>" + HYPH + "|" + SIGNED_TOK + r")(?![\w-])")
+# before a number with no sign, the rest of its list of layers (`Layers 1 (§1.1), 2`); and, before an id, the word that
+# makes it a source's, right before it or before its list (`Kato §9.1`, `Kato §§9.1, 9.2`, `Theorem 9.1`)
+IN_LAYERS = re.compile(r"\b[Ll]ayers?\s+(?:(?:and\b|or\b|[,&–-]|§§?|" + _LID + r"(?!\w))\s*)*$")
+IN_SOURCE = re.compile(r"(?:(?<![\w.-])(?P<word>[^\W\d_][\w'’-]*)\.?|\x00)\s+(?P<list>(?:§§?\s?|Sections?\s+)?(?:"
+                       + _LID + r"\s*(?:,(?:\s*(?:and|or)\b)?|–|-|\b(?:and|or)\b|&)\s*)+)?$")
 # after a number with no dot in a list that a link opens, what makes it a number of the sentence: a hyphen and a
 # letter (`2-adic`), a noun in the plural (`3 lemmas`) or a sign of a formula (`2 × 2`)
 NUMBER_IN_PROSE = re.compile(r"[-‐‑][^\W\d_]|\s*[×·^=<>≤≥≠≈+−%]|\s+(?!(?:as|is|was|has|does|this|its|thus|across"
@@ -1898,11 +1903,28 @@ def _is_end(m: re.Match, text: str, last: str, own: re.Pattern | None) -> bool:
                                      or not m.group("space") and ident.count(".") == last.count("."))
 
 
-def range_start(text: str, stop: int, first: str, own: re.Pattern | None) -> re.Match | None:
+def range_start(text: str, start: int, stop: int, first: str, own: re.Pattern | None) -> re.Match | None:
     """The match (`RANGE_START`) of an id that begins the range ended by a link, whose first id is `first` and which
-    begins at `stop`: right before a dash and the link (`_is_end`: `§1.1–[§1.3](#…)`)."""
-    m = RANGE_START.search(text, max(0, stop - 60), stop)
-    return m if m and _is_end(m, text, first, own) else None
+    begins at `stop`, in a clause that begins at `start`: right before a dash and the link (`_is_end`:
+    `§1.1–[§1.3](#…)`). A dash with a space before it (`§1.1 – [§1.3](#…)`) may be one of the sentence: there a whole
+    number needs a sign or a list of layers (not `in degree 2 – [Layer 4](#…)`), and an id right after a source's name
+    or a word such as `Theorem` is the source's (`Kato §9.1 – [§1.3](#…)`)."""
+    m = RANGE_START.search(text, start, stop)
+    if not m or not _is_end(m, text, first, own):
+        return None
+    if not m.group("space") or m.group("layer"):
+        return m
+    signed = m.group("sign") is not None
+    if not signed and m.group("id").isdigit():
+        return m if IN_LAYERS.search(text, start, m.start()) else None
+    source = IN_SOURCE.search(text, start, m.start())
+    # an id with its sign after a source's list is the README's own (`Kato §9.1, §1.1 –`); a library has no sections
+    if not source or signed and (source.group("list") or source.group("word") in ("Mathlib", "Ceti")):
+        return m
+    word = source.group("word")                 # None after a key in brackets (`[HB] §9.1`)
+    theirs = word is None or SOURCE_LOCATOR.fullmatch(word) or word[0].isupper() and word not in SENTENCE_OPENERS \
+        and word not in ("Section", "Sections", "Layer", "Layers")
+    return None if theirs else m
 
 
 def range_end(text: str, pos: int, stop: int, last: str, own: re.Pattern | None) -> re.Match | None:
@@ -1928,7 +1950,7 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
     §5.2`, `Néron models §3.5`, `von Neumann algebra`) locates what follows it: the ids after it are not
     read up to a separator right after a word (`the von Neumann algebra above, 1.2`), and past it,
     likewise, the ids after a word of a source (`equations (2.14)`, `pp. 4–5`, `arXiv:0912.0830`,
-    `SOURCE_LOCATOR`). The offsets of the ids read past such a word are added to `tentative`. Past a
+    `SOURCE_LOCATOR`). The offsets of the ids past such a word, read or not, are added to `tentative`. Past a
     sentence opener only an id after a sign (`§`, `Section`, `Layer`) is read, since a bare id there
     is as often the subject of the sentence as a need. The ids right before `of Name` (`§3.4 of Name`, `§§3.4 and 3.5 of Name`), Name a roadmap's name
     by `of_name` (`after_of`), are not its own; before `of` and any other word (`§3.4 of Theorem 3`)
@@ -2041,6 +2063,8 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
                 continue
             if located and (word or _bare_ok(tok) or own is None or not own.fullmatch(tok)):
                 worded = word
+                if tentative is not None and not word:
+                    tentative.add(t.start())
                 continue
             located = False                       # a label of the README's own (`V4.Core`) locates nothing
             if past_capital and mode is None and SOURCE_KEY_AFTER.match(part, t.end()):
@@ -2070,22 +2094,24 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
     return out + run
 
 
-def linked_ids(prepared: str, base: int, stop: int, ids: list, links: list[Link], tentative: set[int], foreign,
-               own: re.Pattern | None) -> tuple[list, dict[int, int]]:
-    """The ids of a clause that ends at `stop`: `ids`, those it names itself (`clause_ids`), and those of its
+def linked_ids(prepared: str, base: int, start: int, stop: int, ids: list, links: list[Link], tentative: set[int],
+               foreign, own: re.Pattern | None, defined) -> tuple[list, dict[int, int]]:
+    """The ids of a clause from `start` to `stop`: `ids`, those it names itself (`clause_ids`), and those of its
     `links`, in order; and where each ends, for a link's id the link. Offsets are in the README, `prepared`
     beginning at `base`. A link and a link or an id with only a dash between them, and perhaps a sign after it
     (`[§1.1](#…)–[§1.3](#…)`, `[§1.1](#…)–1.3`, `§§1.1–[1.3](#…)`), are the ends of a range, as two ids are. The id is
     found by `range_start` or `range_end` also where the clause reads none (`Mathlib groups, §1.1–[§1.3](#…)`) or reads
     the ids after it as another roadmap's (`[§1.1](#…)–1.2 and 1.3 of Name`), but not when it is another roadmap's
-    itself (`foreign`). An end of such a range is not `tentative`."""
+    itself (`foreign`), nor, with a space before the dash, when a name locates it (`tentative`) and the README has no
+    such id (`defined`: `Peterson, §5.2 – [§1.3](#…)`). An end of such a range is not `tentative`."""
     ids, ends = list(ids), {at: at + len(i) for _k, i, _r, at in ids}
     begins = {at: link.start for link in links for _k, _i, at in link.ids}
     for link in links:
         (k0, first, _a), (k1, last, _b) = link.ids[0], link.ids[-1]
-        for kind, m in ((k0, range_start(prepared, link.start - base, first, own)),
+        for kind, m in ((k0, range_start(prepared, start - base, link.start - base, first, own)),
                         (k1, range_end(prepared, link.end - base, stop - base, last, own))):
-            if m and (at := base + m.start("id")) not in ends and not foreign(at, base + m.end("id")):
+            if m and (at := base + m.start("id")) not in ends and not foreign(at, base + m.end("id")) and not (
+                    m.group("space") and at in tentative and not defined(m.group("id"), m.group("layer") is not None)):
                 ids.append(("layer" if m.group("layer") else "section" if m.group("sign") else kind, m.group("id"),
                             None, at))
                 ends[at] = base + m.end("id")
@@ -2104,7 +2130,7 @@ def linked_ids(prepared: str, base: int, stop: int, ids: list, links: list[Link]
 
 def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tuple[int, int]],
                       after_of: re.Pattern | None = None, own: re.Pattern | None = None,
-                      links: list[Link] = ()) -> list[Clause]:
+                      links: list[Link] = (), defined=lambda ident, layer: None) -> list[Clause]:
     """The clauses of the statement of dependency `text[a:b]` (a `*Needs:*` or `*Prerequisites:*`
     paragraph, or a `Dependencies` subsection), `cites` being the sorted (start, end) offsets of
     the citations of other roadmaps (from the name to the last id). References joined only by
@@ -2117,7 +2143,8 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
     `§§2.1–2.4`) is one reference, from its first end to its last: a cue governs it whole, both ends
     and the ids between them, as it governs a citation's range. A link to a section of the README itself
     (`links`, in order) is a reference where an id with its sign would be one, whatever name stands before it, opens
-    a list as such an id does (`clause_ids`), and is an end of a range where an id would be one (`linked_ids`)."""
+    a list as such an id does (`clause_ids`), and is an end of a range where an id would be one (`linked_ids`);
+    `defined` gives what the README defines at an id, a layer's or a section's, or None."""
     seg = words = text[a:b]
     for link in links:
         s, e = link.start - a, link.end - a
@@ -2154,7 +2181,7 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
         ids = [(k, i, r, a + start + off)
                for k, i, r, off in clause_ids(prepared[start:end], names, after_of, past, own, lasts)]
         past = {a + start + off for off in past}
-        ids, ends = linked_ids(prepared, a, a + end, ids, inside, past, foreign, own)
+        ids, ends = linked_ids(prepared, a, a + start, a + end, ids, inside, past, foreign, own, defined)
         lo = bisect.bisect_left(cites, (a + start, -1))
         hi = bisect.bisect_left(cites, (a + end, -1))
         # a range is one reference from its first end to its last; its last end (where the ids between
@@ -2439,7 +2466,7 @@ class Tree:
         rm.statements = {}
         for source, no, a, b in spans:
             clauses = statement_clauses(text, a, b, self.names | unknown, cite_pos, after_of, own,
-                                        self.own_links(rm, text, a, b, sorted(ends)))
+                                        self.own_links(rm, text, a, b, sorted(ends)), rd.find_definition)
             rm.statements[(source, a)] = clauses
             for clause in clauses:
                 linked = {at: link for link in clause.links for _k, _i, at in link.ids}

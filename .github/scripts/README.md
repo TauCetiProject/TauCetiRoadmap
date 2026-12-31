@@ -369,7 +369,8 @@ Both files are generated from the roadmaps' READMEs:
   resolves to none of them and holds its item, as an id that does not resolve),
   links to its own sections and layers whose text starts with the id, with a
   sign or not (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`; either end of a
-  range may be such a link, `[§1.1](#11-title)–[§1.3](#13-title)`, and a list
+  range may be such a link, `[§1.1](#11-title)–[§1.3](#13-title)`, with spaces
+  around the dash or not, `§1.1 – [§1.3](#13-title)`, and a list
   goes on after one as after an id with its sign, `[§1.1](#11-title) or 1.3`,
   but not with a number of the sentence, `[§1.1](#11-title) and 2-adic Hodge
   theory`, `[Layer 2](#layer-2-title) and 3 lemmas`: after a link to a section

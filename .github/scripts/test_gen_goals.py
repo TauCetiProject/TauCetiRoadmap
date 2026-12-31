@@ -682,7 +682,8 @@ substitution; Alpha §1.2 for the topology.
     def test_ranges_with_linked_ends(self) -> None:
         # a range is its ends and the ids between them, whether an end is an id or a link and whether the two are in
         # one link: after a name as before one, in a list, and set aside whole under a cue. An end that does not
-        # resolve holds the item; what no dash joins, or another roadmap's id, ends no range
+        # resolve holds the item; what no dash joins, or another roadmap's id, ends no range. With a space before the
+        # dash neither does an id that is a source's, nor a number that no list of layers makes a layer
         a, b, c, e = "[§1.1](#11-first)", "[1.2 Second](#12-second)", "[§1.3](#13-third)", "[§1.5](#15-fifth)"
         gone = "unresolved reference Alpha §1.9"
         cases = [
@@ -701,6 +702,24 @@ substitution; Alpha §1.2 for the topology.
             (f"Mathlib groups, §1.1–{c} and 1.5", ["1.1", "1.2", "1.3", "1.5"], None),
             (f"The result uses 1.1–{c} or 1.5", [],
              "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3 or Alpha §1.5"),
+            (f"Mathlib groups, §1.1 – {c}", ["1.1", "1.2", "1.3"], None),
+            (f"Mathlib groups, §1.1 –{c} and 1.5", ["1.1", "1.2", "1.3", "1.5"], None),
+            (f"Mathlib groups, §1.1\n– {c}", ["1.1", "1.2", "1.3"], None),
+            (f"Mathlib groups, 1.1 -- §{c}", ["1.1", "1.2", "1.3"], None),
+            (f"Mathlib, §1.1 ({'what of it is used here, and why; ' * 3})–{c}", ["1.1", "1.2", "1.3"], None),
+            (f"The result uses 1.1 – {c} or 1.5", [],
+             "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3 or Alpha §1.5"),
+            (f"Mathlib groups, no §1.1 – {c} input; 1.4", ["1.4"], None),
+            (f"Mathlib groups, §1.9 – {c}", ["1.3"], gone),
+            ("Mathlib groups, Layer 2 – [Layer 4](#layer-4-four)", ["2.1", "3.1", "4.1"], None),
+            ("Mathlib groups, Layers 1 (§1.1), 2 – [Layer 4](#layer-4-four)", ["2.1", "3.1", "4.1"], None),
+            ("Mathlib groups in degree 2 – [Layer 4](#layer-4-four)", ["4.1"], None),
+            (f"Kato §1.1 – {c}", ["1.3"], None),
+            (f"Mathlib groups, Kato §§9.1 and 9.2 – {c}", ["1.3"], None),
+            (f"Mathlib groups, Kato §9.1, §1.1 – {c}", ["1.1", "1.2", "1.3"], None),
+            (f"The result uses Theorem 1.1 – {c}; Mathlib groups, [HB] §9.1 – {c}", ["1.3"], None),
+            (f"Peterson, §9.2 – {c}", ["1.3"], None),                    # a name locates it, and no section has the id
+            (f"Hecke algebras of §1.1 – {c}", ["1.1", "1.2", "1.3"], None),
             (f"The result uses {a}--1.3", ["1.1", "1.2", "1.3"], None),
             ("[Layer 2](#layer-2-two)–[Layer 4](#layer-4-four)", ["2.1", "3.1", "4.1"], None),
             ("[Layer 2](#layer-2-two)–4", ["2.1", "3.1", "4.1"], None),
@@ -726,6 +745,7 @@ substitution; Alpha §1.2 for the topology.
             (f"The result uses {a} – K3 surfaces", ["1.1"], None),
             (f"{a}–§1.3 of Beta", ["Beta", "1.1"], None),
             (f"Beta §1.3–{c}", ["Beta", "1.3"], None),
+            (f"Beta §1.3 – {c}; Mathlib groups, §1.3 of Beta – {c}", ["Beta", "1.3"], None),
         ]
         rest = "## Layer 1: One\n\n" + "".join(f"### 1.{i} {t}\n\n*Needs:* none.\n\n" for i, t in enumerate(
             ("First", "Second", "Third", "Fourth", "Fifth"), 1))
@@ -848,6 +868,7 @@ substitution; Alpha §1.2 for the topology.
             (f"The bound in {two} is standard; the principle uses {other}.", ([], ["1.2"], []), None),
             (f"The inputs are {one}; {base}; {other}.", every, None),
             (f"{base}; {one}, {two} and {three} (the notation); {other}.", every, None),
+            (f"\n- Mathlib groups, §1.1\n- {other}", (["1.2"],) * 3, None),      # the hyphen of an item is no range's
             (f"{two} uses {one}.", ([], [], []), (held, held, None)),
             ("[2.1 First](#22-second) uses §1.1.", (["1.1"],) * 3, ("unresolved reference Work §2.1",) * 3),
         ]
