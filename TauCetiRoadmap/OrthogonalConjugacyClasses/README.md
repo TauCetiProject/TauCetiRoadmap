@@ -38,7 +38,7 @@ Prove the following.
 - Orthogonal sums `(V, Q, A) ⊥ (V′, Q′, A′)`, with their associativity, commutativity and compatibility with isomorphisms. If a subspace `U` is nondegenerate and stable under every `A_s` and every adjoint of `A_s`, then so is `U^⊥`, and `(V, Q, A) ≅ (U, …) ⊥ (U^⊥, …)`.
 - Extension of scalars along a field extension `L/K`, compatible with isomorphisms and orthogonal sums. It preserves the conditions `T ∈ O(V)`, `X ∈ so(V)` and "nilpotent", and `so(V)_A ⊗_K L = so(V_L)_(A_L)`; in particular `dim_K so(V)_A = dim_L so(V_L)_(A_L)`.
 
-The last equality holds because `so(V)_A` is the solution space of a system of linear equations over `K`.
+The last equality holds because `so(V)_A` is the solution space of a system of linear equations over `K`. For `S` a point and `T ∈ O(V)` the objects are the quadratic spaces with an isometry of Scharlau, Chapter 7, Example 11.6, p. 278, where isomorphism is identified with conjugacy in `O(V)`; the statements for a family follow in the same way from the definitions.
 
 *Needs:* Mathlib `QuadraticMap.IsometryEquiv`, `QuadraticForm.baseChange`; Tau Ceti `TauCeti.QuadraticMap.orthogonalGroup`, `TauCeti.QuadraticMap.orthogonalGroup.restrict`, `QuadraticMap.IsometryEquiv.skewAdjointLieSubalgebraCongr`.
 
@@ -91,7 +91,7 @@ Let `T ∈ O(V)`, let `V₊` and `V₋` be the generalised eigenspaces of `T` fo
 
 Deduce that `det T = (−1)^(dim V₋)`; that `dim V₋` is even for `T ∈ SO(V)`; and that `T ∈ SO(V)` if `−1` is not an eigenvalue of `T`. For `X ∈ so(V)` and `g ∈ O(V)_X` prove that `det g = det(g | V₀)`, where `V₀` is the generalised kernel of `X`, and that `dim V − dim V₀` is even.
 
-By §1.1 one may pass to an algebraic closure. There `g` preserves the generalised eigenspaces of `T`, those for `μ` and `μ⁻¹` are dual when `μ² ≠ 1`, and `g` acts on the second by the inverse transpose of its action on the first.
+By §1.1 one may pass to an algebraic closure. There `g` preserves the generalised eigenspaces of `T`, those for `μ` and `μ⁻¹` are dual when `μ² ≠ 1`, and `g` acts on the second by the inverse transpose of its action on the first. (For semisimple `T` over a finite field this computation is in De Franceschi–Liebeck–O'Brien, proof of Proposition 6.1.7(ii), p. 123; the general statement is proved by the argument just given.)
 
 *Needs:* §1.1, §1.3; Mathlib `LinearMap.det_baseChange`, `Module.End.maxGenEigenspace`.
 
@@ -167,7 +167,9 @@ where `U(V_(p), h_p)` is the isometry group of `h_p`. The determinant of an elem
 
 `dim_K so(V)_T = m₊(m₊ − 1)/2 + m₋(m₋ − 1)/2 + Σ_(p = p*, deg p ≥ 2) (deg p / 2) r_p² + Σ_({p, p*}, p ≠ p*) (deg p) r_p²`.
 
-Deduce that the `O(V)`-class of a semisimple `T` splits if and only if `V ≠ 0` and `V₊ = V₋ = 0`. (Springer–Steinberg IV, 2.8, p. E-89, for `O(V)_T`.)
+Deduce that the `O(V)`-class of a semisimple `T` splits if and only if `V ≠ 0` and `V₊ = V₋ = 0`. (Springer–Steinberg IV, 2.8, p. E-89, for `O(V)_T`; De Franceschi–Liebeck–O'Brien, Proposition 6.1.7(ii), p. 123, for the splitting criterion over a finite field of odd characteristic.)
+
+The statements on `so(V)_T` and on splitting are corollaries of the description of `O(V)_T`. The decomposition of `so(V)_T` follows from §1.3 and §2.1 by the argument used for the group; when `T` is absolutely semisimple, `so(V)_T` becomes over an algebraic closure the Lie algebra of the centralizer of `T` (Humphreys, §1.10, Proposition, p. 18). The splitting criterion follows from §1.2 and §1.4: `O(V₊)` and `O(V₋)` contain elements of determinant `−1` when they are not trivial, and the other factors lie in `SO(V)`.
 
 *Needs:* §1.2, §1.4, §2.1, §2.2; Tau Ceti `LinearMap.isometryGroup`, `TauCeti.SignedHermitianSpace.finrank_skewAdjointSubmodule`.
 
@@ -184,7 +186,7 @@ Let `T`, `T₁`, `T₂`, `T′` be semisimple isometries of nondegenerate quadra
 - **Cancellation.** If `(U, T) ⊥ (V₁, T₁) ≅ (U, T) ⊥ (V₂, T₂)`, then `(V₁, T₁) ≅ (V₂, T₂)`.
 - **Extension.** Let `W`, `W′ ⊆ V` be nondegenerate `T′`-stable subspaces and `f : W → W′` an isometry that commutes with `T′`. Then `f` is the restriction of an element of `O(V)_(T′)`.
 
-By §2.2 cancellation reduces to Witt cancellation for quadratic forms over `K` and for hermitian forms over the fields `E_p`. Extension follows by cancelling `W ≅ W′` from `V = W ⊥ W^⊥ = W′ ⊥ W′^⊥`. (Scharlau, Chapter 7, Theorem 9.1, p. 265, Corollary 9.2, p. 268, Corollary 11.3, p. 277, and Example 11.6, p. 278, for cancellation.)
+By §2.2 cancellation reduces to Witt cancellation for quadratic forms over `K` and for hermitian forms over the fields `E_p`. Extension follows by cancelling `W ≅ W′` from `V = W ⊥ W^⊥ = W′ ⊥ W′^⊥`. (Scharlau, Chapter 7, Theorem 9.1, p. 265, Corollary 9.2, p. 268, Corollary 11.3, p. 277, and Example 11.6, p. 278, for cancellation; the extension statement is its corollary by the argument just given.)
 
 *Needs:* §1.1, §2.2; Tau Ceti `TauCeti.equivalent_of_equivalent_prod`, `TauCeti.SignedHermitianSpace.equivalent_of_equivalent_prod`.
 
@@ -199,7 +201,7 @@ Let `X ∈ so(V)` be semisimple. Prove that `V = ker X ⊥ im X` and that `dim i
 
 `O(V)_X ≅ O(V₀) × ∏_(p = p† ≠ t) U(V_(p), h_p) × ∏_({p, p†}, p ≠ p†) GL_(E_p)(V_(p))`,
 
-and `dim_K so(V)_X = m₀(m₀ − 1)/2 + Σ_(p = p† ≠ t) (deg p / 2) r_p² + Σ_({p, p†}, p ≠ p†) (deg p) r_p²` with `m₀ = dim V₀`. The class of `X` splits if and only if `V ≠ 0` and `X` is invertible. (Springer–Steinberg IV, 2.10, p. E-89, for the classification and `O(V)_X`.)
+and `dim_K so(V)_X = m₀(m₀ − 1)/2 + Σ_(p = p† ≠ t) (deg p / 2) r_p² + Σ_({p, p†}, p ≠ p†) (deg p) r_p²` with `m₀ = dim V₀`. The class of `X` splits if and only if `V ≠ 0` and `X` is invertible. (Springer–Steinberg IV, 2.10, p. E-89, for the classification and `O(V)_X`; the statements on `so(V)_X` and on splitting follow as in §2.3.)
 
 *Needs:* §§1.2–1.4, §§2.1–2.4.
 
@@ -217,7 +219,15 @@ Let `T ∈ SO(V)` and `X ∈ so(V)` commute, both absolutely semisimple, and let
 - `dim_K 𝔠 = ⌊n/2⌋` if and only if `𝔠` is commutative.
 - If `𝔠` is commutative, every element of `𝔠` is absolutely semisimple, so `𝔠` contains no nonzero nilpotent endomorphism, and the only unipotent element of `O(V)` commuting with `T` and `X` is `1`.
 
-A proof can proceed as follows. By §1.1 the first two statements may be checked over an algebraic closure `K̄`, and commutativity of `𝔠` is likewise equivalent to that of `𝔠 ⊗ K̄`. Decompose `V` into joint eigenspaces `V_(μ,ν)` of `T` and `X`. The form pairs `V_(μ,ν)` with `V_(μ⁻¹,−ν)`, so `𝔠` is a product of algebras `gl_d`, one for each pair of distinct dual eigenspaces of dimension `d`, and of `so_m` and `so_(m′)` for `m = dim V_(1,0)` and `m′ = dim V_(−1,0)`. By §1.4 applied to `T` and to `X | V₋`, both `dim V₋` and `dim V₋ − m′` are even, so `m′` is even. Now `d² ≥ d`, with equality if and only if `d ≤ 1`, and `m(m − 1)/2 ≥ ⌊m/2⌋`, with equality if and only if `m ≤ 2`; these are also the conditions for `gl_d` and `so_m` to be commutative. In the case of equality `𝔠` and `O(V)_(T, X)` act on lines, and on planes through `so_2` and `O_2`, whose elements are semisimple.
+These statements are a corollary of published theorems on the centralizer of one semisimple element. For `n ≤ 2` one has `𝔠 = so(V)`, of dimension `⌊n/2⌋`. Let `n ≥ 3`, and let `K̄` be an algebraic closure of `K`.
+
+- *Reduction to one element.* For all but finitely many `s ∈ K̄` the element `T′ = T(1 − sX)(1 + sX)⁻¹` of `SO(V_K̄)` is defined and semisimple and has the same commutant as the pair `(T, X)`: on the joint eigenspace of `T` and `X` for `(μ, ν)` it acts by `μ(1 − sν)/(1 + sν)`, and for two different pairs these scalars agree for only finitely many `s`. Hence `𝔠 ⊗ K̄` is the Lie algebra of the centralizer `Z` of `T′` in `SO(V_K̄)` (Humphreys, §1.10, Proposition, p. 18), a connected semisimple group of rank `⌊n/2⌋`. Over a `p`-adic field Waldspurger passes in the same way from `(T, X)` to `T exp(X)`, for `X` near `0` (Waldspurger 2010, §3.1, p. 1192).
+- *The bound.* The centralizer of any element has dimension at least the rank (Steinberg, §1, p. 49; Humphreys, §1.6, Proposition, p. 16).
+- *Equality.* For a semisimple element, equality holds if and only if the identity component `Z°` is a maximal torus, and if and only if `Z` consists of semisimple elements (Steinberg, 2.11, p. 53; Humphreys, §2.3, Proposition, p. 27). The Lie algebra of a torus is commutative and consists of semisimple elements. If `Z°` is not a torus, it contains a maximal torus and a root subgroup for some root `α` (Humphreys, §2.2, Theorem, p. 26), and its Lie algebra is not commutative, because `dα ≠ 0` in characteristic different from two (Jantzen §13.3, pp. 187–188).
+
+The sources state the bound and the equality criterion for one element of a semisimple group over an algebraically closed field of any characteristic; the form for a pair over `K` is the corollary just derived.
+
+A direct proof, which does not use algebraic groups, can proceed as follows. By §1.1 the first two statements may be checked over an algebraic closure `K̄`, and commutativity of `𝔠` is likewise equivalent to that of `𝔠 ⊗ K̄`. Decompose `V` into joint eigenspaces `V_(μ,ν)` of `T` and `X`. The form pairs `V_(μ,ν)` with `V_(μ⁻¹,−ν)`, so `𝔠` is a product of algebras `gl_d`, one for each pair of distinct dual eigenspaces of dimension `d`, and of `so_m` and `so_(m′)` for `m = dim V_(1,0)` and `m′ = dim V_(−1,0)`. By §1.4 applied to `T` and to `X | V₋`, both `dim V₋` and `dim V₋ − m′` are even, so `m′` is even. Now `d² ≥ d`, with equality if and only if `d ≤ 1`, and `m(m − 1)/2 ≥ ⌊m/2⌋`, with equality if and only if `m ≤ 2`; these are also the conditions for `gl_d` and `so_m` to be commutative. In the case of equality `𝔠` and `O(V)_(T, X)` act on lines, and on planes through `so_2` and `O_2`, whose elements are semisimple.
 
 *Needs:* §1.1, §1.3, §1.4; Mathlib `Polynomial.Separable`, `Module.End.IsSemisimple`.
 
@@ -248,7 +258,7 @@ An **isometry grading** of `V` is a decomposition `V = ⨁_(i ∈ ℤ) V_i` with
 - The subgroup of `O(V)` that preserves the grading is `O(V_0) × ∏_(i > 0) GL(V_i)`, where `g ∈ GL(V_i)` acts on `V_(−i)` by the inverse of its adjoint. The determinant of an element is that of its component in `O(V_0)`.
 - An `O(V)`-class of gradings is a single `SO(V)`-class, except when `V ≠ 0` and `V_0 = 0`; then it splits into two.
 
-For the classification, choose bases of the `V_i` and `V′_i` for `i > 0` and the dual bases of `V_(−i)` and `V′_(−i)`. This gives an isometry between the sums of the nonzero degrees, and Witt cancellation gives `V_0 ≅ V′_0`.
+For the classification, choose bases of the `V_i` and `V′_i` for `i > 0` and the dual bases of `V_(−i)` and `V′_(−i)`. This gives an isometry between the sums of the nonzero degrees, and Witt cancellation gives `V_0 ≅ V′_0` (Scharlau, Chapter 1, §5, Corollary 5.8, p. 17). The remaining statements follow from this duality and §1.2.
 
 *Needs:* §1.2; Mathlib `DirectSum.IsInternal`; Tau Ceti `TauCeti.equivalent_of_equivalent_prod`, `TauCeti.RegularFormClass.wittIndex`.
 
@@ -268,7 +278,7 @@ A **hyperbolic frame** of size `r` in `V` is a pair of families `(x_i)`, `(y_i)`
 - For `r` at most the Witt index of `V`, `O(V)` acts transitively on the frames of size `r`; `SO(V)` acts transitively on them unless `2r = dim V > 0`, in which case it has two orbits.
 - For frames `F` and `F′` of the same size, `S_F` and `S_(F′)` are conjugate under `SO(V)`.
 
-Transitivity of `O(V)` is Witt's extension theorem (Scharlau, Chapter 1, §4, Theorem 4.5, pp. 12–13, and §5, Theorem 5.3, p. 15, and Corollary 5.11, p. 17, for hyperbolic spaces, Witt extension and Witt decomposition). When `2r = dim V > 0`, exchanging `x_1` and `y_1` has determinant `−1` and does not change `S_F`, which gives the last statement.
+Transitivity of `O(V)` is Witt's extension theorem (Scharlau, Chapter 1, §4, Theorem 4.5, pp. 12–13, and §5, Theorem 5.3, p. 15, and Corollary 5.11, p. 17, for hyperbolic spaces, Witt extension and Witt decomposition). When `2r = dim V > 0`, exchanging `x_1` and `y_1` has determinant `−1` and does not change `S_F`, which gives the last statement. For a frame of maximal size, Bruhat–Tits 1987, §1.14, pp. 156–157, describes the torus and its centralizer as algebraic groups over an arbitrary field, by the equations `s x_i ∈ K x_i`, `s y_i ∈ K y_i`, with `s = 1` on `P_F^⊥` for the torus. The statement on `K`-points, with its condition on `K`, and the count of `SO(V)`-orbits are deduced here from the action on the lines and from Witt's theorem.
 
 *Needs:* §1.2, §3.1; Tau Ceti `QuadraticMap.IsometryEquiv.exists_extension`, `TauCeti.QuadraticMap.hyperbolicPairTorus`, `TauCeti.RegularFormClass.wittDecomposition`, `TauCeti.hyperbolicTorusEquiv`.
 
@@ -298,7 +308,7 @@ For an endomorphism `X` of `V` with `1 + X` invertible put `c(X) = (1 − X)(1 +
 - `X` and `c(X)` have the same commutant in `End(V)`. In particular `O(V)_X = O(V)_(c(X))` and `so(V)_X = so(V)_(c(X))`.
 - `c(X)` is semisimple, or absolutely semisimple, if and only if `X` is. `c(X)` is unipotent if and only if `X` is nilpotent.
 
-Skew-adjointness and orthogonality correspond by the identities already in Tau Ceti (Springer–Steinberg III, 3.14(b), p. E-64, and IV, 2.22, p. E-94, for the Cayley parametrization on orthogonal groups). `c(X)` has determinant one by §1.4, since `−1` is not an eigenvalue. Each of `X` and `c(X)` is a polynomial in the other, which gives the statement on commutants.
+Skew-adjointness and orthogonality correspond by the identities already in Tau Ceti (Springer–Steinberg III, 3.14(b), p. E-64, and IV, 2.22, p. E-94, for the Cayley parametrization on orthogonal groups). `c(X)` has determinant one by §1.4, since `−1` is not an eigenvalue. Each of `X` and `c(X)` is a polynomial in the other, which gives the statements on commutants and on semisimplicity.
 
 *Needs:* §1.1, §1.4; Tau Ceti `TauCeti.cayleyCoord`, `LinearMap.BilinForm.cayleyCoord_one_mem_skewAdjointLieSubalgebra_iff_isOrthogonal`, `LinearMap.BilinForm.isOrthogonal_cayleyCoord_one`.
 
@@ -401,7 +411,7 @@ that `dim_K so(V)_N ≥ ⌊n/2⌋`, and that equality holds if and only if
 - `n` is even and positive and the partition is `[n − 1, 1]`; or
 - `n = 0`.
 
-(Springer–Steinberg IV, 2.25 and 2.28, pp. E-95–E-96, for the dimension formula; Jantzen §3.2, (3)–(5), pp. 24–25, and §6.3, p. 64; Collingwood–McGovern, Theorem 6.1.3, p. 89.)
+(Springer–Steinberg IV, 2.25 and 2.28, pp. E-95–E-96, for the dimension formula; Jantzen §3.2, (3)–(5), pp. 24–25, and §6.3, p. 64, for the bound and the equality cases when `n ≥ 3` and `K` is algebraically closed; Collingwood–McGovern, Theorem 6.1.3, p. 89.) By §1.1 the bound and the equality cases over `K` follow from those over an algebraic closure, and for `n ≤ 2` the only nilpotent element is `0`.
 
 `so(V)_N` is the skew part of the commutant of `N` for the adjoint involution, and the normal form §5.2 computes it block by block. For the inequality, `o ≡ n mod 2`, so the difference of the two sides is `Σ_i (i − 1)λ_i − ⌊o/2⌋`. It is zero for one part (which must be odd by §5.1). For two parts it is `λ_2 − ⌊o/2⌋`; since `⌊o/2⌋ ≤ 1` and even parts have even multiplicity (§5.1), this vanishes if and only if `λ_2 = 1` and `o = 2` (so `λ_1` is also odd and `n` is even). For `r ≥ 3` parts it is at least `r(r − 1)/2 − ⌊r/2⌋ > 0`.
 
@@ -423,7 +433,7 @@ A nilpotent `N ∈ so(V)` is **regular** if `dim_K so(V)_N = ⌊dim V / 2⌋`. L
 - Let `n = 2k + 2 ≥ 4` and `dim V_an ≤ 2`, and let `P` be the two-dimensional form with `V ≅ kH ⊥ P`. For `N` regular the square class `ν(N)` of `Q(N^k v)` does not depend on the vector `v` with `N^(2k) v ≠ 0`. It is represented by `P`. The map `N ↦ ν(N)` induces a bijection from the `SO(V)`-classes of regular nilpotent elements to the square classes of `K^×` represented by `P`; when `V` is a sum of hyperbolic planes these are all square classes.
 - Let `n = 2k + 2 ≥ 4` and `dim V_an ≤ 2`, let `N` be regular, and let `V = D ⊥ U` with `D` a line killed by `N` and `U` stable under `N` with `N` regular on `U`. Such a decomposition exists, and `U ≅ kH ⊥ ⟨ν(N)⟩` for each of them. Moreover `ν(cN) = ν(N)` for `c ∈ K^×`.
 
-(Waldspurger 2010, §7.1, p. 1211, over a `p`-adic field, with `Q(v) = ½ q(v, v)`; Jantzen §6.3, p. 64, for the partitions.)
+(Waldspurger 2010, §7.1, p. 1211, for existence, the classification and the decomposition `V = D ⊥ U` over a `p`-adic field, with `Q(v) = ½ q(v, v)`; Jantzen §6.3, p. 64, for the partitions.) Over `K` the statements are a corollary of the classification in §5.2 (Springer–Steinberg IV, 2.13, 2.14 and 2.19, pp. E-90–E-93), as follows.
 
 By §5.4 the partition is `[n]` or `[n − 1, 1]`. In the second case `q_(n−1) = ⟨a⟩`, `q_1 = ⟨d⟩`, `Q(N^k v) = (−1)^k b(v, N^(2k) v)` has the class of `(−1)^k a`, and §5.2 gives `P ≅ ⟨(−1)^k a⟩ ⊥ ⟨d⟩`. So `ν(N)` is represented by `P`, it determines `d`, and every class represented by `P` occurs. The classes do not split by §5.3, since `n − 1` is odd.
 
@@ -504,7 +514,7 @@ It does not treat general elements outside the semisimple and unipotent or nilpo
 
 ## Provenance
 
-This section is secondary; the targets above are specified by their mathematics. Lean proofs of parts of Layers 1–5, most of them under stronger hypotheses, exist in the public repository [GSpinGGP](https://github.com/SamPease/GSpinGGP) (Apache 2.0) and may be used as a source. Paths are relative to `GSpinGGP/` in that repository.
+This section is secondary; the targets above are specified by their mathematics. Lean proofs of parts of Layers 1–5, most of them under stronger hypotheses, exist in the public repository [GSpinGGP](https://github.com/SamPease/GSpinGGP) (Apache 2.0). It is cited as an existing implementation that may be reused, not as the source of the mathematics: the sources of the statements are the publications cited in each section. Paths are relative to `GSpinGGP/` in that repository.
 
 | Targets | Files | Hypotheses there |
 | --- | --- | --- |
@@ -521,8 +531,12 @@ This section is secondary; the targets above are specified by their mathematics.
 ## References
 
 - T. A. Springer and R. Steinberg, *Conjugacy classes*, in A. Borel et al., *Seminar on Algebraic Groups and Related Finite Groups*, Lecture Notes in Mathematics 131, Springer, 1970, Part E, pp. 167–266 (E-1–E-100). Chapter IV, §2 treats unitary, orthogonal and symplectic groups over a field; it assumes characteristic different from two in the orthogonal case. Items are cited by number, pages as E-n.
-- J. C. Jantzen, *Nilpotent orbits in representation theory*, in *Lie Theory: Lie Algebras and Representations* (eds. J.-P. Anker and B. Ørsted), Progress in Mathematics 228, Birkhäuser, 2004, pp. 1–211. §§1–3 and 6 assume an algebraically closed field; for the orthogonal groups the characteristic is different from two.
+- R. Steinberg, *Regular elements of semisimple algebraic groups*, Publications Mathématiques de l'IHÉS 25 (1965), 49–80. The base field is algebraically closed, of any characteristic.
+- J. E. Humphreys, *Conjugacy Classes in Semisimple Algebraic Groups*, Mathematical Surveys and Monographs 43, American Mathematical Society, 1995. The base field is algebraically closed, of any characteristic.
+- J. C. Jantzen, *Nilpotent orbits in representation theory*, in *Lie Theory: Lie Algebras and Representations* (eds. J.-P. Anker and B. Ørsted), Progress in Mathematics 228, Birkhäuser, 2004, pp. 1–211. §§1–3, 6 and 13 assume an algebraically closed field; for the orthogonal groups the characteristic is different from two.
 - D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van Nostrand Reinhold, 1993. §5.1 is over `ℂ`; §9.3 treats the real classical algebras.
 - J.-L. Waldspurger, *Intégrales orbitales nilpotentes et endoscopie pour les groupes classiques non ramifiés*, Astérisque 269, Société Mathématique de France, 2001. Cited as Waldspurger 2001.
 - J.-L. Waldspurger, *Une formule intégrale reliée à la conjecture locale de Gross–Prasad*, Compositio Mathematica 146 (2010), 1180–1290. Cited as Waldspurger 2010.
 - W. Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen Wissenschaften 270, Springer, 1985. Chapter 1, §§4–5 treat hyperbolic spaces and Witt's theorems; Chapter 7, Theorem 9.1 (p. 265), Corollary 9.2 (p. 268), Corollary 11.3 (p. 277) and Example 11.6 (p. 278) treat Witt cancellation for hermitian forms and quadratic spaces with an isometry.
+- F. Bruhat and J. Tits, *Schémas en groupes et immeubles des groupes classiques sur un corps local. II: groupes unitaires*, Bulletin de la Société Mathématique de France 115 (1987), 141–195. Cited as Bruhat–Tits 1987; §§1.1–1.14 are over an arbitrary field.
+- G. De Franceschi, M. W. Liebeck and E. A. O'Brien, *Conjugacy in Finite Classical Groups*, Springer Monographs in Mathematics, Springer, 2025. Items and pages are those of [arXiv:2401.07557v2](https://arxiv.org/abs/2401.07557v2).
