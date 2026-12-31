@@ -1,19 +1,30 @@
 import Mathlib
+import TauCeti.Algebra.Homology.Ext.Basic
 import TauCeti.Algebra.Module.ProjectiveCover.Basic
+import TauCeti.Algebra.Module.ProjectiveCover.Support
+import TauCeti.CategoryTheory.Exact.Equivalence
+import TauCeti.RepresentationTheory.StratifiedAlgebras.AdaptedOrder.Essential
+import TauCeti.RepresentationTheory.StratifiedAlgebras.AdaptedOrder.Minimal
+import TauCeti.RepresentationTheory.StratifiedAlgebras.Prestandard.Criterion
+import TauCeti.RepresentationTheory.StratifiedAlgebras.ProperCostandard.Standard.Comparison
+import TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Comparison
 import TauCeti.RingTheory.GlobalDimension
 
 /-!
 # Stratified algebras and finite highest weight categories
 
 **This file is not the roadmap and is not exhaustive.** The README gives the specification.
-The admitted targets are the quasihereditary global dimension bound (S2.3), the two little
+The dimension targets are the quasihereditary global dimension bound (S2.3), the two little
 finitistic dimension bounds for a standardly stratified algebra (S6.2), the hereditary
 characterization by all total orders (S8.3), and existence of an order in global dimension
 at most two (S8.4). The trace and relation lemmas are proved checks of the definitions.
 
 BGG reciprocity (S2.3) also needs costandards and their composition and flag multiplicities.
-The algebraic essential order (S4) uses actual standard and proper-costandard composition
-supports on the fixed strata. Ringel duality (S5.1–S5.2) needs the characteristic tilting
+The `EssentialOrders` namespace prototypes S4.5–S4.9 with Tau Ceti's labeled covers and
+modules. The generation formulas use admitted lower-set and comparison results. S4.9
+checks leastness against the existing adapted preorder and proposes the homological
+description and its invariance under exact equivalences. S4.4 retains the given strata.
+Ringel duality (S5.1–S5.2) needs the characteristic tilting
 module and the Hom equivalences on the specified filtered categories. The two-step
 construction (S5.3) also needs the inverse filtered equivalence to transport the Ringel
 dual's characteristic tilting module. The tensor comparison (S5.4) identifies labeled
@@ -210,3 +221,335 @@ theorem essentialLE_antisymm [PartialOrder I]
 end EssentialOrder
 
 end TauCetiRoadmap.RepresentationTheory.StratifiedAlgebras
+
+namespace TauCetiRoadmap.RepresentationTheory.EssentialOrders
+
+open CategoryTheory CategoryTheory.Abelian TauCeti TauCeti.StratifiedAlgebras
+
+universe t u v w z u' v' w'
+
+section Steps
+
+variable {B : Type u} [Category.{v} B] [Abelian B] [HasExt.{t} B]
+
+/-- A directed edge in degrees zero and one. -/
+def homExtStep (X Y : B) : Prop :=
+  Nontrivial (X ⟶ Y) ∨ Nontrivial (Ext.{t} X Y 1)
+
+/-- The generators depend only on the two isomorphism classes. -/
+theorem homExtStep_congr {X Y X' Y' : B} (e : X ≅ X') (f : Y ≅ Y') :
+    homExtStep.{t} X Y ↔ homExtStep.{t} X' Y' :=
+  or_congr (e.homCongr f).nontrivial_congr (extAddEquivOfIso e f 1).toEquiv.nontrivial_congr
+
+end Steps
+
+variable {A : Type u} [Ring A] {I : Type w} {Λ : Type z}
+  {D : LabelledCovers.{u, v} A I} {E : I → ModuleCat.{v} A} {ι : ∀ i, D.L i ⟶ E i}
+
+/-- S4.5 projects support edges before taking paths. The target needs no order. -/
+def stratumEssentialLE [LE I] [LT I] (D : LabelledCovers.{u, v} A I)
+    (ι : ∀ i, D.L i ⟶ E i) (ρ : I → Λ) : Λ → Λ → Prop :=
+  Relation.ReflTransGen (Relation.Map (fun i j ↦
+    Nontrivial (D.P i ⟶ standardQuotient D.P j) ∨
+    Nontrivial (D.P i ⟶ properCostandard ι j)) ρ ρ)
+
+/-- S4.5 tests an upper bound on the two families over principal lower sets. -/
+theorem stratumEssentialLE_le_iff [LE I] [LT I] (ρ : I → Λ) (s : Preorder Λ) :
+    stratumEssentialLE D ι ρ ≤ s.le ↔ ∀ j,
+      D.supportedOn {i | s.le (ρ i) (ρ j)} (standardQuotient D.P j) ∧
+      D.supportedOn {i | s.le (ρ i) (ρ j)} (properCostandard ι j) := by
+  sorry
+
+/-- A projected path exists exactly when every lower set containing its end contains its start. -/
+theorem projectedPath_iff (ρ : I → Λ) (q : I → I → Prop) (a b : Λ) :
+    Relation.ReflTransGen (Relation.Map q ρ ρ) a b ↔
+      ∀ S : Set Λ, (∀ i ∉ ρ ⁻¹' S, ∀ j ∈ ρ ⁻¹' S, ¬q i j) → b ∈ S → a ∈ S := by
+  constructor
+  · intro path S lower
+    induction path with
+    | refl => exact id
+    | tail _ step ih =>
+      obtain ⟨i, j, hij, rfl, rfl⟩ := step
+      intro hj
+      apply ih
+      by_contra hi
+      exact lower i hi j hj hij
+  · intro h
+    refine h {c | Relation.ReflTransGen (Relation.Map q ρ ρ) c b} ?_ Relation.ReflTransGen.refl
+    intro i hi j hj hij
+    exact hi (Relation.ReflTransGen.head ⟨i, j, hij, rfl, rfl⟩ hj)
+
+/-- S4.5 lifts a path on strata by allowing a change of label within each fibre. -/
+theorem projectedPath_iff_withinFibres (ρ : I → Λ) (q : I → I → Prop) (i j : I) :
+    Relation.ReflTransGen (Relation.Map q ρ ρ) (ρ i) (ρ j) ↔
+      Relation.ReflTransGen (fun k l ↦ ρ k = ρ l ∨ q k l) i j := by
+  constructor
+  · intro h
+    suffices ∀ b, Relation.ReflTransGen (Relation.Map q ρ ρ) (ρ i) b →
+        ∀ l, ρ l = b → Relation.ReflTransGen (fun x y ↦ ρ x = ρ y ∨ q x y) i l from
+      this _ h j rfl
+    intro b path
+    induction path with
+    | refl => exact fun _ hl ↦ .single (.inl hl.symm)
+    | tail _ step ih =>
+      obtain ⟨x, y, hxy, rfl, rfl⟩ := step
+      intro l hl
+      exact ((ih x rfl).tail (.inr hxy)).tail (.inl hl.symm)
+  · intro h
+    induction h with
+    | refl => exact .refl
+    | tail _ step ih =>
+      rcases step with e | hxy
+      · rwa [← e]
+      · exact ih.tail ⟨_, _, hxy, rfl, rfl⟩
+
+/-- S4.5 reduces equality after projection to testing arbitrary subsets before projection. -/
+theorem eqOfLowerSets [LE I] [LT I] (ρ : I → Λ) {q : I → I → Prop}
+    (h : ∀ S : Set I, (∀ j ∈ S, D.supportedOn S (standardQuotient D.P j) ∧
+      D.supportedOn S (properCostandard ι j)) ↔ ∀ i ∉ S, ∀ j ∈ S, ¬q i j) :
+    stratumEssentialLE D ι ρ = Relation.ReflTransGen (Relation.Map q ρ ρ) := by
+  funext a b
+  apply propext
+  rw [stratumEssentialLE, projectedPath_iff, projectedPath_iff]
+  refine forall_congr' fun S ↦ imp_congr ?_ Iff.rfl
+  refine Iff.trans ?_ (h (ρ ⁻¹' S))
+  have hz (i : I) (M : ModuleCat.{v} A) :
+      ¬Nontrivial (D.P i ⟶ M) ↔ ∀ f : D.P i ⟶ M, f = 0 := by
+    rw [nontrivial_iff_exists_ne (0 : D.P i ⟶ M)]
+    simp
+  simp only [D.supportedOn_iff, not_or, hz]
+  constructor
+  · intro lower j hj
+    exact ⟨fun i hi ↦ (lower i hi j hj).1, fun i hi ↦ (lower i hi j hj).2⟩
+  · intro supports i hi j hj
+    exact ⟨(supports j hj).1 i hi, (supports j hj).2 i hi⟩
+
+variable [∀ i, Injective (E i)]
+
+section Generation
+
+variable [Preorder I] [HasExt.{t} (ModuleCat.{v} A)]
+  (h : IsPrestandardlyStratified D) (hι : ∀ i, IsEssentialMono (ι i))
+
+include h hι
+
+/-- S4.6 tests incoming arrows between standards with no length bound. -/
+theorem standardLowerSet (S : Set I) :
+    (∀ j ∈ S, D.supportedOn S (standardQuotient D.P j) ∧
+      D.supportedOn S (properCostandard ι j)) ↔
+    ∀ i ∉ S, ∀ j ∈ S, ¬homExtStep.{t} (standardQuotient D.P i) (standardQuotient D.P j) := by
+  sorry
+
+/-- S4.6 recovers the essential relation from the standards alone. -/
+theorem generatedByStandards (ρ : I → Λ) :
+    stratumEssentialLE D ι ρ = Relation.ReflTransGen (Relation.Map
+      (fun i j ↦ homExtStep.{t} (standardQuotient D.P i) (standardQuotient D.P j)) ρ ρ) :=
+  eqOfLowerSets ρ (standardLowerSet h hι)
+
+/-- S4.6 recovers the preorder on labels by adjoining all steps within the fixed strata. -/
+theorem essentialPreorder_iff (ρ : I → Λ) (i j : I) :
+    stratumEssentialLE D ι ρ (ρ i) (ρ j) ↔ Relation.ReflTransGen
+      (fun k l ↦ ρ k = ρ l ∨
+        homExtStep.{t} (standardQuotient D.P k) (standardQuotient D.P l)) i j := by
+  rw [generatedByStandards h hι, projectedPath_iff_withinFibres]
+
+/-- S4.7 tests outgoing arrows between proper costandards. Only labels in S need finite length. -/
+theorem properCostandardLowerSet (S : Set I)
+    (hlen : ∀ j ∈ S, IsFiniteLength A (standardQuotient D.P j) ∧
+      IsFiniteLength A (properCostandard ι j)) :
+    (∀ j ∈ S, D.supportedOn S (standardQuotient D.P j) ∧
+      D.supportedOn S (properCostandard ι j)) ↔
+    ∀ i ∉ S, ∀ j ∈ S, ¬homExtStep.{t} (properCostandard ι j) (properCostandard ι i) := by
+  sorry
+
+/-- S4.7 recovers the same relation by reversing the proper-costandard arrows. -/
+theorem generatedByProperCostandards (ρ : I → Λ)
+    (hlen : ∀ j, IsFiniteLength A (standardQuotient D.P j) ∧
+      IsFiniteLength A (properCostandard ι j)) :
+    stratumEssentialLE D ι ρ = Relation.ReflTransGen (Relation.Map
+      (fun i j ↦ homExtStep.{t} (properCostandard ι j) (properCostandard ι i)) ρ ρ) :=
+  eqOfLowerSets ρ fun S ↦ properCostandardLowerSet h hι S fun j _ ↦ hlen j
+
+end Generation
+
+section Comparison
+
+variable [s : Preorder I] [Preorder Λ] {ρ : I → Λ}
+
+/-- S4.8 only requires stratification and monotonicity for the competing preorder s. -/
+theorem leOfSameStandards (hs : IsPrestandardlyStratified D)
+    (hι : ∀ i, IsEssentialMono (ι i)) (hρ : Monotone ρ) (r : Preorder I)
+    (e : ∀ i, Nonempty ((letI := r.toLE; standardQuotient D.P i) ≅
+      (letI := s.toLE; standardQuotient D.P i))) :
+    (letI := r; stratumEssentialLE D ι ρ) ≤ (· ≤ ·) := by
+  sorry
+
+/-- S4.8 detects support on a quotient by a finite flag of quotients of standards. -/
+theorem quotientSupport (hs : IsPrestandardlyStratified D) (hι : ∀ i, IsEssentialMono (ι i))
+    {S U : Set I} (hΔ : ∀ k ∈ U, k ∈ S → D.supportedOn S (standardQuotient D.P k))
+    {X M : ModuleCat.{v} A}
+    (hX : (ExactStructure.abelian _).hasFiniteFlag (standardObjects D.P U) X)
+    (π : X ⟶ M) [Epi π] (hh : ∀ i ∉ S, ∀ f : M ⟶ properCostandard ι i, f = 0) :
+    D.supportedOn S M := by
+  sorry
+
+/-- S4.8 compares equal proper costandards without a module length bound. -/
+theorem leOfSameProperCostandards (hs : IsPrestandardlyStratified D)
+    (hι : ∀ i, IsEssentialMono (ι i)) (hρ : Monotone ρ) (r : Preorder I)
+    (e : ∀ i, Nonempty ((letI := r.toLT; properCostandard ι i) ≅
+      (letI := s.toLT; properCostandard ι i))) :
+    (letI := r; stratumEssentialLE D ι ρ) ≤ (· ≤ ·) := by
+  sorry
+
+end Comparison
+
+section Singletons
+
+variable [PartialOrder I]
+
+/-- S4.8 compares supports for a standardly stratified order without a division hypothesis. -/
+theorem singletonRelation (h : IsStandardlyStratified D) (hι : ∀ i, IsEssentialMono (ι i)) :
+    stratumEssentialLE D ι id = essentialLE D E := by
+  sorry
+
+variable [HasExt.{t} (ModuleCat.{v} A)]
+
+/-- S4.8 specializes to the standards criterion used by Conde and Külshammer in the proof
+of Lemma 4.4, including Mazorchuk's quasihereditary case. -/
+theorem singletonStandards (h : IsStandardlyStratified D) (hι : ∀ i, IsEssentialMono (ι i)) :
+    essentialLE D E = Relation.ReflTransGen
+      (fun i j ↦ homExtStep.{t} (standardQuotient D.P i) (standardQuotient D.P j)) := by
+  rw [← singletonRelation h hι, generatedByStandards h hι id, Relation.map_id_id]
+
+/-- S4.8 transports the reversed test to ordinary costandards in the quasihereditary case. -/
+theorem quasihereditaryCostandards (h : IsQuasihereditary D) (hι : ∀ i, IsEssentialMono (ι i))
+    (hlen : ∀ j, IsFiniteLength A (standardQuotient D.P j) ∧ IsFiniteLength A (costandard E j)) :
+    essentialLE D E = Relation.ReflTransGen
+      (fun i j ↦ homExtStep.{t} (costandard E j) (costandard E i)) := by
+  let e := h.2.properCostandardIsoCostandard hι
+  have hc := generatedByProperCostandards.{t} h.1 hι id fun j ↦
+    ⟨(hlen j).1, (e j).symm.toLinearEquiv.isFiniteLength (hlen j).2⟩
+  rw [← singletonRelation h.1 hι, hc, Relation.map_id_id]
+  exact congrArg Relation.ReflTransGen (funext fun i ↦ funext fun j ↦
+    propext (homExtStep_congr (e j) (e i)))
+
+end Singletons
+
+section CanonicalStrata
+
+/-- S4.9 permits a different partition of the same simple labels. -/
+def presents (D : LabelledCovers.{u, v} A I) (r s : Preorder I) : Prop :=
+  (letI := s; IsPrestandardlyStratified D) ∧ ∀ i, Nonempty
+    ((letI := r; standardQuotient D.P i) ≅ (letI := s; standardQuotient D.P i))
+
+/-- The full class of modules admitting a finite standard flag. -/
+abbrev standardFiltered [Preorder I] (D : LabelledCovers.{u, v} A I) :=
+  (ExactStructure.abelian _).hasFiniteFlag (standardObjects D.P Set.univ)
+
+/-- On a fixed algebra, equality of the filtered classes determines the labeled standards. -/
+theorem presents_iff_filtered (D : LabelledCovers.{u, v} A I) (r s : Preorder I) :
+    presents D r s ↔ (letI := s; IsPrestandardlyStratified D) ∧
+      (letI := r; standardFiltered D) = (letI := s; standardFiltered D) := by
+  have : Std.Refl s.le := ⟨s.le_refl⟩
+  let := r
+  unfold standardFiltered
+  rw [hasFiniteFlag_standardObjects_eq_iff (r := r.toLE) D (ExactStructure.abelian _) s.toLE]
+  simp only [presents, Set.mem_univ, forall_const]
+
+/-- A tie persists in every prestandard presentation of these standards. -/
+def forcedTie (D : LabelledCovers.{u, v} A I) (r : Preorder I) (i j : I) : Prop :=
+  ∀ s : Preorder I, presents D r s → s.le i j ∧ s.le j i
+
+/-- Two paths of nonzero steps, with no condition on their composites. -/
+def mutuallyReachable (q : I → I → Prop) (i j : I) : Prop :=
+  Relation.ReflTransGen q i j ∧ Relation.ReflTransGen q j i
+
+variable [r : Preorder I]
+
+/-- The existing least adapted preorder is also the least prestandard presentation. -/
+theorem leastPresentation (h : IsPrestandardlyStratified D) :
+    presents D r (minimalPreorder D) ∧
+      ∀ s : Preorder I, presents D r s → (letI := r; minimalPreorder D).le ≤ s.le := by
+  have : ∀ i, Module.Finite A (standardKernel D.P i) := h.finite_standardKernel
+  have ha := h.isAdapted
+  have e : ∀ i, Nonempty (standardQuotient D.P i ≅
+      (letI := minimalPreorder D; standardQuotient D.P i)) :=
+    fun i ↦ ⟨(ha.standardQuotientMinimalPreorderIso i).symm⟩
+  have p := h.of_isAdapted_of_nonempty_iso_standardQuotient (minimalPreorder D)
+    ha.isAdapted_minimalPreorder e
+  have hl := ha.isLeast_minimalPreorder
+  exact ⟨⟨p, e⟩, fun s hs ↦
+    hl.2 ⟨s, rfl, IsPrestandardlyStratified.isAdapted (r := s) hs.1, hs.2⟩⟩
+
+/-- The least presentation realizes all forced ties simultaneously. -/
+theorem forcedTie_iff_minimal (h : IsPrestandardlyStratified D) (i j : I) :
+    forcedTie D r i j ↔ (minimalPreorder D).le i j ∧ (minimalPreorder D).le j i := by
+  obtain ⟨hp, hl⟩ := leastPresentation h
+  exact ⟨fun p ↦ p _ hp, fun p s hs ↦ ⟨hl s hs i j p.1, hl s hs j i p.2⟩⟩
+
+/-- Hom alone detects the ties of the least preorder. -/
+theorem forcedTie_iff_hom (h : IsPrestandardlyStratified D) (i j : I) :
+    forcedTie D r i j ↔ mutuallyReachable
+      (fun k l ↦ Nontrivial (standardQuotient D.P k ⟶ standardQuotient D.P l)) i j := by
+  sorry
+
+section Ext
+
+variable [HasExt.{t} (ModuleCat.{v} A)]
+
+/-- Maps impose weak inequalities and first extensions impose strict ones. -/
+theorem presents_iff (h : IsPrestandardlyStratified D) (s : Preorder I) :
+    presents D r s ↔ (letI := r
+      (∀ i j, Nontrivial (standardQuotient D.P i ⟶ standardQuotient D.P j) → s.le i j) ∧
+      ∀ i j, Nontrivial (Ext.{t} (standardQuotient D.P i) (standardQuotient D.P j) 1) →
+        s.lt i j) := by
+  sorry
+
+/-- The Hom and first-extension presentation needs only projective covers and finite flags. -/
+theorem minimalPreorder_eq (h : IsPrestandardlyStratified D) :
+    (minimalPreorder D).le = Relation.ReflTransGen
+      (fun i j ↦ homExtStep.{t} (standardQuotient D.P i) (standardQuotient D.P j)) := by
+  sorry
+
+omit [HasExt (ModuleCat.{v} A)] in
+/-- The unprojected support construction computes the least presentation. -/
+theorem minimalPreorder_eq_support (h : IsPrestandardlyStratified D)
+    (hι : ∀ i, IsEssentialMono (ι i)) :
+    (minimalPreorder D).le = stratumEssentialLE D ι id := by
+  let := HasExt.standard (ModuleCat.{v} A)
+  rw [minimalPreorder_eq h, generatedByStandards h hι id, Relation.map_id_id]
+
+/-- In finite length, first extensions of proper costandards alone detect the same ties. -/
+theorem forcedTie_iff_ext (h : IsPrestandardlyStratified D)
+    (hι : ∀ i, IsEssentialMono (ι i))
+    (hlen : ∀ j, IsFiniteLength A (standardQuotient D.P j) ∧
+      IsFiniteLength A (properCostandard ι j)) (i j : I) :
+    forcedTie D r i j ↔ mutuallyReachable
+      (fun k l ↦ Nontrivial (Ext.{t} (properCostandard ι k) (properCostandard ι l) 1)) i j := by
+  sorry
+
+end Ext
+
+/-- The inherited exact structure on the full subcategory of standard-filtered modules. -/
+noncomputable abbrev filteredExact (D : LabelledCovers.{u, v} A I) :=
+  (ExactStructure.abelian _).fullSubcategory (standardFiltered D)
+    ((ExactStructure.abelian _).isExtensionClosed_hasFiniteFlag _)
+
+/-- A standard viewed as an object of this exact category. -/
+noncomputable def standardInFlags (D : LabelledCovers.{u, v} A I) (i : I) :
+    (standardFiltered D).FullSubcategory :=
+  ⟨standardQuotient D.P i, (ExactStructure.abelian _).le_hasFiniteFlag _ _
+    (standardObjects_standardQuotient D.P (Set.mem_univ i))⟩
+
+/-- An exact equivalence identifies the standards and transports the least preorder. -/
+theorem exactEquiv_relabels {B : Type u'} [Ring B] {J : Type w'} [Preorder J]
+    {D' : LabelledCovers.{u', v', w'} B J} (h : IsPrestandardlyStratified D)
+    (h' : IsPrestandardlyStratified D') (e : ExactEquiv (filteredExact D) (filteredExact D')) :
+    ∃ σ : I ≃ J, (∀ i, Nonempty
+      (e.equiv.functor.obj (standardInFlags D i) ≅ standardInFlags D' (σ i))) ∧
+      ∀ i j, (minimalPreorder D).le i j ↔ (minimalPreorder D').le (σ i) (σ j) := by
+  sorry
+
+end CanonicalStrata
+
+end TauCetiRoadmap.RepresentationTheory.EssentialOrders
