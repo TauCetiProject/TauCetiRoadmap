@@ -4,7 +4,6 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 public import Mathlib.Order.CompletePartialOrder
-public import Mathlib.Order.ModularLattice
 public import Mathlib.Order.Sublattice
 public import TauCeti.Topology.MetricSpace.CATZero
 
@@ -15,10 +14,11 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, with the few definitions
 they need. Section numbers refer to the README.
 
-Every headline theorem of the README is statable at the pins and is stated here:
+Every headline theorem of the README is statable at the pins and is stated here, except the
+theorem of 1.1, which is Tau Ceti's `StrictMono.isModularLattice`:
 
-* continuous rank lattices (1.1–1.3): `IsRealValuedLattice.isModularLattice`,
-  `IsRealValuedLattice.exists_metricSpace`, `IsRealValuedLattice.completeSpace`,
+* continuous rank lattices (1.2, 1.3): `IsRealValuedLattice.exists_metricSpace`,
+  `IsRealValuedLattice.completeSpace`,
   `IsContinuousRankLattice.exists_isLUB`,
   `IsRealValuedLattice.upperScottContinuous_inf_right`,
   `IsRealValuedLattice.lowerScottContinuous_sup_right`;
@@ -88,11 +88,6 @@ def rankDist {L : Type*} [Lattice L] (val : L → ℝ) (a b : L) : ℝ :=
 /-- README Conventions: the relative rank `rel(a, b) = val(a) − val(a ⊓ b)`. -/
 def relRank {L : Type*} [Lattice L] (val : L → ℝ) (a b : L) : ℝ :=
   val a - val (a ⊓ b)
-
-/-- README 1.1: a real-valued lattice is modular. -/
-theorem IsRealValuedLattice.isModularLattice {L : Type*} [Lattice L] {val : L → ℝ}
-    (h : IsRealValuedLattice val) : IsModularLattice L := by
-  sorry
 
 /-- README 1.2(b): the rank distance of a real-valued lattice is a metric. -/
 theorem IsRealValuedLattice.exists_metricSpace {L : Type*} [Lattice L] {val : L → ℝ}

@@ -50,7 +50,9 @@ A real-valued lattice is a lattice L with a function val : L → ℝ such that:
 
 A continuous rank lattice is a real-valued lattice that is a bounded lattice, with least element ⊥ and greatest element ⊤, such that val(⊥) = 0. Completeness as a lattice is then a theorem (1.3) rather than part of the definition. LSABC26 starts from the rank distance: its metric lattices are the lattices with a modular val for which rd is a metric, and its complete metric lattices are those with ⊥ and ⊤, val(⊥) = 0 and rd complete (src/Lib/ValuedLattice/Basic.lean, `MetricLattice` and `CompleteMetricLattice`). By 1.2(b) and 1.3(c) every continuous rank lattice is a complete metric lattice in that sense. Lean: `IsRealValuedLattice` and `IsContinuousRankLattice`, with rd and rel as `rankDist` and `relRank`.
 
-**Theorem.** A real-valued lattice is modular. Lean: `IsRealValuedLattice.isModularLattice`.
+**Theorem.** A real-valued lattice is modular.
+
+*In Tau Ceti:* `StrictMono.isModularLattice`.
 
 Route: this is Tau Ceti `StrictMono.isModularLattice` for f = val, whose hypotheses are (ii) and (i). A direct argument: let x ≤ z and y be given, and put u = x ⊔ (y ⊓ z) and v = (x ⊔ y) ⊓ z. Then u ≤ v. Apply (i) to the pairs (x, y ⊓ z), (x ⊔ y, z), (x, y) and (y, z), using x ⊓ (y ⊓ z) = x ⊓ y and (x ⊔ y) ⊔ z = y ⊔ z, to get val(u) = val(v). Then (ii) gives u = v. By (ii), val is monotone, and on a continuous rank lattice it takes values in [0, val(⊤)]. Moreover rel(a, b) ≥ 0, and rel(a, b) = 0 exactly when a ≤ b.
 
@@ -130,7 +132,7 @@ Route:
 - *ℚ ∩ [0, 1].* With val the identity, (i) and (ii) hold and (iii) fails (1.1, Checks). So the interval [1/4, 3/4] with val − 1/4, which satisfies (i) and (ii) and vanishes at 1/4, is not a continuous rank lattice: the rational approximations of 1/√2 of 1.1, Checks lie in it from some term on, and no upper bound in it has the limit value. So (e) needs L to be real-valued for the claim that the interval is a continuous rank lattice.
 - *Condition (iv) is needed in (d).* The subgroups of ℤ with the val of 1.1, Checks satisfy (i)–(iii), and the codirected family 2ⁿℤ has meet 0. But 3ℤ ⊔ 0 = 3ℤ, while ⨅_n (3ℤ ⊔ 2ⁿℤ) = ℤ.
 
-(AAC26, SS/MeasuredSystems/DirectedPartialSups.lean, SS/MeasuredSystems/RealValuedLattice.lean, SS/L2Filtrations/AEqTop.lean.)
+(AAC26, SS/MeasuredSystems/DirectedPartialSups.lean, SS/MeasuredSystems/RealValuedLattice.lean, SS/L2Filtrations/AEqTop.lean. AAC26 states the two distributive laws of (d) and the interval of (e) for continuous rank lattices; the form of (d) for a real-valued lattice and the form of (e) for any lattice are this roadmap's.)
 
 ### 1.4 Classical continuous rank lattices
 
@@ -728,7 +730,7 @@ The statement for all L² filtrations and the route below are those of LSABC26 (
 
 Route: first let z = 1_S with S ∈ L. The interval L′ = [⊥, S] with val is a continuous rank lattice by 1.3(e), and for every L² filtration w of L, w|_S = (w_a ⊓ S)_a is an L² filtration of L′, the interval filtration of 3.4 with b = ⊥ and a = S. By 8.1(b), applied in L and in L′ with S the greatest element of L′, M(1_S, w) = ∫ (val(S ⊓ w_a) − [a ≤ 0]·val(S)) da is the first moment m′(w|_S) of w|_S in L′. Since (x_a ⊓ S) ⊓ (y_b ⊓ S) ≤ (x ∗ y)_(a+b) ⊓ S for all a, b, the characterisation of convolution in 7.1, applied in L′, gives x|_S ∗ y|_S ≤ (x ∗ y)|_S. So 7.2(b) and the monotonicity of m′ (8.1(d) in L′, with S the greatest element) give M(1_S, x) + M(1_S, y) = m′(x|_S ∗ y|_S) ≤ m′((x ∗ y)|_S) = M(1_S, x ∗ y). For general z put D(S) = M(1_S, x) + M(1_S, y) − M(1_S, x ∗ y), so that D ≤ 0, and D(⊤) = m(x) + m(y) − m(x ∗ y) = 0 by 8.1(b) and 7.2(b). By 8.1(b) for x, y and x ∗ y, and linearity of the integral, M(z, x) + M(z, y) − M(z, x ∗ y) = ID_D(z), which is ∫ D(z_a) da ≤ 0 because D(⊤) = 0.
 
-For finite-step x and y, 8.2 gives another route: apply it with P = L and deg(S) = M(z, 1_S). This deg is supermodular by 8.1(a), and deg(⊥) = M(z, const_0) = 0. By 8.1(b) and the symmetry of M, M(z, w) = ID_deg(w) for every w.
+For finite-step x and y, 8.2 gives another route: apply it with P = L and deg(S) = M(z, 1_S). This deg is supermodular by 8.1(a), and deg(⊥) = M(z, const_0) = 0. By 8.1(b) and the symmetry of M, M(z, w) = ID_deg(w) for every w. Only this second route uses 8.2; the route above does not, so 8.3 does not wait for 8.2.
 
 *Needs:* 1.3, 3.4, 7.1, 7.2, 8.1.
 

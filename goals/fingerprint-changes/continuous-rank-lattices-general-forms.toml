@@ -1,7 +1,7 @@
 [[section]]
 key = "ContinuousRankLatticesAndFiltrations.1.3"
 from_fp = "5e4f7215731d"
-to_fp = "7d344b2c17b8"
+to_fp = "315a89c7d2dc"
 fp_rule = 1
 kind = "strengthened"
 note = "Items (d) and (e) are now stated for real-valued lattices, and the first claims of (e) for any lattice with a modular function; the statements for continuous rank lattices are their special cases."
@@ -17,7 +17,7 @@ note = "Item (c) now bounds the difference of two mixed moments for all square-i
 [[section]]
 key = "ContinuousRankLatticesAndFiltrations.8.3"
 from_fp = "3ff5f572bcd2"
-to_fp = "fd460a32c5e7"
+to_fp = "f9c3099d48f8"
 fp_rule = 1
 kind = "strengthened"
 note = "The inequality is now required for all square-integrable filtrations, not only for finite-step ones."
@@ -27,5 +27,5 @@ roadmap = "ContinuousRankLatticesAndFiltrations"
 kind = "editorial"
 fp_rule = 1
 sections = 45
-digest = "6c7811a019fa848ccd03ca1605a25e8d2bc6c33ff041ed6a0f5b5c1c2557db73"
-note = "The Summary, the Conventions and the lists of supplied declarations name the new sections on the CAT(0) inequality and on non-expansive convolution and the wider setting of 1.3; 1.1 names a library theorem in its Route and Needs, and the Dependencies of Layer 1 follow; the examples and Dependencies of Layer 8 list the new sections. What each of these sections requires is unchanged."
+digest = "f9e46efcc343c30d3469cefc3c7a3094102e94b1987b59cbaa74eb81ddeff42b"
+note = "The Summary, the Conventions and the lists of supplied declarations name the new sections on the CAT(0) inequality and on non-expansive convolution and the wider setting of 1.3; 1.1 names a library theorem in its Route and Needs and records that the library proves its theorem, and the Dependencies of Layer 1 follow; the examples and Dependencies of Layer 8 list the new sections. What each of these sections requires is unchanged."
