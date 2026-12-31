@@ -1,5 +1,6 @@
 import Mathlib
 import TauCeti.Algebra.Lie.InvariantForm.Basic
+import TauCeti.Geometry.Lie.Exponential.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Basic
 
 /-!
@@ -10,10 +11,8 @@ exhaustive checklist: the quadratic carrier, the double-extension bracket, the M
 theorem, the free nilpotent correspondence, the metric on a connected Lie group and the metric in
 exponential coordinates.
 
-Two headline results are not stated here. The Lorentzian classification (§2.3) needs the oscillator
-algebras as Lie algebras, that is, the double extension as a carrier and not only its bracket. The
-description of the metric in exponential coordinates as the pullback along `exp : L → G` (§4.2)
-needs the exponential map of RepresentationTheory/LieGroups.
+One headline result is not stated here. The Lorentzian classification (§2.3) needs the oscillator
+algebras as Lie algebras, that is, the double extension as a carrier and not only its bracket.
 -/
 
 noncomputable section
@@ -118,6 +117,23 @@ theorem exists_surjective_freeNilpotent [CharZero K] (L : Type*) [LieRing L] [Li
         f.ker := by
   sorry
 
+/-- §4.2: the metric in exponential coordinates, `B(u, ∑ 2 (ad x)^{2n} v / (2n+2)!)`. -/
+def expMetric (L : Type*) [LieRing L] [LieAlgebra ℝ L] (B : BilinForm ℝ L)
+    (x u v : L) : ℝ :=
+  ∑' n : ℕ, (2 / (Nat.factorial (2 * n + 2) : ℝ)) * B u (((LieAlgebra.ad ℝ L x) ^ (2 * n)) v)
+
+/-- §4.2: `θ_x u = ∑ (-ad x)^n u / (n+1)!`, that is, `(1 - exp (-ad x)) / ad x` applied to `u`. -/
+def leftTrivialization (L : Type*) [LieRing L] [LieAlgebra ℝ L] [TopologicalSpace L] (x u : L) :
+    L :=
+  ∑' n : ℕ, ((-1) ^ n / (Nat.factorial (n + 1) : ℝ)) • ((LieAlgebra.ad ℝ L x) ^ n) u
+
+/-- §4.2: `B (θ_x u) (θ_x v)` is the cosh series. -/
+theorem form_leftTrivialization (L : Type*) [LieRing L] [LieAlgebra ℝ L] [TopologicalSpace L]
+    [IsTopologicalAddGroup L] [ContinuousSMul ℝ L] [T2Space L] [FiniteDimensional ℝ L]
+    (B : BilinForm ℝ L) (hB : B.lieInvariant L) (x u v : L) :
+    B (leftTrivialization L x u) (leftTrivialization L x v) = expMetric L B x u v := by
+  sorry
+
 section Group
 
 open TauCeti.Manifold
@@ -139,23 +155,18 @@ theorem exists_biInvariant_metric [ConnectedSpace G]
         g (x * h) (mfderiv I I (· * h) x u) (mfderiv I I (· * h) x v) = g x u v := by
   sorry
 
-end Group
-
-/-- §4.2: the metric in exponential coordinates, `B(u, ∑ 2 (ad x)^{2n} v / (2n+2)!)`. -/
-def expMetric (L : Type*) [LieRing L] [LieAlgebra ℝ L] (B : BilinForm ℝ L)
-    (x u v : L) : ℝ :=
-  ∑' n : ℕ, (2 / (Nat.factorial (2 * n + 2) : ℝ)) * B u (((LieAlgebra.ad ℝ L x) ^ (2 * n)) v)
-
-/-- §4.2: `θ_x u = ∑ (-ad x)^n u / (n+1)!`, that is, `(1 - exp (-ad x)) / ad x` applied to `u`. -/
-def leftTrivialization (L : Type*) [LieRing L] [LieAlgebra ℝ L] [TopologicalSpace L] (x u : L) :
-    L :=
-  ∑' n : ℕ, ((-1) ^ n / (Nat.factorial (n + 1) : ℝ)) • ((LieAlgebra.ad ℝ L x) ^ n) u
-
-/-- §4.2: `B (θ_x u) (θ_x v)` is the cosh series. -/
-theorem form_leftTrivialization (L : Type*) [LieRing L] [LieAlgebra ℝ L] [TopologicalSpace L]
-    [IsTopologicalAddGroup L] [ContinuousSMul ℝ L] [T2Space L] [FiniteDimensional ℝ L]
-    (B : BilinForm ℝ L) (hB : B.lieInvariant L) (x u v : L) :
-    B (leftTrivialization L x u) (leftTrivialization L x v) = expMetric L B x u v := by
+/-- §4.2: the metric in exponential coordinates is the pullback along `exp` of the left translate of
+the quadratic structure. -/
+theorem expMetric_eq_pullback [T2Space G]
+    (Q : InvariantScalarProduct ℝ (GroupLieAlgebra I G)) (x u v : E) :
+    Q.form
+        (mfderiv I I ((mulInvariantExp (I := I) (G := G) x)⁻¹ * ·) (mulInvariantExp (I := I) x)
+          (mfderiv 𝓘(ℝ, E) I (fun y : E ↦ mulInvariantExp (I := I) (G := G) y) x u))
+        (mfderiv I I ((mulInvariantExp (I := I) (G := G) x)⁻¹ * ·) (mulInvariantExp (I := I) x)
+          (mfderiv 𝓘(ℝ, E) I (fun y : E ↦ mulInvariantExp (I := I) (G := G) y) x v)) =
+      expMetric (GroupLieAlgebra I G) Q.form x u v := by
   sorry
+
+end Group
 
 end TauCetiRoadmap.QuadraticLieAlgebras

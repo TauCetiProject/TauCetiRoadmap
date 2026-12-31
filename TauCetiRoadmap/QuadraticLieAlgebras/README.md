@@ -85,8 +85,9 @@ nondegenerate ideal, and base change, whose invariance is Tau Ceti
 Tau Ceti `LinearMap.BilinForm.orthogonal_derivedSeries_one_eq_center`. In finite dimension prove:
 `dim (center L) + dim [L, L] = dim L`; a nondegenerate ideal `I` gives an isometry of
 `L` with `I ⊕ Iᗮ`; hence every finite-dimensional quadratic Lie algebra is an orthogonal direct
-sum of indecomposable ones. An isometric embedding of the adjoint into the coadjoint module is the
-same datum as the form: `L` admits a quadratic structure iff there is an isomorphism of `L`-modules
+sum of indecomposable ones. A symmetric invariant form on `L` is the same datum as a homomorphism of
+`L`-modules `L → L*` equal to its transpose, and it is nondegenerate iff that map is injective; for
+finite-dimensional `L`, a quadratic structure exists iff there is an isomorphism of `L`-modules
 `L ≃ L*` whose associated bilinear form is symmetric.
 
 *Source:* Medina–Revoy, Proposition 1.2 and the remark after it, pp. 554–555 (the dimension
@@ -118,7 +119,8 @@ where `a · f = -f ∘ ad a` is the coadjoint action, and
 
 Prove that this is a quadratic Lie algebra of dimension `dim w + 2 dim b`, that `b*` is an
 isotropic ideal with orthogonal `w × b*`, that `w × b* / b*` is isometric to `w`, and that `b` is a
-subalgebra. In `Suggested.lean`, `cocycle` is `φ` and `bracket` is this bracket.
+subalgebra. In `Suggested.lean`, `cocycle` is `φ`, `bracket` is this bracket and `bracket_leibniz` is
+its Jacobi identity.
 
 *Source:* Medina–Revoy, §0.2, pp. 553–554, and §2.2, pp. 556–557.
 
@@ -181,7 +183,7 @@ In `Suggested.lean` this is `medina_revoy`, with `IsIndecomposable`.
 Figueroa-O'Farrill–Stanciu, Theorem 3.9.
 
 *Needs:* §§1.2, 1.3, 2.1; Tau Ceti `LieAlgebra` Levi decomposition
-(`TauCeti/Algebra/Lie/LeviDecomposition/Solvable.lean`, `exists_leviComplement`).
+(`TauCeti/Algebra/Lie/LeviDecomposition/Solvable.lean`, `TauCeti.exists_leviComplement`).
 
 ### 2.3 The Lorentzian classification
 
@@ -215,8 +217,9 @@ one-dimensional algebra of a positive-definite quadratic algebra `w`. Such a `w`
 sum of its centre and a compact semisimple ideal, on which the extending derivation is inner and
 can be removed, so indecomposability forces `w` to be abelian.
 
-*Source:* Medina–Revoy, §3.3, p. 558 (the oscillator algebras, their isometry classes and the
-classification); Figueroa-O'Farrill–Stanciu, Proposition 5.1 (inner derivations); the simple case
+*Source:* Medina–Revoy, §3.3, p. 558 (the construction of the oscillator algebras and their isometry
+classes); Medina, *Groupes de Lie munis de métriques bi-invariantes* (the classification);
+Figueroa-O'Farrill–Stanciu, Proposition 5.1 (inner derivations); the simple case
 is the argument above.
 
 *Needs:* §§1.1, 1.2, 2.1, 2.2; RepresentationTheory/LieGroups §7.1 (Cartan involution); Tau Ceti
@@ -244,7 +247,9 @@ Prove that a nilpotent Lie algebra of type `d` and index `t` is a quotient `n_{d
 structures on such a quotient correspond, by pullback, to symmetric invariant forms `B` on
 `n_{d,t}` with `rad B = I`. Hence every nilpotent quadratic Lie algebra of type `d` and index `t`
 is `n_{d,t} ⧸ rad B` with the descended form, for a symmetric invariant `B` with
-`rad B ≤ [n_{d,t}, n_{d,t}]` and `C^t(n_{d,t}) ⊄ rad B`; and every such `B` gives one.
+`rad B ≤ [n_{d,t}, n_{d,t}]` and `C^t(n_{d,t}) ⊄ rad B`; and every such `B` gives one. In
+`Suggested.lean` the two directions are `exists_surjective_freeNilpotent` and
+`quadratic_quotient_freeNilpotent`.
 
 *Source:* Benito–de-la-Concepción–Laliena, Proposition 4.1 and Theorem 4.2.
 
@@ -281,22 +286,28 @@ with Lie algebra `L`.
 
 ### 4.1 The metric on the group
 
-Prove that left translation of `B` is a smooth nondegenerate metric on `G`, of the signature of `B`;
-that it is bi-invariant iff `B` is `Ad`-invariant, which holds for connected `G`; and that inversion
-is then an isometry. Conversely the value at `1` of a bi-invariant metric on a connected group is a
+The left translate of `B` and its smoothness are Tau Ceti `TauCeti.leftInvariantBilinearForm` and
+`TauCeti.contMDiff_leftInvariantBilinearForm`, and on a connected group the `Ad`-invariance of `B`
+is equivalent to its invariance under `L`, by `TauCeti.Lie.lieInvariant_iff_adjoint_invariant`; none
+of these assumes positivity. Prove that the left translate is symmetric and nondegenerate, of the
+signature of `B`; that it is right-invariant, hence bi-invariant, iff `B` is `Ad`-invariant; and that
+inversion is then an isometry. Conversely the value at `1` of a bi-invariant metric on a connected group is a
 quadratic structure on its Lie algebra, and the two constructions are inverse. The first statement
 for connected `G` is `exists_biInvariant_metric` in `Suggested.lean`.
 
 *Source:* Ovando, §4; O'Neill, Chapter 11.
 
 *Needs:* §0.2; RepresentationTheory/LieGroups §§0.1, 0.2, 1.1–1.3; Tau Ceti
-`TauCeti.Manifold.ContMDiffNondegenerateMetric`.
+`TauCeti.Manifold.ContMDiffNondegenerateMetric`, `TauCeti.leftInvariantBilinearForm`,
+`TauCeti.contMDiff_leftInvariantBilinearForm` and `TauCeti.Lie.lieInvariant_iff_adjoint_invariant`.
 
 ### 4.2 The metric on the local group
 
 For `x : L` let `θ_x = (1 - exp (-ad x)) / ad x`, the entire function of `ad x`, and define on `L`
 the field of forms `g_x(u, v) = B(θ_x u, θ_x v)`; these are `leftTrivialization` and, by the first
-identity below, `expMetric` in `Suggested.lean`. Prove that
+identity below, `expMetric` in `Suggested.lean`. The series `θ_x`, its summability and its identities
+with `exp` are Tau Ceti `oneSubExpNegDivSelf` at `ad x`. The first identity is
+`form_leftTrivialization`, and the pullback along `exp` is `expMetric_eq_pullback`. Prove that
 `g_x(u, v) = B(u, (2 (cosh (ad x) - 1) / (ad x)²) v)`, that `g_0 = B`, that `g_{-x} = g_x`, and
 that `g_x` is nondegenerate iff `ad x` has no eigenvalue in `2πiℤ ∖ {0}`. On this open set `g` is a
 smooth metric, and it is the pullback by `exp : L → G` of the metric of §4.1. Deduce that on a
@@ -308,7 +319,7 @@ bi-invariant for the Baker–Campbell–Hausdorff group law.
 for `g_x` follows from it, since `θ_x` has adjoint `θ_{-x}` for `B`.
 
 *Needs:* §4.1; RepresentationTheory/LieGroups §§1.4, 3.3, 4.2, 5.3; Tau Ceti
-`TauCeti.lieLocalBCH`.
+`TauCeti.lieLocalBCH`, `mulInvariantExp` and `oneSubExpNegDivSelf`.
 
 **Checks.**
 - Abelian `L`: `g` is the constant metric `B`.
@@ -353,8 +364,12 @@ nilpotent algebra, which is zero.
 This roadmap owns quadratic structures on Lie algebras, double extensions, the structure theorem,
 the free nilpotent description of nilpotent quadratic algebras, and the bi-invariant metric defined
 by a quadratic structure. Compact Lie-algebra metrics obtained by averaging belong to
-RepresentationTheory/LieGroups §5A, and the geometry of the compact semisimple case, with minus the
-Killing form, is its §7.4, while §4.3 here treats every signature; invariant forms as levels of
+RepresentationTheory/LieGroups Layer 5A, and the geometry of the compact semisimple case, with minus the
+Killing form, is its §7.4. The positive-definite case of §§4.1 and 4.3 is RiemannianGeometry §1.3 and
+Tau Ceti's (`TauCeti.leftInvariantMetric_inner_mfderiv_mul_right`,
+`CovariantDerivative.IsLeviCivitaConnection.apply_mulInvariantVectorField` and `curvatureTensor_one`,
+and the Ricci tensor in `TauCeti/Geometry/Manifold/Riemannian/LieGroup/Ricci.lean`), while §§4.1 and
+4.3 here treat every signature; invariant forms as levels of
 affine algebras belong to AffineLieAlgebras.
 
 ## Exact supplier contracts
@@ -371,7 +386,10 @@ affine algebras belong to AffineLieAlgebras.
 `TauCeti.LieModule.invariantForms`,
 `LinearMap.BilinForm.isCompl_center_derivedSeries_one_of_adjointClosed`,
 `LinearMap.BilinForm.isSemisimple_derivedSeries_one_of_adjointClosed`,
-`exists_leviComplement`, `TauCeti.Manifold.ContMDiffNondegenerateMetric` and `TauCeti.lieLocalBCH`.
+`TauCeti.exists_leviComplement`, `TauCeti.Manifold.ContMDiffNondegenerateMetric`, `TauCeti.lieLocalBCH`,
+`TauCeti.leftInvariantBilinearForm`, `TauCeti.contMDiff_leftInvariantBilinearForm`,
+`TauCeti.Lie.lieInvariant_iff_adjoint_invariant`, `mulInvariantExp` and `oneSubExpNegDivSelf`; and,
+for the positive-definite case, the declarations named under Scope and ownership.
 
 ### From NilpotentLieHeightsAndFiltrations
 
