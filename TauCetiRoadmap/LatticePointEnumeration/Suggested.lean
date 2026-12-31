@@ -112,7 +112,7 @@ theorem injective_aeval_inv_X :
     · intro e he hed
       have hne : n - e ≠ n - d := fun h =>
         hed ((tsub_right_inj (hle e he) (hle d hdmem)).1 h)
-      simp [MvPolynomial.coeff_monomial, hne]
+      simp [MvPolynomial.coeff_monomial, hne.symm]
     · intro h; exact absurd hdmem h
   simp [hQ0] at this
   exact hd' this.symm

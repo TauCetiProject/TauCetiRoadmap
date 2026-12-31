@@ -41,8 +41,9 @@ systems and the effect of rounding on these algorithms are left to other roadmap
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
 a Lean name, each with every conclusion the README attaches to it, and the definitions those
-statements need. It is not an exhaustive acceptance test; the other headlines are targets of the
-same standing, stated in prose.
+statements need. Headlines that the pinned Tau Ceti already proves are checked there by name. It is
+not an exhaustive acceptance test; the other headlines are targets of the same standing, stated in
+prose.
 
 Suggested home: `TauCeti/LinearAlgebra/Matrix/` for Layers 1–6 and
 `TauCeti/Combinatorics/SimpleGraph/` with `TauCeti/LinearAlgebra/Matrix/` for Layer 7.
@@ -440,6 +441,11 @@ is weak: equality is allowed.
   [GVL, Theorem 5.2.2, p. 230; B, (1.2.9), p. 10]. Route: one step from
   `IsReducedQR.gram_and_range` and the uniqueness of the Cholesky factor in Tau Ceti.
 
+*In Tau Ceti:* all of this section, in `TauCeti/Analysis/Matrix/QR.lean`: `Matrix.IsReducedQR`,
+`Matrix.exists_unitary_mul_upperTrapezoidal`, `Matrix.exists_isReducedQR`,
+`Matrix.existsUnique_isReducedQR`, `Matrix.IsReducedQR.gram_and_range` and, for the real case,
+`Matrix.IsReducedQR.transpose_eq_cholesky`.
+
 **Checks.**
 - `[[3], [4]] = [[3/5], [4/5]] · [[5]]`.
 - At rank below `n` uniqueness fails: `0 = Q · 0` for every `Q` with orthonormal columns.
@@ -453,8 +459,8 @@ is weak: equality is allowed.
 
 `IsLeastSquaresSolution A b x` says that `x` minimizes `‖b − A x‖₂`. For `𝕜 = ℝ` it is the
 predicate of [GaussianLinearModels](../GaussianLinearModels/README.md) §1.1 for the design
-`Matrix.toEuclideanLin A` (`isLeastSquaresSolution_iff_isLeastSquares`, a proved Check by
-definitional unfolding).
+`Matrix.toEuclideanLin A` (`isLeastSquaresSolution_iff_isLeastSquares`, by definitional
+unfolding).
 
 - **Characterizations** (`isLeastSquaresSolution_tfae`). Over `ℝ` or `ℂ` the following are
   equivalent: `x` is a least-squares solution; the normal equations `Aᴴ A x = Aᴴ b`; the residual
@@ -472,6 +478,12 @@ For real scalars each of these targets is one step from GaussianLinearModels §1
 the design `Matrix.toEuclideanLin A`, through `isLeastSquaresSolution_iff_isLeastSquares`; they
 are owned here for complex scalars and stated over `RCLike` so that one statement serves both.
 
+*In Tau Ceti:* `IsLeastSquaresSolution A b x` is
+`LinearMap.IsLeastSquares (Matrix.toEuclideanLin A) b x` over any `RCLike` field
+(`TauCeti/Analysis/InnerProductSpace/LeastSquares/Basic.lean`). Both headlines are in
+`TauCeti/Analysis/InnerProductSpace/LeastSquares/Matrix.lean`:
+`Matrix.isLeastSquares_toEuclideanLin_tfae` and `Matrix.exists_isLeastSquares_toEuclideanLin`.
+
 **Checks.**
 - `A = [[1], [1]]`, `b = (1, 3)`: the solution is `x = 2`, residual `(−1, 1)`.
 - Negative control for the conjugate transpose: `A = [[1], [i]]`, `b = (1, 0)`. Then
@@ -487,6 +499,9 @@ are owned here for complex scalars and stated over `RCLike` so that one statemen
   [B, Theorem 2.2.5, p. 56, real case; TB, Algorithm 11.2, p. 83]. Route: substitute `A = Q R`
   in the normal equations; `Qᴴ Q = I` reduces them to `Rᴴ R x = Rᴴ Qᴴ b`, and `Rᴴ` is
   invertible.
+
+*In Tau Ceti:* `Matrix.isLeastSquares_toEuclideanLin_iff_of_isReducedQR`
+(`TauCeti/Analysis/InnerProductSpace/LeastSquares/QR.lean`).
 
 **Checks.**
 - `A = [[3], [4]]`, `b = (1, 0)`: `Q = (3/5, 4/5)`, `R = 5`, `x = 3/25`.
@@ -617,7 +632,7 @@ Inputs, not restated:
 - Tau Ceti: the condition number, the real Cholesky factorization and its uniqueness, and the
   identification of the operator norm with the largest singular value.
 - GaussianLinearModels §1.1: least squares for real designs of any rank, of which Layer 6 is the
-  complex matrix form; its least-squares predicate is copied verbatim.
+  complex matrix form; its least-squares predicate is Tau Ceti's `LinearMap.IsLeastSquares`.
 - PerfectAndChordalGraphs §§1.1, 1.4: chordal graphs and perfect elimination orderings, copied
   verbatim, and the theorem of Fulkerson and Gross.
 - IterativeMethodsForLinearSystems (Conventions): the complex spectral radius of a real matrix,
@@ -668,8 +683,8 @@ Left to other roadmaps:
 
 ### From [GaussianLinearModels](../GaussianLinearModels/README.md)
 
-- §1.1: the least-squares predicate for a real design, copied as `IsLeastSquares`, with the
-  normal equations, the projection characterization, existence, uniqueness for injective
+- §1.1: the least-squares predicate for a real design, `LinearMap.IsLeastSquares` in Tau Ceti,
+  with the normal equations, the projection characterization, existence, uniqueness for injective
   designs and the common fitted value, for every rank.
 
 ### From [PerfectAndChordalGraphs](../PerfectAndChordalGraphs/README.md)

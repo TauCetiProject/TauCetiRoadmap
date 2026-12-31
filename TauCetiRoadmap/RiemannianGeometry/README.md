@@ -460,7 +460,7 @@ geodesic calculations also consume R4.7's independently constructed round
 model, whose connection is Tau Ceti's Gauss formula for the inclusion and which
 uses no R3 theorem.
 On [ComplexKahlerGeometry K7.1](../ComplexKahlerGeometry/README.md)'s
-smooth CP^d carrier and [GeneralizedCohomology G4.0b](../GeneralizedCohomology/README.md#g4-generalized-lerayhirsch-thom-and-euler-theory)'s
+smooth CP^d carrier and [GeneralizedCohomology G4.0b](../GeneralizedCohomology/README.md#40-quaternionic-bundle-and-manifold-adapters-g40)'s
 smooth HP^d carrier, construct metrics as the quotients of the round unit
 spheres S^(2d+1) and S^(4d+3) by the circle and unit-quaternion Hopf actions.
 For HP^d consume G4.0b's smooth Hopf quotient submersion and its diffeomorphism
@@ -5631,7 +5631,7 @@ The following contracts specify each supplier and section consumed.
 - [VariationalMethods](../VariationalMethods/README.md) 3.1, 4.1–4.4: compact
   form pairs, the ordered eigenbasis, expansions, Courant–Fischer and the
   counting function, at 𝕜=ℝ, for R5c.
-- [GeneralizedCohomology G4.0b](../GeneralizedCohomology/README.md#g4-generalized-lerayhirsch-thom-and-euler-theory):
+- [GeneralizedCohomology G4.0b](../GeneralizedCohomology/README.md#40-quaternionic-bundle-and-manifold-adapters-g40):
   smooth quaternionic projective and Stiefel carriers, the smooth Hopf
   quotient submersion and its classical homogeneous-space diffeomorphism.
   R1 equips these supplied carriers with its normalized metrics; this

@@ -1642,7 +1642,7 @@ Prove:
   abelian groups, compatibly with pullback and with the connecting maps of the Kummer sequences
   (EtaleCohomologyFoundations §F.1, its finite-coefficient cohomology); and the lift of that abelian
   sheaf one universe up does not change its cohomology, compatibly with the same maps
-  (SchemeAndStackFoundations §2.26, universe invariance of sheaf cohomology).
+  (SchemeAndStackFoundations §2.31, universe invariance of sheaf cohomology).
 
 Route for (a): a Picard package is fixed by its class map, which is onto, and the coboundary criterion; an
 inverse-image package is a left adjoint of the push-forward, unique up to unique isomorphism, with its
@@ -1654,7 +1654,7 @@ extension law fixes the bijection with `H¹(X, 𝔾_m(X))` on classes of lines, 
 fix `c₁`.
 
 *Needs:* §§1.1 and 10.1; EtaleCohomologyFoundations §§0.9 and F.1; SchemeAndStackFoundations §§2.1 and
-2.26.
+2.31.
 
 **Checks.**
 
@@ -1944,7 +1944,7 @@ statement (R₀).
 ### Dependencies
 
 §10.1 uses §1.1 and Mathlib's sheaf cohomology on the small étale site. §10.2 uses §§1.1 and 10.1,
-EtaleCohomologyFoundations §§0.9 and F.1 and SchemeAndStackFoundations §§2.1 and 2.26 (universe
+EtaleCohomologyFoundations §§0.9 and F.1 and SchemeAndStackFoundations §§2.1 and 2.31 (universe
 invariance of sheaf cohomology). §10.3 uses §§1.2–1.4, 6.2, 9.1 and 10.2 and ArithmeticTensorPrices §8.5. §10.4 uses §§4.1–4.5, 10.1 and 10.2, NeronModelsAndSemistableAbelianVarieties §§1.1 and
 2.2 and Mathlib's orders of vanishing and unconditional products. §10.5 uses §§4.1, 4.3, 4.4, 5.4, 10.2 and
 10.4 and NeronModelsAndSemistableAbelianVarieties §1.9.
@@ -2051,7 +2051,7 @@ It leaves to other roadmaps, by section:
   completion, Chow groups with `Pic = CH¹`, the Chow blow-up formula and the Hodge index theorem:
   SchemeAndStackFoundations §§0.9, 0.12, 0.13, 0.14, 0.15, 0.31, 2.1, 2.2, 2.6, 2.7, 2.10, 2.11, 2.15,
   2.22, 3.4, 3.5, 4.9, 4.12, 4.13, 4.16, 4.19, 5.1, 5.7 and 5.10, and the universe invariance of sheaf
-  cohomology, SchemeAndStackFoundations §2.26;
+  cohomology, SchemeAndStackFoundations §2.31;
 - twisted modules of a given weight on `μ_n`-banded gerbes, with weights adding under tensor products and
   weight-zero modules descending: HeightsRationalPointsAndObstructions §2.6a, whose weight is the charge of
   §8.1;
@@ -2155,7 +2155,7 @@ theorem over an infinite field), §4.16 (alterations, finite over a nonempty ope
 §4.19 (de Jong's alteration theorem), §5.1 (Chow groups and `Pic = CH¹`), §5.7
 (the Chow blow-up formula `chow_blowup_formula`), §5.10 (Hodge index on surfaces), §0.31 (the
 completion map of the henselization of a ring of finite type over `ℤ` is regular; used in §4.2), and
-§2.26 (universe invariance of sheaf cohomology: for a site whose
+§2.31 (universe invariance of sheaf cohomology: for a site whose
 topology has an essentially small dense subsite, such as the small étale site of a scheme, and a sheaf
 `G` of abelian groups with values in a universe `u`, the lift of `G` to the universe `u + 1` induces
 isomorphisms on Mathlib's `CategoryTheory.Sheaf.H` in every degree, natural in `G` and compatible with

@@ -638,11 +638,11 @@ section TwistedInflation
 
 variable (p : ℕ) [Fact p.Prime] (K : Type u) [Field K]
 
-/-- The quotient map `G_K → G_K(p)` as a continuous homomorphism: Tau Ceti's
-`Subgroup.quotientMkContinuousMonoidHom` at the supplier's `proPKernel`. -/
+/-- The quotient map `G_K → G_K(p)` as a continuous homomorphism: Mathlib's
+`QuotientTopGroup.mk` at the supplier's `proPKernel`. -/
 noncomputable abbrev absoluteGaloisGroupProPMk :
     Field.absoluteGaloisGroup K →ₜ* absoluteGaloisGroupProP p K :=
-  Subgroup.quotientMkContinuousMonoidHom
+  QuotientTopGroup.mk
     (ProfiniteProPGroups.proPKernel p (Field.absoluteGaloisGroup K))
 
 variable (χ : absoluteGaloisGroupProP p K →ₜ* ℤ_[p]ˣ) (i : ℕ)

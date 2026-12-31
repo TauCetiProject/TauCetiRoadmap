@@ -5,7 +5,7 @@ public import TauCeti.Algebra.BigOperators.Finset.PartialSum
 public import TauCeti.Analysis.Convex.Majorization
 public import TauCeti.Analysis.Convex.PermutationOrbit
 public import TauCeti.Analysis.Convex.DoublyStochasticMatrix
-public import TauCeti.Analysis.Convex.Conjugate
+public import TauCeti.Analysis.Convex.Conjugate.Basic
 public import TauCeti.Probability.Process.EmpiricalMeasure
 public import TauCeti.InformationTheory.KullbackLeibler.Pinsker
 

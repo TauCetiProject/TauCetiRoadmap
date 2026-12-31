@@ -70,11 +70,12 @@ prime, `N` prime to `p`, and `Γ(N) ≤ Γ ≤ SL₂(ℤ)`. Let `Γ_ℚ` be the 
 coset count accompanying CG20, Lemma 8.3. -/
 theorem relIndex_conj_diag_eq_tameIndex_mul (N p : ℕ) (hp : p.Prime) (hpN : p.Coprime N)
     (Γ : Subgroup SL(2, ℤ)) (hΓ : CongruenceSubgroup.Gamma N ≤ Γ) :
-    (ConjAct.toConjAct (TauCeti.diagGL (ι := Fin 2)
+    (ConjAct.toConjAct (GeneralLinearGroup.diagonal (n := Fin 2)
           ![Units.mk0 (p : ℚ) (by exact_mod_cast hp.ne_zero), 1]) •
         Γ.map (SpecialLinearGroup.mapGL ℚ)).relIndex (Γ.map (SpecialLinearGroup.mapGL ℚ)) =
       (p + 1) *
-        (ConjAct.toConjAct (TauCeti.diagGL (ι := Fin 2) ![ZMod.unitOfCoprime p hpN, 1]) •
+        (ConjAct.toConjAct
+              (GeneralLinearGroup.diagonal (n := Fin 2) ![ZMod.unitOfCoprime p hpN, 1]) •
             (Γ.map (SpecialLinearGroup.map (Int.castRingHom (ZMod N)))).map
               SpecialLinearGroup.toGL).relIndex
           ((Γ.map (SpecialLinearGroup.map (Int.castRingHom (ZMod N)))).map

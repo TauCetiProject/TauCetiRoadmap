@@ -431,10 +431,13 @@ inclusion.
   have equal contrast variances, and in the first Check of 1.1 they have the same ordinary kriging
   weights `(0.00710, 0.49230, 0.49290, 0.00770)`, although their covariance matrices differ by
   `𝟏𝟏ᵀ`.
-- Negative control: without a trend (`p = 0`) the only contrast is `0`, and the same random
-  constant changes the simple kriging weights from `(0, 0.49016, 0.49016, 0)` to
-  `(0.00436, 0.49148, 0.49184, 0.00473)`; the contrast hypothesis is what makes the invariance
-  hold.
+- Negative control: with no trend (`p = 0`), every coefficient vector is a contrast because
+  the transposed design matrix takes values in the zero-dimensional trend space. With one
+  observation, take independent centred `ε₀`, `ε₁` and `Y`, each of variance `1`, where `ε₀`
+  is the target and `ε₁` is observed. Adding the same `Y` to both coordinates changes the
+  variance of the contrast `(0, 1)` from `1` to `2`, so the equal-variance hypothesis fails.
+  The mean squared prediction error changes from `1 + w²` to `2 − 2w + 2w²`, and the best
+  weight changes from `0` to `1/2`.
 
 ### 2.6 Ordinary kriging
 
@@ -1107,7 +1110,7 @@ Every result that is not listed in a layer belongs to the
   (`TauCeti/Probability/Distributions/Gaussian/Affine.lean`): affine images.
 - `TauCeti.posSemidef_covMatrix` and
   `TauCeti.integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix`
-  (`TauCeti/Probability/Moments/Covariance.lean`): covariance matrices are positive
+  (`TauCeti/Probability/Moments/Covariance/Basic.lean`): covariance matrices are positive
   semidefinite, and `E⟨B(X − m), X − m⟩ = tr(BΣ)`.
 - `Matrix.PosSemidef.range_toEuclideanLin_toBlocks₂₁_le`
   (`TauCeti/Analysis/Matrix/PosSemidef/Block.lean`): range inclusion in positive semidefinite

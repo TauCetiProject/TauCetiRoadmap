@@ -59,7 +59,7 @@ theorem martingaleOnCover_iff [CompleteSpace E] (μ : Measure Ω) {ι : Type*} [
     MartingaleOnCover μ F f ↔ Martingale f F μ := by
   constructor
   · rintro ⟨hadapted, hrel⟩
-    refine ⟨hadapted, fun i j hij => ?_⟩
+    refine ⟨hadapted, fun {i j} hij => ?_⟩
     obtain ⟨_, _, _, s, hcover, hs⟩ := hrel i j hij
     have hpiece (k : ℕ) :
         (s k).indicator (μ[f j | F i]) =ᵐ[μ] (s k).indicator (f i) :=

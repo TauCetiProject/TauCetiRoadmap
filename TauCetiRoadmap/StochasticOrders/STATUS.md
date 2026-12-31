@@ -1,50 +1,45 @@
-<!--tauceti-status:v1 {"roadmap":"StochasticOrders","to_sha":"b1f62893dc0edf54f08fcd82ee0a71ad9ed3fd70","ts":"2026-12-16T08:48:43Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"transitivity of the likelihood ratio order; closure under monotone maps, log-concave and IFR convolution (3.4)","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"centred convex order and variance for the dispersive order (5.1); Lorenz curves, Gini index, majorization (5.3-5.4)","state":"partial"}],"readme_sha":"cd224f61573750e4c61b3146e8ee416a539e9bac8e6109200374993b3a2d74de","roadmap":"StochasticOrders","to_sha":"b1f62893dc0edf54f08fcd82ee0a71ad9ed3fd70"}-->
+<!--tauceti-status:v1 {"roadmap":"StochasticOrders","to_sha":"e2c8ac2987a2e87e2003d6742532d36824f7ad20","ts":"2026-12-29T21:58:14Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"martingale and submartingale couplings (4.2); cut criterion (4.3); mixtures and equality (4.4); MRL implies icx (4.5)","state":"partial"},{"id":"Layer 5","remaining":"centred convex order of dispersive laws DispersiveLE.convexOrderLE_map_sub and the variance inequality (5.1)","state":"partial"}],"readme_sha":"cd224f61573750e4c61b3146e8ee416a539e9bac8e6109200374993b3a2d74de","roadmap":"StochasticOrders","to_sha":"e2c8ac2987a2e87e2003d6742532d36824f7ad20"}-->
 # Status: StochasticOrders
 
-This file documents the status of the StochasticOrders roadmap up until `b1f6289` (2026-12-16T08:48:43Z). There may have been subsequent updates.
+This file documents the status of the StochasticOrders roadmap up until `e2c8ac2` (2026-12-29T21:58:14Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layers 1 and 2 are done: the usual order on the line and on partially ordered Polish spaces, including the ordered-coupling theorem. Layer 3 is done except for transitivity of the likelihood ratio order and closure under maps and convolution. Layer 5 has begun with the dispersive and star orders. Layer 4, on the convex-type orders and martingale couplings, has not begun.
+**At a glance.** Layers 1–3 are done. They cover the usual order on the line and on partially ordered Polish spaces, with the ordered-coupling theorem, and the hazard-rate, likelihood-ratio and mean-residual-life orders. Layer 4 has its first section, the convex-type orders with their stop-loss and quantile forms, together with closure under convolution. Its martingale couplings, cut criterion and mean-residual-life implication have not begun. Layer 5 is done except for the centred convex order of dispersive laws.
 
 ### Named results
 
-- **The ordered-coupling theorem of Strassen and Kamae–Krengel–O'Brien** — on a Polish space with a closed order relation, one law lies below another in the usual order exactly when some coupling of the two is carried by ordered pairs ([`stochasticLE_iff_exists_isCoupling`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Coupling.html#TauCeti.stochasticLE_iff_exists_isCoupling)).
-- **The density form of the likelihood ratio order** — for finite measures with densities f and g against an s-finite measure, the order holds exactly when f(y)g(x) ≤ f(x)g(y) for almost every ordered pair x ≤ y ([`likelihoodRatioLE_withDensity_iff`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/LikelihoodRatio.html#TauCeti.likelihoodRatioLE_withDensity_iff)).
-- **The likelihood ratio order as an order of conditional laws** — two laws on ℝ are in the likelihood ratio order exactly when every conditional law of the first lies below the corresponding conditional law of the second in the usual order ([`likelihoodRatioLE_iff_cond`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Conditional.html#TauCeti.likelihoodRatioLE_iff_cond)).
-- **Likelihood ratio monotonicity of the classical families** — Poisson laws increase with the rate, binomial laws with the number of trials and the success probability, Gamma laws with the shape and as the rate falls ([`likelihoodRatioLE_gammaMeasure`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gamma/StochasticOrder.html#TauCeti.likelihoodRatioLE_gammaMeasure)), and Gaussian laws of a common variance with the mean, degenerate cases included.
-- **The star order is the dispersive order of the logarithms** — for laws on (0, ∞), the ratio of the quantile functions is nondecreasing exactly when the laws of the logarithms are dispersively ordered ([`starOrderLE_iff_dispersiveLE_map_log`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Dispersive.html#TauCeti.starOrderLE_iff_dispersiveLE_map_log)).
+- **The ordered-coupling theorem of Strassen and Kamae–Krengel–O'Brien.** On a Polish space with a closed order relation, one law lies below another in the usual order exactly when some coupling of the two is carried by ordered pairs ([`stochasticLE_iff_exists_isCoupling`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Coupling.html#TauCeti.stochasticLE_iff_exists_isCoupling)).
+- **The density form of the likelihood ratio order.** For finite measures with densities f and g, the order holds exactly when f(y)g(x) ≤ f(x)g(y) for almost every ordered pair x ≤ y ([`likelihoodRatioLE_withDensity_iff`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/LikelihoodRatio.html#TauCeti.likelihoodRatioLE_withDensity_iff)).
+- **The quantile forms of the convex-type orders.** The increasing convex order compares upper quantile integrals ([`increasingConvexOrderLE_iff_quantile`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/IncreasingConvex.html#TauCeti.increasingConvexOrderLE_iff_quantile)), or equivalently stop-loss transforms. The convex order asks for equal means and reversed lower quantile integrals ([`convexOrderLE_iff_quantile`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Convex.html#TauCeti.convexOrderLE_iff_quantile)).
+- **The Lorenz order is the convex order of the normalised laws.** For laws with positive means, μ is below ν in the Lorenz order exactly when μ scaled to mean one is below ν scaled to mean one in the convex order ([`lorenzOrderLE_iff_convexOrderLE`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Lorenz.html#TauCeti.lorenzOrderLE_iff_convexOrderLE)). On empirical laws with equal positive totals this becomes [majorization](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Empirical.html#TauCeti.majorizes_iff_lorenzOrderLE).
+- **The Gini index as a mean difference.** The Gini index is the mean absolute difference of two independent draws divided by twice the mean ([`giniIndex_eq_integral_abs_sub`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Lorenz.html#TauCeti.giniIndex_eq_integral_abs_sub)), and it is [monotone in the Lorenz order](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Lorenz.html#TauCeti.LorenzOrderLE.giniIndex_le).
 
 ### Notable definitions and infrastructure
 
-- **The usual order on preordered spaces**, defined by comparing the masses of measurable upper sets ([`StochasticLE`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/UpperSets.html#TauCeti.StochasticLE)). On ℝ it reduces to comparing distribution functions, and it is closed under finite products and the [sequential construction](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Sequential.html#TauCeti.StochasticLE.compProd).
-- **The four refinements of the usual order**: [hazard rate](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/HazardRate.html#TauCeti.HazardRateLE), reversed hazard rate, [likelihood ratio](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/HazardRate.html#TauCeti.LikelihoodRatioLE) and mean residual life. Each is stated cross-multiplied, so every law is covered without junk values. Likelihood ratio implies both hazard orders, each hazard order implies the usual order, and hazard rate implies mean residual life.
-- **The dispersive and star orders**, read off quantile functions ([`DispersiveLE`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Dispersive.html#TauCeti.DispersiveLE), [`StarOrderLE`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Dispersive.html#TauCeti.StarOrderLE)). These are the base for Lorenz curves and the Gini index.
+- **The usual order on preordered spaces** compares the masses of measurable upper sets ([`StochasticLE`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/UpperSets.html#TauCeti.StochasticLE)). On ℝ it reduces to comparing distribution functions. It is closed under products, mixtures, weak limits and the [sequential construction](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Sequential.html#TauCeti.StochasticLE.compProd).
+- **The refinements of the usual order**: [hazard rate](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/HazardRate.html#TauCeti.HazardRateLE), reversed hazard rate, [likelihood ratio](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/HazardRate.html#TauCeti.LikelihoodRatioLE) and mean residual life. Each is stated cross-multiplied, so it covers every law without junk values. With them come all the implications, the order properties and closure under monotone maps and log-concave and IFR convolution.
+- **The Lorenz curve** is the lower quantile integral divided by the mean ([`lorenzCurve`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Lorenz.html#TauCeti.lorenzCurve)). Because it is defined through quantiles, the Lorenz order, the Gini index and the star-to-Lorenz implication ([`StarOrderLE.lorenzOrderLE`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Lorenz.html#TauCeti.StarOrderLE.lorenzOrderLE)) all reduce to the quantile form of the convex order.
 
 ### Roadmap coverage
 
-- **Layers 1 and 2 are done.** Layer 1 has test functions, mixtures and closure under weak limits ([`cdf_le_of_tendsto`](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/WeakLimit.html#MeasureTheory.Measure.cdf_le_of_tendsto)). The previous snapshot listed weak limits as missing, but the theorem is in the tree. Layer 2 has upper sets, both directions of the ordered-coupling theorem, the sequential construction and products.
-- **Layer 3 is partial.** The following are done:
-  - the definitions (3.1);
-  - the density, conditional-law, residual-life and hazard-function characterisations (3.3);
-  - the parameter families (3.5);
-  - the implications (3.2), except transitivity of the likelihood ratio order.
-
-  Closure under monotone maps and convolution (3.4) is untouched.
-- **Layer 4 is untouched.** The tree index has no convex-type order at all.
+- **Layers 1, 2 and 3 are done.**
+- **Layer 4 is partial.**
+  - 4.1 is done.
+  - In 4.4, convolution is done. Mixtures (`ConvexOrderLE.bind`) and the equality criterion (`eq_of_convexOrderLE_of_integral_eq`) are absent.
+  - 4.2, 4.3 and 4.5 are untouched: the martingale and submartingale couplings, the Karlin–Novikoff cut criterion, and mean residual life implying the increasing convex order.
 - **Layer 5 is partial.**
-  - 5.2 is done.
-  - 5.1 has the definition, reflexivity, transitivity and the common-left-endpoint theorem. It lacks the centred convex order and the variance inequality.
-  - Lorenz curves, the Gini index and majorization (5.3–5.4) are untouched.
+  - 5.2, 5.3 and 5.4 are done.
+  - 5.1 lacks the centred convex order (`DispersiveLE.convexOrderLE_map_sub`) and the variance inequality.
 
 ## The frontier
 
-- **Closure under monotone maps (3.4).** The likelihood ratio and hazard rate orders should be preserved by nondecreasing maps. The conditional and residual-life characterisations should make this direct.
-- **Log-concave and IFR convolution (3.4).** The density form is now in place, and so is [`LogConcave`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/LogConcave.html#TauCeti.LogConcave). What remains is the composition argument for totally positive kernels of order two.
-- **Transitivity of the likelihood ratio order (3.2).** This is the last missing order property. It should hold for laws whose densities are positive on a common interval, and the density form now gives a route to it.
-- **The increasing convex order (4.1).** Layer 4 needs its definition with the stop-loss and quantile forms. The [layer-cake formula](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/LayerCake.html#MeasureTheory.Integrable.integral_max_sub_zero_eq_integral_measureReal_Ioi) is ready. The convex order this layer is meant to take from MeansMajorizationAndDiscreteInequalities does not appear in the tree index, so it is a prerequisite.
-- **Lorenz curves and the rest of Layer 5 (5.1, 5.3–5.4).** The centred convex order of dispersive laws, Lorenz curves, star-implies-Lorenz and the Gini index all go through 4.1's quantile form, so they wait on it.
+- **Centred convex order of dispersive laws (5.1).** The lower-quantile form of the convex order is now proved, and the README's route needs nothing else: for dispersively ordered laws, the centred quantile difference is nondecreasing with integral zero. The variance inequality follows from it.
+- **Cut criterion and mean residual life (4.3, 4.5).** Both need only the stop-loss form of 4.1, which is in place. They are the Karlin–Novikoff crossing criterion and the implication from the mean residual life order to the increasing convex order, with its residual-life form.
+- **Mixtures for the convex order (4.4).** The stop-loss transform of a mixture is the average of the stop-loss transforms of its components, so this needs only 4.1 and does not wait on the couplings.
+- **Strassen's theorem on the line and the submartingale coupling (4.2).** The tree has a [Strassen dilation theorem](https://taucetiproject.org/docs/TauCeti/Probability/StochasticOrder/Strassen.html#TauCeti.exists_dilation_of_convexOrder) (Shaked–Shanthikumar 7.A.1). The index does not show whether it matches the compact-case step the README calls for. The general case still needs the truncation and tightness argument, and the decomposition through a stochastically larger intermediate law comes after that.
+- **Equality in the convex order (4.4).** This waits on the martingale kernel of 4.2 and strict Jensen.
