@@ -189,7 +189,10 @@ theorem IsPositiveValuation.exists_isLUB_tendsto_of_monotone {L : Type*} [Lattic
 
 /-- README 5.1(a): in a join-semilattice with a topology having `SupConvergenceClass`, a closed set
 that is closed under `⊔` contains every least upper bound of each of its nonempty subsets. In a
-complete lattice this gives `sSup A ∈ C`, with `isLUB_sSup A`. -/
+complete lattice this gives `sSup A ∈ C`, with `isLUB_sSup A`. Route: the joins of the nonempty
+finite subsets of `A` form a nonempty directed subset of `C` with least upper bound `a`; as a net
+indexed by itself it tends to `a`, so `a ∈ C` by Mathlib's `IsClosed.mem_of_tendsto`. For a linear
+order with its order topology and `A = C` this is Mathlib's `IsLUB.mem_of_isClosed`. -/
 theorem IsClosed.isLUB_mem_of_supClosed {K : Type*} [SemilatticeSup K] [TopologicalSpace K]
     [SupConvergenceClass K] {C : Set K} (hC : IsClosed C) (hsup : SupClosed C) {A : Set K}
     (hAC : A ⊆ C) (hA : A.Nonempty) {a : K} (ha : IsLUB A a) : a ∈ C := by
@@ -197,7 +200,8 @@ theorem IsClosed.isLUB_mem_of_supClosed {K : Type*} [SemilatticeSup K] [Topologi
 
 /-- README 5.1(a), dual half: in a meet-semilattice with a topology having `InfConvergenceClass`, a
 closed set that is closed under `⊓` contains every greatest lower bound of each of its nonempty
-subsets. -/
+subsets. For a complete linear order with its order topology and `A = C` this gives Mathlib's
+`IsClosed.sInf_mem`. -/
 theorem IsClosed.isGLB_mem_of_infClosed {K : Type*} [SemilatticeInf K] [TopologicalSpace K]
     [InfConvergenceClass K] {C : Set K} (hC : IsClosed C) (hinf : InfClosed C) {A : Set K}
     (hAC : A ⊆ C) (hA : A.Nonempty) {a : K} (ha : IsGLB A a) : a ∈ C := by
@@ -206,7 +210,9 @@ theorem IsClosed.isGLB_mem_of_infClosed {K : Type*} [SemilatticeInf K] [Topologi
 /-- README 5.3(a), (b): a nonempty closed sublattice `S` of a continuous rank lattice contains its
 meet `s₀` and its join, and `S`, with these as least and greatest elements and with
 `val − val(s₀)`, is a continuous rank lattice. With `val` itself the least element would have
-value `val(s₀)`, which is not `0` unless `s₀ = ⊥`. -/
+value `val(s₀)`, which is not `0` unless `s₀ = ⊥`. Route: the metric of `L` is complete
+(README 4.1), so `S` is complete as a closed subset (Mathlib's `IsClosed.completeSpace_coe`), and
+README 4.1 applies to `S`. -/
 theorem IsContinuousRankLattice.isContinuousRankLattice_of_isClosed {L : Type*}
     [CompleteLattice L] [MetricSpace L] {val : L → ℝ} (h : IsContinuousRankLattice val)
     (hd : ∀ a b, dist a b = rankDist val a b) (S : Sublattice L) (hS : IsClosed (S : Set L))
