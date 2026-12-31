@@ -1662,9 +1662,10 @@ It leaves the following to the roadmaps named:
   representations are HigherTeichmullerTheoryDictionary Layer 4.
 - Symmetric spaces and their discrete subgroups are RealSemisimpleLieGroups Layer 5; the Jordan
   decomposition and the Jordan projection are RealSemisimpleLieGroups §2.6, and the spectral radius
-  formula `λ(g) = lim_{n→∞} μ(gⁿ)/n` is RealSemisimpleLieGroups §5.9. The first is stated there for
-  connected Lie groups with semisimple Lie algebra and any centre, the second for those that carry a
-  `CartanInvolution` datum, whose centre is then finite (RealSemisimpleLieGroups §2.2).
+  formula `λ(g) = lim_{n→∞} μ(gⁿ)/n` is RealSemisimpleLieGroups §5.9. The decomposition is stated
+  there for every Lie group with semisimple Lie algebra and any centre, the projection for the
+  connected ones, and the formula for the connected ones that carry a `CartanInvolution` datum, whose
+  centre is then finite (RealSemisimpleLieGroups §2.2).
 - Lattices are Tau Ceti's `Subgroup.IsLattice` with ProbabilisticAndMetricNumberTheory §4.9a; closed
   subgroups of finite covolume and the Chabauty space are LatticesInLieGroups §§1.1 and 2.2, on the
   Fell topology of RandomClosedSetsAndBooleanModels §1.1.
@@ -1770,16 +1771,16 @@ compared with those of 3.1); §5.1 (limit sets); §5.2 (`Hull(A)`).
 §4.4 (parabolic subgroups and `G/P`), §5.3 (the invariant metric and curvature), §5.5 (rank one, the
 vector-valued distance), §5.6 (discrete subgroups acting on `G/K`), §5.7 (complex hyperbolic space).
 
-§2.6 (the Jordan decomposition and the Jordan projection): for a connected Lie group `G` with
+§2.6 (the Jordan decomposition and the Jordan projection): for a Lie group `G` with
 semisimple Lie algebra `𝔤₀`, a Cartan involution, a maximal abelian `𝔞 ⊆ 𝔭` and a positive system,
 every `g ∈ G` is uniquely `g = g_e g_h g_u` with pairwise commuting factors, `Ad(g_e)` semisimple with
-eigenvalues of modulus `1`, `g_h = lieExp X` with `X` hyperbolic and `g_u` unipotent; the Jordan
-projection `λ(g) ∈ 𝔞̄⁺` is the element of the closed chamber conjugate to `X`. Used: conjugation
-invariance, `λ(gⁿ) = nλ(g)`, `λ(g⁻¹) = ι(λ(g))`, the moduli `e^{α(λ(g))}` and `1` of the
-eigenvalues of `Ad(g)`, and `λ(g) = diag(log|λ₁(g)|, …, log|λ_d(g)|)` for `SL_d(ℝ)` with the
-standard data, in 3.1 and 3.2. §5.9 (the Jordan projection as asymptotic displacement): for such `G`
-with a `CartanInvolution` datum, `λ(g) = lim_{n→∞} d_𝔞(o, gⁿ·o)/n`, with `d_𝔞` the vector-valued
-distance of §5.5, that is `λ(g) = lim_{n→∞} μ(gⁿ)/n`; used in 3.2.
+eigenvalues of modulus `1`, `g_h = lieExp X` with `X` hyperbolic and `g_u` unipotent; for connected
+`G` the Jordan projection `λ(g) ∈ 𝔞̄⁺` is the element of the closed chamber conjugate to `X`.
+Used: conjugation invariance, `λ(gⁿ) = nλ(g)`, `λ(g⁻¹) = ι(λ(g))`, the moduli `e^{α(λ(g))}` and
+`1` of the eigenvalues of `Ad(g)`, and `λ(g) = diag(log|λ₁(g)|, …, log|λ_d(g)|)` for `SL_d(ℝ)`
+with the standard data, in 3.1 and 3.2. §5.9 (the Jordan projection as asymptotic displacement):
+for connected such `G` with a `CartanInvolution` datum, `λ(g) = lim_{n→∞} d_𝔞(o, gⁿ·o)/n`, with
+`d_𝔞` the vector-valued distance of §5.5, that is `λ(g) = lim_{n→∞} μ(gⁿ)/n`; used in 3.2.
 
 ### From TauCetiRoadmap.LatticesInLieGroups
 
