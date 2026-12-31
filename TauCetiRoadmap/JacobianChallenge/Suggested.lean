@@ -8,9 +8,9 @@ public import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
-public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Fppf
-public import TauCeti.AlgebraicGeometry.PicardFunctor.Fppf
-public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf
+public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Fppf.Basic
+public import TauCeti.AlgebraicGeometry.PicardFunctor.Fppf.Basic
+public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf.Basic
 
 /-!
 # The Jacobian challenge: target signatures

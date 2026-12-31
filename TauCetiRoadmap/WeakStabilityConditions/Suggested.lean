@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic
 import TauCeti.CategoryTheory.Triangulated.Slicing.Basic
-import TauCeti.CategoryTheory.Triangulated.TStructure.Heart
+import TauCeti.CategoryTheory.Triangulated.TStructure.Heart.Basic
 
 /-!
 # Weak stability conditions: target signatures

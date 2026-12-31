@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.RingTheory.MvPolynomial.Finrank
-import TauCeti.RingTheory.MvPolynomial.LineRestriction
+import TauCeti.RingTheory.MvPolynomial.Line.Restriction
 
 /-!
 # Polynomial partitioning and incidences: target signatures

@@ -2157,7 +2157,8 @@ below.
 
 All declarations below are proved at the pin; paths are under `TauCeti/`.
 
-- *Resolvents* (`Topology/Algebra/Module/LinearPMap/Resolvent/`): `LinearPMap.resolventSet`,
+- *Resolvents* (`Topology/Algebra/Module/LinearPMap/Resolvent/`):
+  `LinearPMap.continuousResolventSet`,
   `LinearPMap.resolvent` (the continuous inverse of `λ • I − A`, junk off the resolvent set),
   `ContinuousLinearMap.resolvent_toPMap_top` (agreement with Mathlib's resolvent for continuous
   operators), `LinearPMap.HasCompactResolvent` (some resolvent compact) with

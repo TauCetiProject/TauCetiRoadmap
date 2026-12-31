@@ -327,7 +327,7 @@ theorem surface_realization (hdim : Module.finrank ℝ E = 2)
     (K : M → ℝ) (hK : ∀ x, (leviCivitaConnection I₀ M).HasSectionalCurvatureAt
       (isMetricCompatible_leviCivitaConnection I₀) x (K x)) :
     ∃ (X H V : ∀ y : Y, TangentSpace I₁ y) (μ : Measure Y),
-      (∀ y, mfderiv I₁ (I₀).tangent ι y (X y) = TauCeti.Manifold.geodesicSpray I₀ M (ι y)) ∧
+      (∀ y, mfderiv I₁ (I₀).tangent ι y (X y) = (leviCivitaConnection I₀ M).geodesicSpray (ι y)) ∧
       IsGKSystem X H V (fun y => K (ι y).proj) ∧
       IsFiniteMeasure μ ∧ μ.IsOpenPosMeasure ∧ IsGKMeasure μ X H ∧
       Measure.map (fun y => (ι y).proj) μ = TauCeti.riemannianVolume I₀ M := by
@@ -405,7 +405,7 @@ theorem symmetricDerivative_spray (p : TensorField E M m) (hp : SmoothSymmetric 
     (∃! q : TensorField E M (m + 1), IsSymmetricDerivative p q) ∧
     ∀ q : TensorField E M (m + 1), IsSymmetricDerivative p q →
       ∀ z : TangentBundle I₀ M, (mfderiv (I₀).tangent 𝓘(ℝ, ℂ) (diagonal p) z
-        (TauCeti.Manifold.geodesicSpray I₀ M z) : ℂ) = diagonal q z := by
+        ((leviCivitaConnection I₀ M).geodesicSpray z) : ℂ) = diagonal q z := by
   sorry
 
 /-- Integrating a potential along a geodesic gives just the endpoint difference.
