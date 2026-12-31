@@ -259,21 +259,30 @@ by value and derivative. AFW06 Lemma 5.1, AFW10 Theorem 5.7.
 
 *Needs:* §3.1; SobolevDifferentialForms §2.1, §3.1, §3.4, §5.1, §5.4; MixedAndNonconformingFiniteElements §4.2;
 Tau Ceti `Affine.Simplex.isLipschitzDomain_interior_closedInterior`, `SimplicialMesh.restrict_domainOpens`,
-`SimplicialMesh.restrict_domain`.
+`SimplicialMesh.restrict_domain`, `TauCeti.hasWeakExtDerivOn_sign_smul_iff`.
 
-**Checks.** Across $x=0$ the form $\operatorname{sign}(x)\,dx$ has matching tangential traces and weak
-derivative zero. Replacing $dx$ by $dy$ gives a singular derivative on the interface.
+**Checks.** On a planar domain meeting $x=0$, apply `TauCeti.hasWeakExtDerivOn_sign_smul_iff`.
+The form $\operatorname{sign}(x)\,dx$ has matching tangential traces and weak derivative zero since
+$dx\wedge dx=0$. Replacing $dx$ by $dy$ gives a singular derivative on the interface since
+$dx\wedge dy\ne0$.
 
 ### 3.3 Classical elements and vector proxies
 
-Identify degree zero with continuous Lagrange elements of the same degree and top degree with broken polynomials
-times volume. For $n\ge2$ use $v\mapsto\iota_v\mathrm{vol}$ to identify $T_r^{n-1}$ with Raviart–Thomas order
+Use `TauCeti.W1p.equivWpForm` at $p=2$ to identify the assembled zero-forms with continuous Lagrange
+elements of the same degree. Under `TauCeti.WpForm.valueEquivOfFinrankLE` identify the assembled
+top forms with broken polynomials times volume.
+
+For $n\ge2$ use $v\mapsto\iota_v\mathrm{vol}$ to identify $T_r^{n-1}$ with Raviart–Thomas order
 $r-1$. For a facet oriented by a chosen normal first, trace gives the normal flux. For a positively ordered cell
 and an interior one-form test $\eta$ the wedge equals $(-1)^{n-1}\eta(v)\mathrm{vol}$. Thus the moment
 conditions give the existing flux interpolant. Identify assembled families with `rtFamilies` using one normal
 per shared facet. For $n=1$ the proxy is scalar multiplication of the unit $0$-form, $RT_k=P_{k+1}$
-with matching endpoint values, and divergence is differentiation. Prove the weak divergence equivalence
-against scalar tests for $L^2$ fields, without assuming a full weak gradient.
+with matching endpoint values, and divergence is differentiation.
+
+Verify $\iota_v\mathrm{vol}=\star v^\flat$ with the chosen orientation. Apply
+`Orientation.hasWeakExtDerivOn_covectorHodgeStar_iff_hasWeakDivergenceOn` to identify the graph of
+weak $d$ in degree $n-1$ with the divergence graph on $L^2$ fields. Restrict this identification to
+the assembled Raviart–Thomas space and recover `rtDivergenceGraph` without assuming a full weak gradient.
 
 In three dimensions use $v^\flat$ in degree one. Identify $T_r^1$ with Nédélec order $r-1$ by the highest
 homogeneous part's $x\cdot v=0$ test. Intertwine the trimmed sequence with `TauCeti.polynomial_deRham_exact`.
@@ -283,7 +292,10 @@ $\int w\cdot\phi=\int v\cdot\operatorname{curl}\phi$ for all compactly supported
 graph norms. AFW10 §§4.1–4.2, 5.2.
 
 *Needs:* §3.2; GalerkinMethodsAndLagrangeFiniteElements §4.1, §4.2; MixedAndNonconformingFiniteElements
-§§4.1–4.3, §6.1; SobolevDifferentialForms §1.2, §3.5, §3.6; IncompressibleFluids §1.1.
+§§4.1–4.3, §6.1; SobolevDifferentialForms §1.2, §3.5, §3.6; IncompressibleFluids §1.1;
+Tau Ceti `W1p.equivWpForm`, `WpForm.valueEquivOfFinrankLE`,
+`Orientation.hasWeakExtDerivOn_covectorHodgeStar_iff_hasWeakDivergenceOn`,
+`SimplicialMesh.mem_rtDivergenceGraph_of_hasWeakDivergenceOn`.
 
 **Checks.** Across $z=0$ a nonzero jump parallel to $e_3$ is allowed in $H(\mathrm{curl})$ and excluded in
 $H(\mathrm{div})$. A nonzero jump parallel to $e_1$ reverses this. A reflection negates the volume form.
@@ -596,7 +608,7 @@ a different answer.
 
 ### 6.4 Near-identity estimate and correction
 
-Prove for $v_h\in S_h^k$ that
+Use the interval pair below for $n=1$. For $n\ge2$ prove for $v_h\in S_h^k$ that
 
 $$
 \|(1-Q_{\epsilon,h}^k)v_h\|_{2,K}\le C\epsilon\|v_h\|_{2,\omega_K}.
@@ -616,23 +628,24 @@ fixes $S_h^k$, has that range and is uniformly bounded on $W^k$. For $u\in V^k$ 
 by applying $Q^{k+1}$ to both sides and using injectivity on $S_h^{k+1}$. Give the graph restriction and uniform
 bound (`exists_uniform_projections`). AFW06 Theorem 5.6, AFW10 Theorem 5.9 and CW Corollary 5.3.
 
-**Compatibility with Raviart–Thomas elements.** For $n\ge2$ take the last pair
-$T_{k+1}^{n-1}\to P_k^n$ and for $n=1$ take $P_{k+1}^0\to P_k^1$. Under the mesh hypotheses of
-this layer, transport the last two projections through the isometries of §3.3. Show that these are
-projections onto `rtFamiliesL2 k` and `brokenPolyLp 2 k`, respectively, and that they send weak divergence
-pairs into `rtDivergenceGraph`. Use `mem_rtFamiliesL2_iff` and `mem_rtDivergenceGraph_iff` to recover
-the cellwise identities.
+**Compatibility with Raviart–Thomas elements.** In dimension one every compatible sequence reduces to
+$P_{k+1}^0\to P_k^1$. For `exists_uniform_projections` use
+`SimplicialMesh.exists_boundedCommutingProjection_div_one` with the adjacent-length bound $\tau$.
+Transport the pair through §3.3 to get the two cochain projections with the same uniform bound.
+The smoothing in §6.3 still applies to weak cycles in §7.1.
 
-Tau Ceti's pressure reconstruction criterion characterizes the existence of this last pair. On
-intervals the divergence square is the only square. Compare
-[Tau Ceti PR #74510](https://github.com/TauCetiProject/TauCeti/pull/74510)
-for uniformly comparable adjacent lengths. For $n\ge2$ compare
-[Tau Ceti PR #74965](https://github.com/TauCetiProject/TauCeti/pull/74965) on shape-regular meshes
-with connected stars. Here the same flux projection must also commute with the preceding differential.
+For $n\ge2$, when the sequence ends in $T_{k+1}^{n-1}\to P_k^n$, transport the last two
+projections through §3.3. Show that they project onto `rtFamiliesL2 k` and
+`brokenPolyLp 2 k` and send weak divergence pairs into `rtDivergenceGraph`. Use
+`mem_rtFamiliesL2_iff` and `mem_rtDivergenceGraph_iff` to recover the cellwise identities.
+These are the properties of the pair in `SimplicialMesh.exists_boundedCommutingProjection_div`
+on shape-regular meshes with connected stars. Here the same flux projection must also commute
+with the preceding differential.
 
 *Needs:* §§6.1–6.3, §3.3, §4.2; Tau Ceti `ContinuousLinearMap.exists_isProj_of_mul_norm_le`,
 `ContinuousLinearMap.exists_commutingProjection_of_mul_norm_le`, `SimplicialMesh.mem_rtFamiliesL2_iff`,
-`SimplicialMesh.mem_rtDivergenceGraph_iff`.
+`SimplicialMesh.mem_rtDivergenceGraph_iff`, `SimplicialMesh.exists_boundedCommutingProjection_div_one`,
+`SimplicialMesh.exists_isShapeRegular_not_exists_bounded_divergence_projection`.
 
 **Checks.** If $Q=3P/4$ for a projection $P$, correction gives $P$. The corrected top map cannot in general be
 the orthogonal projection of §2.3. On one interval with Whitney elements that would force the slope of the
@@ -647,7 +660,7 @@ by $C$, endpoint evaluation on the two outer affine pieces bounds the change in 
 difference by $O(C\delta^{1/4})$. Commutation bounds that difference for the projected $v_w$ by
 $C\sqrt\delta\,\|v_w'\|_2=C\delta^{1/4}$. Hence $1\le C' C\delta^{1/4}$ for a fixed $C'$.
 Thus shape regularity alone cannot give the uniform bounds. For the obstruction at every fixed
-Raviart–Thomas order see [Tau Ceti PR #74432](https://github.com/TauCetiProject/TauCeti/pull/74432).
+Raviart–Thomas order use `SimplicialMesh.exists_isShapeRegular_not_exists_bounded_divergence_projection`.
 
 ## Layer 7: Cohomology, approximation and convergence
 
@@ -799,9 +812,9 @@ before implementation and coordinate with the author before any port. No code re
 
 ### From SobolevDifferentialForms
 
-- §1.1 supplies the Gram fibre to §1.1 here. §§1.2, 2.1, 3.5 and 3.6 give star, weak differentiation, scalar and
-  top spaces, and the differentiable divergence identity for §3.3. The full distributional comparison is proved
-  here.
+- §1.1 supplies the Gram fibre to §1.1 here. For §3.3 use §§1.2 and 2.1 for the Hodge star and weak
+  differentiation, §3.5 for the scalar and top-degree isometries, and the weak divergence equivalence
+  in Tau Ceti's implementation of §3.6. Section 3.3 identifies the finite element subspaces under these maps.
 - §§3.1, 3.4, 5.1 and 5.4 supply the domain, closed operator, trace and gluing criterion in §3.2. §§2.1 and 4.1
   supply restriction and weak pullback on each deformation image in §6.3.
 - §6.1 supplies Hodge theory to §4.1. §§6.2 and 7.4 give the maximal complex, closed ranges and finite
@@ -811,7 +824,8 @@ before implementation and coordinate with the author before any port. No code re
 
 §4.2 supplies simplex facet geometry in §3.2. §§4.1–4.3 and 6.1 supply the polynomial proxies, flux
 interpolation and normal-continuous assembly in §3.3. Use §8.1 through the library's discrete Poincaré bound in §4.2
-and mixed Hodge transfer in §5.2.
+and mixed Hodge transfer in §5.2. For the divergence square in §6.4 use the Tau Ceti declarations
+below with their dimension-specific mesh hypotheses.
 
 ### From GalerkinMethodsAndLagrangeFiniteElements
 
@@ -863,6 +877,14 @@ to zero.
   to pass from the domain hypothesis to facet connectivity. For §3.2 use
   [`Affine.Simplex.isLipschitzDomain_interior_closedInterior`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Sobolev/LipschitzDomain/Simplex.lean)
   to apply the trace and gluing results on simplex interiors.
+- Use [`TauCeti.hasWeakExtDerivOn_sign_smul_iff`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Sobolev/DifferentialForm/Jump.lean)
+  for the jump check in §3.2. In §3.3 use
+  [`TauCeti.W1p.equivWpForm`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Sobolev/DifferentialForm/Endpoints.lean)
+  and [`TauCeti.WpForm.valueEquivOfFinrankLE`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Sobolev/DifferentialForm/Wp.lean)
+  at the endpoints. Apply
+  [`Orientation.hasWeakExtDerivOn_covectorHodgeStar_iff_hasWeakDivergenceOn`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Sobolev/DifferentialForm/Divergence.lean)
+  with Lebesgue measure, then use `SimplicialMesh.mem_rtDivergenceGraph_of_hasWeakDivergenceOn`
+  for the discrete graph.
 - In `LinearPMap` use `graphSpace`, `inner_toGraphSpace`, `harmonicSpaceEquivCohomology` and
   `mem_graph_hodgeLaplacian_iff`. Use `TauCeti.norm_le_of_cochainProjection` and
   `TauCeti.exists_mem_apply_eq_and_norm_le_of_cochainProjection` for graph estimates and
@@ -880,7 +902,13 @@ to zero.
   [projection correction](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Normed/Operator/ObliqueProjection.lean)
   for §6.4. Apply the commuting-pair result to the graph of the discrete differential. Uniqueness of the inverse
   on its range makes adjacent squares agree.
-- The comparison in §6.4 uses the statement of
+- For §6.4 use the following results in `TauCeti.SimplicialMesh` on **main**.
+  [`exists_boundedCommutingProjection_div_one`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/Interval.lean)
+  supplies the interval pair. The need for a mesh restriction follows from
+  [`exists_isShapeRegular_not_exists_bounded_divergence_projection`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/GradedInterval.lean).
+  For $n\ge2$ compare the last square with
+  [`exists_boundedCommutingProjection_div`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/BoundedProjection.lean).
+- For a characterization of the standalone pair see
   [`TauCeti.SimplicialMesh.exists_commutingProjection_iff_exists_pressureReconstruction`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/NumericalAnalysis/FiniteElement/RaviartThomas/PressureReconstruction.lean).
   The criterion asks for an $L^2$-bounded linear reconstruction $R$ of broken pressures in $H^1_0$
   that preserves their moments and satisfies $\|\nabla Rq\|_2\le C\|P_{RT}\nabla Rq\|_2$, where
