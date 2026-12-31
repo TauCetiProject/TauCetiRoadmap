@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.Probability.InfinitelyDivisible.Basic
 
 /-!
 # Exponential dispersion models and Tweedie distributions
@@ -47,6 +48,33 @@ structure ReproductiveModel where
   transform : ∀ θ ∈ domain, ∀ φ : ℝ, 0 < φ → ∀ t : ℝ, θ + φ * t ∈ domain →
     Integrable (fun x : ℝ => Real.exp (t * x)) (law θ φ) ∧
     ProbabilityTheory.cgf id (law θ φ) t = (κ (θ + φ * t) - κ θ) / φ
+
+/-- Section 0.2. Precision-weighted averaging at a common canonical parameter. -/
+theorem ReproductiveModel.hasLaw_precisionWeightedAverage
+    (M : ReproductiveModel) {θ : ℝ} (hθ : θ ∈ M.domain)
+    {ι : Type*} [Fintype ι] [Nonempty ι] {φ : ι → ℝ} (hφ : ∀ i, 0 < φ i)
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {X : ι → Ω → ℝ} (hind : ProbabilityTheory.iIndepFun X P)
+    (hX : ∀ i, ProbabilityTheory.HasLaw (X i) (M.law θ (φ i)) P) :
+    ProbabilityTheory.HasLaw
+      (fun ω ↦ (∑ i, (φ i)⁻¹ * X i ω) / (∑ i, (φ i)⁻¹))
+      (M.law θ ((∑ i, (φ i)⁻¹)⁻¹)) P := by
+  sorry
+
+/-- Section 0.2. Divide a draw at dispersion nφ by n to obtain a convolution root. -/
+theorem ReproductiveModel.convolutionPower_div
+    (M : ReproductiveModel) {θ φ : ℝ} (hθ : θ ∈ M.domain) (hφ : 0 < φ)
+    (n : ℕ) (hn : 0 < n) :
+    ((M.law θ ((n : ℝ) * φ)).map (fun x : ℝ ↦ x / (n : ℝ))).convolutionPower n =
+      M.law θ φ := by
+  sorry
+
+/-- Section 0.2. Every law of a model admitting all positive dispersions is
+infinitely divisible, with no assumption on the form of the variance function. -/
+theorem ReproductiveModel.isInfinitelyDivisible
+    (M : ReproductiveModel) {θ φ : ℝ} (hθ : θ ∈ M.domain) (hφ : 0 < φ) :
+    TauCeti.IsInfinitelyDivisible (M.law θ φ) := by
+  sorry
 
 /-- The mean range is exactly the positive half-line and V(μ) = μ^p there. -/
 def ReproductiveModel.HasPowerVariance (M : ReproductiveModel) (p : ℝ) : Prop :=
