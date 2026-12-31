@@ -1,140 +1,4 @@
 [[section]]
-key = "BraidedFusionAndModularData.Layer0"
-from_fp = "cf9ee711f0d4"
-to_fp = "7a1eaaebe6e0"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.0.1"
-from_fp = "bd5b4b9e1ca4"
-to_fp = "c0af2f27cfdc"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.0.2"
-from_fp = "4d4a65d50ecb"
-to_fp = "f355a8c3982e"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.Layer1"
-from_fp = "adc1895be023"
-to_fp = "a7a816e54177"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.1.1"
-from_fp = "04c60f65e4fc"
-to_fp = "ad4ae5b76922"
-fp_rule = 1
-kind = "editorial"
-note = "Names PivotalSpherical 6.1 as where the simple-dimension nonvanishing consumed through TauCeti.leftDim_ne_zero_of_surjective is stated; the statement is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.1.2"
-from_fp = "07eb2f2a579f"
-to_fp = "06b879327b95"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.1.3"
-from_fp = "b4509313e1f1"
-to_fp = "20b9ed9cb859"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement, added on main by #9792, is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.1.4"
-from_fp = "d8e257b92a77"
-to_fp = "386b9261efc7"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement, added on main by #9792, is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.3.4"
-from_fp = "678cdd15921a"
-to_fp = "5b67158fdfc9"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement, added on main by #9792, is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.Layer2"
-from_fp = "ca9789193275"
-to_fp = "54d8ede9ae1b"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.2.1"
-from_fp = "db12c5942165"
-to_fp = "e42617614344"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.2.2"
-from_fp = "722e903eaf16"
-to_fp = "a3f65aa892c7"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.2.3"
-from_fp = "95fd688e7105"
-to_fp = "1b1d1afefef5"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.Layer3"
-from_fp = "ca5c311cc78b"
-to_fp = "0bcdfeb7436f"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.3.1"
-from_fp = "1b05017af527"
-to_fp = "138cd7e1cef7"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
-
-[[section]]
-key = "BraidedFusionAndModularData.3.2"
-from_fp = "89911986a8da"
-to_fp = "af035b41b609"
-fp_rule = 1
-kind = "editorial"
-note = "Rewords the projective SL2(Z) construction and the FuchsianOrbifolds Layer 2 quotient comparison it already required, writing out the presentations; nothing new is required."
-
-[[section]]
-key = "BraidedFusionAndModularData.3.3"
-from_fp = "3000d9d3fd7b"
-to_fp = "5b30791b637e"
-fp_rule = 1
-kind = "editorial"
-note = "Opening summary gains a sentence on the new Layer 4 and a notation line for the double left dual; this section's statement is unchanged."
-
-[[section]]
 key = "FiniteTensorAndExactModuleCategories.Layer0"
 from_fp = "86032770f8da"
 to_fp = "caa79e3de1cf"
@@ -357,3 +221,11 @@ to_fp = "0ce31f88829d"
 fp_rule = 1
 kind = "editorial"
 note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
+
+[[roadmap]]
+roadmap = "BraidedFusionAndModularData"
+kind = "editorial"
+fp_rule = 1
+sections = 18
+digest = "ba3589feb4db876b5c95ca0c3680dbf7d313ef187e174d10ec291763e159f9e3"
+note = "Against main after #7707, every changed section of this roadmap changes only through the opening summary, which gains a sentence on the new Layer 4 and a notation line for the double left dual. In addition, 1.1 names PivotalSpherical 6.1 as where the simple-dimension nonvanishing consumed through TauCeti.leftDim_ne_zero_of_surjective is stated, and 3.2 rewords the projective SL2(Z) construction and its FuchsianOrbifolds Layer 2 quotient comparison. No section's statement changes, including 1.5 from #7707."
