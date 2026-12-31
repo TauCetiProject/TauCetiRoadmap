@@ -4,7 +4,7 @@ import TauCeti.KnotTheory.PDCode.Components
 import TauCeti.KnotTheory.PDCode.Oriented.Component
 import TauCeti.KnotTheory.Slice.Genus
 import TauCeti.KnotTheory.TorusKnot
-import TauCeti.Geometry.Manifold.Instances.Sphere
+import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 
 /-!
 # Equivariant Khovanov homology, Lee homology and Rasmussen's invariant: target signatures

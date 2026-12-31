@@ -149,9 +149,9 @@ in its first slot. -/
 def standardKahlerForm (n : ℕ) : EuclideanSpace ℂ (Fin n) [⋀^Fin 2]→L[ℝ] ℝ where
   toFun v := (inner ℂ (v 0) (v 1)).im
   map_update_add' m i x y := by
-    fin_cases i <;> simp
+    fin_cases i <;> simp [inner_add_left, inner_add_right]
   map_update_smul' m i c x := by
-    fin_cases i <;> simp [← Complex.coe_smul, mul_comm]
+    fin_cases i <;> simp [← Complex.coe_smul, inner_smul_left, inner_smul_right, mul_comm]
   cont := Complex.continuous_im.comp ((continuous_apply 0).inner (continuous_apply 1))
   map_eq_zero_of_eq' v i j hv hij := by
     fin_cases i <;> fin_cases j <;> simp_all [← Complex.ofReal_pow]

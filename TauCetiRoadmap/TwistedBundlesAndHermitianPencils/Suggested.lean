@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
-public import TauCeti.AlgebraicGeometry.IntersectionNumber.NumericallyTrivial
+public import TauCeti.AlgebraicGeometry.IntersectionNumber.Numerical.Trivial
 
 /-!
 # Twisted bundles and hermitian pencils: target signatures

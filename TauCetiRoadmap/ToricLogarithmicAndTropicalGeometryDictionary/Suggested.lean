@@ -128,7 +128,7 @@ theorem exists_localModel_centralFibre (k : Type*) [Field k] {N V : Type*} [AddC
     (q : localModelAlgebra k i C φ)
     (hq : (q : AddMonoidAlgebra k (N × ℤ)) = AddMonoidAlgebra.single ((0 : N), (1 : ℤ)) 1) :
     ∃ f : localModelAlgebra k i C φ →ₐ[k] fanRing k i C,
-      Function.Surjective f ∧ RingHom.ker f = Ideal.span {q} ∧
+      Function.Surjective f ∧ RingHom.ker f.toRingHom = Ideal.span {q} ∧
       ∀ (x : localModelAlgebra k i C φ) (m : N) (h : ℤ),
         (x : AddMonoidAlgebra k (N × ℤ)) = AddMonoidAlgebra.single (m, h) 1 →
           f x = if h = φ m then Ideal.Quotient.mk _ (X m) else 0 := by

@@ -110,8 +110,8 @@ example {ι : Type*} {E F : Type*}
 /-! ## Part A1 — Hermite polynomial API (the analytic input; `hermite n : ℤ[X]`) -/
 
 theorem derivative_hermite_succ (n : ℕ) :
-    derivative (hermite (n + 1)) = (n + 1) • hermite n :=
-  Polynomial.derivative_hermite_succ n
+    derivative (hermite (n + 1)) = (n + 1) • hermite n := by
+  rw [derivative_hermite_add_one, nsmul_eq_mul, Nat.cast_succ]
 
 theorem integrable_aeval_mul_gaussian (p : ℤ[X]) :
     Integrable (fun x : ℝ => aeval x p * Real.exp (-(x ^ 2 / 2))) :=

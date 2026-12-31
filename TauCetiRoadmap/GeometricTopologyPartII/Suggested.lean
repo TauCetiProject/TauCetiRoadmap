@@ -11,7 +11,7 @@ public import TauCeti.Geometry.Manifold.Haken
 public import TauCeti.Geometry.Manifold.Orientation.Atlas
 public import TauCeti.Geometry.Manifold.Instances.AddCircle
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
-public import TauCeti.Geometry.Manifold.SMulGroupoid
+public import TauCeti.Geometry.Manifold.SMulGroupoid.Basic
 public import TauCeti.Geometry.Manifold.Instances.LensSpace
 public import TauCeti.Topology.Algebra.Module.Matrix
 

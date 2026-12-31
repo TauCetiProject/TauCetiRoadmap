@@ -3,12 +3,12 @@ import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Skew
 import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Basic
 import TauCeti.Combinatorics.Young.StandardTableau.Basic
-import TauCeti.Combinatorics.Young.StandardTableau.Skew
+import TauCeti.Combinatorics.Young.StandardTableau.Skew.Basic
 import TauCeti.Combinatorics.Young.Rect.Basic
 import TauCeti.Combinatorics.Young.HookLength.Basic
 import TauCeti.Combinatorics.Enumerative.Partition.Dominance
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Omega
-import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Cauchy
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Cauchy.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.MvPowerSeries
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.MultiplicativeBasis
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Map

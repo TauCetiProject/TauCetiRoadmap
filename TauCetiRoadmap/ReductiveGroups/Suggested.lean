@@ -7,7 +7,7 @@ import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Coinvariants.Quotient
 import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
 import TauCeti.Algebra.AlgebraicGroup.Connected.GroupScheme
 import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
-import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
+import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal.Basic
 import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
 import TauCeti.Algebra.AlgebraicGroup.Parabolic.Basic
 import TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
@@ -179,8 +179,9 @@ theorem isIso_coinvariantsQuotient_of_isNormal {k : Type v} [Field k]
 commutative Hopf algebra over a field, the kernel of the projection `G → G/N` onto the
 coinvariants is exactly `N`: the kernel Hopf ideal of the inclusion of the right
 `I`-coinvariants is `I`. The pinned `TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_le`
-is the inclusion `≤`, and the pinned `TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_eq`
-is this identity for geometrically reduced `H`; here nonreduced `H` is included. -/
+is the inclusion `≤`, and the pinned
+`TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_eq_of_isGeometricallyReduced` is this
+identity for geometrically reduced `H`; here nonreduced `H` is included. -/
 theorem kernelHopfIdeal_coinvariantsι {k : Type v} [Field k]
     {H : _root_.CommHopfAlgCat.{v} k} [Algebra.FiniteType k H]
     (I : TauCeti.HopfIdeal k H) (hI : I.IsNormal) :
