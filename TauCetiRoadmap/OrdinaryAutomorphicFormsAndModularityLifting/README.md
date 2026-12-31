@@ -70,7 +70,7 @@ Let `I^D(U_a, ℤ) ⊆ H⁰(X(U_a), ℤ)` be the functions factoring through the
 
 a `≥ 1`, so that `U_{a,v}` is pro-p at each `v |` p.
 
-For `f = h ∘ ν_D` and `g = (1 0; 0 ϖ_p)`, `T₀(p)f(x) = Σ_i f(x g_i^{−1})` over `U_a g U_a = ⊔ U_a g_i`, the double-coset action of PadicFamilies §5.2, and `ν_D(x g_i^{−1}) ≡ ν_D(x)ν_D(g)^{−1} mod ν_D(U_a)` for all `i`.
+For `f = h ∘ ν_D` and `g = (1 0; 0 p_p)`, where `p_p` is the idele with component the rational integer `p` at every place above p and 1 elsewhere, `T₀(p)f(x) = Σ_i f(x g_i^{−1})` over `U_a g U_a = ⊔ U_a g_i`, the double-coset action of PadicFamilies §5.2, and `ν_D(x g_i^{−1}) ≡ ν_D(x)ν_D(g)^{−1} mod ν_D(U_a)` for all `i`.
 
 So `T₀(p)f = N·(f` translated by `ν_D(g)^{−1}`) with `N = [U_a : U_a ∩ g^{−1}U_a g]`, the number of cosets `U_a g_i`, a positive power of p.
 
@@ -132,7 +132,7 @@ For `V ⊆ U` open compact and Ū `= ⊔_i V̄x_i, tr(V, U)` : `H⁰(X(V), R) �
 
 Independence: `f` is right `V`-invariant, so `f(x x_i^{−1})` depends only on the coset `V̄x_i`; right translation of `x` by `U` permutes these cosets, so the sum is right `U`-invariant.
 
-Hecke compatibility: put `g = (1 0; 0 ϖ_p)` and `n_c(j) = (1 0; ϖ_p^c j 1)`, with `j` over the residues modulo `ϖ_p` at the places above p. At level `U_c`, `c ≥ 1`, the adjoint `T₀(p)⁺ = [U_c g^{−1} U_c]` is `f ↦ Σ_j f(x n_c(j) g)`. For `y` over representatives of `U_a/U_b`, the cosets `y n_b(j) g U_b` are pairwise distinct and are exactly the cosets `n_a(j) g y U_b` of `U_a g U_a`; so the trace commutes with `T₀(p)⁺`, and the same computation at one place gives each `T₀(p_i)⁺`. The operators `T(ℓ)`, `S(ℓ)` and their adjoints are double cosets at `ℓ ∤ p`, and the `x_i` can be taken at the places above p. Conjugation by an element of `U⁰_b` preserves `U_a` and `U_b`, so the trace commutes with `G(U_b)` through `G(U_b) → G(U_a)`; the adjoint of an element of `G(U_b)` is its inverse. These adjoints generate `T⁺(U_b, 𝒪)`. At levels where both pairings are perfect the statement is the transpose of the compatibility of pullback with `t` (PadicFamilies §5.2, §5.3).
+Hecke compatibility: put `g = (1 0; 0 p_p)` and `n_c(j) = (1 0; p_p^c j 1)`, with `p_p` as in §1.2 and `j` over the residues modulo `p` at the places above p. At level `U_c`, `c ≥ 1`, the adjoint `T₀(p)⁺ = [U_c g^{−1} U_c]` is `f ↦ Σ_j f(x n_c(j) g)`. For `y` over representatives of `U_a/U_b`, the cosets `y n_b(j) g U_b` are pairwise distinct and are exactly the cosets `n_a(j) g y U_b` of `U_a g U_a`; so the trace commutes with `T₀(p)⁺`, and the same computation at one place gives each `T₀(p_i)⁺`. The operators `T(ℓ)`, `S(ℓ)` and their adjoints are double cosets at `ℓ ∤ p`, and the `x_i` can be taken at the places above p. Conjugation by an element of `U⁰_b` preserves `U_a` and `U_b`, so the trace commutes with `G(U_b)` through `G(U_b) → G(U_a)`; the adjoint of an element of `G(U_b)` is its inverse. These adjoints generate `T⁺(U_b, 𝒪)`. At levels where both pairings are perfect the statement is the transpose of the compatibility of pullback with `t` (PadicFamilies §5.2, §5.3).
 
 For `x∈X(U)` and `y` above `x`, the number of coset representatives giving `y` is `c_U(x)/c_V(y)`. Thus the arithmetic trace at `x` is `Σ_{y↦x}(c_U(x)/c_V(y))h(y)`, and division by `c_U(x)` gives precisely `Σ_{y↦x}h(y)/c_V(y)`. This proves weighted adjunction. For free effective stabilizers this is the unweighted finite-set trace.
 
@@ -156,7 +156,7 @@ Provide the following operations and compatibility statements.
 
 ([SW99](<https://www.numdam.org/item/PMIHES_1999__89__5_0.pdf>) §3.2, p. 35 (Numdam PDF page 32; printed page `=` PDF page `+ 3).`)
 
-*Needs:* §1.4; HilbertModularVarietiesAndShimuraCurves:§§R18.3.1–R18.3.22; §1.6; mathlib:Fintype.prod_fiberwise.
+*Needs:* §1.2; §1.4; PadicFamilies:§§5.2–5.3; HilbertModularVarietiesAndShimuraCurves:§§R18.3.1–R18.3.22; §1.6; mathlib:Fintype.prod_fiberwise.
 
 ### 1.6 Arithmetic class sets and integral Hilbert realization
 
