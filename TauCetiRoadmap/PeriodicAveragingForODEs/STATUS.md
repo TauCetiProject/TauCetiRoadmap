@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"PeriodicAveragingForODEs","to_sha":"4cd3b42a25e85719b5cd4cc31e3d3e82a40dfc91","ts":"2026-12-23T19:49:16Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"PA1.3: mean zero and centered-primitive antiperiodicity for half-period antiperiodic functions, half-period integration rules","state":"partial"},{"id":"Layer 2","remaining":"PA2.2: bounded-field displacement estimate and the fast-time and perturbed specialisations of ODE.nonautonomousSolution","state":"partial"},{"id":"Layer 3","remaining":"PA3.1 periodic corrector with 2PM, 2PL bounds; PA3.2 corrected trajectory; PA3.3 averaging bound, O(ε) and initial-mismatch forms","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"37cc77ddf6de42dd187bc4e9eca84464f92e9f483021913eaabb8eaf50af9235","roadmap":"PeriodicAveragingForODEs","to_sha":"4cd3b42a25e85719b5cd4cc31e3d3e82a40dfc91"}-->
+# Status: PeriodicAveragingForODEs
+
+This file documents the status of the PeriodicAveragingForODEs roadmap up until `4cd3b42` (2026-12-23T19:49:16Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Three pieces are proved: the general bounded-corrector comparison (PA3.0), the mean and periodic-primitive API (PA1.1–PA1.2) and the averaged field (PA2.1). The periodic averaging theorem itself is still open, because the state-dependent periodic corrector (PA3.1) has not landed. Half-period symmetry, the bounded-field solution packaging, perturbations, fast forcing and the worked examples have not begun.
+
+### Named results
+
+- **The bounded-corrector averaging bound** — suppose a corrector U vanishes at time zero, has time derivative f − F, and satisfies ‖U‖ ≤ K and ‖DₓU‖ ≤ J. Then on [0, H], solutions of x' = f(t/ε, x) and z' = F(z) with the same initial value differ by at most ε(K + (LK + JM)H e^{LH}), with no periodicity assumed: [`norm_sub_le_mul_of_corrector`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/PeriodicAveraging/BoundedCorrector.html#TauCeti.PeriodicAveraging.norm_sub_le_mul_of_corrector). A [sharper form](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/PeriodicAveraging/BoundedCorrector.html#TauCeti.PeriodicAveraging.norm_sub_le_mul_add_gronwallBound_of_corrector) keeps the Grönwall bound.
+- **Differentiation under the period mean** — if the state derivative is jointly continuous, the averaged field f̄ is C¹ and its derivative is the averaged state derivative: [`hasFDerivAt_averagedField`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/PeriodicAveraging/AveragedField.html#TauCeti.PeriodicAveraging.hasFDerivAt_averagedField), [`contDiff_averagedField`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/PeriodicAveraging/AveragedField.html#TauCeti.PeriodicAveraging.contDiff_averagedField).
+- **The periodic solvability criterion** — a continuous P-periodic function has a P-periodic primitive exactly when its mean vanishes: [`exists_periodic_hasDerivAt_iff_mean_eq_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/PeriodicAveraging/Primitive.html#TauCeti.PeriodicAveraging.exists_periodic_hasDerivAt_iff_mean_eq_zero).
+- **The primitive bound** — the mean-subtracted primitive of a periodic function bounded by M is bounded by 2PM, and by PM when the mean is zero. This is the scalar source of the corrector constant K = 2PM: [`norm_primitive_le`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/PeriodicAveraging/Primitive.html#TauCeti.PeriodicAveraging.norm_primitive_le).
+- **Averaging without a common period** — a solution of x' = sin(α + t/ε) + sin(√2(α + t/ε)) stays within ε(2 + √2) of its initial value for every phase α. This checks that the comparison hides no period requirement: [`abs_sub_le_of_sin_add_sin_sqrt_two`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/PeriodicAveraging/BoundedCorrector.html#TauCeti.PeriodicAveraging.abs_sub_le_of_sin_add_sin_sqrt_two).
+
+### Notable definitions and infrastructure
+
+- **The averaged field** f̄(x) = mean over one period of f(·, x), [`averagedField`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/PeriodicAveraging/AveragedField.html#TauCeti.PeriodicAveraging.averagedField). It is bounded by M and is globally L-Lipschitz, both [from a uniform Lipschitz bound on f](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/PeriodicAveraging/AveragedField.html#TauCeti.PeriodicAveraging.lipschitzWith_averagedField) and from the derivative bound, so `TauCeti.flowOfLipschitz` supplies the averaged trajectory.
+- **The corrected trajectory** z + εU(t/ε, z), [`correctedTrajectory`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/PeriodicAveraging/BoundedCorrector.html#TauCeti.PeriodicAveraging.correctedTrajectory). Its residual in the fast equation is ε(LK + JM). With K = 2PM and J = 2PL this is the 4εPLM of PA3.2, so the periodic case reduces to constructing the corrector.
+- **Global nonautonomous solutions**, [`ODE.nonautonomousSolution`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Nonautonomous.html#ODE.nonautonomousSolution). This is the unique global solution for a field continuous in time and uniformly Lipschitz in the state, and it comes as an [integral curve](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Nonautonomous.html#ODE.isIntegralCurve_nonautonomousSolution). It already provides the existence and uniqueness that PA2.2 expected from the Carathéodory supplier.
+
+### Roadmap coverage
+
+**Layer 1** is done except for PA1.3. PA1.1 now has shift and rescaling invariance, continuity under uniform convergence and [Lipschitz dependence on a parameter](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/PeriodicAveraging/Mean.html#TauCeti.PeriodicAveraging.lipschitzWith_mean), on top of its earlier linearity and norm bounds. PA1.2 is complete. The half-period antiperiodicity block PA1.3 has no declarations in the index. **Layer 2** is partial. PA2.1 is done. For PA2.2, the underlying solution exists as `ODE.nonautonomousSolution`, but the index has no displacement estimate ‖x(t) − x(s)‖ ≤ M|t − s| and no specialisation to f(α + t/ε, x) or to bounded perturbations. **Layer 3** is partial. PA3.0 is done, while the periodic corrector (PA3.1), its corrected trajectory (PA3.2) and the uniform averaging bound (PA3.3) are absent. **Layers 4 and 5** are untouched. A search found no perturbation, time-scaling or fast-forcing results and none of the worked examples.
+
+## The frontier
+
+- **The periodic corrector (PA3.1).** This step defines U_α(τ, x) = ∫₀^τ f(α + s, x) − f̄(x). It must prove periodicity, U_α(0, ·) = 0, the bounds 2PM and 2PL, and joint continuity of both derivatives. Every listed prerequisite is in place: the averaged field with its derivative, the scalar primitive bounds and the joint-differentiability lemma.
+- **The averaging theorem (PA3.2–PA3.3).** Once PA3.1 lands, the bound ε(2PM + 4PLMH e^{LH}) should follow from the bounded-corrector comparison. What remains after that is the gronwallBound form, the case L = 0, the O(ε) statement and the initial-mismatch version.
+- **Bounded-field solutions (PA2.2).** What remains is to package `ODE.nonautonomousSolution` for jointly continuous fields bounded by M, with the displacement estimate and the fast-time and perturbed versions.
+- **Half-period symmetry (PA1.3).** This needs mean zero for half-period antiperiodic functions, antiperiodicity of the centered primitive, and the half-period integration rules.
+- **Perturbations and fast forcing (Layer 4).** This depends on PA3.3, and on the centered primitive for the substitution in PA4.3.

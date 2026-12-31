@@ -1,397 +1,58 @@
 # Roadmap: foundations of adic spaces, part II — morphisms and analytification
 
-**Summary.** Part II turns the adic spaces of [AdicSpaces](../../Completed/AdicSpaces/README.md) into a
-geometry of morphisms. It proves Huber's sheafiness theorem for rings of noetherian type, builds
-completed tensor products and fibre products, and develops the morphism classes of adic spaces:
-adic and finite-type morphisms, separated, proper and partially proper morphisms with their
-valuative criteria, finite and quasi-finite morphisms, continuous differentials, and flat,
-unramified, smooth and étale morphisms with their local structure. It then compares adic spaces
-with the classical theories: Tate's `K`-affinoid algebras and rigid-analytic spaces, the
-analytification `X ↦ X^ad` of schemes locally of finite type over a complete nonarchimedean field,
-Huber's comparison functor from rigid to adic spaces, and analytic groups. These are the
-foundations on which the étale cohomology of adic spaces, formal models, coherent sheaves and GAGA,
-families and dagger geometry, and the perfectoid and Shimura-variety parts of the programme (the
-analytifications of modular curves and Shimura varieties, their étale covers and proper maps) are
-built. It also supplies adic-ring completion, locally spectral topology, cofiltered spectral
-limits, generic Pro categories, qcqs objects in sheaf topoi and non-analytic adic tilde-limits.
+**Summary.** An adic space is glued from adic spectra `Spa(A, A⁺)`, where `A` is a complete Huber
+ring, `A⁺` is a ring of integral elements of `A`, and the structure presheaf is a sheaf.
+[AdicSpaces](../../Completed/AdicSpaces/README.md) builds the category of adic spaces; Part II turns
+it into a geometry of morphisms. It asks when fibre products exist and what makes a morphism proper,
+finite or étale, and compares these notions with those for schemes and for rigid-analytic
+spaces. Throughout, "complete" includes Hausdorff. The base field `K` is complete for a nontrivial
+rank-one nonarchimedean absolute value, not necessarily discretely valued.
 
-This roadmap develops morphisms and admissible affinoid products, classical `K`-affinoid
-algebras, analytification and algebraic correspondences on the adic spaces of
-[TauCetiRoadmap.AdicSpaces](../../Completed/AdicSpaces/README.md).
-Part II supplies the morphism and analytification interfaces for
-[part III](../AdicSpacesPartIII/README.md), which owns formal geometry and coherent sheaves,
-and [part IV](../AdicSpacesPartIV/README.md), which owns site applications, families and dagger geometry.
+Not every complete Huber pair is sheafy, and the first main theorem is Huber's sheafiness theorem. A
+Huber ring is of noetherian type if it has a noetherian ring of definition or is a strongly noetherian
+Tate ring. Every complete Huber ring of noetherian type is stably sheafy: every complete Huber ring
+topologically of finite type over it is sheafy, for every ring of integral elements. The
+Tate case is already in Tau Ceti. This roadmap proves the case of a noetherian ring of definition,
+which includes rings with no topologically nilpotent unit, such as `ℤ_p⟦T⟧`.
 
-| Layer | Title | What it builds |
-|---|---|---|
-| R0 | Morphisms and admissible affinoid products | affinoid algebras, completed tensor products, fibre products, the morphism classes, differentials, smooth and étale morphisms; spectral and Pro foundations, qcqs topoi and tilde-limits |
-| R1 | Analytification and algebraic correspondences | `X ↦ X^ad`, rigid spaces and affinoid subdomains, the rigid–adic comparison, analytic groups |
+Fibre products do not always exist; the second theorem says when they do. Let
+`X → S` and `Y → S` be morphisms of adic spaces, with `Y` covered by stably sheafy affinoid charts.
+The fibre product `X ×_S Y` exists when `X → S` is locally of finite type. It also exists when
+`X → S` is only locally of weakly finite type and `Y → S` is adic, which is automatic when `S` is
+analytic. In that case every pair of points of `X` and `Y` with the same image in `S` comes from a
+point of `X ×_S Y`, not necessarily unique.
 
-## Scope and ownership
+The third theorem describes étale morphisms locally. It needs Huber's standing class: rings
+finitely generated over a noetherian ring of definition, strongly noetherian Tate rings, and
+discrete rings. This class is narrower than noetherian type. Let `A` be a Huber pair whose completion
+lies in the class, and `X → Spa A` a morphism from an affinoid adic space. It is étale exactly when,
+for some `n`, `X` is isomorphic over `Spa A` to the adic spectrum of a weighted ring of restricted
+power series in `n` variables over `A`, modulo `n` equations whose Jacobian determinant is a unit in
+the quotient. When `A` is Tate the weights can be dropped: `X ≅ Spa(A⟨X₁,…,Xₙ⟩/(f₁,…,fₙ))`.
 
-The roadmap owns, layer by layer:
+The fourth theorem concerns analytification. Every scheme `X` locally of finite type over `K`,
+separated or not, has an analytification `X^ad = X ×_{Spec K} Spa(K, K°)`. A morphism `f` of such
+schemes is separated exactly when `f^ad` is. If `f` is proper, so is `f^ad`; conversely, `f` is
+proper if `f^ad` is and `f` is of finite type. That hypothesis is needed: the morphism from a
+disjoint union of copies of Spec K to the affine line sending the `m`-th copy to `T = ϖ^{-m}`,
+for a pseudo-uniformizer `ϖ`, is not proper, while its analytification is.
 
-- R0: adic rings of finite ideal type and noetherian adic completions; locally spectral
-  spaces and maps; constructible topology, spectral limits, spectra of Tate-pair colimits,
-  finite-stage opens, generic Pro categories and the finite-T₀ spectral equivalence, qcqs
-  sheaf-topos objects and morphisms, and adic tilde-limits with their affinoid and base-change
-  criteria; Huber rings of noetherian type, Huber's standing class of f-adic rings, and adic
-  homomorphisms; Huber's sheafiness theorem for rings
-  with a noetherian ring of definition (the Tate-ring case is Tau Ceti's); the completed tensor
-  product of Huber pairs with its topology, plus ring and universal property, uniformisation and the
-  uniform completed tensor product, completed tensor products of Banach modules; the carrier of
-  classical `K`-affinoid algebras; adic
-  morphisms, weak and plus weak finite type, finite presentation and
-  their comparisons with AdicSpaces §5.2, locally noetherian and locally Huber-standard adic
-  spaces, fibre products, the ideal-sheaf description of closed subspaces using AdicSpaces §5.1,
-  and the diagonal; separated, universally closed, proper and partially
-  proper morphisms with the valuative criteria; finite and quasi-finite morphisms; continuous
-  differentials; flat, unramified, smooth and étale morphisms, the local structure theorems and
-  étale affinoid morphisms over a field; Huber's predicate "analytic adic space", stated in R0
-  as `AdicSpace.IsAnalytic` and consumed by AdicEtaleGeometry layer A0. Where a target specialises to Tate
-  rings the library's theorem is cited in its text and the target is the non-Tate case; the
-  algebraic noetherian completion statement is R0.1b's
-  `isNoetherianRing_of_isAdicComplete` and `IsAdicRing.adicCompletion`; the Huber-ring
-  completion statement is R0's `Huber.IsNoetherianType.completion` and R0 applies it, and
-  R0 uses Mathlib's spectral and constructible topologies for its pro-constructible statements.
-- R1: Huber's fibre product of a scheme with an adic space, the analytification functor over `K`
-  and its compatibilities, local rings, constructible sets and connectedness, separatedness and
-  properness of analytifications, the universal property of the rigid–adic comparison, and
-  analytic groups and invariant differentials.
+The roadmap builds on AdicSpaces for the category of adic spaces and for the sheafiness of strongly
+noetherian Tate rings. From RigidAnalyticGeometry it takes classical rigid geometry,
+including the rigid analytification `X^an` of a scheme and Huber's functor from rigid to adic spaces.
+Part II proves that this functor carries `X^an` to `X^ad`. It also proves that a morphism of rigid
+spaces is étale exactly when its image is, and likewise for unramified and smooth morphisms. [Part III](../AdicSpacesPartIII/README.md) builds formal geometry and coherent
+sheaves on these foundations, and [Part IV](../AdicSpacesPartIV/README.md) families and dagger geometry.
+[AdicEtaleGeometry](../AdicEtaleGeometry/README.md) uses the completed tensor products and the local
+structure of étale morphisms.
 
-Classical rigid geometry (the theory of `K`-affinoid algebras, affinoid subdomains, Tate
-acyclicity, rigid-analytic spaces, the rigid analytification with its reducedness and normality,
-the dimension of affinoid domains, the identity principle, constructible density of classical
-points, and Huber's functor with its full faithfulness, essential image and equivalence on
-quasi-separated objects) is RigidAnalyticGeometry's,
-and the norm of a Tate ring and bases of Banach spaces of countable type are
-PadicFunctionalAnalysis's; the supplier table identifies the sections and contracts used here.
-
-AdicSpaces owns the underlying adic-space foundations, including the category, open immersions
-and quotient Huber pairs, and it specifies closed immersions (its §5.1) and topological finite
-type of complete pairs and morphisms locally of finite type (its §5.2). Part II states these
-predicates, `AdicSpace.IsClosedImmersion`, `AdicSpace.IsTopologicallyFiniteTypePair` and
-`AdicSpace.LocallyOfFiniteType`, on Tau Ceti's `TauCeti.AdicSpace`; their signatures in this
-folder's `Suggested.lean` record those supplier contracts, and the further theory of them
-(comparisons, fibre products, closure properties, properness) is R0's. Existing Mathlib and Tau Ceti
-APIs are used directly; cited roadmap suppliers own the contracts below. Tau Ceti follows
-Mathlib's API decisions and builds every needed target here without waiting for upstream work.
-
-The shared geometric predicates have the namespace
-`TauCetiRoadmap.AdicSpacesPartII.AdicSpace`: `IsLocallyNoetherian`, `IsLocallyHuberStandard`,
-`IsAnalytic`, `IsAdic`,
-`LocallyOfWeaklyFiniteType`, `LocallyOfPlusWeaklyFiniteType`, `Flat`, `IsClosedImmersion`,
-`IsSeparated`, `IsPartiallyProper`, `IsProper`, `IsFinite`, `Unramified`, `Smooth` and `Etale`.
-Consumers import `TauCetiRoadmap.AdicSpacesPartII.Suggested` and use these declarations
-on `TauCeti.AdicSpace`. Their affinoid presentations are `AdicSpace.Affinoid`, `Chart`
-and `HomChart` in this namespace. `IsClosedImmersion`, `IsTopologicallyFiniteTypePair` and
-`LocallyOfFiniteType` are stated in the same namespace on these shared carriers, following the
-specifications of AdicSpaces §§5.1–5.2.
-
-The R0 étale affinoid factorisations supply
-[AdicEtaleGeometry A1](../AdicEtaleGeometry/README.md),
-which owns *etale-morphisms-local-description-and-comparison*.
-The R1 comparison of differentials on analytification charts supplies
-[AdicSpacesPartIII](../AdicSpacesPartIII/README.md), whose R3
-*sheaf-of-continuous-differentials* owns the gluing to a sheaf comparison.
-
-## Conventions
-
-1. **Huber pairs** are Tau Ceti's `Huber.Pair A`: the plus ring is explicit data. Morphisms are
-   `Huber.Pair.Hom` (continuous, carrying `A⁺` into `B⁺`). Pairs of definition are
-   `Huber.PairOfDefinition`.
-2. **Complete includes Hausdorff**, as in AdicSpaces; every statement about complete rings, modules
-   or pairs carries both.
-3. **Adic spaces** are the objects of AdicSpaces' category (`TauCeti.AdicSpace`): locally
-   `Spa(A, A⁺)` for sheafy complete Huber pairs. A point is *analytic* if it has an open
-   neighbourhood whose ring of sections has a topologically nilpotent unit. A Huber ring is *of
-   noetherian type* if it has a noetherian ring of definition or is a strongly noetherian Tate
-   ring; an adic space is *locally noetherian* if it is locally `Spa` of such a ring. Huber's
-   standing class (Huber96 (1.1.1)) is narrower: a noetherian ring of definition over which the
-   ring is finitely generated, a strongly noetherian Tate ring, or a discrete ring; an adic space
-   is *locally Huber-standard* if it is locally `Spa` of a ring in the class. Sheafiness (R0.2)
-   needs only noetherian type; the unramified, smooth and étale theory (R0.16–R0.17) carries the
-   standing class on every space, and local finite presentation asks for its witness charts in
-   the class (R0.6).
-4. **The base field.** `K` is complete for a nontrivial rank-one nonarchimedean absolute value,
-   `O_K = K°`, `ϖ` a pseudouniformiser, `Spa K = Spa(K, K°)`. `O_K` is noetherian exactly when `K` is
-   discretely valued; no statement assumes this unless it says so.
-5. **Completed tensor products** `B ⊗̂_A C` are formed only along adic structure maps, with the
-   topology from rings and ideals of definition, plus ring the integral closure of the image of
-   `B⁺ ⊗_{A⁺} C⁺`, then completion. They are neither uniform nor sheafy in general; every fibre
-   product carries its own existence and sheafiness hypotheses.
-6. **Fibre products** are taken in AdicSpaces' category and exist under Huber's hypotheses (R0); the
-   map from `|X ×_Z Y|` to the fibre product of the underlying sets is surjective when
-   `X → Z` is locally of weakly finite type and `Y → Z` is adic, with the stable-chart
-   hypotheses of R0.6. It need not be injective.
-7. **Rigid spaces** are Tate's, as constructed in RigidAnalyticGeometry §6.2 (cited in R1).
-   `X^an` is the rigid and `X^ad` the adic analytification; they are identified only through
-   Huber's functor `r_K`.
-8. **Names.** Declarations live under `TauCetiRoadmap.AdicSpacesPartII`, at the roadmap root and in `Huber`, `AdicSpace`, `RigidSpace`, `Pro`, `SpectralSpace` and `Topos`.
-9. **Targets.** Each target below is a definition, construction, theorem or comparison, written
-   with its hypotheses in the sentence, its source locator in parentheses (short keys are resolved
-   in the References), its API as named lemmas (suggested names for the formalisation) and its
-   unit tests as `Checks`. A target's `Lean:` line names the declarations of `Suggested.lean` that
-   carry it, or says that it is a README target, specified here only. `Suggested.lean` states the
-   definitions that are a few lines over Tau Ceti's carriers and the headline theorems about them,
-   with a selection of the Checks as `example`s; it is read as suggested forms, not as a
-   checklist. Later targets and the Lean file refer to each target by its italicized label.
-10. **Affinoid morphisms.** A morphism of affinoid charts is recorded together with the morphism
-   of Huber pairs it induces on global sections (`AdicSpace.Affinoid.IsInducedBy`); Tau Ceti has
-   the presheaf map of `Spa(φ)` but not yet the morphism of adic spaces, which is an R0 target.
-
-## Exact supplier contracts
-
-| R0 supplier | Exact file | Contract used |
-|---|---|---|
-| `CategoryTheory.Mono`; `TauCeti.AdicSpace` | `Mathlib/CategoryTheory/Category/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean` | The monomorphism case of *immersion-unramified* uses `Mono f.hom` in the category of pre-adic spaces and Part II's `LocallyOfFiniteType f`. Cancellation applies to spectra of non-sheafy test pairs as well as to adic spaces. |
-| `Algebra.FiniteType`, `Algebra.FiniteType.isNoetherianRing`; `TauCeti.Huber.PairOfDefinition` | `Mathlib/RingTheory/FiniteType.lean`; `TauCeti/RingTheory/Huber/Basic.lean` | Clause (a) of `Huber.IsHuberStandard` (Huber's standing class) uses the supplied finite-type algebra predicate for the inclusion of a noetherian ring of definition. The Hilbert basis theorem implies noetherianness of the ambient ring in this clause; discreteness is a separate clause (Huber96 (1.1.1), p. 37). `Huber.IsNoetherianType` asks only for a noetherian ring of definition, without finite generation. |
-| `TauCeti.IsProConstructible`, `TauCeti.IsSpectralMap.continuous_constructibleTopology` | `TauCeti/Topology/Spectral/ProConstructible.lean`; [AdicSpaces §1.3](../../Completed/AdicSpaces/README.md#13-pro-constructible-subspaces) | Pro-constructibility and continuity for the constructible topologies, used in R0's spectral-map image theorem. |
-| `TauCeti.ValuationSpectrum.isProConstructible_val_preimage_spa`, `TauCeti.ValuationSpectrum.spectralSpace_spa_of_pairOfDefinition` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Spectral.lean`; [AdicSpaces §2.1](../../Completed/AdicSpaces/README.md#21-huber-pairs-and-spa) | Pro-constructibility and spectrality of the supplied affinoid spectrum. |
-| `LinearMap.isStrictMap_of_module_finite` | `TauCeti/RingTheory/Huber/StrictMorphism.lean` | Tau Ceti supplies strictness over a complete Hausdorff Tate ring with countably generated uniformity, for a finite source module and a noetherian target module, both complete Hausdorff with countably generated uniformity and continuous scalar multiplication. The declaration is in the root `LinearMap` namespace. R0 adds the noetherian-ring-of-definition case. |
-| `TauCeti.ValuationSpectrum.IsAnalyticPoint`, `spaAnalytic`, `isAnalyticPoint_of_isTateRing` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Analytic.lean`; [AdicSpaces](../../Completed/AdicSpaces/README.md), layer 5 | These supply analytic points and the affinoid analytic locus. R0 states the space predicate `AdicSpace.IsAnalytic` on complete sheafy Tate charts of the supplied `TauCeti.AdicSpace`; AdicEtaleGeometry A0 consumes that predicate and constructs the analytic open subspace. |
-| `TauCeti.AdicSpace`; `TauCeti.ValuationSpectrum.closedPolydisc` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; [AdicSpaces](../../Completed/AdicSpaces/README.md), §§0.5, 2.4, 5.1 | The properness Checks use the supplied adic category and disc ring. Part II’s `Affinoid.spa` supplies its complete sheafy presentation, the open disc is specified by its image in that disc, and the analytification of `ℙ¹_K` (R1.3) supplies the projective line. |
-| `TauCeti.PreAdicSpace.Hom.residueFieldMap`, `Hom.valuation_eq_comap`; `residueFieldMap_id`, `residueFieldMap_comp` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Hom.lean`; AdicSpaces §5 | The pushforward of valuation rings along a morphism (R0.11) contracts the refining valuation ring along the supplied residue-field map. The affinoid field of a valuation ring (R0.11) completes the supplied stalk residue field in its original valuation topology and closes the refining plus ring. |
-| `TauCeti.Huber.PairOfDefinition.locUniformSpace`, `toCompletionLoc` | `TauCeti/RingTheory/Huber/LocalizationTopology/Completion.lean`; AdicSpaces §§0.4, 3.1 | The localisation comparison of continuous differentials (R0.15) uses this completed localization and its coefficient map. A continuous ring equivalence with continuous inverse identifies the target algebra with that completion over the source. |
-| `TauCeti.PreAdicSpace.Hom.stalkMap`, `TauCeti.PreAdicSpace.valuation`; `TopCat.Presheaf.stalkSpecializes`, `IsLocalRing.residue`; `TauCeti.ValuationSpectrum.gaussPoint` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Hom.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Basic.lean`; `Mathlib/Topology/Sheaves/Stalks.lean:356`; `Mathlib/RingTheory/LocalRing/ResidueField/Defs.lean:36`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/GaussPoint.lean`; AdicSpaces §§2.3, 5 | R0.11 uses the supplied residue valuations and structural stalk maps. Its centre condition fixes the induced residue map by the specialization map; the Gauss-point Check pulls back the supplied point along the Tate-algebra completion map. |
-| `TauCeti.reesAlgebra.grade` | `TauCeti/RingTheory/ReesAlgebra/Grading.lean` | `submoduleBlowup.gradedRing_eq_reesAlgebra` compares the images of the two degree-n submodules in the same polynomial ring; `reesRing_eq_reesAlgebra` separately identifies the underlying subalgebras. |
-| `AddMonoidAlgebra`, `RingNorm.toNormedRing`, `UniformSpace.Completion`; `smoothingFun` | `Mathlib/Algebra/MonoidAlgebra/Defs.lean:64`; `Mathlib/Analysis/Normed/Unbundled/RingSeminorm.lean:272`; `Mathlib/Topology/UniformSpace/Completion.lean`; `Mathlib/Analysis/Normed/Unbundled/SmoothingSeminorm.lean:100`; AdicSpaces §0.3 | `rootedPolynomial` specializes the monoid algebra to nonnegative p-power exponents and `PerfectoidDisc` takes its Gauss completion. `weightedSeries` uses the degree weight n + 1, unlike the supplier's finite family of variable weights. Both norms use the supplied norm-to-topology construction; the Banach uniformization comparison uses the supplied spectral root limit. |
-| `TauCeti.ValuationSpectrum.closedPolydisc`, `TauCeti.Huber.weightedRestrictedSubring`, `weightedX` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; AdicSpaces §§0.4–0.5 | The p-adic blow-up charts use this disc ring and its power-bounded subring. The uniformization of degree-weighted series is compared with this same ordinary disc carrier. |
-| `TauCeti.Huber.Pair.quotientHom`, `TauCeti.Huber.Pair.Hom.toRingHom_quotientHom`; `PadicInt.toZMod`; `reesAlgebra` | `TauCeti/RingTheory/Huber/Pair.lean`; `Mathlib/NumberTheory/Padics/RingHoms.lean:300`; `Mathlib/RingTheory/ReesAlgebra.lean:40`; AdicSpaces §§0.3, 2.4 | The quotient-pair and reduction Checks use the supplied maps and separated completions. The integer Rees Check computes the degree-one coefficient restriction in the supplied polynomial carrier. Disc Checks use the restricted-series and polydisc suppliers below. |
-| `TauCeti.Huber.PairOfDefinition.adic`, `PadicInt.isAdic_maximalIdeal`, `PairOfDefinition.weighted`, `PairOfDefinition.locTopology` | `TauCeti/RingTheory/Huber/Adic.lean`; `TauCeti/RingTheory/Huber/Padic/Basic.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/PairOfDefinition.lean`; `TauCeti/RingTheory/Huber/LocalizationTopology/Basic.lean`; AdicSpaces §0.4 | The Čech Checks use the supplied unit-weight series ring over `ℤ_p`, its pair of definition `(ℤ_p⟨T⟩, (p))`, and the uncompleted rational-localization topology. The carrier is the same unit-weight series ring used by `TauCeti.ValuationSpectrum.closedPolydisc` in `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`. |
-| `TauCeti.Huber.Pair`, `Pair.powerBounded`, `TauCeti.Huber.Pair.powerBounded_plus`; `weightedC`, `weightedX` | `TauCeti/RingTheory/Huber/Pair.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; AdicSpaces §§0.4–0.5, 2.1 | The tensor Checks use the supplied Huber pair and restricted-series carrier. `padicDiscSmallPair` specifies a proper ring of integral elements on that carrier; the quadratic Check uses `Pair.powerBounded` on each field. |
-| `Ideal.adicTopology`, `WithIdeal`; `Submodule.fg_span_singleton` | `Mathlib/Topology/Algebra/Nonarchimedean/AdicTopology.lean:91,237`; `Mathlib/RingTheory/Finiteness/Basic.lean:39` | The `(p)`-adic topology on `ℤ`, its additive uniformity, and finite generation of the principal ideal used by `adicCompletion_padicIntegers`. |
-| `TauCeti.Huber.restrictedMvPowerSeriesCompletion`, `TauCeti.Huber.restrictedMvPowerSeriesCompletionEquiv`; `TauCeti.ValuationSpectrum.closedPolydisc` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Completion.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Complete.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; AdicSpaces §§0.5, 2.4 | The Tate-algebra Checks use the supplied restricted-series carrier at weights `{1}`, or its separated completion. The supplied equivalence identifies these carriers over a complete Hausdorff nonarchimedean field; the supplied polydisc is their spectrum with the power-bounded plus ring. In `completedTensor_test_polydisc`, both coordinates are completion images of the supplied `weightedX`. The subdomain spectrum and restriction Checks in R1.1 use this same completion and the polynomial inclusion `Huber.TateAlgebra.ofMvPolynomial`; their disc presentation adds the equation `T ↦ cS` and computes contractions of principal maximal ideals. |
-| `CategoryTheory.Limits.pullback`, `CategoryTheory.Limits.pullback.fst`; `TauCeti.Huber.restrictedMvPowerSeriesCompletion`; `TauCeti.ValuationSpectrum.closedPolydisc` | `Mathlib/CategoryTheory/Limits/Shapes/Pullback/HasPullback.lean:96,112`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Completion.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; AdicSpaces §§0.5, 2.4 | R1.7 uses `RigidSpace.hasPullbacks` (RigidAnalyticGeometry §6.2), `Sp` and `Affinoid.polydisc` to form the relative rigid polydisc as `Sp A ×_{Sp K} Sp K⟨T₁,…,Tₙ⟩`. `RigidSpace.IsSmooth` adds the admissible affinoid étale-chart condition, using these supplied series and categorical carriers. |
-| `TauCeti.Huber.IsUniform`, `TauCeti.Huber.isUniform_iff_isBounded_powerBoundedSubring`, `TauCeti.Huber.IsUniform.isBounded_powerBoundedSubring` | `TauCeti/RingTheory/Huber/Uniform.lean`; AdicSpaces §4.2 | Uniformity uses `IsUniform X`. For a commutative nonarchimedean ring this is equivalent to boundedness of `powerBoundedSubring X`; the supplied equivalence converts between the two statements. Spectral topology, uniformization, uniform completed tensors and reduced affinoids use this predicate on their own carriers. |
-| `TauCeti.Huber.powerBoundedSubring` | `TauCeti/RingTheory/Huber/PowerBounded.lean`; AdicSpaces §0.1 | In the quadratic ring-of-definition Check, the image of the supplied power-bounded subring of `ℚ_p⟨T,S⟩` is the integral model `B`; power-boundedness in its quotient uses the same supplied predicate. |
-| `TauCeti.Huber.IsHuberRing`, `TauCeti.Huber.PairOfDefinition` | `TauCeti/RingTheory/Huber/Basic.lean`; `TauCetiRoadmap/AdicSpaces/README.md`, §0.2 | The Huber-ring and pair-of-definition carriers for the open-subring spectrum comparison and for the comparison of algebraically finite type with Huber's definition (*algebraically-finite-type-ring-map*). The latter uses these same pairs on the ambient rings and on the induced topologies of the plus and open subrings; no completeness or noetherian hypothesis is imposed. |
-| `AlgebraicGeometry.Spec.map`, `AlgebraicGeometry.Spec.map_apply`, `AlgebraicGeometry.morphismRestrict` | `Mathlib/AlgebraicGeometry/Scheme.lean:537`; `Mathlib/AlgebraicGeometry/Restrict.lean:569` | The inclusion induces the actual scheme morphism, whose underlying map contracts prime ideals; its restriction has source the inverse-image open subscheme. The open-subring spectrum comparison (*open-subring-spec-isomorphism*) asserts that this restriction is an isomorphism. |
-| `AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top` | `Mathlib/AlgebraicGeometry/Morphisms/Basic.lean:154` | Isomorphisms can be checked on an open covering of the target; the open-subring comparison uses the basic opens of topologically nilpotent elements. |
-| `TauCeti.Huber.IsStablySheafyRing` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/StructurePresheaf/SheafyRing.lean`; [AdicSpaces §3.4](../../Completed/AdicSpaces/README.md#34-pre-adic-spaces) | The ring predicate used by `HasStablySheafyCharts`. R0.10 adds geometric separatedness, universal closedness and universal specialization on the supplied `TauCeti.AdicSpace` category, retaining local weak finite type and, for separatedness, the source chart condition. |
-| `TauCeti.AdicSpace`, `TauCeti.PreAdicSpace.IsOpenImmersion` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/OpenImmersion.lean` | AdicSpaces §5 supplies the category and open immersions. R0.6 uses these carriers through complete sheafy `Affinoid` presentations and commuting `HomChart`s. |
-| `TauCeti.ValuationSpectrum.comap`, `TauCeti.ValuationSpectrum.spa`, `TauCeti.Huber.Pair.Hom.spaComap` | `TauCeti/AlgebraicGeometry/AdicSpace/ValuationSpectrum/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/HuberPair.lean`; AdicSpaces §§1.1, 2.1 | Pullback of valuation classes and the actual continuous bounded points of a Huber pair. Field amalgamation and geometric point lifting use these carriers. |
-| `ValuationSubring.comap`, `Ideal.ResidueField` | `Mathlib/RingTheory/Valuation/ValuationSubring.lean:854`; `Mathlib/RingTheory/LocalRing/ResidueField/Ideal.lean:33` | Restriction of valuation rings and the residue field at a prime of the tensor product; its two canonical maps from the factor fields are embeddings agreeing on the base. |
-| `TauCeti.Huber.PairOfDefinition.HasDenominatorPower`, `hasDenominatorPower_of_isOpen_span`, `locTopology` | `TauCeti/RingTheory/Huber/LocalizationTopology/Basic.lean` | The denominator-power condition and uncompleted rational topology from [AdicSpaces §0.4](../../Completed/AdicSpaces/README.md#04-weighted-restricted-series-and-topological-localisation). `NoetherianCech.hasDenominatorPower` specializes the open-span theorem to products from a unit-ideal generating family; `termTopology` uses this topology directly. |
-| `Ideal.span_range_pow_eq_top` | `Mathlib/RingTheory/Ideal/Basic.lean:185` | Powers of a unit-ideal generating set still generate the unit ideal. The constant tuples among the Čech numerator products give these powers. |
-| `LocalizedModule.lift`, `IsLocalizedModule.map_units`; `Fin.strictMono_succAbove`, `Fin.prod_univ_succAbove` | `Mathlib/Algebra/Module/LocalizedModule/Basic.lean:665,537`; `Mathlib/Order/Fin/Basic.lean:191`; `Mathlib/Algebra/BigOperators/Fin.lean:68` | Restriction from a face localization to the full intersection, and the increasing tuple obtained by deleting a vertex. `cechLocalizationDifferential` sums these restrictions with alternating signs on the algebraic module localizations, before the topological localization and completion of AdicSpaces §0.4. |
-| `TauCeti.Huber.IsTateRing`; `TauCeti.Huber.Pair`, `TauCeti.Huber.Pair.Hom` | `TauCeti/RingTheory/Huber/Basic.lean`; `TauCeti/RingTheory/Huber/Pair.lean` | The Tate hypothesis and Huber-pair carriers of AdicSpaces Layer 0, used directly in `IsAlgebraicallyFiniteType.exists_fg_plus`. |
-| `TauCeti.Huber.PairOfDefinition`, `PairOfDefinition.idealImage`, `TauCeti.Huber.PairOfDefinition.coe_idealImage` | `TauCeti/RingTheory/Huber/Basic.lean` | The pair carrier of AdicSpaces §0.2 and the image of its ideal powers in the ambient ring. `SpectralTop.pairOfDefinition_ideal` specifies the first-power image for the spectral pair chosen from a Tate norm datum. |
-| `TauCeti.Huber.weightedPolynomials`, `TauCeti.Huber.weightedPolynomialsEquiv` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean` | The polynomial subring with its induced weighted topology and its ring equivalence with `MvPolynomial`; `Pair.polynomialWeighted` equips this carrier with its plus ring. |
-| `TauCeti.Huber.PadicInt.isHuberRing`, `TauCeti.Huber.PadicInt.not_isTateRing` | `TauCeti/RingTheory/Huber/Padic/Basic.lean` | The non-Tate Huber ring `ℤ_p` used in `IsAlgebraicallyFiniteType_padicIntegers`. |
-| `TauCeti.Huber.Pair.Hom.isClosedEmbedding_spaComap_quotientHom`, `TauCeti.Huber.Pair.Hom.range_spaComap_quotientHom` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/HuberPair.lean` | For any Huber pair `S` on a commutative topological Huber ring `A` and any ideal `J`, `(S.quotientHom J).spaComap` is a closed embedding with range the valuations whose support contains `J`. Neither closedness of `J` nor sheafiness or completeness is required for these spectrum statements. |
-| `TauCeti.Huber.Pair.Hom.spaComap`, `TauCeti.Huber.Pair.Hom.continuous_spaComap`, `spaComap_comp` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/HuberPair.lean`; `TauCetiRoadmap/AdicSpaces/README.md`, §§3.3–3.4, 5 | Contravariant maps of spectra and the affinoid-space interpretation of pair morphisms. The perturbation target *etale-presentation-perturbation* specifies the pullback isomorphism over the coefficient ring, continuous in both directions and carrying the quotient plus ring onto the original one. |
-| `TauCeti.ValuationSpectrum.spaCompletionHomeomorph`, `presentationLimitPresheafComap` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Completion/Homeomorph.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/StructurePresheaf/Comap.lean` | Completion preserves the spectrum; continuous plus-preserving maps carrying open ideals to open ideals induce maps of structure presheaves when the target-ring spectrum is sheafy. The perturbation pullback is a topological-ring isomorphism, so it preserves open ideals in both directions. |
-| `hI.isAdicComplete_iff` for `hI : IsAdic I` | `Mathlib/RingTheory/AdicCompletion/Topology.lean:76` | For an adic topology, ideal-adic completeness is equivalent to topological completeness and Hausdorffness. |
-| Mathlib's valuative criterion for separated morphisms of schemes (the equation of `AlgebraicGeometry.IsSeparated` with the uniqueness criterion) | `Mathlib/AlgebraicGeometry/ValuativeCriterion.lean:319` | Scheme separatedness is the uniqueness part of the valuative criterion together with quasi-separatedness. |
-| `Huber.PairOfDefinition.flat_toCompletionLoc` | `TauCeti/RingTheory/Huber/LocalizationTopology/Laurent/Flat.lean` | In namespace `TauCeti`, flatness of completed rational localization for a complete separated strongly noetherian Tate ring, with `HasDenominatorPower` for the presentation. |
-| `TauCeti.Huber.IsTopologicallyFiniteType` | `TauCeti/RingTheory/Huber/TopologicallyFiniteType.lean` | The analytic coordinate map has the finite-type condition in addition to R0's formal lifting condition. |
-| `TauCeti.Huber.PairOfDefinition`, `PairOfDefinition.completion`, `completionRingOfDefinition`, `completionIdeal`, `mem_completionIdeal_iff` | `TauCeti/RingTheory/Huber/Basic.lean`; `TauCeti/RingTheory/Huber/Completion.lean` | The pair carrier and its completion construction from [AdicSpaces §0.3](../../Completed/AdicSpaces/README.md#03-completion). R0 specializes the closure and generated-ideal formulas to the tensor subring determined by the input pairs; it does not introduce another general completion construction. |
-| `UniformSpace.Completion.coeRingHom`, `UniformSpace.Completion.continuous_coeRingHom` | `Mathlib/Topology/Algebra/UniformRing.lean` | The elementary ring map to the Hausdorff completion and its continuity; `Pair.completedTensor.tmul` uses this map for the tensor uniformity. |
-| `TopologicalSpace` complete lattice, `NonarchimedeanAddGroup`, `moduleTopology` | `Mathlib/Topology/Order.lean:195`; `Mathlib/Topology/Algebra/Nonarchimedean/Basic.lean:35`; `Mathlib/Topology/Algebra/Module/ModuleTopology.lean:128` | `banachTensorTopology` takes the infimum of the nonarchimedean group topologies with continuous scalar action and elementary tensor map. Unlike `moduleTopology`, it constrains continuity using both factor topologies. |
-| `TensorProduct.mk`, `UniformSpace.Completion.coe'` | `Mathlib/LinearAlgebra/TensorProduct/Defs.lean:372`; `Mathlib/Topology/UniformSpace/Completion.lean:308` | `BanachModule.CompletedTensor.tmul` composes the algebraic elementary tensor with the canonical completion map for `banachTensorUniformSpace`. The Tate-ring and pair-of-definition carriers are those of AdicSpaces §0.3, supplied by `TauCeti/RingTheory/Huber/Basic.lean`. |
-| `TauCeti.Huber.weightedX`, `TensorProduct.lift`, `TensorProduct.lift.tmul` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; `Mathlib/LinearAlgebra/TensorProduct/Basic.lean:122,126` | R0.5 uses the supplied coordinates at weights `{1}` in the completed restricted-series carrier of AdicSpaces §0.5. The finite-extension Check uses the linear extension of `BanachModule.CompletedTensor.tmul`, so it tests the canonical completion map on the algebraic tensor product. |
-| `UniformSpace.Completion.extension` | `Mathlib/Topology/UniformSpace/Completion.lean` | Extend a uniformly continuous real function to the completion; `CompletedTensor.productNorm` applies it to the nonarchimedean product seminorm. |
-| `TauCeti.ValuationSpectrum.spaRationalFamily`, `isTopologicalBasis_spaRationalFamily`, `spaComap_preimage_mem_spaRationalFamily` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/RationalSubset/Basis.lean` | The rational-subset carrier, basis and pullback API; the local factorisation of étale maps through open embeddings and finite étale maps (R0.17) requires the same finite family of charts to have rational images in both the source and its finite étale extension. |
-| `TauCeti.Huber.PairOfDefinition.Presentation`, `locUniformSpace`, `toCompletionLoc`, `completedPlusSubring`, `isRingOfIntegralElements_completedPlusSubring`; `TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph`, `bijOn_preimage_spaCompletedLocalizationHomeomorph_spaRationalFamily` | `TauCeti/RingTheory/Huber/LocalizationTopology/Presentation.lean`, `TauCeti/RingTheory/Huber/LocalizationTopology/Completion.lean`, `TauCeti/RingTheory/Huber/LocalizationTopology/Plus.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Localization/CompletedHomeomorph.lean`, `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Localization/CompletedRationalSubset.lean` | AdicSpaces §3.1 supplies rational localisations and their plus rings, spectra, and rational-subset correspondence. `Pair.completedTensorRationalEquiv` compares their completed tensor product over a rational localisation of the base; it uses these carriers and the tensor product defined here. |
-| `TauCeti.Huber.weightedMapCompletion`, `weightedMapCompletion_coe` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Completion.lean` | Coefficientwise extension on completed weighted series and its value on uncompleted series; used to specify the restricted-series tensor comparison. |
-| `TauCeti.Huber.weightedRestrictedSubring`, `weightedX`, `PairOfDefinition.weighted`, `Pair.quotient`, `TauCeti.Huber.Pair.quotient_plus` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/PairOfDefinition.lean`; `TauCeti/RingTheory/Huber/Pair.lean`; `TauCetiRoadmap/AdicSpaces/README.md`, §§0.4, 3.1 | Use the existing weighted carrier, topology, completion and quotient pair. `Pair.weightedRestricted` supplies its finite-weight plus ring; the tensor comparison uses the supplier's quotient plus ring. |
-| `Ideal.map`, `Ideal.closure`; `TauCeti.Huber.Pair.Hom.isClosedEmbedding_spaComap_quotientHom` | `Mathlib/RingTheory/Ideal/Maps.lean:43`; `Mathlib/Topology/Algebra/Ring/Ideal.lean:29`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/HuberPair.lean` | The extended kernel, its topological closure and the existing quotient-spectrum comparison; no new quotient carrier or spectrum is introduced. |
-| `TauCeti.PreAdicSpace.toPresheafedSpace`; `TauCeti.TopCommRingCat.uniformSpace`, `isUniformAddGroup`; `TauCeti.CompleteSeparatedTopCommRingCat` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Basic.lean`; `TauCeti/Topology/Category/TopCommRingCat/CompleteSeparated/Basic.lean` | The structure presheaf in AdicSpaces §§3.2–3.4 takes values in complete separated topological rings. Open the supplier's uniformity scope for `sectionRing`; its completeness and Hausdorff instances supply the inputs to continuous differentials on neighbourhoods. |
-| `Ideal.Cotangent`, `Ideal.toCotangent` | `Mathlib/RingTheory/Ideal/Cotangent.lean:40,52` | The carrier `I/I²`, its additive and module structures, and its quotient map. `ContinuousKaehlerDifferential` uses this carrier for the kernel of completed multiplication; its `B`-action is restricted along the left inclusion. |
-| `TensorProduct.AlgebraTensorModule.cancelBaseChange`, `LinearMap.baseChange` | `Mathlib/LinearAlgebra/TensorProduct/Tower.lean:435,657` | Reassociate scalar extension to the stalk, then extend `ContinuousKaehlerDifferential.map` to define the full restriction map in `differentialNeighbourhoodDiagram`. |
-| `Algebra.TensorProduct.lid` | `Mathlib/RingTheory/TensorProduct/Maps.lean` | The algebraic unit equivalence `A ⊗_A B ≃ B`. R0's field-unit Check compares its transported topology and uniformity with the tensor construction. |
-| `Algebra.TensorProduct.rid`, `Algebra.TensorProduct.rid_tmul` | `Mathlib/RingTheory/TensorProduct/Maps.lean:274,284` | The algebraic right unit equivalence sends `b ⊗ a` to `a • b`. `Pair.uniformCompletedTensor.unitIso` extends this unit map through the tensor completion and uniformization; `unitIso_tmul` and `isHomeomorph_unitIso` specify its value and topology. |
-| `PiTensorProduct.projectiveSeminormAux` | `Mathlib/Analysis/Normed/Module/PiTensorProduct/ProjectiveSeminorm.lean` | Uses sums of tensor-presentation costs. R0's nonarchimedean `productSeminorm` uses maxima, as in KL15 Definition 2.1.10; the existing construction is not duplicated. |
-| `AdicCompletion.eval`, `AdicCompletion.eval_of`, `AdicCompletion.eval_surjective` | `Mathlib/RingTheory/AdicCompletion/Basic.lean` | Evaluation in degree n is surjective onto M₀/IⁿM₀ and sends a lattice element to its residue class. |
-| `AdicCompletion.pow_smul_top_eq_ker_eval` | `Mathlib/RingTheory/AdicCompletion/Completeness.lean` | For finitely generated I, the kernel of evaluation is Iⁿ times the completed module. With the R0 lattice comparison this identifies the completion modulo Iⁿ with M₀/IⁿM₀; no new algebraic quotient theorem is needed. |
-| `KaehlerDifferential.map`, `KaehlerDifferential.mapBaseChange` | `Mathlib/RingTheory/Kaehler/Basic.lean` | Change of coefficient ring and scalar extension of algebraic differentials. Their composite with R0's `ContinuousKaehlerDifferential.fromKaehler` is the analytic chart comparison. |
-| `AlgebraicGeometry.Proj.toSpecZero`, `Proj.fromOfGlobalSections`, `Proj.fromOfGlobalSections_toSpecZero` | `Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:151,442,514` | R0 applies these constructors to `submoduleBlowup.gradedRing`: the projection uses the coefficient map to degree zero, and the source map uses evaluation at one followed by `Scheme.ΓSpecIso.inv`. |
-| `MvPowerSeries.IsRestricted.subring`, `isRestricted_monomial`; `MvPowerSeries.instNormedRingIsRestrictedSubring`, `instNormedCommRingIsRestrictedSubring`, `instNormedAlgebraIsRestrictedSubring`, `norm_coeff_mul_prod_le` | `Mathlib/RingTheory/MvPowerSeries/Restricted.lean:107,44`; `TauCeti/RingTheory/MvPowerSeries/TateAlgebra/Basic.lean` | The countable-variable Check uses this existing carrier and its Gauss norm and completeness instance (line 151), with variable type `ℕ`. Restrictedness means coefficient decay along the cofinite filter. The finite-dimensional polydisc carrier of AdicSpaces §2.4 and `TauCeti.ValuationSpectrum.closedPolydisc` (`TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`) remains the supplier for finite-dimensional discs; no new series carrier is introduced. |
-| `AlgebraicGeometry.Proj.basicOpenIsoSpec`, `Proj.awayι`, `Proj.awayι_toSpecZero`; `HomogeneousLocalization.Away`, `HomogeneousLocalization.Away.mk` | `Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:161,186,206`; `Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.lean:599,607` | The homogeneous-localization chart, its open immersion and structure map, and its homogeneous fractions. R0 identifies that chart with the fraction subalgebra `C[F/S]`, requires the same structure-map equation and fixes each generator by `submoduleBlowup.basicOpenIsoSpec_hom_generator`; R1 uses the coordinate charts of polynomial Proj to fix the relative unit-polydisc maps. |
-| `TauCeti.ValuationSpectrum.gaussPoint`, `gaussPoint_val`, `rationalSubset`, `mem_rationalSubset_iff` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/GaussPoint.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/RationalSubset/Basic.lean`; AdicSpaces §§2.1, 2.4 | Use the supplied Gauss point and rational loci. The squaring Checks count fibres of `Affinoid.map` over its rank-two specializations; the discrete covering Check exhibits a missing valuation. |
-
-| R1 supplier | Exact file | Contract used |
-|---|---|---|
-| `KaehlerDifferential.subsingleton_of_surjective` | `Mathlib/RingTheory/Kaehler/Basic.lean:275` | A surjective structural map has zero algebraic differentials; the identity of `K` supplies `Ω[K/K] = 0`. R1.8's trivial-group Check instead concerns `continuousDifferentialFibre` at the unit of the analytified group, on the supplied `TauCeti.AdicSpace` carrier (AdicSpaces §5). |
-| `CategoryTheory.Functor.grpObjObj`, `Functor.mapGrp`, `Functor.obj.ι_def`, `Functor.obj.μ_def`, `Functor.obj.η_def`; `CategoryTheory.Hom.one_def`, `Hom.mul_def`, `Hom.inv_def` | `Mathlib/CategoryTheory/Monoidal/Grp.lean:578,599,591`; `Mathlib/CategoryTheory/Monoidal/Mon.lean:842,839`; `Mathlib/CategoryTheory/Monoidal/Cartesian/Mon.lean:236,238`; `Mathlib/CategoryTheory/Monoidal/Cartesian/Grp.lean:69` | R1.8 uses `Functor.obj.ι_def`, `Functor.obj.μ_def` and `Functor.obj.η_def` with `F = AdicSpace.analytificationLftFunctor K` for the inverse, multiplication and unit of the analytified group. Its identity, inverse and composition Checks use the supplied group structure on morphisms into that group. The functor is Part II's mixed-fibre-product analytification into locally finite-type objects over the supplied `TauCeti.AdicSpace` carrier (AdicSpaces §5); its unit and multiplication use the finite-product comparison. |
-| `TauCeti.ValuationSpectrum.rationalSubset`, `mem_rationalSubset_iff`, `isIso_toPresentationLimit_top`; `TauCeti.Huber.weightedRestrictedSubring`, `mem_weightedRestrictedSubring` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/RationalSubset/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/StructurePresheaf/GlobalSections.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; [AdicSpaces §5.4](../../Completed/AdicSpaces/README.md#54-examples) | R1.3 uses the supplied rational subsets, affinoid coefficient-to-section map and weighted-series subrings. The chart statement of *analytic-affine-space* identifies their increasing union with affine-space analytification, and its section statement identifies sections with the intersection of these subrings. Rational numerators include `1`, so they generate the unit ideal even in dimension zero. |
-| `TauCeti.PreAdicSpace.isAdic_restrict`, `TauCeti.PreAdicSpace.IsOpenImmersion.isoOfRangeEq` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/OpenImmersion.lean`; AdicSpaces §5.1 | R1.2 uses the supplied open adic subspaces and their comparison by equal images. `schemePullback.isoOpenSubscheme` adds the mixed scheme projection and identifies the inverse image under it. |
-| `TauCeti.AdicSpace`, `TauCeti.PreAdicSpace.IsOpenImmersion`, `IsOpenImmersion.isoOfRangeEq`; `TauCeti.Huber.Pair.quotient`; `TauCeti.ValuationSpectrum.closedPolydisc` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/OpenImmersion.lean`; `TauCeti/RingTheory/Huber/Pair.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; AdicSpaces §§2.4, 5.1, 5.3 | R1.3 uses the supplied category, open subspaces, quotient pairs and polydisc. `analytification.chartAffinoid` equips the weighted quotient ring with its complete sheafy presentation; `analytification.affineChart` identifies those charts inside the mixed fibre product. |
-| `TauCeti.PreAdicSpace.toRingPresheafedSpace`, `PreAdicSpace.Hom.stalkMap`, `PreAdicSpace.Hom.residueFieldMap`, `PreAdicSpace.restrict`; `IsLocalRing.residue`; `RingHom.Finite` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Hom.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Restrict.lean`; `Mathlib/RingTheory/LocalRing/ResidueField/Defs.lean:36`; `Mathlib/RingTheory/Finiteness/Defs.lean:174`; AdicSpaces §§3.4, 5.1 | R1.7 uses the existing adic spaces, local stalks, restrictions and structural section maps. The rigid-to-adic comparison identifies the ringed sites; the classical-point predicate is finiteness of the structural map into the stalk residue field. |
-| `CategoryTheory.Functor.mapGrp`, `Functor.mapCommGrp`, `Hom.group`; `TauCeti.AdicSpace`, `PreAdicSpace.stalkValuation`; `TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj` | `Mathlib/CategoryTheory/Monoidal/Grp.lean:599`; `Mathlib/CategoryTheory/Monoidal/CommGrp_.lean:199`; `Mathlib/CategoryTheory/Monoidal/Cartesian/Grp.lean:58`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Basic.lean`; `TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`; AdicSpaces §5.1 | R1.8 uses the supplied group objects, hom-set groups, adic-space carrier and valuations. The comparisons concern mixed analytification and its projections. The additive Check uses the polynomial presentation with primitive coordinate; `TauCeti.AdditiveGroup.groupScheme` and `schemePointsMulEquiv` in `TauCeti/Algebra/AlgebraicGroup/AdditiveGroup/Scheme.lean` supply the algebraic group and its points. |
-| `TauCeti.PreAdicSpace.toRingPresheafedSpace`; `Ideal.Cotangent`, `Ideal.toCotangent`, `IsLocalRing.CotangentSpace`; `LinearMap.baseChange` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Basic.lean`; `Mathlib/RingTheory/Ideal/Cotangent.lean:40,50,297`; `Mathlib/LinearAlgebra/TensorProduct/Tower.lean:657`; AdicSpaces §5 | Use the supplied local stalks, maximal-ideal cotangent quotient, and extension of scalars. R0.15's `continuousDifferentialFibre` tensors the existing continuous stalk with its residue field. |
-| Schemes over the field affinoid, the field affinoid `Spa(K, K°)` itself, and the affine scheme of a `K`-algebra (targets of this roadmap) | this README, R0.18 (the field affinoid) and R1.3 | `K`-schemes are schemes over `Spec K`, taken in Mathlib's `CategoryTheory.Over`, and `Spa(K, K°)` is the explicit `AdicSpace.Affinoid` with ring `K` and plus ring `K°`. Rigid and adic analytification share one affine scheme `Spec R` of a `K`-algebra `R`, built from Mathlib’s `Spec.algebraMap K R`, so that their objects and morphisms agree definitionally. |
-| `WeierstrassCurve.Affine.invariantDifferential` | `TauCeti/AlgebraicGeometry/EllipticCurve/Affine/InvariantDifferential.lean` | Tau Ceti supplies the algebraic differential `dx/(2y + a₁x + a₃)` in the function-field Kähler module. R1 compares its analytification with the invariant analytic differential. |
-| `TauCeti.Huber.Pair.powerBounded`, `TauCeti.Huber.isPowerBounded_iff_norm_le_one` | `TauCeti/RingTheory/Huber/Pair.lean`; `TauCeti/RingTheory/Huber/Normed.lean`; AdicSpaces §§0.1, 2.1 | The supplied pair has the closed unit ball as its plus ring over a normed field. `chartIndex_test_nonzero_tuple` applies this criterion to the scaled coordinate `ϖ^k ϖ⁻¹`. |
-| `TauCeti.Huber.Pair.Hom`, `TauCeti.Huber.Pair.powerBounded`; `TauCeti.ValuationSpectrum.evalAtHom`, `evalAtHom_mem_powerBoundedSubring` | `TauCeti/RingTheory/Huber/Pair.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; [AdicSpaces §2.4](../../Completed/AdicSpaces/README.md#24-quotients-and-classical-affinoids) | Continuous, plus-preserving pair maps and evaluation on the unit polydisc. The chart-membership Check uses these pair carriers for the completed weighted charts, with the polynomial evaluation equation fixing both constants and the coordinate. |
-| `TauCeti.ValuationSpectrum.closedPolydisc`, `gaussPoint`, `supp_gaussPoint`, `gaussPoint_inj`; `TauCeti.Huber.weightedPolynomialHom`; `TauCeti.ValuationSpectrum.residueFieldValuation` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/GaussPoint.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/ResidueField/Basic.lean`; AdicSpaces §§2.4, 3.4, 5.1 | R1.2 uses the supplied disc points, Gauss valuations, polynomial inclusion and residue valuation. `analytification.unitDisc` only adds the complete sheafy affinoid presentation; `gauss_rankTwo_generic` identifies the Gauss point and its rank-two refinement under the mixed scheme projection. |
-| `TauCeti.Huber.Pair.powerBounded`; `TauCeti.ValuationSpectrum.spaCompletionHomeomorph`, `spaCompletionHomeomorph_apply` | `TauCeti/RingTheory/Huber/Pair.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Completion/Homeomorph.lean`; AdicSpaces §§2.1, 2.4 | R0 constructs the full power-bounded pair in `ofRigidAffinoid`; R1.7 uses it and the supplied completion comparison. Its disc Checks identify points by restriction along `UniformSpace.Completion.coeRingHom`, using the supplied `closedPolydisc` and `gaussPoint` carriers. |
-| `TauCeti.Huber.PairOfDefinition`, `PairOfDefinition.weighted`, `PairOfDefinition.completion`, `PairOfDefinition.completionIdeal`; `TauCeti.Huber.IsStrictlyTopologicallyFiniteType`; `TauCeti.ValuationSpectrum.residueFieldValuation`, `TauCeti.ValuationSpectrum.continuous_algebraMap_residueFieldValuation`; `NormedField.exists_norm_lt_one` | `TauCeti/RingTheory/Huber/Basic.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/PairOfDefinition.lean`; `TauCeti/RingTheory/Huber/Completion.lean`; `TauCeti/RingTheory/Huber/TopologicallyFiniteType.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/ResidueField/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/ResidueField/Valued.lean`; `Mathlib/Analysis/Normed/Field/Basic.lean:238`; AdicSpaces §§0.2–0.4 | `Affinoid.completedResidue` applies the supplied completion construction to the residue valuation ring and the ideal generated by the source ideal of definition. `fieldAffinoid` specifies `(K°, ϖK°)`; `ofRigidAffinoid` maps the supplied completed series ring of definition through its chosen strict presentation and uses the principal scalar ideal. `analytification.unitDisc` uses `weighted` at unit weights directly; `schemePullback.chartAffinoid` and `analytification.chartAffinoid` map the completed weighted defining subring and ideal through the specified quotient map. |
-| `Subring.map`, `Subring.topologicalClosure`, `Ideal.map`, `Ideal.Quotient.mk` | `Mathlib/Algebra/Ring/Subring/Basic.lean:193`; `Mathlib/Topology/Algebra/Ring/Basic.lean:497`; `Mathlib/RingTheory/Ideal/Maps.lean:43`; `Mathlib/RingTheory/Ideal/Quotient/Defs.lean:83` | The chart bases use the quotient image subring and the ideal generated by the image of the completed weighted defining ideal. `ValuationRing.affinoidField` uses the closure of the refining valuation ring and a principal pseudo-uniformizer ideal in that closure. |
-| `TauCeti.PreAdicSpace.Hom.residueFieldMap`; `IsLocalRing.ResidueField.map`; `RingHom.Finite`; `RingEquiv.ofBijective`; `topologicalKrullDim` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Hom.lean`; `Mathlib/RingTheory/LocalRing/ResidueField/Basic.lean:95`; `Mathlib/RingTheory/Finiteness/Defs.lean:174`; `Mathlib/Algebra/Ring/Equiv.lean:446`; `Mathlib/Topology/KrullDimension.lean:37`; AdicSpaces §5.1 | The R1.2 point comparison uses the actual structural residue map and the residue map induced by `snd`, finite module extensions, and the supplied topological dimension. |
-| `TauCeti.Huber.Pair.quotient`, `TauCeti.Huber.Pair.quotient_plus` | `TauCeti/RingTheory/Huber/Pair.lean` | The quotient pair and its plus ring as the integral closure of the image. R1's `chartPair` only applies this constructor to the specified polynomial relation ideal. |
-| `TauCeti.Huber.weightMul` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean` | Additive subgroup generated by products of weights with coefficients; R1 uses it for the coefficient condition defining the integral series. |
-| `PresheafOfModulesOfCommRing.Monoidal.tensorObj`, `PresheafOfModules.sheafification` | `Mathlib/Algebra/Category/ModuleCat/Presheaf/Monoidal.lean`, `Mathlib/Algebra/Category/ModuleCat/Presheaf/Sheafification.lean` | Sectionwise tensors and module sheafification; `AdicSpace.tensorModules` composes these on locally ringed spaces. |
-| `TauCeti.SheafOfModules.monoidalClosed` | `TauCeti/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Closed.lean` | Tau Ceti supplies the closed monoidal structure on `SheafOfModules (TauCeti.SheafOfModules.ringCatSheaf R)` for a commutative-ring sheaf `R` on a small site `(C, J)`, assuming `J.HasSheafCompose (forget₂ CommRingCat RingCat)`, `HasWeakSheafify J AddCommGrpCat` and `J.WEqualsLocallyBijective AddCommGrpCat`. |
-| `SheafOfModules.Submodule`, `SheafOfModules.Submodule.ι`, `AlgebraicGeometry.tilde`, `AlgebraicGeometry.tilde.map`, `AlgebraicGeometry.tildeSelf` | `Mathlib/Algebra/Category/ModuleCat/Sheaf/Submodule.lean`, `Mathlib/AlgebraicGeometry/Modules/Tilde.lean` | Ideal inclusions and algebraic associated module sheaves in analytification. |
-| `TauCeti.SheafOfModules.monoidalCategory`, `SheafOfModules.tensorUnderlyingIso` | `TauCeti/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Monoidal.lean` | The monoidal tensor of module sheaves and its canonical identification with the sheafification used by `tensorModules`. |
-| `TauCeti.SheafOfModules.pullbackOplaxMonoidal`, `TauCeti.SheafOfModules.pullback_δ` | `TauCeti/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Pushforward.lean` | The canonical tensor comparison of module pullback, constructed as the adjoint of the pushforward tensor map; `analytification.modules_tensorIso` asserts invertibility of this supplied map. |
-| `SheafOfModules.pullbackPushforwardAdjunction` | `Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackContinuous.lean:60` | Its unit sends an algebraic section to its pullback section and fixes the germ formula for `analytification.stalkComparison`. |
-| `SheafOfModules.pullbackComp`, `SheafOfModules.pullbackObjUnitToUnit` and Mathlib's unit map from the structure sheaf to the pushforward of the unit module | `Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackContinuous.lean`, `Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackFree.lean` | Composition and the canonical structure-sheaf maps; the analytification statements specialize these maps. |
-| `TauCeti.AdicSpace`, `TauCeti.PreAdicSpace.toRingPresheafedSpaceHom` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`, `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Hom.lean`; [Foundations of adic spaces](../../Completed/AdicSpaces/README.md), §5 | Adic carriers and their ringed morphisms underlying R1 module pullback and `AdicSpace.rigidToAdic.analytification_iso`. The comparison uses these supplied section maps and the existing `snd`, `rho`, `sections` and `RigidSpace.analytification.toScheme`. |
-| `SheafOfModules`, `PresheafOfModules.map` | `Mathlib/Algebra/Category/ModuleCat/Sheaf.lean`, `Mathlib/Algebra/Category/ModuleCat/Presheaf.lean` | The actual module sheaf and its restrictions in R1's vector-bundle identity principle. |
-| `constructibleTopology`; `Topology.IsConstructible` | Mathlib `Topology/Spectral/ConstructibleTopology.lean`; `Topology/Constructible.lean` | The constructible topology and constructible subsets of the valuation spectrum and its `Spa` subspace; used directly in R1 classical density. |
-| `CommAlgCat.FiniteEtale`, `CommAlgCat.FiniteEtale.of`, `CommAlgCat.FiniteEtale.ofHom` | `Mathlib/RingTheory/Etale/Finite.lean` | The category of finite étale algebras and its algebra morphisms; `Etale.finiteEtaleEquiv` compares it with this file’s finite étale adic spaces, and `Etale.finiteEtaleFunctor` is the inverse functor. |
-| `CategoryTheory.ObjectProperty.FullSubcategory`, `AlgebraicGeometry.LocallyOfFiniteType` | `Mathlib/CategoryTheory/ObjectProperty/FullSubcategory.lean`, `Mathlib/AlgebraicGeometry/Morphisms/FiniteType.lean` | The full category of schemes locally of finite type over `Spec K`. |
-| `CategoryTheory.Limits.PreservesPullback.iso` | `Mathlib/CategoryTheory/Limits/Preserves/Shapes/Pullbacks.lean` | The canonical pullback comparison isomorphism once preservation by rigid analytification is established. |
-| `TauCeti.Huber.IsWeightFamily.of_exists_isUnit` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean` | A unit in each weight set suffices. Apply to `ϖ^k ∈ {ϖ}^k`; the open-ideal case remains a distinct target. |
-| `TauCeti.Huber.restrictedMvPowerSeriesCompletionFinZeroEquiv` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Completion.lean` | The completed zero-variable Tate algebra is isomorphic to `Completion A`, hence to `A` for a complete Hausdorff base. |
-
-`instIsModuleTopology` in `Mathlib/Topology/Algebra/Module/ModuleTopology.lean:146`
-supplies `IsModuleTopology A C` for `moduleTopology A C`; R0's finite-algebra
-construction uses this instance directly.
-`AdicCompletion.isAdicComplete` in `Mathlib/RingTheory/AdicCompletion/Completeness.lean`
-supplies algebraic adic completeness for a finitely generated ideal. R0's
-`isAdicComplete_completion_of_isAdic` additionally identifies the uniform completion
-with this completion and uses the extended ideal in the completed ring.
-
-`smoothingSeminorm`, `tendsto_smoothingFun_of_map_one_le_one`,
-`isPowMul_smoothingFun` and `smoothingFun_le_self` in
-`Mathlib/Analysis/Normed/Unbundled/SmoothingSeminorm.lean` supply the smoothing
-construction and its generic API. The abbreviation `spectralSeminorm d` fixes a
-Tate norm datum; the additional targets identify its topology, kernel and behaviour
-under changes of that datum.
-
-`TauCeti.PreAdicSpace` in `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Basic.lean`
-and `TauCeti.AdicSpace` in `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`
-supply the carriers and categories for R0's geometric morphisms. The latter is the full
-subcategory defined by `TauCeti.PreAdicSpace.isAdic`; it is not a new carrier of R0.
-`TauCeti.Huber.IsSheafyRing` and `TauCeti.Huber.IsStablySheafyRing` in
-`TauCeti/AlgebraicGeometry/AdicSpace/Spa/StructurePresheaf/SheafyRing.lean` supply the
-sheafiness predicates. R0 adds the noetherian-ring-of-definition case;
-`TauCeti.Huber.isSheafyRing_of_isStronglyNoetherian` in
-`TauCeti/AlgebraicGeometry/AdicSpace/Spa/StructurePresheaf/StronglyNoetherian.lean`
-already supplies the complete strongly noetherian Tate case.
-
-`TauCeti.Huber.IsBounded.image` in `TauCeti/RingTheory/Huber/Bounded.lean` requires
-continuity at zero and images of zero-neighbourhoods to be zero-neighbourhoods. It does
-not supply boundedness for an arbitrary continuous ring map. R0's adic-map theorem
-uses adicness instead. `TauCeti.Huber.exists_pairOfDefinition_le_le` in
-`TauCeti/RingTheory/Huber/RingOfDefinition.lean` places a bounded subring inside a ring
-of definition contained in a prescribed open subring; R0 applies it to that bounded image.
-
-### Foundations owned here
-
-| Targets | Owning sections | Interfaces |
-|---|---|---|
-| *locally-spectral-space* | R0.0 | `IsLocallySpectralSpace`, `IsLocallySpectralMap`, their spectral comparisons and local API |
-| *adic-ring*, *adic-completion-noetherian* | R0.1a–R0.1b | `IsAdicRing`, chosen ideals, Huber instance, noetherian completion criteria |
-| Constructible and pro-constructible topology, generalizing quotients | R0.19.1–R0.19.4 | profiniteness, closure by specializations and generalizing quotient criterion |
-| Spectral limits, Tate-pair colimit spectra and finite-stage opens | R0.19.5–R0.19.8 | spectral projections and detection, completed colimit spectra and descent of opens |
-| Generic Pro categories and qcqs topoi | R0.19.9–R0.19.10 | double-limit Hom formula, finite-T₀ spectral equivalence, object and morphism qcqs API |
-| Adic tilde-limits | R0.20.1–R0.20.2 | `AdicSpace.IsTildeLimit`, affinoid/completed criterion and base change |
-
-### From Mathlib and Tau Ceti
-
-Schemes, algebraic differentials, adic completion, finite modules, flatness, spectral spaces,
-nonarchimedean fields and tensor products use the library APIs named in the targets.
-Tau Ceti supplies Huber pairs and pairs of definition, weighted restricted power series,
-rational localization, valuation spectra, the category `TauCeti.AdicSpace`, and sheafiness
-for strongly noetherian and stably uniform Tate rings. The tables above specify the additional
-contracts; a library declaration is applied directly whenever it already gives the assertion.
-
-R0.19.9 uses the definitional carrier `(Ind Cᵒᵖ)ᵒᵖ`. The instance
-`CategoryTheory.Limits.has_cofiltered_limits_op_of_has_filtered_colimits` in
-`Mathlib/CategoryTheory/Limits/Shapes/Opposites/Filtered.lean` gives its cofiltered limits
-from the filtered-colimit instance of `Ind Cᵒᵖ`. `CategoryTheory.Ind.lim` and the
-filtered-colimit and colimit instances in `Mathlib/CategoryTheory/Limits/Indization/Category.lean`,
-together with `CategoryTheory.Limits.hasFiniteLimits_opposite` in
-`Mathlib/CategoryTheory/Limits/Opposites.lean`, supply the corresponding pro-category limits.
-
-### From TauCetiRoadmap.AdicSpaces
-
-`TauCeti.AdicSpace`, `TauCeti.PreAdicSpace.IsOpenImmersion` and
-`TauCeti.Huber.Pair.quotient` supply the adic carriers, open immersions and
-quotient pairs used in AdicSpaces §5.1. AdicSpaces §§5.1–5.2 specify closed immersions,
-topological finite type of complete pairs and morphisms locally of finite type; Part II states
-them as `AdicSpace.IsClosedImmersion`, `AdicSpace.IsTopologicallyFiniteTypePair` and
-`AdicSpace.LocallyOfFiniteType` on its `AdicSpace.Affinoid`, `AdicSpace.Chart` and
-`AdicSpace.HomChart` carriers.
-
-### From TauCetiRoadmap.ModularCurves
-
-Layer 2B supplies quotients of elliptic curves by finite subgroup schemes, used by R1
-(*analytification-finite-quotient*); layer 0E is not used.
-
-### From the analytic suppliers
-
-[RigidAnalyticGeometry](https://github.com/TauCetiProject/TauCetiRoadmap/blob/88df2d0b5104d7c8a159cf0def4677a8c97c8a70/TauCetiRoadmap/RigidAnalyticGeometry/README.md),
-[PadicFunctionalAnalysis](https://github.com/TauCetiProject/TauCetiRoadmap/blob/f255de3d9ad6c27bc603f65e604108ee024c4400/TauCetiRoadmap/PadicFunctionalAnalysis/README.md) and
-[RestrictedPowerSeries](https://github.com/TauCetiProject/TauCetiRoadmap/blob/fae4b92f3233ec656fb01ae590c2bac0abd5eb42/TauCetiRoadmap/RestrictedPowerSeries/README.md)
-are external supplier specifications for the section-level contracts below.
-RigidAnalyticGeometry Convention 3 uses the proposition `IsAffinoidAlgebra K A` on a bare
-`K`-algebra; §1.1 constructs its presentation-independent topology. R0.9 transports this
-interface to the complete topological algebras used here. The table cites README contracts;
-it specifies declaration names only where the supplier explicitly retains them.
-
-| Consumed interface | Supplier section and scope |
-|---|---|
-| *tate-ring-norm* | PadicFunctionalAnalysis §0.4; `tateGauge`, `exists_tateSeminorm`, `tateGauge_eq_zero_iff`, `tateGauge_equiv`, `tateGauge_rpow` |
-| *banach-countable-type-orthogonal-basis* | PadicFunctionalAnalysis §§2.2, 2.4 |
-| *tate-algebra-gauss-norm-attained* | RestrictedPowerSeries §2.4; RigidAnalyticGeometry §0.1 consumes it |
-| *affinoid-noether-normalisation* | RigidAnalyticGeometry §1.2; §1.1, `isClosedEmbedding_of_finite_injective` |
-| *affinoid-residue-fields-finite* | RigidAnalyticGeometry §1.2 |
-| *affinoid-jacobson* | RigidAnalyticGeometry §1.1 |
-| *tate-algebra-maximal-ideals-polynomial* | RestrictedPowerSeries §5.2, transported by §6.2; RigidAnalyticGeometry §0.1 consumes it; Part II identifies triangular generators |
-| *affinoid-supremum-seminorm* | RigidAnalyticGeometry §§2.1–2.2; powers of positive exponent include the zero algebra |
-| *affinoid-maximum-modulus* | RigidAnalyticGeometry §2.2, for nonzero affinoids |
-| *affinoid-power-bounded-iff-sup* | RigidAnalyticGeometry §2.2 |
-| *reduced-affinoid-supremum-norm* | RigidAnalyticGeometry §§2.1–2.2 |
-| *affinoid-homomorphism-continuous* | RigidAnalyticGeometry §1.1 |
-| *affinoid-power-bounded-integral* | RigidAnalyticGeometry §2.3, including nonreduced affinoids |
-| *affinoid-reduction-finite* | RigidAnalyticGeometry §2.3 |
-| *reduced-reduction-ring-of-definition* | RigidAnalyticGeometry §2.3, “Reduced quotient of a ring of definition” |
-| *affinoid-subdomain* | RigidAnalyticGeometry §1.4 and Layers 3–4 |
-| *affinoid-subdomain-flat* | RigidAnalyticGeometry Layers 3–4, including faithful flatness of finite covers |
-| *gerritzen-grauert* | RigidAnalyticGeometry Layers 3–4, finite rational decomposition and ambient-cover refinement |
-| *affinoid-covering-tate-acyclicity* | RigidAnalyticGeometry Layer 5, for every algebraic module |
-| *rigid-local-ring-completion* | RigidAnalyticGeometry Layers 3–4, local rings, finite-order quotients and completions |
-| *rigid-analytic-space* | RigidAnalyticGeometry §§6.1–6.3; closed immersions in Layers 3–4 |
-| *rigid-analytification* | RigidAnalyticGeometry §8.1 |
-| *analytification-connected* | RigidAnalyticGeometry §8.1 |
-| *rigid-adic-comparison-functor* | RigidAnalyticGeometry §§8.2–8.3 for the functor, products and section comparison; Part II supplies ringed-site finality |
-| *rigid-adic-quasi-separated-equivalence* | RigidAnalyticGeometry §8.3, full faithfulness, local image, quasi-separated equivalence and affinoid detection |
-| *rigid-adic-topos-equivalence* | RigidAnalyticGeometry §8.3, the ringed-topos comparison |
-| *proper-separated-comparisons* | RigidAnalyticGeometry §6.3 supplies the classical predicates; Part II supplies their adic comparisons |
-| *affinoid-domain-equidimensional* | RigidAnalyticGeometry §1.2, `height_eq_ringKrullDim_of_isDomain` |
-| *rigid-identity-principle* | RigidAnalyticGeometry Layers 3–4 (affinoid domains) and §7.3 (connected normal spaces and finite locally free sheaves) |
-| *max-rational-covering-refinement* | RigidAnalyticGeometry Layer 5 supplies covering refinement; Part II specifies its standard-cover form in R1.9 |
-| *rigid-gamma-spec* | RigidAnalyticGeometry §8.1, affine analytification universal property |
-| *classical-points-constructible-density* | RigidAnalyticGeometry §8.2, rational traces, finite covers and constructible closure |
-| *rigid-analytification-normal-reduced* | RigidAnalyticGeometry §8.1, stalk and global comparisons |
-| *rigid-analytification-connected* | RigidAnalyticGeometry §8.1, connectedness and reduced irreducible components |
-
-These supplied assertions are used through the carrier bridges below; they are not independent
-proof targets of Part II. Part II owns the additional finality and morphism comparisons,
-its explicit standard-cover refinement, and the general Tate-ring targets outside the suppliers'
-field-affinoid scope.
-
-**Local restatements.** `Suggested.lean` restates no supplied declaration. The README keeps the
-following local names for supplied objects, read through the carrier bridge of R0.9, so that the
-targets using them keep their notation; these are carrier bridges to the named supplier contracts, without a second local owner.
-
-- `Huber.TateNormDatum A` and `Huber.tateNorm d` (*tate-ring-norm*): PadicFunctionalAnalysis
-  §0.4, the gauge at `a = r⁻¹`; used by *spectral-seminorm*, *spectral-topology* and
-  *completed-tensor-banach-module*. Its functoriality `tateNorm_map_le` is stated here.
-- `RigidSpace K` (`Rig_K`), `RigidSpace.Sp`, `RigidSpace.IsAdmissibleOpen`,
-  `RigidSpace.IsAdmissibleCover`, `RigidSpace.hasPullbacks`, `RigidSpace.IsClosedImmersion`,
-  `RigidSpace.IsSeparated`, `RigidSpace.IsQuasiSeparated` and `RigidSpace.IsProper`
-  (*rigid-analytic-space*): RigidAnalyticGeometry §§6.1–6.3 and Layers 3–4.
-- `RigidSpace.analytification` (`X^an`, with `i_X` its `toScheme`) and
-  `RigidSpace.analytificationFunctor` (*rigid-analytification*): RigidAnalyticGeometry §8.1.
-- `AdicSpace.rigidToAdic` (`r_K`), `rigidToAdic_Sp` and `rigidToAdic.classicalPointsEquiv`
-  (*rigid-adic-comparison-functor*): RigidAnalyticGeometry §§8.2–8.3.
+There are two layers. The first goes from rings to spaces. It develops sheafiness and completed
+tensor products, then treats the classes of morphisms one at a time, each with its criteria. Its
+last subsections collect supporting results on spectral spaces, pro-categories and topoi.
+The second layer constructs analytification and compares it with schemes and rigid-analytic
+spaces. It also turns group schemes, abelian varieties and isogenies into analytic groups, and gives
+every analytic group its Lie algebra. The next
+section matches the text with the suggested Lean statements.
 
 ## How to read the build
 
@@ -510,6 +171,51 @@ presentation (`Etale.exists_standardPresentation`), and conversely every such pr
 étaleness of a map between smooth affinoids are tested by split injectivity, respectively
 bijectivity, of the continuous differential map
 (Huber96, Proposition 1.6.9, Corollary 1.6.10 and Proposition 1.7.1).
+
+## Conventions
+
+1. **Huber pairs** are Tau Ceti's `Huber.Pair A`: the plus ring is explicit data. Morphisms are
+   `Huber.Pair.Hom` (continuous, carrying `A⁺` into `B⁺`). Pairs of definition are
+   `Huber.PairOfDefinition`.
+2. **Complete includes Hausdorff**, as in AdicSpaces; every statement about complete rings, modules
+   or pairs carries both.
+3. **Adic spaces** are the objects of AdicSpaces' category (`TauCeti.AdicSpace`): locally
+   `Spa(A, A⁺)` for sheafy complete Huber pairs. A point is *analytic* if it has an open
+   neighbourhood whose ring of sections has a topologically nilpotent unit. A Huber ring is *of
+   noetherian type* if it has a noetherian ring of definition or is a strongly noetherian Tate
+   ring; an adic space is *locally noetherian* if it is locally `Spa` of such a ring. Huber's
+   standing class (Huber96 (1.1.1)) is narrower: a noetherian ring of definition over which the
+   ring is finitely generated, a strongly noetherian Tate ring, or a discrete ring; an adic space
+   is *locally Huber-standard* if it is locally `Spa` of a ring in the class. Sheafiness (R0.2)
+   needs only noetherian type; the unramified, smooth and étale theory (R0.16–R0.17) carries the
+   standing class on every space, and local finite presentation asks for its witness charts in
+   the class (R0.6).
+4. **The base field.** `K` is complete for a nontrivial rank-one nonarchimedean absolute value,
+   `O_K = K°`, `ϖ` a pseudouniformiser, `Spa K = Spa(K, K°)`. `O_K` is noetherian exactly when `K` is
+   discretely valued; no statement assumes this unless it says so.
+5. **Completed tensor products** `B ⊗̂_A C` are formed only along adic structure maps, with the
+   topology from rings and ideals of definition, plus ring the integral closure of the image of
+   `B⁺ ⊗_{A⁺} C⁺`, then completion. They are neither uniform nor sheafy in general; every fibre
+   product carries its own existence and sheafiness hypotheses.
+6. **Fibre products** are taken in AdicSpaces' category and exist under Huber's hypotheses (R0); the
+   map from `|X ×_Z Y|` to the fibre product of the underlying sets is surjective when
+   `X → Z` is locally of weakly finite type and `Y → Z` is adic, with the stable-chart
+   hypotheses of R0.6. It need not be injective.
+7. **Rigid spaces** are Tate's, as constructed in RigidAnalyticGeometry §6.2 (cited in R1).
+   `X^an` is the rigid and `X^ad` the adic analytification; they are identified only through
+   Huber's functor `r_K`.
+8. **Names.** Declarations live under `TauCetiRoadmap.AdicSpacesPartII`, at the roadmap root and in `Huber`, `AdicSpace`, `RigidSpace`, `Pro`, `SpectralSpace` and `Topos`.
+9. **Targets.** Each target below is a definition, construction, theorem or comparison, written
+   with its hypotheses in the sentence, its source locator in parentheses (short keys are resolved
+   in the References), its API as named lemmas (suggested names for the formalisation) and its
+   unit tests as `Checks`. A target's `Lean:` line names the declarations of `Suggested.lean` that
+   carry it, or says that it is a README target, specified here only. `Suggested.lean` states the
+   definitions that are a few lines over Tau Ceti's carriers and the headline theorems about them,
+   with a selection of the Checks as `example`s; it is read as suggested forms, not as a
+   checklist. Later targets and the Lean file refer to each target by its italicized label.
+10. **Affinoid morphisms.** A morphism of affinoid charts is recorded together with the morphism
+   of Huber pairs it induces on global sections (`AdicSpace.Affinoid.IsInducedBy`); Tau Ceti has
+   the presheaf map of `Spa(φ)` but not yet the morphism of adic spaces, which is an R0 target.
 
 ## Layer R0: morphisms and admissible affinoid products
 
@@ -3631,7 +3337,7 @@ adic spaces: for every adic space `X` and morphisms `a : X → Spa B`, `b : X �
 Huber94 §2, Prop. 2.1(i), p. 522, morphisms between affinoid adic spaces are continuous ring
 homomorphisms; Huber96 §1.2, Prop. 1.2.2 and proof part 1), p. 47, the adic case on affinoids).
 Sheafiness of `D` is an explicit hypothesis. R0 establishes it in the noetherian case
-using *completed-tensor-noetherian-stability*. PerfectoidSpaces P2 and P3.17a.3
+using *completed-tensor-noetherian-stability*. PerfectoidSpaces P2.15 and P3.17a.4
 apply this conditional fibre-product theorem after establishing sheafiness for their
 perfectoid and sousperfectoid inputs. Huber needs no sheafiness hypothesis
 only because of his standing convention (Huber96 §1.1, (1.1.1), p. 37): every f-adic ring is assumed
@@ -3864,6 +3570,35 @@ and smooth morphisms are stated with those notions (*proper-base-change*,
 `Algebra.FinitePresentation.quotient`, `Algebra.FinitePresentation.ker_fG_of_surjective`.
 Lean: `IsAdic.baseChange` (v, under the hypotheses of *fibre-products-existence*),
 `LocallyOfWeaklyFiniteType.baseChange` (ii); the identity base-change Check is an `example`.
+
+**The fibre of a morphism over a point (Huber (1.2.4)).** (*fibre-over-point*) Let `f : X → Y` be a
+morphism of adic spaces locally of weakly finite type and `y ∈ Y` arbitrary (analytic or not), with
+`κ(y) = (k(y)^∧, k(y)⁺^∧)` the completed residue affinoid field and `ι_y : Spa κ(y) → Y` the canonical
+morphism (Huber (1.1.8)). Prove that `ι_y` is adic, `Spa κ(y)` is covered by a stably sheafy affinoid
+(AdicSpaces layers 0.5 and 4.1: complete rank-one fields are strongly noetherian and stably sheafy;
+`k(y)` is discrete if `y` is not analytic), so the fibre
+`X_y := X ×_Y Spa κ(y)` exists (*fibre-products-existence* (b)); if `X = Spa(B, B⁺)`, `Y = Spa(A, A⁺)`
+with `(A, A⁺) → (B, B⁺)` topologically of finite type, `X_y = Spa(B ⊗̂_A κ(y))`
+(*affinoid-fibre-product*, *completed-tensor-noetherian-stability*). Let `G ⊆ Y` be the set of
+secondary generalizations of `y` (all generalizations of `y` when `y` is analytic). Then the
+projection `p : X_y → X` induces a homeomorphism from `|X_y|` onto the subspace `f⁻¹(G)` of `|X|`, and
+for every `z ∈ X_y` the image of `k(p(z))` is dense in `k(z)` (Huber96 §1.2, (1.2.4), pp. 49–50,
+Huber gives no proof in the book). For `f = id_Y`, `X_y = Spa κ(y)` maps homeomorphically
+onto `G`, the secondary generalizations of `y`; for the closed unit disc `D → Spa(K, K°)` and `y`
+the unique point, `X_y = D` and `G = {y}`. *Needs:* *fibre-products-existence*;
+*affinoid-fibre-product*; *completed-tensor-noetherian-stability*; *fibre-product-points*;
+*adic-morphism*; *finite-type-morphism-classes*; AdicSpaces layers 0.5 and 4.1.
+Lean: README target.
+
+`Affinoid.completedResidue` completes the residue field for the valuation uniformity at
+an analytic point and the discrete uniformity otherwise; its plus ring is the closure
+of the residue valuation ring. Its ring of definition is this same closure. Before completion,
+the ideal is generated in the residue valuation ring by the image of `A.basis.idealOfDefinition`;
+`PairOfDefinition.completion` extends it to the closure. This is zero at nonanalytic points
+and nonzero and proper at analytic points. A maximal ideal cannot serve uniformly here:
+for a nondiscrete rank-one valuation it need not be finitely generated.
+`Affinoid.toCompletedResidue` is the coefficient map followed by completion
+(Huber96, (1.1.8), (1.2.4); Wedhorn, Remark 6.8).
 
 ### R0.8 closed subspaces and the diagonal
 
@@ -6064,6 +5799,24 @@ Lean: `AdicSpace.Flat`; the identity, open-embedding, origin and squaring Checks
   B.4.6); this matches Mathlib's `AlgebraicGeometry.Flat`, which is also stalkwise flatness for
   schemes.
 
+**Flat locally quasi-finite morphisms stay flat after base change (Huber 1.6.4(ii)).**
+(*flat-quasi-finite-base-change*) Let `f : X → Y` be a locally quasi-finite morphism between
+analytic adic spaces which is flat (*flat-morphism*: every stalk map `O_{Y,f(x)} → O_{X,x}` is flat),
+with `Y` locally noetherian. Let `g : Y' → Y` be a morphism with `Y'` analytic and locally
+noetherian. These noetherian hypotheses use *locally-noetherian-adic-space*, matching Huber96's
+standing convention (1.1.1), p. 37. In particular, `Y'` has complete stably sheafy affinoid charts
+by `IsLocallyNoetherian.isStablySheafy`, so that `X' = X ×_Y Y'` exists
+(*fibre-products-existence* (b)); `g` is adic since `Y` is analytic.
+Prove `AdicSpace.Flat.baseChange`: the projection `f' : X' → Y'` is flat (Huber96 §1.6,
+Lemma 1.6.4(ii) and proof, p. 78). Étale morphisms of analytic adic spaces with locally
+noetherian target (flat and locally quasi-finite by *etale-flat-unramified* and
+*unramified-locally-quasi-finite*) stay flat after base change to an analytic locally
+noetherian space; this is
+the input of the (b) ⇒ (a) step of *etale-flat-unramified*. *Needs:* *flat-morphism*;
+*quasi-finite-morphism*; *quasi-finite-stalk-criterion*; *fibre-products-existence*;
+*affinoid-fibre-product*; *locally-noetherian-adic-space*; Mathlib `Module.Flat`.
+Lean: README target.
+
 **Unramified morphism of adic spaces.** (*unramified-morphism*) A morphism `f : X → Y` of adic
 spaces is *unramified* if it is locally of finite type (*finite-type-morphism-classes*) and for every
 complete Huber pair `A`, every closed ideal `I ⊆ A` with `I² = 0` and every morphism `Spa A → Y`, the
@@ -6393,32 +6146,7 @@ smooth over `Spa(K, K°)`, and so is `D`. *Needs:* *unramified-morphism*; *smoot
 *locally-finite-presentation*.
 Lean: README target.
 
-**Unramified morphisms are locally quasi-finite (Huber 1.7.4).**
-(*unramified-locally-quasi-finite*) Prove that every unramified morphism `f : X → Y` of locally
-Huber-standard adic spaces (*locally-huber-standard*) is locally quasi-finite
-(*quasi-finite-morphism*); in particular étale morphisms are locally quasi-finite
-(Huber96 §1.7, Cor. 1.7.4, p. 86, with Huber's proof — 1.6.8 plus the algebraic model 1.7.3(iii),
-the standard étale presentation of Huber96 §1.7, Prop. 1.7.1, p. 80, producing the algebraic model
-through 1.7.2–1.7.3). Assuming `2 ∈ K^×`, the squaring map restricted to `{|T| = 1}` is finite
-étale with fibres of cardinality at most `2`, the `n = 2` case of the annulus Check of
-*differentials-unramified-smooth-etale*. *Needs:* *infinitesimal-criteria*; *etale-local-structure*; *quasi-finite-morphism*;
-*unramified-morphism*; *closed-adic-subspaces-and-embeddings*; *fibre-products-existence*;
-*etale-algebraic-model*; *etale-presentation-perturbation*.
-
-**Checks.**
-
-- *Computation.* If `2 ∈ K^×`, put `A = K⟨S,S⁻¹⟩`, `B = K⟨T,T⁻¹⟩` and `S ↦ T²`, with
-  their usual integral plus rings. The basis `1,T` makes `B` finite free of rank two over `A`,
-  and the Jacobian `2T` is a unit, so the annulus map is finite étale and locally quasi-finite.
-- *Boundary.* The same map over `ℚ₂` is finite étale: invertibility of `2` in the field is
-  sufficient even though its residue characteristic is two.
-- *Non-example.* Over `K = 𝔽₂((u))`, the same annulus map has
-  `Ωᶜ_{B/A} = B·dT ≠ 0`, so it is neither unramified nor étale. In the complete square-zero
-  extension `B[ε]/(ε²)` the continuous pair maps `T ↦ T` and `T ↦ T + ε` agree over `A`
-  and modulo `ε` but are distinct; both coordinates remain invertible. This is the annulus
-  specialization of the characteristic-`p` Frobenius Check of *differentials-unramified-smooth-etale*.
-
-Lean: README target.
+That unramified morphisms are locally quasi-finite is R0.17's *unramified-locally-quasi-finite*.
 
 **Characterisations of unramified morphisms (Huber 1.6.8).** (*infinitesimal-criteria*) Let
 `f : X → Y` be a morphism of locally Huber-standard adic spaces (continuous differentials and closedness
@@ -6545,62 +6273,7 @@ existence of a `C`-linear left inverse after shrinking around `x`.
 
 Lean: README target.
 
-**Base change of unramified, smooth and étale morphisms.** (*smooth-etale-base-change*) Let
-`f : X → S` and `g : Y → S` be morphisms of adic spaces, `g` not necessarily adic, with `X`, `S`,
-`Y` and `X ×_S Y` locally Huber-standard. The fibre product exists by
-*fibre-products-existence*, case (a) (`f` is locally of finite type, and `Y`, being locally
-noetherian, is covered by open affinoids `Spa(B, B⁺)` with `B` complete and stably sheafy), and the
-class on `S` gives the finite-relation condition of clause (iv) of *base-change-stability*, so local
-finite presentation passes to the projection. Let `Z = X ×_S Y` with projections
-`p : Z → X` and `q : Z → Y`. Prove that if `f` is unramified (*unramified-morphism*), resp. smooth
-(*smooth-morphism*), resp. étale (*differentials-unramified-smooth-etale*), then `q` is unramified,
-resp. smooth, resp. étale, of the same relative dimension. The unramified assertion needs neither
-the standing class nor analyticity. A pullback square alone does not suffice: over a base of
-noetherian type outside the class even an adic base change of an étale map can fail to be étale
-(*etale-standing-class-control*). For `X`, `Y` and `S` locally Huber-standard, finite generation of chart kernels gives the
-alternative of clause (iv) that needs no analyticity; the relative-dimension statement asserts that if `f` is smooth of
-relative dimension `n` at `p(z)`, then `q` is smooth of relative dimension `n` at `z`, with
-affinoid-locally `Ωᶜ_{Z/Y} ≅ O_Z ⊗ Ωᶜ_{X/S}`
-(*continuous-differentials*) (Huber96 §1.6, Def. 1.6.5, p. 78, the lifting conditions whose
-stability under base change is asserted; Huber96 §1.6, Prop. 1.6.7(iv), p. 79, the statement, for
-base change along an arbitrary morphism with the fibre product existing by his Prop. 1.2.2(a),
-which Huber proves only by "can be proved similarly as for schemes"; KL15 §8.2, Def. 8.2.16 and
-Lem. 8.2.17(c), p. 162, stability of Kedlaya–Liu's étale morphisms — locally an open immersion
-followed by a finite étale morphism followed by an open immersion — under fibre products, which for
-locally Huber-standard analytic adic spaces are Huber's étale morphisms by AdicEtaleGeometry layer A1
-(*etale-morphisms-local-description-and-comparison*, from Huber's Lemma 2.2.8,
-*etale-local-open-finite-etale-factorisation*); DLLZ-A §3.3, Rem. 3.3.12(1), p. 37, the
-infinitesimal lifting conditions for trivial log structures are stable under base change whenever
-the fibre product is defined; Huber94 §2, Prop. 2.1(i), p. 522, morphisms from `Spa` of a complete
-pair into an affinoid are continuous ring homomorphisms; Wedhorn §8.1, Prop. 8.19, p. 79, the same
-bijection in the category of pre-adic spaces, where `Spa B` need not be sheafy, which covers
-Huber's test objects; Stacks Tag 02GO (Lem. 29.37.4), Tag 01VB (Lem. 29.35.5) and Tag 02GA
-(Lem. 29.36.5), the scheme models of the étale, smooth and unramified cases). Every unramified,
-smooth or étale morphism is locally of finite type, so the fibre product exists for every such
-`g`. The lifting conditions are Huber's (Def. 1.6.5) with the test objects of this layer: `Spa T`
-for complete Huber pairs `(T, T⁺)`, not necessarily sheafy, and closed ideals `I ⊆ T` with
-`I² = 0`. Flatness is not part of this lemma: base change of flat morphisms is stated only for
-locally quasi-finite ones (*flat-morphism*; Huber96 §1.6, 1.6.4(ii)), and étale morphisms of
-analytic adic spaces are flat by *etale-flat-unramified*. For a complete extension `L/K` of
-nonarchimedean fields, the base change of the étale Kummer map on the unit annulus
-`Spa(K⟨T^{±1}⟩) → Spa(K⟨S^{±1}⟩)`, `S ↦ Tⁿ` (`n ∈ K^×`), along `Spa(L, L°) → Spa(K, K°)` is the
-Kummer map on the unit annulus over `L`, again étale; the relative polydisc
-`Spa A⟨X₁,…,Xₙ⟩ → Spa A` pulled back along an adic `Spa B → Spa A` is `Spa B⟨X₁,…,Xₙ⟩ → Spa B`,
-smooth, of relative dimension `n` when `B` is in Huber's standing class (*restricted-power-series-smooth*);
-and for non-adic `g`, the open embedding `Spa(ℚ_p, ℤ_p) → Spa(ℤ_p, ℤ_p)`, which is étale, pulled
-back along `Spa(ℤ_p⟦T⟧, ℤ_p⟦T⟧) → Spa(ℤ_p, ℤ_p)` is the open embedding of the open unit disc over
-`ℚ_p` (the locus `{|p| ≠ 0}` of `Spa ℤ_p⟦T⟧`, a proper open subset of its analytic locus, which
-also contains the points with `|p| = 0 ≠ |T|`), étale and not quasi-compact
-(*base-change-stability*), all four spaces being locally Huber-standard. *Needs:*
-*unramified-morphism*; *smooth-morphism*; *differentials-unramified-smooth-etale*;
-*base-change-stability*; *fibre-products-existence*; *affinoid-fibre-product*;
-*fibre-product-along-finite-type*; *completed-tensor-product-universal-property*;
-*continuous-differentials*; *smooth-differentials-locally-free*; *restricted-power-series-smooth*;
-*etale-local-open-finite-etale-factorisation*; *flat-morphism*; *etale-flat-unramified*;
-*locally-huber-standard*; Tau Ceti
-`Huber.Pair.quotient`, `Huber.restrictedMvPowerSeriesCompletion`, `Huber.weightedRestrictedSubring`.
-Lean: étale case `Etale.baseChange`, with all four spaces locally Huber-standard; the existence of
-the square under these hypotheses is an `example` derived from `hasPullback_of_finiteType`.
+The base change of unramified, smooth and étale morphisms is R0.17's *smooth-etale-base-change*.
 
 *Checks for the three affinoid infinitesimal lifting predicates:*
 - *Degenerate.* The identity pair map satisfies
@@ -6957,6 +6630,33 @@ with `R⁺` its `p`-adic completion. *Needs:* *etale-local-structure*;
 `Algebra.Etale` (with its standard smooth characterisation), `Algebra.SubmersivePresentation`.
 Lean: README target.
 
+**Unramified morphisms are locally quasi-finite (Huber 1.7.4).**
+(*unramified-locally-quasi-finite*) Prove that every unramified morphism `f : X → Y` of locally
+Huber-standard adic spaces (*locally-huber-standard*) is locally quasi-finite
+(*quasi-finite-morphism*); in particular étale morphisms are locally quasi-finite
+(Huber96 §1.7, Cor. 1.7.4, p. 86, with Huber's proof — 1.6.8 plus the algebraic model 1.7.3(iii),
+the standard étale presentation of Huber96 §1.7, Prop. 1.7.1, p. 80, producing the algebraic model
+through 1.7.2–1.7.3). Assuming `2 ∈ K^×`, the squaring map restricted to `{|T| = 1}` is finite
+étale with fibres of cardinality at most `2`, the `n = 2` case of the annulus Check of
+*differentials-unramified-smooth-etale*. *Needs:* *infinitesimal-criteria*; *etale-local-structure*; *quasi-finite-morphism*;
+*unramified-morphism*; *closed-adic-subspaces-and-embeddings*; *fibre-products-existence*;
+*etale-algebraic-model*; *etale-presentation-perturbation*.
+
+**Checks.**
+
+- *Computation.* If `2 ∈ K^×`, put `A = K⟨S,S⁻¹⟩`, `B = K⟨T,T⁻¹⟩` and `S ↦ T²`, with
+  their usual integral plus rings. The basis `1,T` makes `B` finite free of rank two over `A`,
+  and the Jacobian `2T` is a unit, so the annulus map is finite étale and locally quasi-finite.
+- *Boundary.* The same map over `ℚ₂` is finite étale: invertibility of `2` in the field is
+  sufficient even though its residue characteristic is two.
+- *Non-example.* Over `K = 𝔽₂((u))`, the same annulus map has
+  `Ωᶜ_{B/A} = B·dT ≠ 0`, so it is neither unramified nor étale. In the complete square-zero
+  extension `B[ε]/(ε²)` the continuous pair maps `T ↦ T` and `T ↦ T + ε` agree over `A`
+  and modulo `ε` but are distinct; both coordinates remain invertible. This is the annulus
+  specialization of the characteristic-`p` Frobenius Check of *differentials-unramified-smooth-etale*.
+
+Lean: README target.
+
 **Smooth morphisms are locally étale over relative polydiscs (Huber 1.6.10).**
 (*smooth-local-structure*) Let `(A, A⁺)` be a Huber pair whose completion is in Huber's standing
 class, discrete rings included (continuous differentials, *smooth-differentials-locally-free*), and
@@ -7100,6 +6800,63 @@ the ring analogue its criterion that a flat formally unramified algebra of finit
 *flat-quasi-finite-base-change*; *locally-huber-standard*; Mathlib `AlgebraicGeometry.Etale`,
 `Algebra.Etale`.
 Lean: `Etale.iff_flat_and_unramified` ((a) ⇔ (b); `X`, `Y` analytic and locally Huber-standard).
+
+**Base change of unramified, smooth and étale morphisms.** (*smooth-etale-base-change*) Let
+`f : X → S` and `g : Y → S` be morphisms of adic spaces, `g` not necessarily adic, with `X`, `S`,
+`Y` and `X ×_S Y` locally Huber-standard. The fibre product exists by
+*fibre-products-existence*, case (a) (`f` is locally of finite type, and `Y`, being locally
+noetherian, is covered by open affinoids `Spa(B, B⁺)` with `B` complete and stably sheafy), and the
+class on `S` gives the finite-relation condition of clause (iv) of *base-change-stability*, so local
+finite presentation passes to the projection. Let `Z = X ×_S Y` with projections
+`p : Z → X` and `q : Z → Y`. Prove that if `f` is unramified (*unramified-morphism*), resp. smooth
+(*smooth-morphism*), resp. étale (*differentials-unramified-smooth-etale*), then `q` is unramified,
+resp. smooth, resp. étale, of the same relative dimension. The unramified assertion needs neither
+the standing class nor analyticity. A pullback square alone does not suffice: over a base of
+noetherian type outside the class even an adic base change of an étale map can fail to be étale
+(*etale-standing-class-control*). For `X`, `Y` and `S` locally Huber-standard, finite generation of chart kernels gives the
+alternative of clause (iv) that needs no analyticity; the relative-dimension statement asserts that if `f` is smooth of
+relative dimension `n` at `p(z)`, then `q` is smooth of relative dimension `n` at `z`, with
+affinoid-locally `Ωᶜ_{Z/Y} ≅ O_Z ⊗ Ωᶜ_{X/S}`
+(*continuous-differentials*) (Huber96 §1.6, Def. 1.6.5, p. 78, the lifting conditions whose
+stability under base change is asserted; Huber96 §1.6, Prop. 1.6.7(iv), p. 79, the statement, for
+base change along an arbitrary morphism with the fibre product existing by his Prop. 1.2.2(a),
+which Huber proves only by "can be proved similarly as for schemes"; KL15 §8.2, Def. 8.2.16 and
+Lem. 8.2.17(c), p. 162, stability of Kedlaya–Liu's étale morphisms — locally an open immersion
+followed by a finite étale morphism followed by an open immersion — under fibre products, which for
+locally Huber-standard analytic adic spaces are Huber's étale morphisms by AdicEtaleGeometry layer A1
+(*etale-morphisms-local-description-and-comparison*, from Huber's Lemma 2.2.8,
+*etale-local-open-finite-etale-factorisation*); DLLZ-A §3.3, Rem. 3.3.12(1), p. 37, the
+infinitesimal lifting conditions for trivial log structures are stable under base change whenever
+the fibre product is defined; Huber94 §2, Prop. 2.1(i), p. 522, morphisms from `Spa` of a complete
+pair into an affinoid are continuous ring homomorphisms; Wedhorn §8.1, Prop. 8.19, p. 79, the same
+bijection in the category of pre-adic spaces, where `Spa B` need not be sheafy, which covers
+Huber's test objects; Stacks Tag 02GO (Lem. 29.37.4), Tag 01VB (Lem. 29.35.5) and Tag 02GA
+(Lem. 29.36.5), the scheme models of the étale, smooth and unramified cases). Every unramified,
+smooth or étale morphism is locally of finite type, so the fibre product exists for every such
+`g`. The lifting conditions are Huber's (Def. 1.6.5) with the test objects of this layer: `Spa T`
+for complete Huber pairs `(T, T⁺)`, not necessarily sheafy, and closed ideals `I ⊆ T` with
+`I² = 0`. Flatness is not part of this lemma: base change of flat morphisms is stated only for
+locally quasi-finite ones (*flat-morphism*; Huber96 §1.6, 1.6.4(ii)), and étale morphisms of
+analytic adic spaces are flat by *etale-flat-unramified*. For a complete extension `L/K` of
+nonarchimedean fields, the base change of the étale Kummer map on the unit annulus
+`Spa(K⟨T^{±1}⟩) → Spa(K⟨S^{±1}⟩)`, `S ↦ Tⁿ` (`n ∈ K^×`), along `Spa(L, L°) → Spa(K, K°)` is the
+Kummer map on the unit annulus over `L`, again étale; the relative polydisc
+`Spa A⟨X₁,…,Xₙ⟩ → Spa A` pulled back along an adic `Spa B → Spa A` is `Spa B⟨X₁,…,Xₙ⟩ → Spa B`,
+smooth, of relative dimension `n` when `B` is in Huber's standing class (*restricted-power-series-smooth*);
+and for non-adic `g`, the open embedding `Spa(ℚ_p, ℤ_p) → Spa(ℤ_p, ℤ_p)`, which is étale, pulled
+back along `Spa(ℤ_p⟦T⟧, ℤ_p⟦T⟧) → Spa(ℤ_p, ℤ_p)` is the open embedding of the open unit disc over
+`ℚ_p` (the locus `{|p| ≠ 0}` of `Spa ℤ_p⟦T⟧`, a proper open subset of its analytic locus, which
+also contains the points with `|p| = 0 ≠ |T|`), étale and not quasi-compact
+(*base-change-stability*), all four spaces being locally Huber-standard. *Needs:*
+*unramified-morphism*; *smooth-morphism*; *differentials-unramified-smooth-etale*;
+*base-change-stability*; *fibre-products-existence*; *affinoid-fibre-product*;
+*fibre-product-along-finite-type*; *completed-tensor-product-universal-property*;
+*continuous-differentials*; *smooth-differentials-locally-free*; *restricted-power-series-smooth*;
+*etale-local-open-finite-etale-factorisation*; *flat-morphism*; *etale-flat-unramified*;
+*locally-huber-standard*; Tau Ceti
+`Huber.Pair.quotient`, `Huber.restrictedMvPowerSeriesCompletion`, `Huber.weightedRestrictedSubring`.
+Lean: étale case `Etale.baseChange`, with all four spaces locally Huber-standard; the existence of
+the square under these hypotheses is an `example` derived from `hasPullback_of_finiteType`.
 
 **Flatness of the ring map of an étale affinoid morphism (Huber 1.7.6).** (*etale-ring-flatness*)
 Let `s : X → Y` be an étale morphism between affinoid adic spaces, `Y = Spa(A, A⁺)` with `A`
@@ -7321,52 +7078,10 @@ projective seminorm in Mathlib's `PiTensorProduct`.
   `|1 ⊗ c + d ⊗ 1| = |c+d|`; for `d = −c` the value is zero even when the displayed
   two-term presentation has positive maximum.
 
-**The fibre of a morphism over a point (Huber (1.2.4)).** (*fibre-over-point*) Let `f : X → Y` be a
-morphism of adic spaces locally of weakly finite type and `y ∈ Y` arbitrary (analytic or not), with
-`κ(y) = (k(y)^∧, k(y)⁺^∧)` the completed residue affinoid field and `ι_y : Spa κ(y) → Y` the canonical
-morphism (Huber (1.1.8)). Prove that `ι_y` is adic, `Spa κ(y)` is covered by a stably sheafy affinoid
-(AdicSpaces layers 0.5 and 4.1: complete rank-one fields are strongly noetherian and stably sheafy;
-`k(y)` is discrete if `y` is not analytic), so the fibre
-`X_y := X ×_Y Spa κ(y)` exists (*fibre-products-existence* (b)); if `X = Spa(B, B⁺)`, `Y = Spa(A, A⁺)`
-with `(A, A⁺) → (B, B⁺)` topologically of finite type, `X_y = Spa(B ⊗̂_A κ(y))`
-(*affinoid-fibre-product*, *completed-tensor-noetherian-stability*). Let `G ⊆ Y` be the set of
-secondary generalizations of `y` (all generalizations of `y` when `y` is analytic). Then the
-projection `p : X_y → X` induces a homeomorphism from `|X_y|` onto the subspace `f⁻¹(G)` of `|X|`, and
-for every `z ∈ X_y` the image of `k(p(z))` is dense in `k(z)` (Huber96 §1.2, (1.2.4), pp. 49–50,
-Huber gives no proof in the book). For `f = id_Y`, `X_y = Spa κ(y)` maps homeomorphically
-onto `G`, the secondary generalizations of `y`; for the closed unit disc `D → Spa(K, K°)` and `y`
-the unique point, `X_y = D` and `G = {y}`. *Needs:* *fibre-products-existence*;
-*affinoid-fibre-product*; *completed-tensor-noetherian-stability*; *fibre-product-points*;
-*adic-morphism*; *finite-type-morphism-classes*; AdicSpaces layers 0.5 and 4.1.
-Lean: README target.
+The fibre of a morphism over a point and the completed residue field `Affinoid.completedResidue`
+are R0.7's *fibre-over-point*.
 
-`Affinoid.completedResidue` completes the residue field for the valuation uniformity at
-an analytic point and the discrete uniformity otherwise; its plus ring is the closure
-of the residue valuation ring. Its ring of definition is this same closure. Before completion,
-the ideal is generated in the residue valuation ring by the image of `A.basis.idealOfDefinition`;
-`PairOfDefinition.completion` extends it to the closure. This is zero at nonanalytic points
-and nonzero and proper at analytic points. A maximal ideal cannot serve uniformly here:
-for a nondiscrete rank-one valuation it need not be finitely generated.
-`Affinoid.toCompletedResidue` is the coefficient map followed by completion
-(Huber96, (1.1.8), (1.2.4); Wedhorn, Remark 6.8).
-
-**Flat locally quasi-finite morphisms stay flat after base change (Huber 1.6.4(ii)).**
-(*flat-quasi-finite-base-change*) Let `f : X → Y` be a locally quasi-finite morphism between
-analytic adic spaces which is flat (*flat-morphism*: every stalk map `O_{Y,f(x)} → O_{X,x}` is flat),
-with `Y` locally noetherian. Let `g : Y' → Y` be a morphism with `Y'` analytic and locally
-noetherian. These noetherian hypotheses use *locally-noetherian-adic-space*, matching Huber96's
-standing convention (1.1.1), p. 37. In particular, `Y'` has complete stably sheafy affinoid charts
-by `IsLocallyNoetherian.isStablySheafy`, so that `X' = X ×_Y Y'` exists
-(*fibre-products-existence* (b)); `g` is adic since `Y` is analytic.
-Prove `AdicSpace.Flat.baseChange`: the projection `f' : X' → Y'` is flat (Huber96 §1.6,
-Lemma 1.6.4(ii) and proof, p. 78). Étale morphisms of analytic adic spaces with locally
-noetherian target (flat and locally quasi-finite by *etale-flat-unramified* and
-*unramified-locally-quasi-finite*) stay flat after base change to an analytic locally
-noetherian space; this is
-the input of the (b) ⇒ (a) step of *etale-flat-unramified*. *Needs:* *flat-morphism*;
-*quasi-finite-morphism*; *quasi-finite-stalk-criterion*; *fibre-products-existence*;
-*affinoid-fibre-product*; *locally-noetherian-adic-space*; Mathlib `Module.Flat`.
-Lean: README target.
+Flat base change along locally quasi-finite morphisms is R0.16's *flat-quasi-finite-base-change*.
 
 **The closure of a maximal point is the intersection of the rational subsets containing it (Huber
 1.5.10).** (*maximal-point-closure-rational*) Let `(A, A⁺)` be a Huber pair with `A` a Tate ring,
@@ -8131,6 +7846,130 @@ quasicompactness or quasiseparatedness hypothesis on the original maps.
 
 Lean: none; this subsection is specified in the README only (no Lean declaration).
 
+### R0.19.11 Monomorphisms of pro-groups
+
+**A monomorphism of pro-groups is a level map of injective homomorphisms.**
+(*pro-group-monomorphism-level-injective*) Use the Pro carrier of R0.19.9, which is Tau Ceti's
+`TauCeti.Pro` (the opposite of Mathlib's `Ind` of the opposite category), for `C = GrpCat.{u}`:
+pro-groups are presented by cofiltered diagrams `K ⥤ GrpCat.{u}` with `K` small in `u`, through
+`Pro.mk = Pro.lim.obj`. Prove that for every monomorphism `f : X ⟶ X′` of `Pro(GrpCat.{u})` there
+are a small cofiltered category `K`, diagrams `F′, G : K ⥤ GrpCat.{u}` and a natural
+transformation `ψ : F′ ⟶ G` every component `ψ_k : F′_k → G_k` of which is an injective group
+homomorphism, such that `f` is isomorphic, in the arrow category, to
+`Pro.lim.map ψ : Pro.mk F′ ⟶ Pro.mk G`. Moreover `K` may be taken to be `αᵒᵖ` for a nonempty
+directed partial order `α` in which every element has only finitely many elements below it.
+More precisely, prove that for every natural transformation `φ : F ⟶ G` of diagrams
+`K ⥤ GrpCat.{u}` over a small cofiltered `K` such that `Pro.lim.map φ` is a monomorphism, the
+corestriction `q : F ⟶ F′` of `φ` to the image subdiagram `F′_k = φ_k(F_k) ⊆ G_k` induces an
+isomorphism `Pro.lim.map q : Pro.mk F ⟶ Pro.mk F′`. Applied to the level representation
+`TauCeti.Pro.levelArrowIso` of a monomorphism into `Pro.mk Z`, whose target diagram is the
+restriction of `Z` along an initial functor, this presents the source by subgroups of stages of
+`Z`. Prove the same statements with `GrpCat.{u}` replaced by Mathlib's
+`CategoryTheory.ULiftHom.{w} GrpCat.{u}` for a universe `w`, whose pro-objects are presented by
+cofiltered diagrams of groups of universe `u` over categories small in `max u w`.
+Lean: README target; suggested name `Pro.exists_arrow_iso_lim_map_injective_of_mono`.
+
+*Proof sketch.* By Tau Ceti `TauCeti.Pro.exists_nonempty_arrow_mk_iso_lim_map`, `f` is isomorphic
+as an arrow to `lim.map φ` for a natural transformation `φ : F ⟶ G` of diagrams over a small
+cofiltered `K`, so `lim.map φ` is a monomorphism. The kernels `N_k = ker φ_k` form a subdiagram
+`N ⊆ F`, by naturality of `φ`; let `ι : N ⟶ F` be the inclusion and `ε : N ⟶ F` the
+transformation with trivial components. Then `ι ≫ φ = ε ≫ φ`, so `lim.map ι = lim.map ε`.
+Composing with the stage projection `π F k` and applying the germ criterion
+`TauCeti.Pro.π_comp_const_map_eq_iff` gives, for every `k`, an arrow `a_k : k′ → k` of `K` with
+`F(a_k)(N_{k′}) = 1`. Let `F′ ⊆ G` be the image subdiagram, `F′_k = φ_k(F_k)`, with
+`q : F ⟶ F′` the corestriction of `φ` (surjective components) and `ψ : F′ ⟶ G` the inclusion
+(injective components), so `φ = q ≫ ψ`. As `F(a_k)` kills `ker q_{k′} = N_{k′}`, it factors as
+`F(a_k) = s_k ∘ q_{k′}` with `s_k : F′_{k′} → F_k`. The maps `π F′ k′ ≫ const(s_k)` form a cone
+over `F ⋙ const`: for `t : k₁ → k₂`, cofilteredness gives `e₁ : k₃ → k₁′` and `e₂ : k₃ → k₂′`
+with `t ∘ a_{k₁} ∘ e₁ = a_{k₂} ∘ e₂`; then `F(t) ∘ s_{k₁} ∘ F′(e₁)` and `s_{k₂} ∘ F′(e₂)` agree
+after composition with the surjection `q_{k₃}`, hence agree, and `TauCeti.Pro.π_naturality` gives
+the cone identity. Its lift `r : Pro.mk F′ ⟶ Pro.mk F` (`TauCeti.Pro.lift`) is inverse to
+`lim.map q`, as one checks stage by stage (`TauCeti.Pro.hom_ext`) from `s_k ∘ q_{k′} = F(a_k)` and
+`q_k ∘ s_k = F′(a_k)`, the latter because `q_{k′}` is surjective. Hence
+`lim.map φ = lim.map q ≫ lim.map ψ` is isomorphic as an arrow to `lim.map ψ`. For the last clause,
+restrict `F′`, `G` and `ψ` along an initial functor `αᵒᵖ ⥤ K` (Tau Ceti
+`TauCeti.IsCofiltered.exists_cofinite_directed`) and use `TauCeti.Pro.isIso_reindexNatTrans`;
+restriction keeps the components injective. From `φ` on, the argument uses only that `lim.map φ` is
+a monomorphism, which gives the statement for an arbitrary `φ`. It uses kernels, images and the
+factorization of a homomorphism through a surjection that kills its kernel;
+`ULiftHom.{w} GrpCat.{u}` has them through its equivalence with `GrpCat.{u}`
+(`CategoryTheory.ULiftHom.equiv`), and the Tau Ceti declarations hold for every category.
+
+*Needs:* R0.19.9; Tau Ceti `TauCeti.Pro.exists_nonempty_arrow_mk_iso_lim_map`,
+`TauCeti.Pro.π_comp_const_map_eq_iff`, `TauCeti.Pro.π_naturality`, `TauCeti.Pro.lift`,
+`TauCeti.Pro.hom_ext`, `TauCeti.Pro.isIso_reindexNatTrans`,
+`TauCeti.IsCofiltered.exists_cofinite_directed`, `TauCeti.Pro.levelArrowIso`; Mathlib `GrpCat`,
+`MonoidHom.ker`, `MonoidHom.range`, `CategoryTheory.ULiftHom`, `CategoryTheory.ULiftHom.equiv`.
+
+**Checks.**
+
+- For a subgroup `H ≤ G` the constant pro-morphism `Pro.const.map (H ↪ G)` is a monomorphism, and
+  the one-object index with `ψ` the inclusion represents it.
+- A presentation of a monomorphism need not be injective at any stage: let `F : ℕᵒᵖ ⥤ GrpCat` be
+  the tower with `F_n = ℤ/2` and trivial transition maps, and `G` the tower of trivial groups. The
+  identity of `Pro.mk F` has the trivial germ at every stage, so `Pro.mk F` is the trivial
+  pro-group and `Pro.lim.map (F ⟶ G)` is an isomorphism, in particular a monomorphism, although no
+  `F_n → G_n` is injective; the image diagram `F′` of the proof is `G` itself.
+
+### R0.19.12 Pro-objects indexed in a larger universe
+
+**Enlarging the universe of the index categories.** (*pro-universe-enlargement*) Let `C : Type u₁`
+with `[Category.{v} C]`, for instance `SSet.{u} : Type (u + 1)`, for which `v = u`. For a universe
+`w` put `Pro_w(C) = Pro(ULiftHom.{w} C)`: the Pro carrier of R0.19.9 (Tau Ceti `TauCeti.Pro`)
+applied to Mathlib's `CategoryTheory.ULiftHom.{w} C`, which has the objects of `C` and the morphisms
+`ULift (a ⟶ b)` in `Type (max v w)`. Its objects are presented by small cofiltered diagrams
+`Y : I ⥤ ULiftHom.{w} C` with `I : Type (max v w)`, and for presented objects
+`Hom(Pro.mk Y, Pro.mk Z) ≅ lim_j colim_i Hom_C(Y_i, Z_j)` up to `ULift` (Tau Ceti
+`TauCeti.Pro.homEquiv`). For universes `w` and `w′` construct a functor
+`E : Pro_w(C) ⥤ Pro_{max w w′}(C)` and prove:
+
+(i) `E` is fully faithful;
+(ii) `E(Pro.const a) ≅ Pro.const a`, naturally in `a ∈ C`;
+(iii) for a small cofiltered `I : Type (max v w)` and `Y : I ⥤ ULiftHom.{w} C`,
+`E(Pro.mk Y) ≅ Pro.mk Y′`, naturally in `Y`, where
+`Y′ : AsSmall.{max v w w′} I ⥤ ULiftHom.{max w w′} C` is `Y` precomposed with Mathlib's equivalence
+`AsSmall I ≌ I` and composed with the identity-on-objects equivalence
+`ULiftHom.{w} C ≌ ULiftHom.{max w w′} C` (both are equivalent to `C` by
+`CategoryTheory.ULiftHom.equiv`).
+(iv) under the isomorphisms of (ii) and (iii), `E` carries the stage projection
+`Pro.π Y i : Pro.mk Y ⟶ Pro.const (Y_i)` to `Pro.π Y′ i′`, where `i′` is the object of
+`AsSmall I` over `i`.
+
+In particular `Pro_{u+1}(SSet.{u})` holds the pro-simplicial sets of universe `u` indexed by
+categories small in `u + 1`, and for every universe `w′` the functor `E` embeds it fully
+faithfully in `Pro_{max (u+1) w′}(SSet.{u})`. Lean: README target; suggested names
+`Pro.uliftIndex`, `Pro.uliftIndex.fullyFaithful`, `Pro.uliftIndexConstIso`, `Pro.uliftIndexMkIso`.
+
+*Construction.* For a category `D` with morphisms in `Type v_D`, `Pro(D) = (Ind Dᵒᵖ)ᵒᵖ`, and
+Mathlib's `Ind Dᵒᵖ` is equivalent to the full subcategory of ind-objects
+(`CategoryTheory.Limits.IsIndObject`) of the functors `(Dᵒᵖ)ᵒᵖ ⥤ Type v_D`
+(`CategoryTheory.Ind.equivalence`). For `D = ULiftHom.{w} C` and `D′ = ULiftHom.{max w w′} C`, let
+`Φ` send a functor `P : (Dᵒᵖ)ᵒᵖ ⥤ Type (max v w)` to the composite of the equivalence
+`(D′ᵒᵖ)ᵒᵖ ≌ (Dᵒᵖ)ᵒᵖ`, `P` and `uliftFunctor : Type (max v w) ⥤ Type (max v w w′)`.
+Precomposition with an equivalence and postcomposition with the fully faithful `uliftFunctor` are
+fully faithful, so `Φ` is. `Φ` sends the
+functor represented by `a` to a functor isomorphic to the one represented by `a`, the morphisms of
+`D′` being `ULift` of those of `C`, and it preserves colimits indexed by categories small in
+`max v w`, because `uliftFunctor` preserves all colimits (Mathlib
+`CategoryTheory/Limits/Preserves/Ulift.lean`). So a filtered colimit of representable functors
+indexed by `Iᵒᵖ` goes to one indexed by `(AsSmall I)ᵒᵖ` (Mathlib `AsSmall.equiv`), `Φ` maps
+ind-objects to ind-objects, and its restriction, transported along `Ind.equivalence` and passed to
+opposite categories, is `E`. Properties (i)–(iv) follow from the three properties of `Φ`; for (iv),
+`Φ` carries the colimit cocone of the presentation to that of `Y′`.
+
+*Needs:* R0.19.9; Tau Ceti `TauCeti.Pro`, `TauCeti.Pro.const`, `TauCeti.Pro.homEquiv`,
+`TauCeti.Pro.π`; Mathlib `CategoryTheory.ULiftHom`, `CategoryTheory.ULiftHom.equiv`,
+`CategoryTheory.AsSmall`, `CategoryTheory.Ind.equivalence`, `CategoryTheory.Limits.IsIndObject`,
+`CategoryTheory.uliftFunctor`.
+
+**Checks.**
+
+- Between the constant objects on the discrete simplicial sets with two and with three vertices,
+  the Hom set of `Pro_w(SSet.{u})` has nine elements, as does that of `Pro_{max w w′}(SSet.{u})`,
+  and `E` is a bijection between them: a comparison that collapsed Hom sets would fail (i).
+- For the one-object index category, `Pro.mk` of the constant diagram on `a` is `Pro.const a` in
+  both universes, and the isomorphisms of (ii) and (iii) agree on it.
+
 ### R0.20 tilde-limits of adic spaces
 
 ### R0.20.1 tilde-limits of adic spaces
@@ -8216,6 +8055,148 @@ of `TauCetiRoadmap.AdicSpacesPartII.AdicSpace.LocallyOfWeaklyFiniteType`.
 - A diagram of empty spaces has empty base change and the empty tilde-limit.
 - A proposed cone projection identifying distinct points cannot be a tilde-limit, even
   for a constant diagram; the homeomorphism requirement is independent of the density clause.
+
+### R0.21 integral stalks modulo a topologically nilpotent unit
+
+**The integral stalk modulo `ϖⁿ` is the completed residue ring modulo `ϖⁿ`.**
+(*integral-stalk-mod-pseudouniformizer*) Let `X` be a locally affinoid pre-adic space (Tau Ceti
+`TauCeti.PreAdicSpace.isLocallyAffinoid`; adic spaces and Wedhorn's pre-adic spaces are such), `x`
+a point of `X` and `ϖ ∈ O_X(U)` a section over an open neighbourhood `U` of `x` such that, for
+every open affinoid `V ⊆ U` identified with `Spa(A, A⁺)` for a complete Huber pair `(A, A⁺)`, so
+that `O_X(V) = A` (Tau Ceti `TauCeti.PreAdicSpace.isAffinoid`), the restriction of `ϖ` to `V` is a
+topologically nilpotent unit of `A`. Write `O⁺_{X,x} = colim_{W ∋ x} O⁺_X(W)` for the stalk of the
+presheaf of integral sections (Tau Ceti `TauCeti.PreAdicSpace.plusPresheaf`), a subring of
+`O_{X,x}`; `𝔪_x` for the maximal ideal of `O_{X,x}`, which is the support of the stalk valuation
+`v_x`; and, as in R0.11, `k(x) = O_{X,x}/𝔪_x`, `k(x)⁺ ⊆ k(x)` the valuation ring of `v_x` and
+`κ(x) = (k(x)^∧, k(x)⁺^∧)`, completed for the valuation topology of `v_x`. Prove:
+
+(i) `O⁺_{X,x} = {f ∈ O_{X,x} : v_x(f) ≤ 1}`; in particular `𝔪_x ⊆ O⁺_{X,x}`, and the residue map
+induces an isomorphism `O⁺_{X,x}/𝔪_x ≅ k(x)⁺`;
+(ii) `ϖ` is a unit of `O_{X,x}` and `𝔪_x ⊆ ϖⁿO⁺_{X,x}` for every `n ≥ 1`;
+(iii) the ideals `ϖⁿk(x)⁺`, `n ≥ 1`, form a fundamental system of neighbourhoods of `0` for the
+valuation topology of `k(x)`; hence `k(x)⁺^∧` is the `ϖ`-adic completion of `k(x)⁺` and
+`k(x)⁺/ϖⁿk(x)⁺ → k(x)⁺^∧/ϖⁿk(x)⁺^∧` is bijective for every `n ≥ 1`;
+(iv) for every `n ≥ 1` the composite `O⁺_{X,x} → k(x)⁺ → k(x)⁺^∧` induces ring isomorphisms
+`O⁺_{X,x}/ϖⁿO⁺_{X,x} ≅ k(x)⁺/ϖⁿk(x)⁺ ≅ k(x)⁺^∧/ϖⁿk(x)⁺^∧`;
+(v) (naturality) for a morphism `f : Y → X` of locally affinoid pre-adic spaces and `y ∈ Y` with
+`f(y) = x`, the pulled-back section `f^♯(ϖ)` satisfies the hypothesis at `y`, the stalk map
+`O_{X,x} → O_{Y,y}` carries `O⁺_{X,x}` into `O⁺_{Y,y}`, and the isomorphisms (iv) at `x` and at
+`y` commute with the map `O⁺_{X,x}/ϖⁿ → O⁺_{Y,y}/ϖⁿ` induced by the stalk map and the map
+`k(x)⁺^∧/ϖⁿ → k(y)⁺^∧/ϖⁿ` induced by the completed residue-field map.
+
+In particular, if `X` is a locally affinoid pre-adic space with a morphism to `Spa(ℚ_p, ℤ_p)`,
+then `ϖ = p` satisfies the hypothesis on all of `X`, and `O⁺_{X,x}/pⁿ ≅ k(x)⁺^∧/pⁿ` for every
+`x ∈ X` and every `n ≥ 1`, naturally in `X` over `Spa(ℚ_p, ℤ_p)`. Lean: README target;
+suggested names `PreAdicSpace.plusStalk`, `PreAdicSpace.plusStalk_eq`,
+`PreAdicSpace.plusStalkQuotientEquiv`.
+PerfectoidSpaces P4.5 (*stalk-of-plus-sheaf-modulo-pseudouniformizer*) is the case `n = 1` for
+perfectoid spaces.
+
+*Proof sketch.* (i) A germ in `O⁺_{X,x}` has `v_x ≤ 1` by the definition of integral sections
+(Tau Ceti `TauCeti.PreAdicSpace.mem_plusSubring_iff`). Conversely, let `v_x(f) ≤ 1`. Represent
+`f` by a section `s` over a rational subset `R ∋ x` of an affinoid neighbourhood `Spa(A, A⁺)`;
+`R`, with the restricted presheaf and its valuations, is `Spa(A_R, A_R⁺)` (AdicSpaces §§3.1, 3.3;
+Tau Ceti `TauCeti.ValuationSpectrum.restrictSpaBasicOpenIso`), and
+`R′ = {y ∈ R : v_y(s) ≤ 1}` is a rational subset of it containing `x` on which `s` is integral, so
+`f ∈ O⁺_{X,x}`; such `R` exist because the open affinoids form a basis of `X` (Tau Ceti
+`TauCeti.PreAdicSpace.isBasis_affinoidOpens`) and the rational subsets a basis of each of them.
+The germs with `v_x = 0` form `𝔪_x`; an element `a ∈ k(x)⁺` lifts to a germ `f` with
+`v_x(f) = v_x(a) ≤ 1`. (ii) `ϖ` is a unit of `A` for an open affinoid `V ∋ x` inside `U`, hence
+of `O_{X,x}`. For `g ∈ 𝔪_x` also `g/ϖⁿ ∈ 𝔪_x ⊆ O⁺_{X,x}`, so `g = ϖⁿ(g/ϖⁿ)`. (iii) `x` is a
+continuous valuation of `A` and `ϖ` is topologically nilpotent in `A`, so for every `γ` in the value
+group of `v_x` some `v_x(ϖ^m)` is `< γ`, while `v_x(ϖ) ≠ 0` as `ϖ` is a unit; and
+`{a ∈ k(x) : v_x(a) ≤ v_x(ϖ)ⁿ} = ϖⁿk(x)⁺`. The completion of `k(x)⁺` for the `ϖ`-adic topology
+is `lim_n k(x)⁺/ϖⁿ`, and the ideal `(ϖⁿ)` is finitely generated. (iv) By (i) and (ii) the map
+`O⁺_{X,x}/ϖⁿ → k(x)⁺/ϖⁿ` is surjective with kernel `(𝔪_x + ϖⁿO⁺_{X,x})/ϖⁿO⁺_{X,x} = 0`; then
+use (iii). (v) A morphism of pre-adic spaces is continuous on sections and compatible with the
+stalk valuations (AdicSpaces §3.4; Tau Ceti `TauCeti.PreAdicSpace.Hom.valuation_eq_comap`).
+For an open affinoid `V ∋ x` inside `U` and every open affinoid `V′ ⊆ f⁻¹(V)`, the map
+`A = O_X(V) → O_Y(V′)` is a continuous ring homomorphism, so the image of `ϖ` is a topologically
+nilpotent unit on `V′`: the hypothesis holds at `y` with the neighbourhood `f⁻¹(V)`. The stalk
+map carries integral germs to integral germs and `k(x)⁺` into `k(y)⁺`, continuously for the
+valuation topologies by (iii); all the maps of (iv) are induced by it.
+
+*Needs:* R0.11; AdicSpaces §§2.2, 3.1, 3.3, 3.4; Tau Ceti `TauCeti.PreAdicSpace.isLocallyAffinoid`,
+`TauCeti.PreAdicSpace.isAffinoid`, `TauCeti.PreAdicSpace.isBasis_affinoidOpens`,
+`TauCeti.PreAdicSpace.plusPresheaf`, `TauCeti.PreAdicSpace.mem_plusSubring_iff`,
+`TauCeti.PreAdicSpace.stalkValuation`, `TauCeti.PreAdicSpace.Hom.stalkMap`,
+`TauCeti.PreAdicSpace.Hom.residueFieldMap`, `TauCeti.PreAdicSpace.Hom.valuation_eq_comap`,
+`TauCeti.ValuationSpectrum.restrictSpaBasicOpenIso`.
+
+**Checks.**
+
+- For `X = Spa(ℚ_p, ℤ_p)` and its unique point, `O⁺_{X,x} = ℤ_p = k(x)⁺^∧` and the isomorphisms
+  of (iv) are the identity of `ℤ/pⁿ`.
+- For the Gauss point `x` of the closed unit disc `Spa(ℚ_p⟨T⟩, ℤ_p⟨T⟩)`, `k(x)⁺^∧` is the valuation
+  ring of the completion of `ℚ_p(T)` for the Gauss norm, whose value group is `|p|^ℤ`, so
+  `O⁺_{X,x}/p ≅ 𝔽_p(T)`. The germ `T⁻¹`, defined on the rational subset `{|T| ≥ 1}`, lies in
+  `O⁺_{X,x}`, and its class inverts the class of `T`.
+- The unit hypothesis cannot be dropped: on `X = Spa(ℤ_p, ℤ_p)` with `ϖ = p`, topologically
+  nilpotent but not a unit at the closed point `s`, the only open neighbourhood of `s` is `X`, so
+  `O_{X,s} = O⁺_{X,s} = ℤ_p` with `𝔪_s = (p)`, while `k(s)⁺^∧ = 𝔽_p`; then
+  `O⁺_{X,s}/p² = ℤ/p²` is not isomorphic to `k(s)⁺^∧/p² = 𝔽_p`, and (ii) fails.
+
+### R0.22 residue fields and valuation rings along finite morphisms
+
+**Completed residue fields along a finite morphism.** (*finite-morphism-completed-residue-fields*)
+Let `f : X → Y` be a finite morphism (*finite-morphism*, R0.13) of analytic adic spaces, for
+instance of adic spaces locally of finite type over `Spa(K, K°)`; there is no condition on the
+residue characteristic, and `K` need not be discretely valued. Let `x ∈ X`, `y = f(x)`, use the
+notation `k(·)`, `k(·)⁺` and `κ(·) = (k(·)^∧, k(·)⁺^∧)` of R0.11, and let
+`ι : k(y)^∧ → k(x)^∧` be the completion of the residue-field map of `f` at `x` (Tau Ceti
+`TauCeti.PreAdicSpace.Hom.residueFieldMap`). Prove:
+
+(i) `k(x)^∧` is a finite extension of `k(y)^∧` through `ι`;
+(ii) `ι⁻¹(k(x)⁺^∧) = k(y)⁺^∧`, so `k(x)⁺^∧` is a prolongation of the valuation ring `k(y)⁺^∧` to
+`k(x)^∧`;
+(iii) let `B` be the integral closure of `ι(k(y)⁺^∧)` in `k(x)^∧` and `𝔫 = B ∩ 𝔪`, where `𝔪` is
+the maximal ideal of `k(x)⁺^∧`. Then `𝔫` is a maximal ideal of `B` and `k(x)⁺^∧ = B_𝔫`. If
+`k(y)⁺^∧` has exactly one prolongation to `k(x)^∧`, equivalently `B` is local, then
+`k(x)⁺^∧ = B`; if `ι` is bijective, then `ι(k(y)⁺^∧) = k(x)⁺^∧`.
+
+Lean: README target; suggested names `AdicSpace.IsFinite.finite_residueFieldCompletion`,
+`AdicSpace.IsFinite.residuePlus_eq_localization`.
+
+*Proof sketch.* (i) `f` is quasi-compact (`IsFinite.quasiCompact`) and locally of finite type,
+its affinoid charts being finite morphisms of Huber pairs, which are of topologically finite type
+(*finite-huber-pair-hom*). So `f` is of weakly finite type and quasi-finite
+(`IsFinite.quasiFinite`), and (i) is condition (d) of *quasi-finite-fibre-criteria* (R0.14).
+(ii) The residue-field map carries `v_y` to `v_x`: `k(y)⁺` is the preimage of `k(x)⁺` (Tau Ceti
+`TauCeti.PreAdicSpace.Hom.valuationSubring_comap_residueFieldMap`). It is continuous for the
+valuation topologies, both being defined by the powers of a topologically nilpotent unit near `y`
+(R0.21 (iii)), and the valuations extend by continuity to the completions, whose valuation rings
+are `k(y)⁺^∧` and `k(x)⁺^∧`; the extended valuation of `x` restricts along `ι` to that of `y`.
+(iii) By (i) and (ii), Tau Ceti `ValuationSubring.extensionEquivMaximalSpectrum`, applied to the
+valuation ring `k(y)⁺^∧` and the finite extension `k(x)^∧`, identifies the prolongations of
+`k(y)⁺^∧` with the maximal ideals of `B`: a prolongation goes to its centre on `B`
+(`ValuationSubring.isCenteredAt_extensionEquivMaximalSpectrum`) and a maximal ideal to the
+localization of `B` at it (`ValuationSubring.coe_extensionEquivMaximalSpectrum_symm_apply`). The
+centre of the prolongation `k(x)⁺^∧` is `𝔫`, so `𝔫` is maximal and `k(x)⁺^∧ = B_𝔫`. If `B` is local,
+`B_𝔫 = B`. If `ι` is bijective, (ii) gives `ι(k(y)⁺^∧) = k(x)⁺^∧` directly.
+
+*Needs:* R0.11 *adic-valuation-rings-and-centres*; R0.13 *finite-huber-pair-hom*,
+*finite-morphism*; R0.14 *quasi-finite-morphism*, *quasi-finite-fibre-criteria*; R0.21;
+Tau Ceti `TauCeti.PreAdicSpace.Hom.residueFieldMap`,
+`TauCeti.PreAdicSpace.Hom.valuationSubring_comap_residueFieldMap`,
+`ValuationSubring.extensionEquivMaximalSpectrum`,
+`ValuationSubring.isCenteredAt_extensionEquivMaximalSpectrum`,
+`ValuationSubring.coe_extensionEquivMaximalSpectrum_symm_apply`.
+
+**Checks.**
+
+- For `f : Spa(ℚ_p⟨T⟩) → Spa(ℚ_p⟨S⟩)`, `S ↦ T²`, and any prime `p`, including `p = 2`: over
+  the classical point `S = p` lies one point `x`, with `k(x)^∧ = ℚ_p(√p)` of degree `2` and
+  `k(x)⁺^∧ = ℤ_p[√p]`, the integral closure of `ℤ_p`, which is local; over the classical point
+  `S = 1` lie the two points `T = 1` and `T = −1`, each with `ι` bijective.
+- Two prolongations: for `f : Spa(K⟨T⟩) → Spa(K⟨S⟩)`, `S ↦ T² − T`, let `y` be the rank-two
+  specialization of the Gauss point in the direction `S = 0` (as in the Gauss-point Check of
+  R0.11). Over `y` lie the two rank-two specializations `x₀`, `x₁` of the Gauss point in the
+  directions `T = 0` and `T = 1`. Both have `k(x_i)^∧ = L`, the completion of `K(T)` for the Gauss
+  norm, a quadratic extension of the completion `F = k(y)^∧` of `K(S)`, since the residue
+  extension `K̃(T)/K̃(S)` has degree `2`. The integral closure `B` of `k(y)⁺^∧` in `L` has two
+  maximal ideals, corresponding to the two places `T = 0` and `T = 1` of `K̃(T)` over the place
+  `S = 0` of `K̃(S)`, and `k(x₀)⁺^∧`, `k(x₁)⁺^∧` are the two localizations: a single point need
+  not determine `k(x)⁺^∧` as the whole integral closure.
 
 
 ### Examples
@@ -8366,8 +8347,8 @@ foundations use Mathlib and Tau Ceti; R0.20's tilde-limit criteria use R0.7's fi
 Banach spaces of countable type. Continuous differentials (R0.15) and the lifting definitions
 (R0.16) lead to the local structure theory (R0.17), all under Huber's standing class
 (*huber-standing-class*, R0.1) in its space-level form (*locally-huber-standard*, R0.6). The theorem *affinoid-fibre-product* assumes sheafiness explicitly; this layer
-establishes that hypothesis in the noetherian case. PerfectoidSpaces P2 and P3.17a.3
-are downstream applications that establish the hypothesis for perfectoid and sousperfectoid inputs. From Mathlib it uses `MaximalSpectrum`, `IsJacobsonRing`,
+establishes that hypothesis in the noetherian case, and the applications downstream in PerfectoidSpaces
+P2.15 and P3.17a.4 establish it for perfectoid and sousperfectoid inputs (P2.6, P3.17a.3). From Mathlib it uses `MaximalSpectrum`, `IsJacobsonRing`,
 `spectralNorm_unique`, `MvPowerSeries.gaussNorm`, `Module.Finite`, `RingHom.Finite`,
 `RingHom.FiniteType`, `RingHom.FinitePresentation`, `Algebra.IsIntegral`, `integralClosure`,
 `moduleTopology` and `IsModuleTopology`, `UniformSpace.Completion`, `IsAdicComplete`,
@@ -8396,6 +8377,10 @@ are downstream applications that establish the hypothesis for perfectoid and sou
 `TauCeti.IsSpectralMap.continuous_constructibleTopology`, `LinearMap.isStrictMap_of_module_finite`,
 `TauCeti.Huber.PairOfDefinition.flat_toCompletionLoc`.
 
+R0.19.11–R0.19.12 use Tau Ceti's `TauCeti.Pro` and Mathlib's `Ind`; R0.21 uses AdicSpaces §§2.2, 3.1
+and 3.3–3.4 and Tau Ceti's pre-adic spaces; R0.22 uses Tau Ceti's
+`ValuationSubring.extensionEquivMaximalSpectrum`.
+
 ## Layer R1: analytification and algebraic correspondences
 
 This layer builds on layer R0. It takes affinoid subdomains of `Max A` for a `K`-affinoid algebra
@@ -8417,12 +8402,14 @@ ringed topoi, the comparison `r_K(X^an) ≅ X^ad`, and the
 agreement of the rigid and adic notions of separated, partially proper, proper, étale, unramified
 and smooth morphisms. Group schemes, finite locally free group schemes, abelian varieties and
 isogenies are analytified to analytic groups with their quotients and invariant differentials. The
-layer closes with the ring-level and point-level lemmas (weight families from open ideals, valuation
+layer then collects the ring-level and point-level lemmas (weight families from open ideals, valuation
 extension in the divisible hull, fibre products of locally ringed spaces, flatness of restricted
 power series over polynomials, and topological finite type of affinoid opens over a noetherian-type
 base) that the comparisons use; the dimension of affinoid domains, the identity principle, standard
 rational refinements, Conrad's `Γ`–`Spec` lemma, constructible density of classical points, and
 connectedness, reducedness and normality of the rigid analytification are RigidAnalyticGeometry's.
+It closes with the Lie algebra of an analytic group: the tangent space at the unit with its bracket,
+the derivatives of homomorphisms and the adjoint action.
 
 ### R1.1 affinoid subdomains and rigid-analytic spaces
 
@@ -10022,7 +10009,7 @@ with separatedness of its image under `r_K`; no discrete-valuation assumption is
 and identifies the supplier's Kiehl properness with quasi-compactness and the locally owned
 `IsPartiallyProper` predicate. The bridge `RigidSpace.IsInner` is the supplier's
 relative-compactness relation `U ⋐_Y V` (RigidAnalyticGeometry §6.3, with affinoid `U ⊆ V`
-over an affinoid base); `RigidSpace.IsQuasiCompact` is its §6.3 predicate, requiring a
+over an affinoid base); `RigidSpace.IsQuasiCompact` is the predicate of RigidAnalyticGeometry §6.3, requiring a
 finite admissible affinoid cover over each affinoid target open. Neither is a second local
 construction.
 
@@ -10312,7 +10299,7 @@ identifies `E^ad` with `E^ad/E[n]^ad`; for `E` with a `K`-rational subgroup `C` 
 characteristic `p` with `C = ker(Frobenius)` the quotient map is the analytified relative
 Frobenius, finite flat of degree `p` and purely inseparable. *Needs:*
 *analytification-group-objects*; *analytification-finite*; *analytification-surjective*;
-*analytification-fibre-products*; *finite-locally-free-quotient*; ModularCurves layer 2B (the
+*analytification-fibre-products*; *finite-locally-free-quotient*; ModularCurves layer 2.2 (the
 quotient of an elliptic curve by a finite locally free subgroup); Tau Ceti
 `TauCeti.AlgebraicGeometry.AbelianVariety`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff`.
 Lean: README target.
@@ -10695,6 +10682,123 @@ analytic irreducible components of `X^an`, identifying each analytified reduced 
 corresponding reduced analytic component. Supplied by RigidAnalyticGeometry §8.1. The supplier states it on its rigid varieties, which this roadmap
 writes `RigidSpace K` (*rigid-analytic-space*).
 
+### R1.10 the Lie algebra of an analytic group
+
+**The Lie algebra of an analytic group: the tangent space at the unit, its bracket, derivatives of
+homomorphisms and the adjoint action.** (*analytic-group-lie-algebra*) Let `K` be as in Convention 4
+and `G` an analytic group, a group object of `Adic^{lft}_K` as in *analytification-group-objects* (an
+object of Mathlib's `CategoryTheory.Grp` on `AdicOver K`), with unit `e : Spa K → G`. For a finite
+local `K`-algebra `A` with residue field `K`, with the topology of a finite-dimensional `K`-vector
+space, for which it is a `K`-affinoid algebra (RigidAnalyticGeometry §1.1), put
+`Spa A = Spa(A, K° + m_A)`: an element `a + n` of `A`, with `a ∈ K` and `n` nilpotent, is
+power-bounded exactly when `|a| ≤ 1`, so `K° + m_A = A°`, and `Spa A` is a one-point affinoid adic
+space locally of finite type over `Spa K` (*tft-plus-ring-power-bounded*). The morphisms
+`G(A) = Hom_{Spa K}(Spa A, G)` form a group (Mathlib `CategoryTheory.Hom.group`), and a `K`-algebra
+map `f : A → A′` gives the homomorphism `f_* : G(A) → G(A′)` of composition with `Spa(f)`, the
+image along `f`. Write `K[ε] = K[t]/(t²)` (Mathlib `DualNumber K`) and `K[ε, ε′] = K[ε] ⊗_K K[ε′]`,
+and define
+
+```text
+Lie(G) = ker( G(K[ε]) → G(K) ),   the image along ε ↦ 0,
+```
+
+the morphisms `Spa K[ε] → G` over `Spa K` whose point is the unit. For `c ∈ K` put
+`c·x = (ε ↦ cε)_* x`, and write the group law of `Lie(G)` as addition. For `x, y ∈ Lie(G)` let `x̃` be
+the image of `x` along `ε ↦ ε` and `ỹ` that of `y` along `ε ↦ ε′`, both in `G(K[ε, ε′])`; the bracket
+`[x, y]` is the element of `Lie(G)` whose image along `ε ↦ εε′` is the commutator `x̃ ỹ x̃⁻¹ ỹ⁻¹`. A
+homomorphism `φ : G → H` of analytic groups has the derivative `dφ : Lie(G) → Lie(H)`, `x ↦ φ ∘ x`,
+and `g ∈ G(K)` acts by `Ad(g) = d(int_g)`, where `int_g : G → G` is the conjugation `h ↦ g h g⁻¹`.
+Huber's functor `r_K` preserves fibre products and `r_K(Sp K) = Spa K`
+(*rigid-adic-comparison-functor*), so a group object `G` of `Rig_K` gives the analytic group
+`r_K(G)`; the Lie algebra of `G` is `Lie(r_K(G))`.
+
+Prove: (i) `Lie(G)` is a commutative group and, with `c·x`, a `K`-vector space. For every open
+affinoid `U = Spa(B, B°) ⊆ G` containing the unit point (`B` is `K`-affinoid by
+*affinoid-over-noetherian-base-tft*), for every `A` as above every element of `G(A)` whose point is
+the unit factors through `U`, and the morphisms `Spa A → U` over `Spa K` are the `K`-algebra maps
+`B → A` (Tau Ceti `TauCeti.AdicSpace.ofPairHomEquiv`; such a map is continuous by
+*affinoid-homomorphism-continuous* and, being `K`-linear, carries `B°` into `A°`); with `m_e` the
+kernel of `e^* : B → K`, the formula `x^*(b) = e^*(b) + δ_x(b)ε` identifies `Lie(G)` `K`-linearly
+with the `K`-derivations `δ : B → K` at `e^*`, that is with `Hom_K(m_e/m_e², K)`, compatibly with
+shrinking `U`; so `Lie(G)` is finite-dimensional. In the same way the image along `ε ↦ εε′` maps
+`Lie(G)` bijectively onto the elements of `G(K[ε, ε′])` whose images in `G(K[ε′])` along `ε ↦ 0`
+and in `G(K[ε])` along `ε′ ↦ 0` are the unit; the commutator `x̃ ỹ x̃⁻¹ ỹ⁻¹` is one of them, so
+`[x, y]` exists and is unique. (ii) `[ , ]` makes `Lie(G)` a `K`-Lie algebra (Mathlib
+`LieAlgebra`), abelian when `G` is commutative. Route: with `U` as in (i) and `A_n = B/m_e^{n+1}`,
+for every `A` as above the elements of `G(A)` whose point is the unit
+are the `K`-algebra maps `B → A` killing a power of `m_e`, every such map being continuous
+(*affinoid-homomorphism-continuous*). Let `w_n ∈ G(A_n ⊗_K A_n)` be the product of the images of the
+canonical element of `G(A_n)` along `a ↦ a ⊗ 1` and along `a ↦ 1 ⊗ a`; then
+`(μν)(b) = (μ ⊗ ν)(w_n^*(b))` makes the distributions `Dist(G) = ⋃_n Hom_K(A_n, K)` an associative
+`K`-algebra with unit `e^*`, `x ↦ δ_x` identifies `Lie(G)` with the distributions vanishing on
+`K + m_e²` and `x̃` with `1 + εδ_x` in `Dist(G) ⊗_K K[ε, ε′]`, and `[x, y]` becomes
+`δ_x δ_y − δ_y δ_x` (Jantzen, Part I, 7.1, pp. 95–96, and 7.7, pp. 100–101, the same algebra for
+affine group schemes). (iii) `dφ` is a homomorphism of `K`-Lie algebras, `d(id) = id` and
+`d(ψ ∘ φ) = dψ ∘ dφ`, so `Lie` is a functor from analytic groups to finite-dimensional `K`-Lie
+algebras (Jantzen, Part I, 7.9, p. 102, for affine group schemes); a homomorphism that is an open
+immersion induces an isomorphism. `Ad` is a homomorphism from `G(K)` to the automorphisms of the
+Lie algebra `Lie(G)`, `Ad(g)x` is the conjugate of `x` by the image of `g` along `K → K[ε]`, and
+`dφ ∘ Ad(g) = Ad(φ(g)) ∘ dφ`. For a group object `G` of `Rig_K`, full faithfulness of `r_K`
+(*rigid-adic-quasi-separated-equivalence*) and `r_K(Sp K[ε]) = Spa K[ε]` identify `Lie(r_K(G))`
+with the kernel of `G(Sp K[ε]) → G(Sp K)` in `Rig_K`. (iv) For a group scheme `H` locally of finite
+type over `K`, `AdicSpace.analytificationGrp.pointsMulEquiv` at `K`, `K[ε]` and `K[ε, ε′]`
+identifies `Lie(H^ad)` with the Lie algebra `ker(H(K[ε]) → H(K))` of `H`, compatibly with `c·x`, the
+commutator bracket and the derivatives of homomorphisms; for affine `H` with coordinate Hopf algebra
+`O(H)`, Tau Ceti's natural isomorphism from the scheme points of `H` to the convolution points of
+`O(H)` (`TauCeti.AffineGroupSchemeCat.algebraPointsFunctorIsoCoordinatePointsFunctor`) carries this
+kernel onto `TauCeti.tangentKer K O(H) K`, and through `TauCeti.derivationMulEquivTangentKer` the
+bracket is the convolution commutator of counit derivations
+(`Derivation.instLieAlgebraCounitAlgebra`), the Lie algebra of ReductiveGroups Layer 2. Moreover
+`Lie(H^ad)` is the `K`-dual of the unit fibre of *analytic-invariant-differentials*: with `R = O_{H,e}`
+and `m` its maximal ideal, `⟨x, d(q*(a))⟩ = δ_x(q*(a))` for `a ∈ m`, read through that target's
+equivalence `K ⊗_R (m/m²) ≃ continuousDifferentialFibre`, is a perfect pairing, `δ_x` being the
+`ε`-coefficient of the stalk map of `x` at the unit. (v) For a complete rank-one extension `L/K`,
+`G_L = G ×_{Spa K} Spa(L, L°)` exists and is locally of finite type over `Spa(L, L°)`
+(*fibre-products-existence*, *base-change-stability*); base change preserves finite products, so
+`G_L` is an analytic group over `L`, and `x ↦ x ×_{Spa K} Spa(L, L°)`, with
+`Spa K[ε] ×_{Spa K} Spa(L, L°) = Spa L[ε]` (*affinoid-fibre-product*), extends to an isomorphism of
+`L`-Lie algebras `Lie(G) ⊗_K L ≅ Lie(G_L)`, natural in `G`.
+`AdicSpace.lieAlgebra G`, for `G : Grp (AdicOver K)`, carries `Lie(G)` with Mathlib's `LieRing` and
+`LieAlgebra K` instances; `AdicSpace.lieAlgebra.map` is `dφ`, `AdicSpace.lieAlgebra.bracket_spec` the
+commutator description, `AdicSpace.lieAlgebra.derivationEquiv` the chart description of (i),
+`AdicSpace.lieAlgebra.adjoint` the action `Ad`, and `AdicSpace.lieAlgebra.analytificationEquiv` and
+`AdicSpace.lieAlgebra.baseChangeEquiv` the comparisons (iv) and (v).
+Lean: README target.
+
+*Needs:* §R1.8 (*analytification-group-objects*, *analytic-invariant-differentials*); §R1.7
+(*rigid-adic-comparison-functor*, *rigid-adic-quasi-separated-equivalence*); §R1.9
+(*affinoid-over-noetherian-base-tft*); §R1.1 (*tft-plus-ring-power-bounded*,
+*rigid-analytic-space*); §R0.7 (*fibre-products-existence*, *base-change-stability*,
+*affinoid-fibre-product*); §R0.9 (*affinoid-homomorphism-continuous*); RigidAnalyticGeometry §1.1;
+Mathlib `CategoryTheory.Grp`, `CategoryTheory.Hom.group`, `DualNumber`, `LieRing`, `LieAlgebra`;
+Tau Ceti `TauCeti.AdicSpace.ofPairHomEquiv`, `TauCeti.tangentKer`,
+`TauCeti.derivationMulEquivTangentKer`, `Derivation.instLieAlgebraCounitAlgebra`,
+`TauCeti.AffineGroupSchemeCat.algebraPointsFunctorIsoCoordinatePointsFunctor`.
+
+**Checks.**
+
+- *Computation.* `Lie(GL_n^ad) = M_n(K)` through `X ↦ 1 + εX` (`1 + εX` has inverse `1 − εX`), and
+  the bracket is `XY − YX`: in `GL_n(K[ε, ε′])`, with `x̃ = 1 + εX` and `ỹ = 1 + ε′Y`,
+  `x̃ ỹ x̃⁻¹ ỹ⁻¹ = (1 + εX)(1 + ε′Y)(1 − εX)(1 − ε′Y) = 1 + εε′(XY − YX)`. For `n = 2`,
+  `[E₁₂, E₂₁] = diag(1, −1)`. The commutator `x̃⁻¹ ỹ⁻¹ x̃ ỹ` is also `1 + εε′(XY − YX)` (replace
+  `X, Y` by `−X, −Y`), while the inverses of these two, `ỹ x̃ ỹ⁻¹ x̃⁻¹` and `ỹ⁻¹ x̃⁻¹ ỹ x̃`, are
+  `1 − εε′(XY − YX)` and would give `diag(−1, 1)`. The derivative of `det : GL_n^ad → G_m^ad` is
+  the trace, since `det(1 + εX) = 1 + ε·tr X`, and `Ad(g)X = gXg⁻¹`, so conjugation by `diag(t, 1)`
+  sends `E₁₂` to `tE₁₂`.
+- *Degenerate.* The trivial analytic group has `Lie = 0`. `Lie(G_a^ad) = K` through `T ↦ aε` and
+  `Lie(G_m^ad) = K` through `T ↦ 1 + aε`, both with zero bracket; in `G_m^ad` the group law
+  `(1 + aε)(1 + bε) = 1 + (a + b)ε` is the addition, and the pairing of (iv) gives
+  `⟨1 + aε, dT/T⟩ = a`. The open subgroup `{|T| = 1} = Spa(K⟨T, T⁻¹⟩, K°⟨T, T⁻¹⟩)` of `G_m^ad`, which
+  is not the analytification of an algebraic subgroup of `G_m` (R1.8), has the same Lie algebra:
+  `T ↦ 1 + aε` defines an element of it for every `a ∈ K`, `1 + aε` and its inverse `1 − aε` being
+  power-bounded, and the inclusion induces the identity of `K`.
+- *Non-example.* In characteristic `p`, `μ_p^ad = Spa(K[T]/(T^p − 1), K° + (T − 1))` is a single
+  point, yet `Lie(μ_p^ad) = K`, since `(1 + aε)^p = 1 + a^p ε^p = 1` for every `a ∈ K`; for `n`
+  invertible in `K`, `(1 + aε)^n = 1 + naε` gives `Lie(μ_n^ad) = 0` for the finite étale group of
+  R1.8. Likewise `d[p] = 0` on `G_m^ad` in characteristic `p`, although `[p]` is finite locally free
+  of rank `p` and surjective. A Lie algebra read off the underlying space or its dimension would
+  vanish for `μ_p^ad`.
+
 ### Examples
 
 **Checks on the analytified projective line.** These apply the R0 properness and
@@ -10948,7 +11052,8 @@ quasi-separated objects. Mathlib supplies `AlgebraicGeometry.Scheme`, `LocallyRi
 `IsNoetherianRing`, `IsLocalRing.CotangentSpace`, `Ideal.height` and the going-down lemmas,
 `MaximalSpectrum`, `Valuation`, `LocalSubring.exists_le_valuationSubring`,
 `CategoryTheory.Limits.pullback`, `CategoryTheory.GrpObj`, `CategoryTheory.Functor.mapGrp`,
-`CategoryTheory.Functor.IsDenseSubsite`. Tau Ceti supplies `Huber.Pair`, `Huber.Pair.powerBounded`,
+`CategoryTheory.Functor.IsDenseSubsite`, `DualNumber`, `LieRing`, `LieAlgebra`. Tau Ceti supplies
+`Huber.Pair`, `Huber.Pair.powerBounded`,
 `Huber.Pair.quotient`, `Huber.powerBoundedSubring`, `Huber.IsTopologicallyFiniteType`,
 `Huber.IsStrictlyTopologicallyFiniteType`, `Huber.IsStronglyNoetherian`, `Huber.IsHuberRing`,
 `Huber.PairOfDefinition` with `completionLocalization` and
@@ -10963,7 +11068,12 @@ quasi-separated objects. Mathlib supplies `AlgebraicGeometry.Scheme`, `LocallyRi
 `AlgebraicGeometry.AbelianVariety` with its tangent space, smoothness and isogeny API,
 `AlgebraicGeometry.ZariskiCotangentSpace`, `Bialgebra.CotangentSpace`,
 `FiniteLocallyFreeBicommutativeHopfAlgCat`, `AdditiveGroup.groupScheme`,
-`WeierstrassCurve.Affine.invariantDifferential`.
+`WeierstrassCurve.Affine.invariantDifferential`, Huber's bijection `AdicSpace.ofPairHomEquiv`
+between morphisms of affinoid adic spaces and morphisms of Huber pairs, the comparison
+`AffineGroupSchemeCat.algebraPointsFunctorIsoCoordinatePointsFunctor` of scheme points with
+convolution points, and the tangent Lie algebra of a Hopf algebra, `tangentKer`,
+`derivationMulEquivTangentKer` and the counit-derivation bracket
+`Derivation.instLieAlgebraCounitAlgebra`.
 
 ## Downstream consumers
 
@@ -11040,6 +11150,334 @@ uses R1's analytification of closed immersions and their ideal sheaves to descri
 adic subspaces of analytified quasi-projective varieties and their perfectoid pullbacks.
 DiamondsAndVStacks uses the Tate-ring norm and affinoid algebras.
 
+DiamondsAndVStacksPartII D7.1 uses R0.22 (*finite-morphism-completed-residue-fields*) and D7.2
+uses R0.21 (*integral-stalk-mod-pseudouniformizer*). EtaleHomotopyTypes §1.2 uses R0.19.11
+(*pro-group-monomorphism-level-injective*), and its §§0.1, 3.0a, 3.1 and 6.2 use R0.19.12
+(*pro-universe-enlargement*).
+
+## Scope and ownership
+
+The roadmap owns, layer by layer:
+
+- R0: adic rings of finite ideal type and noetherian adic completions; locally spectral
+  spaces and maps; constructible topology, spectral limits, spectra of Tate-pair colimits,
+  finite-stage opens, generic Pro categories and the finite-T₀ spectral equivalence, qcqs
+  sheaf-topos objects and morphisms, and adic tilde-limits with their affinoid and base-change
+  criteria; Huber rings of noetherian type, Huber's standing class of f-adic rings, and adic
+  homomorphisms; Huber's sheafiness theorem for rings
+  with a noetherian ring of definition (the Tate-ring case is Tau Ceti's); the completed tensor
+  product of Huber pairs with its topology, plus ring and universal property, uniformisation and the
+  uniform completed tensor product, completed tensor products of Banach modules; the carrier of
+  classical `K`-affinoid algebras; adic
+  morphisms, weak and plus weak finite type, finite presentation and
+  their comparisons with AdicSpaces §5.2, locally noetherian and locally Huber-standard adic
+  spaces, fibre products, the ideal-sheaf description of closed subspaces using AdicSpaces §5.1,
+  and the diagonal; separated, universally closed, proper and partially
+  proper morphisms with the valuative criteria; finite and quasi-finite morphisms; continuous
+  differentials; flat, unramified, smooth and étale morphisms, the local structure theorems and
+  étale affinoid morphisms over a field; Huber's predicate "analytic adic space", stated in R0
+  as `AdicSpace.IsAnalytic` and consumed by AdicEtaleGeometry layer A0. Where a target specialises to Tate
+  rings the library's theorem is cited in its text and the target is the non-Tate case; the
+  algebraic noetherian completion statement is R0.1b's
+  `isNoetherianRing_of_isAdicComplete` and `IsAdicRing.adicCompletion`; the Huber-ring
+  completion statement is R0's `Huber.IsNoetherianType.completion` and R0 applies it, and
+  R0 uses Mathlib's spectral and constructible topologies for its pro-constructible statements.
+- R1: Huber's fibre product of a scheme with an adic space, the analytification functor over `K`
+  and its compatibilities, local rings, constructible sets and connectedness, separatedness and
+  properness of analytifications, the universal property of the rigid–adic comparison,
+  analytic groups and invariant differentials, and the Lie algebras of analytic groups with their
+  derivatives and adjoint actions.
+
+Classical rigid geometry (the theory of `K`-affinoid algebras, affinoid subdomains, Tate
+acyclicity, rigid-analytic spaces, the rigid analytification with its reducedness and normality,
+the dimension of affinoid domains, the identity principle, constructible density of classical
+points, and Huber's functor with its full faithfulness, essential image and equivalence on
+quasi-separated objects) is RigidAnalyticGeometry's,
+and the norm of a Tate ring and bases of Banach spaces of countable type are
+PadicFunctionalAnalysis's; the supplier table identifies the sections and contracts used here.
+
+AdicSpaces owns the underlying adic-space foundations, including the category, open immersions
+and quotient Huber pairs, and it specifies closed immersions (its §5.1) and topological finite
+type of complete pairs and morphisms locally of finite type (its §5.2). Part II states these
+predicates, `AdicSpace.IsClosedImmersion`, `AdicSpace.IsTopologicallyFiniteTypePair` and
+`AdicSpace.LocallyOfFiniteType`, on Tau Ceti's `TauCeti.AdicSpace`; their signatures in this
+folder's `Suggested.lean` record those supplier contracts, and the further theory of them
+(comparisons, fibre products, closure properties, properness) is R0's. Existing Mathlib and Tau Ceti
+APIs are used directly; cited roadmap suppliers own the contracts below. Tau Ceti follows
+Mathlib's API decisions and builds every needed target here without waiting for upstream work.
+
+The shared geometric predicates have the namespace
+`TauCetiRoadmap.AdicSpacesPartII.AdicSpace`: `IsLocallyNoetherian`, `IsLocallyHuberStandard`,
+`IsAnalytic`, `IsAdic`,
+`LocallyOfWeaklyFiniteType`, `LocallyOfPlusWeaklyFiniteType`, `Flat`, `IsClosedImmersion`,
+`IsSeparated`, `IsPartiallyProper`, `IsProper`, `IsFinite`, `Unramified`, `Smooth` and `Etale`.
+Consumers import `TauCetiRoadmap.AdicSpacesPartII.Suggested` and use these declarations
+on `TauCeti.AdicSpace`. Their affinoid presentations are `AdicSpace.Affinoid`, `Chart`
+and `HomChart` in this namespace. `IsClosedImmersion`, `IsTopologicallyFiniteTypePair` and
+`LocallyOfFiniteType` are stated in the same namespace on these shared carriers, following the
+specifications of AdicSpaces §§5.1–5.2.
+
+The R0 étale affinoid factorisations supply
+[AdicEtaleGeometry A1](../AdicEtaleGeometry/README.md),
+which owns *etale-morphisms-local-description-and-comparison*.
+The R1 comparison of differentials on analytification charts supplies
+[AdicSpacesPartIII](../AdicSpacesPartIII/README.md), whose R3
+*sheaf-of-continuous-differentials* owns the gluing to a sheaf comparison.
+
+## Exact supplier contracts
+
+| R0 supplier | Exact file | Contract used |
+|---|---|---|
+| `CategoryTheory.Mono`; `TauCeti.AdicSpace` | `Mathlib/CategoryTheory/Category/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean` | The monomorphism case of *immersion-unramified* uses `Mono f.hom` in the category of pre-adic spaces and Part II's `LocallyOfFiniteType f`. Cancellation applies to spectra of non-sheafy test pairs as well as to adic spaces. |
+| `Algebra.FiniteType`, `Algebra.FiniteType.isNoetherianRing`; `TauCeti.Huber.PairOfDefinition` | `Mathlib/RingTheory/FiniteType.lean`; `TauCeti/RingTheory/Huber/Basic.lean` | Clause (a) of `Huber.IsHuberStandard` (Huber's standing class) uses the supplied finite-type algebra predicate for the inclusion of a noetherian ring of definition. The Hilbert basis theorem implies noetherianness of the ambient ring in this clause; discreteness is a separate clause (Huber96 (1.1.1), p. 37). `Huber.IsNoetherianType` asks only for a noetherian ring of definition, without finite generation. |
+| `TauCeti.IsProConstructible`, `TauCeti.IsSpectralMap.continuous_constructibleTopology` | `TauCeti/Topology/Spectral/ProConstructible.lean`; [AdicSpaces §1.3](../../Completed/AdicSpaces/README.md#13-pro-constructible-subspaces) | Pro-constructibility and continuity for the constructible topologies, used in R0's spectral-map image theorem. |
+| `TauCeti.ValuationSpectrum.isProConstructible_val_preimage_spa`, `TauCeti.ValuationSpectrum.spectralSpace_spa_of_pairOfDefinition` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Spectral.lean`; [AdicSpaces §2.1](../../Completed/AdicSpaces/README.md#21-huber-pairs-and-spa) | Pro-constructibility and spectrality of the supplied affinoid spectrum. |
+| `LinearMap.isStrictMap_of_module_finite` | `TauCeti/RingTheory/Huber/StrictMorphism.lean` | Tau Ceti supplies strictness over a complete Hausdorff Tate ring with countably generated uniformity, for a finite source module and a noetherian target module, both complete Hausdorff with countably generated uniformity and continuous scalar multiplication. The declaration is in the root `LinearMap` namespace. R0 adds the noetherian-ring-of-definition case. |
+| `TauCeti.ValuationSpectrum.IsAnalyticPoint`, `spaAnalytic`, `isAnalyticPoint_of_isTateRing` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Analytic.lean`; [AdicSpaces](../../Completed/AdicSpaces/README.md), layer 5 | These supply analytic points and the affinoid analytic locus. R0 states the space predicate `AdicSpace.IsAnalytic` on complete sheafy Tate charts of the supplied `TauCeti.AdicSpace`; AdicEtaleGeometry A0 consumes that predicate and constructs the analytic open subspace. |
+| `TauCeti.AdicSpace`; `TauCeti.ValuationSpectrum.closedPolydisc` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; [AdicSpaces](../../Completed/AdicSpaces/README.md), §§0.5, 2.4, 5.1 | The properness Checks use the supplied adic category and disc ring. Part II’s `Affinoid.spa` supplies its complete sheafy presentation, the open disc is specified by its image in that disc, and the analytification of `ℙ¹_K` (R1.3) supplies the projective line. |
+| `TauCeti.PreAdicSpace.Hom.residueFieldMap`, `Hom.valuation_eq_comap`; `residueFieldMap_id`, `residueFieldMap_comp` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Hom.lean`; AdicSpaces §5 | The pushforward of valuation rings along a morphism (R0.11) contracts the refining valuation ring along the supplied residue-field map. The affinoid field of a valuation ring (R0.11) completes the supplied stalk residue field in its original valuation topology and closes the refining plus ring. |
+| `TauCeti.Huber.PairOfDefinition.locUniformSpace`, `toCompletionLoc` | `TauCeti/RingTheory/Huber/LocalizationTopology/Completion.lean`; AdicSpaces §§0.4, 3.1 | The localisation comparison of continuous differentials (R0.15) uses this completed localization and its coefficient map. A continuous ring equivalence with continuous inverse identifies the target algebra with that completion over the source. |
+| `TauCeti.PreAdicSpace.Hom.stalkMap`, `TauCeti.PreAdicSpace.valuation`; `TopCat.Presheaf.stalkSpecializes`, `IsLocalRing.residue`; `TauCeti.ValuationSpectrum.gaussPoint` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Hom.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Basic.lean`; `Mathlib/Topology/Sheaves/Stalks.lean:356`; `Mathlib/RingTheory/LocalRing/ResidueField/Defs.lean:36`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/GaussPoint.lean`; AdicSpaces §§2.3, 5 | R0.11 uses the supplied residue valuations and structural stalk maps. Its centre condition fixes the induced residue map by the specialization map; the Gauss-point Check pulls back the supplied point along the Tate-algebra completion map. |
+| `TauCeti.reesAlgebra.grade` | `TauCeti/RingTheory/ReesAlgebra/Grading.lean` | `submoduleBlowup.gradedRing_eq_reesAlgebra` compares the images of the two degree-n submodules in the same polynomial ring; `reesRing_eq_reesAlgebra` separately identifies the underlying subalgebras. |
+| `AddMonoidAlgebra`, `RingNorm.toNormedRing`, `UniformSpace.Completion`; `smoothingFun` | `Mathlib/Algebra/MonoidAlgebra/Defs.lean:64`; `Mathlib/Analysis/Normed/Unbundled/RingSeminorm.lean:272`; `Mathlib/Topology/UniformSpace/Completion.lean`; `Mathlib/Analysis/Normed/Unbundled/SmoothingSeminorm.lean:100`; AdicSpaces §0.3 | `rootedPolynomial` specializes the monoid algebra to nonnegative p-power exponents and `PerfectoidDisc` takes its Gauss completion. `weightedSeries` uses the degree weight n + 1, unlike the supplier's finite family of variable weights. Both norms use the supplied norm-to-topology construction; the Banach uniformization comparison uses the supplied spectral root limit. |
+| `TauCeti.ValuationSpectrum.closedPolydisc`, `TauCeti.Huber.weightedRestrictedSubring`, `weightedX` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; AdicSpaces §§0.4–0.5 | The p-adic blow-up charts use this disc ring and its power-bounded subring. The uniformization of degree-weighted series is compared with this same ordinary disc carrier. |
+| `TauCeti.Huber.Pair.quotientHom`, `TauCeti.Huber.Pair.Hom.toRingHom_quotientHom`; `PadicInt.toZMod`; `reesAlgebra` | `TauCeti/RingTheory/Huber/Pair.lean`; `Mathlib/NumberTheory/Padics/RingHoms.lean:300`; `Mathlib/RingTheory/ReesAlgebra.lean:40`; AdicSpaces §§0.3, 2.4 | The quotient-pair and reduction Checks use the supplied maps and separated completions. The integer Rees Check computes the degree-one coefficient restriction in the supplied polynomial carrier. Disc Checks use the restricted-series and polydisc suppliers below. |
+| `TauCeti.Huber.PairOfDefinition.adic`, `PadicInt.isAdic_maximalIdeal`, `PairOfDefinition.weighted`, `PairOfDefinition.locTopology` | `TauCeti/RingTheory/Huber/Adic.lean`; `TauCeti/RingTheory/Huber/Padic/Basic.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/PairOfDefinition.lean`; `TauCeti/RingTheory/Huber/LocalizationTopology/Basic.lean`; AdicSpaces §0.4 | The Čech Checks use the supplied unit-weight series ring over `ℤ_p`, its pair of definition `(ℤ_p⟨T⟩, (p))`, and the uncompleted rational-localization topology. The carrier is the same unit-weight series ring used by `TauCeti.ValuationSpectrum.closedPolydisc` in `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`. |
+| `TauCeti.Huber.Pair`, `Pair.powerBounded`, `TauCeti.Huber.Pair.powerBounded_plus`; `weightedC`, `weightedX` | `TauCeti/RingTheory/Huber/Pair.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; AdicSpaces §§0.4–0.5, 2.1 | The tensor Checks use the supplied Huber pair and restricted-series carrier. `padicDiscSmallPair` specifies a proper ring of integral elements on that carrier; the quadratic Check uses `Pair.powerBounded` on each field. |
+| `Ideal.adicTopology`, `WithIdeal`; `Submodule.fg_span_singleton` | `Mathlib/Topology/Algebra/Nonarchimedean/AdicTopology.lean:91,237`; `Mathlib/RingTheory/Finiteness/Basic.lean:39` | The `(p)`-adic topology on `ℤ`, its additive uniformity, and finite generation of the principal ideal used by `adicCompletion_padicIntegers`. |
+| `TauCeti.Huber.restrictedMvPowerSeriesCompletion`, `TauCeti.Huber.restrictedMvPowerSeriesCompletionEquiv`; `TauCeti.ValuationSpectrum.closedPolydisc` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Completion.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Complete.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; AdicSpaces §§0.5, 2.4 | The Tate-algebra Checks use the supplied restricted-series carrier at weights `{1}`, or its separated completion. The supplied equivalence identifies these carriers over a complete Hausdorff nonarchimedean field; the supplied polydisc is their spectrum with the power-bounded plus ring. In `completedTensor_test_polydisc`, both coordinates are completion images of the supplied `weightedX`. The subdomain spectrum and restriction Checks in R1.1 use this same completion and the polynomial inclusion `Huber.TateAlgebra.ofMvPolynomial`; their disc presentation adds the equation `T ↦ cS` and computes contractions of principal maximal ideals. |
+| `CategoryTheory.Limits.pullback`, `CategoryTheory.Limits.pullback.fst`; `TauCeti.Huber.restrictedMvPowerSeriesCompletion`; `TauCeti.ValuationSpectrum.closedPolydisc` | `Mathlib/CategoryTheory/Limits/Shapes/Pullback/HasPullback.lean:96,112`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Completion.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; AdicSpaces §§0.5, 2.4 | R1.7 uses `RigidSpace.hasPullbacks` (RigidAnalyticGeometry §6.2), `Sp` and `Affinoid.polydisc` to form the relative rigid polydisc as `Sp A ×_{Sp K} Sp K⟨T₁,…,Tₙ⟩`. `RigidSpace.IsSmooth` adds the admissible affinoid étale-chart condition, using these supplied series and categorical carriers. |
+| `TauCeti.Huber.IsUniform`, `TauCeti.Huber.isUniform_iff_isBounded_powerBoundedSubring`, `TauCeti.Huber.IsUniform.isBounded_powerBoundedSubring` | `TauCeti/RingTheory/Huber/Uniform.lean`; AdicSpaces §4.2 | Uniformity uses `IsUniform X`. For a commutative nonarchimedean ring this is equivalent to boundedness of `powerBoundedSubring X`; the supplied equivalence converts between the two statements. Spectral topology, uniformization, uniform completed tensors and reduced affinoids use this predicate on their own carriers. |
+| `TauCeti.Huber.powerBoundedSubring` | `TauCeti/RingTheory/Huber/PowerBounded.lean`; AdicSpaces §0.1 | In the quadratic ring-of-definition Check, the image of the supplied power-bounded subring of `ℚ_p⟨T,S⟩` is the integral model `B`; power-boundedness in its quotient uses the same supplied predicate. |
+| `TauCeti.Huber.IsHuberRing`, `TauCeti.Huber.PairOfDefinition` | `TauCeti/RingTheory/Huber/Basic.lean`; `TauCetiRoadmap/AdicSpaces/README.md`, §0.2 | The Huber-ring and pair-of-definition carriers for the open-subring spectrum comparison and for the comparison of algebraically finite type with Huber's definition (*algebraically-finite-type-ring-map*). The latter uses these same pairs on the ambient rings and on the induced topologies of the plus and open subrings; no completeness or noetherian hypothesis is imposed. |
+| `AlgebraicGeometry.Spec.map`, `AlgebraicGeometry.Spec.map_apply`, `AlgebraicGeometry.morphismRestrict` | `Mathlib/AlgebraicGeometry/Scheme.lean:537`; `Mathlib/AlgebraicGeometry/Restrict.lean:569` | The inclusion induces the actual scheme morphism, whose underlying map contracts prime ideals; its restriction has source the inverse-image open subscheme. The open-subring spectrum comparison (*open-subring-spec-isomorphism*) asserts that this restriction is an isomorphism. |
+| `AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top` | `Mathlib/AlgebraicGeometry/Morphisms/Basic.lean:154` | Isomorphisms can be checked on an open covering of the target; the open-subring comparison uses the basic opens of topologically nilpotent elements. |
+| `TauCeti.Huber.IsStablySheafyRing` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/StructurePresheaf/SheafyRing.lean`; [AdicSpaces §3.4](../../Completed/AdicSpaces/README.md#34-pre-adic-spaces) | The ring predicate used by `HasStablySheafyCharts`. R0.10 adds geometric separatedness, universal closedness and universal specialization on the supplied `TauCeti.AdicSpace` category, retaining local weak finite type and, for separatedness, the source chart condition. |
+| `TauCeti.AdicSpace`, `TauCeti.PreAdicSpace.IsOpenImmersion` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/OpenImmersion.lean` | AdicSpaces §5 supplies the category and open immersions. R0.6 uses these carriers through complete sheafy `Affinoid` presentations and commuting `HomChart`s. |
+| `TauCeti.ValuationSpectrum.comap`, `TauCeti.ValuationSpectrum.spa`, `TauCeti.Huber.Pair.Hom.spaComap` | `TauCeti/AlgebraicGeometry/AdicSpace/ValuationSpectrum/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/HuberPair.lean`; AdicSpaces §§1.1, 2.1 | Pullback of valuation classes and the actual continuous bounded points of a Huber pair. Field amalgamation and geometric point lifting use these carriers. |
+| `ValuationSubring.comap`, `Ideal.ResidueField` | `Mathlib/RingTheory/Valuation/ValuationSubring.lean:854`; `Mathlib/RingTheory/LocalRing/ResidueField/Ideal.lean:33` | Restriction of valuation rings and the residue field at a prime of the tensor product; its two canonical maps from the factor fields are embeddings agreeing on the base. |
+| `TauCeti.Huber.PairOfDefinition.HasDenominatorPower`, `hasDenominatorPower_of_isOpen_span`, `locTopology` | `TauCeti/RingTheory/Huber/LocalizationTopology/Basic.lean` | The denominator-power condition and uncompleted rational topology from [AdicSpaces §0.4](../../Completed/AdicSpaces/README.md#04-weighted-restricted-series-and-topological-localisation). `NoetherianCech.hasDenominatorPower` specializes the open-span theorem to products from a unit-ideal generating family; `termTopology` uses this topology directly. |
+| `Ideal.span_range_pow_eq_top` | `Mathlib/RingTheory/Ideal/Basic.lean:185` | Powers of a unit-ideal generating set still generate the unit ideal. The constant tuples among the Čech numerator products give these powers. |
+| `LocalizedModule.lift`, `IsLocalizedModule.map_units`; `Fin.strictMono_succAbove`, `Fin.prod_univ_succAbove` | `Mathlib/Algebra/Module/LocalizedModule/Basic.lean:665,537`; `Mathlib/Order/Fin/Basic.lean:191`; `Mathlib/Algebra/BigOperators/Fin.lean:68` | Restriction from a face localization to the full intersection, and the increasing tuple obtained by deleting a vertex. `cechLocalizationDifferential` sums these restrictions with alternating signs on the algebraic module localizations, before the topological localization and completion of AdicSpaces §0.4. |
+| `TauCeti.Huber.IsTateRing`; `TauCeti.Huber.Pair`, `TauCeti.Huber.Pair.Hom` | `TauCeti/RingTheory/Huber/Basic.lean`; `TauCeti/RingTheory/Huber/Pair.lean` | The Tate hypothesis and Huber-pair carriers of AdicSpaces Layer 0, used directly in `IsAlgebraicallyFiniteType.exists_fg_plus`. |
+| `TauCeti.Huber.PairOfDefinition`, `PairOfDefinition.idealImage`, `TauCeti.Huber.PairOfDefinition.coe_idealImage` | `TauCeti/RingTheory/Huber/Basic.lean` | The pair carrier of AdicSpaces §0.2 and the image of its ideal powers in the ambient ring. `SpectralTop.pairOfDefinition_ideal` specifies the first-power image for the spectral pair chosen from a Tate norm datum. |
+| `TauCeti.Huber.weightedPolynomials`, `TauCeti.Huber.weightedPolynomialsEquiv` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean` | The polynomial subring with its induced weighted topology and its ring equivalence with `MvPolynomial`; `Pair.polynomialWeighted` equips this carrier with its plus ring. |
+| `TauCeti.Huber.PadicInt.isHuberRing`, `TauCeti.Huber.PadicInt.not_isTateRing` | `TauCeti/RingTheory/Huber/Padic/Basic.lean` | The non-Tate Huber ring `ℤ_p` used in `IsAlgebraicallyFiniteType_padicIntegers`. |
+| `TauCeti.Huber.Pair.Hom.isClosedEmbedding_spaComap_quotientHom`, `TauCeti.Huber.Pair.Hom.range_spaComap_quotientHom` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/HuberPair.lean` | For any Huber pair `S` on a commutative topological Huber ring `A` and any ideal `J`, `(S.quotientHom J).spaComap` is a closed embedding with range the valuations whose support contains `J`. Neither closedness of `J` nor sheafiness or completeness is required for these spectrum statements. |
+| `TauCeti.Huber.Pair.Hom.spaComap`, `TauCeti.Huber.Pair.Hom.continuous_spaComap`, `spaComap_comp` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/HuberPair.lean`; `TauCetiRoadmap/AdicSpaces/README.md`, §§3.3–3.4, 5 | Contravariant maps of spectra and the affinoid-space interpretation of pair morphisms. The perturbation target *etale-presentation-perturbation* specifies the pullback isomorphism over the coefficient ring, continuous in both directions and carrying the quotient plus ring onto the original one. |
+| `TauCeti.ValuationSpectrum.spaCompletionHomeomorph`, `presentationLimitPresheafComap` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Completion/Homeomorph.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/StructurePresheaf/Comap.lean` | Completion preserves the spectrum; continuous plus-preserving maps carrying open ideals to open ideals induce maps of structure presheaves when the target-ring spectrum is sheafy. The perturbation pullback is a topological-ring isomorphism, so it preserves open ideals in both directions. |
+| `hI.isAdicComplete_iff` for `hI : IsAdic I` | `Mathlib/RingTheory/AdicCompletion/Topology.lean:76` | For an adic topology, ideal-adic completeness is equivalent to topological completeness and Hausdorffness. |
+| Mathlib's valuative criterion for separated morphisms of schemes (the equation of `AlgebraicGeometry.IsSeparated` with the uniqueness criterion) | `Mathlib/AlgebraicGeometry/ValuativeCriterion.lean:319` | Scheme separatedness is the uniqueness part of the valuative criterion together with quasi-separatedness. |
+| `Huber.PairOfDefinition.flat_toCompletionLoc` | `TauCeti/RingTheory/Huber/LocalizationTopology/Laurent/Flat.lean` | In namespace `TauCeti`, flatness of completed rational localization for a complete separated strongly noetherian Tate ring, with `HasDenominatorPower` for the presentation. |
+| `TauCeti.Huber.IsTopologicallyFiniteType` | `TauCeti/RingTheory/Huber/TopologicallyFiniteType.lean` | The analytic coordinate map has the finite-type condition in addition to R0's formal lifting condition. |
+| `TauCeti.Huber.PairOfDefinition`, `PairOfDefinition.completion`, `completionRingOfDefinition`, `completionIdeal`, `mem_completionIdeal_iff` | `TauCeti/RingTheory/Huber/Basic.lean`; `TauCeti/RingTheory/Huber/Completion.lean` | The pair carrier and its completion construction from [AdicSpaces §0.3](../../Completed/AdicSpaces/README.md#03-completion). R0 specializes the closure and generated-ideal formulas to the tensor subring determined by the input pairs; it does not introduce another general completion construction. |
+| `UniformSpace.Completion.coeRingHom`, `UniformSpace.Completion.continuous_coeRingHom` | `Mathlib/Topology/Algebra/UniformRing.lean` | The elementary ring map to the Hausdorff completion and its continuity; `Pair.completedTensor.tmul` uses this map for the tensor uniformity. |
+| `TopologicalSpace` complete lattice, `NonarchimedeanAddGroup`, `moduleTopology` | `Mathlib/Topology/Order.lean:195`; `Mathlib/Topology/Algebra/Nonarchimedean/Basic.lean:35`; `Mathlib/Topology/Algebra/Module/ModuleTopology.lean:128` | `banachTensorTopology` takes the infimum of the nonarchimedean group topologies with continuous scalar action and elementary tensor map. Unlike `moduleTopology`, it constrains continuity using both factor topologies. |
+| `TensorProduct.mk`, `UniformSpace.Completion.coe'` | `Mathlib/LinearAlgebra/TensorProduct/Defs.lean:372`; `Mathlib/Topology/UniformSpace/Completion.lean:308` | `BanachModule.CompletedTensor.tmul` composes the algebraic elementary tensor with the canonical completion map for `banachTensorUniformSpace`. The Tate-ring and pair-of-definition carriers are those of AdicSpaces §0.3, supplied by `TauCeti/RingTheory/Huber/Basic.lean`. |
+| `TauCeti.Huber.weightedX`, `TensorProduct.lift`, `TensorProduct.lift.tmul` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; `Mathlib/LinearAlgebra/TensorProduct/Basic.lean:122,126` | R0.5 uses the supplied coordinates at weights `{1}` in the completed restricted-series carrier of AdicSpaces §0.5. The finite-extension Check uses the linear extension of `BanachModule.CompletedTensor.tmul`, so it tests the canonical completion map on the algebraic tensor product. |
+| `UniformSpace.Completion.extension` | `Mathlib/Topology/UniformSpace/Completion.lean` | Extend a uniformly continuous real function to the completion; `CompletedTensor.productNorm` applies it to the nonarchimedean product seminorm. |
+| `TauCeti.ValuationSpectrum.spaRationalFamily`, `isTopologicalBasis_spaRationalFamily`, `spaComap_preimage_mem_spaRationalFamily` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/RationalSubset/Basis.lean` | The rational-subset carrier, basis and pullback API; the local factorisation of étale maps through open embeddings and finite étale maps (R0.17) requires the same finite family of charts to have rational images in both the source and its finite étale extension. |
+| `TauCeti.Huber.PairOfDefinition.Presentation`, `locUniformSpace`, `toCompletionLoc`, `completedPlusSubring`, `isRingOfIntegralElements_completedPlusSubring`; `TauCeti.ValuationSpectrum.spaCompletedLocalizationHomeomorph`, `bijOn_preimage_spaCompletedLocalizationHomeomorph_spaRationalFamily` | `TauCeti/RingTheory/Huber/LocalizationTopology/Presentation.lean`, `TauCeti/RingTheory/Huber/LocalizationTopology/Completion.lean`, `TauCeti/RingTheory/Huber/LocalizationTopology/Plus.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Localization/CompletedHomeomorph.lean`, `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Localization/CompletedRationalSubset.lean` | AdicSpaces §3.1 supplies rational localisations and their plus rings, spectra, and rational-subset correspondence. `Pair.completedTensorRationalEquiv` compares their completed tensor product over a rational localisation of the base; it uses these carriers and the tensor product defined here. |
+| `TauCeti.Huber.weightedMapCompletion`, `weightedMapCompletion_coe` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Completion.lean` | Coefficientwise extension on completed weighted series and its value on uncompleted series; used to specify the restricted-series tensor comparison. |
+| `TauCeti.Huber.weightedRestrictedSubring`, `weightedX`, `PairOfDefinition.weighted`, `Pair.quotient`, `TauCeti.Huber.Pair.quotient_plus` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/PairOfDefinition.lean`; `TauCeti/RingTheory/Huber/Pair.lean`; `TauCetiRoadmap/AdicSpaces/README.md`, §§0.4, 3.1 | Use the existing weighted carrier, topology, completion and quotient pair. `Pair.weightedRestricted` supplies its finite-weight plus ring; the tensor comparison uses the supplier's quotient plus ring. |
+| `Ideal.map`, `Ideal.closure`; `TauCeti.Huber.Pair.Hom.isClosedEmbedding_spaComap_quotientHom` | `Mathlib/RingTheory/Ideal/Maps.lean:43`; `Mathlib/Topology/Algebra/Ring/Ideal.lean:29`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/HuberPair.lean` | The extended kernel, its topological closure and the existing quotient-spectrum comparison; no new quotient carrier or spectrum is introduced. |
+| `TauCeti.PreAdicSpace.toPresheafedSpace`; `TauCeti.TopCommRingCat.uniformSpace`, `isUniformAddGroup`; `TauCeti.CompleteSeparatedTopCommRingCat` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Basic.lean`; `TauCeti/Topology/Category/TopCommRingCat/CompleteSeparated/Basic.lean` | The structure presheaf in AdicSpaces §§3.2–3.4 takes values in complete separated topological rings. Open the supplier's uniformity scope for `sectionRing`; its completeness and Hausdorff instances supply the inputs to continuous differentials on neighbourhoods. |
+| `Ideal.Cotangent`, `Ideal.toCotangent` | `Mathlib/RingTheory/Ideal/Cotangent.lean:40,52` | The carrier `I/I²`, its additive and module structures, and its quotient map. `ContinuousKaehlerDifferential` uses this carrier for the kernel of completed multiplication; its `B`-action is restricted along the left inclusion. |
+| `TensorProduct.AlgebraTensorModule.cancelBaseChange`, `LinearMap.baseChange` | `Mathlib/LinearAlgebra/TensorProduct/Tower.lean:435,657` | Reassociate scalar extension to the stalk, then extend `ContinuousKaehlerDifferential.map` to define the full restriction map in `differentialNeighbourhoodDiagram`. |
+| `Algebra.TensorProduct.lid` | `Mathlib/RingTheory/TensorProduct/Maps.lean` | The algebraic unit equivalence `A ⊗_A B ≃ B`. R0's field-unit Check compares its transported topology and uniformity with the tensor construction. |
+| `Algebra.TensorProduct.rid`, `Algebra.TensorProduct.rid_tmul` | `Mathlib/RingTheory/TensorProduct/Maps.lean:274,284` | The algebraic right unit equivalence sends `b ⊗ a` to `a • b`. `Pair.uniformCompletedTensor.unitIso` extends this unit map through the tensor completion and uniformization; `unitIso_tmul` and `isHomeomorph_unitIso` specify its value and topology. |
+| `PiTensorProduct.projectiveSeminormAux` | `Mathlib/Analysis/Normed/Module/PiTensorProduct/ProjectiveSeminorm.lean` | Uses sums of tensor-presentation costs. R0's nonarchimedean `productSeminorm` uses maxima, as in KL15 Definition 2.1.10; the existing construction is not duplicated. |
+| `AdicCompletion.eval`, `AdicCompletion.eval_of`, `AdicCompletion.eval_surjective` | `Mathlib/RingTheory/AdicCompletion/Basic.lean` | Evaluation in degree n is surjective onto M₀/IⁿM₀ and sends a lattice element to its residue class. |
+| `AdicCompletion.pow_smul_top_eq_ker_eval` | `Mathlib/RingTheory/AdicCompletion/Completeness.lean` | For finitely generated I, the kernel of evaluation is Iⁿ times the completed module. With the R0 lattice comparison this identifies the completion modulo Iⁿ with M₀/IⁿM₀; no new algebraic quotient theorem is needed. |
+| `KaehlerDifferential.map`, `KaehlerDifferential.mapBaseChange` | `Mathlib/RingTheory/Kaehler/Basic.lean` | Change of coefficient ring and scalar extension of algebraic differentials. Their composite with R0's `ContinuousKaehlerDifferential.fromKaehler` is the analytic chart comparison. |
+| `AlgebraicGeometry.Proj.toSpecZero`, `Proj.fromOfGlobalSections`, `Proj.fromOfGlobalSections_toSpecZero` | `Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:151,442,514` | R0 applies these constructors to `submoduleBlowup.gradedRing`: the projection uses the coefficient map to degree zero, and the source map uses evaluation at one followed by `Scheme.ΓSpecIso.inv`. |
+| `MvPowerSeries.IsRestricted.subring`, `isRestricted_monomial`; `MvPowerSeries.instNormedRingIsRestrictedSubring`, `instNormedCommRingIsRestrictedSubring`, `instNormedAlgebraIsRestrictedSubring`, `norm_coeff_mul_prod_le` | `Mathlib/RingTheory/MvPowerSeries/Restricted.lean:107,44`; `TauCeti/RingTheory/MvPowerSeries/TateAlgebra/Basic.lean` | The countable-variable Check uses this existing carrier and its Gauss norm and completeness instance (line 151), with variable type `ℕ`. Restrictedness means coefficient decay along the cofinite filter. The finite-dimensional polydisc carrier of AdicSpaces §2.4 and `TauCeti.ValuationSpectrum.closedPolydisc` (`TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`) remains the supplier for finite-dimensional discs; no new series carrier is introduced. |
+| `AlgebraicGeometry.Proj.basicOpenIsoSpec`, `Proj.awayι`, `Proj.awayι_toSpecZero`; `HomogeneousLocalization.Away`, `HomogeneousLocalization.Away.mk` | `Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.lean:161,186,206`; `Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.lean:599,607` | The homogeneous-localization chart, its open immersion and structure map, and its homogeneous fractions. R0 identifies that chart with the fraction subalgebra `C[F/S]`, requires the same structure-map equation and fixes each generator by `submoduleBlowup.basicOpenIsoSpec_hom_generator`; R1 uses the coordinate charts of polynomial Proj to fix the relative unit-polydisc maps. |
+| `TauCeti.ValuationSpectrum.gaussPoint`, `gaussPoint_val`, `rationalSubset`, `mem_rationalSubset_iff` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/GaussPoint.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/RationalSubset/Basic.lean`; AdicSpaces §§2.1, 2.4 | Use the supplied Gauss point and rational loci. The squaring Checks count fibres of `Affinoid.map` over its rank-two specializations; the discrete covering Check exhibits a missing valuation. |
+
+| R1 supplier | Exact file | Contract used |
+|---|---|---|
+| `KaehlerDifferential.subsingleton_of_surjective` | `Mathlib/RingTheory/Kaehler/Basic.lean:275` | A surjective structural map has zero algebraic differentials; the identity of `K` supplies `Ω[K/K] = 0`. R1.8's trivial-group Check instead concerns `continuousDifferentialFibre` at the unit of the analytified group, on the supplied `TauCeti.AdicSpace` carrier (AdicSpaces §5). |
+| `CategoryTheory.Functor.grpObjObj`, `Functor.mapGrp`, `Functor.obj.ι_def`, `Functor.obj.μ_def`, `Functor.obj.η_def`; `CategoryTheory.Hom.one_def`, `Hom.mul_def`, `Hom.inv_def` | `Mathlib/CategoryTheory/Monoidal/Grp.lean:578,599,591`; `Mathlib/CategoryTheory/Monoidal/Mon.lean:842,839`; `Mathlib/CategoryTheory/Monoidal/Cartesian/Mon.lean:236,238`; `Mathlib/CategoryTheory/Monoidal/Cartesian/Grp.lean:69` | R1.8 uses `Functor.obj.ι_def`, `Functor.obj.μ_def` and `Functor.obj.η_def` with `F = AdicSpace.analytificationLftFunctor K` for the inverse, multiplication and unit of the analytified group. Its identity, inverse and composition Checks use the supplied group structure on morphisms into that group. The functor is Part II's mixed-fibre-product analytification into locally finite-type objects over the supplied `TauCeti.AdicSpace` carrier (AdicSpaces §5); its unit and multiplication use the finite-product comparison. |
+| `TauCeti.ValuationSpectrum.rationalSubset`, `mem_rationalSubset_iff`, `isIso_toPresentationLimit_top`; `TauCeti.Huber.weightedRestrictedSubring`, `mem_weightedRestrictedSubring` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/RationalSubset/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/StructurePresheaf/GlobalSections.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; [AdicSpaces §5.4](../../Completed/AdicSpaces/README.md#54-examples) | R1.3 uses the supplied rational subsets, affinoid coefficient-to-section map and weighted-series subrings. The chart statement of *analytic-affine-space* identifies their increasing union with affine-space analytification, and its section statement identifies sections with the intersection of these subrings. Rational numerators include `1`, so they generate the unit ideal even in dimension zero. |
+| `TauCeti.PreAdicSpace.isAdic_restrict`, `TauCeti.PreAdicSpace.IsOpenImmersion.isoOfRangeEq` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/OpenImmersion.lean`; AdicSpaces §5.1 | R1.2 uses the supplied open adic subspaces and their comparison by equal images. `schemePullback.isoOpenSubscheme` adds the mixed scheme projection and identifies the inverse image under it. |
+| `TauCeti.AdicSpace`, `TauCeti.PreAdicSpace.IsOpenImmersion`, `IsOpenImmersion.isoOfRangeEq`; `TauCeti.Huber.Pair.quotient`; `TauCeti.ValuationSpectrum.closedPolydisc` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/OpenImmersion.lean`; `TauCeti/RingTheory/Huber/Pair.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; AdicSpaces §§2.4, 5.1, 5.3 | R1.3 uses the supplied category, open subspaces, quotient pairs and polydisc. `analytification.chartAffinoid` equips the weighted quotient ring with its complete sheafy presentation; `analytification.affineChart` identifies those charts inside the mixed fibre product. |
+| `TauCeti.PreAdicSpace.toRingPresheafedSpace`, `PreAdicSpace.Hom.stalkMap`, `PreAdicSpace.Hom.residueFieldMap`, `PreAdicSpace.restrict`; `IsLocalRing.residue`; `RingHom.Finite` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Hom.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Restrict.lean`; `Mathlib/RingTheory/LocalRing/ResidueField/Defs.lean:36`; `Mathlib/RingTheory/Finiteness/Defs.lean:174`; AdicSpaces §§3.4, 5.1 | R1.7 uses the existing adic spaces, local stalks, restrictions and structural section maps. The rigid-to-adic comparison identifies the ringed sites; the classical-point predicate is finiteness of the structural map into the stalk residue field. |
+| `CategoryTheory.Functor.mapGrp`, `Functor.mapCommGrp`, `Hom.group`; `TauCeti.AdicSpace`, `PreAdicSpace.stalkValuation`; `TauCeti.AlgebraicGeometry.AbelianVariety.isCommMonObj` | `Mathlib/CategoryTheory/Monoidal/Grp.lean:599`; `Mathlib/CategoryTheory/Monoidal/CommGrp_.lean:199`; `Mathlib/CategoryTheory/Monoidal/Cartesian/Grp.lean:58`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Basic.lean`; `TauCeti/AlgebraicGeometry/AbelianVariety/Basic.lean`; AdicSpaces §5.1 | R1.8 uses the supplied group objects, hom-set groups, adic-space carrier and valuations. The comparisons concern mixed analytification and its projections. The additive Check uses the polynomial presentation with primitive coordinate; `TauCeti.AdditiveGroup.groupScheme` and `schemePointsMulEquiv` in `TauCeti/Algebra/AlgebraicGroup/AdditiveGroup/Scheme.lean` supply the algebraic group and its points. |
+| `TauCeti.PreAdicSpace.toRingPresheafedSpace`; `Ideal.Cotangent`, `Ideal.toCotangent`, `IsLocalRing.CotangentSpace`; `LinearMap.baseChange` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Basic.lean`; `Mathlib/RingTheory/Ideal/Cotangent.lean:40,50,297`; `Mathlib/LinearAlgebra/TensorProduct/Tower.lean:657`; AdicSpaces §5 | Use the supplied local stalks, maximal-ideal cotangent quotient, and extension of scalars. R0.15's `continuousDifferentialFibre` tensors the existing continuous stalk with its residue field. |
+| Schemes over the field affinoid, the field affinoid `Spa(K, K°)` itself, and the affine scheme of a `K`-algebra (targets of this roadmap) | this README, R0.18 (the field affinoid) and R1.3 | `K`-schemes are schemes over `Spec K`, taken in Mathlib's `CategoryTheory.Over`, and `Spa(K, K°)` is the explicit `AdicSpace.Affinoid` with ring `K` and plus ring `K°`. Rigid and adic analytification share one affine scheme `Spec R` of a `K`-algebra `R`, built from Mathlib’s `Spec.algebraMap K R`, so that their objects and morphisms agree definitionally. |
+| `WeierstrassCurve.Affine.invariantDifferential` | `TauCeti/AlgebraicGeometry/EllipticCurve/Affine/InvariantDifferential.lean` | Tau Ceti supplies the algebraic differential `dx/(2y + a₁x + a₃)` in the function-field Kähler module. R1 compares its analytification with the invariant analytic differential. |
+| `TauCeti.Huber.Pair.powerBounded`, `TauCeti.Huber.isPowerBounded_iff_norm_le_one` | `TauCeti/RingTheory/Huber/Pair.lean`; `TauCeti/RingTheory/Huber/Normed.lean`; AdicSpaces §§0.1, 2.1 | The supplied pair has the closed unit ball as its plus ring over a normed field. `chartIndex_test_nonzero_tuple` applies this criterion to the scaled coordinate `ϖ^k ϖ⁻¹`. |
+| `TauCeti.Huber.Pair.Hom`, `TauCeti.Huber.Pair.powerBounded`; `TauCeti.ValuationSpectrum.evalAtHom`, `evalAtHom_mem_powerBoundedSubring` | `TauCeti/RingTheory/Huber/Pair.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; [AdicSpaces §2.4](../../Completed/AdicSpaces/README.md#24-quotients-and-classical-affinoids) | Continuous, plus-preserving pair maps and evaluation on the unit polydisc. The chart-membership Check uses these pair carriers for the completed weighted charts, with the polynomial evaluation equation fixing both constants and the coordinate. |
+| `TauCeti.ValuationSpectrum.closedPolydisc`, `gaussPoint`, `supp_gaussPoint`, `gaussPoint_inj`; `TauCeti.Huber.weightedPolynomialHom`; `TauCeti.ValuationSpectrum.residueFieldValuation` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/GaussPoint.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/ResidueField/Basic.lean`; AdicSpaces §§2.4, 3.4, 5.1 | R1.2 uses the supplied disc points, Gauss valuations, polynomial inclusion and residue valuation. `analytification.unitDisc` only adds the complete sheafy affinoid presentation; `gauss_rankTwo_generic` identifies the Gauss point and its rank-two refinement under the mixed scheme projection. |
+| `TauCeti.Huber.Pair.powerBounded`; `TauCeti.ValuationSpectrum.spaCompletionHomeomorph`, `spaCompletionHomeomorph_apply` | `TauCeti/RingTheory/Huber/Pair.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Completion/Homeomorph.lean`; AdicSpaces §§2.1, 2.4 | R0 constructs the full power-bounded pair in `ofRigidAffinoid`; R1.7 uses it and the supplied completion comparison. Its disc Checks identify points by restriction along `UniformSpace.Completion.coeRingHom`, using the supplied `closedPolydisc` and `gaussPoint` carriers. |
+| `TauCeti.Huber.PairOfDefinition`, `PairOfDefinition.weighted`, `PairOfDefinition.completion`, `PairOfDefinition.completionIdeal`; `TauCeti.Huber.IsStrictlyTopologicallyFiniteType`; `TauCeti.ValuationSpectrum.residueFieldValuation`, `TauCeti.ValuationSpectrum.continuous_algebraMap_residueFieldValuation`; `NormedField.exists_norm_lt_one` | `TauCeti/RingTheory/Huber/Basic.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/PairOfDefinition.lean`; `TauCeti/RingTheory/Huber/Completion.lean`; `TauCeti/RingTheory/Huber/TopologicallyFiniteType.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/ResidueField/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/ResidueField/Valued.lean`; `Mathlib/Analysis/Normed/Field/Basic.lean:238`; AdicSpaces §§0.2–0.4 | `Affinoid.completedResidue` applies the supplied completion construction to the residue valuation ring and the ideal generated by the source ideal of definition. `fieldAffinoid` specifies `(K°, ϖK°)`; `ofRigidAffinoid` maps the supplied completed series ring of definition through its chosen strict presentation and uses the principal scalar ideal. `analytification.unitDisc` uses `weighted` at unit weights directly; `schemePullback.chartAffinoid` and `analytification.chartAffinoid` map the completed weighted defining subring and ideal through the specified quotient map. |
+| `Subring.map`, `Subring.topologicalClosure`, `Ideal.map`, `Ideal.Quotient.mk` | `Mathlib/Algebra/Ring/Subring/Basic.lean:193`; `Mathlib/Topology/Algebra/Ring/Basic.lean:497`; `Mathlib/RingTheory/Ideal/Maps.lean:43`; `Mathlib/RingTheory/Ideal/Quotient/Defs.lean:83` | The chart bases use the quotient image subring and the ideal generated by the image of the completed weighted defining ideal. `ValuationRing.affinoidField` uses the closure of the refining valuation ring and a principal pseudo-uniformizer ideal in that closure. |
+| `TauCeti.PreAdicSpace.Hom.residueFieldMap`; `IsLocalRing.ResidueField.map`; `RingHom.Finite`; `RingEquiv.ofBijective`; `topologicalKrullDim` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Hom.lean`; `Mathlib/RingTheory/LocalRing/ResidueField/Basic.lean:95`; `Mathlib/RingTheory/Finiteness/Defs.lean:174`; `Mathlib/Algebra/Ring/Equiv.lean:446`; `Mathlib/Topology/KrullDimension.lean:37`; AdicSpaces §5.1 | The R1.2 point comparison uses the actual structural residue map and the residue map induced by `snd`, finite module extensions, and the supplied topological dimension. |
+| `TauCeti.Huber.Pair.quotient`, `TauCeti.Huber.Pair.quotient_plus` | `TauCeti/RingTheory/Huber/Pair.lean` | The quotient pair and its plus ring as the integral closure of the image. R1's `chartPair` only applies this constructor to the specified polynomial relation ideal. |
+| `TauCeti.Huber.weightMul` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean` | Additive subgroup generated by products of weights with coefficients; R1 uses it for the coefficient condition defining the integral series. |
+| `PresheafOfModulesOfCommRing.Monoidal.tensorObj`, `PresheafOfModules.sheafification` | `Mathlib/Algebra/Category/ModuleCat/Presheaf/Monoidal.lean`, `Mathlib/Algebra/Category/ModuleCat/Presheaf/Sheafification.lean` | Sectionwise tensors and module sheafification; `AdicSpace.tensorModules` composes these on locally ringed spaces. |
+| `TauCeti.SheafOfModules.monoidalClosed` | `TauCeti/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Closed.lean` | Tau Ceti supplies the closed monoidal structure on `SheafOfModules (TauCeti.SheafOfModules.ringCatSheaf R)` for a commutative-ring sheaf `R` on a small site `(C, J)`, assuming `J.HasSheafCompose (forget₂ CommRingCat RingCat)`, `HasWeakSheafify J AddCommGrpCat` and `J.WEqualsLocallyBijective AddCommGrpCat`. |
+| `SheafOfModules.Submodule`, `SheafOfModules.Submodule.ι`, `AlgebraicGeometry.tilde`, `AlgebraicGeometry.tilde.map`, `AlgebraicGeometry.tildeSelf` | `Mathlib/Algebra/Category/ModuleCat/Sheaf/Submodule.lean`, `Mathlib/AlgebraicGeometry/Modules/Tilde.lean` | Ideal inclusions and algebraic associated module sheaves in analytification. |
+| `TauCeti.SheafOfModules.monoidalCategory`, `SheafOfModules.tensorUnderlyingIso` | `TauCeti/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Monoidal.lean` | The monoidal tensor of module sheaves and its canonical identification with the sheafification used by `tensorModules`. |
+| `TauCeti.SheafOfModules.pullbackOplaxMonoidal`, `TauCeti.SheafOfModules.pullback_δ` | `TauCeti/Algebra/Category/ModuleCat/Sheaf/TensorProduct/Pushforward.lean` | The canonical tensor comparison of module pullback, constructed as the adjoint of the pushforward tensor map; `analytification.modules_tensorIso` asserts invertibility of this supplied map. |
+| `SheafOfModules.pullbackPushforwardAdjunction` | `Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackContinuous.lean:60` | Its unit sends an algebraic section to its pullback section and fixes the germ formula for `analytification.stalkComparison`. |
+| `SheafOfModules.pullbackComp`, `SheafOfModules.pullbackObjUnitToUnit` and Mathlib's unit map from the structure sheaf to the pushforward of the unit module | `Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackContinuous.lean`, `Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackFree.lean` | Composition and the canonical structure-sheaf maps; the analytification statements specialize these maps. |
+| `TauCeti.AdicSpace`, `TauCeti.PreAdicSpace.toRingPresheafedSpaceHom` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`, `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Hom.lean`; [Foundations of adic spaces](../../Completed/AdicSpaces/README.md), §5 | Adic carriers and their ringed morphisms underlying R1 module pullback and `AdicSpace.rigidToAdic.analytification_iso`. The comparison uses these supplied section maps and the existing `snd`, `rho`, `sections` and `RigidSpace.analytification.toScheme`. |
+| `SheafOfModules`, `PresheafOfModules.map` | `Mathlib/Algebra/Category/ModuleCat/Sheaf.lean`, `Mathlib/Algebra/Category/ModuleCat/Presheaf.lean` | The actual module sheaf and its restrictions in R1's vector-bundle identity principle. |
+| `constructibleTopology`; `Topology.IsConstructible` | Mathlib `Topology/Spectral/ConstructibleTopology.lean`; `Topology/Constructible.lean` | The constructible topology and constructible subsets of the valuation spectrum and its `Spa` subspace; used directly in R1 classical density. |
+| `CommAlgCat.FiniteEtale`, `CommAlgCat.FiniteEtale.of`, `CommAlgCat.FiniteEtale.ofHom` | `Mathlib/RingTheory/Etale/Finite.lean` | The category of finite étale algebras and its algebra morphisms; `Etale.finiteEtaleEquiv` compares it with this file’s finite étale adic spaces, and `Etale.finiteEtaleFunctor` is the inverse functor. |
+| `CategoryTheory.ObjectProperty.FullSubcategory`, `AlgebraicGeometry.LocallyOfFiniteType` | `Mathlib/CategoryTheory/ObjectProperty/FullSubcategory.lean`, `Mathlib/AlgebraicGeometry/Morphisms/FiniteType.lean` | The full category of schemes locally of finite type over `Spec K`. |
+| `CategoryTheory.Limits.PreservesPullback.iso` | `Mathlib/CategoryTheory/Limits/Preserves/Shapes/Pullbacks.lean` | The canonical pullback comparison isomorphism once preservation by rigid analytification is established. |
+| `TauCeti.Huber.IsWeightFamily.of_exists_isUnit` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean` | A unit in each weight set suffices. Apply to `ϖ^k ∈ {ϖ}^k`; the open-ideal case remains a distinct target. |
+| `TauCeti.Huber.restrictedMvPowerSeriesCompletionFinZeroEquiv` | `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Completion.lean` | The completed zero-variable Tate algebra is isomorphic to `Completion A`, hence to `A` for a complete Hausdorff base. |
+| `DualNumber`, `LieRing`, `LieAlgebra`; `TauCeti.AdicSpace.ofPairHomEquiv`; `TauCeti.AffineGroupSchemeCat.algebraPointsFunctorIsoCoordinatePointsFunctor`; `TauCeti.tangentKer`, `TauCeti.derivationMulEquivTangentKer`, `Derivation.instLieAlgebraCounitAlgebra` | `Mathlib/Algebra/DualNumber.lean:46`; `Mathlib/Algebra/Lie/Basic.lean:62,74`; `TauCeti/AlgebraicGeometry/AdicSpace/Affinoid/Basic.lean:690`; `TauCeti/AlgebraicGeometry/AffineGroupScheme/Points.lean:36`; `TauCeti/Algebra/AlgebraicGroup/Tangent/Basic.lean:502,565`; `TauCeti/Algebra/AlgebraicGroup/Tangent/Lie/Basic.lean:233` | R1.10 takes the dual numbers and the Lie algebra classes from Mathlib. Huber's bijection between morphisms `Spa(B, B⁺) ⟶ Spa(A, A⁺)` of complete sheafy affinoids and morphisms of Huber pairs `(A, A⁺) → (B, B⁺)` gives R1.10's chart description of points over the unit. For an affine group scheme, Tau Ceti supplies the natural isomorphism from its scheme points to the convolution points of its coordinate Hopf algebra `A`, and for that Hopf algebra the kernel of the dual-number points over the counit, its identification with the counit derivations, and their Lie algebra under the convolution commutator; R1.10 identifies the Lie algebra of the analytified group with it. |
+
+`instIsModuleTopology` in `Mathlib/Topology/Algebra/Module/ModuleTopology.lean:146`
+supplies `IsModuleTopology A C` for `moduleTopology A C`; R0's finite-algebra
+construction uses this instance directly.
+`AdicCompletion.isAdicComplete` in `Mathlib/RingTheory/AdicCompletion/Completeness.lean`
+supplies algebraic adic completeness for a finitely generated ideal. R0's
+`isAdicComplete_completion_of_isAdic` additionally identifies the uniform completion
+with this completion and uses the extended ideal in the completed ring.
+
+`smoothingSeminorm`, `tendsto_smoothingFun_of_map_one_le_one`,
+`isPowMul_smoothingFun` and `smoothingFun_le_self` in
+`Mathlib/Analysis/Normed/Unbundled/SmoothingSeminorm.lean` supply the smoothing
+construction and its generic API. The abbreviation `spectralSeminorm d` fixes a
+Tate norm datum; the additional targets identify its topology, kernel and behaviour
+under changes of that datum.
+
+`TauCeti.PreAdicSpace` in `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Basic.lean`
+and `TauCeti.AdicSpace` in `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/Adic.lean`
+supply the carriers and categories for R0's geometric morphisms. The latter is the full
+subcategory defined by `TauCeti.PreAdicSpace.isAdic`; it is not a new carrier of R0.
+`TauCeti.Huber.IsSheafyRing` and `TauCeti.Huber.IsStablySheafyRing` in
+`TauCeti/AlgebraicGeometry/AdicSpace/Spa/StructurePresheaf/SheafyRing.lean` supply the
+sheafiness predicates. R0 adds the noetherian-ring-of-definition case;
+`TauCeti.Huber.isSheafyRing_of_isStronglyNoetherian` in
+`TauCeti/AlgebraicGeometry/AdicSpace/Spa/StructurePresheaf/StronglyNoetherian.lean`
+already supplies the complete strongly noetherian Tate case.
+
+`TauCeti.Huber.IsBounded.image` in `TauCeti/RingTheory/Huber/Bounded.lean` requires
+continuity at zero and images of zero-neighbourhoods to be zero-neighbourhoods. It does
+not supply boundedness for an arbitrary continuous ring map. R0's adic-map theorem
+uses adicness instead. `TauCeti.Huber.exists_pairOfDefinition_le_le` in
+`TauCeti/RingTheory/Huber/RingOfDefinition.lean` places a bounded subring inside a ring
+of definition contained in a prescribed open subring; R0 applies it to that bounded image.
+
+### Foundations owned here
+
+| Targets | Owning sections | Interfaces |
+|---|---|---|
+| *locally-spectral-space* | R0.0 | `IsLocallySpectralSpace`, `IsLocallySpectralMap`, their spectral comparisons and local API |
+| *adic-ring*, *adic-completion-noetherian* | R0.1a–R0.1b | `IsAdicRing`, chosen ideals, Huber instance, noetherian completion criteria |
+| Constructible and pro-constructible topology, generalizing quotients | R0.19.1–R0.19.4 | profiniteness, closure by specializations and generalizing quotient criterion |
+| Spectral limits, Tate-pair colimit spectra and finite-stage opens | R0.19.5–R0.19.8 | spectral projections and detection, completed colimit spectra and descent of opens |
+| Generic Pro categories and qcqs topoi | R0.19.9–R0.19.10 | double-limit Hom formula, finite-T₀ spectral equivalence, object and morphism qcqs API |
+| Adic tilde-limits | R0.20.1–R0.20.2 | `AdicSpace.IsTildeLimit`, affinoid/completed criterion and base change |
+
+### From Mathlib and Tau Ceti
+
+Schemes, algebraic differentials, adic completion, finite modules, flatness, spectral spaces,
+nonarchimedean fields and tensor products use the library APIs named in the targets.
+Tau Ceti supplies Huber pairs and pairs of definition, weighted restricted power series,
+rational localization, valuation spectra, the category `TauCeti.AdicSpace`, and sheafiness
+for strongly noetherian and stably uniform Tate rings. The tables above specify the additional
+contracts; a library declaration is applied directly whenever it already gives the assertion.
+
+R0.19.9 uses the definitional carrier `(Ind Cᵒᵖ)ᵒᵖ`. The instance
+`CategoryTheory.Limits.has_cofiltered_limits_op_of_has_filtered_colimits` in
+`Mathlib/CategoryTheory/Limits/Shapes/Opposites/Filtered.lean` gives its cofiltered limits
+from the filtered-colimit instance of `Ind Cᵒᵖ`. `CategoryTheory.Ind.lim` and the
+filtered-colimit and colimit instances in `Mathlib/CategoryTheory/Limits/Indization/Category.lean`,
+together with `CategoryTheory.Limits.hasFiniteLimits_opposite` in
+`Mathlib/CategoryTheory/Limits/Opposites.lean`, supply the corresponding pro-category limits.
+
+### From TauCetiRoadmap.AdicSpaces
+
+`TauCeti.AdicSpace`, `TauCeti.PreAdicSpace.IsOpenImmersion` and
+`TauCeti.Huber.Pair.quotient` supply the adic carriers, open immersions and
+quotient pairs used in AdicSpaces §5.1. AdicSpaces §§5.1–5.2 specify closed immersions,
+topological finite type of complete pairs and morphisms locally of finite type; Part II states
+them as `AdicSpace.IsClosedImmersion`, `AdicSpace.IsTopologicallyFiniteTypePair` and
+`AdicSpace.LocallyOfFiniteType` on its `AdicSpace.Affinoid`, `AdicSpace.Chart` and
+`AdicSpace.HomChart` carriers.
+
+### From TauCetiRoadmap.ModularCurves
+
+Layer 2B supplies quotients of elliptic curves by finite subgroup schemes, used by R1
+(*analytification-finite-quotient*); layer 0E is not used.
+
+### From the analytic suppliers
+
+[RigidAnalyticGeometry](https://github.com/TauCetiProject/TauCetiRoadmap/blob/88df2d0b5104d7c8a159cf0def4677a8c97c8a70/TauCetiRoadmap/RigidAnalyticGeometry/README.md),
+[PadicFunctionalAnalysis](https://github.com/TauCetiProject/TauCetiRoadmap/blob/f255de3d9ad6c27bc603f65e604108ee024c4400/TauCetiRoadmap/PadicFunctionalAnalysis/README.md) and
+[RestrictedPowerSeries](https://github.com/TauCetiProject/TauCetiRoadmap/blob/fae4b92f3233ec656fb01ae590c2bac0abd5eb42/TauCetiRoadmap/RestrictedPowerSeries/README.md)
+are external supplier specifications for the section-level contracts below.
+RigidAnalyticGeometry Convention 3 uses the proposition `IsAffinoidAlgebra K A` on a bare
+`K`-algebra; §1.1 constructs its presentation-independent topology. R0.9 transports this
+interface to the complete topological algebras used here. The table cites README contracts;
+it specifies declaration names only where the supplier explicitly retains them.
+
+| Consumed interface | Supplier section and scope |
+|---|---|
+| *tate-ring-norm* | PadicFunctionalAnalysis §0.4; `tateGauge`, `exists_tateSeminorm`, `tateGauge_eq_zero_iff`, `tateGauge_equiv`, `tateGauge_rpow` |
+| *banach-countable-type-orthogonal-basis* | PadicFunctionalAnalysis §§2.2, 2.4 |
+| *tate-algebra-gauss-norm-attained* | RestrictedPowerSeries §2.4; RigidAnalyticGeometry §0.1 consumes it |
+| *affinoid-noether-normalisation* | RigidAnalyticGeometry §1.2; §1.1, `isClosedEmbedding_of_finite_injective` |
+| *affinoid-residue-fields-finite* | RigidAnalyticGeometry §1.2 |
+| *affinoid-jacobson* | RigidAnalyticGeometry §1.1 |
+| *tate-algebra-maximal-ideals-polynomial* | RestrictedPowerSeries §5.2, transported by §6.2; RigidAnalyticGeometry §0.1 consumes it; Part II identifies triangular generators |
+| *affinoid-supremum-seminorm* | RigidAnalyticGeometry §§2.1–2.2; powers of positive exponent include the zero algebra |
+| *affinoid-maximum-modulus* | RigidAnalyticGeometry §2.2, for nonzero affinoids |
+| *affinoid-power-bounded-iff-sup* | RigidAnalyticGeometry §2.2 |
+| *reduced-affinoid-supremum-norm* | RigidAnalyticGeometry §§2.1–2.2 |
+| *affinoid-homomorphism-continuous* | RigidAnalyticGeometry §1.1 |
+| *affinoid-power-bounded-integral* | RigidAnalyticGeometry §2.3, including nonreduced affinoids |
+| *affinoid-reduction-finite* | RigidAnalyticGeometry §2.3 |
+| *reduced-reduction-ring-of-definition* | RigidAnalyticGeometry §2.3, “Reduced quotient of a ring of definition” |
+| *affinoid-subdomain* | RigidAnalyticGeometry §1.4 and Layers 3–4 |
+| *affinoid-subdomain-flat* | RigidAnalyticGeometry Layers 3–4, including faithful flatness of finite covers |
+| *gerritzen-grauert* | RigidAnalyticGeometry Layers 3–4, finite rational decomposition and ambient-cover refinement |
+| *affinoid-covering-tate-acyclicity* | RigidAnalyticGeometry Layer 5, for every algebraic module |
+| *rigid-local-ring-completion* | RigidAnalyticGeometry Layers 3–4, local rings, finite-order quotients and completions |
+| *rigid-analytic-space* | RigidAnalyticGeometry §§6.1–6.3; closed immersions in Layers 3–4 |
+| *rigid-analytification* | RigidAnalyticGeometry §8.1 |
+| *analytification-connected* | RigidAnalyticGeometry §8.1 |
+| *rigid-adic-comparison-functor* | RigidAnalyticGeometry §§8.2–8.3 for the functor, products and section comparison; Part II supplies ringed-site finality |
+| *rigid-adic-quasi-separated-equivalence* | RigidAnalyticGeometry §8.3, full faithfulness, local image, quasi-separated equivalence and affinoid detection |
+| *rigid-adic-topos-equivalence* | RigidAnalyticGeometry §8.3, the ringed-topos comparison |
+| *proper-separated-comparisons* | RigidAnalyticGeometry §6.3 supplies the classical predicates; Part II supplies their adic comparisons |
+| *affinoid-domain-equidimensional* | RigidAnalyticGeometry §1.2, `height_eq_ringKrullDim_of_isDomain` |
+| *rigid-identity-principle* | RigidAnalyticGeometry Layers 3–4 (affinoid domains) and §7.3 (connected normal spaces and finite locally free sheaves) |
+| *max-rational-covering-refinement* | RigidAnalyticGeometry Layer 5 supplies covering refinement; Part II specifies its standard-cover form in R1.9 |
+| *rigid-gamma-spec* | RigidAnalyticGeometry §8.1, affine analytification universal property |
+| *classical-points-constructible-density* | RigidAnalyticGeometry §8.2, rational traces, finite covers and constructible closure |
+| *rigid-analytification-normal-reduced* | RigidAnalyticGeometry §8.1, stalk and global comparisons |
+| *rigid-analytification-connected* | RigidAnalyticGeometry §8.1, connectedness and reduced irreducible components |
+
+These supplied assertions are used through the carrier bridges below; they are not independent
+proof targets of Part II. Part II owns the additional finality and morphism comparisons,
+its explicit standard-cover refinement, and the general Tate-ring targets outside the suppliers'
+field-affinoid scope.
+
+**Local restatements.** `Suggested.lean` restates no supplied declaration. The README keeps the
+following local names for supplied objects, read through the carrier bridge of R0.9, so that the
+targets using them keep their notation; these are carrier bridges to the named supplier contracts, without a second local owner.
+
+- `Huber.TateNormDatum A` and `Huber.tateNorm d` (*tate-ring-norm*): PadicFunctionalAnalysis
+  §0.4, the gauge at `a = r⁻¹`; used by *spectral-seminorm*, *spectral-topology* and
+  *completed-tensor-banach-module*. Its functoriality `tateNorm_map_le` is stated here.
+- `RigidSpace K` (`Rig_K`), `RigidSpace.Sp`, `RigidSpace.IsAdmissibleOpen`,
+  `RigidSpace.IsAdmissibleCover`, `RigidSpace.hasPullbacks`, `RigidSpace.IsClosedImmersion`,
+  `RigidSpace.IsSeparated`, `RigidSpace.IsQuasiSeparated` and `RigidSpace.IsProper`
+  (*rigid-analytic-space*): RigidAnalyticGeometry §§6.1–6.3 and Layers 3–4.
+- `RigidSpace.analytification` (`X^an`, with `i_X` its `toScheme`) and
+  `RigidSpace.analytificationFunctor` (*rigid-analytification*): RigidAnalyticGeometry §8.1.
+- `AdicSpace.rigidToAdic` (`r_K`), `rigidToAdic_Sp` and `rigidToAdic.classicalPointsEquiv`
+  (*rigid-adic-comparison-functor*): RigidAnalyticGeometry §§8.2–8.3.
+
 ## References
 
 - [ECD] Peter Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343v4; locators give printed page numbers. https://arxiv.org/abs/1709.07343v4
@@ -11083,3 +11521,4 @@ DiamondsAndVStacks uses the Tate-ring norm and affinoid algebras.
 - [HuKn] Roland Huber, Manfred Knebusch, *On valuation spectra*, Contemp. Math. 155 (1994) 167–206 (Huber96's reference [HK]; the key `[HK]` of this README is Hansen–Kedlaya).
 - [L1] Werner Lütkebohmert, *Formal-algebraic and rigid-analytic geometry*, Math. Ann. 286 (1990) 341–371 (cited through Conrad-MR and Huber96 as [L1]).
 - [Kedlaya-CM] Kiran S. Kedlaya, *Notes on condensed mathematics*, online notes, §11 *Huber rings and solid rings*. https://kskedlaya.org/condensed/sec_huber_rings.html
+- [Jantzen] J. C. Jantzen, *Representations of Algebraic Groups*, 2nd edition, Mathematical Surveys and Monographs 107, American Mathematical Society, 2003; Part I, Chapter 7.

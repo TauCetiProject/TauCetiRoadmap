@@ -1,0 +1,95 @@
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.1"
+from_fp = "62ff507dc425"
+to_fp = "0dee5660a331"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a paragraph saying that the new 1.8-1.10 use SchemeAndStackFoundations 0.33, 2.20, 2.29 and that 1.8 uses named Tau Ceti and Mathlib declarations; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.1a"
+from_fp = "d6144fff78ff"
+to_fp = "efb8210e919e"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a paragraph saying that the new 1.8-1.10 use SchemeAndStackFoundations 0.33, 2.20, 2.29 and that 1.8 uses named Tau Ceti and Mathlib declarations; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.2"
+from_fp = "5fa6ba5e9480"
+to_fp = "617f81848e4e"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a paragraph saying that the new 1.8-1.10 use SchemeAndStackFoundations 0.33, 2.20, 2.29 and that 1.8 uses named Tau Ceti and Mathlib declarations; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.3"
+from_fp = "a0791bbe2400"
+to_fp = "10e8dac9a57b"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a paragraph saying that the new 1.8-1.10 use SchemeAndStackFoundations 0.33, 2.20, 2.29 and that 1.8 uses named Tau Ceti and Mathlib declarations; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.4"
+from_fp = "ef30b1fb61cf"
+to_fp = "c16869fcd2f0"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a paragraph saying that the new 1.8-1.10 use SchemeAndStackFoundations 0.33, 2.20, 2.29 and that 1.8 uses named Tau Ceti and Mathlib declarations; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.5"
+from_fp = "efa03e92fa3d"
+to_fp = "d440ed2878ac"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a paragraph saying that the new 1.8-1.10 use SchemeAndStackFoundations 0.33, 2.20, 2.29 and that 1.8 uses named Tau Ceti and Mathlib declarations; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.5a"
+from_fp = "e70c125790c5"
+to_fp = "ebebb8ad1ad2"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a paragraph saying that the new 1.8-1.10 use SchemeAndStackFoundations 0.33, 2.20, 2.29 and that 1.8 uses named Tau Ceti and Mathlib declarations; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.6"
+from_fp = "5a37f4f1f086"
+to_fp = "96390c0b9f20"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a paragraph saying that the new 1.8-1.10 use SchemeAndStackFoundations 0.33, 2.20, 2.29 and that 1.8 uses named Tau Ceti and Mathlib declarations; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.7"
+from_fp = "161d80944ec9"
+to_fp = "5e2a4e74fb50"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a paragraph saying that the new 1.8-1.10 use SchemeAndStackFoundations 0.33, 2.20, 2.29 and that 1.8 uses named Tau Ceti and Mathlib declarations; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.1.7a"
+from_fp = "82f9cfb09d65"
+to_fp = "3d8dc577d24f"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a paragraph saying that the new 1.8-1.10 use SchemeAndStackFoundations 0.33, 2.20, 2.29 and that 1.8 uses named Tau Ceti and Mathlib declarations; this unit's text and Lean statements are unchanged."
+
+[[section]]
+key = "AlgebraicModuliForArithmeticGeometry.Layer1"
+from_fp = "4fdd7e6ffe66"
+to_fp = "c5f3d2456f24"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains a paragraph saying that the new 1.8-1.10 use SchemeAndStackFoundations 0.33, 2.20, 2.29 and that 1.8 uses named Tau Ceti and Mathlib declarations; this unit's text and Lean statements are unchanged."
+
+[[roadmap]]
+roadmap = "HeightsRationalPointsAndObstructions"
+kind = "editorial"
+fp_rule = 1
+sections = 229
+digest = "99f8f0d955a438e04cce3260e332961785e27c00c4f5159808efe0eb496899e1"
+note = "Only change from main: the opening list of prerequisites gains an entry for the new section 2.30 (direct images of twisted modules), and Layer 2 gains that section with its sentence in the Dependencies; the text and Lean statements of the existing sections are unchanged."

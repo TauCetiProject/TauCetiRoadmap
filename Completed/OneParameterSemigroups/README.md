@@ -215,7 +215,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X
 -- variable (M ω : ℝ)   -- growth constants; 1 ≤ M
 -- theorem hilleYosida_generation (A : DenseLinearOperator X)
 --     (hdense : Dense (A.domain : Set X))
---     (hρ : ∀ l : ℝ, ω < l → l ∈ resolventSet A)          -- (ω,∞) ⊆ ρ(A)
+--     (hρ : ∀ l : ℝ, ω < l → l ∈ continuousResolventSet A)          -- (ω,∞) ⊆ ρ(A)
 --     (hbound : ∀ n, 1 ≤ n → ∀ l : ℝ, ω < l → ‖resolvent A l ^ n‖ ≤ M / (l - ω) ^ n) :
 --     ∃ S : StronglyContinuousSemigroup X, S.generator = A ∧ S.HasGrowthBound ω M
 -- theorem lumerPhillips (A : DenseLinearOperator X)

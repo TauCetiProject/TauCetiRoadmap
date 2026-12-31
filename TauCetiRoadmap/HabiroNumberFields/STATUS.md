@@ -1,0 +1,41 @@
+<!--tauceti-status:v1 {"roadmap":"HabiroNumberFields","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359","ts":"2026-12-29T08:33:28Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"excluded integers, finite Chern map and injectivity, Chern unit class, Picard application, S-unit representatives, the unit theorem (§§0.2–0.4, 0.7, 0.9)","state":"partial"},{"id":"Layer 1","remaining":"regulator reduction/distribution/CRT and powered lifts; étale Bloch exact sequence; §§1.8–1.15 (Bott element onward)","state":"partial"},{"id":"Layer 2","remaining":"root-moving cyclotomic Frobenius (§2.2) and the individual-root Galois-equivariant description (§2.4)","state":"partial"},{"id":"Layer 3","remaining":"local sections, Dwork integrality, local rank-one freeness, effective descent and the global indexed lines","state":"untouched"}],"readme_sha":"d6ecf3708c1dcbb25c900794cce1c2afe553f8c5f9032d2da575d0df990247f1","roadmap":"HabiroNumberFields","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359"}-->
+# Status: HabiroNumberFields
+
+This file documents the status of the HabiroNumberFields roadmap up until `400c973` (2026-12-29T08:33:28Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done up to the finite regulator: the KMS identity, Kummer values with their descent obstruction, and the regulator itself are proved, though its order-comparison diagrams are missing. Everything from the étale Bloch group on is open. Layer 2's arithmetic Habiro ring is in place, with its rational, component and abelian structure; one piece each of §2.2 and §2.4 remains. Layer 0 has its unit-side ingredients but no finite Chern map. Layer 3 has not begun.
+
+### Named results
+
+- **The Kashaev–Mangazeev–Stroganov identity** — for a primitive n-th root of unity in a field, it relates the n-th power of the cyclic hypergeometric sum to six cyclic dilogarithm values on (1 − yⁿ)zⁿ = 1 − xⁿ. It is the five-term input of the regulator. ([`IsPrimitiveRoot.kms`](https://taucetiproject.org/docs/TauCeti/Algebra/Ring/CyclicDilog/KMS.html#IsPrimitiveRoot.kms))
+- **The finite regulator** — at odd n, over a field with no nontrivial n-th roots of unity, a symbol combination with boundary divisible by n has a unique χ⁻¹-class in Lˣ/(Lˣ)ⁿ that [restricts to its Kummer value](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/Kummer/Regulator.html#TauCeti.eq_finiteRegulator_iff). On B_old(F)/n this gives a [ℤ/n-linear map](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/Kummer/Regulator.html#TauCeti.projExteriorBlochGroup.finiteRegulator) with the inverse root law and field naturality. ([`finiteRegulator`](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/Kummer/Regulator.html#TauCeti.finiteRegulator))
+- **The Habiro ring of ℚ is a cyclotomic completion** — with Δ inverted, Taylor expansion at all roots of unity identifies the completion of ℤ[1/Δ][q] at all cyclotomic polynomials with the glued families. Localization comes before completion, so at Δ = 2 the [indicator of the odd orders](https://taucetiproject.org/docs/TauCeti/Examples/RingTheory/Etale/HabiroRing.html#TauCeti.Examples.HabiroRing.indicator_odd_mem) glues. ([`cycloCompletionEquivHabiroRingRat`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/HabiroRing.html#NumberField.cycloCompletionEquivHabiroRingRat))
+- **Abelian base change** — for K/ℚ abelian, the inverse-Artin [scalar embedding](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/HabiroRing/Abelian.html#NumberField.abelianScalarMap) a ↦ (φ_m⁻¹a)_m makes the Habiro ring of K isomorphic to R ⊗ H_(ℤ[1/Δ]). ([`abelianBaseChangeEquiv`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/HabiroRing/Abelian.html#NumberField.abelianBaseChangeEquiv))
+- **The χ⁻¹-eigenrank of units modulo p** — for F without ζ_p, the χ⁻¹-eigenspace of the units of F(ζ_p) modulo p has dimension r₂(F) + 1 when F(ζ_p)/F is quadratic and r₂(F) otherwise, the extra line coming from torsion. ([`finrank_charEigenspace_units_inv_autToPow`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Units/CharacterMultiplicity/Cyclotomic.html#TauCeti.NumberField.Units.finrank_charEigenspace_units_inv_autToPow))
+
+### Notable definitions and infrastructure
+
+- **The Habiro ring of a number field.** [`NumberField.habiroRing`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/HabiroRing.html#NumberField.habiroRing) is the [arithmetic Habiro ring](https://taucetiproject.org/docs/TauCeti/RingTheory/Etale/HabiroRing.html#TauCeti.arithmeticHabiroRing) of O_K[1/Δ]. It [splits over components of orders](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/HabiroRing/Component.html#NumberField.habiroRing.componentProductEquiv), and its constant families are exactly those from ℤ[1/Δ].
+- **The Kummer homomorphism and its connecting cocycle.** [`extendedPreBloch.kummerHom`](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/Kummer/Hom.html#TauCeti.extendedPreBloch.kummerHom) extends P_ζ to the projective line, with P(∞) = D(1), and kills the five-term relations. At odd orders its [connecting cocycle](https://taucetiproject.org/docs/TauCeti/Algebra/Ring/CyclicDilog/ConnectingCocycle.html#TauCeti.isConnectingCocycle_kummerValueOfPow) is the cup product of the exterior boundary.
+- **The cyclotomic eta element.** [`cyclotomicEta`](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/ModifiedBloch/CyclotomicEta.html#TauCeti.cyclotomicEta) is the n-torsion Bloch class Σ[1 − 1/[k]²]. It keeps its degenerate terms and scales by k² under change of root.
+
+### Roadmap coverage
+
+- **Layer 0** is partial. Done: §0.1's projector criterion and its order-nine counterexample, §0.5's torsion-kernel criterion, all of §0.8, and the parts of §0.6 that need no Chern map. These are eigenclass lifting, cyclotomic ramification at unramified p, and lifting χ⁻¹ p-unit eigenclasses to units. The tree has nothing for §§0.2–0.4, the Chern unit class, §0.5's Picard application, §0.7 or §0.9.
+- **Layer 1** is partial. §§1.1–1.4 and §1.7 are done. §1.5 is done except for the powered lift sets and the order reduction, distribution and CRT diagrams. §1.6 has only the [boundary-divisible subgroup](https://taucetiproject.org/docs/TauCeti/RingTheory/BlochGroup/ModifiedBloch/BoundaryDvd.html#TauCeti.projExteriorBoundaryDvd) that carries the regulator. §§1.8–1.15 are untouched.
+- **Layer 2** is partial. §2.1, §2.3, §§2.5–2.11 and most of §2.2 and §2.4 are done, including [restriction to arbitrary sets of orders](https://taucetiproject.org/docs/TauCeti/RingTheory/Etale/HabiroRing/Orders.html#TauCeti.arithmeticHabiroRingOn) and the [weighted jets](https://taucetiproject.org/docs/TauCeti/RingTheory/Polynomial/Cyclotomic/TaylorProduct.html#TauCeti.TaylorProduct.jet). Two things are missing: the root-moving cyclotomic Frobenius and the individual-root Galois-equivariant description.
+- **Layer 3** is untouched.
+
+## The frontier
+
+- **Regulator distribution (§1.5).** Order reduction for r | n, distribution and CRT remain to be proved as diagrams over explicit fields, as do the powered lift sets at non-coprime orders.
+- **The étale Bloch group (§1.6).** The quotient by n, the divisible-boundary map to K₂(F)[n] and the exact sequence 0 → B_old(F)/n → B_et → K₂(F)[n] → 0 remain. They wait on the ArithmeticKTheory and K2SymbolsBrauerPartII suppliers.
+- **The finite Chern map (§§0.2–0.4, 0.6–0.7, 0.9).** The unit-side inputs are ready. Missing are the map on K_(2r−1)(F)/n itself, which waits on KTheoryFiniteLocalFields §1.8's finite Chern class, and the injectivity and unit theorems built on it.
+- **The cyclotomic Frobenius (§2.2).** The automorphism sending ζ_m to ζ_m^p for p ∤ m, needed for Layer 3's Dwork defects, is not in the tree. The individual-root description of §2.4 is also outstanding.
+- **Positive chains and the Bott element (§§1.8–1.10).** With eta defined, next are the positive bar cycles in H₃(C_N), the transported Bott class and the identity that eta restricts to ζ·bott. All of these depend on the K-theory suppliers.

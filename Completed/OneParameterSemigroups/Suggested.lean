@@ -69,7 +69,7 @@ semigroup of growth `(ω, M)`.
 
 **Proved.** Engel–Nagel II.3.5–3.8; Pazy Ch. 1. -/
 theorem hilleYosida_generation {A : X →ₗ.[ℝ] X} {M omega : ℝ} (hM : 1 ≤ M)
-    (hres : ∀ lambda : ℝ, omega < lambda → lambda ∈ LinearPMap.resolventSet A)
+    (hres : ∀ lambda : ℝ, omega < lambda → lambda ∈ LinearPMap.continuousResolventSet A)
     (hpow : ∀ n : ℕ, 1 ≤ n → ∀ lambda : ℝ, omega < lambda →
       ‖LinearPMap.resolvent A lambda ^ n‖ ≤ M / (lambda - omega) ^ n)
     (hdense : Dense (A.domain : Set X)) :
@@ -198,7 +198,7 @@ example (S : StronglyContinuousSemigroup X) (omega M : ℝ) :
 
 /-- The real-axis resolvent is the complexification of the real resolvent. -/
 example (S : StronglyContinuousSemigroup X) {l : ℝ}
-    (hl : l ∈ LinearPMap.resolventSet S.generator) :
+    (hl : l ∈ LinearPMap.continuousResolventSet S.generator) :
     LinearPMap.resolvent
       (S.complexify.complexGenerator S.isComplexLinear_complexify) (l : ℂ) =
         (LinearPMap.resolvent S.generator l).complexify :=

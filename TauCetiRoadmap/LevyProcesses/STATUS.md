@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"LevyProcesses","to_sha":"6eb5ff9da9da0e6c1b2f2798046e081b773cecc8","ts":"2026-12-29T08:54:21Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"Checks only: the modified Poisson example for 3.1 and the index-1/2 stable subordinator for 3.2 were not found","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"}],"readme_sha":"1e3868bda462d71d065f923d84545b5fa5b8c204dfea7b336922200a45ad55db","roadmap":"LevyProcesses","to_sha":"6eb5ff9da9da0e6c1b2f2798046e081b773cecc8"}-->
+# Status: LevyProcesses
+
+This file documents the status of the LevyProcesses roadmap up until `6eb5ff9` (2026-12-29T08:54:21Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The tree index now holds every headline theorem of all five layers: the laws of Lévy processes, small times and continuous paths, subordinators, martingales, and the strong Markov property and generator. What remains are a few of the README's Checks, not theorems.
+
+### Named results
+
+- **The strong Markov property** ([`IsLevyProcessInLaw.strongMarkov`](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/StrongMarkov.html#TauCeti.IsLevyProcessInLaw.strongMarkov)): take a Lévy process in law with right-continuous paths, adapted to a filtration whose past is independent of later increments. Restarted at an almost surely finite stopping time, it is a Lévy process in law with the same law, independent of the past at that time. [A coin-flip stopping time](https://taucetiproject.org/docs/TauCeti/Examples/Probability/LevyProcesses/StrongMarkov.html#TauCeti.Examples.LevyStrongMarkov.exists_not_indep_restart) shows that finiteness cannot be dropped.
+- **The generator of a Lévy process** ([`IsLevyProcessInLaw.tendstoUniformly_generator`](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Generator.html#TauCeti.IsLevyProcessInLaw.tendstoUniformly_generator)): for Schwartz `f`, `t⁻¹(E f(x + X_t) − f(x))` tends uniformly in `x` to `b f' + σ² f''/2 + ∫ (f(x + y) − f(x) − y f'(x) 1{|y| ≤ 1}) dν`. The proof writes both the semigroup and [the generator](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Generator.html#TauCeti.levyGenerator_eq_fourierInv) as Fourier multipliers.
+- **Lévy processes with continuous paths** ([`IsLevyProcess.ae_continuous_iff`](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/ContinuousPaths.html#TauCeti.IsLevyProcess.ae_continuous_iff)): the paths are almost surely continuous iff `ν = 0`. In that case, if also `σ² ≠ 0`, [`(X_t − bt)/σ` is a Brownian motion](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/ContinuousPaths.html#TauCeti.IsLevyProcess.isBrownianReal_sub_div). The criterion rests on [the small-time limit](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/SmallTime.html#TauCeti.IsLevyProcessInLaw.tendsto_integral_div) `t⁻¹ E f(X_t) → ∫ f dν`.
+- **The characterisation of subordinators** ([`IsLevyProcess.ae_monotone_iff`](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Subordinator.html#TauCeti.IsLevyProcess.ae_monotone_iff)): the paths are almost surely nondecreasing exactly under the four triplet conditions. Under `X_1 ≥ 0`, [the Laplace transform](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Subordinator.html#TauCeti.IsLevyProcessInLaw.integral_exp_neg) is `exp(−tΦ(s))`. Both rest on [the half-line theorem for infinitely divisible laws](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/HalfLine.html#TauCeti.HasLevyTriplet.measure_Iio_zero_eq_zero_iff), which now holds in both directions.
+- **Existence and uniqueness in law** ([`exists_isLevyProcessInLaw`](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Existence.html#TauCeti.exists_isLevyProcessInLaw)): every triplet is the time-1 triplet of a Lévy process in law on `ℝ≥0 → ℝ`. By [uniqueness of the path law](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/PathLaw.html#TauCeti.IsLevyProcessInLaw.map_path_eq), that law is unique.
+
+### Notable definitions and infrastructure
+
+- **Lévy process in law and Lévy process** ([`IsLevyProcessInLaw`](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Basic.html#TauCeti.IsLevyProcessInLaw), [`IsLevyProcess`](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Basic.html#TauCeti.IsLevyProcess)): Sato's notion without path conditions, and the càdlàg one. Both notions are stable under modifications and restarts at fixed times. [Membership depends only on the path law](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Basic.html#TauCeti.IsLevyProcessInLaw.of_identDistrib), which the strong Markov proof uses.
+- **The Lévy generator** ([`levyGenerator`](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Generator.html#TauCeti.levyGenerator)): an operator of the triplet alone, for functions with values in a normed space. It is linear, scales with the triplet, and has explicit Gaussian, Poisson and compound Poisson forms. The tree already uses it beyond the roadmap, in [Dynkin's martingale](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Dynkin.html#TauCeti.IsLevyProcessInLaw.martingale_schwartzMap_comp_sub_setIntegral_levyGenerator).
+- **The Laplace exponent** ([`laplaceExponent`](https://taucetiproject.org/docs/TauCeti/Probability/InfinitelyDivisible/LaplaceExponent.html#TauCeti.laplaceExponent)): the roadmap's `Φ`. It matches the Bernstein Lévy–Khintchine exponent, and the Poisson case `r(1 − e^{−s})` and the gamma case (by Frullani) are computed.
+
+### Roadmap coverage
+
+All five layers are done at the level of their theorems. In Layer 1, 1.1–1.4 are proved, but the non-càdlàg Check uses the witness `1{u = t}` instead of the README's modified Poisson process. Layer 2 has 2.1 and both halves of 2.2, including the Brownian conclusion. Layer 3 has 3.1 in both directions and 3.2 under its own hypothesis `X_1 ≥ 0`. Layer 4 has 4.1 and its negative control: an enlarged Poisson filtration breaks all three martingales. Layer 5 has 5.1 with its negative control, and 5.2 with the Gaussian and Poisson generators.
+
+## The frontier
+
+- **The modified Poisson process** — the README uses it twice: as the 1.1 witness of a non-càdlàg Lévy process in law, and in a 3.1 Check showing that `⇐` needs càdlàg paths. A search of the index found no such example; the 1.1 separation is proved by a different witness.
+- **The stable subordinator of index 1/2 (3.2 Check)** — the Poisson and gamma Laplace exponents are computed, but no stable-subordinator Laplace exponent was found in the index.
+- **Beyond the roadmap** — the tree already extends Layer 5, with Dynkin's martingale for the generator and a [strong Markov property for the process reflected at its running infimum](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Reflected.html#TauCeti.IsLevyProcessInLaw.reflected_strongMarkov). Any further targets would need a revised README.

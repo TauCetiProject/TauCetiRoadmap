@@ -1,0 +1,40 @@
+<!--tauceti-status:v1 {"roadmap":"ModularCategoryCongruenceAndGalois","to_sha":"aa5dd2c1ea44a2807f18a11e6cd3bf0d4290318c","ts":"2026-12-28T10:20:19Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"p± and the Gauss-sum relations, β_D = β_B∘ι; all ordinary lifts (§0.2); centre modular action, indicator equivariance and FS exponent (§0.3)","state":"partial"},{"id":"Layer 1","remaining":"the multiplication bridge of [NS10] Lemma 6.6 and the projective congruence theorem with exact level N","state":"partial"},{"id":"Layer 2","remaining":"Schur multiplier of SL₂(ℤ/L), inflation comparison, and N | n | 12N for every lift","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"signed-permutation G_σ, the square Galois law and the formula for G_(σ_a); only the diagonal word exists","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"822be25a1a076d39f85932b33f761b0ec85f75bd17b0f49be11a7e8eecd33ccd","roadmap":"ModularCategoryCongruenceAndGalois","to_sha":"aa5dd2c1ea44a2807f18a11e6cd3bf0d4290318c"}-->
+# Status: ModularCategoryCongruenceAndGalois
+
+This file documents the status of the ModularCategoryCongruenceAndGalois roadmap up until `aa5dd2c` (2026-12-28T10:20:19Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The groundwork is in place on both sides. On the group side, Γ(12) lies in the commutator subgroup, and the orbit criterion and the N ≤ 2 boundary cases of the congruence argument are proved. On the categorical side, the Dong–Lin–Ng matrices and Ng–Schauenburg's generalized indicators exist. Neither congruence theorem has been proved. Cyclotomic rationality, the square Galois law, the exported comparisons and the Galois-conjugate categories of Layer 6 have not begun.
+
+### Named results
+
+- **Γ(N) and the commutator subgroup**: Γ(N) lies in the commutator subgroup of SL₂(ℤ) exactly when 12 ∣ N ([`Gamma_le_commutator_iff`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/Commutator.html#CongruenceSubgroup.Gamma_le_commutator_iff)).
+- **Characters of SL₂(ℤ) are congruence characters**: a character kills Γ(N) exactly when the order of its value at t divides N ([`Gamma_le_ker_iff_orderOf_dvd`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/Commutator.html#MonoidHom.Gamma_le_ker_iff_orderOf_dvd)). In particular every character is trivial on Γ(12), which settles the twelfth-root characters of Layer 2.
+- **The Sommerhäuser–Zhu orbit criterion**: the Γ(N)-orbit relation on ℤ² is the least congruence relation of level N ([`exists_mem_Gamma_smul_eq_iff_forall_isLatticeCongruence`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/Gamma/Orbits.html#TauCeti.ModularGroup.exists_mem_Gamma_smul_eq_iff_forall_isLatticeCongruence)).
+- **The normal closure of t² is Γ(2)**, −I included ([`normalClosure_T_sq_eq_Gamma_two`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/Gamma/NormalClosure.html#CongruenceSubgroup.normalClosure_T_sq_eq_Gamma_two)). This is the N = 2 boundary case that Layer 1 requires to be proved separately, and t alone normally generates SL₂(ℤ).
+- **The Ng–Schauenburg twist relation**: E_(m,m+l)(f) = E_(m,l)(f) ∘ θ_X⁻¹ for every integer m ≠ 0 ([`frobeniusSchurZRotate_self_add`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Pivotal/FrobeniusSchur/Center/ZPow.html#CategoryTheory.Center.frobeniusSchurZRotate_self_add)). It comes with the period |m|N when θ_Xᴺ = 1 and the duality ν_(m,l)(V*) = ν_(−m,−l)(V) ([`frobeniusSchurZIndicator_rightDual`](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Pivotal/FrobeniusSchur/Center/ZPow.html#CategoryTheory.Center.frobeniusSchurZIndicator_rightDual)).
+
+### Notable definitions and infrastructure
+
+- **Generalized Frobenius–Schur indicators**: the [indicators ν_(m,l)^X(V)](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Pivotal/FrobeniusSchur/Center/ZPow.html#CategoryTheory.Center.frobeniusSchurZIndicator) are defined for X in the Drinfeld centre and all integers m and l, as traces of the operators E_(m,l). These are built on [integer tensor powers](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/TensorPow/ZPow.html#TauCeti.tensorPowInt) and on a calculus of strands that [encircle](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Center/Encircle.html#CategoryTheory.Center.encircle) a half-braided object.
+- **The Dong–Lin–Ng convention adapter**: the [S-matrix S_D](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Braided/Modular/Conventions.html#TauCeti.sMatrixDLN) and the [forward twist Θ](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Braided/Modular/SMatrix.html#TauCeti.thetaMatrix) are defined. They satisfy [S_D = C S](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Braided/Modular/Conventions.html#TauCeti.sMatrixDLN_eq_dualMatrix_mul_sMatrix) and [Θ = T⁻¹](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Braided/Modular/SMatrix.html#TauCeti.inv_tMatrix), and charge conjugation squares to the identity.
+- **The diagonal word**: [`modularDiagonalWord`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Modular/DiagonalWord.html#TauCeti.modularDiagonalWord) is the word in s and t that reduces to diag(a, b). Modulo n its value does not depend on the choice of b, and the reflection ι fixes it.
+
+### Roadmap coverage
+
+Layer 0 is partial. In §0.1, S_D = C S, Θ = T⁻¹, ι-stability of Γ(L) and ι-invariance of the diagonal word are proved. Still missing are p±, the Gauss-sum relations (S_D Θ)³ = p₊ S_D² and S_D² = p₊p₋ C, and β_D = β_B ∘ ι. §0.2 (the lifts ρ_ζ,x) is untouched. In §0.3, the operators E_(m,l) have everything the README asks of them. The modular action of the centre, indicator equivariance, the Frobenius–Schur exponent with FSexp = ord Θ, and Q_N-rationality are not there.
+
+Layer 1 is partial. Its arithmetic ingredients have landed: the orbit criterion and the N = 2 and N = 1 normal-closure facts. The multiplication bridge of [NS10] Lemma 6.6 and the projective congruence theorem have not. Layer 2 is partial: Γ(12) ≤ SL₂(ℤ)′ and the triviality of characters on Γ(12) are proved, but the Schur multiplier of SL₂(ℤ/L) and the bound L ∣ m ∣ 12L are not. Layer 4 is partial only through the diagonal word. Layers 3, 5 and 6 are untouched: searches of the tree index found no conjugate category, no cyclotomic entry witnesses and no signed-permutation G_σ.
+
+## The frontier
+
+- **The Gauss-sum relations of §0.1**: define p± and prove (S_D Θ)³ = p₊ S_D², S_D² = p₊p₋ C and β_D = β_B ∘ ι. The supplier's [S² = D·E](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Monoidal/Braided/Modular/Verlinde.html#IsUnit.sMatrix_sq) exists, and S_D has the same square, but the tree index has no Gauss-sum identities from BraidedFusionAndModularData §3.3.
+- **The rest of §0.3**: the modular action of the centre, indicator equivariance for all integer pairs, existence of a common Frobenius–Schur exponent, and FSexp(A) = ord(Θ_A). It is the main prerequisite of Layers 1 and 3.
+- **The projective congruence theorem (Layer 1)**: the orbit criterion and the boundary cases N ≤ 2 are in place. What remains is the multiplication bridge and the exact-level argument, once indicator equivariance exists.
+- **The Schur multiplier of SL₂(ℤ/L) (Layer 2)**: H² is trivial unless 4 ∣ L, together with the inflation vanishing from level 2L. It is independent of the categorical layers.
+- **Conjugate modular data (§6.1)**: this waits on the conjugate category of PivotalSpherical §12.1, which the tree index does not hold. The Galois input it names, [`restrictNormalHom_surjective_of_isAlgClosed`](https://taucetiproject.org/docs/TauCeti/FieldTheory/IsAlgClosed/Automorphism.html#AlgEquiv.restrictNormalHom_surjective_of_isAlgClosed), exists.

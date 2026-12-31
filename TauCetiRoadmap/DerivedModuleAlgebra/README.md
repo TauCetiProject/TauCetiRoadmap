@@ -1,96 +1,72 @@
 # Roadmap: derived module algebra
 
-**Summary.** Construct the module algebra underlying cotangent complexes, integral derived powers,
-unbounded derived tensor and Hom in `D(R)`, inverse limits and completion. Polynomial laws and divided-power
-grading provide the integral power inputs; Koszul complexes control regular quotients and completion.
-The resulting theory includes square-zero deformation classes, effectivity of compatible perfect
-systems, Matlis duality and convergent first-quadrant double-complex spectral sequences.
+**Summary.** Tensor products, differentials and limits of modules lose information unless they are
+derived. For a prime `p`, `ℤ/p ⊗ ℤ/p` is `ℤ/p`, but the derived tensor product has a second copy of
+`ℤ/p` in degree `−1`. The quotient map `ℤ → ℤ/p` has no Kähler differentials, yet its cotangent
+complex is `ℤ/p` in degree `−1`. This roadmap builds the derived algebra these examples call for.
+Its main objects are the derived tensor product and derived Hom of unbounded complexes in the
+derived category `D(R)` of `R`-modules, the cotangent complex of a ring map, and derived completion
+along an ideal. Rings are commutative unless a section explicitly allows associative unital rings,
+and complexes are indexed cohomologically.
 
-## Scope and ownership
+The first main theorem is the universal property of the cotangent complex. For a ring map `A → B`,
+the cotangent complex `L_(B/A)` in `D(B)` applies Kähler differentials to a simplicial resolution of
+`B` by polynomial `A`-algebras. For every `B`-module `M`, morphisms `L_(B/A) → M[0]` correspond to
+the `A`-derivations `B → M`. Morphisms `L_(B/A) → M[1]` correspond to the isomorphism classes of
+square-zero extensions of `B` by `M` over `A`. The cotangent complex also controls deformations. Let
+`A′ → A` be a square-zero extension and `c` an `A`-linear map from its ideal to a `B`-module `N`.
+There is a canonical obstruction in `Ext²_B(L_(B/A), N)` to a square-zero extension of `B` by `N`
+over `A′` inducing `c`. When one exists, their isomorphism classes form a torsor under `Ext¹`.
 
-This roadmap owns homogeneous and multiplicative polynomial laws, the non-determinant Roby algebra
-and augmentation theory, linear-functional Koszul complexes, module K-injective and K-flat models,
-simplicial polynomial resolutions, the full cotangent complex and its integral powers, the exactness
-of module-derived limits and derived completion, ordinary-module perfectness and finite models, perfect inverse-system
-effectivity, and the specified Matlis and spectral-sequence contracts. Objects and comparisons use
-Mathlib's carriers and the pinned Tau Ceti APIs. The targets of §§0.DP.1–0.DP.3, the Koszul
-complex of §0.K.1 apart from its algebra-map and mapping-cone clauses, the K-injective replacement
-functor of §0.I.1, the K-flat replacement of §0.2 with flat terms and the K-flatness and tensor
-facts it cites other than [StacksMA] Lemma 15.60.12, Lazard's theorem in §0.2.1, the
-Alexander–Whitney maps of §0.2.2, the derived Hom with its cohomology in §1.1.1, the complete
-flatness of flat modules in §1.7, and the injective hulls, completion action, finite-length
-biduality and Artinian criterion of §1.M.2 are formalised at the pinned Tau Ceti; each such target
-names its declarations, and later sections consume them from Tau Ceti (Exact supplier contracts).
-Ordinary-module perfectness here (§1.E.0) asks for finite projective terms, unlike Tau Ceti's
-`TauCeti.DerivedCategory.Bounded.perfect`, the thick closure of all projective modules, finitely
-generated or not.
+The second concerns integral derived powers. For a functor `F` on projective modules, additive or
+not, the roadmap defines its derived functor `LF` on connective complexes (cohomology in degrees
+`≤ 0`) through the Dold–Kan correspondence. This gives derived exterior, symmetric and divided
+powers `L∧ⁿ`, `LSymⁿ` and `LΓⁿ`. Illusie's décalage relates them: for connective `M`,
+`LSymⁿ(M[1]) ≃ (L∧ⁿM)[n]` and `L∧ⁿ(M[1]) ≃ (LΓⁿM)[n]`. For a flat module `N` the second reads
+`L∧ⁿ(N[1]) ≃ Γⁿ(N)[n]`, where `Γⁿ(N)` is the degree-`n` part of the divided power algebra. Over
+`𝔽₂`, with `N = 𝔽₂` and `n = 2`, this is `Γ²(𝔽₂)`, which contains the nonzero element `γ₂(1)`,
+although `∧²𝔽₂ = 0`.
 
-The generic algebra of countable module towers `ℕᵒᵖ ⥤ ModuleCat R` over an associative unital ring
-is Tau Ceti's (Exact supplier contracts): the difference map, `lim` and `lim¹`, the six-term and
-Milnor sequences, Mittag–Leffler vanishing, cofinal reindexing, the homotopy limit as the shifted
-cone of the difference map, and the derived limit functor `TauCeti.ModuleTower.derivedLimit` with
-its localization comparison, shift isomorphisms and identification with the termwise limit. The
-maps of homotopy limits induced by tower maps whose squares commute up to specified homotopies
-belong to [AlgebraicTopology](../AlgebraicTopology/README.md) Stage 6, item 0 (*Countable
-inverse-system algebra*, its homotopy-commuting product squares). Section 1.1 here owns the
-exactness of the derived limit, its cone comparison for chain maps of towers, and its compatibility
-with the Milnor, cofinal and homotopy-square maps. Topological tower adapters remain with AlgebraicTopology Stages 2–3 and
-Stage 6. Citations of §1.T.1 (*Towers, `lim` and `lim¹`*, with its targets *lim and lim¹ of a tower*, *Mittag-Leffler towers*, *Mittag-Leffler
-towers have vanishing lim¹*, *The six-term sequence of lim and lim¹*, *The Milnor sequence for
-towers of complexes*) resolve to the Tau Ceti tower declarations listed in Exact supplier contracts.
+The third computes derived completion. For an ideal `I` of `A`, an object `M` of `D(A)` is derived
+`I`-complete when every morphism to it from a shifted localization `A[1/f][n]`, with `f ∈ I` and
+`n ∈ ℤ`, is zero. When `I` is finitely generated, every `M` has a universal map `M → Λ_I M` to a
+derived complete object. If `A` is Noetherian, `Λ_I M` is the derived limit of the tower
+`M ⊗^L_A A/I^n`. The same holds when `I` is generated by a weakly regular sequence, and when
+`I = (f)` and `A` has bounded `f`-power torsion.
 
-Other roadmaps cite objects of this roadmap by the Lean names in the left column; each resolves to
-the section, or the pinned declaration, in the right column.
+The fourth is the effectivity of compatible perfect systems. Perfect complexes are those represented
+by bounded complexes of finitely generated projective modules. Let `A = lim Aₙ` for an inverse
+sequence of rings with surjective transition maps whose kernels are locally nilpotent. For each
+`n ≥ 0`, let `Mₙ ∈ D(Aₙ)` be perfect, with maps `Mₙ₊₁ → Mₙ` inducing isomorphisms
+`Mₙ₊₁ ⊗^L Aₙ ≅ Mₙ`. Then the derived limit `M`, computed on compatible finite free models, is
+perfect over `A`, and each map `M ⊗^L_A Aₙ → Mₙ` is an isomorphism.
 
-| Cited names | Resolve to |
-| --- | --- |
-| `PD.augmentation`, `PD.augmentationIdeal` | §0.DP.3: Tau Ceti `DividedPowerAlgebra.augmentation` and `DividedPowerAlgebra.augmentationIdeal` |
-| `moduleKInjectiveReplacement` | §0.I.1: Tau Ceti `CochainComplex.exists_quasiIso_isKInjective` and `TauCeti.kInjectiveReplacement` |
-| `Algebra.CotangentComplex.PolynomialResolution`, `Algebra.CotangentComplex.PolynomialResolution.comparison`, `Algebra.CotangentComplex.PolynomialResolution.toQuasiIso` | §0.1 |
-| `DerivedDeRham.derivedTensor`, `derivedTensor_flatModel`, `derivedTensor_triangulated`, `derivedTensor_kFlatColimit`, `derivedTensor_kFlatRealization` | §0.2: the bifunctor, whose existence is the headline `DerivedDeRham.hasLeftDerivedFunctor₂_tensor`, its bounded-above flat model, its exactness, and K-flatness of filtered colimits and of totalizations |
-| `test_derived_tensor_unbounded_flat` | §0.2: the Check on the bi-infinite `ℤ/4` complex with every differential multiplication by `2`, acyclic and termwise free but not K-flat |
-| `DerivedDeRham.leftDerivedNonadditive` | §0.3 |
-| `Algebra.CotangentComplex.homologyZeroIso`, `Algebra.CotangentComplex.arrowFunctor`, `Algebra.CotangentComplex.map`, `Algebra.CotangentComplex.resolutionIso`, `arrowResolution`, `resolutionRings`, `resolutionRingMap`, `resolutionRingMap_identity`, `resolutionRingMap_composition`, `resolutionRingMap_zero_target`, `arrowModel`, `arrowModelMap`, `arrowModelMap_tmul`, `termIso`, `face_tmul`, `cotangent_model_test_two_faces` | §0.4: the full cotangent complex, the map `L_(B/A) ⊗^L_B B′ → L_(B′/A′)` induced by a commutative square with its identity and composition laws, the differential model given by any polynomial resolution, the arrow-category model and its Checks |
-| `Algebra.CotangentComplex.SquareZeroExtension`, `Algebra.CotangentComplex.extensionCategory`, `Algebra.CotangentComplex.extensionCategory_zero`, `Algebra.CotangentComplex.extensionCategory_polynomial`, `extensionSetoid`, `Algebra.CotangentComplex.extensionClass`, `Algebra.CotangentComplex.extensionClass_mk`, `Algebra.CotangentComplex.exal_add_representative`, `Algebra.CotangentComplex.morphismObstruction`, `Algebra.CotangentComplex.morphismObstruction_cocycle`, `derivationZero`, `derivationPostcompose` | §0.5 |
-| `Algebra.CotangentComplex.extZero`, `Algebra.CotangentComplex.extOne`, `Algebra.CotangentComplex.extensionClass_add`, `Algebra.CotangentComplex.conormalComparison`, `Algebra.CotangentComplex.conormalComparison_extensionClass`, `conormalComparison_zero`, `conormalComparison_identity`, `conormalComparison_zmodNine` | §0.6 |
-| `Algebra.CotangentComplex.homologyOneIso` | §0.7 |
-| `Algebra.CotangentComplex.transitivityTriangle`, `Algebra.CotangentComplex.transitivityFirst`, `Algebra.CotangentComplex.transitivityFirst_tmul`, `Algebra.CotangentComplex.transitivitySecond`, `Algebra.CotangentComplex.transitivitySecond_apply`, `transitivityFirst_identity`, `transitivityFirst_zero_source`, `transitivityFirst_polynomial`, `transitivitySecond_identity`, `transitivitySecond_zero_target`, `transitivitySecond_regular_quotient` | §0.8 |
-| `Algebra.CotangentComplex.diagonalComparison`, `diagonalModel` | §0.9 |
-| `Algebra.CotangentComplex.baseChange` | §0.10 |
-| `Algebra.CotangentComplex.filteredColimit` | §0.11 |
-| `Algebra.CotangentComplex.smooth` | §0.12 |
-| `Algebra.CotangentComplex.regularQuotient` | §0.13 |
-| `DerivedDeRham.derivedExteriorPower` | §0.14 |
-| `Algebra.CotangentComplex.flatDeformation`, `Algebra.CotangentComplex.liftMorphism`, `Algebra.CotangentComplex.kernelExtensionClass`, `Algebra.CotangentComplex.kernelExtensionClass_zero`, `Algebra.CotangentComplex.deformationObstruction`, `Algebra.CotangentComplex.deformationObstruction_zero`, `Algebra.CotangentComplex.derivationEvaluation`, `Algebra.CotangentComplex.derivationEvaluation_differential`, `Algebra.CotangentComplex.derivationEvaluation_zero`, `Algebra.CotangentComplex.transitivityConnecting`, `Algebra.CotangentComplex.transitivityConnecting_triangle`, `Algebra.CotangentComplex.transitivityConnecting_identity_source`, `Algebra.CotangentComplex.transitivityTriangle_cone_sign`, `Algebra.CotangentComplex.polynomialLift_sign`, `Algebra.CotangentComplex.polynomialLift_positive` | §0.25 |
-| `DoubleComplex.totalCohomology_of_exact_rows`, `DoubleComplex.edgeBottom`, `DoubleComplex.edgeLeft`, `DoubleComplex.spectralSequence_map` | §S.1: the exact-rows comparison, the edge morphisms and naturality |
-| `CompactCoefficients.Tower`, `CompactCoefficients.Tower.toModuleFunctor`, `CompactCoefficients.Tower.limComparison`, `CompactCoefficients.Tower.limOneComparison` | Tau Ceti `TauCeti.ModuleTower` over `ℤ`, with `TauCeti.ModuleTower.lim` and `TauCeti.ModuleTower.limOne` |
-| `CompactCoefficients.Tower.lim`, `CompactCoefficients.Tower.limOne`, `CompactCoefficients.Tower.shift`, `ModuleTower.Product`, `ModuleTower.lim`, `ModuleTower.limOne`, `ModuleTower.shift`, `ModuleTower.productMap`, `ModuleTower.limMap`, `ModuleTower.limOneMap` | Tau Ceti `TauCeti.ModuleTower.lim`, `TauCeti.ModuleTower.limOne`, the product `TauCeti.ModuleTower.Product` of the terms, the difference map `TauCeti.ModuleTower.shift` on it, and the maps `TauCeti.ModuleTower.productMap`, `TauCeti.ModuleTower.limMap` and `TauCeti.ModuleTower.limOneMap` induced by a map of towers; over `ℤ` for the `CompactCoefficients` names |
-| `CompactCoefficients.Tower.isMittagLeffler_of_finite` | Tau Ceti `TauCeti.ModuleTower.isMittagLeffler_of_isArtinian` (finite abelian groups are Artinian `ℤ`-modules) |
-| `CompactCoefficients.Tower.limOne_subsingleton_of_isMittagLeffler`, `CompactCoefficients.Tower.limOne_exact` | Tau Ceti `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`; for a levelwise short exact sequence of towers, `TauCeti.ModuleTower.exact_limOneMap` (exactness at the middle `lim¹`) with `TauCeti.ModuleTower.limOneMap_surjective`; over `ℤ` |
-| `DerivedDeRham.derivedLimit` | Tau Ceti `TauCeti.ModuleTower.derivedLimit` |
-| `derivedLimit_surjective`, `derivedLimit_milnor`, `limOne_mul_p`, `mulTower` | §1.1: the degreewise-surjective model with its Milnor maps, and the Check on the tower `ℤ ← ℤ ← ⋯` with every transition multiplication by a prime `p` (`lim = 0`, `lim¹ ≅ ℤ_p/ℤ ≠ 0`) |
-| `DerivedDeRham.moduleDerivedHom` | Tau Ceti `TauCeti.derivedHom` (§1.1.1) |
-| `DerivedDeRham.completionAdjunction` | §1.3, `DerivedDeRham.derivedCompleteness_isRightAdjoint` |
-| `DerivedDeRham.completeNakayama` | §1.3, derived Nakayama, stated on a K-flat model |
-| `DerivedDeRham.koszulCompletionTower` | §1.4 |
-| `DerivedDeRham.ordinaryQuotientCompletion` | §1.5: the headlines `DerivedDeRham.ordinaryQuotientCompletion` (Noetherian `A`), `DerivedDeRham.ordinaryQuotientCompletion_of_boundedTorsion` (`I = (f)` with bounded `f`-power torsion) and `DerivedDeRham.ordinaryQuotientCompletion_of_isWeaklyRegular` (`I` generated by a weakly regular sequence), with `DerivedDeRham.nonempty_ordinaryQuotientCompletionHomologyIso` for finite cohomology over a Noetherian ring, stated on a K-flat model |
-| `DerivedDeRham.simplicialRingCompletion`, `ringCompletionUnit` | §1.6 |
-| `DerivedDeRham.completeFlatness`, `DerivedDeRham.completeFlatBaseChange` | §1.7 |
-| `DerivedDeRham.boundedTorsionCriterion` | §1.8; for modules, `DerivedDeRham.isAdicComplete_of_isCompletelyFlatModule` and `DerivedDeRham.isCompletelyFlatModule_of_isAdicComplete` |
-| `DerivedDeRham.completeFlatDescent` | §1.9 |
-| `PerfectComplex.IsPerfect`, `isPerfect_baseChange` | §1.E.0: `DerivedDeRham.IsPerfect` and `DerivedDeRham.isPerfect_baseChange`, perfection under derived extension of scalars, stated on a bounded-above finite-free model |
-| `HasTorAmplitude`, `finiteFreeBaseChangeModel` | §1.E.0: Tor amplitude `[a, b]` over a commutative ring, and the finite-free base-change comparison, by which the termwise scalar extension `DerivedDeRham.complexBaseChange` of a bounded-above finite-free model computes derived base change |
-| `PerfectSystem`, `FiniteFreeSystemModel` | §1.E.0, *Compatible finite-free models*: a compatible perfect system over a ring tower with its specified derived reductions, and its compatible bounded-above finite-free models |
-| `DerivedDeRham.perfectInverseSystemEffectivity` | §1.E.1 |
+Much of the groundwork is already in Tau Ceti, including Roby's representability theorem for divided
+powers, K-injective and K-flat replacements of complexes, and the derived limit of a tower. Maps of
+homotopy limits induced by tower maps whose squares commute up to a specified homotopy come from
+[AlgebraicTopology](../AlgebraicTopology/README.md). Roadmaps built on this one include
+DerivedDeRhamCohomology, CrystallineCohomology and PerfectoidSpaces, the last through the explicit
+cotangent model and its deformation formulas.
 
-The sheaf enhancement, point-site and affine comparisons belong to EnhancedDerivedSheaves
-§§0.1–0.3 and E1.F3.H1/E1.8.DMA.1. The DG/module realization, dualizable comparison and traces
-belong to EtaleCohomologyFoundations F.10.3: its realization is an equivalence onto the full
-subcategory of ordinary perfect module complexes, natural in maps and coefficients and compatible
-with shifts, scalar extension, tensor, duals and finite filtrations; on finite-projective
-representatives its trace is the alternating termwise trace. KhovanovHomology K5 owns its bounded
-projective resolution model over the dual numbers, with quantum gradings, dot actions and the
-connected-sum comparison; §0.2 here supplies the comparison with general module-derived tensor.
+Layer 0 holds polynomial laws (maps of modules given compatibly after every base change), divided
+powers and Koszul complexes. Layer 1 builds derived tensor products and non-additive derived
+functors. Layer 2 is the cotangent complex, with derived powers and deformation theory. Layer 3
+covers exactness of derived limits, the tensor–Hom adjunction and completion. Layer 4 treats perfect
+complexes and effectivity, and Layer 5 proves Matlis duality. Over a complete Noetherian local ring,
+with `E` an injective hull of the residue field, `Hom(−, E)` is a duality between finitely generated
+and Artinian modules.
+
+## How to read the build
+
+Layers 0–5 follow construction order and retain the section locators used by consumers. Sections 0.DP.1–0.DP.3 and 0.K.1 build the polynomial-law,
+divided-power and Koszul inputs; §§0.I.1–0.3 the unbounded module replacements, derived tensor and
+non-additive derived functors, with §S.1 supplying the double-complex spectral sequence before the diagonal comparison; §§0.4–0.25 the cotangent complex, its powers and deformation theory.
+Sections 1.1–1.9 prove the exactness of the supplied derived limit and build the tensor–Hom
+adjunction, derived completeness and the completion reflector, simplicial-algebra completion and
+complete flatness; §§1.E.0–1.E.1 perfect
+complexes, finite models and effectivity; §§1.M.1–1.M.2 Matlis duality. Each target's *Needs* line names the earlier sections and library
+inputs that its statement and route use.
+In Layer 3, §§1.11–1.14 give limits of flat adic systems over a weakly proregular ideal, descent of derived complete modules along cosimplicial algebras that are faithfully flat modulo the ideal and of completely flat ones along cosimplicial algebras that descend the Koszul complexes, and local cohomology through dual Koszul complexes.
 
 ## Conventions
 
@@ -105,57 +81,6 @@ In Checks and examples, a coefficient ring written `k` is a field; in particular
 
 The section labels identify the mathematical contracts; §0.7 precedes §0.6 in construction order.
 
-
-## Exact supplier contracts
-
-The tower algebra and the derived limit are Tau Ceti's; the homotopy-square maps of towers are
-AlgebraicTopology Stage 6, item 0. Other targets use Mathlib, implemented Tau Ceti APIs and earlier
-sections here. Missing constructions specified below are targets in Tau Ceti; adopt Mathlib's design
-and declarations as they become available. The README is definitive; `Suggested.lean` states only
-the headline theorems that are statable against the pinned libraries, with the few definitions they need.
-
-| Supplier | Exact input |
-| --- | --- |
-| From TauCetiRoadmap.AlgebraicTopology, Stage 6, item 0 (*Countable inverse-system algebra*) | The maps of homotopy limits induced by maps of towers of complexes whose squares commute up to specified homotopies, with their composition law and the homotopies induced by compatible second homotopies; see the subsection below. Used in §1.1. |
-| From Tau Ceti module towers | In `TauCeti.Algebra.Category.ModuleCat.Tower`: `TauCeti.ModuleTower` (`ℕᵒᵖ ⥤ ModuleCat R` over any `[Ring R]`), the product `TauCeti.ModuleTower.Product` of its terms, its difference map `TauCeti.ModuleTower.shift` on that product, `δ(x)_n = x_n − φ_n(x_(n+1))`, with kernel `TauCeti.ModuleTower.lim` and cokernel `TauCeti.ModuleTower.limOne`, the induced maps `TauCeti.ModuleTower.productMap`, `TauCeti.ModuleTower.limMap` and `TauCeti.ModuleTower.limOneMap`; the six-term connecting map `TauCeti.ModuleTower.connecting` with `TauCeti.ModuleTower.exact_limMap_connecting`, `TauCeti.ModuleTower.exact_connecting_limOneMap`, `TauCeti.ModuleTower.exact_limOneMap`, `TauCeti.ModuleTower.limOneMap_surjective` and `TauCeti.ModuleTower.connecting_naturality`; `TauCeti.ModuleTower.IsMittagLeffler` with `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`; the Milnor sequences of towers of complexes `TauCeti.ComplexTower` under degreewise surjectivity of the difference map, `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and `TauCeti.ComplexTower.homologyToLim_surjective`, natural by `TauCeti.ComplexTower.homologyToLim_naturality` and `TauCeti.ComplexTower.limOneToHomology_naturality`; the cofinal comparisons `TauCeti.ModuleTower.limSubsequenceEquiv`, `TauCeti.ModuleTower.limOneSubsequenceEquiv` and `TauCeti.ComplexTower.limComplexSubsequenceIso`; and, in `Tower.DerivedLimit`, the homotopy limit `TauCeti.ModuleTower.homotopyLimitFunctor`, the derived limit `TauCeti.ModuleTower.derivedLimit` with `TauCeti.ModuleTower.derivedLimitFactors` (`Q ⋙ Rlim ≅ holim ⋙ Q`), its `Functor.CommShift ℤ` instance, the projections `TauCeti.ModuleTower.derivedLimitπ`, the comparison `TauCeti.ModuleTower.homotopyLimitLift` and `TauCeti.ModuleTower.derivedLimitIsoLimComplex` (`Rlim K ≅ lim K` when every term has vanishing `lim¹`); in `Tower.Reduction`, the reduction functor `TauCeti.ModuleTower.reductionFunctor I` sending a module `M` to its tower `n ↦ M/I^(n+1)M` with the quotient maps as transitions. Used in §§1.1–1.6 and 1.9, and through §1.1 in Layer 4. |
-| From Mathlib polynomial laws and divided powers | `PolynomialLaw`, its scalar-extension evaluation, identity and composition; `DividedPowerAlgebra`, generators, lift and map, the zero-ideal PD structure and kernel/span APIs, on which the Tau Ceti divided-power declarations below are built. |
-| From Tau Ceti polynomial laws and divided powers | In `TauCeti.RingTheory.PolynomialLaw`: `PolynomialLaw.IsHomogeneousOfDegree`, `PolynomialLaw.IsMultiplicative` and `PolynomialLaw.algHomEquiv`. In `TauCeti.RingTheory.DividedPowerAlgebra`: `DividedPowerAlgebra.homogeneousSubmodule`, `DividedPowerAlgebra.mapHomogeneousSubmodule`, `DividedPowerAlgebra.isInternal_homogeneousSubmodule`, the universal law `DividedPowerAlgebra.gamma` with `DividedPowerAlgebra.gamma_toFun_sum_tmul`, `DividedPowerAlgebra.homogeneousLawEquiv`, `DividedPowerAlgebra.baseChangeHomogeneousEquiv`, `DividedPowerAlgebra.homogeneousTensorMap`, `DividedPowerAlgebra.RobyAlgebra` with `DividedPowerAlgebra.RobyAlgebra.algHomEquiv`, `DividedPowerAlgebra.symmetricTensorEquiv`, and the augmentation theory `DividedPowerAlgebra.augmentation`, `DividedPowerAlgebra.augmentationIdeal`, `DividedPowerAlgebra.augmentationIdeal_eq_span`, `DividedPowerAlgebra.augmentationSplitting`, `DividedPowerAlgebra.map_algebraMap_inf_augmentationIdeal_eq_mul` and `DividedPowerAlgebra.dp_two_not_mem_span_dp_one`. These formalise §§0.DP.1–0.DP.3. |
-| From Tau Ceti replacements, derived Hom and flat modules | `CochainComplex.exists_quasiIso_isKInjective` (`TauCeti.Algebra.Homology.ModuleCat.KInjective`, any `[Ring R]`); the replacement functor `TauCeti.kInjectiveReplacement`, right adjoint to `DerivedCategory.Qh` by `TauCeti.kInjectiveReplacementAdjunction`, and `CochainComplex.IsKInjective.exists_homotopyEquiv` (`TauCeti.Algebra.Homology.DerivedCategory.KInjective`); the derived Hom `TauCeti.derivedHom` with `TauCeti.derivedHomHomologyLinearEquiv` (`TauCeti.Algebra.Homology.DerivedCategory.DerivedHom`); `CochainComplex.IsKFlat` with `CochainComplex.quasiIso_id_tensorHom`, `CochainComplex.isKFlat_of_boundedAbove_flat`, `CochainComplex.isKFlat_shift`, `CochainComplex.isKFlat_mappingCone` and `CochainComplex.isKFlat_of_isColimit` (`TauCeti.Algebra.Homology.Monoidal.KFlat.Basic`), the Koszul symmetry `TauCeti.koszulSymmetricCategory` of `CochainComplex (ModuleCat R) ℤ` for commutative `R` (`TauCeti.Algebra.Homology.Monoidal.Braiding`), and `CochainComplex.exists_quasiIso_isKFlat_moduleCat` (`TauCeti.Algebra.Homology.ModuleCat.KFlat`); the cell-attachment resolution `CochainComplex.kFlatResolution` built from epimorphisms `E X → X`, with its instances `CochainComplex.kFlatResolution.quasiIso_π`, `CochainComplex.isKFlat_kFlatResolution` and `CochainComplex.preservesFiniteLimits_tensorLeft_kFlatResolution_X` (`TauCeti.Algebra.Homology.Monoidal.KFlat.Resolution`), read through Mathlib's `Module.Flat.iff_preservesFiniteLimits_tensorLeft`; Lazard's theorem `TauCeti.flatModuleFilteredFree` on the filtered category `TauCeti.FiniteFreeOver` (`TauCeti.Algebra.Category.ModuleCat.Flat.FilteredFree`, any `[Ring R]`); `ModuleCat.isZero_Tor_succ_of_flat` (`TauCeti.Algebra.Category.ModuleCat.Monoidal.Tor`). These formalise the K-injective replacement of §0.I.1, the derived Hom of §1.1.1 without its tensor adjunction, the K-flat replacement of §0.2 with flat terms and the K-flatness and tensor facts §0.2 cites from [StacksMA] Lemmas 15.60.2, 15.60.5, 15.60.7 and 15.60.8, §0.2.1, and, with Mathlib's `Module.Flat.baseChange`, the complete flatness of flat modules in §1.7. `CochainComplex.IsKFlat` with `CochainComplex.exists_quasiIso_isKFlat_moduleCat` also carries the K-flat models on which §§1.3, 1.5 and 1.8 state derived Nakayama, the ordinary-quotient comparisons and the amplitude bound. |
-| From Tau Ceti spectral sequences | The spectral sequence `CochainComplex.spectralSequence` of a filtered cochain complex `CochainComplex.filtrationFunctor`, with its abutment `CochainComplex.filtrationAbutmentIso` and stabilization `CochainComplex.filtrationSpectralSequencePageXIsoEInfty` (`TauCeti.Algebra.Homology.SpectralSequence.Filtered`); for a first-quadrant homological bicomplex in `HomologicalComplex₂ C (down ℕ) (down ℕ)`, `HomologicalComplex₂.rowFiltrationSpectralSequence` and `HomologicalComplex₂.columnFiltrationSpectralSequence`, their first pages `HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso` and `HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso`, abutments `HomologicalComplex₂.rowFiltrationAbutmentIso` and `HomologicalComplex₂.columnFiltrationAbutmentIso`, and convergence `HomologicalComplex₂.rowFiltrationSpectralSequencePageXIsoEInfty`, `HomologicalComplex₂.isZero_rowFiltration_abutmentFiltration` and `HomologicalComplex₂.isIso_rowFiltration_abutmentFiltrationι` (`TauCeti.Algebra.Homology.SpectralSequence.Bicomplex`). Consumed in §S.1. |
-| From Mathlib exterior powers and regular sequences | `ExteriorAlgebra.exteriorPower`, multilinear generators and maps, `RingTheory.Sequence.IsWeaklyRegular`, `Fintype.linearCombination`; the Koszul complexes below are built on them. |
-| From Tau Ceti Koszul complexes | In `TauCeti.RingTheory.KoszulComplex`: the Koszul complex `TauCeti.koszulComplex φ` of a linear functional `φ : M → R`, an `ℕ`-indexed chain complex with terms `⋀ⁿ M` and differential the contraction by `φ`, with its first differential `TauCeti.zeroEquiv_koszulDifferential_zero`, the induced chain maps `TauCeti.koszulComplex.map` (with `TauCeti.koszulComplex.map_id` and `TauCeti.koszulComplex.map_comp`), the null-homotopy `TauCeti.koszulComplex.smulHomotopy` of multiplication by `φ(m)`, the zeroth homology `TauCeti.koszulComplex.homologyZeroEquivSpan` of a finite sequence, the tensor decompositions `TauCeti.koszulComplex.tensorIso` and `TauCeti.koszulComplex.tensorIsoAppend`, and acyclicity for weakly regular sequences `TauCeti.koszulComplex.exactAt_of_isWeaklyRegular`. These formalise §0.K.1 apart from its algebra-map and mapping-cone clauses; consumed in §§1.3–1.5. |
-| From Tau Ceti simplicial objects | The Alexander–Whitney map `CategoryTheory.SimplicialObject.alexanderWhitney` from the alternating face complex of `X ⊗ Y` to the tensor product of those of `X` and `Y`, natural by `CategoryTheory.SimplicialObject.alexanderWhitney_naturality` (`TauCeti.AlgebraicTopology.SimplicialObject.AlexanderWhitney`); the diagonal `CategoryTheory.SimplicialObject.diag` and the double complex `CategoryTheory.SimplicialObject.doubleComplex` of a bisimplicial object, and the Alexander–Whitney chain map `CategoryTheory.SimplicialObject.diagAlexanderWhitney` from the alternating face complex of the diagonal to the total complex, natural by `CategoryTheory.SimplicialObject.diagAlexanderWhitney_naturality` (`TauCeti.AlgebraicTopology.SimplicialObject.Bisimplicial`); the Eilenberg–Zilber theorem for free simplicial modules on simplicial sets, the shuffle map `SSet.shuffle` (`TauCeti.AlgebraicTopology.SimplicialSet.Shuffle`) and the homotopy equivalence `SSet.eilenbergZilberHomotopyEquiv` between the chains of a product and the tensor product of chains (`TauCeti.AlgebraicTopology.SimplicialSet.EilenbergZilber`), which §0.2.2 extends to arbitrary simplicial modules; the symmetric power functor `ModuleCat.symmetricPower.functor` (`TauCeti.Algebra.Category.ModuleCat.SymmetricPower.Basic`). Consumed in §§0.2.2 and 0.17. |
-| From Mathlib homological and categorical algebra | Complexes, quasi-isomorphisms, K-injectivity, enough injectives in module categories, `DerivedCategory`, `DerivedCategory.Q`, single and homology functors, Dold–Kan with `AlgebraicTopology.DoldKan.Γ₀`, combinatorial simplicial homotopies `CategoryTheory.SimplicialObject.Homotopy` with `CategoryTheory.SimplicialObject.Homotopy.whiskerRight` (a functor applied levelwise carries homotopies) and `CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy` (the induced chain homotopy of alternating face complexes), used in §0.3, the exterior power functor `ModuleCat.exteriorPower.functor`, augmented simplicial objects, filtered colimits, tensor, Hom and `CategoryTheory.Tor`; the left derived functor API `CategoryTheory.Functor.HasLeftDerivedFunctor`, `CategoryTheory.Functor.IsLeftDerivedFunctor` and `CategoryTheory.Functor.totalLeftDerived` (`Mathlib.CategoryTheory.Functor.Derived.LeftDerived`) with its two-variable form `CategoryTheory.Functor.HasLeftDerivedFunctor₂`, `CategoryTheory.Functor.IsLeftDerivedFunctor₂` and `CategoryTheory.Functor.leftDerived₂` (`Mathlib.CategoryTheory.Functor.Derived.LeftDerivedTwo`), a right Kan extension along the localization, unique up to unique isomorphism; `CategoryTheory.Functor.mapDerivedCategory` of an exact functor (`Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor`), applied in §0.2 to `ModuleCat.restrictScalars`, which is exact (`Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact`), and `ModuleCat.extendScalars`; for the adjunction of §0.2, `ModuleCat.extendRestrictScalarsAdj` (`Mathlib.Algebra.Category.ModuleCat.ChangeOfRings`), `CategoryTheory.Adjunction.derived` (`Mathlib.CategoryTheory.Functor.Derived.Adjunction`: an adjunction induces one between a left derived functor of the left adjoint and a right derived functor of the right adjoint when each stays derived after composition with the other), `CategoryTheory.Functor.isRightDerivedFunctor_of_inverts` (`Mathlib.CategoryTheory.Functor.Derived.PointwiseRightDerived`), and left derivability structures `CategoryTheory.LocalizerMorphism.IsLeftDerivabilityStructure` with `CategoryTheory.LocalizerMorphism.IsLeftDerivabilityStructure.mk'` (`Mathlib.CategoryTheory.Localization.DerivabilityStructure.Constructor`) and `CategoryTheory.LocalizerMorphism.Derives.isLeftDerivedFunctor_iff_isIso` (`Mathlib.CategoryTheory.Localization.DerivabilityStructure.Derives`). §§0.1–0.3 and 1.1.1 construct the derived operations from the Tau Ceti replacements. |
-| From Mathlib cotangent and flatness inputs | `Algebra.Extension`, `Algebra.H1Cotangent`, Kähler differentials, Jacobi–Zariski, `Derivation`, `derivationToSquareZeroEquivLift`, `Module.Flat.exists_factorization_of_finitePresentation`, finite free modules, localizations and smoothness. §§0.4–0.17 and 0.25 construct the full complex, powers and deformation theory. |
-| From Mathlib towers, completion and spectral objects | Abelian groups, `CategoryTheory.Functor.IsMittagLeffler`, exact products, snake lemma, `AdicCompletion`, spectral objects and `HomologicalComplex₂.total`; §§1.1–1.9, 1.E.0–1.E.1, 1.M.1–1.M.2 and S.1 construct the additional limits, completions, duality and edge maps. |
-| From Tau Ceti Artin–Rees | `TauCeti.ArtinRees.exists_controlled_lift` in `TauCeti.RingTheory.Ideal.ArtinRees`: controlled lifts in finite modules over Noetherian rings, used in §1.5 to make higher Koszul homology pro-zero. |
-| From Tau Ceti injective envelopes and Matlis duality | `TauCeti.IsInjectiveEnvelope`, `isEssential_range` and `exists_linearEquiv` in `TauCeti.Algebra.Module.Injective.Envelope.Basic`: essential injective embeddings and uniqueness; hull existence `TauCeti.exists_isInjectiveEnvelope` and its form inside a given injective module `TauCeti.exists_isInjectiveEnvelope_submodule` (`TauCeti.Algebra.Module.Injective.Envelope.Existence`); the action `TauCeti.AdicCompletion.torsionModule` of the `I`-adic completion on a module whose elements are killed by powers of `I` (`TauCeti.RingTheory.AdicCompletion.Torsion`); in `TauCeti.RingTheory.MatlisDuality.FiniteLength`, the residue-field duality `TauCeti.residueFieldLinearMapEquiv`, injectivity of evaluation into the double dual for every module `TauCeti.injective_applyₗ_of_injective`, preservation of length `TauCeti.IsInjectiveEnvelope.length_linearMap` and biduality for modules of finite length `TauCeti.IsInjectiveEnvelope.bijective_applyₗ`; and the Artinian criterion `TauCeti.IsInjectiveEnvelope.isArtinian_of_finite_adicCompletion_linearMap` (`TauCeti.RingTheory.MatlisDuality.Artinian`). Consumed in §§1.M.1–1.M.2. |
-| From Tau Ceti pseudo-coherent modules | `TauCeti.Huber.IsPseudoCoherentOver A M m`, existence of a finite free resolution of `M` exact up to length `m` (`TauCeti.Algebra.Module.PseudoCoherent.Basic`, any `[Ring A]`), with `TauCeti.Huber.IsPseudoCoherentOver.of_isNoetherianRing` (finite modules over Noetherian rings, `m = ⊤`) and the resolving chain complex `TauCeti.Huber.IsPseudoCoherentOver.exists_quasiIso_single₀` (`TauCeti.Algebra.Module.PseudoCoherent.ChainComplex`). Consumed in §1.E.0 for modules in degree zero. |
-
-### From TauCetiRoadmap.AlgebraicTopology
-
-[AlgebraicTopology](../AlgebraicTopology/README.md) Stage 6, item 0 (*Countable inverse-system
-algebra*) owns the maps of homotopy limits induced by a map of towers of complexes
-whose squares commute up to specified homotopies: these cone maps retain the specified square
-homotopies in their composition law, and compatible second homotopies induce homotopies between
-them. Its statements are consumed as written there and are not repeated here; §1.1 requires the
-localization comparison to intertwine them. Their pinned input is Tau Ceti's fibre map of a square
-commuting up to a specified homotopy, `CochainComplex.mappingCocone.mapOfHomotopy` with
-`CochainComplex.mappingCocone.mapOfHomotopy_comp` and
-`CochainComplex.mappingCocone.mapOfHomotopyHomotopy`
-(`TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Homotopy`). The generic tower algebra,
-its Milnor sequences and the derived limit are consumed from Tau Ceti (table above).
-
-## How to read the build
-
-Layers 0–5 follow construction order and retain the section locators used by consumers. Sections 0.DP.1–0.DP.3 and 0.K.1 build the polynomial-law,
-divided-power and Koszul inputs; §§0.I.1–0.3 the unbounded module replacements, derived tensor and
-non-additive derived functors, with §S.1 supplying the double-complex spectral sequence before the diagonal comparison; §§0.4–0.25 the cotangent complex, its powers and deformation theory.
-Sections 1.1–1.9 prove the exactness of the supplied derived limit and build the tensor–Hom
-adjunction, derived completeness and the completion reflector, simplicial-algebra completion and
-complete flatness; §§1.E.0–1.E.1 perfect
-complexes, finite models and effectivity; §§1.M.1–1.M.2 Matlis duality. Each target's *Needs* line names the earlier sections and library
-inputs that its statement and route use.
 
 ## Layer 0: polynomial laws, divided powers and Koszul complexes
 
@@ -1248,6 +1173,37 @@ Prove the following laws.
   `F₂`-modules, but `LF(V) = V**[0]` and the evaluation map `V → V**` is not surjective. Thus this
   `F` differs from the filtered-colimit extension of its finite free values, whose derived functor
   is the identity.
+
+### 0.26 Homological edge morphisms and the five-term sequence
+
+Let `C_(p,q)` be a first-quadrant chain double complex in an abelian category, with the spectral
+sequence `E²_(p,q) = H_p(H_q(C)) ⇒ H_(p+q)(Tot C)` of the homological form of §S.1 and the
+filtration `F_p H_n` of `H_n = H_n(Tot C)` induced by `F_p Tot_n`, so that `F_(−1) H_n = 0`,
+`F_n H_n = H_n` and `E^∞_(p,q) ≅ F_p H_(p+q) / F_(p−1) H_(p+q)`. Prove:
+
+- **Edge morphisms.** For every `n ≥ 0` there are morphisms
+  `E²_(0,n) ↠ E^∞_(0,n) ≅ F_0 H_n ↪ H_n` and `H_n ↠ H_n / F_(n−1) H_n ≅ E^∞_(n,0) ↪ E²_(n,0)`,
+  both natural in `C`.
+- **Five-term sequence.** The sequence
+  `H₂(Tot C) → E²_(2,0) → E²_(0,1) → H₁(Tot C) → E²_(1,0) → 0`, whose middle map is
+  `d² : E²_(2,0) → E²_(0,1)` and whose other maps are the edge morphisms, is exact.
+
+Route: since `E^r_(p,q) = 0` for `p < 0` or `q < 0` and `d_r` has bidegree `(−r, r − 1)`, no `d_r`
+with `r ≥ 2` enters `E^r_(n,0)` or leaves `E^r_(0,n)`, so `E^∞_(n,0)` is a subobject of `E²_(n,0)`
+and `E^∞_(0,n)` a quotient of `E²_(0,n)`. Every `d_r` with `r ≥ 2` leaving `(1,0)`, and every one
+with `r ≥ 3` leaving `(2,0)`, lands in a negative column, and the only one entering `(0,1)` is
+`d²` from `(2,0)`; so `E^∞_(1,0) = E²_(1,0)`, `E^∞_(2,0) = ker d²` and `E^∞_(0,1) = coker d²`.
+Splicing these with `0 → F_0 H₁ → H₁ → H₁ / F_0 H₁ → 0` and `H₂ ↠ E^∞_(2,0)` gives the five-term
+sequence, as §S.1 does in cohomological indexing. Naturality follows from that of the spectral
+sequence and of the filtration (§S.1).
+*Needs:* §S.1 (The spectral sequence of a first-quadrant double complex).
+
+**Checks.**
+
+- On the homological four-generator double complex of §S.1's Checks, over a nonzero commutative
+  ring `R`, `E²` is `R` at `(2,0)` and `(0,1)` and zero elsewhere, and `H_*(Tot C) = 0`; the
+  sequence reads `0 → R → R → 0 → 0 → 0`, exact because its middle map `d²[a] = [−e]` is an
+  isomorphism. With the zero map in the middle it would fail to be exact at `E²_(2,0)`.
 
 ### Examples
 
@@ -2455,6 +2411,343 @@ Tau Ceti `TauCeti.ComplexTower` (Milnor sequences).
 - For `ℤ_p → ℤ_p × ℤ_p`, the Čech complex splits and recovers every derived p-complete `M`.
 - For `ℤ_p → F_p`, faithful ordinary reduction modulo p does not suffice: the nonzero `Tor₁^ℤ_p(F_p,F_p)` violates complete flatness.
 
+### 1.10 Completion of unbounded complexes with bounded torsion
+
+**Degreewise completion and the cohomology of derived completion.** Let `A` be a commutative
+ring and `f, g ∈ A`. An `A`-module `N` has bounded `f`-power torsion if there is `c ≥ 0` such that
+`f^n x = 0` implies `f^c x = 0` for all `n` and `x ∈ N`; write `N^∧_f = lim_n N/f^nN` for its
+`f`-adic completion (Mathlib `AdicCompletion`), `Λ_f` for the completion reflector `Λ_(f)` of §1.3
+and `K_A(f^n)` for the Koszul complex `[A --f^n→ A]` in degrees `−1, 0` with the transitions of
+§1.4. A complex is a cochain complex `M` of `A`-modules, possibly unbounded in both directions,
+regarded in `D(A)`; the termwise tensor product `M ⊗ K_A(f^n)` computes `M ⊗^L_A K_A(f^n)`. Every
+torsion bound below is allowed to depend on the degree; no bound uniform in the degree is assumed.
+
+Prove the following laws, each natural in maps of complexes.
+
+- *The Koszul unit.* For every `M`, the map `M → Rlim_n(M ⊗ K_A(f^n))` induced by the maps
+  `A[0] → K_A(f^n)` that are the identity in degree `0` is a completion unit: there is a unique
+  isomorphism `Λ_f M ≅ Rlim_n(M ⊗ K_A(f^n))` carrying `η_M` to it.
+- *Degreewise completion.* If every term `M^i` has bounded `f`-power torsion, the termwise
+  completion maps `M^i → (M^i)^∧_f` form a chain map `M → M^∧` to the complex
+  `M^∧ = (i ↦ (M^i)^∧_f)`, and this chain map is the completion unit: `M^∧` represents `Λ_f M`.
+  In particular `Λ_f(N[0]) ≅ N^∧_f[0]` for every module `N` with bounded `f`-power torsion.
+- *Cohomology.* If `H^i(M)` and `H^(i+1)(M)` have bounded `f`-power torsion, then `H^i(η_M)`
+  induces an isomorphism `H^i(M)^∧_f ≅ H^i(Λ_f M)`; by the previous law
+  `H^i(M)^∧_f[0] = Λ_f(H^i(M)[0])`.
+- *Torsion conditions.* Let `N` have its `f`-power torsion killed by `f^c`, be `g`-torsion-free,
+  and let `N/gN` have bounded `f`-power torsion. Then the completion map carries the `f`-power
+  torsion of `N` isomorphically onto that of `N^∧_f`, which is therefore killed by `f^c`;
+  `N^∧_f` is `g`-torsion-free; and the completion map induces `N^∧_f / gN^∧_f ≅ (N/gN)^∧_f`. So
+  `N^∧_f` again satisfies the three conditions.
+- *Two parameters.* If every `H^j(M)` satisfies the three conditions on `N` above, then for every
+  `i` the unit of `Λ_(g,f)` induces `H^i(Λ_(g,f) M) ≅ (H^i(M)^∧_f)^∧_g`, and
+  `Λ_(g,f)(H^i(M)[0]) ≅ (H^i(M)^∧_f)^∧_g[0]`. If moreover every term `M^i` satisfies them, the
+  terms of `M^∧` and the cohomology modules `H^i(M^∧) ≅ H^i(M)^∧_f` satisfy them too, and
+  `Λ_(g,f) M` is represented by the complex `i ↦ ((M^i)^∧_f)^∧_g`.
+
+*Proof sketch.* Koszul unit: multiplication by `f^n` is null-homotopic on `K_A(f^n)`, so every
+`H^j(M ⊗ K_A(f^n))` is killed by `f^n` and is derived `f`-complete; derived limits of complete
+objects are complete (§1.2). The cokernel of the map from the constant tower `M` to the tower
+`M ⊗ K_A(f^n)` is the tower `M[1]` with transitions `f`. After tensoring with `K_A(f)`, on which
+`f` is null-homotopic, every transition of that tower is null-homotopic, so the difference map of
+its homotopy limit (§1.1) is homotopic to the identity and its derived limit vanishes. The derived
+limit is exact and commutes with the cone of `f` (§1.1), so the map becomes an isomorphism after
+`⊗ K_A(f)`. The octahedral axiom for `f^n = f · f^(n−1)` then gives `C ⊗ K_A(f^n) = 0` for its
+cone `C` and every `n`, hence `Λ_f C = 0` by §1.4, and the map is the unit by §1.3.
+
+Degreewise completion: the tower map `M ⊗ K_A(f^n) → M/f^nM`, the quotient in degree `0`, has in
+each column `M^i` the kernel `[M^i --f^n→ f^nM^i]`, quasi-isomorphic to the `f^n`-torsion of
+`M^i` in degree `−1`; its kernel is therefore quasi-isomorphic to the tower of the `f^n`-torsion
+subcomplexes, shifted by one, with transitions `f`. In each degree `i` the composite of `c_i`
+transitions is multiplication by `f^(c_i)`, which kills the `f`-power torsion of `M^i`, so the
+tower has vanishing `lim` and `lim¹` in each degree, the difference map of §1.1 is bijective in
+each degree, and the derived limit vanishes. Hence `Rlim_n(M ⊗ K_A(f^n)) ≅ Rlim_n(M/f^nM)`, whose
+transitions are surjective, so it is the termwise limit `M^∧`. The composite
+`M → M ⊗ K_A(f^n) → M/f^nM` is the quotient map, so the Koszul unit becomes the termwise
+completion map.
+
+Cohomology: the triangle `M --f^n→ M → M ⊗ K_A(f^n)` gives exact sequences
+`0 → H^i(M)/f^n → H^i(M ⊗ K_A(f^n)) → H^(i+1)(M)_(f^n) → 0`, with `N_(f^n)` the `f^n`-torsion of
+`N`. The towers `H^(i+1)(M)_(f^n)` and `H^i(M)_(f^n)` with transitions `f` have vanishing `lim`
+and `lim¹` by the bounds, and `H^i(M)/f^n` has surjective transitions; the six-term sequences of
+Tau Ceti's module towers give `lim_n H^i(M ⊗ K_A(f^n)) = H^i(M)^∧_f` and
+`lim¹_n H^(i−1)(M ⊗ K_A(f^n)) = 0`, and the Milnor sequence of §1.1 with the Koszul unit gives the
+isomorphism, compatibly with `η_M`.
+
+Torsion conditions: with `T` the `f`-power torsion of `N`, killed by `f^c`, the triangle
+`T → N → N/T` and the second law give `0 → T → N^∧_f → (N/T)^∧_f → 0`; here `T^∧_f = T`, and
+`(N/T)^∧_f` is `f`-torsion-free because `N/T` is. `Λ_f` is exact and commutes with the cone of
+`g`, and `N ⊗ K_A(g) = (N/gN)[0]` because `N` is `g`-torsion-free, so
+`Λ_f(N[0]) ⊗ K_A(g) ≅ Λ_f((N/gN)[0]) = (N/gN)^∧_f[0]`, whose vanishing `H^(−1)` is the
+`g`-torsion of `N^∧_f`.
+
+Two parameters: an object is `(g, f)`-complete exactly when it is `g`-complete and `f`-complete
+(§1.2), and `Λ_g` preserves `f`-completeness, by the Koszul unit for `g` and the closure of
+`f`-complete objects under cones and derived limits (§1.2); so `Λ_(g,f) ≅ Λ_g Λ_f` compatibly with
+the units (§1.3). Apply the cohomology law for `f` to `M`, the torsion law to each `H^j(M)`, and the
+cohomology law for `g` to `Λ_f M`, whose cohomology modules `H^j(M)^∧_f` are `g`-torsion-free; for
+the terms apply the degreewise law for `f` and then for `g`.
+
+*Needs:* §0.K.1; §§1.1–1.4; Tau Ceti `TauCeti.derivedComplete_singleFunctor_of_pow_le_annihilator`,
+`TauCeti.derivedComplete_iff_isDerivedComplete_homology`, `TauCeti.ModuleTower.derivedLimit`,
+`TauCeti.ModuleTower.derivedLimitIsoLimComplex`,
+`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`, the six-term sequence of
+`TauCeti.ModuleTower` and the Milnor sequences of `TauCeti.ComplexTower`; Mathlib `AdicCompletion`.
+
+**Checks.**
+
+- Bounded torsion of the terms cannot be dropped. Over `A = ℤ` with `f = p` prime, the module
+  `N = ℤ[1/p]/ℤ` is `p`-divisible, so `N^∧_p = 0`, while the Koszul tower of `N[0]` has
+  `H^(−1) = N_(p^n)` with surjective transitions `p` and `H^0 = 0`, so `Λ_p(N[0]) ≅ ℤ_p[1] ≠ 0`.
+- Read in degree `i = −1`, the same complex has `H^(−1) = 0`, with bounded torsion, but
+  `H^(−1)(Λ_p(N[0])) = ℤ_p` is not the completion `0` of `H^(−1)`: the hypothesis on `H^(i+1)`
+  cannot be dropped.
+- No uniform bound is needed: over `ℤ`, the complex with zero differential and term `ℤ/p^i` in
+  each degree `i ≥ 1` has no common torsion bound; each term is its own completion and the
+  complex, whose cohomology modules are killed by powers of `p`, is derived `p`-complete (§1.2),
+  so `M^∧ = M = Λ_p M`.
+- At `f = 1` every completion is zero and `Λ_(1) = 0` (§1.3); at `f = 0` every module has
+  bounded torsion with `c = 1`, `N^∧_0 = N` and `Λ_(0)` is the identity.
+- Over `A = ℤ[q]` with `f = q − 1` and `g = 2`, the module `N = ℤ[q]/(q² − 1)` is
+  `{(a, b) ∈ ℤ² : a ≡ b mod 2}` with `q` acting as `(1, −1)`. Its `f`-power torsion
+  `{(a, 0) : a even}` is killed by `f`, `N` is `2`-torsion-free, and `N/2N = 𝔽₂[f]/(f²)` has
+  `f`-power torsion killed by `f²` and not by `f`. The completion
+  `N^∧_f = {(a, β) ∈ ℤ × ℤ₂ : a ≡ β mod 2}` has the same `f`-power torsion, is `2`-torsion-free,
+  and `N^∧_f / 2N^∧_f` has four elements, as `(N/2N)^∧_f = 𝔽₂[f]/(f²)` requires.
+
+### 1.11 Inverse limits of flat systems over a weakly proregular ideal
+
+Let `C` be a commutative ring and `J = (b₁, …, b_s) ⊂ C`, where the sequence `b` is weakly
+proregular: for every `n ≥ 1` there is `m ≥ n` such that for every `i ≥ 1` the map
+`H^(−i)(K_C(b₁^m, …, b_s^m)) → H^(−i)(K_C(b₁^n, …, b_s^n))` induced by the transition maps of §1.4
+is zero. For every `n ≥ 1` let `M_n` be a flat `C/J^n`-module, and let `C`-linear maps
+`M_(n+1) → M_n` induce isomorphisms `M_(n+1) ⊗_(C/J^(n+1)) C/J^n ≅ M_n`. Put `M′ = lim_n M_n`.
+Indexed from `M₁`, such a tower is an adic system in the sense of Tau Ceti's
+`TauCeti.ModuleTower.IsAdicSystem`, whose `TauCeti.ModuleTower.IsAdicSystem.limQuotientEquiv` gives
+the first clause below when `M₁` is finite and `C` is `J`-adically precomplete; neither is assumed
+here. Prove the following.
+
+- For every `n ≥ 1` the projection `M′ → M_n` induces an isomorphism `M′/J^nM′ ≅ M_n`, and `M′`
+  is `J`-adically complete: `M′ → lim_n M′/J^nM′` is bijective.
+- `Tor_i^C(N, M′) = 0` for every `i ≥ 1` and every `J`-power-torsion `C`-module `N`, that is, every
+  element of `N` is killed by a power of `J`. Thus `M′` is `J`-completely flat in the sense of §1.7.
+- Completion preserves this property. If a `C`-module `M` has `Tor_i^C(N, M) = 0` for every `i ≥ 1`
+  and every `J`-power-torsion `N`, then its `J`-adic completion `M̂ = lim_n M/J^nM` has the same
+  property. That `M̂` is `J`-adically complete with `M̂/J^nM̂ ≅ M/J^nM` for every `n ≥ 1` is
+  Mathlib's `AdicCompletion.isAdicComplete` and `AdicCompletion.pow_smul_top_eq_ker_eval`, with
+  `AdicCompletion.eval_surjective`, for every module and every finitely generated ideal.
+
+Flatness of `M′` over `C` is not part of the conclusion. The first two clauses rest on [Y18] and
+are not derived here. The third follows from them: for a `C/J^n`-module `N`, the vanishing of
+`Tor_i^C(C/J^n, M)` for `i ≥ 1` gives `C/J^n ⊗^L_C M ≅ M/J^nM`, so
+`Tor_i^(C/J^n)(N, M/J^nM) ≅ Tor_i^C(N, M) = 0` for `i ≥ 1`; hence the reductions `M/J^nM` form a
+system as above, whose limit is `M̂`.
+
+[Y18], Theorems 1.8, 4.3 and 5.9, pp.5–6, 14, 16–17.
+
+*Needs:* §0.K.1 (Koszul complex of a finite sequence); §1.4 (The derived Koszul completion tower);
+§1.7 (Complete flatness and complete faithful flatness); §0.2 (Derived tensor products on module
+derived categories); Mathlib `CategoryTheory.Tor`, `Module.Flat`, `IsAdicComplete`,
+`AdicCompletion`, `AdicCompletion.isAdicComplete`, `AdicCompletion.pow_smul_top_eq_ker_eval`,
+`AdicCompletion.eval_surjective`; Tau Ceti `TauCeti.ModuleTower.IsAdicSystem`,
+`TauCeti.ModuleTower.IsAdicSystem.limQuotientEquiv`.
+
+**Checks.**
+
+- For a prime `p`, `C = ℤ`, `J = (p)` and `M_n = ℤ/p^n`, the limit is `ℤ_p`, with `ℤ_p/p^n = ℤ/p^n`;
+  it is torsion-free, so `Tor_i^ℤ(N, ℤ_p) = 0` for every `i ≥ 1` and every `N`.
+- Flatness of every `M_n` is needed: `M_n = ℤ/p` over `ℤ/p^n`, with identity transitions, satisfies
+  `M_(n+1) ⊗ ℤ/p^n ≅ M_n`, but `ℤ/p` is not flat over `ℤ/p^n` for `n ≥ 2`, and the limit `ℤ/p` has
+  `Tor₁^ℤ(ℤ/p, ℤ/p) = ℤ/p ≠ 0`.
+- For the empty sequence, `J = 0` and `C/J^n = C`, the transitions are isomorphisms and `M′ ≅ M₁`;
+  every module is `J`-power torsion, and the second clause is the flatness of `M₁`. For the sequence
+  `(1)`, `J = C` and every `M_n` is zero.
+- A nonzerodivisor `b` is weakly proregular, since `H^(−1)(K(b^n)) = 0`. For `C = ℤ_p ⋉ ℚ_p/ℤ_p` of
+  §1.5 and `b = p`, `H^(−1)(K(p^n))` is the `p^n`-torsion `(ℚ_p/ℤ_p)[p^n] ≅ ℤ/p^n` of the
+  square-zero summand, and the transition `H^(−1)(K(p^(n+1))) → H^(−1)(K(p^n))` is multiplication
+  by `p`, which is surjective onto a nonzero group; so `(p)` is not weakly proregular there.
+
+### 1.12 Complete module descent along adically faithfully flat hypercovers
+
+Let `A` be a commutative ring, `f = (f₁, …, f_r)` a finite sequence in `A` and `I = (f)`. Let
+`A → B•` be an augmented cosimplicial commutative `A`-algebra whose terms `B^j` are ordinary rings,
+such that
+
+- every `B^j` is `I`-completely flat over `A` (§1.7): `B^j ⊗^L_A A/I` is the flat `A/I`-module
+  `B^j/IB^j` in degree zero;
+- `A/I → B•/IB•` is a faithfully flat hypercover: for every `m ≥ 0` the map `L_m → B^m/IB^m`
+  induced by the cofaces is faithfully flat, where `L_m` is the colimit, in commutative
+  `A/I`-algebras, of the `B^k/IB^k` over the injective maps `[k] → [m]` with `k < m`; thus
+  `L₀ = A/I` and `L₁ = B⁰/IB⁰ ⊗_(A/I) B⁰/IB⁰`.
+
+For `M ∈ D(A)` form the cosimplicial complex `(M ⊗^L_A B•)^∧_I` on a K-flat model `P` of `M`: its
+`j`-th term is the homotopy limit of §1.1 over `n` of `P ⊗_A B^j ⊗_A K_A(f₁^n, …, f_r^n)` along the
+transitions of §1.4, a complex whose image in `D(A)` is the derived limit, which is the derived
+`I`-completion of `M ⊗^L_A B^j`. Prove that for every
+derived `I`-complete `M ∈ D(A)` with `H^q(M) = 0` for all sufficiently large `q`, in particular
+every connective one, the augmentation `M → Tot((M ⊗^L_A B•)^∧_I)` is an isomorphism, where `Tot`
+is the product totalization. In particular:
+
+- for an `A/I`-module `N`, the augmented complex
+  `0 → N → N ⊗_(A/I) B⁰/IB⁰ → N ⊗_(A/I) B¹/IB¹ → ⋯`, with alternating sums of the cofaces as
+  differentials, is exact;
+- if `A` is derived `I`-complete, `A → Tot(Λ_I B•)` is an isomorphism, `Λ_I B^j` being the derived
+  `I`-completion of the `A`-module `B^j`.
+
+Objects of `D(A)` unbounded above are not covered. The statement rests on [CS24] and is not derived
+here.
+
+[CS24], square-zero step of the proof of Theorem 5.7.2, p.80.
+
+*Needs:* §0.2 (Derived tensor products on module derived categories); §1.1 (Derived limits of
+towers); §1.2 (Derived ideal completeness); §1.3 (The derived completion reflector); §1.4 (The
+derived Koszul completion tower); §1.7 (Complete flatness and complete faithful flatness); Mathlib
+`CategoryTheory.CosimplicialObject.Augmented`, `CommAlgCat`, `Module.FaithfullyFlat`; Tau Ceti
+`CochainComplex.IsKFlat`, `CochainComplex.exists_quasiIso_isKFlat_moduleCat`,
+`TauCeti.ModuleTower.homotopyLimitFunctor`, `TauCeti.ModuleTower.derivedLimitFactors`.
+
+**Checks.**
+
+- For the constant augmented object `B^j = A`, with identity cofaces, every `L_m → B^m/IB^m` is an
+  isomorphism, and the totalization of the constant object `M` is `M`.
+- Faithfulness modulo `I` is needed: over `A = ℤ_p` with `I = (p)`, the constant object `B^j = ℚ_p`
+  satisfies the first condition, as `ℚ_p ⊗^L ℤ/p = 0`, but `L₀ = ℤ/p → B⁰/pB⁰ = 0` is flat and not
+  faithfully flat; every completed term vanishes, and the totalization `0` is not `ℤ_p`.
+- Complete flatness of the terms is needed: over `A = ℤ_p` with `I = (p)`, the constant object
+  `B^j = ℤ/p` satisfies the second condition, but `ℤ/p ⊗^L_(ℤ_p) ℤ/p` has `H^(−1) = ℤ/p`; for
+  `M = ℤ_p` the totalization is `ℤ/p`, not `ℤ_p`.
+
+### 1.13 Descent of completely flat complete modules
+
+Let `A` be a commutative ring, `f = (f₁, …, f_r)` a finite sequence in `A` and `I = (f)`, and let
+`A → B•` be an augmented cosimplicial commutative `A`-algebra whose terms `B^j` are ordinary rings,
+such that for every `n ≥ 1` the augmentation induces a quasi-isomorphism
+`K_A(f₁^n, …, f_r^n) → Tot(B• ⊗_A K_A(f₁^n, …, f_r^n))`. This holds when `A → Tot(B•)` is itself
+a quasi-isomorphism, since each `K_A(f₁^n, …, f_r^n)` is a bounded complex of finite free modules.
+No flatness of the `B^j` over `A` is assumed. Prove that for every
+derived `I`-complete, `I`-completely flat `M ∈ D(A)` (§1.7) the augmentation
+`M → Tot((M ⊗^L_A B•)^∧_I)` is an isomorphism, where the cosimplicial complex is formed on a K-flat
+model of `M` and completed termwise by the homotopy limits (§1.1) of its Koszul towers (§1.4), and `Tot` is
+the product totalization. Consequently, if `M` is moreover connective and every
+`(M ⊗^L_A B^j)^∧_I` is discrete, then `M` is discrete: the product totalization of a cosimplicial
+module has no cohomology in negative degrees.
+
+One route. By §1.3 and §1.4, `M ≅ Rlim_n(M ⊗^L_A K_A(f₁^n, …, f_r^n))`. Fix `n` and put
+`X• = B• ⊗_A K_A(f₁^n, …, f_r^n)`. Its terms lie in cohomological degrees `[−r, 0]`, and their
+cohomology is killed by `f₁^n, …, f_r^n` (§0.K.1). By the characterization of §1.7 through
+`I`-power-torsion modules and induction on the number of nonzero cohomology modules, `M ⊗^L_A −`
+takes a bounded complex with `I`-power-torsion cohomology in degrees `[a, c]` to one with
+cohomology in `[a, c]`. So the normalized terms of `M ⊗^L_A X•` lie in `[−r, 0]`, and the fibre of
+`Tot(X•)` over its partial totalization `Tot_(≤m)(X•)`, which has `I`-power-torsion cohomology in
+degrees `≥ m + 1 − r`, keeps cohomology in those degrees after `M ⊗^L_A −` (write it as the
+filtered colimit of its truncations). Hence in each degree both `M ⊗^L_A Tot(X•)` and
+`Tot(M ⊗^L_A X•)` agree with `Tot_(≤m)(M ⊗^L_A X•)` for `m` large, and the hypothesis gives
+`M ⊗^L_A K_A(f₁^n, …, f_r^n) ≅ Tot(M ⊗^L_A X•)`. The homotopy limit over `n` commutes with `Tot`.
+
+[CS24], proof of Lemma 5.7.1, p.78.
+
+*Needs:* §0.K.1 (Koszul complex of a finite sequence); §0.2 (Derived tensor products on module
+derived categories); §1.1 (Derived limits of towers); §1.2 (Derived ideal completeness); §1.3 (The
+derived completion reflector); §1.4 (The derived Koszul completion tower); §1.7 (Complete flatness
+and complete faithful flatness); Mathlib `CategoryTheory.CosimplicialObject.Augmented`; Tau Ceti
+`CochainComplex.IsKFlat`, `CochainComplex.exists_quasiIso_isKFlat_moduleCat`,
+`TauCeti.ModuleTower.homotopyLimitFunctor`, `TauCeti.ModuleTower.derivedLimitFactors`.
+
+**Checks.**
+
+- For the sequence `(1)`, `I = A`, every Koszul complex is acyclic, so the hypothesis holds for
+  every `B•`, and the only derived `A`-complete object is `0`.
+- For the empty sequence, `I = 0`: completion is the identity, `I`-complete flatness says that `M`
+  is a flat module in degree zero, and the hypothesis is `A ≅ Tot(B•)`. The conclusion
+  `M ≅ Tot(M ⊗_A B•)` then also follows by writing `M` as a filtered colimit of finite free modules,
+  since the cochain complex of a cosimplicial module commutes with filtered colimits.
+- The `B^j` need not be flat: the Čech nerve of `A → A × A/I`, formed with ordinary tensor
+  products, is split by the projection `A × A/I → A`, so its augmented cochain complex is
+  contractible, also after `⊗_A K_A(f₁^n, …, f_r^n)`, and the hypothesis holds.
+
+### 1.14 Local cohomology and dual Koszul complexes
+
+Let `T` be a commutative ring, `b = (b₁, …, b_s)` a finite sequence in `T` and `I = (b)`. Let
+`C_b = ⊗_i [T → T[1/b_i]]` be the complex `C_I` of §1.3 for this sequence: in degree `p` it is
+`⊕_(|S| = p) T[1/b_S]` with `b_S = ∏_(i∈S) b_i`, the extended alternating Čech complex
+`T → ⊕_i T[1/b_i] → ⊕_(i<j) T[1/b_ib_j] → ⋯ → T[1/b₁⋯b_s]`, and let `C_b → T` be the projection
+onto its degree-zero term. For a `T`-module `M`, `C_b ⊗_T M` is Tau Ceti's extended Čech complex of
+localizations of `M` for the family `b`, with localized modules in place of the `M ⊗_T T[1/b_S]`:
+its term of degree `p ≥ 1` is `TauCeti.cechLocalizationTerm` at index `p − 1`, its first map
+`TauCeti.cechLocalizationAugmentation` and its later maps `TauCeti.cechLocalizationDifferential`;
+`M = T` gives `C_b`. For `n ≥ 1` write `K_T(b^n) = K_T(b₁^n, …, b_s^n)`, reindexed
+cohomologically, with the transitions `K_T(b^(n+1)) → K_T(b^n)` of §1.4. Prove the following. No
+hypothesis on `b`, such as weak proregularity (§1.11), is made.
+
+- **Dual Koszul complexes.** The `T`-duals `Hom_T(K_T(b^n), T)`, in degrees `[0, s]`, form with the
+  dual transitions a direct system whose termwise colimit is isomorphic to `C_b`, compatibly with
+  the projections to `T` in degree zero. For `s = 1` the dual is `[T → T]`, multiplication by
+  `b^n`; the transitions are the identity in degree zero and multiplication by `b` in degree one,
+  and the colimit is `[T → T[1/b]]`.
+- **Koszul formula.** For every complex `P` of `T`-modules, the termwise colimit of the Hom
+  complexes `Hom_T(K_T(b^n), P)` is isomorphic to `C_b ⊗_T P`, naturally in `P` and compatibly with
+  the maps to `P`. Since `K_T(b^n)` is a bounded complex of finite free modules, `C_b` is a bounded
+  complex of flat modules and filtered colimits of modules are exact, this gives
+  `C_b ⊗^L_T N ≅ colim_n RHom_T(K_T(b^n), N)` for every `N ∈ D(T)`.
+- **Local cohomology.** `C_b ⊗^L_T N` has `I`-power-torsion cohomology, and for every `L ∈ D(T)`
+  whose cohomology modules are `I`-power torsion, composition with `C_b ⊗^L_T N → N` is a bijection
+  `Hom_(D(T))(L, C_b ⊗^L_T N) ≅ Hom_(D(T))(L, N)`. Thus `N ↦ C_b ⊗^L_T N` is the right adjoint
+  `RΓ_(V(b))` of the inclusion of the complexes with `I`-power-torsion cohomology, the local
+  cohomology supported on `V(b)`; for another finite sequence `c` in `T` with `√(c) = √(b)` there is
+  a unique isomorphism `C_b ⊗^L_T N ≅ C_c ⊗^L_T N` over `N`. The Koszul formula uses the Koszul
+  complexes, not the quotients `T/I^n` through which Mathlib's `localCohomology` is defined.
+- **Base change.** For a ring map `T → T′` and the image `b′` of `b` in `T′`, `C_b ⊗_T T′ = C_(b′)`;
+  hence `(C_b ⊗^L_T N) ⊗^L_T T′ ≅ C_(b′) ⊗^L_(T′) (N ⊗^L_T T′)` for `N ∈ D(T)`, and
+  `C_b ⊗^L_T N′ ≅ C_(b′) ⊗^L_(T′) N′` in `D(T)` for `N′ ∈ D(T′)`. These isomorphisms match the
+  Koszul formulas over `T` and over `T′` through
+  `RHom_T(K_T(b^n), N) ⊗^L_T T′ ≅ RHom_(T′)(K_(T′)(b′^n), N ⊗^L_T T′)`.
+- **Perfect coefficients.** For a bounded complex `E` of finitely generated projective `T`-modules,
+  `C_b ⊗^L_T (E ⊗^L_T N) ≅ E ⊗^L_T (C_b ⊗^L_T N)` and
+  `RHom_T(K_T(b^n), E ⊗^L_T N) ≅ E ⊗^L_T RHom_T(K_T(b^n), N)`, compatibly with the Koszul formula.
+
+One route. The duals are `⊗_i Hom_T(K_T(b_i^n), T)` by the concatenation isomorphism of §0.K.1,
+and filtered colimits commute with tensor products, which reduces the first clause to `s = 1`.
+Every `C_b ⊗_T T[1/b_i]` is contractible, its `i`-th factor becoming an isomorphism, so the
+cohomology of `C_b ⊗^L_T N` vanishes after inverting any `b_i`, which makes it `I`-power torsion.
+The cone of `C_b ⊗^L_T N → N` is a finite iterated extension of shifts of complexes
+`N ⊗_T T[1/b_S]` with `S` nonempty, each in the image of `D(T[1/b_i]) → D(T)` for some `i ∈ S`.
+For such `X` and for `L` with `I`-power-torsion cohomology,
+`Hom_(D(T))(L, X) ≅ Hom_(D(T[1/b_i]))(L ⊗^L_T T[1/b_i], X) = 0` by the extension–restriction
+adjunction of §0.2, since `L ⊗^L_T T[1/b_i]` is acyclic. The remaining clauses are termwise
+identities of complexes.
+
+[StacksDual], Lemma 47.9.1; Tag 0A6R. [CS24], proof of Theorem 5.7.2, p.81, writes this local
+cohomology as a colimit of `RHom` out of the quotients by the powers of the ideal; the Koszul
+formula takes the place of that step and holds without weak proregularity.
+
+*Needs:* §0.K.1 (Koszul complex of a finite sequence); §0.2 (Derived tensor products on module
+derived categories); §1.1.1 (Unbounded module derived Hom); §1.3 (The derived completion
+reflector); §1.4 (The derived Koszul completion tower); Mathlib `Localization.Away`,
+`DerivedCategory`; Tau Ceti `TauCeti.cechLocalizationTerm`, `TauCeti.cechLocalizationAugmentation`,
+`TauCeti.cechLocalizationDifferential` (the complex `C_b ⊗_T M`),
+`TauCeti.injective_cechLocalizationAugmentation`,
+`TauCeti.exact_cechLocalizationAugmentation_differential` and
+`TauCeti.cechComplexLocalization_exact` (its exactness when the family generates the unit ideal, as
+the image of `b` does in `T[1/b_i]`).
+
+**Checks.**
+
+- For `s = 1` and `b = 0` over a nonzero ring, `C_0 = [T → 0]` is `T` in degree zero, so
+  `C_0 ⊗^L_T N = N`. The duals `[T → T]` have zero differential, their transitions are the identity
+  in degree zero and zero in degree one, and their colimit is `T`; a single stage would give
+  `T ⊕ T[−1]`.
+- For `b = (1)`, `C_1 = [T → T]` is the identity, hence acyclic, and so is every dual Koszul
+  complex; the only complexes with `(1)`-power-torsion cohomology are acyclic.
+- For a prime `p`, `T = ℤ`, `b = p` and `N = ℤ`, `C_p ⊗ ℤ = [ℤ → ℤ[1/p]]` has `H⁰ = 0` and
+  `H¹ = ℤ[1/p]/ℤ`, while `RHom(K(p^n), ℤ) = [ℤ → ℤ]`, multiplication by `p^n`, has `H¹ = ℤ/p^n`
+  with transitions multiplication by `p`; sending the class of `x` to `x/p^n` identifies the
+  colimit with `ℤ[1/p]/ℤ`.
+- Base change along `ℤ → ℤ/p` with `b = p` gives `b′ = 0` and `C_0 ⊗ ℤ/p = ℤ/p` in degree zero. On
+  the other side `C_p ⊗ ℤ ≅ (ℤ[1/p]/ℤ)[−1]`, and `(ℤ[1/p]/ℤ) ⊗^L_ℤ ℤ/p` is
+  `(ℤ[1/p]/ℤ)[p] = ℤ/p` in degree `−1`, the quotient of the divisible group by `p` being zero;
+  after the shift both sides are `ℤ/p` in degree zero. Tensoring only the cohomology module
+  `ℤ[1/p]/ℤ` with `ℤ/p`, underived, would give zero.
+
 ### Examples
 
 For a prime `p`, the multiplication-by-`p` tower has `H⁰(Rlim) = 0` and `H¹(Rlim) = ℤ_p/ℤ`. For
@@ -2822,6 +3115,139 @@ limits of §1.1 and, with AdicSpacesPartIV, the double-complex comparison of §S
 roadmap of RepresentationTheory uses the Matlis duality of §1.M.2. Sheaf enhancement,
 point-site identification and the affine/Spec comparison use the scope contracts above. Arithmetic
 cochains, determinants, crystalline sites and period rings use these general module constructions.
+CohomologyOfGroups uses the double-complex spectral sequence of §S.1 and the homological edge
+morphisms and five-term sequence of §0.26.
+QWittVectors uses the completion of unbounded complexes with bounded torsion of §1.10 in its
+§9.5.
+FlatCohomologyOfHenselianAndCompleteRings §3.1 uses the limits of flat systems of §1.11 and the
+descent of §1.13, and its §3.2 the hypercover descent of §1.12 and the local cohomology complexes
+of §1.14.
+
+## Scope and ownership
+
+This roadmap owns homogeneous and multiplicative polynomial laws, the non-determinant Roby algebra
+and augmentation theory, linear-functional Koszul complexes, module K-injective and K-flat models,
+simplicial polynomial resolutions, the full cotangent complex and its integral powers, the exactness
+of module-derived limits and derived completion, ordinary-module perfectness and finite models, perfect inverse-system
+effectivity, and the specified Matlis and spectral-sequence contracts. Objects and comparisons use
+Mathlib's carriers and the pinned Tau Ceti APIs. The targets of §§0.DP.1–0.DP.3, the Koszul
+complex of §0.K.1 apart from its algebra-map and mapping-cone clauses, the K-injective replacement
+functor of §0.I.1, the K-flat replacement of §0.2 with flat terms and the K-flatness and tensor
+facts it cites other than [StacksMA] Lemma 15.60.12, Lazard's theorem in §0.2.1, the
+Alexander–Whitney maps of §0.2.2, the derived Hom with its cohomology in §1.1.1, the complete
+flatness of flat modules in §1.7, and the injective hulls, completion action, finite-length
+biduality and Artinian criterion of §1.M.2 are formalised at the pinned Tau Ceti; each such target
+names its declarations, and later sections consume them from Tau Ceti (Exact supplier contracts).
+Ordinary-module perfectness here (§1.E.0) asks for finite projective terms, unlike Tau Ceti's
+`TauCeti.DerivedCategory.Bounded.perfect`, the thick closure of all projective modules, finitely
+generated or not.
+
+The generic algebra of countable module towers `ℕᵒᵖ ⥤ ModuleCat R` over an associative unital ring
+is Tau Ceti's (Exact supplier contracts): the difference map, `lim` and `lim¹`, the six-term and
+Milnor sequences, Mittag–Leffler vanishing, cofinal reindexing, the homotopy limit as the shifted
+cone of the difference map, and the derived limit functor `TauCeti.ModuleTower.derivedLimit` with
+its localization comparison, shift isomorphisms and identification with the termwise limit. The
+maps of homotopy limits induced by tower maps whose squares commute up to specified homotopies
+belong to [AlgebraicTopology](../AlgebraicTopology/README.md) Stage 6, item 0 (*Countable
+inverse-system algebra*, its homotopy-commuting product squares). Section 1.1 here owns the
+exactness of the derived limit, its cone comparison for chain maps of towers, and its compatibility
+with the Milnor, cofinal and homotopy-square maps. Topological tower adapters remain with AlgebraicTopology Stages 2–3 and
+Stage 6. Citations of §1.T.1 (*Towers, `lim` and `lim¹`*, with its targets *lim and lim¹ of a tower*, *Mittag-Leffler towers*, *Mittag-Leffler
+towers have vanishing lim¹*, *The six-term sequence of lim and lim¹*, *The Milnor sequence for
+towers of complexes*) resolve to the Tau Ceti tower declarations listed in Exact supplier contracts.
+
+Other roadmaps cite objects of this roadmap by the Lean names in the left column; each resolves to
+the section, or the pinned declaration, in the right column.
+
+| Cited names | Resolve to |
+| --- | --- |
+| `PD.augmentation`, `PD.augmentationIdeal` | §0.DP.3: Tau Ceti `DividedPowerAlgebra.augmentation` and `DividedPowerAlgebra.augmentationIdeal` |
+| `moduleKInjectiveReplacement` | §0.I.1: Tau Ceti `CochainComplex.exists_quasiIso_isKInjective` and `TauCeti.kInjectiveReplacement` |
+| `Algebra.CotangentComplex.PolynomialResolution`, `Algebra.CotangentComplex.PolynomialResolution.comparison`, `Algebra.CotangentComplex.PolynomialResolution.toQuasiIso` | §0.1 |
+| `DerivedDeRham.derivedTensor`, `derivedTensor_flatModel`, `derivedTensor_triangulated`, `derivedTensor_kFlatColimit`, `derivedTensor_kFlatRealization` | §0.2: the bifunctor, whose existence is the headline `DerivedDeRham.hasLeftDerivedFunctor₂_tensor`, its bounded-above flat model, its exactness, and K-flatness of filtered colimits and of totalizations |
+| `test_derived_tensor_unbounded_flat` | §0.2: the Check on the bi-infinite `ℤ/4` complex with every differential multiplication by `2`, acyclic and termwise free but not K-flat |
+| `DerivedDeRham.leftDerivedNonadditive` | §0.3 |
+| `Algebra.CotangentComplex.homologyZeroIso`, `Algebra.CotangentComplex.arrowFunctor`, `Algebra.CotangentComplex.map`, `Algebra.CotangentComplex.resolutionIso`, `arrowResolution`, `resolutionRings`, `resolutionRingMap`, `resolutionRingMap_identity`, `resolutionRingMap_composition`, `resolutionRingMap_zero_target`, `arrowModel`, `arrowModelMap`, `arrowModelMap_tmul`, `termIso`, `face_tmul`, `cotangent_model_test_two_faces` | §0.4: the full cotangent complex, the map `L_(B/A) ⊗^L_B B′ → L_(B′/A′)` induced by a commutative square with its identity and composition laws, the differential model given by any polynomial resolution, the arrow-category model and its Checks |
+| `Algebra.CotangentComplex.SquareZeroExtension`, `Algebra.CotangentComplex.extensionCategory`, `Algebra.CotangentComplex.extensionCategory_zero`, `Algebra.CotangentComplex.extensionCategory_polynomial`, `extensionSetoid`, `Algebra.CotangentComplex.extensionClass`, `Algebra.CotangentComplex.extensionClass_mk`, `Algebra.CotangentComplex.exal_add_representative`, `Algebra.CotangentComplex.morphismObstruction`, `Algebra.CotangentComplex.morphismObstruction_cocycle`, `derivationZero`, `derivationPostcompose` | §0.5 |
+| `Algebra.CotangentComplex.extZero`, `Algebra.CotangentComplex.extOne`, `Algebra.CotangentComplex.extensionClass_add`, `Algebra.CotangentComplex.conormalComparison`, `Algebra.CotangentComplex.conormalComparison_extensionClass`, `conormalComparison_zero`, `conormalComparison_identity`, `conormalComparison_zmodNine` | §0.6 |
+| `Algebra.CotangentComplex.homologyOneIso` | §0.7 |
+| `Algebra.CotangentComplex.transitivityTriangle`, `Algebra.CotangentComplex.transitivityFirst`, `Algebra.CotangentComplex.transitivityFirst_tmul`, `Algebra.CotangentComplex.transitivitySecond`, `Algebra.CotangentComplex.transitivitySecond_apply`, `transitivityFirst_identity`, `transitivityFirst_zero_source`, `transitivityFirst_polynomial`, `transitivitySecond_identity`, `transitivitySecond_zero_target`, `transitivitySecond_regular_quotient` | §0.8 |
+| `Algebra.CotangentComplex.diagonalComparison`, `diagonalModel` | §0.9 |
+| `Algebra.CotangentComplex.baseChange` | §0.10 |
+| `Algebra.CotangentComplex.filteredColimit` | §0.11 |
+| `Algebra.CotangentComplex.smooth` | §0.12 |
+| `Algebra.CotangentComplex.regularQuotient` | §0.13 |
+| `DerivedDeRham.derivedExteriorPower` | §0.14 |
+| `Algebra.CotangentComplex.flatDeformation`, `Algebra.CotangentComplex.liftMorphism`, `Algebra.CotangentComplex.kernelExtensionClass`, `Algebra.CotangentComplex.kernelExtensionClass_zero`, `Algebra.CotangentComplex.deformationObstruction`, `Algebra.CotangentComplex.deformationObstruction_zero`, `Algebra.CotangentComplex.derivationEvaluation`, `Algebra.CotangentComplex.derivationEvaluation_differential`, `Algebra.CotangentComplex.derivationEvaluation_zero`, `Algebra.CotangentComplex.transitivityConnecting`, `Algebra.CotangentComplex.transitivityConnecting_triangle`, `Algebra.CotangentComplex.transitivityConnecting_identity_source`, `Algebra.CotangentComplex.transitivityTriangle_cone_sign`, `Algebra.CotangentComplex.polynomialLift_sign`, `Algebra.CotangentComplex.polynomialLift_positive` | §0.25 |
+| `DoubleComplex.totalCohomology_of_exact_rows`, `DoubleComplex.edgeBottom`, `DoubleComplex.edgeLeft`, `DoubleComplex.spectralSequence_map` | §S.1: the exact-rows comparison, the edge morphisms and naturality |
+| `CompactCoefficients.Tower`, `CompactCoefficients.Tower.toModuleFunctor`, `CompactCoefficients.Tower.limComparison`, `CompactCoefficients.Tower.limOneComparison` | Tau Ceti `TauCeti.ModuleTower` over `ℤ`, with `TauCeti.ModuleTower.lim` and `TauCeti.ModuleTower.limOne` |
+| `CompactCoefficients.Tower.lim`, `CompactCoefficients.Tower.limOne`, `CompactCoefficients.Tower.shift`, `ModuleTower.Product`, `ModuleTower.lim`, `ModuleTower.limOne`, `ModuleTower.shift`, `ModuleTower.productMap`, `ModuleTower.limMap`, `ModuleTower.limOneMap` | Tau Ceti `TauCeti.ModuleTower.lim`, `TauCeti.ModuleTower.limOne`, the product `TauCeti.ModuleTower.Product` of the terms, the difference map `TauCeti.ModuleTower.shift` on it, and the maps `TauCeti.ModuleTower.productMap`, `TauCeti.ModuleTower.limMap` and `TauCeti.ModuleTower.limOneMap` induced by a map of towers; over `ℤ` for the `CompactCoefficients` names |
+| `CompactCoefficients.Tower.isMittagLeffler_of_finite` | Tau Ceti `TauCeti.ModuleTower.isMittagLeffler_of_isArtinian` (finite abelian groups are Artinian `ℤ`-modules) |
+| `CompactCoefficients.Tower.limOne_subsingleton_of_isMittagLeffler`, `CompactCoefficients.Tower.limOne_exact` | Tau Ceti `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`; for a levelwise short exact sequence of towers, `TauCeti.ModuleTower.exact_limOneMap` (exactness at the middle `lim¹`) with `TauCeti.ModuleTower.limOneMap_surjective`; over `ℤ` |
+| `DerivedDeRham.derivedLimit` | Tau Ceti `TauCeti.ModuleTower.derivedLimit` |
+| `derivedLimit_surjective`, `derivedLimit_milnor`, `limOne_mul_p`, `mulTower` | §1.1: the degreewise-surjective model with its Milnor maps, and the Check on the tower `ℤ ← ℤ ← ⋯` with every transition multiplication by a prime `p` (`lim = 0`, `lim¹ ≅ ℤ_p/ℤ ≠ 0`) |
+| `DerivedDeRham.moduleDerivedHom` | Tau Ceti `TauCeti.derivedHom` (§1.1.1) |
+| `DerivedDeRham.completionAdjunction` | §1.3, `DerivedDeRham.derivedCompleteness_isRightAdjoint` |
+| `DerivedDeRham.completeNakayama` | §1.3, derived Nakayama, stated on a K-flat model |
+| `DerivedDeRham.koszulCompletionTower` | §1.4 |
+| `DerivedDeRham.ordinaryQuotientCompletion` | §1.5: the headlines `DerivedDeRham.ordinaryQuotientCompletion` (Noetherian `A`), `DerivedDeRham.ordinaryQuotientCompletion_of_boundedTorsion` (`I = (f)` with bounded `f`-power torsion) and `DerivedDeRham.ordinaryQuotientCompletion_of_isWeaklyRegular` (`I` generated by a weakly regular sequence), with `DerivedDeRham.nonempty_ordinaryQuotientCompletionHomologyIso` for finite cohomology over a Noetherian ring, stated on a K-flat model |
+| `DerivedDeRham.simplicialRingCompletion`, `ringCompletionUnit` | §1.6 |
+| `DerivedDeRham.completeFlatness`, `DerivedDeRham.completeFlatBaseChange` | §1.7 |
+| `DerivedDeRham.boundedTorsionCriterion` | §1.8; for modules, `DerivedDeRham.isAdicComplete_of_isCompletelyFlatModule` and `DerivedDeRham.isCompletelyFlatModule_of_isAdicComplete` |
+| `DerivedDeRham.completeFlatDescent` | §1.9 |
+| `PerfectComplex.IsPerfect`, `isPerfect_baseChange` | §1.E.0: `DerivedDeRham.IsPerfect` and `DerivedDeRham.isPerfect_baseChange`, perfection under derived extension of scalars, stated on a bounded-above finite-free model |
+| `HasTorAmplitude`, `finiteFreeBaseChangeModel` | §1.E.0: Tor amplitude `[a, b]` over a commutative ring, and the finite-free base-change comparison, by which the termwise scalar extension `DerivedDeRham.complexBaseChange` of a bounded-above finite-free model computes derived base change |
+| `PerfectSystem`, `FiniteFreeSystemModel` | §1.E.0, *Compatible finite-free models*: a compatible perfect system over a ring tower with its specified derived reductions, and its compatible bounded-above finite-free models |
+| `DerivedDeRham.perfectInverseSystemEffectivity` | §1.E.1 |
+
+The sheaf enhancement, point-site and affine comparisons belong to EnhancedDerivedSheaves
+§§0.1–0.3 and E1.F3.H1/E1.8.DMA.1. The DG/module realization, dualizable comparison and traces
+belong to EtaleCohomologyFoundations F.10.3: its realization is an equivalence onto the full
+subcategory of ordinary perfect module complexes, natural in maps and coefficients and compatible
+with shifts, scalar extension, tensor, duals and finite filtrations; on finite-projective
+representatives its trace is the alternating termwise trace. KhovanovHomology K5 owns its bounded
+projective resolution model over the dual numbers, with quantum gradings, dot actions and the
+connected-sum comparison; §0.2 here supplies the comparison with general module-derived tensor.
+
+## Exact supplier contracts
+
+The tower algebra and the derived limit are Tau Ceti's; the homotopy-square maps of towers are
+AlgebraicTopology Stage 6, item 0. Other targets use Mathlib, implemented Tau Ceti APIs and earlier
+sections here. Missing constructions specified above are targets in Tau Ceti; adopt Mathlib's design
+and declarations as they become available. The README is definitive; `Suggested.lean` states only
+the headline theorems that are statable against the pinned libraries, with the few definitions they need.
+
+| Supplier | Exact input |
+| --- | --- |
+| From TauCetiRoadmap.AlgebraicTopology, Stage 6, item 0 (*Countable inverse-system algebra*) | The maps of homotopy limits induced by maps of towers of complexes whose squares commute up to specified homotopies, with their composition law and the homotopies induced by compatible second homotopies; see the subsection below. Used in §1.1. |
+| From Tau Ceti module towers | In `TauCeti.Algebra.Category.ModuleCat.Tower`: `TauCeti.ModuleTower` (`ℕᵒᵖ ⥤ ModuleCat R` over any `[Ring R]`), the product `TauCeti.ModuleTower.Product` of its terms, its difference map `TauCeti.ModuleTower.shift` on that product, `δ(x)_n = x_n − φ_n(x_(n+1))`, with kernel `TauCeti.ModuleTower.lim` and cokernel `TauCeti.ModuleTower.limOne`, the induced maps `TauCeti.ModuleTower.productMap`, `TauCeti.ModuleTower.limMap` and `TauCeti.ModuleTower.limOneMap`; the six-term connecting map `TauCeti.ModuleTower.connecting` with `TauCeti.ModuleTower.exact_limMap_connecting`, `TauCeti.ModuleTower.exact_connecting_limOneMap`, `TauCeti.ModuleTower.exact_limOneMap`, `TauCeti.ModuleTower.limOneMap_surjective` and `TauCeti.ModuleTower.connecting_naturality`; `TauCeti.ModuleTower.IsMittagLeffler` with `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`; the Milnor sequences of towers of complexes `TauCeti.ComplexTower` under degreewise surjectivity of the difference map, `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim` and `TauCeti.ComplexTower.homologyToLim_surjective`, natural by `TauCeti.ComplexTower.homologyToLim_naturality` and `TauCeti.ComplexTower.limOneToHomology_naturality`; the cofinal comparisons `TauCeti.ModuleTower.limSubsequenceEquiv`, `TauCeti.ModuleTower.limOneSubsequenceEquiv` and `TauCeti.ComplexTower.limComplexSubsequenceIso`; and, in `Tower.DerivedLimit`, the homotopy limit `TauCeti.ModuleTower.homotopyLimitFunctor`, the derived limit `TauCeti.ModuleTower.derivedLimit` with `TauCeti.ModuleTower.derivedLimitFactors` (`Q ⋙ Rlim ≅ holim ⋙ Q`), its `Functor.CommShift ℤ` instance, the projections `TauCeti.ModuleTower.derivedLimitπ`, the comparison `TauCeti.ModuleTower.homotopyLimitLift` and `TauCeti.ModuleTower.derivedLimitIsoLimComplex` (`Rlim K ≅ lim K` when every term has vanishing `lim¹`); in `Tower.Reduction`, the reduction functor `TauCeti.ModuleTower.reductionFunctor I` sending a module `M` to its tower `n ↦ M/I^(n+1)M` with the quotient maps as transitions. Used in §§1.1–1.6 and 1.9, and through §1.1 in Layer 4. |
+| From Mathlib polynomial laws and divided powers | `PolynomialLaw`, its scalar-extension evaluation, identity and composition; `DividedPowerAlgebra`, generators, lift and map, the zero-ideal PD structure and kernel/span APIs, on which the Tau Ceti divided-power declarations below are built. |
+| From Tau Ceti polynomial laws and divided powers | In `TauCeti.RingTheory.PolynomialLaw`: `PolynomialLaw.IsHomogeneousOfDegree`, `PolynomialLaw.IsMultiplicative` and `PolynomialLaw.algHomEquiv`. In `TauCeti.RingTheory.DividedPowerAlgebra`: `DividedPowerAlgebra.homogeneousSubmodule`, `DividedPowerAlgebra.mapHomogeneousSubmodule`, `DividedPowerAlgebra.isInternal_homogeneousSubmodule`, the universal law `DividedPowerAlgebra.gamma` with `DividedPowerAlgebra.gamma_toFun_sum_tmul`, `DividedPowerAlgebra.homogeneousLawEquiv`, `DividedPowerAlgebra.baseChangeHomogeneousEquiv`, `DividedPowerAlgebra.homogeneousTensorMap`, `DividedPowerAlgebra.RobyAlgebra` with `DividedPowerAlgebra.RobyAlgebra.algHomEquiv`, `DividedPowerAlgebra.symmetricTensorEquiv`, and the augmentation theory `DividedPowerAlgebra.augmentation`, `DividedPowerAlgebra.augmentationIdeal`, `DividedPowerAlgebra.augmentationIdeal_eq_span`, `DividedPowerAlgebra.augmentationSplitting`, `DividedPowerAlgebra.map_algebraMap_inf_augmentationIdeal_eq_mul` and `DividedPowerAlgebra.dp_two_not_mem_span_dp_one`. These formalise §§0.DP.1–0.DP.3. |
+| From Tau Ceti replacements, derived Hom and flat modules | `CochainComplex.exists_quasiIso_isKInjective` (`TauCeti.Algebra.Homology.ModuleCat.KInjective`, any `[Ring R]`); the replacement functor `TauCeti.kInjectiveReplacement`, right adjoint to `DerivedCategory.Qh` by `TauCeti.kInjectiveReplacementAdjunction`, and `CochainComplex.IsKInjective.exists_homotopyEquiv` (`TauCeti.Algebra.Homology.DerivedCategory.KInjective`); the derived Hom `TauCeti.derivedHom` with `TauCeti.derivedHomHomologyLinearEquiv` (`TauCeti.Algebra.Homology.DerivedCategory.DerivedHom`); `CochainComplex.IsKFlat` with `CochainComplex.quasiIso_id_tensorHom`, `CochainComplex.isKFlat_of_boundedAbove_flat`, `CochainComplex.isKFlat_shift`, `CochainComplex.isKFlat_mappingCone` and `CochainComplex.isKFlat_of_isColimit` (`TauCeti.Algebra.Homology.Monoidal.KFlat.Basic`), the Koszul symmetry `TauCeti.koszulSymmetricCategory` of `CochainComplex (ModuleCat R) ℤ` for commutative `R` (`TauCeti.Algebra.Homology.Monoidal.Braiding`), and `CochainComplex.exists_quasiIso_isKFlat_moduleCat` (`TauCeti.Algebra.Homology.ModuleCat.KFlat`); the cell-attachment resolution `CochainComplex.kFlatResolution` built from epimorphisms `E X → X`, with its instances `CochainComplex.kFlatResolution.quasiIso_π`, `CochainComplex.isKFlat_kFlatResolution` and `CochainComplex.preservesFiniteLimits_tensorLeft_kFlatResolution_X` (`TauCeti.Algebra.Homology.Monoidal.KFlat.Resolution`), read through Mathlib's `Module.Flat.iff_preservesFiniteLimits_tensorLeft`; Lazard's theorem `TauCeti.flatModuleFilteredFree` on the filtered category `TauCeti.FiniteFreeOver` (`TauCeti.Algebra.Category.ModuleCat.Flat.FilteredFree`, any `[Ring R]`); `ModuleCat.isZero_Tor_succ_of_flat` (`TauCeti.Algebra.Category.ModuleCat.Monoidal.Tor`). These formalise the K-injective replacement of §0.I.1, the derived Hom of §1.1.1 without its tensor adjunction, the K-flat replacement of §0.2 with flat terms and the K-flatness and tensor facts §0.2 cites from [StacksMA] Lemmas 15.60.2, 15.60.5, 15.60.7 and 15.60.8, §0.2.1, and, with Mathlib's `Module.Flat.baseChange`, the complete flatness of flat modules in §1.7. `CochainComplex.IsKFlat` with `CochainComplex.exists_quasiIso_isKFlat_moduleCat` also carries the K-flat models on which §§1.3, 1.5 and 1.8 state derived Nakayama, the ordinary-quotient comparisons and the amplitude bound. |
+| From Tau Ceti spectral sequences | The spectral sequence `CochainComplex.spectralSequence` of a filtered cochain complex `CochainComplex.filtrationFunctor`, with its abutment `CochainComplex.filtrationAbutmentIso` and stabilization `CochainComplex.filtrationSpectralSequencePageXIsoEInfty` (`TauCeti.Algebra.Homology.SpectralSequence.Filtered`); for a first-quadrant homological bicomplex in `HomologicalComplex₂ C (down ℕ) (down ℕ)`, `HomologicalComplex₂.rowFiltrationSpectralSequence` and `HomologicalComplex₂.columnFiltrationSpectralSequence`, their first pages `HomologicalComplex₂.rowFiltrationSpectralSequenceFirstPageXIso` and `HomologicalComplex₂.columnFiltrationSpectralSequenceFirstPageXIso`, abutments `HomologicalComplex₂.rowFiltrationAbutmentIso` and `HomologicalComplex₂.columnFiltrationAbutmentIso`, and convergence `HomologicalComplex₂.rowFiltrationSpectralSequencePageXIsoEInfty`, `HomologicalComplex₂.isZero_rowFiltration_abutmentFiltration` and `HomologicalComplex₂.isIso_rowFiltration_abutmentFiltrationι` (`TauCeti.Algebra.Homology.SpectralSequence.Bicomplex.Basic`). Consumed in §S.1. |
+| From Mathlib exterior powers and regular sequences | `ExteriorAlgebra.exteriorPower`, multilinear generators and maps, `RingTheory.Sequence.IsWeaklyRegular`, `Fintype.linearCombination`; the Koszul complexes below are built on them. |
+| From Tau Ceti Koszul complexes | In `TauCeti.RingTheory.KoszulComplex`: the Koszul complex `TauCeti.koszulComplex φ` of a linear functional `φ : M → R`, an `ℕ`-indexed chain complex with terms `⋀ⁿ M` and differential the contraction by `φ`, with its first differential `TauCeti.zeroEquiv_koszulDifferential_zero`, the induced chain maps `TauCeti.koszulComplex.map` (with `TauCeti.koszulComplex.map_id` and `TauCeti.koszulComplex.map_comp`), the null-homotopy `TauCeti.koszulComplex.smulHomotopy` of multiplication by `φ(m)`, the zeroth homology `TauCeti.koszulComplex.homologyZeroEquivSpan` of a finite sequence, the tensor decompositions `TauCeti.koszulComplex.tensorIso` and `TauCeti.koszulComplex.tensorIsoAppend`, and acyclicity for weakly regular sequences `TauCeti.koszulComplex.exactAt_of_isWeaklyRegular`. These formalise §0.K.1 apart from its algebra-map and mapping-cone clauses; consumed in §§1.3–1.5. |
+| From Tau Ceti simplicial objects | The Alexander–Whitney map `CategoryTheory.SimplicialObject.alexanderWhitney` from the alternating face complex of `X ⊗ Y` to the tensor product of those of `X` and `Y`, natural by `CategoryTheory.SimplicialObject.alexanderWhitney_naturality` (`TauCeti.AlgebraicTopology.SimplicialObject.AlexanderWhitney`); the diagonal `CategoryTheory.SimplicialObject.diag` and the double complex `CategoryTheory.SimplicialObject.doubleComplex` of a bisimplicial object, and the Alexander–Whitney chain map `CategoryTheory.SimplicialObject.diagAlexanderWhitney` from the alternating face complex of the diagonal to the total complex, natural by `CategoryTheory.SimplicialObject.diagAlexanderWhitney_naturality` (`TauCeti.AlgebraicTopology.SimplicialObject.Bisimplicial`); the Eilenberg–Zilber theorem for free simplicial modules on simplicial sets, the shuffle map `SSet.shuffle` (`TauCeti.AlgebraicTopology.SimplicialSet.Shuffle`) and the homotopy equivalence `SSet.eilenbergZilberHomotopyEquiv` between the chains of a product and the tensor product of chains (`TauCeti.AlgebraicTopology.SimplicialSet.EilenbergZilber`), which §0.2.2 extends to arbitrary simplicial modules; the symmetric power functor `ModuleCat.symmetricPower.functor` (`TauCeti.Algebra.Category.ModuleCat.SymmetricPower.Basic`). Consumed in §§0.2.2 and 0.17. |
+| From Mathlib homological and categorical algebra | Complexes, quasi-isomorphisms, K-injectivity, enough injectives in module categories, `DerivedCategory`, `DerivedCategory.Q`, single and homology functors, Dold–Kan with `AlgebraicTopology.DoldKan.Γ₀`, combinatorial simplicial homotopies `CategoryTheory.SimplicialObject.Homotopy` with `CategoryTheory.SimplicialObject.Homotopy.whiskerRight` (a functor applied levelwise carries homotopies) and `CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy` (the induced chain homotopy of alternating face complexes), used in §0.3, the exterior power functor `ModuleCat.exteriorPower.functor`, augmented simplicial objects, filtered colimits, tensor, Hom and `CategoryTheory.Tor`; the left derived functor API `CategoryTheory.Functor.HasLeftDerivedFunctor`, `CategoryTheory.Functor.IsLeftDerivedFunctor` and `CategoryTheory.Functor.totalLeftDerived` (`Mathlib.CategoryTheory.Functor.Derived.LeftDerived`) with its two-variable form `CategoryTheory.Functor.HasLeftDerivedFunctor₂`, `CategoryTheory.Functor.IsLeftDerivedFunctor₂` and `CategoryTheory.Functor.leftDerived₂` (`Mathlib.CategoryTheory.Functor.Derived.LeftDerivedTwo`), a right Kan extension along the localization, unique up to unique isomorphism; `CategoryTheory.Functor.mapDerivedCategory` of an exact functor (`Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor`), applied in §0.2 to `ModuleCat.restrictScalars`, which is exact (`Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact`), and `ModuleCat.extendScalars`; for the adjunction of §0.2, `ModuleCat.extendRestrictScalarsAdj` (`Mathlib.Algebra.Category.ModuleCat.ChangeOfRings`), `CategoryTheory.Adjunction.derived` (`Mathlib.CategoryTheory.Functor.Derived.Adjunction`: an adjunction induces one between a left derived functor of the left adjoint and a right derived functor of the right adjoint when each stays derived after composition with the other), `CategoryTheory.Functor.isRightDerivedFunctor_of_inverts` (`Mathlib.CategoryTheory.Functor.Derived.PointwiseRightDerived`), and left derivability structures `CategoryTheory.LocalizerMorphism.IsLeftDerivabilityStructure` with `CategoryTheory.LocalizerMorphism.IsLeftDerivabilityStructure.mk'` (`Mathlib.CategoryTheory.Localization.DerivabilityStructure.Constructor`) and `CategoryTheory.LocalizerMorphism.Derives.isLeftDerivedFunctor_iff_isIso` (`Mathlib.CategoryTheory.Localization.DerivabilityStructure.Derives`). §§0.1–0.3 and 1.1.1 construct the derived operations from the Tau Ceti replacements. |
+| From Mathlib cotangent and flatness inputs | `Algebra.Extension`, `Algebra.H1Cotangent`, Kähler differentials, Jacobi–Zariski, `Derivation`, `derivationToSquareZeroEquivLift`, `Module.Flat.exists_factorization_of_finitePresentation`, finite free modules, localizations and smoothness. §§0.4–0.17 and 0.25 construct the full complex, powers and deformation theory. |
+| From Mathlib towers, completion and spectral objects | Abelian groups, `CategoryTheory.Functor.IsMittagLeffler`, exact products, snake lemma, `AdicCompletion`, spectral objects and `HomologicalComplex₂.total`; §§1.1–1.9, 1.E.0–1.E.1, 1.M.1–1.M.2 and S.1 construct the additional limits, completions, duality and edge maps. |
+| From Tau Ceti Artin–Rees | `TauCeti.ArtinRees.exists_controlled_lift` in `TauCeti.RingTheory.Ideal.ArtinRees`: controlled lifts in finite modules over Noetherian rings, used in §1.5 to make higher Koszul homology pro-zero. |
+| From Tau Ceti injective envelopes and Matlis duality | `TauCeti.IsInjectiveEnvelope`, `isEssential_range` and `exists_linearEquiv` in `TauCeti.Algebra.Module.Injective.Envelope.Basic`: essential injective embeddings and uniqueness; hull existence `TauCeti.exists_isInjectiveEnvelope` and its form inside a given injective module `TauCeti.exists_isInjectiveEnvelope_submodule` (`TauCeti.Algebra.Module.Injective.Envelope.Existence`); the action `TauCeti.AdicCompletion.torsionModule` of the `I`-adic completion on a module whose elements are killed by powers of `I` (`TauCeti.RingTheory.AdicCompletion.Torsion`); in `TauCeti.RingTheory.MatlisDuality.FiniteLength`, the residue-field duality `TauCeti.residueFieldLinearMapEquiv`, injectivity of evaluation into the double dual for every module `TauCeti.injective_applyₗ_of_injective`, preservation of length `TauCeti.IsInjectiveEnvelope.length_linearMap` and biduality for modules of finite length `TauCeti.IsInjectiveEnvelope.bijective_applyₗ`; and the Artinian criterion `TauCeti.IsInjectiveEnvelope.isArtinian_of_finite_adicCompletion_linearMap` (`TauCeti.RingTheory.MatlisDuality.Artinian`). Consumed in §§1.M.1–1.M.2. |
+| From Tau Ceti pseudo-coherent modules | `TauCeti.Huber.IsPseudoCoherentOver A M m`, existence of a finite free resolution of `M` exact up to length `m` (`TauCeti.Algebra.Module.PseudoCoherent.Basic`, any `[Ring A]`), with `TauCeti.Huber.IsPseudoCoherentOver.of_isNoetherianRing` (finite modules over Noetherian rings, `m = ⊤`) and the resolving chain complex `TauCeti.Huber.IsPseudoCoherentOver.exists_quasiIso_single₀` (`TauCeti.Algebra.Module.PseudoCoherent.ChainComplex`). Consumed in §1.E.0 for modules in degree zero. |
+
+### From TauCetiRoadmap.AlgebraicTopology
+
+[AlgebraicTopology](../AlgebraicTopology/README.md) Stage 6, item 0 (*Countable inverse-system
+algebra*) owns the maps of homotopy limits induced by a map of towers of complexes
+whose squares commute up to specified homotopies: these cone maps retain the specified square
+homotopies in their composition law, and compatible second homotopies induce homotopies between
+them. Its statements are consumed as written there and are not repeated here; §1.1 requires the
+localization comparison to intertwine them. Their pinned input is Tau Ceti's fibre map of a square
+commuting up to a specified homotopy, `CochainComplex.mappingCocone.mapOfHomotopy` with
+`CochainComplex.mappingCocone.mapOfHomotopy_comp` and
+`CochainComplex.mappingCocone.mapOfHomotopyHomotopy`
+(`TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Homotopy`). The generic tower algebra,
+its Milnor sequences and the derived limit are consumed from Tau Ceti (table above).
 
 ## References
 
@@ -2867,6 +3293,10 @@ the author corrections [IllusieI] and [IllusieII].
 - **StacksMA**: The Stacks Project Authors, *More on Algebra* (Chapter 15).
 - **StacksSimp**: The Stacks Project Authors, *Simplicial Methods* (Chapter 14).
 - **StacksSites**: The Stacks Project Authors, *Cohomology on Sites* (Chapter 21).
+- **CS24**: Kęstutis Česnavičius and Peter Scholze, *Purity for flat cohomology*.
+  arXiv:1912.10932v3, 26 April 2023; preprint pagination.
+- **Y18**: Amnon Yekutieli, *Flatness and completion revisited*. arXiv:1606.01832v3, 6 September
+  2017; numbering differs from published 2018 paper.
 
 [AffineCrystalline]: https://github.com/daddeziomath/affine-crystalline
 [BL22]: https://arxiv.org/pdf/2201.06120v1
@@ -2894,3 +3324,5 @@ the author corrections [IllusieI] and [IllusieII].
 [StacksMA]: https://stacks.math.columbia.edu/download/more-algebra.pdf
 [StacksSimp]: https://stacks.math.columbia.edu/download/simplicial.pdf
 [StacksSites]: https://stacks.math.columbia.edu/download/sites-cohomology.pdf
+[CS24]: https://arxiv.org/pdf/1912.10932v3
+[Y18]: https://arxiv.org/pdf/1606.01832v3

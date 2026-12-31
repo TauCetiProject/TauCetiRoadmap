@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"BooleanFunctionAnalysis","to_sha":"42c232351753f8efa24db70069ad189c0c6b22a0","ts":"2026-12-24T19:58:16Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"}],"readme_sha":"2085d49ddac2cf62f93a5ac06e1d25b663e027770c258fd05e906e18aa3de640","roadmap":"BooleanFunctionAnalysis","to_sha":"42c232351753f8efa24db70069ad189c0c6b22a0"}-->
+# Status: BooleanFunctionAnalysis
+
+This file documents the status of the BooleanFunctionAnalysis roadmap up until `42c2323` (2026-12-24T19:58:16Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Every layer of the roadmap is done. The four headline theorems are proved as the README states them: the Poincaré and edge-isoperimetric inequalities, hypercontractivity, the theorem of Kahn, Kalai and Linial, and Kalai's formula with Arrow's theorem. Friedgut's junta theorem and the consequences of hypercontractivity are proved as well.
+
+### Named results
+
+- **The theorem of Kahn, Kalai and Linial** ([`exists_log_div_le_influence`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/KahnKalaiLinial.html#TauCeti.exists_log_div_le_influence)) — on a cube of positive dimension n, every sign-valued function has a coordinate of influence at least Var[f]·ln n/(5n). It is derived from the [edge-isoperimetric form](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/KahnKalaiLinial.html#TauCeti.exists_nine_div_sq_mul_rpow_neg_le_influence), which gives a bound of (9/r²)·9⁻ʳ with r the ratio of total influence to variance. The [tribes functions](https://taucetiproject.org/docs/TauCeti/Examples/Analysis/Fourier/BooleanCube/Tribes.html#TauCeti.Examples.BooleanCube.influence_tribes_le_five_mul_variance_mul_log_div) show the order ln n/n cannot be improved.
+- **Friedgut's junta theorem** ([`exists_junta_dens_ne_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Friedgut.html#TauCeti.exists_junta_dens_ne_le)) — suppose a sign-valued function has total influence at most ε(k + 1). Then it agrees with a sign-valued function of its influential coordinates outside a fraction 2ε of the cube.
+- **The hypercontractive inequality** ([`cubeNorm_noise_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Hypercontractivity.html#TauCeti.cubeNorm_noise_le)) — for 1 ≤ p ≤ q with q > 1 and ρ²(q − 1) ≤ p − 1, the noise operator does not increase norms from Lᵖ to Lᵠ. It builds on Bonami's two-point inequality.
+- **Arrow's theorem** ([`exists_eq_walsh_singleton_of_forall_naeProfiles`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Arrow.html#TauCeti.exists_eq_walsh_singleton_of_forall_naeProfiles)) — a single sign-valued rule that never gives an irrational outcome among three candidates is a coordinate function or its negative. It is deduced from [Kalai's formula](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Arrow.html#TauCeti.card_filter_naeProfiles_div), which says the probability of an irrational outcome is 3/4 − (3/4)·Stab₋₁/₃(f).
+- **The edge-isoperimetric inequality** ([`two_mul_dens_mul_logb_inv_le_totalInfluence`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/EdgeIsoperimetric.html#TauCeti.two_mul_dens_mul_logb_inv_le_totalInfluence)) — a sign-valued function equal to −1 on a fraction α of the cube has total influence at least 2α log₂(1/α). Subcubes attain it.
+
+### Notable definitions and infrastructure
+
+- **Walsh characters and coefficients** ([`walsh`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Walsh.html#TauCeti.walsh), [`walshCoeff`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Walsh.html#TauCeti.walshCoeff)) — with Plancherel's identity, they turn every spectral statement in the roadmap into a weighted sum of squared coefficients.
+- **The noise operator and noise stability** ([`noise`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Noise/Basic.html#TauCeti.noise), [`noiseStability`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Noise/Stability.html#TauCeti.noiseStability)) — the operator multiplies the coefficient at S by ρ^|S|. It is the common language of Kalai's formula, hypercontractivity and the influence theorems.
+- **Small sets are noise sensitive** ([`noiseStability_le_rpow`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Hypercontractivity.html#TauCeti.noiseStability_le_rpow)) — a function with |f| ≤ 1 has noise stability at most (𝔼|f|)^(2/(1+ρ)). Applied to the derivative in a coordinate direction, it gives the [damped-weight bound](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Hypercontractivity.html#TauCeti.sum_pow_mul_sq_walshCoeff_le_influence_rpow) on which KKL and the junta theorem both run.
+
+### Roadmap coverage
+
+Layers 1 to 6 are all done. Layer 1 covers the Walsh expansion and convolution, and Layer 2 influences, Poincaré with its equality case and edge-isoperimetry. Layer 3 is the noise operator, with coordinate functions maximizing stability, and Layer 6 is the linearity test with Kalai's formula and Arrow's theorem. Layer 4 now includes the moment bounds for bounded degree, small-set noise sensitivity and the [level-k inequality](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Hypercontractivity.html#TauCeti.sum_filter_card_le_sq_walshCoeff_le). The last two are stated for |f| ≤ 1, a little more generally than the README's {−1, 0, 1} and {0, 1}. Layer 5 includes the damped-weight bound and both forms of KKL. It also has both parts of 5.4: the [ε bound on the weight outside the influential set](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Friedgut.html#TauCeti.sum_sq_walshCoeff_le_of_not_subset_influentialSet) and the 2ε junta theorem. The junta theorem's hypothesis, ε(k + 1), is weaker than the README's εk. The README's worked examples are formalized: majority, conjunction, subcubes and tribes. The parity example is covered by the influences of a [Walsh character](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BooleanCube/Influence.html#TauCeti.influence_walsh).
+
+## The frontier
+
+- **No roadmap target remains open.** I searched the tree index for every milestone of Layers 1 to 6 and found each one realised.
+- **Strengthenings the README sets aside** — the README asks only for the constant 2ε in Friedgut's theorem, not the ε of O'Donnell's book, and explicitly puts these outside its scope: sharp constants in KKL, biased measures and general product spaces, the theorems of Friedgut–Kalai–Naor and Bourgain, and Arrow's theorem with three different rules or in quantitative form. None of them is a target, and taking any of them up would need a new roadmap.

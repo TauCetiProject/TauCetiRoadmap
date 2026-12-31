@@ -1,0 +1,12 @@
+# Progress log: HigherTeichmullerTheoryDictionary
+
+An append-only record of what landed on the HigherTeichmullerTheoryDictionary roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"4f4087843955f74e9cbe216977d602bd0da5ef99","prs":[74834],"roadmap":"HigherTeichmullerTheoryDictionary","to_sha":"454fb9bf9e66b47ee768e8cc4761c5f3cf6741db"}-->
+## HigherTeichmullerTheoryDictionary: 2026-12-30 to 2026-12-30 (`4f40878` to `454fb9b`)
+
+The roadmap's first work is the definition of a `k`-Anosov representation in singular-value-gap form, [`IsKAnosov`](https://taucetiproject.org/docs/TauCeti/Geometry/Group/Anosov.html#Group.Generators.IsKAnosov): a homomorphism into `GL_d` over `ℝ` or `ℂ` whose `k`-th gap `log(σ_k/σ_{k+1})` grows at least linearly in the word length (TauCeti#74834). Part of the roadmap's headline theorem about it is proved: the condition [does not depend on the finite generating family](https://taucetiproject.org/docs/TauCeti/Geometry/Group/Anosov.html#Group.Generators.isKAnosov_iff_of_generators), and a representation that is Anosov for one finite family is [Anosov for every family](https://taucetiproject.org/docs/TauCeti/Geometry/Group/Anosov.html#Group.Generators.IsKAnosov.of_generators), infinite ones included. It is also [unchanged by precomposing with an automorphism](https://taucetiproject.org/docs/TauCeti/Geometry/Group/Anosov.html#Group.Generators.isKAnosov_comp_mulAut_iff) of the source group, and is carried along group isomorphisms.
+
+Beneath this sits the [singular-value gap](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/GeneralLinearGroup/SingularValueGap.html#Matrix.GeneralLinearGroup.singularValueGap) of an invertible matrix, using the roadmap's indexing convention, with its junk value `0` outside `1 ≤ k ≤ d − 1`. It comes with nonnegativity, a description as a difference of logarithms, and a [criterion](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/GeneralLinearGroup/SingularValueGap.html#Matrix.GeneralLinearGroup.le_singularValueGap_iff) that turns a lower bound on the gap into an exponential comparison of consecutive singular values. Supporting lemmas give positivity of the singular values of an invertible matrix. Not yet here are conjugation invariance, the version over the fraction field of a discrete valuation ring, and the comparison with the Cartan-projection form.

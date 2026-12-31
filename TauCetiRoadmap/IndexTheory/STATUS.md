@@ -1,0 +1,42 @@
+<!--tauceti-status:v1 {"roadmap":"IndexTheory","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2","ts":"2026-12-27T11:34:56Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"symbol representability, ind_a on K_c(T*M) with naturality and excision, and the norm closure of Ψ⁰ with its exact C*-sequence (I2.6)","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"ind_a^G on K_(G,c)(T*M) with excision (I4.2); the symbol-class product formula; the associated-fibre theorem (I4.4)","state":"partial"},{"id":"Layer 5","remaining":"sphere de Rham index, clutching class of the circle operator, the Bott index itself for O(1)/SO(2)/O(n), embedding invariance, ind_a = ind_t","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"01960d001dc41d42eb6fade429f636b08874fbaa5a0217eebe2cc0d85b88abd5","roadmap":"IndexTheory","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2"}-->
+# Status: IndexTheory
+
+This file documents the status of the IndexTheory roadmap up until `28c6021` (2026-12-27T11:34:56Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done. Layers 2, 4 and 5 have substantial pieces: I4.1's equivariant index of an intertwiner is now complete, and the algebra of the Bott index calculation is in place. None of these layers yet has its defining construction, namely the analytic index on `K_c(T*M)`, its equivariant version, and the Bott index. Layers 3, 6, 7 and 8 have not begun.
+
+### Named results
+
+- **Norm-path classification of Fredholm operators.** Two Fredholm maps between complex Hilbert spaces are joined by a path of Fredholm maps exactly when their indices agree, with no separability assumed ([`nonempty_path_iff_index_eq`](https://taucetiproject.org/docs/TauCeti/Analysis/Fredholm/PathConnected.html#ContinuousLinearMap.nonempty_path_iff_index_eq)). For endomorphisms of an infinite-dimensional space the path components form a group isomorphic to ℤ ([`fredholmIndexMulEquiv`](https://taucetiproject.org/docs/TauCeti/Analysis/Fredholm/ComponentGroup.html#ZerothHomotopy.fredholmIndexMulEquiv)).
+- **The triangular normal form.** Near a Fredholm `T₀`, norm-continuous unitriangular coordinate changes bring `T` to `A ⊕ (D − C A⁻¹ B)` ([`triangularCodomainEquiv_comp`](https://taucetiproject.org/docs/TauCeti/Analysis/Fredholm/NormalForm/Triangular.html#ContinuousLinearMap.FredholmPackage.triangularCodomainEquiv_comp)). The kernel and cokernel are those of the finite-dimensional Schur complement, so the index is locally constant.
+- **Atkinson's theorem in the Calkin algebra.** An operator is Fredholm exactly when its class modulo compact operators is invertible ([`isUnit_mk_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Fredholm/Calkin.html#TauCeti.CalkinAlgebra.isUnit_mk_iff)).
+- **The twisting rule for the equivariant index.** Tensoring an equivariant Fredholm operator with a finite-dimensional representation σ multiplies its equivariant index by `[σ]` ([`equivariantIndex_lTensor`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Continuous/EquivariantIndex/TensorProduct.html#ContIntertwiningMap.equivariantIndex_lTensor)).
+- **Block subgroups detect the representation ring of O(n).** Two virtual continuous representations of O(n) over ℝ or ℂ are equal once their restrictions to every block subgroup `O(1)^s × SO(2)^r` agree ([`eq_of_forall_contRepRingRes_orthogonalBlockHom_eq`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/RepresentationRing/Continuous/Orthogonal.html#TauCeti.eq_of_forall_contRepRingRes_orthogonalBlockHom_eq)).
+
+### Notable definitions and infrastructure
+
+- **The equivariant index of an intertwiner.** [`equivariantIndex`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Continuous/EquivariantIndex.html#ContIntertwiningMap.equivariantIndex) is the virtual representation `[ker T] − [coker T]`. It now has every law I4.1 asks for. On compact manifolds it gives an equivariant index of elliptic operators that depends only on the principal symbol and is multiplicative under external products ([`sectionChartSobolevEquivariantIndex_eq_contRepRingExternalTensor`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/EquivariantIndex/Multiplicative.html#TauCeti.IsSectionClassicalElliptic.sectionChartSobolevEquivariantIndex_eq_contRepRingExternalTensor)).
+- **The determinant class in R(O(n)).** [`orthogonalDet`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/RepresentationRing/Continuous/Orthogonal.html#TauCeti.orthogonalDet) squares to 1. With it, the O(1) Bott equation `(1 − sgn) b = 1 − sgn` forces `b = 1` ([`eq_one_of_one_sub_orthogonalDet_mul_eq`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/RepresentationRing/Continuous/Orthogonal.html#TauCeti.eq_one_of_one_sub_orthogonalDet_mul_eq)). Since R(G) is torsion-free for compact G ([`instIsAddTorsionFreeContRepRing`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/RepresentationRing/Compact.html#TauCeti.instIsAddTorsionFreeContRepRing)), the SO(2) equation `2b = 2` gives `b = 1`.
+- **The circle index operator.** [`circleFourierIndexOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Hardy/CircleIndexOperator/Basic.html#TauCeti.circleFourierIndexOperator) shifts the nonnegative Fourier modes and fixes the rest. It has index −1 and is the analytic input for I5.2.
+
+### Roadmap coverage
+
+- **Layer 1 (done).** Every milestone of I1.1–I1.6 is proved. Fredholm's degenerate-kernel criterion now holds both on L² and for continuous kernels on `C(G, 𝕜)` ([`bijective_one_add_degenerateKernelOperator_iff`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/Kernel/Degenerate.html#MeasureTheory.Measure.bijective_one_add_degenerateKernelOperator_iff)).
+- **Layer 2 (partial).** For elliptic operators on compact manifolds, the Sobolev index equals the smooth index and adds under direct sums. For order-zero operators, the distance to the compact operators equals the norm of the principal symbol ([`infDist_sectionLpExtension_compactOperator_le_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/L2/EssentialNorm.html#TauCeti.infDist_sectionLpExtension_compactOperator_le_iff)), which is I2.6's essential-norm identity. Searching the index turned up no symbol representability, no `ind_a` on `K_c(T*M)`, and no norm closure of `Ψ⁰` with its exact C*-sequence.
+- **Layer 4 (partial).** I4.1 is complete, and the product formula holds at the level of elliptic operators. Missing: `ind_a^G` on `K_(G,c)(T*M)` (I4.2), the product formula for symbol classes, and the associated-fibre theorem (I4.4).
+- **Layer 5 (partial).** Already proved: the circle operator's index −1, the block theorem, character detection, and the O(1) and SO(2) algebra. Missing: the sphere de Rham index (I5.1), the clutching class (I5.2), any statement of the Bott index, embedding invariance and `ind_a = ind_t`.
+- **Layers 3, 6, 7 and 8 (untouched).**
+
+## The frontier
+
+- **The Bott index of I5.2–I5.3.** All of the algebra that pins down `b = 1` is in place. What remains is to state the Bott index, prove the sphere identity of 5.1 and the circle operator's clutching class `−w_(ℝ⊗ℂ)`, then pass to block products through 4.3 and to O(n) by detection.
+- **The analytic index (I2.2–I2.3).** Show that symbol classes are representable, then define `ind_a` on `K_c(T*M)` and prove that it does not depend on choices. This needs PseudodifferentialOperators P5–P7.
+- **The order-zero C*-sequence (I2.6).** The essential-norm identity is in place. Still to come: the norm closure of `Ψ⁰`, the continuous principal-symbol map onto `C(S*M; End)` and exactness of `0 → K → closure Ψ⁰ → C(S*M; End) → 0`.
+- **The equivariant analytic index (I4.2).** Construct `ind_a^G : K_(G,c)(T*M) → R(G)` with equivariant excision. This is what the symbol-class product of 4.3 and the associated-fibre theorem of 4.4 consume.
+- **The sphere de Rham index (I5.1).** Compute `1 + (−1)^n det(V)` on `S(V)`. This needs TopologicalKTheory T7.5 and the real Hodge theorem.

@@ -1,0 +1,42 @@
+<!--tauceti-status:v1 {"roadmap":"CooperativeGames","to_sha":"6eb5ff9da9da0e6c1b2f2798046e081b773cecc8","ts":"2026-12-29T08:54:21Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"1.1: marginal-contribution characterization of convexity, convex implies superadditive, game-level closure lemmas, measure games","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"4.3 the dividend formula and 4.4 Shapley's uniqueness theorem","state":"partial"},{"id":"Layer 5","remaining":"5.1 unanimity veto players and superadditivity criterion; 5.2 unique pivot and weight monotonicity; 5.3 beyond definition and linearity","state":"partial"},{"id":"Layer 6","remaining":"6.1 the variance identity and the Hoeffding bound for the permutation-sampling estimator","state":"partial"}],"readme_sha":"9c2feca47562497faa306ba0263f3242dd2da02339c6dec96ac275c1362beb07","roadmap":"CooperativeGames","to_sha":"6eb5ff9da9da0e6c1b2f2798046e081b773cecc8"}-->
+# Status: CooperativeGames
+
+This file documents the status of the CooperativeGames roadmap up until `6eb5ff9` (2026-12-29T08:54:21Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 2 and 3 are done. Shapley's theory of the core of a convex game is complete, and the Bondareva–Shapley theorem holds in all three of its forms: with all balanced weights, the sharp form and linear programming duality. Layers 1, 4, 5 and 6 are partial. The class lemmas of 1.1, the dividend formula, Shapley's uniqueness theorem, most of the simple-game and Banzhaf theory, and the variance and Hoeffding bounds for sampling are still missing.
+
+### Named results
+
+- **Shapley's core-hull theorem**: the core of a convex game with `v ∅ = 0` is the convex hull of its marginal vectors ([`core_eq_convexHull_range_marginalVector`](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/ConvexCore/Hull.html#TauCeti.core_eq_convexHull_range_marginalVector)), and its extreme points are exactly those vectors ([`extremePoints_core_eq_range_marginalVector`](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/ConvexCore/Hull.html#TauCeti.extremePoints_core_eq_range_marginalVector)). Together with Ichiishi's converse, convexity is equivalent to the core coinciding with the Weber set.
+- **The Bondareva–Shapley theorem, sharp form**: when `v ∅ ≤ 0`, the core is nonempty exactly when the balanced inequality holds at the extreme balanced weights, which are the weights on minimal balanced collections ([`core_nonempty_iff_forall_mem_extremePoints`](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/MinimalBalanced.html#TauCeti.core_nonempty_iff_forall_mem_extremePoints)).
+- **Linear programming duality for the core**: when `v ∅ ≤ 0`, the least total of a payoff vector meeting every coalition's worth equals the greatest balanced weighted sum of worths ([`exists_isLeast_isGreatest_isBalanced`](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Duality.html#TauCeti.exists_isLeast_isGreatest_isBalanced)). This value equals `v univ` exactly when the core is nonempty.
+- **Young's characterization of the Shapley value**: efficiency, equal treatment of symmetric players and marginality determine the Shapley value ([`eq_shapleyValue_of_efficient_of_symmetric_of_marginal`](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Shapley/Young.html#TauCeti.eq_shapleyValue_of_efficient_of_symmetric_of_marginal)).
+- **The Shapley value of a convex game lies in its core** ([`shapleyValue_mem_core`](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/ConvexCore/Hull.html#TauCeti.shapleyValue_mem_core)), so every convex game with `v ∅ = 0` has a nonempty core.
+
+### Notable definitions and infrastructure
+
+- **The Shapley value** ([`shapleyValue`](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Shapley/Basic.html#TauCeti.shapleyValue)) is defined by Shapley's coalition formula. Its [random-order formula](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Shapley/Basic.html#TauCeti.shapleyValue_eq_sum_marginalVector) makes it the average marginal vector. It carries the classical axioms, including [null players](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Shapley/Properties.html#TauCeti.shapleyValue_eq_zero_of_forall_insert_eq) and [symmetry](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Shapley/Properties.html#TauCeti.shapleyValue_eq_shapleyValue_of_forall_insert_eq), which are what the dividend formula needs.
+- **Harsanyi dividends and the unanimity basis** ([`dividend`](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Dividend.html#TauCeti.dividend), [`eq_sum_smul_unanimity_iff`](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Dividend.html#TauCeti.eq_sum_smul_unanimity_iff)) give the coordinates of a game in the basis of unanimity games. They are the linear algebra behind Young's theorem, and they are what 4.3, 4.4 and the Banzhaf dividend formula will use.
+- **The permutation-sampling estimator** ([`permutationEstimator`](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Shapley/PermutationSampling.html#TauCeti.permutationEstimator)) averages the marginal contributions of a player over a sample of orders. It is [unbiased](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Shapley/PermutationSampling.html#TauCeti.sum_permutationEstimator_div), and it is the object for the remaining concentration results of 6.1.
+
+### Roadmap coverage
+
+- **Layers 2 and 3 are done.** This includes Weber's inclusion, the core-hull and extreme-point theorems, minimal balanced collections and core duality.
+- **Layer 1 is partial.** 1.2 is done. None of the game-level statements of 1.1 is in the tree index: the marginal-contribution characterization of convexity, "convex implies superadditive", the superadditivity consequences and measure games are all absent. General closure lemmas for submodular functions, such as [`IsSubmodular.const_mul`](https://taucetiproject.org/docs/TauCeti/Order/Lattice/Submodular.html#TauCeti.IsSubmodular.const_mul), do exist.
+- **Layer 4 is partial.** 4.1, 4.2, 4.5 and 4.6 are done, and 4.3 and 4.4 are not.
+- **Layer 5 is partial.** 5.1 has the core of a simple game and weighted voting games, but not the veto players of unanimity games or the superadditivity criterion. 5.2 has the Shapley–Shubik formula, but not the unique pivot or weight monotonicity. 5.3 has only the definition and linearity of the [Banzhaf value](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Banzhaf.html#TauCeti.banzhafValue).
+- **Layer 6 is partial.** 6.2, the [baseline game](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Shapley/Baseline.html#TauCeti.baselineGame), is done. 6.1 has unbiasedness but not the variance identity or the Hoeffding bound.
+
+## The frontier
+
+- **The dividend formula (4.3)**: compute the Shapley value of a unanimity game from null players and symmetry, then extend by linearity through the unanimity basis. Every ingredient is in place.
+- **Shapley's uniqueness theorem (4.4)**: efficiency, equal treatment, null players and additivity on a class of games containing the nonnegative multiples of unanimity games determine the Shapley value. It waits only on 4.3.
+- **Concentration for permutation sampling (6.1)**: the variance identity, Hoeffding's two-sided and one-sided bounds, and the resulting sample-size bound. The README builds them on Mathlib's sub-Gaussian and independence results.
+- **Simple games and the Banzhaf value (5.1–5.3)**: the unique pivot in every order, and the monotonicity of the Shapley–Shubik index in the weights. For the latter, [desirability](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/Shapley/Properties.html#TauCeti.shapleyValue_le_shapleyValue_of_forall_insert_le) and [`weightedVotingGame_insert_le_insert`](https://taucetiproject.org/docs/TauCeti/GameTheory/Cooperative/WeightedVoting.html#TauCeti.weightedVotingGame_insert_le_insert) supply the substance. The Banzhaf axioms, its dividend formula and the swing count also remain.
+- **Classes of games (1.1)**: increasing marginal contributions as a characterization of convexity, "convex implies superadditive", the closure lemmas at the level of games, and measure games.

@@ -1,0 +1,7 @@
+[[section]]
+key = "TwoStepNilpotentGaloisGroups.0.1"
+from_fp = "a9626a300636"
+to_fp = "1308023f5eae"
+fp_rule = 1
+kind = "strengthened"
+note = "The statement that the class-two compositum is the whole fixed field of λ_2(G_K) is false for imperfect K; the section now asks for the separable part of the fixed field for every K, and the whole fixed field for perfect K."

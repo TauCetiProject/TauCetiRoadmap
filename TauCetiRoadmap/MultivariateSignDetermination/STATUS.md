@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"MultivariateSignDetermination","to_sha":"f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92","ts":"2026-12-24T05:43:48Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.2: exponent-box criterion for a general monic Gröbner basis, lex-reindexed basis, and the multiplication table read off from normal forms","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"count formula on finite polynomial quotients and agreement with univariate Hermite/Sturm–Tarski","state":"untouched"}],"readme_sha":"4b7612115f7798df8a240c112f1ccfc929264dc1a91cd250ac618ff3e9245af5","roadmap":"MultivariateSignDetermination","to_sha":"f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92"}-->
+# Status: MultivariateSignDetermination
+
+This file documents the status of the MultivariateSignDetermination roadmap up until `f55e3bd` (2026-12-24T05:43:48Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Two of the roadmap's three main ingredients are done. One is the Tarski query over a finite algebra as a Hermite signature, with all its invariances (Layer 2). The other is sparse sign-count reconstruction with the `1 + 2sr` query bound (Layer 3). Layer 1 is done except for the standard-monomial table of §1.2. Layer 4, which combines everything on polynomial quotients, has not begun.
+
+### Named results
+
+- **The Tarski query by Hermite's method** — for an algebra with a finite basis over an ordered ring, the sum of the signs of `h` over the algebra maps into a real closed field is `Var(p(X)) − Var(p(−X))` for the characteristic polynomial `p` of the weighted Hermite matrix of `h` ([`weightedQuery_eq_weightedHermiteQuery`](https://taucetiproject.org/docs/TauCeti/RingTheory/Trace/WeightedHermiteQuery.html#TauCeti.weightedQuery_eq_weightedHermiteQuery)). It has a point-evaluation form over the zero locus of a polynomial quotient ([`weightedHermiteQuery_mk_eq_finsum_zeroLocus`](https://taucetiproject.org/docs/TauCeti/RingTheory/Trace/WeightedHermiteQuery.html#TauCeti.weightedHermiteQuery_mk_eq_finsum_zeroLocus)).
+- **The `1 + 2sr` query bound** — for `s` tests on `r` sample points, some set of at most `1 + 2sr` exponent words has the property that matching sign sums on those words force matching sign-vector counts ([`exists_finset_card_le_forall_occCount_sign_eq`](https://taucetiproject.org/docs/TauCeti/Geometry/RealAlgebraic/SignDetermination/Sparse.html#TauCeti.SignDetermination.exists_finset_card_le_forall_occCount_sign_eq)).
+- **Adapted rows within the candidate rows** — after adjoining a test, the new support admits a square invertible sign matrix whose rows are extensions of the old adapted rows. This is the inductive step behind the bound ([`exists_adapted_rows_succ`](https://taucetiproject.org/docs/TauCeti/Geometry/RealAlgebraic/SignDetermination/Sparse.html#TauCeti.SignDetermination.exists_adapted_rows_succ)).
+- **Signature from the characteristic polynomial** — the positive minus the negative index of a symmetric matrix is the difference of sign variations of its characteristic polynomial and of the reflected polynomial, over any ordered real closed extension ([`Matrix.IsSymm.sigPos_sub_sigNeg_eq_charpolySignVariationsDiff`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Symmetric/Inertia.html#Matrix.IsSymm.sigPos_sub_sigNeg_eq_charpolySignVariationsDiff)).
+- **The table formula for Hermite matrices** — on a represented multiplication table, contracting the structure constants gives the weighted Hermite matrix, so the matrix can be computed from structure constants alone ([`MultiplicationTable.hermiteMatrix_eq_weightedHermiteMatrix`](https://taucetiproject.org/docs/TauCeti/RingTheory/Trace/MultiplicationTable.html#TauCeti.MultiplicationTable.hermiteMatrix_eq_weightedHermiteMatrix)).
+
+### Notable definitions and infrastructure
+
+- **The Tarski query of a finite algebra** [`weightedQuery`](https://taucetiproject.org/docs/TauCeti/RingTheory/Trace/WeightedQuery.html#TauCeti.weightedQuery): the signed count of algebra maps `A → R` at `h`. It does not depend on the real closed field or on the polynomial representative, and it behaves as expected at zero, one, negation and squares. This gives Layer 4 the moments it needs.
+- **The weighted Hermite matrix** [`weightedHermiteMatrix`](https://taucetiproject.org/docs/TauCeti/RingTheory/Trace/MultiplicationTable.html#TauCeti.weightedHermiteMatrix): the matrix of `Tr(h b_i b_j)`. It is symmetric and linear in `h`, transforms by `Pᵀ H P` under a change of basis, and maps entrywise under extension of scalars.
+- **The finite-sample moment identity** [`mulVec_occCount_sign`](https://taucetiproject.org/docs/TauCeti/Geometry/RealAlgebraic/SignDetermination/Sample.html#TauCeti.SignDetermination.mulVec_occCount_sign): for any finite sample of monoid homomorphisms into an ordered ring, the moment matrix sends the count vector to the sign sums. The reconstruction is stated at this level of generality, so it applies to algebra maps directly.
+
+### Roadmap coverage
+
+Layers 2 and 3 are done. Layer 2 covers §2.1, base change included, and all of §2.2: the signature formula, basis and real-closed-field independence, representative invariance, and the zero/one/negation/square identities. Layer 3 covers the moment identity, recovery of the counts from an invertible restriction, adapted rows within the candidate rows, and the `1 + 2sr` bound. For the one-variable comparison, the univariate recursion [`determineSigns_eq_signCount`](https://taucetiproject.org/docs/TauCeti/Geometry/RealAlgebraic/SignDetermination/Recursive.html#TauCeti.SignDetermination.determineSigns_eq_signCount) is also proved to return the exact counts. Layer 1 is partial. §1.1 is done. Of §1.2, only the pure-power ideal case is in the tree ([`standardMonomials_span_range_X_pow`](https://taucetiproject.org/docs/TauCeti/RingTheory/MvPolynomial/Groebner/PurePower.html#MonomialOrder.standardMonomials_span_range_X_pow)). Three things are still missing: the exponent-box criterion for a general monic Gröbner basis, the lexicographically reindexed basis, and the table read off from normal forms. Layer 4 is untouched. The index has no count formula on polynomial quotients and no `weightedQuery_eq_polynomial_tarskiQuery`.
+
+## The frontier
+
+- **Counts on finite polynomial quotients (§4.1)**: apply the sample-level reconstruction to the algebra maps `A → R`, using the Tarski query as the moment oracle. Then transport through `Ideal.zeroLocusEquivAlgHom` to get counts on the real zero locus from at most `1 + 2s·dim A` signatures. Both inputs are now in place.
+- **Agreement with univariate Hermite and Sturm–Tarski (§4.2)**: in one variable, identify the query with `Polynomial.tarskiQuery` and the count table with the output of `determineSigns_tarskiQuery`. It needs §4.1 but not §1.2.
+- **Standard-monomial tables (§1.2)**: prove the exponent-box criterion for a finite monic Gröbner basis, fix the lex-ordered basis, and build the multiplication table from normal forms. This is needed for the Gröbner-basis form of §4.1, not for its abstract form.
