@@ -100,10 +100,10 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: TauCetiProject/TauCetiProgress/.github/workflows/assess-merge.yml@e6bb4e958a0f9c5130c500219bca63635310ba4c
+    uses: TauCetiProject/TauCetiProgress/.github/workflows/assess-merge.yml@d798495922415e3c98887d49147a2d9bdbc8815b
     with:
       pr: ${{ fromJSON(needs.resolve.outputs.pr) }}
-      progress_ref: e6bb4e958a0f9c5130c500219bca63635310ba4c
+      progress_ref: d798495922415e3c98887d49147a2d9bdbc8815b
       # Every landing outside the merge queue restarts its merge groups, so an update offered while
       # the queue is busy waits, open, for the next offer: a push, a reopen, or a dispatch, which
       # lands regardless.
