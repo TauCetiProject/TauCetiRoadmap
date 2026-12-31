@@ -130,6 +130,11 @@ the goals' items files: what one list records for it (`[x]`, `partial: #17`)
 is carried into the others, and an item's area heading and slug name one
 section in all of them, which has that one key in every list.
 
+The items files have list format 1. `LIST_FORMAT` in the script is the one
+switch to format 2, which saves no completion in a list;
+[`goals/README.md`](../../goals/README.md#list-format-2) describes it and what
+must hold first.
+
 Each item of an items file carries `fp:`, its section's fingerprint under
 `fingerprint-rule: 1`: a SHA-256 of the section's own text, its roadmap's
 opening material, its layer's introduction and Dependencies subsection, and the
@@ -191,6 +196,9 @@ kind:
   edge (the edges `goals/cycle-exceptions.toml` sets aside are not followed);
 - `UNRESOLVED: path:line: <reference>: <why>`: a reference on a `*Needs:*` or
   `*Prerequisites:*` line, or in Dependencies text, that names no unit;
+- `PENDING: path:line: <reference>: resolves to <unit> in <Roadmap> at <rev>`:
+  with `--pending`, an unresolved reference that a roadmap an open pull
+  request adds resolves;
 - `HELD: path:line: <unit>: <reason>`: a route choice (`A or B` on a `*Needs:*`
   line), or Dependencies text that names the layer's sections in more than one
   place;
@@ -207,8 +215,8 @@ kind:
   is UNRESOLVED.
 
 CYCLE, UNRESOLVED and HELD are errors and exit 1; NO-NEEDS and UNSECTIONED are
-warnings unless `--strict`, and SLUG is never an error. A last line counts the
-findings by kind.
+warnings unless `--strict`, and SLUG and PENDING are never errors. A last line
+counts the findings by kind.
 
 Before opening a pull request, check the roadmaps it changes, each named by an
 id, a directory name or a path:
@@ -235,6 +243,28 @@ nothing new, and no other README is read for a lost id. The `sections` job of
 each pull request that touches a roadmap, fails on a new error, and writes the
 findings to the job summary; it reads only the changed roadmaps and what they
 need, usually a few seconds.
+
+`--pending REV` (repeatable, with `--roadmap`, `--all` or `--base`) names a
+commit of the local repository, the head of an open pull request the change
+depends on, fetched by the caller. The roadmaps REV adds, directories under
+`TauCetiRoadmap/` whose name no roadmap of the working tree has, active or
+archived, are read beside the working tree: their `README.md` and
+`metadata.toml` only, from REV's objects, with nothing of REV checked out or
+run. A revision of a roadmap the working tree already has is not read, nor a
+roadmap two REVs add differently. An UNRESOLVED reference that then resolves,
+at the same line and as cited, to a unit of such a roadmap is printed as
+PENDING instead, and a cycle that runs through one, with a member in a roadmap
+checked, is a CYCLE error ending ` (through pending <Roadmap> at <rev>)`.
+Every other finding comes from the working tree alone, and without `--pending`
+the output is as it was. The `sections` job reads the pull request's
+description for a block
+
+    <!-- depends-on -->
+    - [ ] #7170 BGGCategoryO
+    <!-- /depends-on -->
+
+and passes the fetched head of each pull request it names (at most twenty) as
+`--pending`, so that a citation of a supplier that merges first is no error.
 
 ## `check_fingerprint_changes.py`
 
@@ -702,3 +732,33 @@ To add an umbrella, write `umbrellas/NAME.toml` with a one-line `description`
 and the `root` directory (optionally a `goal`, the statement the target list
 opens with, and `exclude_layers`), run `--fix`, and commit both files. An umbrella file without `root`
 is left as it is.
+
+## Compiled roadmap cache
+
+The `build` job in [`ci.yml`](../workflows/ci.yml) restores `.lake/build`, including
+Lake's dependency traces, from the latest compatible compiled-roadmap snapshot.
+Mathlib and Tau Ceti still use their separate caches; `.lake/packages` is not part
+of this snapshot. The build continues to run `lake build` on the entire target
+set, letting Lake rebuild changed modules and their transitive dependents rather
+than maintaining a second dependency scanner in CI. After a restore, the workflow
+prunes cached module outputs and traces whose roadmap source no longer exists,
+including old paths when a module moves into `Completed/`.
+
+Cache keys include the runner OS/architecture, a hash of `lean-toolchain`,
+`lake-manifest.json` and either Lake configuration file, and a fingerprint of
+every tracked Lean source’s contents and path. Prefix restoration is allowed
+only within the same pin/configuration hash. Changing a library pin therefore
+starts with an empty roadmap cache and checks all targets. A missing or evicted
+cache also falls back to a full build.
+
+Only successful pushes to `main` save snapshots. PRs and merge candidates can
+restore that shared cache. The `main` push skips Lean setup and build only when
+an early lookup finds the exact snapshot and this workflow passed for the
+pushed SHA under `merge_group`. Otherwise it builds and can publish a new
+baseline. Merge candidates always run Lake across the entire target set, and
+the existing Markdown-only PR skip rules still apply.
+
+The job summary records the restore result and the unpacked sizes before
+pruning, after pruning, and after compilation. The separate restore, build,
+and save step durations are recorded in the Actions log. The save step also
+logs the compressed archive size when a snapshot is uploaded.

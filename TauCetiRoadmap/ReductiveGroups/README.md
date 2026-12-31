@@ -477,7 +477,7 @@ prove them equivalent** rather than committing.
   (`TauCeti.SpecialLinear.eq_top_of_lcoeff_comp_subtype_mem`), and that in characteristic `p`
   the functional `δ_(x^(p−1)y)` spans a second `B⁺`-stable line of the dual of the degree-`p`
   forms. It does not identify the binary forms or their duals with induced or Weyl modules.
-  `Algebra/AlgebraicGroup/GeneralLinear/Polynomial.lean` proves, over a field, that a rational
+  `Algebra/AlgebraicGroup/GeneralLinear/Polynomial/Basic.lean` proves, over a field, that a rational
   `GLₙ` coaction extends uniquely to the matrix monoid exactly when it takes values in the
   polynomial coordinates (`TauCeti.GeneralLinear.existsUnique_matrixMonoidComodule_iff`), and,
   for a finite basis, exactly when every coefficient is polynomial
@@ -747,7 +747,7 @@ R-algebra structure on B and a coordinate Hopf map H → K, the derivation Lie
 algebra of K modulo the kernel Hopf ideal is the kernel of the differential
 from the counit-valued derivations of K to those of H. No smoothness, field or
 finite-type hypothesis is required. Layer 3 transports this equivalence to
-scheme tangent spaces through Layers 0 and 2.
+scheme tangent spaces through Layers 0 and 2. `BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_toSubmodule`, `BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_toSubmodule` and `BialgHom.lieSubalgebra_leviDefiningHopfIdeal_toSubmodule` in `TauCeti/Algebra/AlgebraicGroup/Dynamic/Tangent/Weights.lean` identify the Lie algebras of the dynamic parabolic, unipotent and Levi subgroups of a cocharacter with the sums of its adjoint weight spaces of nonnegative, positive and zero weight, for a Hopf algebra over a commutative ring whose augmentation cotangent module is finite and projective; §7.6 uses them.
 
 ### Native orbit geometry
 
@@ -2243,7 +2243,7 @@ holomorphic local sections by the analytic inverse theorem, and prove the induce
 homogeneous-space identification `G(ℂ)/H(ℂ) ≃ O_x(ℂ)`. It does not assume an algebraic quotient
 `G/H` was already represented.
 *Needs:* 3A.5a and 3A.5c–3A.5e; the pinned orbit geometry; LieGroups Layer 2;
-SmoothBundlesConnections B1.0, B1.1 and B1.4; the native analytic inverse theorem;
+SmoothBundlesConnections §§B1.0, B1.1 and B1.4; the native analytic inverse theorem;
 SchemeAndStackFoundations §0.3 for projective `X`.
 
 **Checks.**
@@ -2344,7 +2344,7 @@ earlier phase without becoming its prerequisites.
 
 Layers 0–2 and Layer 3's group-object vocabulary; the pinned orbit geometry of the supplier
 contracts; SchemeAndStackFoundations §§0.3, 0.7, 0.8, 2.6, 4.12 and AlgebraicVectorBundles;
-SmoothBundlesConnections B1.0, B1.1, B1.4; LieGroups Layer 2; Mathlib's affine scheme charts,
+SmoothBundlesConnections §§B1.0, B1.1 and B1.4; LieGroups Layer 2; Mathlib's affine scheme charts,
 topological gluing, submersion normal form, base change of schemes along field extensions and
 universal openness of schemes over a field, and the native analytic inverse function theorem.
 
@@ -2568,13 +2568,15 @@ the pairing.
   group that becomes a split torus over `k̄`.
   *In Tau Ceti:*
   `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.iff_exists_derivedSeriesDefiningIdeal_eq_augmentation`
-  (the derived-series criterion, for reduced `G` of finite type over an algebraically closed
+  (the derived-series criterion, for geometrically reduced `G` of finite type over any
   field), `TauCeti.FiniteTypeCommHopfAlgCat.isIso_productMapOfNormal_unipotentRadical_of_torus`
   (`G = G_u ⋊ T` over `k̄` for reduced connected `G` and a torus `T` whose Lie algebra is at least
   as large as that of `G/G_u`; not the conjugacy of subgroups of multiplicative type),
   `TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical_of_perfectField` and
   `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_perfectField`
-  (the perfect-field case, `G_u` commuting with every extension of `k`), the latter through
+  (the perfect-field case, `G_u` commuting with every extension of `k`; the latter holds for
+  every `G` of finite type and is in `Algebra/AlgebraicGroup/Unipotent/Radical/Descent.lean`),
+  and
   `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_torus`
   (over any field, `G_u` of a smooth `G` commutes with every extension once `G/G_u` is a torus).
   *Needs:* the unipotent theory above; the pinned Lie–Kolchin theorem and torus quotient;
@@ -3369,6 +3371,77 @@ diagonalizable subgroups, derived subgroup and simply connected semisimple predi
   torus.
 - `SL₂`, `s = −1`: `s` is central and `C_G(s) = SL₂`.
 
+### 7.6 Root spaces of the Lie algebra and the Lie algebras of standard parabolics
+
+Let `G` be a connected reductive group over a field `k`, `T` a split maximal torus with root
+datum `(X*(T), Φ, X_*(T), Φ^∨)` (§7.2), `B ⊇ T` a Borel subgroup with positive roots `Φ⁺` and
+base `Δ`, `𝔤 = Lie(G)` and `𝔱 = Lie(T)` (Layer 2), and for `α ∈ X*(T)` let `𝔤_α` be the subspace
+of `𝔤` on which `T` acts through `α` under `Ad`. For a cocharacter `y` write `dy(1) ∈ 𝔱` for its
+differential at the unit tangent vector of `𝔾_m`, and for a character `χ` write `dχ : 𝔱 → k` for
+its differential. Prove:
+
+1. `𝔤 = 𝔱 ⊕ ⊕_{α ∈ Φ} 𝔤_α` with every root space `𝔤_α` one-dimensional (Milne, Theorem 21.11,
+   p. 428); `y ⊗ c ↦ c·dy(1)` is an isomorphism `X_*(T) ⊗ k → 𝔱`, and `dχ(dy(1)) = ⟨χ, y⟩`.
+2. `[𝔤_α, 𝔤_{−α}] = k·dα^∨(1)` for every `α ∈ Φ`, and `dα(dα^∨(1)) = 2`.
+3. For a parabolic subgroup `P ⊇ B` with `k`-unipotent radical `U`, and `M` the Levi
+   `k`-subgroup of `P` containing `T` (§7.3), put `J = Δ ∩ Φ(M, T)` and `Φ_J = Φ ∩ ℤJ`. Then
+   `Φ(M, T) = Φ_J`, `Lie(M) = 𝔱 ⊕ ⊕_{α ∈ Φ_J} 𝔤_α`, `Lie(U) = ⊕_{α ∈ Φ⁺ ∖ Φ_J} 𝔤_α` and
+   `Lie(P) = Lie(M) ⊕ Lie(U)`.
+4. If `k` has characteristic zero, put `𝔱' = span{dα^∨(1) : α ∈ Φ}` and `𝔠 = ⋂_{α ∈ Φ} ker dα`.
+   Then `[𝔤, 𝔤] = 𝔱' ⊕ ⊕_{α ∈ Φ} 𝔤_α` is semisimple, `𝔱'` is a splitting Cartan subalgebra of
+   it whose roots are the restrictions of the `dα`, `α ∈ Φ`, with Lie-algebraic coroots
+   `dα^∨(1)`, and `𝔠` is the centre of `𝔤`, with `𝔱 = 𝔱' ⊕ 𝔠` and `𝔤 = [𝔤, 𝔤] ⊕ 𝔠`.
+
+A route. For 1, the split torus `T` decomposes `𝔤` into weight spaces (Layer 4); the zero weight
+space is the Lie algebra of the centralizer of `T`, which is `T`, and each root space is the Lie
+algebra of the root group `U_α ≅ 𝔾_a`; `χ ∘ y` is `t ↦ t^{⟨χ, y⟩}`, with differential `⟨χ, y⟩`.
+For 2, the proof of Milne's Theorem 21.11 gives a central isogeny `v_α` from `SL₂` onto the
+derived group of the rank-one subgroup `G_α`, mapping the upper and lower unitriangular subgroups
+isomorphically onto `U_α` and `U_{−α}`, with `α^∨ = v_α ∘ (t ↦ diag(t, t⁻¹))`; its differential
+is a homomorphism of Lie algebras (Layer 2) sending `E₁₂` and `E₂₁` to spanning vectors of `𝔤_α`
+and `𝔤_{−α}`, and `[E₁₂, E₂₁] = diag(1, −1)` to `dα^∨(1)`; and `dα(dα^∨(1)) = ⟨α, α^∨⟩` by 1.
+For 3, §7.3 writes `P = P_G(μ)` for a cocharacter `μ`, with `U = U_G(μ)` and `Z_G(μ)` a Levi
+`k`-subgroup; the point of `U(k)` conjugating `Z_G(μ)` to `M` conjugates `μ` to a cocharacter `λ`
+with `P_G(λ) = P`, `U_G(λ) = U` and `Z_G(λ) = M`. As `λ` is central in `M ⊇ T`, `T·λ(𝔾_m)` is a
+torus containing `T`, so `λ ∈ X_*(T)`, and `Ad ∘ λ` acts on `𝔤_α` with weight `⟨α, λ⟩` and
+trivially on `𝔱`. The Lie algebras of `P_G(λ)`, `U_G(λ)` and `Z_G(λ)` are the sums of its weight
+spaces of nonnegative, positive and zero weight (the pinned theorems below). Since
+`Lie(B) ⊆ Lie(P)` and the roots of `T` on `Lie(B)` are `Φ⁺` (§7.2), `⟨α, λ⟩ ≥ 0` for `α ∈ Φ⁺`,
+and a positive root, a nonnegative integral combination of `Δ`, has `⟨α, λ⟩ = 0` exactly when it
+lies in `ℤJ`, where `J = {β ∈ Δ : ⟨β, λ⟩ = 0}`. For 4, by 1 and 2 `[𝔤, 𝔤]` is spanned by the
+`[𝔱, 𝔤_α] = 𝔤_α`, the `[𝔤_α, 𝔤_{−α}]` and the `[𝔤_α, 𝔤_β] ⊆ 𝔤_{α+β}`. The matrix
+`(⟨α_j, α_i^∨⟩)` of `Δ` is a Cartan matrix of finite type, invertible in characteristic zero, so
+the `dα_i^∨(1)` form a basis of `𝔱'`, the `dα_i` are independent on `𝔱`, `𝔱 = 𝔱' ⊕ 𝔠`, and the
+restrictions of the `dα` to `𝔱'` are nonzero and pairwise distinct. A solvable ideal of `[𝔤, 𝔤]`
+is the sum of its intersections with `𝔱'` and the `𝔤_α`; containing `𝔤_α` would put `dα^∨(1)`,
+then `𝔤_{−α}`, and so a copy of `sl₂` in it; so it lies in `𝔱'`, is killed by every `dα`, and is
+zero. An element of the centre of `𝔤` has no root components and is killed by every `dα`.
+
+*Needs:* §7.2's root datum and the positive system of a Borel subgroup; §7.3's cocharacter
+description of parabolic subgroups, their `k`-unipotent radicals and the simply transitive action
+of `U(k)` on their Levi `k`-subgroups; Layer 2's adjoint representation and differentials;
+Layer 4's weight decomposition for split tori; Layer 7C's rank-one root maps and root groups; the pinned Lie algebras of dynamic subgroups,
+`BialgHom.lieSubalgebra_parabolicDefiningHopfIdeal_toSubmodule`,
+`BialgHom.lieSubalgebra_unipotentDefiningHopfIdeal_toSubmodule` and
+`BialgHom.lieSubalgebra_leviDefiningHopfIdeal_toSubmodule` (supplier contracts); Mathlib's
+`LieAlgebra.IsSemisimple` and `LieSubalgebra.IsCartanSubalgebra`.
+
+**Checks.**
+- `GL₂` with the diagonal torus and the upper triangular Borel: `𝔤_α = kE₁₂`, `𝔤_{−α} = kE₂₁`,
+  `α^∨(t) = diag(t, t⁻¹)` and `[E₁₂, E₂₁] = diag(1, −1) = dα^∨(1)`, with `dα(diag(1, −1)) = 2`.
+  In characteristic zero `𝔠 = k·1` and `gl₂ = sl₂ ⊕ k·1`. In characteristic `2`,
+  `diag(1, −1) = 1` lies in both `[gl₂, gl₂]` and `𝔠 = k·1`, so the decomposition of 4 fails
+  without characteristic zero.
+- `PGL₂` in characteristic `2`: in `gl₂/k·1` the bracket `[E₁₂, E₂₁] = diag(1, −1)` is the class
+  of `1`, which is `0`, and the coroot `t ↦ diag(t², 1)` has `dα^∨(1) = 0`, so 2 holds with both
+  sides zero and "`[𝔤_α, 𝔤_{−α}]` is a line" would be false; in characteristic zero both sides
+  are the line spanned by the class of `diag(1, −1)`.
+- `GL₃` with the upper triangular Borel and `P` the block upper triangular subgroup of type
+  `(1, 2)`: `M = GL₁ × GL₂`, `J = {e₂ − e₃}`, `Φ_J = {±(e₂ − e₃)}` and `Lie(U) = kE₁₂ ⊕ kE₁₃`,
+  of roots `e₁ − e₂` and `e₁ − e₃`, which is `Φ⁺ ∖ Φ_J`; the non-simple root `e₁ − e₃` shows that
+  `Lie(U)` is not spanned by the simple root spaces outside `J`. Here `λ(t) = diag(t, 1, 1)` has
+  `⟨e₁ − e₂, λ⟩ = 1` and `⟨e₂ − e₃, λ⟩ = 0`.
+
 ### Examples
 
 **Checks.**
@@ -3424,7 +3497,7 @@ diagonalizable subgroups, derived subgroup and simply connected semisimple predi
 
 Layers 2, 3, 4 and 5 and §§3A.1–3A.5 (the pinned orbit theorems and the complex charts); Tau Ceti's Tits systems, normalizer points and finite root-system API and Weyl Coxeter presentation (supplier contracts); Tau Ceti's Lie–Kolchin theorem and its Borel, reductive and dynamic interfaces; Mathlib's root pairings
 and Coxeter groups. Each section states its needs. §§7.1–7.2 need no other section of this layer;
-§§7.3–7.4 use them, and §7.4 uses Layer 7C for the ordered coordinates of the cells.
+§§7.3–7.4 use them, and §7.4 uses Layer 7C for the ordered coordinates of the cells. §7.6 uses §§7.2–7.3, Layers 2 and 4, Layer 7C's rank-one root maps and root groups, and Tau Ceti's Lie algebras of dynamic subgroups.
 
 ## Layer 7C: ordered unipotent factors and the contraction proof of Bruhat coordinates
 
@@ -4574,7 +4647,7 @@ the rational Lie algebra and its root vectors are constructed below. Use the act
 lattices X and Y. They need not be respectively the full abstract weight lattice
 and coroot lattice. In particular do not discard the central torus, assume that
 Y splits integrally into central and coroot summands, or replace a reductive Lie
-algebra by its Killing-semisimple part.
+algebra by its Killing-semisimple part. Items 1–5 of §9A are 9A.1–9A.5.
 
 1. Construct the rational pinned Lie algebra and its integral Chevalley lattice
    `Y ⊕ ⨁_(α∈Φ) ℤ e_α`, with `H_y` additive in y,
@@ -4589,7 +4662,7 @@ algebra by its Killing-semisimple part.
    toral and root directions. Its equations are `[H_y,H_z]=0`, the root-weight and opposite-root
    equations above, `[e_α,e_β]=±(p+1)e_(α+β)` with pinned signs when `α+β∈Φ`, where p is the
    largest integer with `β−pα∈Φ`, and `[e_α,e_β]=0` when `α+β∉Φ∪{0}`. The frame is data
-   satisfying these equations, not a hypothesis asserting the integral PBW theorem of item 3.
+   satisfying these equations, not a hypothesis asserting the integral PBW theorem of 9A.3.
 
    **Checks.**
    - With no roots and `Y=0` the Lie algebra is zero and the frame basis is empty. With no roots
@@ -5061,6 +5134,10 @@ algebra by its Killing-semisimple part.
    folded fixed-Lie constructions of 9A.1a–9A.1b remain separate constructions, with their actual
    comparison maps and characteristic restrictions.
 
+   *Needs:* 9A.1's full-Y integral Lie lattice; LieHighestWeight §7.1's split-field Serre
+   presentation; Tau Ceti `TauCeti.DynkinType.lieAlgebra` (Geck's construction on the numbered
+   root data) with `TauCeti.DynkinType.chevalleyInvolution`, and `TauCeti.IsChevalleySystem`.
+
    **Checks.**
    - In A₁ the Geck frame is e, f, h with `[e,f]=h`, `[h,e]=2e`, `[h,f]=−2f`. The involution
      normalization is the signed one of `TauCeti.DynkinType.chevalleyInvolution`, `e↦−f`,
@@ -5075,10 +5152,9 @@ algebra by its Killing-semisimple part.
      `x_(α₁+α₂)` is `[x_(α₁),x_(α₂)]` with coefficient `ε(α₁,α₂)=1`. Rescaling one root vector
      by 2 is a Lie isomorphism over ℚ that does not preserve the integral lattice.
 
-
-2. In the native `UniversalEnvelopingAlgebra ℚ` of this rational Lie algebra,
-   use `TauCeti.UniversalEnvelopingAlgebra.kostantForm` with **all** root
-   vectors and `H_(y_j)` for a chosen ℤ-basis `(y_j)` of the full Y. Thus its
+**9A.2. The Kostant form over the full Y.** In the native `UniversalEnvelopingAlgebra ℚ` of
+   9A.1's rational Lie algebra, use `TauCeti.UniversalEnvelopingAlgebra.kostantForm` with
+   **all** root vectors and `H_(y_j)` for a chosen ℤ-basis `(y_j)` of the full Y. Thus its
    generators are `e_α^(m)/m!` and `Ring.choose H_(y_j) m`, including m=0.
    Use the existing native divided-power, Cartan integer-translate, subring
    functoriality, invariant-lattice and rational-base-change APIs. The native
@@ -5086,7 +5162,12 @@ algebra by its Killing-semisimple part.
    compare it only after checking the actual toral lattice. Rational spanning
    is not the integral PBW theorem. Each toral binomial `binom(H_y,m)` acts on a weight space of
    weight λ∈X by the integer `binom(⟨λ,y⟩,m)`, central weights included.
-3. Fix orders on Φ⁻ and Φ⁺ and construct the actual ordered basis
+
+   *Needs:* 9A.1's rational Lie algebra and full Chevalley frame; Tau Ceti
+   `TauCeti.UniversalEnvelopingAlgebra.kostantForm`.
+
+**9A.3. The integral divided-power basis and its straightening.** Fix orders on Φ⁻ and Φ⁺ and
+   construct the actual ordered basis
    `F^(a) · Π_j binom(H_(y_j),b_j) · E^(c)`, indexed by nonnegative root and
    toral multi-indices. Prove integral spanning by a terminating straightening
    procedure and independence by the rational PBW leading terms (J. E. Humphreys,
@@ -5109,7 +5190,13 @@ algebra by its Killing-semisimple part.
    over a+b=m, counit zero for m>0 and one for m=0; antipode sends a root
    divided power to `(−1)^m` times itself and `binom(H_y,m)` to
    `binom(−H_y,m)`. Use Layer 0's left-factor-first Hopf coproduct convention throughout.
-4. Prove invariance under a change of ℤ-basis of Y by the integral binomial
+
+   *Needs:* 9A.2's Kostant form; 9A.1's root-string constants; Layer 0's Hopf coproduct
+   convention; Tau Ceti `Module.Basis.pbwBasis` and
+   `TauCeti.UniversalEnvelopingAlgebra.instHopfAlgebraKostantForm`.
+
+**9A.4. Change of basis, order and coefficients.** Prove invariance under a change of ℤ-basis
+   of Y by the integral binomial
    identities for arbitrary integer linear combinations, and compare admissible
    root orders/pinning changes by explicit integral maps. Central isogenies use
    their actual maps on X,Y: a rational Lie isomorphism need not identify the
@@ -5120,6 +5207,8 @@ algebra by its Killing-semisimple part.
    structure on A. The associated graded order algebra is the divided-power
    algebra on the integral Lie lattice; it becomes the usual symmetric/PBW
    algebra after rational comparison, not an unqualified symmetric algebra over ℤ.
+
+   *Needs:* 9A.2's Kostant form; 9A.3's integral basis and straightening.
 
    **Checks.**
    - In A₁ the Cartan translate at `m=r=1` reads `HE=E(H+2)`, that is `[H,E]=2E` with
@@ -5140,7 +5229,8 @@ algebra by its Killing-semisimple part.
      so straightening terminates with integer coefficients and the prescribed order matters even
      though both orders span rationally.
 
-5. Before 9B's matrix construction, consume the characteristic-zero split Lie
+**9A.5. Admissible lattices and the split-field producer.** Before 9B's matrix
+   construction, consume the characteristic-zero split Lie
    highest-module and finite-dimensionality construction of
    [LieHighestWeight Layers 3–4](../RepresentationTheory/LieHighestWeight/README.md).
    Supply its rational split-Chevalley descent and extend the derived action by
@@ -5165,7 +5255,11 @@ algebra by its Killing-semisimple part.
    equations. Consume native closed-field finite-dimensionality only on the right, then descend
    finite generation of the left vector space by faithful field extension. Extend
    componentwise for a reducible derived algebra and by the specified character on the central
-   Lie directions. This producer precedes 9B and 10B; it consumes PBW, Verma quotients and native
+   Lie directions. The derived algebra of 9A.1's rational Lie algebra satisfies the hypothesis:
+   9A.1c's comparison identifies the ideal of each irreducible component of Φ over ℚ with
+   `TauCeti.DynkinType.lieAlgebra`, whose Killing form is nondegenerate
+   (`TauCeti.DynkinType.instIsKillingLieAlgebra`), and the toral eigenvalues `⟨α,y⟩` are
+   integers. This producer precedes 9B and 10B; it consumes PBW, Verma quotients and native
    finite-dimensionality, not algebraic-group highest-weight classification or the group being
    constructed.
 
@@ -5179,6 +5273,12 @@ algebra by its Killing-semisimple part.
    with σ; the weights of these modules generate X. Root-free components use the characters of
    the torus directly. This requires no integral splitting of Y into central and coroot
    summands. An empty root set with nonzero X gives `D(X)`, and `X=0` gives the trivial group.
+
+   *Needs:* 9A.1's rational Lie algebra; 9A.1c's comparison; 9A.3's divided-power
+   straightening; LieHighestWeight §§3.1, 3.2 and 7.1 (PBW, Verma modules, and the split-field
+   Serre presentation, for the anti-involution); Tau Ceti `TauCeti.VermaModule`,
+   `TauCeti.irreducibleQuotient` and
+   `TauCeti.finiteDimensional_irreducibleQuotient_of_isDominantIntegral`.
 
    **Checks.**
    - For SL₂ the lattice `U_ℤv⁺` of the standard module is `ℤv⁺⊕ℤFv⁺` with `F^(2)v⁺=0`; the
@@ -6025,7 +6125,8 @@ field: multiplicativity and the section equations descend from a faithfully
 flat algebraic-closure extension. Retain the relative Frobenius scalar twist
 and the specified pinned split form in this comparison.
 
-*Needs:* 9A's integral form and basis; 9B.1's big cell; Layer 0's Hopf maps.
+*Needs:* §§9A.2–9A.4 (the integral form, its basis and its base change); 9B.1's big cell;
+Layer 0's Hopf maps.
 The distribution algebra and Frobenius section precede rational integration.
 
 **Checks.**
@@ -7050,6 +7151,72 @@ distributions; 10A–10C; Tau Ceti's binary forms and matrix-monoid extension cr
   is polynomial exactly when `λ≥0`; for `n=0`, `k[End(0)]=k=k[GL₀]` and every rational module is
   polynomial.
 
+#### 10E. Frobenius kernels, Frobenius twists and Steinberg's tensor product theorem
+
+Let `G` be a split connected reductive group over a field `k` of characteristic `p>0`, with the
+pinned `𝔽_p`-form of §9C, split maximal torus `T`, positive Borel `B⁺` and simple modules `L(λ)`,
+`λ∈X⁺`, of 10B. For `r≥1` let `F^r : G→G` be the `r`-th Frobenius endomorphism of the pinned form
+(on points, Tau Ceti's `TauCeti.Bialgebra.iterateFrobeniusPoints`, as in §7a.1) and `G_r=ker F^r`, an infinitesimal normal subgroup scheme with the distribution algebra
+`Dist(G_r)` of §9C. Prove that rational `G_r`-modules are the same as `Dist(G_r)`-modules
+(Jantzen, Part I, 1985 preprint, §§8.4 and 8.6, pp. 167–170, and §9.6(1), p. 196). Put
+`X_r(T)={λ∈X : 0≤⟨λ,α^∨⟩<p^r for every simple root α}`, the `p^r`-restricted weights. When the
+derived group of `G` is simply connected, the fundamental weights of the derived group lift to `X`,
+so every `λ∈X⁺` is `λ⁰+p^rμ` with `λ⁰∈X_r(T)` and `μ∈X⁺`. Without that hypothesis such a
+decomposition can fail to exist (Checks). Where it exists, it is unique up to moving a character of
+`G/[G,G]` from `p^rμ` to `λ⁰`.
+
+- **Frobenius twists.** For a rational `G`-module `M` let `M^[r]` be `M` with `G` acting through
+  `F^r`. Its weights are `p^r` times those of `M`, and `G_r` acts on it trivially. Prove that
+  `M↦M^[r]` is an equivalence from rational `G`-modules onto the rational `G`-modules on which
+  `G_r` acts trivially, with inverse the `r`-fold contraction of 10A.1 (Jantzen, Part I, 1985
+  preprint, the Remark closing §9.5, p. 196, for `G/G_r ≅ G`, and §9.9, pp. 200–202, for the
+  twist). That such an `M` is the twist of its contraction uses the full faithfulness of §10A.2's
+  integration equivalence, since the two `G`-module structures give the same `Dist(G)`-`T`-module.
+  In particular `L(μ)^[r]` is simple with highest weight `p^rμ`.
+- **Restricted simple modules (Curtis).** For `λ∈X_r(T)` prove that `L(λ)` stays simple on
+  restriction to `G_r` and that `End_(G_r)(L(λ))=k` (Jantzen 2003, Part II, 3.15). Work over an
+  algebraic closure first, and descend by the absolute simplicity of `L(λ)` in 10B. Reduce to a
+  simply connected derived group through the central isogeny `π : G̃→G` of §9B.2 whose source has
+  character lattice `X+P`, for `P⊂ℚΦ` the weight lattice of the root system. Here
+  `(X+P, Φ, Hom(X+P,ℤ), Φ∨)` is a root datum because the coroots are integral on `P` by the
+  definition of `P`; its restriction to `X` is the datum of `G`, and its derived group is simply
+  connected because `X+P` contains the fundamental weights. The isogeny is defined over
+  `𝔽_p`, so it commutes with Frobenius and `π(G̃_r) ⊆ G_r`. Pulled back along `π`, `L(λ)` is the
+  simple `G̃`-module of highest weight `λ`, which is `p^r`-restricted for `G̃` since `π` matches
+  the coroots. So it is simple over `G̃_r` with endomorphism algebra `k`, hence `L(λ)` is simple
+  over `G_r` and `End_(G_r)(L(λ)) ⊆ End_(G̃_r)(L(λ)) = k`.
+- **Steinberg's tensor product theorem.** For `λ⁰∈X_r(T)` and `μ∈X⁺` prove
+  `L(λ⁰+p^rμ) ≅ L(λ⁰)⊗L(μ)^[r]` (Jantzen 2003, Part II, 3.16–3.17). The right side has the
+  highest weight `λ⁰+p^rμ` with a one-dimensional weight space, so it suffices to prove it simple.
+  As a `G_r`-module it is `L(λ⁰)^(⊕ dim L(μ))`. For a nonzero `G`-submodule `N`, the space
+  `Hom_(G_r)(L(λ⁰),N)` is a `G`-module on which `G_r` acts trivially, because `G_r` is normal.
+  Evaluation `L(λ⁰)⊗Hom_(G_r)(L(λ⁰),N)→N` is an isomorphism, because `N` is `L(λ⁰)`-isotypic over
+  `G_r` and `End_(G_r)(L(λ⁰))=k`. The space `Hom_(G_r)(L(λ⁰),N)` is a nonzero submodule of
+  `Hom_(G_r)(L(λ⁰),L(λ⁰)⊗L(μ)^[r]) ≅ L(μ)^[r]`, which is simple, so `N` is everything. Iterating
+  with `r=1` gives `L(λ) ≅ ⊗_j L(λ^j)^[j]` for `λ=Σ_j p^jλ^j` with `λ^j∈X_1(T)`.
+- **Restriction to `G_r`.** Deduce that the restriction of `L(λ⁰+p^rμ)` to `G_r` is the direct
+  sum of `dim L(μ)` copies of the simple module `L(λ⁰)`. So it is completely reducible, and
+  simple exactly when `L(μ)` is one-dimensional, that is when `⟨μ,α^∨⟩=0` for every simple root
+  `α`. When the derived group is simply connected, this describes the restriction of every `L(λ)`,
+  `λ∈X⁺`.
+
+*Needs:* Layer 1's rational modules; §9B.2's central isogenies; §9C's Frobenius map and
+Frobenius-kernel distributions; §10A's weights, §10A.1's contraction and §10A.2's integration
+equivalence; §10B's simple modules and
+their absolute simplicity.
+
+**Checks.**
+- `SL₂` at `p=2`, `r=1`: `X_1(T)={0,1}`. `L(2) ≅ L(1)^[1]` has weights `±2` and dimension `2`,
+  and its restriction to `G_1` is two copies of the trivial module. `L(3) ≅ L(1)⊗L(1)^[1]` has
+  dimension `4`, which agrees with the digit formula `(1+1)(1+1)` of 10C. Its restriction to
+  `G_1` is two copies of `L(1)`.
+- `GL_n` with `n≥1` and `r≥1`: `det^(p^r) = (det)^[r]` is a one-dimensional module on which `G_r` acts
+  trivially. Here `λ⁰=0` and `μ=(1,…,1)`, so the restriction is simple although `μ≠0`.
+- `PGL₂`, with `X=ℤα`, `r=1`: at `p=3`, `X_1(T)={0,α}` and `L(α)` is the three-dimensional
+  adjoint module. Pulled back to `SL₂`, `L(4α) ≅ L(α)⊗L(α)^[1]` is `L(8) ≅ L(2)⊗L(2)^[1]`, of
+  dimension `9`. At `p=2`, `X_1(T)={0}` and `L(2α) ≅ L(α)^[1]`; both sides have weights `±2α` and
+  dimension `2`. The dominant weight `α` is not `λ⁰+2μ` with `λ⁰∈X_1(T)`, since `α/2∉X`.
+
 ### Examples
 
 **Checks.**
@@ -7601,7 +7768,7 @@ NilpotentOrbits and SchubertGeometry consume the orbit theorems of Layer 3A, whi
 Tau Ceti declarations, and Layer 7's structure theory.
 GeometricTopology Layer 4.2.8 and InverseGaloisAndArithmeticFundamentalGroups IG.5.1 consume
 11A's plane and disc configuration spaces, Artin's theorem and the ordered-cover
-identification.
+identification. ArithmeticLocallySymmetricSpaces ALS.4.5 consumes §§6.2, 7.2, 7.3, 7.6 and 10B.
 
 
 DeligneLusztigTheory consumes Layers 4, 7, 7C, 7a–7e, 7h, 7i and 9E for Deligne–Lusztig induction
@@ -7702,9 +7869,10 @@ sections. OrthogonalTamagawaAndLatticeMass §0.1 sets `Spin` of rank zero to be 
   Part II, §§3.18–3.19, for the algebraic Steinberg module; Part II, 1.12 (`Dist(G)` and its
   triangular basis), 1.19 (the action of `Dist(T)` on weight spaces) and 1.20 (`G`-modules as
   locally finite `Dist(G)`-`T`-modules, and as locally finite `Dist(G)`-modules for `G`
-  semisimple simply connected), for §10A.2.
-  For Layer 1.1, *Representations of Algebraic Groups I*, SFB/MPI 85-9 (1985),
-  §§3.3–3.9 and 4.2–4.16, pp. 52–60 and 69–79a,
+  semisimple simply connected), for §10A.2; Part II, 3.15–3.17 (Curtis's theorem and Steinberg's
+  tensor product theorem), for §10E.
+  For Layer 1.1 and §10E, *Representations of Algebraic Groups I*, SFB/MPI 85-9 (1985),
+  §§3.3–3.9, 4.2–4.16, 8.4–8.6 and 9.5–9.9, pp. 52–60, 69–79a, 167–170 and 195–202,
   [institutional preprint](https://archive.mpim-bonn.mpg.de/id/eprint/607/1/preprint_1985_9.pdf);
   page numbers there differ from the published editions.
 - A. Grothendieck and M. Raynaud, *Revêtements étales et groupe fondamental (SGA 1)*,

@@ -756,14 +756,19 @@ minimal solution of 4.2 (rescaled) applies; at `p ∈ −ℕ` it terminates. 8.1
 DLMF 8.19.23–8.19.27. 8.19.23 on `slitPlane` for every `p`, along the ray. 8.19.24 for `n ≥ 1`,
 `Re a > −1` and `a ≠ 0`, with the value `∫₀^∞ E_n(t) dt = 1/n` at `a = 0` stated separately (as
 8.5 does for 6.14.1). 8.19.25 for `Re a > −½`, `Re b > 0` and `Re(p + b) > 1`, where `a/(1 + a)`
-lies in the unit disc (`integral_exp_mul_rpow_mul_expIntegralE`); DLMF omits `Re b > 0`, which
-is needed because `E_p(0) = 1/(p − 1) ≠ 0` makes the integrand `≍ t^{b−1}` at `0`.
+lies in the unit disc (`integral_exp_mul_rpow_mul_expIntegralE`). DLMF omits `Re b > 0`.
+If `Re b ≤ 0` and `Re(p + b) > 1`, then `Re p > 1` and the integral representation gives
+`E_p(t) → 1/(p − 1)` as `t → 0+`, by dominated convergence. Thus the modulus of the
+integrand is asymptotic to `|1/(p − 1)| t^(Re b − 1)` and is not integrable at `0`.
 8.19.26–8.19.27 with `F(1, 1; 1 + p; ½)` as Mathlib's `ordinaryHypergeometric`.
 
 **Checks.**
 - 8.19.25 at `p = 2`, `b = 1`, `a = ½`: both sides equal `0.37813 95675…`.
-- 8.19.25 at `p = 3`, `b = −½`, `a = 0`, a negative control: `E₃(0) = ½`, so the integral
-  diverges at `0`, although DLMF's hypotheses hold and its right side is finite.
+- 8.19.25 at `p = 3`, `b = −½`, `a = 0`, a negative control: for `t > 0`,
+  `E₃(t) = ∫₁^∞ e^(−ts) s⁻³ ds ≥ e^(−2t) ∫₁² s⁻³ ds = (3/8)e^(−2t)`. The integrand
+  `t^(−3/2) E₃(t)` has divergent integral at `0`, although DLMF's hypotheses hold and its right
+  side is finite. The limit `E₃(t) → 1/2` as `t → 0+` is consistent with the continuous
+  extension. The definition has `expIntegralE 3 0 = 0`.
 - 8.19.24 at `a → 0`: the right side tends to `1/n = ∫₀^∞ E_n(t) dt`.
 
 *Needs:* 7.1–7.2, 3.4; Mathlib `ordinaryHypergeometric`.

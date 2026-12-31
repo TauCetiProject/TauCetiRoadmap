@@ -2590,7 +2590,7 @@ distributions and assume a symbol of temperate growth.
 - `MeasureTheory.Measure.IsAtom` (`TauCeti/MeasureTheory/Measure/Atom.lean`): measurable, positive
   measure, every measurable subset null or of full measure.
 - `MeasureTheory.Measure.exists_subset_measure_eq_of_nullSingleton`
-  (`TauCeti/MeasureTheory/Measure/AtomlessStandardBorel/Transport.lean`): Sierpiński's theorem on a
+  (`TauCeti/MeasureTheory/Measure/Typeclasses/NoAtoms.lean`): Sierpiński's theorem on a
   standard Borel space under null singletons; §7.1 proves the version for an arbitrary measurable
   space under the atomless hypothesis and compares the two.
 

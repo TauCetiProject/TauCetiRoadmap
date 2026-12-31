@@ -1,0 +1,7 @@
+[[section]]
+key = "GeometricSatakeAndFusionPartII.6.5"
+from_fp = "b789fb37668c"
+to_fp = "f1b4fb5409bb"
+fp_rule = 1
+kind = "strengthened"
+note = "M_Dr in the statement now carries the rank condition (R_r): each of the n graded pieces has rank 1 after unramified base change. Total rank n alone gives for n>=3 a non-flat functor, not the model whose flatness is proved, so the old comparison was false. The SW p. 204 remark is a citation note."

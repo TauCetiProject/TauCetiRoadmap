@@ -1322,7 +1322,7 @@ are:
   and `LinearMap.exists_linearIsometryEquiv_trace_comp_eq_kyFanSum`
   (`TauCeti/Analysis/InnerProductSpace/KyFan.lean`),
   `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner` (Courant–Fischer,
-  `TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`) and
+  `TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`) and
   `TauCeti.exists_orthonormal_span_eq_sum_norm_sub_sq_le`
   (`TauCeti/Analysis/InnerProductSpace/Orthonormal/Procrustes.lean`).
 - `Matrix.IsHermitian.sum_sq_eigenvalues₀_sub_le_frobenius_norm_sub_sq` (the Hoffman–Wielandt
@@ -1332,7 +1332,7 @@ are:
   (`TauCeti/Analysis/Normed/Module/CoveringNumber.lean`).
 - `TauCeti.Probability.hasSubgaussianMGF_of_bounded_differences` (McDiarmid,
   `TauCeti/Probability/McDiarmid/Basic.lean`).
-- `TauCeti.covMatrix` (`TauCeti/Probability/Moments/Covariance.lean`) and
+- `TauCeti.covMatrix` (`TauCeti/Probability/Moments/Covariance/Basic.lean`) and
   `TauCeti.Probability.empiricalFiniteMeasure`
   (`TauCeti/Probability/Process/EmpiricalMeasure.lean`).
 - `TauCeti.IsCoupling`, `TauCeti.wassersteinEDist`, `TauCeti.wassersteinEDist_one_eq_iSup` and

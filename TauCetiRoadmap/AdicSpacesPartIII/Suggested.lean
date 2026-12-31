@@ -29,12 +29,12 @@ of F0.2 and the finite-projective trace `LinearMap.projectiveTrace` of R3.8 are 
 pinned Tau Ceti and are not stated here. The theorem on formal functions and Grothendieck's
 existence theorem for proper schemes are SchemeAndStackFoundations' (§4.9, §4.10).
 
+Formal higher direct images, formal Serre vanishing, the proper-support existence theorem and
+formal GAGA (F0.4–F0.8) are stated in `README.md` and not here. Formal schemes and the coherent
+modules on them are Tau Ceti's `TauCeti.FormalScheme` and `TauCeti.FormalScheme.Coh`.
+
 Headline theorems that are not statable at the pins, with the carrier each lacks:
 
-* formal higher direct images, formal Serre vanishing, the proper-support existence theorem and
-  formal GAGA (F0.4–F0.8): a formal-scheme carrier (a locally ringed space locally isomorphic to
-  the formal spectrum of an adic ring) with coherent modules on it; the pins have only the
-  structure sheaf of the formal spectrum of one adic ring;
 * Raynaud's theorem, flattening and the generic fibre of an admissible formal scheme (R2.3–R2.7):
   admissible formal schemes, admissible blow-ups and the category of rigid spaces;
 * Kiehl's Theorems A and B on quasi-Stein spaces (R3.4), Kiehl's proper mapping theorem and the
@@ -83,7 +83,7 @@ finitely generated ideal (Bosch–Lütkebohmert I, §1). -/
 def IsTopologicallyFinitePresentation (O : Type*) [CommRing O] [TopologicalSpace O]
     [NonarchimedeanRing O] (A : Type*) [CommRing A] [Algebra O A] : Prop :=
   ∃ (n : ℕ) (π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A),
-    Function.Surjective π ∧ (RingHom.ker π).FG
+    Function.Surjective π ∧ (RingHom.ker π.toRingHom).FG
 
 /-- `A` is *admissible*: topologically of finite presentation and without `ϖ`-torsion
 (Bosch–Lütkebohmert I, §1). -/
@@ -104,7 +104,7 @@ include ϖ
 (Bosch–Lütkebohmert I, §1, p. 293). -/
 theorem IsTopologicallyFinitePresentation.iff_of_surjective {n : ℕ}
     (π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A) (hπ : Function.Surjective π) :
-    IsTopologicallyFinitePresentation O A ↔ (RingHom.ker π).FG := sorry
+    IsTopologicallyFinitePresentation O A ↔ (RingHom.ker π.toRingHom).FG := sorry
 
 /-- A flat `O`-algebra topologically of finite type is topologically of finite presentation
 (Bosch–Lütkebohmert I, §1, Proposition 1.1(c), p. 293; Fujiwara–Kato, Ch. I, §2.3,

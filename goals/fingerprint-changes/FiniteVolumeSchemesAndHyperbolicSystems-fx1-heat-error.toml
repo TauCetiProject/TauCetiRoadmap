@@ -1,0 +1,7 @@
+[[section]]
+key = "FiniteVolumeSchemesAndHyperbolicSystems.6.3"
+from_fp = "8ed88ae6614b"
+to_fp = "b82e25bafa61"
+fp_rule = 1
+kind = "strengthened"
+note = "Require the exact heat-convolution error and justify the sharp viscosity exponent by its limit."

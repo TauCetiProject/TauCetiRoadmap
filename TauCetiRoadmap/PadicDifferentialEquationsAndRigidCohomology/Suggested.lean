@@ -78,9 +78,9 @@ theorem arabia_controlled_lifting
     ∃ (E : Type u) (_ : CommRing E) (_ : Algebra B E)
       (_ : Algebra R E) (_ : IsScalarTower R B E),
       Algebra.Etale B E ∧
-      Nonempty ((B ⧸ (Ideal.map (algebraMap R B) I * RingHom.ker p)) ≃ₐ[B]
+      Nonempty ((B ⧸ (Ideal.map (algebraMap R B) I * RingHom.ker p.toRingHom)) ≃ₐ[B]
         (E ⧸ Ideal.map (algebraMap B E)
-          (Ideal.map (algebraMap R B) I * RingHom.ker p))) ∧
+          (Ideal.map (algebraMap R B) I * RingHom.ker p.toRingHom))) ∧
       ∃ (pE : E →ₐ[R] C) (hE : S →ₐ[R] E)
         (eI : (B ⧸ Ideal.map (algebraMap R B) I) ≃ₐ[B]
           (E ⧸ Ideal.map (algebraMap B E) (Ideal.map (algebraMap R B) I))),

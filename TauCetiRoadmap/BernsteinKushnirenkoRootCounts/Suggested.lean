@@ -128,7 +128,7 @@ noncomputable def torusEval (x : Fin n → kˣ) : AddMonoidAlgebra k (Fin n →�
 
 /-- 2.0 The maximal ideal of the point `x` of the torus: the kernel of evaluation at `x`. -/
 noncomputable def torusIdeal (x : Fin n → kˣ) : Ideal (AddMonoidAlgebra k (Fin n →₀ ℤ)) :=
-  RingHom.ker (torusEval x)
+  RingHom.ker (torusEval x).toRingHom
 
 /-- 2.0 The ideal of a point of the torus is prime. -/
 instance (x : Fin n → kˣ) : (torusIdeal x).IsPrime :=

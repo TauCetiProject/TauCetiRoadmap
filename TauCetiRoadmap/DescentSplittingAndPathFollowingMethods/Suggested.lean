@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.Analysis.Convex.Subdifferential.Basic
-import TauCeti.Analysis.Convex.Conjugate
+import TauCeti.Analysis.Convex.Conjugate.Basic
 
 /-!
 # Descent, splitting and path-following methods: suggested target signatures

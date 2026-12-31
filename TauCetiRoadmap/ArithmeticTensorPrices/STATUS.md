@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"ArithmeticTensorPrices","to_sha":"e2c8ac2987a2e87e2003d6742532d36824f7ad20","ts":"2026-12-29T21:58:14Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"unbounded heights and doubled load (5.2(a)–(b))","state":"partial"},{"id":"Layer 6","remaining":"the upper-price bound for powers of a table (6.1); upper prices are not in the index","state":"partial"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","remaining":"geometric prices (8.5)","state":"partial"},{"id":"Layer 9","remaining":"the spectral-point form of 9.3(b) and 9.3(c)–(d) for geometric prices","state":"partial"},{"id":"Layer 10","state":"done"},{"id":"Layer 11","remaining":"the archimedean obstruction at diagonal tensors (11.3)","state":"partial"},{"id":"Layer 12","remaining":"places without a close sample (12.3)","state":"partial"}],"readme_sha":"c3511feb71f8b46e9cfb302f9260773f182cca52fc04bcb62e08c03db68b0cee","roadmap":"ArithmeticTensorPrices","to_sha":"e2c8ac2987a2e87e2003d6742532d36824f7ad20"}-->
+# Status: ArithmeticTensorPrices
+
+This file documents the status of the ArithmeticTensorPrices roadmap up until `e2c8ac2` (2026-12-29T21:58:14Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All four headline statements of the README are proved. These are transference with the adelic covering, ranks under two errors with the modularity of flattening ranks, forced values with cut samples, and the product-formula bounds at matrices. Layers 1–4 and 10 are done. Layers 5, 6, 8, 9, 11 and 12 are partial, and the block discounts of Layer 7 have not begun.
+
+### Named results
+
+- **The transference theorem for additive subgroups**: if ⟨y, x⟩ lies within 1/8 of ℤ for every dual vector y of norm at most H, then x lies within n²/H of Γ, for any additive subgroup Γ, discrete or not ([`exists_mem_norm_sub_le_of_forall_dual`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ZLattice/Transference/Euclidean.html#ZLattice.exists_mem_norm_sub_le_of_forall_dual)).
+- **Covering by adelic balls**: closed balls at the places of a number field K whose weighted log-radii add up to at least log₂(r·|d_K|^(1/r)) have a common point in K ([`exists_mem_closedBalls`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Approximation/AdelicBalls.html#TauCeti.GlobalNumberFields.exists_mem_closedBalls)).
+- **The rank under a small and a divisible error**: if I_N = Z + G + E with Z in p^(−b)ℤ, G in p^qℤ and E small, then rank Z ≥ (qN − ε₁·log_p e)/(q + b) ([`le_rank_of_add_add_eq_one`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Rank/TwoErrors.html#Matrix.le_rank_of_add_add_eq_one)). It is asymptotically sharp.
+- **Forced values of local prices**: a local price gives a matrix at two sites the soft maximum, at width W({a, b}), of log₂ v of its elementary divisors ([`IsLocalPrice.apply_ofMatrix`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/ForcedValue.html#TauCeti.IsLocalPrice.apply_ofMatrix)).
+- **The product-formula bound**: for a local price H for the trivial absolute value of a number field, a nonzero integral matrix M of rank r and any samples P_v at exponents e_v, Σ n_v(P_v(M) − H(M))/e_v + arch(M) ≥ ½·log₂ r ([`sum_div_add_arch_ge_of_isSample`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/Sample/LowerBound.html#TauCeti.sum_div_add_arch_ge_of_isSample)). At such M, H also has the archimedean obstruction and the height inequality with the same bound ([`heightInequality_ofMatrix`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/ArchObstruction/OfMatrix.html#TauCeti.IsLocalPrice.heightInequality_ofMatrix)).
+
+### Notable definitions and infrastructure
+
+- **Local prices and cut prices** ([`IsLocalPrice`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/LocalPrice.html#TauCeti.IsLocalPrice)): flexible prices that take the soft maximum at width W(S) on block families. Cut prices, g·log₂ of a flattening rank, are the basic examples. For the trivial absolute value, every local price gives a price system on the wire pseudometric whose shared-bit price is the width ([`IsLocalPrice.priceSystem`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/Price/OfLocalPrice.html#TauCeti.IsLocalPrice.priceSystem)).
+- **Samples** ([`IsSample`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/Sample/Basic.html#TauCeti.IsSample)): local prices for an absolute value extending a power of |·|_v that lie below H on integral tensors. Cut prices have samples at every finite place and exponent, given by the divisor price of the flattening ([`exists_isSample_cutPrice`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/Sample/Basic.html#TauCeti.exists_isSample_cutPrice)). The raw cost is shown not to be a sample.
+- **The two-error crossing rule** ([`TwoErrorCrossingRule`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Crossing/Basic.html#TauCeti.TwoErrorCrossingRule)): the statement that crossing tensors are close to few square terms of linear height. It is reduced to exact rational resolutions and to looser loads, and its case D = 1 is proved.
+
+### Roadmap coverage
+
+**Layers 1, 2, 3, 4 and 10 are done.** The modularity of flattening ranks completes Layer 4 ([`flatRank_le_of_dyadicLE`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/Flattening/DyadicLE.html#TauCeti.CoordTensor.flatRank_le_of_dyadicLE)). **Layer 5** has 5.1 and 5.3 but not the two constructions of 5.2. **Layer 6** has tables, products and trimming but not the upper-price bound of 6.1. **Layer 8** lacks geometric prices (8.5). **Layer 9** has all of 9.1–9.2, including moving a leg, and has 9.3(a). It also has the price system of 9.3(b), but not the spectral-point form of 9.3(b) or 9.3(c)–(d), which need geometric prices. **Layer 11** has 11.1–11.2 and the height inequality of 11.3, but not the archimedean obstruction at diagonal tensors. **Layer 12** has 12.1 and all three bullets of 12.2, but not 12.3. **Layer 7 is untouched**: a search finds no block discounts.
+
+## The frontier
+
+- **The archimedean obstruction at diagonal tensors (11.3)**: the height inequality there is proved ([`heightInequality_diagonal`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/CoordTensor/ArchObstruction/Diagonal.html#TauCeti.IsLocalPrice.heightInequality_diagonal)). What remains is the sign-averaging contraction to the diagonal matrix. After it, the matrix argument of 11.2 applies with a constant c₀ = [K : ℚ]^(1/2).
+- **Places without a close sample (12.3)**: this needs only 2.1 and samples, and both are in place. It is a counting argument.
+- **Unbounded heights and doubled load (5.2)**: two explicit resolutions of the crossing tensor, one term of large height and one square term of load 2w. The square terms and closeness they use are defined.
+- **The upper-price bound for tables and block discounts (6.1, Layer 7)**: the tree index holds no upper prices or wire systems. Both targets rest on them, and they come from SpectralPointsOfPlacedTensors 6.1–6.2.
+- **Geometric prices and their consequences (8.5, 9.3(b)–(d))**: geometric prices are not defined, and no spectral points of placed tensors appear in the index. Both wait on the SpectralPointsOfPlacedTensors 4.2 and 8.1 suppliers.

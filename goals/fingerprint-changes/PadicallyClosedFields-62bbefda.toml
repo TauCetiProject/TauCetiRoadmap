@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "PadicallyClosedFields"
+kind = "editorial"
+fp_rule = 1
+sections = 23
+digest = "62bbefdabbb2d7c65563f333c3983ea42805307c8c04ed423c1eea43f0c42fae"
+note = "The overview names GaloisCharacterizationOfPadicallyClosedFields as the consumer that proves the converse of Layer 7 for ℚ_p; no statement changes."

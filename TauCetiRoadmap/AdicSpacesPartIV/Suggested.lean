@@ -504,7 +504,8 @@ variable [NonarchimedeanRing K]
 and Thm 1.7). -/
 abbrev completion (P : Presentation K A) : Type _ :=
   Huber.restrictedMvPowerSeriesCompletion P.n K ⧸
-    Ideal.map (washnitzerAlgebra.toTate P.n K) (RingHom.ker P.toAlgHom)
+    Ideal.map (washnitzerAlgebra.toTate P.n K)
+      (RingHom.ker (P.toAlgHom : washnitzerAlgebra P.n K →+* A))
 
 /-- The completion map `τ : A → Â` of a presentation. -/
 def toCompletion (P : Presentation K A) : A →+* completion P :=

@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.Algebra.Polynomial.Sturm.Infinity
 import TauCeti.Algebra.Polynomial.Sturm.OneSided
-import TauCeti.Data.List.SignVariations
+import TauCeti.Data.List.SignVariations.Basic
 import TauCeti.Geometry.RealAlgebraic.SignDetermination.Defs
 
 /-!
