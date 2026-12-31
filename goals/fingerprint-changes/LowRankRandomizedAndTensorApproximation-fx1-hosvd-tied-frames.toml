@@ -1,0 +1,7 @@
+[[section]]
+key = "LowRankRandomizedAndTensorApproximation.5.2"
+from_fp = "a9046ba4d6e9"
+to_fp = "688b0c33095a"
+fp_rule = 1
+kind = "strengthened"
+note = "The check now requires paired singular frames for the matrix SVD specialization and verifies sharpness of the general bound for independent frames at a tied cutoff."

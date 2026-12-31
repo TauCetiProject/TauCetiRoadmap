@@ -2320,7 +2320,7 @@ the reader could not settle.
 - [ ] `PDE.1.6` — §1.6 [A6] Lipschitz domains, graph measure, trace, extension and Rellich (fp: 35075259ed00; needs: PDE.1.2, PDE.1.4)
 - [ ] `PDE.1.7` — §1.7 [A7] Hölder and Campanato spaces (fp: df24ef557b6b; needs: PDE.1.6)
 - [ ] `PDE.2.2` — §2.2 [B9] Interpolation (fp: 553144ba5f39; needs: none)
-- [ ] `PDE.2.3` — §2.3 [B10] Calderón–Zygmund theory (fp: aeaaf6ec9c51; needs: PDE.2.2)
+- [ ] `PDE.2.3` — §2.3 [B10] Calderón–Zygmund theory (fp: 5a467506fdbf; needs: PDE.2.2)
 - [ ] `PDE.2.4` — §2.4 [B11] Gehring, BMO and VMO (fp: 878aeca86948; needs: none)
 
 ## PELModuli
@@ -4015,7 +4015,7 @@ the reader could not settle.
 - [ ] `TemperleyLieb.2.6` — §2.6 The presentation theorem for TLDiagCat (fp: 6958c4c9fa80; needs: TemperleyLieb.2.1, TemperleyLieb.2.2, TemperleyLieb.2.3, TemperleyLieb.2.4, TemperleyLieb.2.5)
 - [ ] `TemperleyLieb.2.7` — §2.7 Through-strand factorization (fp: 08fd6017a340; needs: TemperleyLieb.1.2, TemperleyLieb.2.1)
 - [ ] `TemperleyLieb.3.1` — §3.1 The category (fp: b4ead1af99ff; needs: TemperleyLieb.2.1, TemperleyLieb.2.2, TemperleyLieb.2.3, TemperleyLieb.2.4)
-- [ ] `TemperleyLieb.3.1a` — §3.1a The R-linear universal property (fp: f0999bd46b07; needs: TemperleyLieb.2.6, TemperleyLieb.3.1)
+- [ ] `TemperleyLieb.3.1a` — §3.1a The R-linear universal property (fp: d9cb3f182854; needs: TemperleyLieb.2.6, TemperleyLieb.3.1)
 - [ ] `TemperleyLieb.3.2` — §3.2 Pivotal and spherical instances (fp: e8d6104872de; needs: TemperleyLieb.2.4, TemperleyLieb.3.1)
 - [ ] `TemperleyLieb.3.3` — §3.3 The reflection involutions (fp: 2a49c5c67ca1; needs: TemperleyLieb.3.1, TemperleyLieb.3.2)
 - [ ] `TemperleyLieb.3.6` — §3.6 The evaluation representation (fp: 59682999aff7; needs: TemperleyLieb.3.1a)

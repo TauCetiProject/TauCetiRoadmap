@@ -298,8 +298,9 @@ p. 95, where `d` is evaluated at the real number `(1/2) n log n − α n`; the p
 the source's, with two inputs proved here:
 
 - the distinguishing-statistic bound: for probability measures `μ`, `ν` on a finite set, a real
-  function `f`, `r > 0` and `σ⋆² = max(Var_μ f, Var_ν f)`, if `|E_μ f − E_ν f| ≥ r σ⋆` then
-  `‖μ − ν‖ ≥ 1 − 8/r²` (Levin–Peres, Proposition 7.9, p. 93);
+  function `f`, `r > 0` and `σ⋆² = max(Var_μ f, Var_ν f)`, if `E_μ f ≠ E_ν f` and
+  `|E_μ f − E_ν f| ≥ r σ⋆` then `‖μ − ν‖ ≥ 1 − 8/r²` (Levin–Peres, Proposition 7.9, p. 93; the
+  means must differ because `σ⋆` may be `0`: take `μ = ν`, `f` constant and `r = 4`);
 - the number `R_t` of coordinates not yet drawn after `t` steps has mean `n (1 − 1/n)^t` and
   variance at most its mean (Levin–Peres, Lemma 7.13, p. 95).
 

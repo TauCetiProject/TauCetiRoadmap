@@ -236,7 +236,7 @@ the reader could not settle.
 - [ ] `PDE.1.6` — §1.6 [A6] Lipschitz domains, graph measure, trace, extension and Rellich (fp: 35075259ed00; needs: PDE.1.2, PDE.1.4)
 - [ ] `PDE.1.7` — §1.7 [A7] Hölder and Campanato spaces (serves: ComplexCurveModuli, ComplexKahlerGeometry; fp: df24ef557b6b; needs: PDE.1.6)
 - [ ] `PDE.2.2` — §2.2 [B9] Interpolation (fp: 553144ba5f39; needs: none)
-- [ ] `PDE.2.3` — §2.3 [B10] Calderón–Zygmund theory (fp: aeaaf6ec9c51; needs: PDE.2.2)
+- [ ] `PDE.2.3` — §2.3 [B10] Calderón–Zygmund theory (fp: 5a467506fdbf; needs: PDE.2.2)
 - [ ] `PDE.2.4` — §2.4 [B11] Gehring, BMO and VMO (fp: 878aeca86948; needs: none)
 
 ## PolynomialGaloisGroupsPartIII
