@@ -27,8 +27,8 @@ $\mathfrak{osp}(M|2n)$ with $M\ne2$ and for $\mathfrak{psl}(n|n)$ with $n\ge2$ t
 unitary modules are trivial, whatever adjoint operation is chosen.
 
 The simple modules, their highest weights and the simplicity criterion for induced modules come from
-LieSuperalgebras. Compact real forms of ordinary semisimple Lie algebras, treated in LieGroups,
-enter through one conjugacy theorem.
+LieSuperalgebras. Compact real forms of ordinary semisimple Lie algebras enter through one
+conjugacy theorem, which Layer 0 derives from results that the library already contains.
 
 Layer 0 studies adjoint operations on Lie superalgebras and shows that each of the two families has
 exactly two compact ones, up to automorphisms that preserve the two halves of the odd part and the
@@ -53,6 +53,11 @@ second. Hermitian forms on graded spaces are even, which means $\langle V_0,V_1\
 The adjoint $X^{\ast}$ carries no sign from the grading. For operators this is the usual adjoint,
 $(XY)^{\ast}=Y^{\ast}X^{\ast}$, also if $X$ and $Y$ are odd.
 
+*Sources.* A paragraph in parentheses before a *Needs:* line gives the place of the results in the
+works under References, by author and year. Gould–Zhang (1990a), (1990b) and (1990c) are the papers on
+$gl(m|n)$, on $gl(n|1)$ and on basic classical Lie superalgebras. Derived here means that the statement is not
+quoted from one of these works. The types (1) and (2) are numbered as in the papers of Gould and Zhang.
+
 A weight is real if all its coordinates are real. A simple module and the same module with opposite
 parity are unitary at the same time, so parity is not mentioned in the classification.
 
@@ -69,6 +74,9 @@ $\mathfrak u_0=\lbrace X\in L_0:X^{\ast}=-X\rbrace$ and
 $\mathfrak u_1=\lbrace X\in L_1:X^{\ast}=\mathrm iX\rbrace$. Prove that $\mathfrak u_0\oplus\mathfrak u_1$
 is a real Lie superalgebra and that $L$ is its complexification. The dual operation has the same
 $\mathfrak u_0$, and $\mathrm i\mathfrak u_1$ in place of $\mathfrak u_1$.
+
+(Scheunert–Nahm–Rittenberg 1977, Definition 1, p. 147, where a star operation is called an adjoint
+operation. The dual operation and the real form are derived here.)
 
 *Needs:* LieSuperalgebras §§1.1–1.2, LieSuperalgebras §2.1, LieSuperalgebras §3.1; Mathlib conjugate-linear maps, real structures on complex vector spaces.
 
@@ -89,6 +97,10 @@ $\sigma=1$ for type (1) and $\sigma=-1$ for type (2).
 
 Prove that the isomorphism $\theta:\mathfrak{gl}(m|n)\to\mathfrak{gl}(n|m)$ of LieSuperalgebras §3.1
 satisfies $\theta(X^{\diamond})=\theta(X)^{\ast}$, where both stars are of type (1).
+
+(Gould–Zhang 1990c, (2), pp. 222–223, for $\mathfrak{gl}(m|n)$, and Zhang–Gould 1990, (5)–(7),
+p. 1891, for $\mathfrak{osp}(2|2n)$, both as conditions on the form of a module. The matrix formula
+and the statement on $\theta$ are derived here.)
 
 *Needs:* §0.1; LieSuperalgebras §3.1, LieSuperalgebras §§3.5–3.6; Mathlib conjugate transpose.
 
@@ -111,6 +123,8 @@ Assume the identity. Prove that $H(X,Y)=(X^{\ast},Y)$ is a nondegenerate Hermiti
 $H([Z,X],Y)=H(X,[Z^{\ast},Y])$, and that $H(X^{\ast},Y^{\ast})=-H(Y,X)$ for odd $X,Y$. Prove that the
 Casimir element satisfies $C^{\ast}=C$.
 
+(Derived here.)
+
 *Needs:* §§0.1–0.2; LieSuperalgebras §0.4, LieSuperalgebras §1.5, LieSuperalgebras §2.4, LieSuperalgebras §3.6; Mathlib sesquilinear forms.
 
 **Check.** For $\mathfrak{gl}(1|1)$ and type (1), $H$ is $1$ on $E_{\bar11}$ and $-1$ on $E_{1\bar1}$.
@@ -131,6 +145,10 @@ following statements.
 In the second case Schur's lemma gives $\varphi=c$ on $L_+$ and $\varphi=c^{-1}$ on $L_-$. If $\ast$
 exchanges $L_+$ and $L_-$, then $c$ is real, and $a=|c|^{-1/2}$ works, with the dual occurring for
 $c\lt0$. If $\ast$ preserves them, then $|c|=1$, and $a$ with $a^2=\bar c$ gives $\sharp$.
+
+(Scheunert–Nahm–Rittenberg 1977, §3, pp. 149–151, for the classical simple Lie superalgebras, with
+the one-parameter families in (3.31)–(3.34). The statement under the hypotheses above is derived
+here.)
 
 *Needs:* §0.1; LieSuperalgebras §§1.1–1.3; Mathlib Schur's lemma, complex square roots.
 
@@ -160,6 +178,12 @@ a_{ij}\mapsto a_{ij},\qquad\Omega\mapsto-\Omega,\qquad
 \psi_i\mapsto\eta_i\phi_{\bar\imath},\qquad\phi_i\mapsto-\eta_i\psi_{\bar\imath}.
 $$
 
+(Scheunert–Nahm–Rittenberg 1977, §4, pp. 151–153, and §6, pp. 153–154, for the two classes of star
+operations with a compact even part. The definition of compact used here, which includes the
+condition on the centre, and the uniqueness up to automorphisms that preserve $L_\pm$ and the form
+are derived here. For the conjugacy of compact conjugations see also Knapp, *Lie Groups Beyond an
+Introduction*, Chapter VI, §2.)
+
 *Needs:* §§0.2–0.4; LieSuperalgebras §3.1, LieSuperalgebras §3.3, LieSuperalgebras §§3.5–3.6; Mathlib exponentials of nilpotent and bounded endomorphisms; Tau Ceti compact conjugations.
 
 **Check.** For $m=n$ the isomorphism $\theta$ of §0.2 is an automorphism of $\mathfrak{gl}(n|n)$
@@ -188,6 +212,10 @@ definition. Prove the following statements.
 - If $V$ is unitary for a star operation $\ast$ of $L'$ and $\kappa:L\to L'$ is an isomorphism, then the
   pullback of $V$ is unitary for the star operation $X\mapsto\kappa^{-1}(\kappa(X)^{\ast})$ of $L$.
 
+(Scheunert–Nahm–Rittenberg 1977, Definition 3 and Proposition 1, p. 148, for unitary modules, which
+are called star representations there, and their complete reducibility. The other statements are
+derived here.)
+
 *Needs:* §§0.1–0.2; LieSuperalgebras §1.3; Mathlib inner products, orthogonal complements and positive operators.
 
 **Check.** For $\mathfrak{gl}(1|1)$ and type (1) the vectors of a unitary module satisfy
@@ -205,6 +233,9 @@ $\diamond$, with the form for which $v\mapsto\langle v,\cdot\rangle$ is antiunit
 $f_v=\langle v,\cdot\rangle$ one has $Xf_v=-(-1)^{[X][v]}f_{X^{\ast}v}$, and the sign gives the factor
 $(-1)^{[X]}$ in the adjoint.
 
+(Scheunert–Nahm–Rittenberg 1977, (2.20)–(2.21), p. 148, for tensor products; Gould–Zhang 1990a,
+Proposition 1, p. 2553, and Zhang–Gould 1990, Proposition 1, p. 1891, for duals.)
+
 *Needs:* §0.1, §1.1; LieSuperalgebras §1.4; Mathlib inner products on tensor products and the Riesz representation.
 
 **Check.** For type (1) the natural module of $\mathfrak{gl}(1|1)$ and its dual have weights with
@@ -221,6 +252,8 @@ Let $V$ be a finite-dimensional module of $\mathfrak{gl}(m|n)$ or $\mathfrak{osp
 type (1) for one form and of type (2) for another. Prove that $L_1$ acts on $V$ by zero. For
 $\beta\in\Phi_1^+$ the element $h_\beta=[x_\beta,x_{-\beta}]$ has only nonnegative eigenvalues in the first
 case and only nonpositive ones in the second. So $h_\beta=0$ on $V$, and §1.1 applies.
+
+(Derived here.)
 
 *Needs:* §§0.2–0.3, §§1.1–1.2; LieSuperalgebras §3.2, LieSuperalgebras §3.6; Mathlib finite-dimensional spectral theorem.
 
@@ -255,6 +288,12 @@ $E'^{\ast}=\pm E'$. If $E'^{\ast}=-E'$, then
 $[x,x^{\ast}]=0$ for $x\in L_+$, so $L_+$ acts by zero. This statement is not claimed for
 $\mathfrak{gl}(m|n)$, whose centre admits further star operations.
 
+(Gould–Zhang 1990c, pp. 221 and 228, state that the basic classical Lie superalgebras of type II
+have no finite-dimensional unitary representations of these types. Scheunert–Nahm–Rittenberg 1977,
+p. 152 and p. 154, find no star operation with compact even part on $\mathfrak{osp}(M|2n)$ for
+$M\ne2$. The proofs, the case of $\mathfrak{psl}(n|n)$ and the last two paragraphs are derived
+here.)
+
 *Needs:* §0.3, §0.5, §§1.1–1.2; LieSuperalgebras §§1.2–1.3, LieSuperalgebras §§3.3–3.7; Mathlib traces and trace forms; Tau Ceti compact conjugations.
 
 **Check.** In $\mathfrak{sl}(n|n)$ the sum of $[E_{i\bar\imath},E_{\bar\imath i}]$ over
@@ -280,6 +319,8 @@ $\lambda_m\mathrm{tr}$. Take the product form for two blocks. For $\mathfrak{osp
 the form for $\mathfrak{gl}_ {2n}$ to $\mathfrak{sp}_ {2n}$, where $a_{ij}^{\ast}=a_{ji}$, and let
 $\Omega$ act by the real number $\omega$.
 
+(Ordinary representation theory. The construction in exterior powers is derived here.)
+
 *Needs:* §0.2, §1.1; LieSuperalgebras §§3.5–3.6, LieSuperalgebras §4.1; Mathlib exterior powers and orthonormal bases; Tau Ceti highest weight vectors in exterior powers.
 
 **Check.** For $\mathfrak{gl}_ 2$ and $\kappa=(1,0)$ the module is $\mathbb C^2$ with its standard
@@ -301,6 +342,9 @@ $v\mapsto\langle\pi_0v,w\rangle_0$, where $\pi_0$ is the projection of $\bar V(\
 is killed by $L_+$. The adjunction for induced modules gives the form and its uniqueness. The form
 $\overline{\langle w,v\rangle}$ has the same restriction to level zero, so uniqueness shows that the
 form is Hermitian.
+
+(Gould–Zhang 1990b, Lemmas 1 and 2, p. 1526, for $\mathfrak{gl}(n|1)$, and Zhang–Gould 1990,
+pp. 1890–1891, for $\mathfrak{osp}(2|2n)$. The proof by the adjunction is derived here.)
 
 *Needs:* §0.2, §1.1, §2.1; LieSuperalgebras §2.3, LieSuperalgebras §§4.3–4.4; Mathlib sesquilinear forms and conjugate-linear functionals.
 
@@ -328,6 +372,9 @@ $$
 
 and not all $x_\beta w$ vanish if $w\ne0$. Use induction on the level. Components for different
 $\mu$ are orthogonal.
+
+(Gould–Zhang 1990a, Proposition 3, p. 2553, for $\mathfrak{gl}(m|n)$ and type (1). The form for both
+types and both families is derived here in the same way.)
 
 *Needs:* §§0.2–0.3, §1.1, §2.2; LieSuperalgebras §§4.1–4.2, LieSuperalgebras §4.5, LieSuperalgebras §5.4; Mathlib induction on finite types.
 
@@ -362,6 +409,9 @@ $$
 If all $c_\mu$ are positive, the first condition holds. Otherwise let $\mu$ be the first index with
 $c_\mu\le0$. Then $v_{\mu-1}\ne0$, so $c_\mu=0$ from $\nu=\mu$, and $\omega_n\ge\omega_\mu$ from $\nu=n$.
 
+(Gould–Zhang 1990c, pp. 223–224, and Gould–Zhang 1990a, Proposition 4, p. 2555, for simple modules.
+The statement without simplicity or integrality is derived here.)
+
 *Needs:* §§0.2–0.3, §1.1; LieSuperalgebras §3.2, LieSuperalgebras §3.6; Mathlib finite induction.
 
 **Check.** For $\mathfrak{gl}(1|2)$, $\Lambda=(x\mid0,0)$ with $0\lt x\lt1$ and $v$ of norm one the vector
@@ -386,6 +436,8 @@ $$
 $$
 
 so the left side of the first line is at least $2|\Theta|c$.
+
+(Gould–Zhang 1990a, Theorem 1, p. 2554.)
 
 *Needs:* §2.3; LieSuperalgebras §3.6, LieSuperalgebras §§4.2–4.3, LieSuperalgebras §5.2; Mathlib finite sums and inequalities.
 
@@ -426,11 +478,15 @@ It has the right degrees, since $\sum_{r\ge c}(\omega_r-\omega_{r+1})=\omega_c$.
 $E_{\mu\nu}$ with $\mu\lt\nu$ are derivations which replace row $\nu$ by row $\mu$, so they kill
 the leading minors. By complete reducibility the vector generates a simple module.
 
-*Needs:* §§1.1–1.3, §3.2; LieSuperalgebras §0.3, LieSuperalgebras §1.4, LieSuperalgebras §3.2, LieSuperalgebras §4.4; Mathlib determinants and polynomial derivations; Tau Ceti polarisation of generic minors.
+(The vector and its proof are derived here. In Gould–Zhang 1990a the corresponding step is part of
+Theorem 3, p. 2556.)
+
+*Needs:* §§1.1–1.3; LieSuperalgebras §0.3, LieSuperalgebras §1.4, LieSuperalgebras §3.2, LieSuperalgebras §4.4; Mathlib determinants and polynomial derivations; Tau Ceti polarisation of generic minors.
 
 **Check.** For $\mathfrak{gl}(1|1)$ and $\Lambda=(1\mid2)$ the module $W$ is $\Lambda^3(V)$, and the
 vector is $z^2$. For $\mathfrak{gl}(1|2)$ and $\Lambda=(1\mid1,1)$ the hypothesis fails, and
-$\lambda_1+\omega_2=2\gt1$ shows that $V(\Lambda)$ is nevertheless unitary by §3.2.
+$\lambda_1+\omega_2=2\gt1$ shows that $V(\Lambda)$ is nevertheless unitary by §3.2. Only this Check uses
+§3.2.
 
 ### 3.4 Classification for type (1)
 
@@ -450,6 +506,10 @@ Deduce the following statements.
 - For $\omega_1=\dots=\omega_n$ the condition is
   $\lambda_m+\omega_n\in\lbrace0,1,\dots,n-2\rbrace\cup[n-1,\infty)$.
 
+(Gould–Zhang 1990a, Theorem 1, p. 2554, for $c_n\gt0$ and Theorem 3, p. 2556, for the other case;
+both cases are in the Theorem of Gould–Zhang 1990c, (3)–(4), p. 223. In Lean this is
+`gl_unitary_one_iff` and `exists_gl_unitary_one_iff`.)
+
 *Needs:* §1.1, §1.3, §§3.1–3.3; LieSuperalgebras §§4.4–4.5, LieSuperalgebras §5.2; Mathlib real numbers and finite order.
 
 **Check.** The natural module has $\lambda_m+\omega_n=0$ and $\mu=1$ for $m\ge2$, and
@@ -466,6 +526,9 @@ first case and not typical in the second.
 
 Apply §3.4 to $\mathfrak{gl}(n|m)$ and transport the result along $\theta$, which maps $\Lambda$ to
 $(-\omega_n,\dots,-\omega_1\mid-\lambda_m,\dots,-\lambda_1)$.
+
+(Gould–Zhang 1990a, Theorem 2, p. 2555, for the first case and Theorem 4, p. 2558, for the second;
+Gould–Zhang 1990c, (7)–(9), p. 225. The Lean form is `gl_unitary_two_iff`.)
 
 *Needs:* §0.2, §1.1, §3.4; LieSuperalgebras §3.1, LieSuperalgebras §4.4; Mathlib real numbers and finite order.
 
@@ -500,6 +563,10 @@ and killed by $L_-$ and by the raising operators of $L_0$.
 
 Transport the result along $\theta$ to obtain the lowest components and the numbers of levels of the
 modules in §3.5.
+
+(Gould–Zhang 1990a, (17), p. 2556, for the numbers $\mu_i$ in the case $c_\mu=0$ and Proposition 5,
+p. 2557, for the lowest component and the number of levels; Gould–Zhang 1990c, (5)–(6), p. 224, for
+both cases. The formula for the norms is derived here.)
 
 *Needs:* §1.1, §§3.4–3.5; LieSuperalgebras §3.1, LieSuperalgebras §3.6, LieSuperalgebras §4.5, LieSuperalgebras §5.2; Mathlib finite induction.
 
@@ -541,6 +608,11 @@ $V(\Lambda_\kappa)$. Prove that a simple module that is unitary of type (2) with
 $\Lambda$ is isomorphic, up to parity, to the tensor product of such a dual, for some $N\ge0$, with
 some $\chi_s$, $s$ real, iff $\lambda_1+\omega_1$ is an integer.
 
+(Sergeev 1985, Proposition 6 and Theorem 2 with Corollary 1, p. 425, for the constituents and their
+highest weights, with $m$ and $n$ exchanged; Berele–Regev 1987, Theorem 3.20, p. 136, for the
+condition $\kappa_{m+1}\le n$; Gould–Zhang 1990a, Proposition 7, p. 2558, for unitarity. The proof
+and the two criteria in terms of integers are derived here.)
+
 *Needs:* §§1.1–1.3, §§3.3–3.6; LieSuperalgebras §0.3, LieSuperalgebras §1.4, LieSuperalgebras §§4.4–4.5; Mathlib Young diagrams and partitions.
 
 **Check.** For $m=n=1$ and $N\ge1$ the partitions are the hooks $(k,1^{N-k})$, with weights
@@ -571,10 +643,14 @@ $$
 For the last inequality write $\nu=(\nu_1,\dots,\nu_n\mid\omega-k)$. Only one root contains
 $-\varepsilon_1$, so $\nu_1\le\lambda_1+1$ and $(\nu,\delta\pm\varepsilon_i)\ge k-\omega-\nu_1\ge0$.
 
+(Zhang–Gould 1990, Theorem 1, p. 1893, with Lemmas 1 and 2, p. 1892, and Gould–Zhang 1990c, (12),
+p. 227. The Lean form is `osp_unitary_one_iff`.)
+
 *Needs:* §§0.2–0.3, §1.1, §2.3; LieSuperalgebras §3.6, LieSuperalgebras §§4.2–4.3, LieSuperalgebras §5.2; Mathlib finite sums and inequalities.
 
 **Check.** For $n=1$ and $\Lambda=(0\mid\omega)$ with $\omega\lt0$ the module has dimension $4$. The
-squared norms in the chain of LieSuperalgebras §5.1 have the factors $-\omega$ and $2-\omega$.
+squared norms in the chain of LieSuperalgebras §5.1 have the factors $-\omega$ and $2-\omega$. Only this
+Check uses that section.
 
 ### 4.2 Lowest components
 
@@ -593,6 +669,8 @@ $(\Lambda-\sum_{q\lt r}\beta_q,\beta_r)$, where the sum is over the roots used b
 are $\lambda_1-\lambda_i+i-p-1\ge1$ for $\delta-\varepsilon_i$ with $i\gt p$, and at least
 $\lambda_1+\lambda_i\ge1$ for $\delta+\varepsilon_i$. The final vector is killed by $L_-$ and by the
 raising operators of $L_0$.
+
+(Gould–Zhang 1990c, (13)–(15), pp. 227–228. The norms are derived here.)
 
 *Needs:* §1.1, §4.1; LieSuperalgebras §3.6, LieSuperalgebras §4.5, LieSuperalgebras §§5.1–5.2; Mathlib finite induction.
 
@@ -616,6 +694,10 @@ $(\lambda_1+1,\dots,\lambda_j+1,\lambda_{j+1},\dots,\lambda_n\mid-\lambda_1-1)$.
 $\Lambda$ is typical in the first case and not typical in the other two, and that the lowest
 component of $V(\Lambda)$ is the dual of the highest component of the corresponding module in §4.1.
 
+(Gould–Zhang 1990c, (16)–(17) and case (iii), p. 228, in terms of the highest weight;
+Zhang–Gould 1990, Theorem 2, p. 1893, in terms of the lowest weight. The Lean form is
+`osp_unitary_two_iff`.)
+
 *Needs:* §§1.1–1.2, §§4.1–4.2; LieSuperalgebras §3.6, LieSuperalgebras §4.5, LieSuperalgebras §5.2; Mathlib integers and finite order.
 
 **Check.** The conditions with $\lambda=0$ give $\omega\in\lbrace0,n+1,n+2,\dots,2n\rbrace$ and all
@@ -635,6 +717,8 @@ Let the simple module be the restriction of $V(\Lambda)$. If it is unitary, then
 $\Lambda$ is real on the diagonal matrices of supertrace zero, so it can be changed to a real weight by
 a multiple of the supertrace. The form of §2.2 on $V(\Lambda)$ and the given form are both
 contravariant for $\mathfrak{sl}(m|n)$. They are proportional by §1.1.
+
+(Derived here from §§3.4–3.5 and LieSuperalgebras §5.3.)
 
 *Needs:* §1.1, §1.3, §2.2, §§3.4–3.5; LieSuperalgebras §§3.2–3.3, LieSuperalgebras §5.3; Mathlib real and complex vector spaces.
 
@@ -684,7 +768,9 @@ summary. It also owns the list of simple constituents of tensor powers of the na
 $\mathfrak{gl}(m|n)$.
 
 LieSuperalgebras owns the algebras, their modules without forms, and the highest-weight
-classification. LieGroups owns compact real forms of ordinary Lie algebras.
+classification. LieGroups owns compact real forms of Lie groups and of their Lie algebras. The conjugacy of
+two compact conjugations of a semisimple Lie algebra, in §0.5, is a corollary of a theorem that Tau Ceti already has.
+It is proved here so that this roadmap does not wait for the group-level theorem in LieGroups §7.10.
 
 The following subjects lie outside this roadmap: adjoint operations with the sign rule
 $[X,Y]^{\ddagger}=(-1)^{[X][Y]}[Y^{\ddagger},X^{\ddagger}]$ and their modules; the classification of
@@ -714,7 +800,9 @@ Paths are relative to `TauCeti/`.
   `TauCeti.IsCompactConjugation`. `Algebra/Lie/CompactRealForm/Inner.lean` supplies
   `TauCeti.IsCompactConjugation.exists_exp_ad_commute`, which makes two compact conjugations commute.
   That commuting compact conjugations are equal is a target in §0.5, and conjugacy follows. LieGroups §7.10
-  proves conjugacy on the level of groups, which is not needed here.
+  proves conjugacy of compact real forms of groups. Its proof contains a statement of the same kind for Lie
+  algebras, with the automorphism realised in the group. If that statement is available first as a separate
+  theorem, use it in §0.5.
 - `Algebra/Lie/GeneralLinear/YoungWedge.lean` supplies
   `TauCeti.isGlHighestWeightVector_basisWedge_ofRowLens` for §2.1.
 - `RingTheory/MvPolynomial/MinorPolarization.lean` supplies
@@ -744,15 +832,17 @@ Paths are relative to `TauCeti/`.
 ## References
 
 - M. D. Gould and R. B. Zhang, *Classification of all star irreps of* $gl(m|n)$, Journal of
-  Mathematical Physics **31** (1990), 2552–2559. The theorems of §§3.4–3.5.
+  Mathematical Physics **31** (1990), 2552–2559. Cited as 1990a. The theorems of §§3.4–3.5.
 - M. D. Gould and R. B. Zhang, *Classification of all star and grade star irreps of* $gl(n|1)$, Journal of
-  Mathematical Physics **31** (1990), 1524–1534.
+  Mathematical Physics **31** (1990), 1524–1534. Cited as 1990b. The induced form of §2.2.
 - R. B. Zhang and M. D. Gould, *Classification of star and grade-star representations of* $C(n+1)$,
   Journal of Mathematical Physics **31** (1990), 1889–1897. The theorems of Layer 4.
 - M. D. Gould and R. B. Zhang, *Unitary representations of basic classical Lie superalgebras*, Letters
-  in Mathematical Physics **20** (1990), 221–229. The two types of star operations.
+  in Mathematical Physics **20** (1990), 221–229. Cited as 1990c. The classifications in terms of
+  the highest weight, without complete proofs.
 - M. Scheunert, W. Nahm and V. Rittenberg, *Graded Lie algebras: Generalization of Hermitian
   representations*, Journal of Mathematical Physics **18** (1977), 146–154. Star operations.
+- A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd edition, Birkhäuser, 2002. Compact real forms, for §0.5.
 - A. N. Sergeev, *The tensor algebra of the identity representation as a module over the Lie
   superalgebras* $Gl(n,m)$ *and* $Q(n)$, Mathematics of the USSR-Sbornik **51** (1985), 419–427. The
   constituents in §3.7.
