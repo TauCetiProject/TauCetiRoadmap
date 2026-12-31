@@ -87,7 +87,7 @@ theorem ker_aeval_eq_span_sub_of_lifts {σ ι J k : Type*} [Field k] {m : Monomi
     (hQlt : ∀ j, ∀ w ∈ (Q j).support,
       m.toSyn (Finsupp.linearCombination ℕ (fun i ↦ m.degree (c i)) w) <
         m.toSyn (Finsupp.linearCombination ℕ (fun i ↦ m.degree (c i)) (u j))) :
-    RingHom.ker (aeval c : MvPolynomial ι k →ₐ[k] MvPolynomial σ k) =
+    RingHom.ker (aeval c : MvPolynomial ι k →ₐ[k] MvPolynomial σ k).toRingHom =
       Ideal.span (Set.range fun j ↦ monomial (u j) (1 : k) - monomial (v j) 1 - Q j) := by
   sorry
 
@@ -228,7 +228,7 @@ by the products `P_I P_J` of the pairs `I`, `J` that are incomparable in the com
 order. -/
 theorem span_leadingTerm_ker_pluckerMap (k : Type*) [Field k] {n d : ℕ} (hd : 0 < d) :
     Ideal.span ((TauCeti.MonomialOrder.degRevLex : MonomialOrder (PluckerIndex n d)).leadingTerm ''
-        (RingHom.ker (pluckerMap k n d) : Set (MvPolynomial (PluckerIndex n d) k))) =
+        (RingHom.ker (pluckerMap k n d).toRingHom : Set (MvPolynomial (PluckerIndex n d) k))) =
       Ideal.span {f | ∃ I J : PluckerIndex n d, ¬ pluckerTuple I ≤ pluckerTuple J ∧
         ¬ pluckerTuple J ≤ pluckerTuple I ∧ f = X I * X J} := by
   sorry

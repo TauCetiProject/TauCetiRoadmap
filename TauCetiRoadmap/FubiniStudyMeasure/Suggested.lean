@@ -91,7 +91,7 @@ noncomputable def fidelity (ψ : EuclideanSpace ℂ (Fin (n + 1))) :
     ComplexProjectiveSpace n → ℝ :=
   ComplexProjectiveSpace.lift n
     (fun x ↦ ‖inner ℂ ψ (x : EuclideanSpace ℂ (Fin (n + 1)))‖ ^ 2)
-    fun c x ↦ by simp
+    fun c x ↦ by simp [inner_smul_right]
 
 /-- §3.1: for `n ≥ 1` the fidelity with a unit vector has the Beta(1, n) law. -/
 theorem map_fidelity_fubiniStudyMeasure (hn : 1 ≤ n) (ψ : EuclideanSpace ℂ (Fin (n + 1)))

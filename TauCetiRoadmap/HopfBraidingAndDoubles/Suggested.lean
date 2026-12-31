@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Algebra.Category.FiniteHopfModuleCat.Monoidal
+import TauCeti.Algebra.Category.FiniteHopfModuleCat.Monoidal.Basic
 
 /-!
 # Hopf braiding and doubles: native algebraic target signatures

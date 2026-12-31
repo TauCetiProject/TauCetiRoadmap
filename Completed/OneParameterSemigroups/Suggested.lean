@@ -69,7 +69,7 @@ semigroup of growth `(ω, M)`.
 
 **Proved.** Engel–Nagel II.3.5–3.8; Pazy Ch. 1. -/
 theorem hilleYosida_generation {A : X →ₗ.[ℝ] X} {M omega : ℝ} (hM : 1 ≤ M)
-    (hres : ∀ lambda : ℝ, omega < lambda → lambda ∈ LinearPMap.resolventSet A)
+    (hres : ∀ lambda : ℝ, omega < lambda → lambda ∈ LinearPMap.continuousResolventSet A)
     (hpow : ∀ n : ℕ, 1 ≤ n → ∀ lambda : ℝ, omega < lambda →
       ‖LinearPMap.resolvent A lambda ^ n‖ ≤ M / (lambda - omega) ^ n)
     (hdense : Dense (A.domain : Set X)) :

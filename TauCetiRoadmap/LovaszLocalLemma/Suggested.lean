@@ -21,7 +21,7 @@ Ramsey number from RamseyNumbers 1.1, in this file's namespace.
 noncomputable section
 
 open MeasureTheory ProbabilityTheory MeasurableSpace
-open Std.Sat (Literal)
+open Std.Internal.Sat (Literal)
 
 namespace TauCetiRoadmap.LovaszLocalLemma
 

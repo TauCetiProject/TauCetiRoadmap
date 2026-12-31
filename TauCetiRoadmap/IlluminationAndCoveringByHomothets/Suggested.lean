@@ -90,7 +90,7 @@ theorem isCoveredBySmallerHomothets_homothetyCoveringNumber (K : ConvexBody E)
 exactly when `2 ^ card ι ≤ m`. -/
 theorem isCoveredBySmallerHomothets_parallelepiped_iff {ι : Type*} [Fintype ι]
     (b : Basis ι ℝ E) (x₀ : E) (m : ℕ) :
-    IsCoveredBySmallerHomothets (x₀ +ᵥ parallelepiped b) m ↔ 2 ^ Fintype.card ι ≤ m := by
+    IsCoveredBySmallerHomothets (x₀ +ᵥ parallelepiped ℝ b) m ↔ 2 ^ Fintype.card ι ≤ m := by
   sorry
 
 /-- 2.3 A convex body with nonempty interior and a unique supporting hyperplane at every
@@ -107,9 +107,9 @@ theorem homothetyCoveringNumber_eq_of_hasUniqueSupportAt (K : ConvexBody E)
 interior has covering number `4` if it is a parallelogram and `3` otherwise. -/
 theorem homothetyCoveringNumber_of_finrank_eq_two (hE : finrank ℝ E = 2) (K : ConvexBody E)
     (hK : (interior (K : Set E)).Nonempty) :
-    ((∃ (x₀ : E) (b : Basis (Fin 2) ℝ E), (K : Set E) = x₀ +ᵥ parallelepiped b) ∧
+    ((∃ (x₀ : E) (b : Basis (Fin 2) ℝ E), (K : Set E) = x₀ +ᵥ parallelepiped ℝ b) ∧
         homothetyCoveringNumber (K : Set E) = 4) ∨
-      ((¬ ∃ (x₀ : E) (b : Basis (Fin 2) ℝ E), (K : Set E) = x₀ +ᵥ parallelepiped b) ∧
+      ((¬ ∃ (x₀ : E) (b : Basis (Fin 2) ℝ E), (K : Set E) = x₀ +ᵥ parallelepiped ℝ b) ∧
         homothetyCoveringNumber (K : Set E) = 3) := by
   sorry
 
@@ -152,7 +152,7 @@ theorem eventually_isCoveredBySmallerHomothets (K : ConvexBody E)
 there is a compact convex set with nonempty interior covered by `d + 1` smaller homothets. -/
 theorem exists_hausdorffDist_lt_cube (d : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ L : Set (EuclideanSpace ℝ (Fin d)), IsCompact L ∧ Convex ℝ L ∧ (interior L).Nonempty ∧
-      Metric.hausdorffDist L (parallelepiped (EuclideanSpace.basisFun (Fin d) ℝ)) < ε ∧
+      Metric.hausdorffDist L (parallelepiped ℝ (EuclideanSpace.basisFun (Fin d) ℝ)) < ε ∧
       IsCoveredBySmallerHomothets L (d + 1) := by
   sorry
 

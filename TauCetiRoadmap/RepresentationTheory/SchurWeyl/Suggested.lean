@@ -571,7 +571,7 @@ noncomputable def traceRelations (K : Type*) [CommRing K] (m n : ℕ) :
 characteristic zero every relation among traces of words follows from `t_1 = n`, cyclicity and
 the fundamental trace identity. -/
 theorem ker_traceSymbolMap (K : Type*) [Field K] [CharZero K] (m n : ℕ) :
-    RingHom.ker (traceSymbolMap K m n) = traceRelations K m n := sorry
+    RingHom.ker (traceSymbolMap K m n).toRingHom = traceRelations K m n := sorry
 
 /-- Invariance of a coordinate function under the group scheme `GL_n` acting by simultaneous
 conjugation, tested on points with values in every `R`-algebra `S` in the universe of `R`. -/

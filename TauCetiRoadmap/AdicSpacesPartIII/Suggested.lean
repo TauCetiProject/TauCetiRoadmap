@@ -83,7 +83,7 @@ finitely generated ideal (Bosch–Lütkebohmert I, §1). -/
 def IsTopologicallyFinitePresentation (O : Type*) [CommRing O] [TopologicalSpace O]
     [NonarchimedeanRing O] (A : Type*) [CommRing A] [Algebra O A] : Prop :=
   ∃ (n : ℕ) (π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A),
-    Function.Surjective π ∧ (RingHom.ker π).FG
+    Function.Surjective π ∧ (RingHom.ker π.toRingHom).FG
 
 /-- `A` is *admissible*: topologically of finite presentation and without `ϖ`-torsion
 (Bosch–Lütkebohmert I, §1). -/
@@ -104,7 +104,7 @@ include ϖ
 (Bosch–Lütkebohmert I, §1, p. 293). -/
 theorem IsTopologicallyFinitePresentation.iff_of_surjective {n : ℕ}
     (π : restrictedMvPowerSeriesCompletion n O →ₐ[O] A) (hπ : Function.Surjective π) :
-    IsTopologicallyFinitePresentation O A ↔ (RingHom.ker π).FG := sorry
+    IsTopologicallyFinitePresentation O A ↔ (RingHom.ker π.toRingHom).FG := sorry
 
 /-- A flat `O`-algebra topologically of finite type is topologically of finite presentation
 (Bosch–Lütkebohmert I, §1, Proposition 1.1(c), p. 293; Fujiwara–Kato, Ch. I, §2.3,
