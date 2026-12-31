@@ -2,65 +2,73 @@ module
 
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Lie.SkewAdjoint
-public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 public import Mathlib.LinearAlgebra.QuadraticForm.TensorProduct
 public import Mathlib.LinearAlgebra.Semisimple
-public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.Algebra.Ring.CayleyChart
-public import TauCeti.FieldTheory.GaloisCohomology.MuTwo.Basic
-public import TauCeti.LinearAlgebra.BilinearForm.Cayley
-public import TauCeti.LinearAlgebra.BilinearForm.Isometry
 public import TauCeti.LinearAlgebra.End.JordanChain.Partition
 public import TauCeti.LinearAlgebra.End.Nilpotent.Centralizer
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Basic
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.HyperbolicPair
-public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
 public import TauCeti.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Basic
-public import TauCeti.LinearAlgebra.QuadraticForm.RegularFormClass.Discriminant
 public import TauCeti.LinearAlgebra.QuadraticForm.Representation
-public import TauCeti.LinearAlgebra.QuadraticForm.SkewAdjoint
-public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Cancellation
 public import TauCeti.LinearAlgebra.QuadraticForm.Witt.Decomposition
-public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Basic
-public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Isometry
-public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.SkewAdjoint
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.SkewHermitian
-public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Basic
-public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.InvariantCosets
 
 /-!
 # Conjugacy classes in orthogonal groups over a field: target signatures
 
 **This file is not the roadmap and is not exhaustive.** The roadmap is `README.md`. This file
-gives suggested Lean target signatures for the main definitions and theorems of each layer
-against the pinned Mathlib and Tau Ceti, reusing Tau Ceti's carriers for quadratic forms,
-orthogonal and special orthogonal groups, Witt decomposition, signed hermitian spaces, Jordan
-partitions, the Cayley transform, continuous nonabelian `H¹`, and the Kummer isomorphism.
+gives suggested Lean target signatures against the pinned Mathlib and Tau Ceti, reusing Tau Ceti's
+carriers for quadratic forms, orthogonal and special orthogonal groups, Witt decomposition, signed
+hermitian spaces, Jordan partitions, and the Cayley transform.
 
-Every layer (§§1.1–6.3) is represented below. A few secondary or multi-field assembly statements
-are left in prose in `README.md` rather than stated here:
-- in §§2.2 and 2.5, the existence half assembling an arbitrary finite-support family of hermitian
-  spaces over varying residue fields `E_p = K[X]/(p)` is omitted to avoid introducing an
-  artificial universe-bundled dependent carrier; uniqueness, centralizer dimension, and `SO(V)`
-  splitting are stated directly;
-- in §5.2, the explicit normal-form block construction `J_i(β)` is omitted in favour of the
-  uniqueness and existence classification theorems on `MultiplicitySpace`;
-- in §6.1, Hilbert's Theorem 90 for `GL_n`
-  (`TauCeti.GaloisPoints.subsingleton_nonabelianH1_generalLinear`) is used in the proof rather than
-  the statement, so §6.1–§6.3 are stated directly on `TauCeti.NonabelianH1`.
+Every section (§§1.1–5.6) has at least one signature below. The following parts of `README.md` are
+left in prose and not stated here:
+- **§1.1:** identities, composites and inverses of isomorphisms and transport of centralizers; the
+  conjugacy characterization on a fixed `(V, Q)`; orthogonal sums and splitting of adjoint-stable
+  nondegenerate subspaces; scalar extension preserving `T ∈ O(V)`, `X ∈ so(V)` and nilpotency
+  (the dimension invariance `dim_K so(V)_A = dim_L so(V_L)_(A_L)` is stated).
+- **§1.3:** the direct-sum decomposition `V = ⨁ V_(p)`, `p(0) ≠ 0`, total isotropy and duality of
+  `V_(p)` and `V_(p*)` for `p ≠ p*`, centralizer stability of `V_(p)`, the hyperbolic descriptions
+  `T₀ ⊕ (T₀⁻¹)^∨` and `X₀ ⊕ (−X₀^∨)`, and nondegeneracy of `V_(p)` for `p = p†` (orthogonality for
+  `T` and `X`, and nondegeneracy of `V_(p)` for `p = p*`, are stated).
+- **§2.1:** compatibility of `h ↦ λ ∘ h` with orthogonal sums, isometries and adjoints, and change
+  of invariant functional `λ′(x) = λ(cx)` (existence of `λ` and the bijection are stated).
+- **§2.2:** existence from an arbitrary finite-support family of hermitian spaces over varying
+  residue fields `E_p = K[X]/(p)` (omitted to avoid an artificial universe-bundled dependent
+  carrier), and additivity of invariants under orthogonal sums (uniqueness is stated).
+- **§2.3:** explicit product decompositions of `O(V)_T` and `so(V)_T` (the centralizer dimension
+  formula and `SO(V)` splitting criterion are stated).
+- **§2.5:** existence from invariants, product decompositions of `O(V)_X` and `so(V)_X`, and Witt
+  cancellation/extension for semisimple `X ∈ so(V)` (`V = ker X ⊥ im X`, parity of `dim im X`,
+  uniqueness, the centralizer dimension formula, and `SO(V)` splitting are stated).
+- **§3.1:** nondegeneracy of `V_0`, duality of `V_i` and `V_(−i)`, the cocharacter
+  `μ : K^× → SO(V)`, the grading element in `so(V)`, and the stabilizer product description
+  (classification, Witt-index existence bound, and `SO(V)` splitting are stated).
+- **§3.2:** linear independence, `V = P_F ⊥ P_F^⊥`, maximal totally isotropic subspaces,
+  `S_F ≅ (K^×)^r`, and the `O(P_F^⊥)` factor in the centralizer (existence, the `|K| > 3`
+  centralizer action on the frame lines, `O(V)`/`SO(V)` transitivity and two-orbit case, and
+  `SO(V)`-conjugacy of `S_F` are stated).
+- **§5.1:** functoriality of `W_i` under isomorphisms, orthogonal sums and scalar extension
+  (dimension = Jordan multiplicity and the induced nondegenerate form `b_i` are stated).
+- **§5.2:** the explicit normal-form block construction `J_i(β)` and `(V, Q, N) ≅ ⊥_i J_i(b_i)`
+  (uniqueness and Witt/anisotropic-part existence are stated).
+- **§5.3:** surjectivity of `O(V)_N → ∏ O(W_i, q_i) × ∏ Sp(W_i, b_i)` and unipotency of its kernel
+  (the determinant formula `det g = ∏_(i odd) det g_i`, the `SO(V)` splitting criterion, and
+  hyperbolicity with `4 ∣ dim V` are stated).
 -/
 
 public section
 
 noncomputable section
 
-open Polynomial TensorProduct
+open Polynomial
 open TauCeti
 open TauCeti.QuadraticMap (orthogonalGroup specialOrthogonalGroup)
 
@@ -162,7 +170,7 @@ def primaryComponent (T : Module.End K V) (p : K[X]) : Submodule K V :=
   ⨆ k : ℕ, LinearMap.ker (Polynomial.aeval T p ^ k)
 
 /-- **§1.3**: for `T ∈ O(V)` and monic irreducible `p, q`, `V_(p)` is orthogonal to `V_(q)`
-unless `q = p*`, and `V_(p)` is nondegenerate when `p = p*`. -/
+unless `q = p*`. -/
 theorem isOrtho_primaryComponent_of_ne_dualPoly [FiniteDimensional K V]
     (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (T : orthogonalGroup Q)
     {p q : K[X]} (hp : p.Monic) (hpi : Irreducible p) (hq : q.Monic) (hqi : Irreducible q)
@@ -288,6 +296,21 @@ theorem semisimple_operatorEquivalent_iff
           Module.finrank K (primaryComponent (T' : V' ≃ₗ[K] V').toLinearMap p)) :=
   sorry
 
+open scoped Classical in
+/-- **§2.3**: centralizer dimension formula for a semisimple isometry `T ∈ O(V)` (written as
+`2 * dim_K so(V)_T`, where each non-self-reciprocal pair `{p, p*}` contributes twice). -/
+theorem two_mul_finrank_soCentralizer_semisimple (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
+    (T : orthogonalGroup Q) (hT : Module.End.IsSemisimple (T : V ≃ₗ[K] V).toLinearMap) :
+    let T₀ := (T : V ≃ₗ[K] V).toLinearMap
+    let mp := Module.finrank K (LinearMap.ker (T₀ - 1))
+    let mm := Module.finrank K (LinearMap.ker (T₀ + 1))
+    2 * Module.finrank K (soCentralizerSet Q {T₀}) =
+      mp * (mp - 1) + mm * (mm - 1) +
+        ∑ p ∈ (UniqueFactorizationMonoid.normalizedFactors (minpoly K T₀)).toFinset.filter
+            (fun p => p ≠ X - 1 ∧ p ≠ X + 1),
+          p.natDegree * (Module.finrank K (primaryComponent T₀ p) / p.natDegree) ^ 2 :=
+  sorry
+
 /-- **§2.3**: the `O(V)`-class of a semisimple `T ∈ O(V)` splits into two `SO(V)`-classes if and
 only if `V ≠ 0` and `ker(T - 1) = ker(T + 1) = 0`. -/
 theorem semisimple_splits_iff (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
@@ -338,6 +361,38 @@ theorem skew_semisimple_basic (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     Even (Module.finrank K (LinearMap.range X)) ∧
     ((Nontrivial V ∧ ∀ k ∈ orthogonalCentralizer Q (fun _ : Unit => X), LinearEquiv.det k = 1) ↔
       Nontrivial V ∧ LinearMap.ker X = ⊥) :=
+  sorry
+
+/-- **§2.5**: uniqueness for semisimple elements of `so(V)`. -/
+theorem skew_semisimple_operatorEquivalent_iff
+    (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
+    (Q' : QuadraticForm K V') (hQ' : Q'.Nondegenerate)
+    {Y : Module.End K V} (hY : Y ∈ skewAdjointLieSubalgebra Q.polarBilin)
+    (hYs : Module.End.IsSemisimple Y)
+    {Y' : Module.End K V'} (hY' : Y' ∈ skewAdjointLieSubalgebra Q'.polarBilin)
+    (hY's : Module.End.IsSemisimple Y') :
+    SingleOperatorEquivalent Q Y Q' Y' ↔
+      (Q.restrict (LinearMap.ker Y)).Equivalent (Q'.restrict (LinearMap.ker Y')) ∧
+      (∀ p : K[X], p.Monic → Irreducible p → p ≠ Polynomial.X → negPoly p = p →
+        ∃ e : (Q.restrict (primaryComponent Y p)).IsometryEquiv
+          (Q'.restrict (primaryComponent Y' p)),
+          ∀ x y : primaryComponent Y p, (y : V) = Y (x : V) → (e y : V') = Y' (e x : V')) ∧
+      (∀ p : K[X], p.Monic → Irreducible p → negPoly p ≠ p →
+        Module.finrank K (primaryComponent Y p) = Module.finrank K (primaryComponent Y' p)) :=
+  sorry
+
+open scoped Classical in
+/-- **§2.5**: centralizer dimension formula for a semisimple `Y ∈ so(V)` (written as
+`2 * dim_K so(V)_Y`, where each non-self-dual pair `{p, p†}` contributes twice). -/
+theorem two_mul_finrank_soCentralizer_skew_semisimple (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
+    {Y : Module.End K V} (hY : Y ∈ skewAdjointLieSubalgebra Q.polarBilin)
+    (hYs : Module.End.IsSemisimple Y) :
+    let m0 := Module.finrank K (LinearMap.ker Y)
+    2 * Module.finrank K (soCentralizerSet Q {Y}) =
+      m0 * (m0 - 1) +
+        ∑ p ∈ (UniqueFactorizationMonoid.normalizedFactors (minpoly K Y)).toFinset.filter
+            (fun p => p ≠ Polynomial.X),
+          p.natDegree * (Module.finrank K (primaryComponent Y p) / p.natDegree) ^ 2 :=
   sorry
 
 /-- **§2.6**: for commuting absolutely semisimple `T ∈ SO(V)` and `X ∈ so(V)`, the joint
@@ -438,16 +493,22 @@ theorem centralizer_frameTorus_of_three_lt_card (Q : QuadraticForm K V) (hQ : Q.
         (g : V ≃ₗ[K] V) (y i) = ((a⁻¹ : Kˣ) : K) • y i) :=
   sorry
 
-/-- **§3.2**: for `r ≤ wittIndex(V)`, `O(V)` acts transitively on frames of size `r`; `SO(V)`
-acts transitively unless `2r = dim V > 0` (in which case it has two orbits); and `S_F` and `S_F'`
-are always conjugate under `SO(V)`. -/
+/-- **§3.2**: `O(V)` acts transitively on frames of size `r`; `SO(V)` acts transitively unless
+`2r = dim V > 0`, in which case it has two orbits (represented by `(x, y)` and swapping `x 0` with
+`y 0`); and `S_F` and `S_F'` are always conjugate under `SO(V)`. -/
 theorem frame_transitivity_and_torus_conj (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
-    {r : ℕ} (hr : r ≤ (TauCeti.formClass Q hQ).wittIndex)
-    {x y x' y' : Fin r → V}
+    {r : ℕ} {x y x' y' : Fin r → V}
     (hF : IsHyperbolicFrame Q x y) (hF' : IsHyperbolicFrame Q x' y') :
     (∃ g ∈ orthogonalGroup Q, (∀ i, g (x i) = x' i) ∧ (∀ i, g (y i) = y' i)) ∧
     ((2 * r < Module.finrank K V ∨ r = 0) →
       ∃ g ∈ specialOrthogonalGroup Q, (∀ i, g (x i) = x' i) ∧ (∀ i, g (y i) = y' i)) ∧
+    ((2 * r = Module.finrank K V ∧ 0 < r) →
+      let xSwap : Fin r → V := fun i => if i.val = 0 then y i else x i
+      let ySwap : Fin r → V := fun i => if i.val = 0 then x i else y i
+      (¬ ∃ g ∈ specialOrthogonalGroup Q, (∀ i, g (x i) = xSwap i) ∧ (∀ i, g (y i) = ySwap i)) ∧
+      ((∃ g ∈ specialOrthogonalGroup Q, (∀ i, g (x i) = x' i) ∧ (∀ i, g (y i) = y' i)) ∨
+        (∃ g ∈ specialOrthogonalGroup Q,
+          (∀ i, g (xSwap i) = x' i) ∧ (∀ i, g (ySwap i) = y' i)))) ∧
     (∃ g ∈ specialOrthogonalGroup Q,
       ∀ s : V ≃ₗ[K] V, s ∈ frameTorus Q hF ↔ g * s * g⁻¹ ∈ frameTorus Q hF') :=
   sorry
@@ -470,6 +531,11 @@ theorem cayley_bijection (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) :
       TauCeti.cayleyCoord (1 : Module.End K V) (TauCeti.cayleyCoord (1 : Module.End K V) X) = X ∧
       (∃ g ∈ specialOrthogonalGroup Q,
         g.toLinearMap = TauCeti.cayleyCoord (1 : Module.End K V) X) ∧
+      (∀ h ∈ orthogonalGroup Q,
+        TauCeti.cayleyCoord (1 : Module.End K V)
+          (h.toLinearMap.comp (X.comp h.symm.toLinearMap)) =
+          h.toLinearMap.comp
+            ((TauCeti.cayleyCoord (1 : Module.End K V) X).comp h.symm.toLinearMap)) ∧
       (∀ Y : Module.End K V,
         Commute Y (TauCeti.cayleyCoord (1 : Module.End K V) X) ↔ Commute Y X) ∧
       (Module.End.IsSemisimple (TauCeti.cayleyCoord (1 : Module.End K V) X) ↔
@@ -579,6 +645,18 @@ theorem exists_nilpotent_of_invariants_iff (Q : QuadraticForm K V) (hQ : Q.Nonde
               (q i hodd)).mpr (hq i hodd)))).anisotropicPart :=
   sorry
 
+/-- **§5.3**: for nilpotent `N ∈ so(V)` and `g ∈ O(V)_N`, `det g = ∏_(i odd) det g_i`, where
+`g_i` is the induced endomorphism on `MultiplicitySpace N i`. -/
+theorem det_eq_prod_det_multiplicitySpace (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
+    {N : Module.End K V} (hN : N ∈ skewAdjointLieSubalgebra Q.polarBilin) (hnil : IsNilpotent N)
+    (g : V ≃ₗ[K] V) (hg : g ∈ orthogonalCentralizer Q (fun _ : Unit => N))
+    (gi : ∀ i : ℕ, Module.End K (MultiplicitySpace N i))
+    (hgi : ∀ (i : ℕ) (x y : LinearMap.ker (N ^ i)), (y : V) = g x →
+      gi i (Submodule.Quotient.mk x) = Submodule.Quotient.mk y) :
+    LinearMap.det g.toLinearMap =
+      ∏ i ∈ (Finset.range (Module.finrank K V + 1)).filter Odd, LinearMap.det (gi i) :=
+  sorry
+
 /-- **§5.3**: for nilpotent `N ∈ so(V)`, the `O(V)`-class of `N` splits into two `SO(V)`-classes
 if and only if `V ≠ 0` and all parts of the Jordan partition of `N` are even (in which case `V` is
 hyperbolic and `4 ∣ dim V`). -/
@@ -631,7 +709,8 @@ theorem regularNilpotent_existence_and_criterion (Q : QuadraticForm K V) (hQ : Q
 `n = 2k + 2 ≥ 4` (`dim V_an ≤ 2`): the square class `ν(N)` of `Q(N^k v)` is independent of `v`
 with `N^(2k) v ≠ 0`, is represented by the binary form `P` with `V ≅ kH ⊥ P`, separates the
 `SO(V)`-classes, hits every square class represented by `P`, satisfies `ν(cN) = ν(N)`, and fits in
-an orthogonal decomposition `V = D ⊥ U` with `D` a line killed by `N` and `U ≅ kH ⊥ ⟨ν(N)⟩`. -/
+an orthogonal decomposition `V = D ⊥ U` with `D` a line killed by `N` and `U` stable under `N`
+with `N` regular on `U` and `U ≅ kH ⊥ ⟨ν(N)⟩`. -/
 theorem regularNilpotent_even_classification (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
     {k : ℕ} (hk : 1 ≤ k) (hn : Module.finrank K V = 2 * k + 2)
     {P : QuadraticForm K (Fin 2 → K)} (hP : P.Nondegenerate)
@@ -670,6 +749,11 @@ theorem cayley_unipotent_bijection (Q : QuadraticForm K V) (hQ : Q.Nondegenerate
       IsUnit (1 + u.toLinearMap) ∧
       TauCeti.cayleyCoord (1 : Module.End K V) u.toLinearMap ∈
         skewAdjointLieSubalgebra Q.polarBilin ∧
+      (∀ h ∈ orthogonalGroup Q,
+        TauCeti.cayleyCoord (1 : Module.End K V)
+          (h.toLinearMap.comp (u.toLinearMap.comp h.symm.toLinearMap)) =
+          h.toLinearMap.comp
+            ((TauCeti.cayleyCoord (1 : Module.End K V) u.toLinearMap).comp h.symm.toLinearMap)) ∧
       ∃ hnil : IsNilpotent (TauCeti.cayleyCoord (1 : Module.End K V) u.toLinearMap),
         Module.End.jordanPartition (TauCeti.cayleyCoord (1 : Module.End K V) u.toLinearMap) hnil =
           Module.End.jordanPartition (u.toLinearMap - 1) hu) ∧
@@ -681,218 +765,5 @@ theorem cayley_unipotent_bijection (Q : QuadraticForm K V) (hQ : Q.Nondegenerate
   sorry
 
 end Layer5
-
-/-! ## Layer 6: Galois cohomology -/
-
-section Layer6
-
-variable {K : Type u} [Field K] [Invertible (2 : K)]
-  {V : Type u} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
-
-/-- The `σ`-semilinear map `σ ⊗ id` on `L ⊗[K] V` for `σ ∈ Gal(L/K)`. -/
-def galoisTensorMap {L : Type u} [Field L] [Algebra K L] (σ : L ≃ₐ[K] L) :
-    (L ⊗[K] V) →ₗ[K] (L ⊗[K] V) :=
-  TensorProduct.map σ.toLinearMap LinearMap.id
-
-omit [Invertible (2 : K)] [FiniteDimensional K V] in
-private theorem galoisTensorMap_smul {L : Type u} [Field L] [Algebra K L]
-    (σ : L ≃ₐ[K] L) (c : L) (x : L ⊗[K] V) :
-    galoisTensorMap (K := K) (V := V) σ (c • x) = σ c • galoisTensorMap (K := K) (V := V) σ x := by
-  induction x using TensorProduct.inductionOn with
-  | tmul a v =>
-    change TensorProduct.map σ.toLinearMap LinearMap.id ((c * a) ⊗ₜ[K] v) =
-      σ c • TensorProduct.map σ.toLinearMap LinearMap.id (a ⊗ₜ[K] v)
-    simp [TensorProduct.smul_tmul']
-  | add x y hx hy => simp [smul_add, hx, hy]
-
-omit [Invertible (2 : K)] [FiniteDimensional K V] in
-private theorem galoisTensorMap_comp_symm {L : Type u} [Field L] [Algebra K L]
-    (σ : L ≃ₐ[K] L) (x : L ⊗[K] V) :
-    galoisTensorMap (K := K) (V := V) σ (galoisTensorMap (K := K) (V := V) σ.symm x) = x := by
-  induction x using TensorProduct.inductionOn with
-  | tmul a v => simp [galoisTensorMap]
-  | add x y hx hy => simp [hx, hy]
-
-omit [Invertible (2 : K)] [FiniteDimensional K V] in
-private theorem galoisTensorMap_symm_comp {L : Type u} [Field L] [Algebra K L]
-    (σ : L ≃ₐ[K] L) (x : L ⊗[K] V) :
-    galoisTensorMap (K := K) (V := V) σ.symm (galoisTensorMap (K := K) (V := V) σ x) = x := by
-  simpa using galoisTensorMap_comp_symm (K := K) (V := V) σ.symm x
-
-/-- Galois conjugation `σ(g) = (σ ⊗ 1) ∘ g ∘ (σ⁻¹ ⊗ 1)` on `L`-linear equivalences of `L ⊗[K] V`. -/
-def galoisConjLinearEquiv {L : Type u} [Field L] [Algebra K L]
-    (σ : L ≃ₐ[K] L) (g : (L ⊗[K] V) ≃ₗ[L] (L ⊗[K] V)) : (L ⊗[K] V) ≃ₗ[L] (L ⊗[K] V) where
-  toFun x := galoisTensorMap σ (g (galoisTensorMap σ.symm x))
-  invFun x := galoisTensorMap σ (g.symm (galoisTensorMap σ.symm x))
-  left_inv x := by
-    dsimp only
-    rw [galoisTensorMap_symm_comp, LinearEquiv.symm_apply_apply, galoisTensorMap_comp_symm]
-  right_inv x := by
-    dsimp only
-    rw [galoisTensorMap_symm_comp, LinearEquiv.apply_symm_apply, galoisTensorMap_comp_symm]
-  map_add' x y := by simp [map_add]
-  map_smul' c x := by
-    simp [galoisTensorMap_smul, map_smul, AlgEquiv.apply_symm_apply]
-
-/-- **§6.1**: discrete-topology Galois coefficient type for `G_A(L) = O(V_L)_(A_L)`. -/
-@[expose] def OrthogonalCentralizerCoeff {ι : Type*} (Q : QuadraticForm K V) (A : ι → Module.End K V)
-    (L : Type u) [Field L] [Algebra K L] : Type u :=
-  orthogonalCentralizer (Q.baseChange L) (fun s => (A s).baseChange L)
-
-instance {ι : Type*} (Q : QuadraticForm K V) (A : ι → Module.End K V)
-    (L : Type u) [Field L] [Algebra K L] :
-    Group (OrthogonalCentralizerCoeff Q A L) :=
-  inferInstanceAs (Group (orthogonalCentralizer (Q.baseChange L) (fun s => (A s).baseChange L)))
-
-instance {ι : Type*} (Q : QuadraticForm K V) (A : ι → Module.End K V)
-    (L : Type u) [Field L] [Algebra K L] :
-    TopologicalSpace (OrthogonalCentralizerCoeff Q A L) := ⊥
-
-instance {ι : Type*} (Q : QuadraticForm K V) (A : ι → Module.End K V)
-    (L : Type u) [Field L] [Algebra K L] :
-    DiscreteTopology (OrthogonalCentralizerCoeff Q A L) := ⟨rfl⟩
-
-/-- **§6.2**: discrete-topology Galois coefficient type for `O(V_L)`. -/
-abbrev OrthogonalGroupCoeff (Q : QuadraticForm K V) (L : Type u) [Field L] [Algebra K L] :
-    Type u :=
-  OrthogonalCentralizerCoeff Q (fun e : Empty => e.elim) L
-
-/-- **§6.2**: discrete-topology Galois coefficient type for `SO(V_L)`. -/
-@[expose] def SpecialOrthogonalGroupCoeff (Q : QuadraticForm K V) (L : Type u) [Field L] [Algebra K L] :
-    Type u :=
-  specialOrthogonalGroup (Q.baseChange L)
-
-instance (Q : QuadraticForm K V) (L : Type u) [Field L] [Algebra K L] :
-    Group (SpecialOrthogonalGroupCoeff Q L) :=
-  inferInstanceAs (Group (specialOrthogonalGroup (Q.baseChange L)))
-
-instance (Q : QuadraticForm K V) (L : Type u) [Field L] [Algebra K L] :
-    TopologicalSpace (SpecialOrthogonalGroupCoeff Q L) := ⊥
-
-instance (Q : QuadraticForm K V) (L : Type u) [Field L] [Algebra K L] :
-    DiscreteTopology (SpecialOrthogonalGroupCoeff Q L) := ⟨rfl⟩
-
-/-- **§6.1**: equivalence relation of isomorphism on `L`-forms of `(V, Q, A)`. -/
-def galoisFormSetoid {ι : Type*} (Q : QuadraticForm K V) (A : ι → Module.End K V)
-    (L : Type u) [Field L] [Algebra K L] :
-    Setoid {p : QuadraticForm K V × (ι → Module.End K V) //
-      p.1.Nondegenerate ∧
-      OperatorEquivalent (p.1.baseChange L) (fun s => (p.2 s).baseChange L)
-        (Q.baseChange L) (fun s => (A s).baseChange L)} where
-  r p q := OperatorEquivalent p.1.1 p.1.2 q.1.1 q.1.2
-  iseqv :=
-    ⟨fun _ => ⟨QuadraticMap.IsometryEquiv.refl _, fun _ _ => rfl⟩,
-     fun ⟨g, hg⟩ => ⟨g.symm, fun s x => by
-       have h := congrArg g.symm (hg s (g.symm x))
-       simpa using h.symm⟩,
-     fun ⟨g, hg⟩ ⟨h, hh⟩ => ⟨g.trans h, fun s x => by
-       change h (g _) = _
-       rw [hg, hh]; rfl⟩⟩
-
-/-- **§6.1**: Galois action `σ(g) = (σ ⊗ 1) g (σ⁻¹ ⊗ 1)` on `G_A(L)` is a continuous
-`MulDistribMulAction` whose fixed points are `O(V)_A`, and `H¹(Gal(L/K), G_A(L))` classifies
-`L`-forms of `(V, Q, A)`. -/
-theorem galoisForms_bijection_nonabelianH1 {ι : Type*}
-    (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (A : ι → Module.End K V)
-    (L : Type u) [Field L] [Algebra K L] [IsGalois K L] :
-    ∃ (act : MulDistribMulAction (L ≃ₐ[K] L) (OrthogonalCentralizerCoeff Q A L)),
-      @ContinuousSMul (L ≃ₐ[K] L) (OrthogonalCentralizerCoeff Q A L) _ _ _ ∧
-      (∀ (σ : L ≃ₐ[K] L) (g : OrthogonalCentralizerCoeff Q A L),
-        (act.smul σ g).val = galoisConjLinearEquiv σ g.val) ∧
-      letI := act
-      ∃ Φ : Quotient (galoisFormSetoid Q A L) ≃
-          NonabelianH1 (L ≃ₐ[K] L) (OrthogonalCentralizerCoeff Q A L),
-        Φ (Quotient.mk _ ⟨⟨Q, A⟩, hQ, ⟨QuadraticMap.IsometryEquiv.refl _, fun _ _ => rfl⟩⟩) = 1 :=
-  sorry
-
-/-- **§6.2**: for Galois `L/K`, `H¹(Gal(L/K), O(V_L))` is in bijection with isometry classes of
-`K`-forms isometric to `Q` over `L` (all nondegenerate forms of dimension `dim V` when `L` is a
-separable closure), and `H¹(Gal(L/K), SO(V_L)) → H¹(Gal(L/K), O(V_L))` is injective with image the
-forms of the same discriminant as `Q`. -/
-theorem nonabelianH1_orthogonal_and_specialOrthogonal
-    (Q : QuadraticForm K V) (hQ : Q.Nondegenerate)
-    (L : Type u) [Field L] [Algebra K L] [IsGalois K L]
-    [MulDistribMulAction (L ≃ₐ[K] L) (OrthogonalGroupCoeff Q L)]
-    [MulDistribMulAction (L ≃ₐ[K] L) (SpecialOrthogonalGroupCoeff Q L)]
-    (hO : ∀ (σ : L ≃ₐ[K] L) (g : OrthogonalGroupCoeff Q L),
-      (σ • g).val = galoisConjLinearEquiv σ g.val)
-    (hSO : ∀ (σ : L ≃ₐ[K] L) (g : SpecialOrthogonalGroupCoeff Q L),
-      (σ • g).val = galoisConjLinearEquiv σ g.val) :
-    let incl : SpecialOrthogonalGroupCoeff Q L →* OrthogonalGroupCoeff Q L :=
-      { toFun := fun g =>
-          ⟨g.val, ⟨TauCeti.QuadraticMap.specialOrthogonalGroup_le_orthogonalGroup _ g.property,
-            fun e => e.elim⟩⟩
-        map_one' := rfl
-        map_mul' := fun _ _ => rfl }
-    have hincl : ∀ (σ : L ≃ₐ[K] L) (g : SpecialOrthogonalGroupCoeff Q L),
-        (⟨incl, continuous_of_discreteTopology⟩ :
-          SpecialOrthogonalGroupCoeff Q L →ₜ* OrthogonalGroupCoeff Q L)
-          ((ContinuousMonoidHom.id (L ≃ₐ[K] L)) σ • g) =
-          σ • (⟨incl, continuous_of_discreteTopology⟩ :
-            SpecialOrthogonalGroupCoeff Q L →ₜ* OrthogonalGroupCoeff Q L) g := fun σ g =>
-      Subtype.ext (by
-        change (σ • g).val = (σ • incl g).val
-        rw [hSO, hO]; rfl)
-    ∃ (eO : {c : RegularFormClass K //
-        ∃ (Q' : QuadraticForm K V) (hQ' : Q'.Nondegenerate),
-          TauCeti.formClass Q' hQ' = c ∧ (Q'.baseChange L).Equivalent (Q.baseChange L)} ≃
-        NonabelianH1 (L ≃ₐ[K] L) (OrthogonalGroupCoeff Q L)),
-      Function.Injective
-        (NonabelianH1.map (ContinuousMonoidHom.id (L ≃ₐ[K] L))
-          ⟨incl, continuous_of_discreteTopology⟩ hincl) ∧
-      Set.range (NonabelianH1.map (ContinuousMonoidHom.id (L ≃ₐ[K] L))
-          ⟨incl, continuous_of_discreteTopology⟩ hincl) =
-        eO '' {c | c.1.discr = (TauCeti.formClass Q hQ).discr} :=
-  sorry
-
-/-- **§6.3**: `O(V)`-conjugacy setoid on families `A'` conjugate to `A` under `O(V_L)`. -/
-def rationalClassSetoid {ι : Type*} (Q : QuadraticForm K V) (A : ι → Module.End K V)
-    (L : Type u) [Field L] [Algebra K L] :
-    Setoid {A' : ι → Module.End K V //
-      ∃ Φ ∈ orthogonalGroup (Q.baseChange L),
-        ∀ s x, (A' s).baseChange L x = Φ ((A s).baseChange L (Φ.symm x))} where
-  r A₁ A₂ := ∃ g ∈ orthogonalGroup Q, ∀ s x, A₂.1 s x = g (A₁.1 s (g.symm x))
-  iseqv :=
-    ⟨fun _ => ⟨1, Subgroup.one_mem _, fun _ _ => rfl⟩,
-     fun {A₁ A₂} ⟨g, hg, h⟩ => ⟨g⁻¹, Subgroup.inv_mem _ hg, fun s x => by
-       have hx := congrArg g.symm (h s (g x))
-       change A₁.1 s x = g.symm (A₂.1 s (g x))
-       simpa using hx.symm⟩,
-     fun {A₁ A₂ A₃} ⟨g, hg, h₁⟩ ⟨h, hh, h₂⟩ => ⟨h * g, Subgroup.mul_mem _ hh hg, fun s x => by
-       change A₃.1 s x = h (g (A₁.1 s (g.symm (h.symm x))))
-       rw [h₂, h₁]⟩⟩
-
-/-- **§6.3**: for Galois `L/K`, the `O(V)`-classes of families `A'` conjugate to `A` under
-`O(V_L)` are in bijection with `ker(H¹(Gal(L/K), O(V_L)_(A_L)) → H¹(Gal(L/K), O(V_L)))`. -/
-theorem rationalClasses_equiv_ker_nonabelianH1 {ι : Type*}
-    (Q : QuadraticForm K V) (hQ : Q.Nondegenerate) (A : ι → Module.End K V)
-    (L : Type u) [Field L] [Algebra K L] [IsGalois K L]
-    [MulDistribMulAction (L ≃ₐ[K] L) (OrthogonalCentralizerCoeff Q A L)]
-    [MulDistribMulAction (L ≃ₐ[K] L) (OrthogonalGroupCoeff Q L)]
-    (hA : ∀ (σ : L ≃ₐ[K] L) (g : OrthogonalCentralizerCoeff Q A L),
-      (σ • g).val = galoisConjLinearEquiv σ g.val)
-    (hO : ∀ (σ : L ≃ₐ[K] L) (g : OrthogonalGroupCoeff Q L),
-      (σ • g).val = galoisConjLinearEquiv σ g.val) :
-    let incl : OrthogonalCentralizerCoeff Q A L →* OrthogonalGroupCoeff Q L :=
-      { toFun := fun g => ⟨g.val, ⟨g.2.1, fun e => e.elim⟩⟩
-        map_one' := rfl
-        map_mul' := fun _ _ => rfl }
-    have hincl : ∀ (σ : L ≃ₐ[K] L) (g : OrthogonalCentralizerCoeff Q A L),
-        (⟨incl, continuous_of_discreteTopology⟩ :
-          OrthogonalCentralizerCoeff Q A L →ₜ* OrthogonalGroupCoeff Q L)
-          ((ContinuousMonoidHom.id (L ≃ₐ[K] L)) σ • g) =
-          σ • (⟨incl, continuous_of_discreteTopology⟩ :
-            OrthogonalCentralizerCoeff Q A L →ₜ* OrthogonalGroupCoeff Q L) g := fun σ g =>
-      Subtype.ext (by
-        change (σ • g).val = (σ • incl g).val
-        rw [hA, hO]; rfl)
-    Nonempty
-      (Quotient (rationalClassSetoid Q A L) ≃
-        {c : NonabelianH1 (L ≃ₐ[K] L) (OrthogonalCentralizerCoeff Q A L) //
-          NonabelianH1.map (ContinuousMonoidHom.id (L ≃ₐ[K] L))
-            ⟨incl, continuous_of_discreteTopology⟩ hincl c = 1}) :=
-  sorry
-
-end Layer6
 
 end TauCetiRoadmap.OrthogonalConjugacyClasses

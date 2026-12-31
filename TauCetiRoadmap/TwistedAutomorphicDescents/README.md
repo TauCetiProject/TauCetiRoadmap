@@ -114,7 +114,7 @@ For the orthogonal branch, starting from a Bessel datum of §0.1, form the flag-
 
 A proof route is as follows. Use the supplied rational nilpotent/generalized Fourier interface, not the algebraically closed classification alone. Write the character as the sum of adjacent flag coordinates and the last pairing with w, evaluated by the specified additive character. Verify compatibility with the generalized-character construction and conjugation.
 
-*Needs:* §0.1 (orthogonal Bessel datum); §0.2; GanGrossPrasadUnitaryGroups §§1.1–1.3 (unitary); NilpotentOrbits §0.3, §2.4, nilpotent-orbit (gap:rational-nilpotent-orbits); LieHighestWeightPartII §§2.1–2.2 and NilpotentOrbits §4.1, classical-partitions; AutomorphicFormsOnReductiveGroups §§4.1–4.2 (gap:rational-fourier-support; gap:bessel-restriction-growth).
+*Needs:* §0.1 (orthogonal Bessel datum); §0.2; GanGrossPrasadUnitaryGroups §§1.1–1.3 (unitary); OrthogonalConjugacyClasses §§5.1–5.5 (rational orthogonal nilpotent orbits and very-even SO-splitting); NilpotentOrbits §0.3, §2.4, nilpotent-orbit (gap:rational-nilpotent-orbits); LieHighestWeightPartII §§2.1–2.2 and NilpotentOrbits §4.1, classical-partitions; AutomorphicFormsOnReductiveGroups §§4.1–4.2 (gap:rational-fourier-support; gap:bessel-restriction-growth).
 
 **Checks.**
 
@@ -1099,9 +1099,13 @@ Consume §2.9 field Hermitian forms and adjoints on finite-dimensional modules. 
 
 Consume N0, nilpotent-orbit, and N2, classical-partitions, over their algebraically closed characteristic-zero fields. Base change to a closure does not recover rational conjugacy. Very-even O-orbits retain both SO labels.
 
-What LieHighestWeightPartII must provide (gap:rational-nilpotent-orbits): Extend the geometric orbit carrier to rational classical nilpotent orbits and localization, distinguishing geometric, Galois-stable and rational conjugacy and retaining the two very-even SO labels. The section contract is N0, nilpotent-orbit.
+What LieHighestWeightPartII must provide (gap:rational-nilpotent-orbits): For unitary and symplectic groups, extend the geometric orbit carrier to rational classical nilpotent orbits and localization, and distinguish geometric, Galois-stable and rational conjugacy (rational orthogonal nilpotent orbits and the two very-even SO labels are supplied by OrthogonalConjugacyClasses §§5.1–5.5). The section contract is N0, nilpotent-orbit.
 
 What LieHighestWeightPartII must provide (gap:classical-dominance): Supply dominance and special-expansion comparisons for the regular and subregular partitions in the ranks of Section 7.4, without inferring rational or automorphic nonvanishing from geometric admissibility. The section contract is N2, classical-partitions.
+
+### From TauCetiRoadmap.OrthogonalConjugacyClasses
+
+Consume §§5.1–5.5 (with §1.1 for scalar extension) for the classification of rational nilpotent `O(V)`- and `SO(V)`-orbits of `so(V)` over fields of characteristic different from two, their multiplicity-space quadratic forms, and the two very-even `SO`-labels.
 
 ### From TauCetiRoadmap.GanGrossPrasadUnitaryGroups
 

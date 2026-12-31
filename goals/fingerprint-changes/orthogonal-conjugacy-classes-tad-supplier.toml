@@ -1,0 +1,7 @@
+[[section]]
+key = "TwistedAutomorphicDescents.0.3"
+from_fp = "7402e1dbdce9"
+to_fp = "4605fd19c0a9"
+fp_rule = 1
+kind = "editorial"
+note = "What must be proved in §0.3 is unchanged: its Needs line now cites OrthogonalConjugacyClasses §§5.1–5.5 for rational orthogonal nilpotent orbits and very-even SO-splitting, narrowing the orthogonal portion of gap:rational-nilpotent-orbits."

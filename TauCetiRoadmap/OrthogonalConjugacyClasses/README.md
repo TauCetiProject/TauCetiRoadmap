@@ -6,15 +6,13 @@ Two isometries with the same elementary divisors are conjugate in `GL(V)` but ne
 
 The same analysis computes centralizers. It shows which `O(V)`-classes split into two `SO(V)`-classes, gives the dimension of the centralizer in `so(V)` of a semisimple or nilpotent element, and proves that a commuting pair of absolutely semisimple elements, one in `SO(V)` and one in `so(V)`, has centralizer of dimension at least `⌊dim V / 2⌋`, with equality exactly when the centralizer is commutative. The regular nilpotent elements are listed: they exist exactly when the anisotropic part of `V` has dimension at most two, and in even dimension at least four their classes correspond to the square classes represented by a two-dimensional form.
 
-The last layer describes the same objects by Galois cohomology. The forms of a quadratic space with a family of endomorphisms are classified by the nonabelian `H¹` of its automorphism group. For the quadratic space alone over a separable closure, this identifies `H¹` of the orthogonal group with isometry classes of nondegenerate forms of the same dimension, and `H¹` of the special orthogonal group with those of the same discriminant.
-
 QuadraticFormInvariants supplies the invariants of the forms that occur here. ReductiveGroups treats centralizers of semisimple elements in general reductive groups, and LieHighestWeightPartII the nilpotent orbits of classical Lie algebras over an algebraically closed field of characteristic zero; neither treats conjugacy over `K`. EndoscopicTransferAndUnitaryTraceComparison compares rational and stable conjugacy for general groups in characteristic zero. TwistedAutomorphicDescents uses rational nilpotent orbits of orthogonal groups.
 
-Layer 1 sets up quadratic spaces with an operator. Layer 2 classifies semisimple elements and Layer 3 the gradings and split tori of a quadratic space. Layer 4 relates the group and the Lie algebra by the Cayley transform. Layer 5 classifies nilpotent and unipotent elements, and Layer 6 gives the cohomological description.
+Layer 1 sets up quadratic spaces with an operator. Layer 2 classifies semisimple elements and Layer 3 the gradings and split tori of a quadratic space. Layer 4 relates the group and the Lie algebra by the Cayley transform, and Layer 5 classifies nilpotent and unipotent elements.
 
 ## How to read the build
 
-Layers 1, 2, 4 and 5 are to be read in order, except that §§5.1–5.5 do not use Layers 2 and 4. Layer 3 uses only §1.2. Layer 6 uses §1.1 and is otherwise independent. [Suggested.lean](Suggested.lean) states target Lean signatures for the main definitions and theorems of all six layers against the pinned Mathlib and Tau Ceti.
+Layers 1, 2, 4 and 5 are to be read in order, except that §§5.1–5.5 do not use Layers 2 and 4. Layer 3 uses only §§1.1–1.2. [Suggested.lean](Suggested.lean) states target Lean signatures across all five layers against the pinned Mathlib and Tau Ceti.
 
 ## Conventions
 
@@ -350,7 +348,7 @@ For `i` odd let `q_i` be the quadratic form `q_i(x) = b(x, N^(i−1) x)` on `W_i
 
 - For `N = 0`, `W_1 = V`, `q_1 = Q`, and all other `W_i` vanish.
 - The partition `[2]` does not occur: a nilpotent element of `so(V)` with `dim V = 2` is zero.
-- The factor `N^(i−1)` matters: `b` itself induces the zero form on `W_i` when only blocks of size `i ≥ 2` occur and `W_i` is lifted to a space on which `b(x, N^j y) = 0` for `j < i − 1`.
+- The factor `N^(i−1)` matters: for `N` with partition `[3]` in dimension three, `W_3 = V / NV`, and `b` does not descend to `W_3`, since `b(NV, V) ≠ 0`; `b(x, N² y)` does.
 
 ### 5.2 Classification of nilpotent elements
 
@@ -423,7 +421,7 @@ A nilpotent `N ∈ so(V)` is **regular** if `dim_K so(V)_N = ⌊dim V / 2⌋`. L
 - `so(V)` has a regular nilpotent element if and only if `dim V_an ≤ 2`.
 - If `n` is odd and `dim V_an = 1`, or if `n ≤ 2`, the regular nilpotent elements form one `SO(V)`-class.
 - Let `n = 2k + 2 ≥ 4` and `dim V_an ≤ 2`, and let `P` be the two-dimensional form with `V ≅ kH ⊥ P`. For `N` regular the square class `ν(N)` of `Q(N^k v)` does not depend on the vector `v` with `N^(2k) v ≠ 0`. It is represented by `P`. The map `N ↦ ν(N)` induces a bijection from the `SO(V)`-classes of regular nilpotent elements to the square classes of `K^×` represented by `P`; when `V` is a sum of hyperbolic planes these are all square classes.
-- In the last case let `N` be regular and `V = D ⊥ U` with `D` a line killed by `N` and `N` regular on `U`. Such a decomposition exists, and `U ≅ kH ⊥ ⟨ν(N)⟩`. Moreover `ν(cN) = ν(N)` for `c ∈ K^×`.
+- Let `n = 2k + 2 ≥ 4` and `dim V_an ≤ 2`, let `N` be regular, and let `V = D ⊥ U` with `D` a line killed by `N` and `U` stable under `N` with `N` regular on `U`. Such a decomposition exists, and `U ≅ kH ⊥ ⟨ν(N)⟩` for each of them. Moreover `ν(cN) = ν(N)` for `c ∈ K^×`.
 
 (Waldspurger 2010, §7.1, p. 1211, over a `p`-adic field, with `Q(v) = ½ q(v, v)`; Jantzen §6.3, p. 64, for the partitions.)
 
@@ -460,90 +458,22 @@ Prove that `u ↦ c(u)` is an `O(V)`-equivariant bijection from the unipotent el
 
 Layer 5 uses Layer 1, and §5.6 uses Layer 4.
 
-## Layer 6: Galois cohomology
-
-### 6.1 Forms of a quadratic space with operators
-
-Let `L/K` be a Galois extension, finite or infinite, with group `Γ`. Let `(V, Q, A)` be a quadratic space with operators indexed by a set `S`. Let `G_A(L)` be the group of isometries of `V_L` that commute with every `A_s ⊗ 1`, with the discrete topology and the action `σ(g) = (1 ⊗ σ) g (1 ⊗ σ)⁻¹` of `Γ`. An **`L`-form** of `(V, Q, A)` is a quadratic space with operators `(V′, Q′, A′)` over `K`, indexed by `S`, with `(V′, Q′, A′)_L ≅ (V, Q, A)_L`. Prove the following.
-
-- The action of `Γ` on `G_A(L)` is continuous, and its fixed points are `O(V)_A`.
-- For an isomorphism `Φ : V_L → V′_L`, `σ ↦ Φ⁻¹ σ(Φ)` is a continuous cocycle with values in `G_A(L)`. Its class does not depend on `Φ`.
-- This gives a bijection from the isomorphism classes of `L`-forms of `(V, Q, A)` to `H¹(Γ, G_A(L))` that sends `(V, Q, A)` to the base point.
-- For `S′ ⊆ S`, forgetting the operators outside `S′` corresponds to the map on `H¹` induced by the inclusion of groups.
-
-(Serre, *Local Fields*, Chapter X, §2, Proposition 4, p. 153, for finite `L/K` and a fixed tensor; §3, p. 154, for the passage to infinite extensions.) For surjectivity, a cocycle becomes `σ ↦ Φ⁻¹ σ(Φ)` with `Φ ∈ GL(V_L)` by Hilbert's Theorem 90, and `Q_L ∘ Φ⁻¹` and `Φ (A_s ⊗ 1) Φ⁻¹` are fixed by `Γ`, so they come from `K`.
-
-*Needs:* §1.1; Tau Ceti `TauCeti.NonabelianH1`, `TauCeti.GaloisPoints.subsingleton_nonabelianH1_generalLinear`.
-
-**Checks.**
-
-- For `L = K` both sides have one element.
-- Let `L/K = ℂ/ℝ`, `V = ⟨1⟩ ⊥ ⟨1⟩` and `A` the rotation by `90°`. Then `G_A(ℂ) ≅ ℂ^×` with the action `z ↦ z̄⁻¹`, whose `H¹` has two elements; the second form is `⟨−1⟩ ⊥ ⟨−1⟩` with the rotation by `90°`.
-- The cocycle for `Φ g`, `g ∈ G_A(L)`, is `σ ↦ g⁻¹ a_σ σ(g)`.
-
-### 6.2 The orthogonal and special orthogonal groups
-
-Let `L/K` be Galois with group `Γ`, and let `O(V_L)` and `SO(V_L)` carry the action of §6.1. Prove the following.
-
-- `H¹(Γ, O(V_L))` is in bijection with the isometry classes of quadratic forms over `K` that become isometric to `Q` over `L`. If `L` is a separable closure of `K`, these are all nondegenerate forms of dimension `dim V`.
-- `H¹(Γ, SO(V_L)) → H¹(Γ, O(V_L))` is injective, and its image is the set of classes of forms with the discriminant of `Q`.
-- For `L` a separable closure, the map `H¹(Γ, O(V_L)) → H¹(Γ, {±1}) ≅ K^×/K^(×2)` induced by the determinant sends the class of `Q′` to the quotient of the discriminants of `Q′` and `Q`.
-
-(Serre, *Local Fields*, Chapter X, §2, Corollary 1, p. 153, for the first statement.) The first statement is §6.1 with `S = ∅`; over a separable closure every nondegenerate form is a sum of squares, because `2` is invertible. With respect to bases of `V` and `V′`, `det(Φ)²` is the quotient of the Gram determinants up to inversion, so the discriminants agree if and only if `det Φ ∈ K^×`, which is the case if and only if the cocycle lies in `SO(V_L)`. For injectivity let two cocycles `a_σ`, `b_σ` in `SO(V_L)` be cohomologous by `g ∈ O(V_L)`, with `b_σ = g⁻¹ a_σ σ(g)`. If `det g = −1`, then `V ≠ 0`; let `Φ : V_L ≃ V′_L` realise the first cocycle `a_σ = Φ⁻¹ σ(Φ)`, take a reflection `r ∈ O(V′)` over `K`, and set `h = Φ⁻¹ r_L Φ ∈ O(V_L)`. Then `a_σ σ(h) = h a_σ`, so `h g ∈ SO(V_L)` gives the same coboundary relation.
-
-*Needs:* §6.1; Tau Ceti `TauCeti.QuadraticMap.reflection`, `TauCeti.RegularFormClass.discr`, `TauCeti.SquareClassGroup`, `TauCeti.NonabelianH1`, `TauCeti.kummerIso`, `TauCeti.kummerSquareClassEquiv`.
-
-**Checks.**
-
-- For `ℂ/ℝ` and `n = dim V`, `H¹(Γ, O(V_ℂ))` has `n + 1` elements, the signatures `(r, n − r)`. `H¹(Γ, SO(V_ℂ))` is the subset of the signatures whose `n − r` has the parity of that of `Q`.
-- For `dim V = 1`, `H¹(Γ, O(V_L))` is `K^×/K^(×2)` for `L` a separable closure, and `SO(V_L)` is trivial.
-- For `dim V = 0` both sets have one element.
-- For `dim V = 2` and `V = H`, `SO(V_L) ≅ L^×` and `H¹` is trivial: a plane with the discriminant of `H` is hyperbolic.
-
-### 6.3 Rational classes inside a geometric class
-
-Let `L/K` be Galois with group `Γ`, let `A` be a family of endomorphisms of `V`, and let `G` be `O` or `SO`. Write `G_A(L)` for the elements of `G(V_L)` that commute with `A`. Prove the following.
-
-- Let `A′` be a family of endomorphisms of `V` with `A′ = Φ A Φ⁻¹` for some `Φ ∈ G(V_L)`. Then `σ ↦ Φ⁻¹ σ(Φ)` is a cocycle in `G_A(L)`, and this gives a bijection from the `G(V)`-classes of such `A′` to `ker(H¹(Γ, G_A(L)) → H¹(Γ, G(V_L)))`.
-- In particular, if `H¹(Γ, G_A(L))` is trivial, two families over `K` are conjugate under `G(V)` as soon as `A` is one of them and they are conjugate under `G(V_L)`.
-- For `G = O` the bijection is compatible with §6.1: the kernel consists of the classes of the `L`-forms `(V′, Q′, A′)` with `Q′ ≅ Q`.
-
-The classes of `A′` are the orbits of `G(V)` on the `Γ`-fixed points of `G(V_L)/G_A(L)`, and the statement is the exact sequence of the subgroup `G_A(L)` (Borel–Serre, §1.12, Proposition, pp. 118–119), which is in Tau Ceti for subgroups that need not be normal.
-
-*Needs:* §6.1; Tau Ceti `TauCeti.NonabelianH1.connecting_eq_connecting_iff`, `TauCeti.NonabelianH1.map_eq_one_iff_mem_range_connecting`.
-
-**Checks.**
-
-- For `A` empty there is one class and the kernel is trivial.
-- Let `K = ℝ`, `L = ℂ`, `V` of signature `(2, 2)`, and `A = N` regular nilpotent. All regular nilpotent elements of `so(V)` are conjugate under `SO(V_ℂ)`, so the kernel has two elements by §5.5. For signature `(3, 1)` it has one.
-- Let `V = ⟨1⟩ ⊥ ⟨1⟩` over `ℝ` and `A = T` the rotation by `90°`. Then `H¹(Γ, O_A(ℂ))` has two elements and the kernel has one. `T⁻¹` belongs to the class of `T` under `O(V)`; under `SO(V)` it is not even conjugate to `T` over `ℂ`.
-
-### Examples
-
-- Let `T ∈ O(V)` be semisimple with a single self-reciprocal factor `p` of degree at least two, separable, and let `r = dim_(E_p) V`. By §2.2 and §6.1 the set `H¹(Γ, O_T(L))`, for `L` a separable closure, is the set of isometry classes of nondegenerate hermitian forms of rank `r` over `E_p`. For `r = 1` it is the quotient of the multiplicative group of the field fixed by `σ` by the norms from `E_p`.
-
-### Dependencies
-
-Layer 6 uses §1.1 and Tau Ceti's nonabelian continuous cohomology; its Checks and Examples refer to Layers 2 and 5.
-
 ## Worked examples
 
 - **Dimension three.** Let `V ≅ H ⊥ ⟨a⟩`. The nilpotent elements of `so(V)` are `0` and one regular class. If `V` is anisotropic, `0` is the only one. An element `T ≠ 1` of `SO(V)` has `V₊` a line if it is semisimple; its class is determined by `V₊` together with a hermitian line over `E_p` for a quadratic `p = p*`, a pair `{p, p*}` of degree-one factors (`r_p = 1`), or a plane `V₋`.
 - **Dimension four over `ℝ`, signature `(2, 2)`.** The nilpotent `O(V)`-classes are `[1⁴]`; `[2, 2]`; and two with partition `[3, 1]`. Under `SO(V)` the class `[2, 2]` splits, so there are five classes. In signature `(3, 1)` there are two, `[1⁴]` and `[3, 1]`, since the partition `[2, 2]` needs a hyperbolic space.
-- **The same count by cohomology.** For `[3, 1]` in signature `(2, 2)` and `(3, 1)`, §6.3 gives kernels with two elements and one element. They are the square classes represented by `H` and by `⟨1⟩ ⊥ ⟨1⟩`.
 - **From the Lie algebra to the group.** For `V ≅ H ⊥ ⟨a⟩` over an infinite field and `X ∈ so(V)` semisimple and nonzero, `𝔠 = so(V)_X` is one-dimensional, §2.6 holds with equality for `T = 1`, and §4.2 gives `g ∈ SO(V)` with `O(V)_g = O(V)_X`.
 
 ## Downstream consumers
 
-- TwistedAutomorphicDescents §0.3 compares Bessel data with rational nilpotent orbits of orthogonal groups. §§5.1–5.5 and §6.3 give the rational orbits, their two `SO`-labels in the very even case, and the comparison with geometric orbits.
-- OrthogonalTamagawaAndLatticeMass and GlobalQuadraticForms §8.4 refer to the translation of the Hasse–Minkowski isometry theorem into the triviality of the localization kernel of `H¹(K, SO(Q))`. §6.2 is the identification of `H¹(K, SO(Q))` on which that translation rests.
-- EndoscopicTransferAndUnitaryTraceComparison §1.14 describes the rational classes in a stable class for general groups in characteristic zero. §2.2 and §6.3 make the description explicit for orthogonal groups and extend it to every field in which `2` is invertible.
+- TwistedAutomorphicDescents §0.3 compares Bessel data with rational nilpotent orbits of orthogonal groups. §§5.1–5.5 (with §1.1 for scalar extension) give the rational nilpotent orbits of `so(V)`, their multiplicity-space forms, and their two `SO`-labels in the very even case.
+- EndoscopicTransferAndUnitaryTraceComparison §1.14 describes the rational classes in a stable class for general groups in characteristic zero. §2.2 and §5.2 make the rational classification explicit for orthogonal groups and extend it to every field in which `2` is invertible.
 
 ## Scope and ownership
 
-This roadmap owns the classification of semisimple and unipotent isometries and of semisimple and nilpotent skew-adjoint endomorphisms of a nondegenerate quadratic space over a field of characteristic different from two, their centralizers in `O(V)`, `SO(V)` and `so(V)`, and the description of the rational classes by nonabelian Galois cohomology. It owns the identification of `H¹` of `O(Q)` and `SO(Q)` over a field with isometry classes of forms.
+This roadmap owns the classification of semisimple and unipotent isometries and of semisimple and nilpotent skew-adjoint endomorphisms of a nondegenerate quadratic space over a field of characteristic different from two, together with their centralizers in `O(V)`, `SO(V)` and `so(V)`.
 
-It does not treat general elements outside the semisimple and unipotent or nilpotent classes, fields of characteristic two, symplectic or unitary groups, spin groups, orbits over rings, or the topology and measures of orbits.
+It does not treat general elements outside the semisimple and unipotent or nilpotent classes, fields of characteristic two, symplectic or unitary groups, spin groups, Galois cohomology of orthogonal groups, orbits over rings, or the topology and measures of orbits.
 
 - QuadraticFormInvariants owns the invariants of quadratic forms and their classification over special fields; it is used only through Tau Ceti.
 - GeometryOfNumbersAndQuadraticArithmetic §2.9 owns signed hermitian forms, their adjoints and twists, and the transfer along a finite extension and its effect on Witt groups over local fields. §2.1 here is the statement that a form with compatible operators is a transfer.
@@ -551,7 +481,6 @@ It does not treat general elements outside the semisimple and unipotent or nilpo
 - LieHighestWeightPartII §§2.1–2.4 owns `sl₂`-triples of classical Lie algebras over an algebraically closed field of characteristic zero, their partitions and the very even classes, and NilpotentOrbits the orbits as varieties with their closure order. Here there are no triples, and `K` is arbitrary.
 - EndoscopicTransferAndUnitaryTraceComparison §§1.3 and 1.14 owns stable conjugacy, and §1.17 the unitary Lie algebras.
 - SelfDualAutomorphicRepresentationsWithPrescribedRamification §1.1 owns the twisted centralizers in `GL_(2n)`.
-- OrthogonalTamagawaAndLatticeMass and GlobalQuadraticForms own all statements over number fields.
 
 ## Exact supplier contracts
 
@@ -564,7 +493,7 @@ It does not treat general elements outside the semisimple and unipotent or nilpo
 ### From Tau Ceti
 
 - `TauCeti.QuadraticMap.orthogonalGroup`, `TauCeti.QuadraticMap.specialOrthogonalGroup`, `TauCeti.QuadraticMap.reflection`, `TauCeti.QuadraticMap.det_reflection`, `TauCeti.QuadraticMap.orthogonalGroup.restrict`, `QuadraticMap.IsometryEquiv.skewAdjointLieSubalgebraCongr`: the groups, reflections with their determinant, restriction to stable subspaces, and transport of `so(V)`.
-- `TauCeti.equivalent_of_equivalent_prod`, `QuadraticMap.IsometryEquiv.exists_extension`, `TauCeti.RegularFormClass.wittDecomposition`, `TauCeti.RegularFormClass.wittIndex`, `TauCeti.RegularFormClass.anisotropicPart`, `TauCeti.RegularFormClass.discr`, `TauCeti.SquareClassGroup`, `QuadraticMap.unitValueSet`: Witt's theorems and the basic invariants, with `2` invertible.
+- `TauCeti.equivalent_of_equivalent_prod`, `QuadraticMap.IsometryEquiv.exists_extension`, `TauCeti.RegularFormClass.wittDecomposition`, `TauCeti.RegularFormClass.wittIndex`, `TauCeti.RegularFormClass.anisotropicPart`, `QuadraticMap.unitValueSet`: Witt's theorems and the basic invariants, with `2` invertible.
 - `TauCeti.QuadraticMap.hyperbolicPairTorus`, `TauCeti.hyperbolicTorusEquiv`: the torus of a hyperbolic pair, normalised by polar form `1`, and `SO(H) ≅ K^×`.
 - `TauCeti.SignedHermitianSpace`, `TauCeti.signedHermitianAdjoint`, `TauCeti.SignedHermitianSpace.traceForm`, `TauCeti.SignedHermitianSpace.finrank_skewAdjointSubmodule`, `LinearMap.isometryGroup`, `TauCeti.SignedHermitianSpace.equivalent_of_equivalent_prod`: hermitian spaces over a field with involution. The cancellation theorem assumes that the involution is not the identity, which is the case for every `E_p` used here.
 - `LinearMap.isFrobeniusFunctional_iff_ne_zero`: a nonzero functional on a finite field extension defines a perfect pairing.
@@ -572,13 +501,10 @@ It does not treat general elements outside the semisimple and unipotent or nilpo
 - `LinearMap.IsAdjointPair.aeval`: polynomials in adjoint endomorphisms are adjoint.
 - `Module.End.jordanPartition`, `Module.End.JordanChainBasis`, `Module.End.finrank_centralizer_eq_sum_sq_conjugate_jordanPartition`: the partition of a nilpotent endomorphism and the dimension of its commutant.
 - `TauCeti.cayleyCoord`, `LinearMap.BilinForm.cayleyCoord_one_mem_skewAdjointLieSubalgebra_iff_isOrthogonal`, `LinearMap.BilinForm.isOrthogonal_cayleyCoord_one`: the Cayley transform and its effect on bilinear forms.
-- `TauCeti.NonabelianH1`, `TauCeti.NonabelianH1.connecting_eq_connecting_iff`, `TauCeti.NonabelianH1.map_eq_one_iff_mem_range_connecting`: continuous nonabelian `H¹` and the exact sequence of a subgroup.
-- `TauCeti.GaloisPoints.subsingleton_nonabelianH1_generalLinear`: Hilbert's Theorem 90 for `GL_n` and an arbitrary Galois extension.
-- `TauCeti.kummerIso`, `TauCeti.kummerSquareClassEquiv`: the Kummer isomorphism `K^×/K^(×2) ≃ H¹(G_K, μ₂) ≃ H¹(G_K, 𝔽₂)`.
 
 ## Provenance
 
-This section is secondary; the targets above are specified by their mathematics. Lean proofs of parts of Layers 1–6, most of them under stronger hypotheses, exist in the public repository [GSpinGGP](https://github.com/SamPease/GSpinGGP) (Apache 2.0) and may be used as a source. Paths are relative to `GSpinGGP/` in that repository.
+This section is secondary; the targets above are specified by their mathematics. Lean proofs of parts of Layers 1–5, most of them under stronger hypotheses, exist in the public repository [GSpinGGP](https://github.com/SamPease/GSpinGGP) (Apache 2.0) and may be used as a source. Paths are relative to `GSpinGGP/` in that repository.
 
 | Targets | Files | Hypotheses there |
 | --- | --- | --- |
@@ -591,15 +517,12 @@ This section is secondary; the targets above are specified by their mathematics.
 | 5.1, 5.2 (one block) | `Foundations/SingleBlock.lean`, `GGP/RegularOrbitClass.lean` | as here |
 | 5.4 (bound, equality) | `Foundations/SoCentralizerRank.lean`, `GGP/SoRegularNilpotent.lean` | algebraically closed, characteristic zero |
 | 5.5 | `GGP/RegularOrbitClass.lean`, `GGP/RegularNilpotentConverse.lean` | even dimension over local fields |
-| 6.1 (`S = ∅`), 6.3 | `GGP/TwistDescent.lean`, `GGP/ConjCocycle.lean` | local fields, algebraic closure |
 
 ## References
 
-- A. Borel and J.-P. Serre, *Théorèmes de finitude en cohomologie galoisienne*, Commentarii Mathematici Helvetici 39 (1964), 111–164. Cited as Borel–Serre; §1.12 gives the exact sequence of nonabelian cohomology for a subgroup.
 - T. A. Springer and R. Steinberg, *Conjugacy classes*, in A. Borel et al., *Seminar on Algebraic Groups and Related Finite Groups*, Lecture Notes in Mathematics 131, Springer, 1970, Part E, pp. 167–266 (E-1–E-100). Chapter IV, §2 treats unitary, orthogonal and symplectic groups over a field; it assumes characteristic different from two in the orthogonal case. Items are cited by number, pages as E-n.
 - J. C. Jantzen, *Nilpotent orbits in representation theory*, in *Lie Theory: Lie Algebras and Representations* (eds. J.-P. Anker and B. Ørsted), Progress in Mathematics 228, Birkhäuser, 2004, pp. 1–211. §§1–3 and 6 assume an algebraically closed field; for the orthogonal groups the characteristic is different from two.
 - D. H. Collingwood and W. M. McGovern, *Nilpotent Orbits in Semisimple Lie Algebras*, Van Nostrand Reinhold, 1993. §5.1 is over `ℂ`; §9.3 treats the real classical algebras.
 - J.-L. Waldspurger, *Intégrales orbitales nilpotentes et endoscopie pour les groupes classiques non ramifiés*, Astérisque 269, Société Mathématique de France, 2001. Cited as Waldspurger 2001.
 - J.-L. Waldspurger, *Une formule intégrale reliée à la conjecture locale de Gross–Prasad*, Compositio Mathematica 146 (2010), 1180–1290. Cited as Waldspurger 2010.
-- J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer, 1979 (translation of *Corps locaux*, Hermann, 1962). Chapter X, §§1–3.
 - W. Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen Wissenschaften 270, Springer, 1985. Chapter 1, §§4–5 treat hyperbolic spaces and Witt's theorems; Chapter 7, Theorem 9.1 (p. 265), Corollary 9.2 (p. 268), Corollary 11.3 (p. 277) and Example 11.6 (p. 278) treat Witt cancellation for hermitian forms and quadratic spaces with an isometry.
