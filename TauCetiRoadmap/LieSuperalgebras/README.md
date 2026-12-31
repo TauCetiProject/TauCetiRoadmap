@@ -26,7 +26,9 @@ one-parameter families, and not every module is a direct sum of simple ones. For
 $\lambda+\omega=0$ is two-dimensional and has a one-dimensional submodule without a complement.
 
 The even part acts through ordinary highest-weight theory, which is the subject of
-RepresentationTheory/LieHighestWeight and is already in the library in the form needed here.
+RepresentationTheory/LieHighestWeight. The library already has the classification of simple modules for
+$\mathfrak{gl}_ n$, and for semisimple Lie algebras in terms of a Cartan subalgebra and a base of the
+roots. Layer 4 makes these data explicit for the symplectic Lie algebra.
 UnitaryLieSuperalgebras starts from the present roadmap and determines which of the modules
 $V(\Lambda)$ carry a positive definite invariant Hermitian form.
 
@@ -50,6 +52,11 @@ $(-1)^{[v]}$ is stated for homogeneous elements and extended linearly. Subalgebr
 submodules are graded, and homomorphisms are even. A module is simple if it is nonzero and has no
 graded submodules except zero and itself. The module $\Pi V$ is $V$ with the opposite grading and
 the same operators.
+
+*Sources.* A paragraph in parentheses before a *Needs:* line gives the place of the results in the
+works under References, by author and year. Derived here means that the statement is not quoted from
+one of them. The sources assume characteristic zero, and Kac (1977) also assumes that the field is
+algebraically closed. In Layers 0 to 2 the hypotheses are the weaker ones stated above.
 
 *Semisimple and reductive.* These words are used only for finite-dimensional Lie algebras over a field
 of characteristic zero. Such a Lie algebra is semisimple if its radical is zero
@@ -102,6 +109,9 @@ $\mathrm{str}(X^{T})=\mathrm{str}(X)$. In dual bases prove
 $(X^{T})_ {ba}=(-1)^{[a] ([a]+[b])}X_{ab}$, and deduce $(X^{T})^{T}=(-1)^{[X]}X$ under the
 identification of $V$ with its double dual.
 
+(Kac 1977, Proposition 1.1.2, p. 17, and Scheunert 1979, Ch. I, (3.50)–(3.52), p. 48, for the
+supertrace. The formulas for the supertranspose are derived here.)
+
 *Needs:* §0.1; Mathlib traces, dual spaces, dual bases and matrices of linear maps.
 
 **Check.** On $K^{m|n}$ the identity has trace $m+n$ and supertrace $m-n$. The supertranspose has
@@ -112,9 +122,10 @@ order four when both parts are nonzero.
 Grade $V\otimes W$ by $P_V\otimes P_W$. For homogeneous maps define
 $(X\otimes Y)(v\otimes w)=(-1)^{[Y][v]}Xv\otimes Yw$ and prove
 $(X\otimes Y)(X'\otimes Y')=(-1)^{[Y][X']}XX'\otimes YY'$. Prove that the unit and associativity
-isomorphisms are even, and that the exchange
-$v\otimes w\mapsto(-1)^{[v][w]}w\otimes v$ is an even isomorphism with square one which satisfies
-the hexagon identities.
+isomorphisms are even. The exchange $v\otimes w\mapsto(-1)^{[v][w]}w\otimes v$ is Mathlib's
+`TensorProduct.gradedComm` for the family $V_0,V_1$, transported along the decomposition of $V$. Prove
+that the transported map is an even isomorphism with square one which satisfies the hexagon identities,
+as formulas on homogeneous vectors. The category of superspaces is not constructed here.
 
 Prove that exchanges of adjacent factors define an action of the symmetric group $S_N$ on
 $V^{\otimes N}$. On a tensor product of homogeneous vectors, a permutation acts by permuting the
@@ -125,6 +136,10 @@ and by $\mathrm{sgn}(\sigma)$ respectively. In characteristic zero averaging giv
 projections onto them. Construct bases from a homogeneous basis by signed sums over orbits of $S_N$: a
 basis element of $S^N(V)$ is labelled by a multiset of size $N$ in which no odd label repeats, and a basis element of
 $\Lambda^N(V)$ by a multiset in which no even label repeats.
+
+(Scheunert 1979, Ch. I, §3.2.B, pp. 38–40, for the tensor product of modules and the exchange, which
+is (3.16) there; Kac 1978, p. 610, for the symmetric and exterior powers. The action of $S_N$ and
+the bases are derived here.)
 
 *Needs:* §0.1; Mathlib tensor products, permutations, multisets and bases.
 
@@ -142,6 +157,9 @@ prove that the dual basis of $(x^a)$ is $((-1)^{[a]}x_a)$.
 
 Prove that $(X,Y)=\mathrm{str}(XY)$ is a nondegenerate even supersymmetric form on
 $\mathrm{End}(V)$.
+
+(Kac 1977, p. 17, for the definitions and Proposition 1.1.2 for the supertrace form. The statements
+on dual bases are derived here.)
 
 *Needs:* §§0.1–0.2; Mathlib bilinear forms and dual bases.
 
@@ -163,10 +181,14 @@ $q\in L_1$. For three equal odd elements the Jacobi identity gives $3[[q,q],q]=0
 invertible in $K$. Conversely, replace $q$ by $x+y+z$ in $[[q,q],q]=0$ and take the terms that contain
 each of $x,y,z$ once. This gives twice the Jacobi identity for $x,y,z$, and 2 is invertible in $K$.
 Construct the ordinary Lie algebra on $L_0$ and its actions on $L_0$ and $L_1$. Embed ordinary Lie
-algebras as the case $L_1=0$.
+algebras as the case $L_1=0$. The Lean form of a Lie superalgebra is `SuperBracket`.
 
 For a graded associative algebra prove that $[x,y]=xy-(-1)^{[x][y]}yx$ satisfies the two laws.
 Write $\mathfrak{gl}(V)$ for $\mathrm{End}(V)$ with this bracket.
+
+(Kac 1977, §1.1.2, p. 14, where the third datum is subject to the identity (1.1.3) in three odd
+elements; Scheunert 1979, Ch. I, §1, p. 12. The form of this identity with three equal elements is
+derived here.)
 
 *Needs:* §0.1; Mathlib Lie algebras, Lie modules and associative algebras.
 
@@ -188,6 +210,9 @@ $[L,L]\ne0$ and its only ideals are $0$ and $L$. Prove the following statements.
   is surjective, so bracketing $I_1$ with $L_\mp$ gives $L_0\subseteq I$. If $I_1=0$, then
   $[I_0,L_1]=0$.
 
+(Kac 1977, Proposition 1.2.7, p. 20, for the first two criteria. The third is derived here. It is
+close to Proposition 1.2.8, p. 21, there, which concerns $\mathbb Z$-graded Lie superalgebras.)
+
 *Needs:* §1.1; Mathlib Lie ideals, quotient modules and irreducible Lie modules.
 
 ### 1.3 Modules, submodules and Schur's lemma
@@ -201,6 +226,9 @@ Prove that a finite-dimensional nonzero module has a simple submodule and a simp
 that a module is a direct sum of simple submodules iff every submodule has a complement. Prove
 Schur's lemma for even maps: over an algebraically closed field an even endomorphism of a
 finite-dimensional simple module that commutes with $L$ is a scalar.
+
+(Kac 1978, p. 609, for modules and Schur's lemma, which is stated there for all endomorphisms and
+not only the even ones.)
 
 *Needs:* §§0.1–0.2, §§1.1–1.2; Mathlib complemented modular lattices, Lie submodules and eigenvalues.
 
@@ -219,6 +247,9 @@ $v\mapsto(-1)^{[v]}\mathrm{ev}_ v$ is an isomorphism from $V$ to its double dual
 annihilator gives an order-reversing bijection between the submodules of $V$ and those of its dual.
 Deduce that $V$ is simple iff its dual is.
 
+(Scheunert 1979, Ch. I, §3.2, (3.15)–(3.16), p. 39, for tensor products and (3.24), p. 42, for the
+dual. The statements on the double dual and on annihilators are derived here.)
+
 *Needs:* §§0.2–0.3, §1.3; Mathlib dual annihilators.
 
 ### 1.5 Invariant forms
@@ -230,6 +261,9 @@ the case of the adjoint module of a finite-dimensional $L$.
 Let $L$ be simple and finite-dimensional over an algebraically closed field. Prove that an even invariant
 supersymmetric form on $L$ is zero or nondegenerate, and that any two are proportional if one of
 them is nonzero.
+
+(Scheunert 1979, Ch. I, §3.3, Proposition 3, p. 48, and Definition 5, p. 49, for the form of a
+module and the Killing form; Kac 1977, Proposition 1.2.6, p. 20, for simple $L$.)
 
 *Needs:* §0.2, §0.4, §§1.2–1.3; Mathlib bilinear forms.
 
@@ -244,6 +278,8 @@ Prove that evaluation $S\otimes\mathrm{Hom}_ {\mathfrak a}(S,M)\to M$ is an isom
 $\mathrm{Hom}_ {\mathfrak a}(S,M)$ is a simple $\mathfrak b$-module. Prove that both factors are
 determined by $M$ up to isomorphism.
 
+(Ordinary representation theory. The proof is indicated here.)
+
 *Needs:* Mathlib tensor products, Lie modules, Burnside's theorem and Schur's lemma.
 
 ## Layer 2: enveloping algebras and induction
@@ -256,6 +292,9 @@ universal property for even homomorphisms of $L$ into graded associative algebra
 and the equivalence between $L$-modules and graded left $U(L)$-modules, with the same submodules
 and homomorphisms. For $L_1=0$ identify $U(L)$ with the ordinary enveloping algebra. For $L_0=0$
 identify it with the exterior algebra of $L_1$.
+
+(Scheunert 1979, Ch. I, §2.1, pp. 19–20, with the universal property in Proposition 1, and §3.1,
+p. 34, for the relation with modules.)
 
 *Needs:* §§0.1–0.3, §§1.1–1.3; Mathlib tensor algebras, exterior algebras and universal enveloping algebras.
 
@@ -279,6 +318,10 @@ $\sum_jk_j\le k$ is the subspace generated by words of length at most $k$, and c
 isomorphism of the associated graded algebra with $\mathrm{Sym}(L_0)\otimes\Lambda(L_1)$, where
 $\Lambda$ is the ordinary exterior algebra.
 
+(Scheunert 1979, Ch. I, §2.3, Theorem 1, p. 26, for the associated graded algebra, and Corollaries 1
+and 2, p. 27, for the basis and the injectivity; Kac 1978, p. 609, for finite-dimensional $L$. The
+proof by reductions is derived here.)
+
 *Needs:* §2.1; Mathlib symmetric and exterior algebras and lexicographic induction; Tau Ceti word filtrations and signed symmetric algebras.
 
 **Check.** Let $L$ be spanned by an even central $z$ and an odd $q$ with $[q,q]=2z$. A basis of
@@ -296,6 +339,8 @@ products of the basis products with a basis of $B$ form a basis, that $b\mapsto1
 injective, and that evaluation there gives a bijection
 $\mathrm{Hom}_ L(U(L)\otimes_{U(M)}B,W)\simeq\mathrm{Hom}_ M(B,W)$ which is natural in both arguments.
 
+(Scheunert 1979, Ch. I, §4, (4.1)–(4.3), pp. 51–52; Kac 1978, Proposition 2.1, p. 610.)
+
 *Needs:* §1.3, §§2.1–2.2; Tau Ceti balanced extension of scalars.
 
 ### 2.4 The quadratic Casimir element
@@ -305,6 +350,8 @@ $(x_a)$, $(x^a)$ be dual homogeneous bases as in §0.4. Prove that $C=\sum_ax_ax
 not depend on the basis and commutes with $L$. If $[y,x_a]=\sum_bc_{ba}x_b$, then
 $[y,x^a]=-(-1)^{[y][a]}\sum_bc_{ab}x^b$, and the terms of $[y,C]$ cancel in pairs. Deduce that $C$
 acts on a finite-dimensional simple module over an algebraically closed field by a scalar.
+
+(Scheunert 1979, Ch. I, §3.3, Proposition 4, pp. 49–50, of which this is the quadratic case.)
 
 *Needs:* §0.4, §1.3, §1.5, §2.1; Mathlib finite sums over bases.
 
@@ -338,6 +385,9 @@ $\theta(E_{ab})=-E_{\tilde b\tilde a}$ on even units, $\theta(E_{i\mu})=-E_{\til
 and $\theta(E_{\mu i})=E_{\tilde\imath\tilde\mu}$. It maps upper triangular matrices to upper
 triangular matrices.
 
+(Kac 1977, pp. 16–17 and §2.1.1, p. 29. The Killing form and the isomorphism $\theta$ are computed
+here.)
+
 *Needs:* §§0.1–0.2, §0.4, §§1.1–1.2, §1.5; Mathlib matrix units and block matrices.
 
 **Check.** For $m=n=1$ the two odd units bracket to the identity matrix, and the odd space has zero
@@ -359,6 +409,8 @@ the even line $\chi_s$ on which $X$ acts by $s\thinspace\mathrm{str}(X)$ in this
 with $\chi_s$ is inverse to tensoring with $\chi_{-s}$, preserves the lattice of submodules and
 changes the operators $X_{ab}$ to $X_{ab}+(-1)^{[a]}s\delta_{ab}$.
 
+(Derived here from §3.1. The Lean form of such a module is `GlAction`.)
+
 *Needs:* §§1.3–1.4, §3.1; Mathlib bases and linear extension.
 
 ### 3.3 Special and projective special linear Lie superalgebras
@@ -374,6 +426,9 @@ $L_+\simeq K^m\otimes(K^n)^{\ast}$ and $L_-\simeq(K^m)^{\ast}\otimes K^n$
 as modules of the even part. Prove that their simplicity follows from the action of the matrix units
 of the two diagonal blocks and of the diagonal matrices of supertrace zero. Deduce from §3.1 that the
 Killing form of $\mathfrak{psl}(n|n)$ is zero.
+
+(Kac 1977, §2.1.1, pp. 29–30, for the definitions, and Proposition 2.1.2, p. 33, for simplicity. The
+Killing form of $\mathfrak{psl}(n|n)$ is computed here.)
 
 *Needs:* §§1.2–1.3, §1.5, §3.1; Mathlib matrix traces and matrix units.
 
@@ -393,6 +448,9 @@ then with orthogonal vectors of $V_0$. Prove that $L_0$ is perfect for $M\ne2$. 
 $\mathfrak{osp}(M|2n)$ is simple. For $M\ne2$ use the second criterion of §1.2 and the simplicity of
 the tensor product $V_0\otimes V_1$ from §1.6. For $M=2$ use the third, with
 $L_\pm=\ell_\pm\otimes V_1$ for the two isotropic lines $\ell_\pm$ of $V_0$.
+
+(Kac 1977, §2.1.2, pp. 30–32, for the definition and the matrices, and Proposition 2.1.2, p. 33, for
+simplicity.)
 
 *Needs:* §0.4, §§1.1–1.3, §1.6, §3.1; Mathlib orthogonal and symplectic Lie algebras; Tau Ceti simplicity of the symplectic Lie algebra.
 
@@ -446,6 +504,11 @@ $L_+$ and $L_-$ be spanned by the $\psi_i$ and by the $\phi_i$. Prove that
 $(X,Y)=-\frac12\mathrm{str}(XY)$ is a nondegenerate invariant form with
 $(\psi_i,\phi_j)=\delta_{ij}$, $(\Omega,\Omega)=-1$, $(\Omega,a_{ij})=0$ and
 $(a_{ii},a_{jj})=\delta_{ij}$ for $i,j\le n$.
+
+(Zhang–Gould 1990, (1), p. 1889, for the relations, with the same normalisation. Their $\sigma^i$,
+$\sigma_i$ are $\psi_i$, $\phi_i$ here, and their $C(n+1)$ is $\mathfrak{osp}(2|2n)$. The matrices,
+the linear independence and the values of the form are computed here. The Lean form of a module
+given by these operators is `OspAction`.)
 
 *Needs:* §0.4, §1.3, §1.5, §3.4; Mathlib matrices and bases.
 
@@ -510,6 +573,12 @@ $(\Lambda+\rho,\varepsilon_i-\delta_\mu)=\lambda_i+\omega_\mu+m+1-i-\mu$ in the 
 $(\Lambda+\rho,\delta+\varepsilon_i)=\lambda_i-\omega+2n+1-i$ and
 $(\Lambda+\rho,\delta-\varepsilon_i)=i-1-\lambda_i-\omega$ in the second.
 
+(Kac 1977, Proposition 2.5.5, pp. 50–51, and §2.5.4, pp. 51–52, for the root systems;
+Zhang–Gould 1990, p. 1890, for the roots, the form and the values of
+$(\Lambda+\rho,\delta\pm\varepsilon_i)$ in the second case. The order of the positive odd roots,
+property 4 and the formula in property 5 are derived here. The Lean form of
+$(\Lambda+\rho,\varepsilon_i-\delta_\mu)$ is `glAtypicality`, with indices starting at zero.)
+
 *Needs:* §1.5, §3.1, §§3.4–3.5; Mathlib dual bases and finite sums; Tau Ceti reductive Lie algebras.
 
 **Check.** For $\mathfrak{gl}(2|2)$ the values $(\rho,\beta_r)$ in the given order are $0,-1,1,0$.
@@ -530,6 +599,10 @@ $\mathfrak{osp}(2|2n)$ for $n\ge1$ are of type I, and that $\mathfrak{osp}(M|2n)
 $M\ne2$ is of type II.
 Prove that the centre of $L_0$ has dimension $1$, $0$ and $1$ in the three cases of type I.
 
+(Kac 1977, §2.2, p. 35, for the two cases and the semisimplicity in type II, and Proposition 2.1.2,
+pp. 33–34, for the $L_0$-modules $L_1$ of the families; Kac 1978, Proposition 1.6(b), p. 607, for
+the centre of $L_0$.)
+
 *Needs:* §§1.2–1.3, §1.5, §§3.3–3.5; Mathlib reductive Lie algebras with a faithful irreducible module.
 
 **Check.** For $\mathfrak{psl}(n|n)$ the even part is semisimple although the type is I, so the
@@ -547,14 +620,19 @@ $V_0(\Lambda)$, and that $H$ acts diagonally on it with weights in $\Lambda-\mat
 
 For $\mathfrak{gl}(m|n)$ apply §1.6 to the ordinary modules for $\lambda$ and $\omega$. For
 $\mathfrak{osp}(2|2n)$ the element $\Omega$ acts by the scalar $\omega$. It remains to treat
-$\mathfrak{sp}_ {2n}$, with positive root vectors $a_{ij}$ for $i\lt j$. The restriction to
+$\mathfrak{sp}_ {2n}$, with positive root vectors $a_{ij}$ for $i\lt j$. Here the existence, the
+finite dimension and the uniqueness are Tau Ceti's theorems for a Lie algebra with nondegenerate
+Killing form, a splitting Cartan subalgebra and a base. To apply them, prove that
+$a_{11},\dots,a_{nn}$ span a splitting Cartan subalgebra, that $\varepsilon_i-\varepsilon_{i+1}$ for
+$i\lt n$ and $2\varepsilon_n$ form a base of its roots, and that a weight is dominant integral for
+this base iff $\lambda_1\ge\dots\ge\lambda_n\ge0$ are integers.
+
+Realise $V_0(\lambda)$ inside a module of $\mathfrak{gl}_ {2n}$ as follows. The restriction to
 $\mathfrak{sp}_ {2n}$ of the simple $\mathfrak{gl}_ {2n}$-module with highest weight
 $(\lambda_1,\dots,\lambda_n,0,\dots,0)$ contains a highest weight vector $v$ of weight $\lambda$. By
 §2.2 the weight space of $\lambda$ in the submodule generated by $v$ is a line. This submodule is a
-direct sum of simple ones, and $v$ has a nonzero projection to each summand, so it is simple. The
-dominance condition is necessary by the theory of $\mathfrak{sl}_ 2$ applied to the simple roots
-$\varepsilon_i-\varepsilon_{i+1}$ and $2\varepsilon_n$. Uniqueness follows from the submodule of
-$M\oplus M'$ generated by the sum of two highest weight vectors of the same weight.
+direct sum of simple ones, and $v$ has a nonzero projection to each summand, so it is simple.
+UnitaryLieSuperalgebras §2.1 uses this realisation.
 
 Prove by the theory of $\mathfrak{sl}_ 2$ for the simple roots that weight multiplicities are invariant
 under permutations of the $\varepsilon_i$ and of the $\delta_\mu$ in the first family, and under
@@ -563,7 +641,9 @@ $V_0(\lambda\mid\omega)$ has highest weight
 $(-\lambda_m,\dots,-\lambda_1\mid-\omega_n,\dots,-\omega_1)$ in the first family and
 $(\lambda\mid-\omega)$ in the second.
 
-*Needs:* §1.6, §2.2, §§3.4–3.6; Tau Ceti classification of simple modules of the general linear Lie algebra, simplicity of the symplectic Lie algebra and complete reducibility.
+(Ordinary highest-weight theory. The realisation in a $\mathfrak{gl}_ {2n}$-module is derived here.)
+
+*Needs:* §1.6, §2.2, §§3.4–3.6; Tau Ceti classification of simple modules of the general linear Lie algebra, highest-weight classification for Lie algebras with nondegenerate Killing form, simplicity of the symplectic Lie algebra and complete reducibility.
 
 **Check.** For $n=1$ the module for $(\lambda\mid\omega)$ has dimension $\lambda+1$ for each
 $\omega\in K$.
@@ -581,6 +661,8 @@ other weight spaces. A subspace of $V_0(\Lambda)$ that is stable under $H$ and t
 vectors and on which $\xi$ vanishes is zero, because it would contain the highest weight vector.
 Therefore $1\otimes\xi$ is injective on the vectors of $F\otimes V_0(\Lambda)$ killed by the positive
 root vectors, and it maps a vector of weight $\mu$ into $F_{\mu-\Lambda}$.
+
+(Derived here.)
 
 *Needs:* §4.1; Tau Ceti complete reducibility for reductive Lie algebras whose centre acts diagonalisably.
 
@@ -602,6 +684,9 @@ $\Lambda^k(L_-)\otimes V_0(\Lambda)$. It is the eigenspace of $E$ for the eigenv
 $\Lambda(E)-k$, and it has parity $k$ modulo $2$. Prove that $L_+$ maps level $k$ to level $k-1$
 and that every subspace stable under $E$ is the sum of its intersections with the levels.
 Construct the projection to level zero as an $L_0$-homomorphism that vanishes on $L_-\bar V(\Lambda)$.
+
+(Kac 1978, pp. 612–613, for the module and Proposition 2.1(c), p. 610, for its dimension. The levels
+are treated in Zhang–Gould 1990, (3)–(4), p. 1890.)
 
 *Needs:* §§2.1–2.3, §3.6, §4.1; Mathlib exterior powers and diagonalisable endomorphisms.
 
@@ -627,6 +712,13 @@ $\Lambda'=(\lambda_1+s,\dots,\lambda_m+s\mid\omega_1-s,\dots,\omega_n-s)$, and p
 of $V(\Lambda')$ along the isomorphism $\theta$ of §3.1 is $V(\Lambda)$ up to parity if
 $\Lambda'=(-\omega_n,\dots,-\omega_1\mid-\lambda_m,\dots,-\lambda_1)$.
 
+(Kac 1978, Propositions 2.2 and 2.3, p. 611, and Proposition 2.4, p. 613, and Kac 1977,
+Theorem 8(c), p. 84, for the basic classical Lie superalgebras. The passage to $\mathfrak{gl}(m|n)$,
+the parity of the highest weight vector, and the statements on $\chi_s$ and $\theta$ are derived
+here. In Lean the classification is `exists_gl_simple`, `GlAction.Simple.exists_highest`,
+`GlAction.Simple.iso_of_highest` and `GlAction.Simple.highest_unique`, with the corresponding
+statements for `OspAction`.)
+
 *Needs:* §1.3, §2.3, §§3.1–3.2, §3.6, §4.1, §4.3; Mathlib eigenvalues over algebraically closed fields.
 
 **Check.** For $\mathfrak{gl}(1|1)$ the module $V(\lambda\mid\omega)$ has dimension $1$ if
@@ -642,6 +734,9 @@ $V=\Lambda(L_-)W$ has no levels below $k$, so $k=0$ and $W=V_0$. The other case 
 Let $\overline\Lambda$ be the highest weight of the $L_0$-module $V_e$. Prove that the dual of
 $V(\Lambda)$ is, up to parity, $V(\Lambda^{\ast})$, where $\Lambda^{\ast}$ is the highest weight of the
 dual of $V_0(\overline\Lambda)$, which is given in §4.1.
+
+(Kac 1977, Proposition 5.2.5(a), p. 82, for the highest component. The statement on the dual is
+derived here.)
 
 *Needs:* §1.4, §2.2, §3.6, §§4.1–4.4; Mathlib dual spaces.
 
@@ -666,6 +761,9 @@ x_{\beta_r}w_r=\Bigl(\Lambda-\sum_{q\lt r}\beta_q,\beta_r\Bigr)w_{r-1}=(\Lambda+
 x_{\beta_1}\cdots x_{\beta_d}w_d=\prod_{\beta\in\Phi_1^+}(\Lambda+\rho,\beta)v.
 $$
 
+(The chain is derived here. The product is, up to a nonzero factor, (14) in Gould 1989, p. 1213, and
+the polynomial in the proof of Proposition 2.9 in Kac 1978, pp. 617–618.)
+
 *Needs:* §3.6, §4.3; Mathlib finite products.
 
 **Check.** For $\mathfrak{gl}(2|1)$ the two factors are $\lambda_2+\omega$ and
@@ -687,6 +785,11 @@ modules. This map is zero because it kills a nonzero vector. So the submodule is
 Call $\Lambda$ typical if the criterion holds. Deduce that for typical $\Lambda$ the module
 $V(\Lambda)$ has $d+1$ levels, the lowest component $V_0(\Lambda-2\rho_1)$, dimension
 $2^d\dim V_0(\Lambda)$ and superdimension zero. For other $\Lambda$ it has at most $d$ levels.
+
+(Kac 1978, Proposition 2.9, p. 617, for the criterion, Theorem 1, pp. 615–616, for equivalent
+conditions, and Proposition 2.10, p. 619, for the dimension and superdimension; Gould 1989, Lemma 1,
+p. 1213, and Theorem 1, p. 1214, for the first statement and a proof close to the one here. The Lean
+form is `GlAction.Simple.finrank_eq_iff` and `OspAction.Simple.finrank_eq_iff`.)
 
 *Needs:* §2.2, §3.6, §§4.3–4.5, §5.1; Mathlib exterior algebras and top exterior powers.
 
@@ -721,6 +824,8 @@ For $n\ge2$ deduce that the finite-dimensional simple modules of $\mathfrak{psl}
 parity, the $V(\Lambda)$ with $\sum_i\lambda_i+\sum_\mu\omega_\mu=0$, since this sum is the scalar
 by which the identity matrix acts.
 
+(Derived here.)
+
 *Needs:* §1.4, §§2.2–2.3, §3.3, §3.6, §§4.1–4.5, §5.2; Mathlib dual annihilators.
 
 **Check.** For $\mathfrak{sl}(1|1)$ the identity matrix acts on $V(\lambda\mid\omega)$ by
@@ -747,6 +852,10 @@ composition of $u\mapsto\sum_\beta x_{-\beta}\otimes x_\beta u$ and the multipli
 $L_-\otimes V_0(\Lambda)\to V(\Lambda)$, and the component has multiplicity one in
 $L_-\otimes V_0(\Lambda)$ by §4.2.
 
+(Kac 1978, Proposition 2.5, p. 614, for the eigenvalue of $C$ in the form
+$(\Lambda+\rho,\Lambda+\rho)-(\rho,\rho)$; Zhang–Gould 1990, p. 1892, for the eigenvalue of $\Gamma$
+in the case of $\mathfrak{osp}(2|2n)$. The statement on level one is derived here.)
+
 *Needs:* §2.4, §3.6, §§4.1–4.5; Mathlib finite sums.
 
 **Check.** For $\mathfrak{gl}(1|1)$ the element $\Gamma$ acts on level one of $\bar V(\lambda\mid\omega)$ by
@@ -761,6 +870,8 @@ $T_+\otimes V_0(\Lambda-2\rho_1)$ is isomorphic to $V(\Lambda)$ up to parity. Th
 $L_+$ and $L_-$ exchanged shows that it is simple. Its generating component is killed by $L_+$ and
 has highest weight $\Lambda$.
 
+(Gould 1989, (15) and Theorem 2, p. 1214.)
+
 *Needs:* §2.3, §3.6, §4.1, §§4.4–4.5, §5.2; Mathlib top exterior powers.
 
 ### 5.6 Weight multiplicities and the modules of a small example
@@ -774,6 +885,9 @@ $j=\lambda_1-\lambda_2\in\mathbb N$. If $\lambda_2+\omega$ and $\lambda_1+\omega
 dimension is $4(j+1)$. If $\lambda_2+\omega=0$, the module has two levels, and its dimension is
 $2j+1$. If $\lambda_1+\omega+1=0$, it has two levels, and its dimension is $2j+3$. The exception is
 $j=0$, $\lambda_2+\omega=0$, where only one level occurs.
+
+(Kac 1978, Proposition 2.8, p. 617, for the characters of typical modules. The list for
+$\mathfrak{gl}(2|1)$ is derived here.)
 
 *Needs:* §3.6, §§4.1–4.5, §§5.2–5.4; Mathlib finitely supported functions.
 
@@ -790,7 +904,7 @@ levels of dimensions $2,4,2$ and total dimension $8=4\cdot2$.
   $(\Lambda+\rho,\delta-\varepsilon_2)=0$ for $n\ge2$. For $n=1$ it is typical, and the module is
   $\bar V(0\mid1)$, of dimension $4$. This uses §3.5, §4.4 and §5.2.
 - *A family on a fixed space.* The weight $(0,\dots,0\mid\omega)$ of $\mathfrak{osp}(2|2n)$ is
-  typical iff $\omega$ is not one of the integers $0,\dots,2n$ other than $n$. For these $\omega$
+  typical iff $\omega$ is not one of the integers $0,\dots,2n$ other than $n$. For typical $\omega$
   the module $V(0,\dots,0\mid\omega)$ is $\Lambda(K^{2n})$ as an
   $\mathfrak{sp}_ {2n}$-module, and the action of $\mathfrak{sp}_ {2n}$ does not depend on $\omega$.
   In the basis of §4.3 the $\phi_i$ do not depend on $\omega$ either, and only $\Omega$ and the
@@ -814,8 +928,12 @@ serve every highest-weight theory of Lie superalgebras and make no use of Layers
 This roadmap owns Lie superalgebras as graded vector spaces with a bracket, their modules, their
 enveloping algebras, the algebras of Layer 3, and the finite-dimensional simple modules of
 $\mathfrak{gl}(m|n)$, $\mathfrak{sl}(m|n)$ and $\mathfrak{osp}(2|2n)$. The gradings are internal
-gradings on ordinary vector spaces, and signs appear in the formulas. Categories of superspaces and
-their monoidal structure are not part of it.
+gradings on ordinary vector spaces, and signs appear in the formulas.
+
+MonoidalSupercategories owns the symmetric monoidal category of superspaces, in its §0.1, and
+superalgebras and supercategories over it. The present §0.3 owns only the formulas on internally
+graded spaces that the modules of Layer 1 use: the exchange, the action of $S_N$ on tensor powers, and
+the bases of $S^N(V)$ and $\Lambda^N(V)$. Neither roadmap needs the other.
 
 RepresentationTheory/LieHighestWeight owns the representation theory of ordinary semisimple and
 reductive Lie algebras. UnitaryLieSuperalgebras owns star operations, Hermitian forms and
@@ -836,8 +954,14 @@ supergroups.
 ### From Mathlib
 
 - `Submodule`, `DirectSum`, `LinearMap.trace`, `Module.Dual`, `TensorProduct`, `TensorAlgebra`,
-  `SymmetricAlgebra`, `ExteriorAlgebra` and `Module.Basis` supply the linear algebra. All signs, the
+  `SymmetricAlgebra`, `ExteriorAlgebra` and `Module.Basis` supply the linear algebra. The
   grading on the enveloping algebra and the bases in §0.3 and §2.2 are targets here.
+- `TensorProduct.gradedComm` and `TensorProduct.gradedComm_symm`, in
+  `LinearAlgebra/TensorProduct/Graded/External.lean`, supply the exchange of §0.3 and the fact that its square
+  is one, for direct sums of families indexed by `ZMod 2`. `GradedTensorProduct`, in
+  `LinearAlgebra/TensorProduct/Graded/Internal.lean`, is the tensor product of graded algebras with the
+  signed product, which is the rule for $(X\otimes Y)(X'\otimes Y')$ in §0.3. The transport to an internal
+  grading, the action of $S_N$ and the other signs are targets here.
 - `LieAlgebra`, `LieModule`, `LieSubmodule`, `UniversalEnvelopingAlgebra` and `Matrix.single` supply the
   ordinary theory on $L_0$. `LieAlgebra.Orthogonal.so` and `LieAlgebra.Symplectic.sp` are the
   models for the two summands in §3.4.
@@ -868,6 +992,13 @@ Paths are relative to `TauCeti/`.
 - `Algebra/Lie/GeneralLinear/Carrier.lean` supplies the simple module `TauCeti.glIrreducible` with
   `TauCeti.isGlHighestWeightVector_glIrreducibleGenerator`. For $\mathfrak{gl}_ {2n}$ it is the module
   that §4.1 restricts to the symplectic Lie algebra.
+- `Algebra/Lie/HighestWeight/Existence.lean` supplies
+  `TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`, and
+  `Algebra/Lie/HighestWeight/FiniteDimensional.lean` supplies
+  `TauCeti.finiteDimensional_irreducibleQuotient_of_isDominantIntegral` and
+  `TauCeti.exists_isDominantIntegral_nonempty_lieModuleEquiv_irreducibleQuotient`. They give the
+  classification for $\mathfrak{sp}_ {2n}$ in §4.1 once its Cartan subalgebra, base and dominant weights are
+  identified.
 - `Algebra/Lie/Symplectic/IsSimple.lean` supplies `LieAlgebra.Symplectic.isSimple_sp`, and
   `Algebra/Lie/HighestWeight/CompleteReducibility.lean` supplies `TauCeti.exists_isCompl_of_isKilling`.
 - `Algebra/Lie/Reductive/CompleteReducibility.lean` supplies
@@ -887,6 +1018,7 @@ Paths are relative to `TauCeti/`.
 - R. B. Zhang and M. D. Gould, *Classification of star and grade-star representations of* $C(n+1)$,
   Journal of Mathematical Physics **31** (1990), 1889–1897. The generators in §3.5.
 - S.-J. Cheng and W. Wang, *Dualities and Representations of Lie Superalgebras*, Graduate Studies in
-  Mathematics **144**, American Mathematical Society, 2012.
+  Mathematics **144**, American Mathematical Society, 2012. Further reading. No statement here is taken
+  from it.
 - I. M. Musson, *Lie Superalgebras and Enveloping Algebras*, Graduate Studies in Mathematics **131**,
-  American Mathematical Society, 2012.
+  American Mathematical Society, 2012. Further reading. No statement here is taken from it.
