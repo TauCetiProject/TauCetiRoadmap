@@ -9,7 +9,7 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 public import TauCeti.Algebra.Module.Torsion.TateModule
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.Degree
-public import TauCeti.AlgebraicGeometry.Morphisms.Projective
+public import TauCeti.AlgebraicGeometry.Morphisms.Projective.Basic
 
 /-!
 # Néron models and heights, part II: target signatures
