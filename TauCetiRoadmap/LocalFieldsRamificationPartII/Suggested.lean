@@ -3,7 +3,7 @@ module
 import Mathlib
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
-import TauCeti.Algebra.Order.Group.ConvexSubgroup
+import TauCeti.Algebra.Order.Group.ConvexSubgroup.Basic
 
 /-!
 # Local fields and ramification, Part II: target signatures

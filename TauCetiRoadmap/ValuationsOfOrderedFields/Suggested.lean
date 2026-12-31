@@ -5,7 +5,7 @@ public import Mathlib.FieldTheory.IsRealClosed.Basic
 public import Mathlib.Order.Filter.FilterProduct
 public import Mathlib.RingTheory.Henselian
 public import Mathlib.RingTheory.Valuation.ValuationSubring
-public import TauCeti.Algebra.Order.Group.ConvexSubgroup
+public import TauCeti.Algebra.Order.Group.ConvexSubgroup.Basic
 
 /-!
 # Valuations of ordered fields: target signatures
