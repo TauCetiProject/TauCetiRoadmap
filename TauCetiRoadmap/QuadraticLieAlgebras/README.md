@@ -7,9 +7,11 @@ symmetric invariant bilinear form `B`. Positive-definite metrics exist only for 
 abelian and compact semisimple algebras; allowing indefinite signature opens a much larger class,
 including solvable and nilpotent groups. Each such group is a semi-Riemannian symmetric space with
 explicit connection, curvature and geodesics, so classifying quadratic Lie algebras classifies a
-basic family of homogeneous geometries. Among them are the oscillator groups, which are Lorentzian,
-and, in the nilpotent case, Ricci-flat metrics that are not flat. The same forms are the input of
-Chern–Simons theory and of the symplectic structure on moduli spaces of flat connections.
+basic family of homogeneous geometries. Among them are the oscillator groups, examples of the
+Lorentzian symmetric spaces studied by Cahen and Wallach (1970), and, in the nilpotent case,
+Ricci-flat metrics that are not flat. The same forms are the input of Chern–Simons theory (Witten
+1989) and of the symplectic structure on moduli spaces of flat connections over surfaces (Atiyah
+and Bott 1983; Goldman 1984).
 
 This roadmap builds the geometry and the structure theory that describes which spaces occur. Its
 headline theorems are:
@@ -316,11 +318,18 @@ Lie group for each finite-dimensional real Lie algebra, and global nilpotent coo
   (4) 18 (1985), 553–561.
 - J. M. Figueroa-O'Farrill, S. Stanciu, *On the structure of symmetric self-dual Lie algebras*, J.
   Math. Phys. 37 (1996), 4121–4134.
+- M. F. Atiyah, R. Bott, *The Yang-Mills equations over Riemann surfaces*, Philos. Trans. Roy.
+  Soc. London Ser. A 308 (1983), 523–615.
 - P. Benito, D. de-la-Concepción, J. Laliena, *Free nilpotent and nilpotent quadratic Lie
   algebras*, Linear Algebra Appl. 519 (2017), [arXiv:1604.02923](https://arxiv.org/abs/1604.02923).
+- M. Cahen, N. Wallach, *Lorentzian symmetric spaces*, Bull. Amer. Math. Soc. 76 (1970), 585–591.
 - G. Favre, L. J. Santharoubane, *Symmetric, invariant, non-degenerate bilinear form on a Lie
   algebra*, J. Algebra 105 (1987), 451–464.
 - B. O'Neill, *Semi-Riemannian Geometry*, Academic Press, 1983, Chapter 11.
+- W. M. Goldman, *The symplectic nature of fundamental groups of surfaces*, Adv. Math. 54 (1984),
+  200–225.
 - A. Medina, *Groupes de Lie munis de métriques bi-invariantes*, Tôhoku Math. J. (2) 37 (1985),
   405–421.
 - J. Milnor, *Curvatures of left invariant metrics on Lie groups*, Adv. Math. 21 (1976), 293–329.
+- E. Witten, *Quantum field theory and the Jones polynomial*, Comm. Math. Phys. 121 (1989),
+  351–399.
