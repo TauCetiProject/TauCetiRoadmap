@@ -1907,7 +1907,7 @@ with bounded real potentials on `ℝ^d`. The following are owned elsewhere and c
 - `LinearPMap.IsReducing.isSelfAdjoint_restrict` in
   `TauCeti/Analysis/InnerProductSpace/LinearPMap/Reducing.lean` (the reduced part of a self-adjoint
   map along a reducing closed subspace of a complete space is self-adjoint).
-- `LinearPMap.resolventSet` and `LinearPMap.spectrum` (its complement) in
+- `LinearPMap.continuousResolventSet` and `LinearPMap.spectrum` (its complement) in
   `TauCeti/Topology/Algebra/Module/LinearPMap/Resolvent/Basic.lean`, and the shift
   `LinearPMap.smulSub z A : dom A → ℋ`, `x ↦ z x − A x`, in
   `TauCeti/LinearAlgebra/LinearPMap/SmulSub.lean`, whose kernel is the eigenspace `ker(z − A)`.

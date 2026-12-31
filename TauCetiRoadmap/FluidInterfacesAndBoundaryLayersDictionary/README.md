@@ -570,7 +570,8 @@ strongly continuous at t = 0; nothing here asserts generation of a C₀ semigrou
 `ContinuousLinearMap.mem_graph_closedFormOperator_iff`,
 `ContinuousLinearMap.isSelfAdjoint_closedFormOperator`,
 `ContinuousLinearMap.isResolventAt_closedFormOperator_neg_ofReal`,
-`ContinuousLinearMap.closedFormOperator_comp_continuousLinearEquiv`, `LinearPMap.resolventSet`,
+`ContinuousLinearMap.closedFormOperator_comp_continuousLinearEquiv`,
+`LinearPMap.continuousResolventSet`,
 `TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup`, `TauCeti.stokesSemigroup`,
 `TauCeti.mem_graph_generator_stokesSemigroup_iff`,
 `TauCeti.mem_domain_stokesSemigroup_iff_forall_memSobolev`,
@@ -659,7 +660,7 @@ strongly continuous at t = 0; nothing here asserts generation of a C₀ semigrou
   (`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet`).
 - EllipticSystemsAndElasticity §3.1 and §10.1.
 - Tau Ceti closed forms (`ContinuousLinearMap.closedFormOperator` and its lemmas),
-  `LinearPMap.resolventSet`, `TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup`; the
+  `LinearPMap.continuousResolventSet`, `TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup`; the
   solenoidal Sobolev space `TauCeti.SolenoidalW1p` with `TauCeti.SolenoidalW1p.IsTestField`,
   `TauCeti.SolenoidalW1p.toLpL` and `TauCeti.SolenoidalW1p.weakFDerivL`; the Hilbert–Schmidt inner
   product `ContinuousLinearMap.hilbertSchmidtInner`; the gradient form
@@ -1378,7 +1379,7 @@ Boundaries with other roadmaps:
   `ContinuousLinearMap.isSelfAdjoint_closedFormOperator`,
   `ContinuousLinearMap.isResolventAt_closedFormOperator_neg_ofReal`,
   `ContinuousLinearMap.closedFormOperator_comp_continuousLinearEquiv` (the form operator is unchanged
-  by a continuous linear equivalence of form domains), `LinearPMap.resolventSet`,
+  by a continuous linear equivalence of form domains), `LinearPMap.continuousResolventSet`,
   `TauCeti.Semigroups.IsMDissipative.yosidaLimitSemigroup` (§2.4).
 - Curves: `TauCeti.IsJordanCurve` (§4.2).
 

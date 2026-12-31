@@ -4,7 +4,7 @@ import TauCeti.CategoryTheory.Monoidal.Pivotal.Spherical
 import TauCeti.CategoryTheory.Monoidal.Pivotal.Balanced
 import TauCeti.CategoryTheory.Monoidal.Pivotal.GlobalDim
 import TauCeti.CategoryTheory.Monoidal.Pivotal.SquaredNorm
-import TauCeti.CategoryTheory.Monoidal.Braided.Ribbon
+import TauCeti.CategoryTheory.Monoidal.Braided.Ribbon.Basic
 import TauCeti.CategoryTheory.Monoidal.Center.Abelian
 import TauCeti.CategoryTheory.Monoidal.Center.Induction.Basic
 import TauCeti.CategoryTheory.Monoidal.Center.Pivotal
