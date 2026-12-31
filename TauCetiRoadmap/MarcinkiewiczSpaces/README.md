@@ -67,6 +67,13 @@ almost-everywhere inequality and invariance under almost-everywhere equality. Pr
 `(f_n)* ↑ f*` when `f_n ↑ f` pointwise. See thesis Definitions 3.7 and 3.10 and
 Lemmas 3.8, 3.11, 3.13 and 3.18.
 
+*In Tau Ceti:* all of this section, in `TauCeti/MeasureTheory/Function/DecreasingRearrangement.lean`
+(pinned commit `9843f4fa61c9aac863f258e8f4542716b8e7bc39`): `MeasureTheory.Measure.decreasingRearrangement`,
+`decreasingRearrangement_le_iff`, `antitone_decreasingRearrangement`,
+`continuousWithinAt_decreasingRearrangement`, `decreasingRearrangement_mono_ae`,
+`decreasingRearrangement_congr_ae`, `decreasingRearrangement_add_le`,
+`decreasingRearrangement_const_mul`, and `tendsto_decreasingRearrangement_of_monotone`.
+
 *Needs:* Mathlib measure continuity and the order on `ℝ≥0∞`.
 
 ### 1.2 Equimeasurability and preservation of the integral
@@ -75,6 +82,11 @@ Prove equimeasurability: for every `s`, the Lebesgue measure of `{t > 0 | s < f*
 equals `d_f(s)`. Deduce `∫_{(0,∞)} f* = ∫ f dμ` for measurable `f` and any measure `μ`.
 Apply Mathlib's layer-cake identity to finite truncations and pass to the limit by
 monotone convergence for extended-valued functions. See thesis Lemma 3.12.
+
+*In Tau Ceti:* all of this section, in `TauCeti/MeasureTheory/Function/DecreasingRearrangement.lean`
+(pinned commit `9843f4fa61c9aac863f258e8f4542716b8e7bc39`):
+`MeasureTheory.Measure.volume_restrict_setOf_lt_decreasingRearrangement` and
+`MeasureTheory.Measure.lintegral_decreasingRearrangement`.
 
 *Needs:* §1.1 and Mathlib’s layer-cake API.
 
@@ -89,6 +101,11 @@ threshold is infinite, both sides are infinite. For `t = 0`, choose `c = ∞`.
 Deduce subadditivity of the integrated rearrangement for measurable `f` and `g` by using
 the sum of their thresholds and `(f + g − (a + b))₊ ≤ (f − a)₊ + (g − b)₊`.
 See thesis Lemmas 3.17 and 3.26.
+
+*In Tau Ceti:* all of this section, in `TauCeti/MeasureTheory/Function/DecreasingRearrangement.lean`
+(pinned commit `9843f4fa61c9aac863f258e8f4542716b8e7bc39`):
+`MeasureTheory.Measure.lintegral_decreasingRearrangement_eq_iInf_lintegral_sub` and
+`MeasureTheory.Measure.lintegral_decreasingRearrangement_add_le`.
 
 *Needs:* §§1.1–1.2 and Mathlib integration.
 
