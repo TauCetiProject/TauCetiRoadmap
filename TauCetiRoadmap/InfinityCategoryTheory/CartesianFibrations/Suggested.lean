@@ -15,7 +15,7 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.LeftRigh
 public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Marked.Anodyne
-public import TauCeti.AlgebraicTopology.SimplicialSet.Marked.MappingSpace
+public import TauCeti.AlgebraicTopology.SimplicialSet.Marked.MappingSpace.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
 
 /-!

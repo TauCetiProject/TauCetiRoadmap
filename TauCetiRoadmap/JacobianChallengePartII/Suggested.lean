@@ -4,7 +4,7 @@ public import Mathlib
 public import TauCeti.AlgebraicGeometry.AbelianVariety.Albanese
 public import TauCeti.AlgebraicGeometry.LineBundle.Ample
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
-public import TauCeti.AlgebraicGeometry.PicardFunctor.Fppf
+public import TauCeti.AlgebraicGeometry.PicardFunctor.Fppf.Basic
 public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Basic
 
 /-!

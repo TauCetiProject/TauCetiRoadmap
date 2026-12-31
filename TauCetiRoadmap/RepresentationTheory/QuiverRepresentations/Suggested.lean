@@ -55,7 +55,7 @@ theorem exists_admissible_presentation (k A : Type u) [Field k] [IsAlgClosed k] 
     [Algebra k A] [FiniteDimensional k A] (hA : TauCeti.IsBasic A) :
     ∃ (Q : Type u) (_ : Quiver Q) (_ : Fintype Q) (_ : ∀ i j : Q, Fintype (i ⟶ j))
       (f : TauCeti.pathAlgebra k Q →ₐ[k] A) (S : Q → ModuleCat.{u} A),
-      Function.Surjective f ∧ TauCeti.IsAdmissibleIdeal (RingHom.ker f) ∧
+      Function.Surjective f ∧ TauCeti.IsAdmissibleIdeal (RingHom.ker f.toRingHom) ∧
       (∀ i, Simple (S i)) ∧
       (∀ X : ModuleCat.{u} A, Simple X → ∃! i, Nonempty (S i ≅ X)) ∧
       (∀ i, Nonempty ((ModuleCat.restrictScalars f.toRingHom).obj (S i) ≅

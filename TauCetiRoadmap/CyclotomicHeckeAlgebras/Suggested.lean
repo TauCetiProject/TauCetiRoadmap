@@ -472,15 +472,16 @@ quivers of README §1.1 have none. -/
 def quiverDatum : SymmetrizableDatum J where
   cartan := Matrix.of fun i j ↦
     if i = j then 2 else -((if arrow i j then 1 else 0) + (if arrow j i then 1 else 0))
-  diag i := by simp
-  offDiag_nonpos i j h := by
-    simp only [Matrix.of_apply, h, ite_false]
-    split_ifs <;> omega
-  zero_comm i j := by
-    by_cases h : i = j
-    · subst h; simp
-    · simp only [Matrix.of_apply, h, Ne.symm h, ite_false]
-      split_ifs <;> omega
+  isGeneralizedCartan :=
+    { diag i := by simp
+      offDiag_nonpos i j h := by
+        simp only [Matrix.of_apply, h, ite_false]
+        split_ifs <;> omega
+      zero_comm i j := by
+        by_cases h : i = j
+        · subst h; simp
+        · simp only [Matrix.of_apply, h, Ne.symm h, ite_false]
+          split_ifs <;> omega }
   symmetrizer _ := 1
   symmetrizer_pos _ := Nat.one_pos
   symmetrizes i j := by

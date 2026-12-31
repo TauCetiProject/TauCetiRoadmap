@@ -1197,7 +1197,7 @@ structure StandardEtalePresentation {A : Type*} [CommRing A] [UniformSpace A] [I
   /-- The quotient map `π : A⟨T⟩ → C`. -/
   π : tateSeries N A →ₐ[A] C
   isQuotientMap_π : IsQuotientMap π
-  ker_π : RingHom.ker π = (Ideal.span (Set.range F)).closure
+  ker_π : RingHom.ker π.toRingHom = (Ideal.span (Set.range F)).closure
   mem_plus_iff : ∀ c : C, c ∈ Cplus.plus ↔
     ((tateSeriesPlus N A Aplus.plus).map (π : tateSeries N A →+* C)).subtype.IsIntegralElem c
   exists_unit_jacobian : ∃ J : tateSeries N A,

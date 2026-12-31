@@ -4,8 +4,8 @@ public import Mathlib
 public import TauCeti.Analysis.Normed.Ring.StableSequence
 public import TauCeti.Analysis.InnerProductSpace.Sylvester.Basic
 public import TauCeti.LinearAlgebra.End.JordanChain.Basic
-public import TauCeti.LinearAlgebra.Matrix.CompanionPencil
-public import TauCeti.LinearAlgebra.Matrix.SylvesterMap
+public import TauCeti.LinearAlgebra.Matrix.Companion.Pencil
+public import TauCeti.LinearAlgebra.Matrix.SylvesterMap.Basic
 
 /-!
 # Matrix functions and matrix equations: suggested target signatures
