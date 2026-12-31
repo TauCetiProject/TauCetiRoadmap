@@ -1,0 +1,15 @@
+[[section]]
+key = "ModularForms.2.1"
+from_fp = "90cb753511dd"
+to_fp = "b4b9cc58cb0d"
+fp_rule = 1
+kind = "strengthened"
+note = "integralHeckePolynomiality loses its NeZero hypothesis: the section now requires rank zero as well, where both rings are ℤ"
+
+[[section]]
+key = "ModularForms.2.2"
+from_fp = "c3b2184079de"
+to_fp = "f1f6b23b6b73"
+fp_rule = 1
+kind = "editorial"
+note = "the Laurent presentation is stated for positive rank, where the inverted variable exists; what must be proved is unchanged"

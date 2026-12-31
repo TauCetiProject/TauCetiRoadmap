@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"SNumbers","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d","ts":"2026-12-22T20:08:48Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Part A","state":"done"},{"id":"Part B","state":"done"},{"id":"Part C","remaining":"compact duality SN-C15, Hilbert additivity SN-C19, and stating the Gelfand/Kolmogorov index laws as IsAdditive/IsMultiplicative instances (SN-C17, C18)","state":"partial"},{"id":"Part D","state":"done"},{"id":"Part E","remaining":"SN-E02, E05, E06 (identities and diagonals across exponents), the ℓ₁ → ℓ∞ inclusion E08–E12, and the ℓ₁^m identity E13–E14","state":"partial"}],"readme_sha":"dc9f4f51f3dc11bad12c5e463e7fb9690d27f9613741b09b9211937cd270d0fe","roadmap":"SNumbers","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d"}-->
+# Status: SNumbers
+
+This file documents the status of the SNumbers roadmap up until `a6aa384` (2026-12-22T20:08:48Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Parts A, B and D are done. Part C lacks only duality for compact operators, the additivity of the Hilbert numbers, and the step of stating the Gelfand and Kolmogorov index laws as instances of the new predicates. Part E has only its first examples. The `ℓ₁ → ℓ∞` inclusion and the `ℓ₁^m` identity have not begun.
+
+### Named results
+
+- **The maximal difference theorem** — over ℝ or ℂ, [`aₙ(T) ≤ e (n+1) hₙ(T)`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/MaxDifference.html#ContinuousLinearMap.singularValue_le_exp_mul_hilbertNumber) for every operator between normed spaces, deduced from a [sharp form](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/MaxDifference.html#ContinuousLinearMap.singularValue_le_pow_div_pow_mul_hilbertNumber) with factor `(n+1)^{n+1}/nⁿ`.
+- **Equivalence of all s-number sequences** — over ℝ or ℂ, [any two s-number sequences satisfy `sₙ ≤ e (n+1) tₙ`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/Comparison.html#TauCeti.SNumbers.IsSNumberSequence.le_exp_mul). In particular `max (cₙ, dₙ) ≤ e (n+1) bₙ`, the comparison behind the Mityagin–Henkin conjecture. With `hₙ ≤ 2 eₙ` it gives [every s-number sequence at most `2e (n+1)` times the entropy numbers](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/Entropy/Comparison.html#TauCeti.SNumbers.IsSNumberSequence.le_two_exp_mul_entropyNumber).
+- **Uniqueness of s-numbers on Hilbert spaces** — between inner product spaces, [every s-number sequence equals the approximation numbers](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/Uniqueness.html#TauCeti.SNumbers.IsSNumberSequence.eq_singularValue), which closes the sandwich `hₙ ≤ sₙ ≤ aₙ`.
+- **Duality of Gelfand and Kolmogorov numbers** — over ℝ or ℂ, [the Kolmogorov numbers of the dual operator are the Gelfand numbers](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/Duality.html#ContinuousLinearMap.kolmogorovNumber_precomp), `dₙ(T') = cₙ(T)`, and [`cₙ(T') ≤ dₙ(T)`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/Duality.html#ContinuousLinearMap.gelfandNumber_precomp_le) in general.
+- **The Bernstein numbers are neither additive nor multiplicative** — finite counterexamples on [`ℓ₂⁷¹ × ℓ∞⁷¹`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/IdentityL2Linfty.html#TauCeti.SNumbers.not_isAdditive_bernstein) and [`ℓ₂³`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/IdentityL2Linfty.html#TauCeti.SNumbers.not_isMultiplicative_bernstein), built on the Bernstein bounds for the identities between `ℓ₂^N` and `ℓ∞^N`.
+
+### Notable definitions and infrastructure
+
+- **Pietsch's axioms and their strict form**, [`IsSNumberSequence`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/Basic.html#TauCeti.SNumbers.IsSNumberSequence) and [`IsStrictSNumberSequence`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/Basic.html#TauCeti.SNumbers.IsStrictSNumberSequence). Every comparison theorem is stated against them, so it applies at once to any new sequence that satisfies them.
+- **The index-law predicates** [`IsAdditive`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/IndexLaws.html#TauCeti.SNumbers.IsAdditive) and [`IsMultiplicative`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/IndexLaws.html#TauCeti.SNumbers.IsMultiplicative). With a [constructor](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/IndexLaws.html#TauCeti.SNumbers.IsSNumberSequence.of_isAdditive_of_isMultiplicative) they reduce the perturbation and ideal axioms to the mixed-index laws. The Bernstein counterexamples are stated against the same predicates.
+- **The determinant quantities** [`Δₙ`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/MaxDifference.html#ContinuousLinearMap.detNumber), the supremum of `|det (B T A)|` over contractions through `ℓ₂ⁿ`. The maximal difference theorem comes from cancelling their two recursions against each other.
+
+### Roadmap coverage
+
+**Parts A, B and D are done.** **Part C is partial.** The projection bounds (C1) and the maximal difference theorem with its corollaries (C2) are done. In duality (C3), `SN-C13` and `SN-C14` are proved and the compact case `SN-C15` is not. In the index laws (C4), the predicates of `SN-C16` exist and the approximation numbers satisfy both. The Bernstein estimates and counterexamples `SN-C20`–`SN-C22` are done. For `SN-C17`/`SN-C18`, the Gelfand and Kolmogorov inequalities are proved ([`c_{m+n}(S + T) ≤ cₘ(S) + cₙ(T)`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/Gelfand.html#ContinuousLinearMap.gelfandNumber_add_index_le) and its companions), but the tree index has no declarations stating them as `IsAdditive`/`IsMultiplicative` instances. The Hilbert numbers have only a [perturbative triangle bound](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/SNumbers/Hilbert.html#ContinuousLinearMap.hilbertNumber_add_le), not the additivity of `SN-C19`. **Part E is partial.** It has the norm of `id : ℓ_q^m → ℓ_p^m`, strict sequences on `ℓ_p^m`, same-exponent diagonal operators and sign averaging (`SN-E01`, `E03`, `E04`, `E07`). The tree index has no declarations for `SN-E02`, `E05`, `E06` or `E08`–`E14`.
+
+## The frontier
+
+- **Gelfand and Kolmogorov index laws as instances** (`SN-C17`, `SN-C18`): the inequalities exist, and only their packaging as `IsAdditive`/`IsMultiplicative` remains.
+- **Hilbert additivity** (`SN-C19`): `h_{m+n}(S + T) ≤ hₘ(S) + hₙ(T)`, which the roadmap derives from the additivity of the approximation numbers, now available as a predicate.
+- **Duality for compact operators** (`SN-C15`): `cₙ(T') = dₙ(T)` for compact `T`. Both halves of duality it builds on are in place, and so is [the principle of local reflexivity](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Module/Dual/LocalReflexivity.html#LinearIsometry.exists_continuousLinearMap_of_doubleDual).
+- **The inclusion `ℓ₁ → ℓ∞`** (`SN-E08`–`SN-E12`): `cₙ(I) ≥ 1/2` and `hₙ(I) = 1/(n+1)`, showing that the factor `n+1` in the maximal difference theorem has the right order. Sign averaging is already in place.
+- **Identities and diagonal operators across exponents, and the `ℓ₁^m` identity** (`SN-E02`, `E05`, `E06`, `E13`, `E14`). The flat-vector lemma that `SN-E05` needs has now landed. `SN-E14` is the example showing that the Hilbert numbers are not multiplicative.

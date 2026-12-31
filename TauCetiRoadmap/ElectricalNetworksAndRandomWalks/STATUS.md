@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"ElectricalNetworksAndRandomWalks","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2","ts":"2026-12-27T11:34:56Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"}],"readme_sha":"8cc739d8aba63e59692f453083830aaa33cbe8285bd1dbe627a597c26a5638a7","roadmap":"ElectricalNetworksAndRandomWalks","to_sha":"28c6021624fd8a34249cc749e8da87bafa2424b2"}-->
+# Status: ElectricalNetworksAndRandomWalks
+
+This file documents the status of the ElectricalNetworksAndRandomWalks roadmap up until `28c6021` (2026-12-27T11:34:56Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All three layers are done. Every headline theorem is proved, and so is every side result and every example number the roadmap names. The headline theorems are Dirichlet's and Thomson's principles, the Nash-Williams inequality, the escape probability formula, the commute time identity and Foster's theorem. The last side result to arrive was the occupation identity for returning stopping times in 3.2.
+
+### Named results
+
+- **Thomson's principle** — on a preconnected network with distinct terminals, the least energy of a unit flow from `a` to `z` is `R(a ↔ z)`, attained only by the unit current ([`isLeast_flowEnergy`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Flow.html#TauCeti.ElectricalNetwork.isLeast_flowEnergy)).
+- **The Nash-Williams inequality** — if disjoint sets of pairs each meet every walk from `a` to `z`, the inverses of their total conductances sum to at most `R(a ↔ z)` ([`sum_inv_le_effResistance`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/NashWilliams.html#TauCeti.ElectricalNetwork.sum_inv_le_effResistance)).
+- **The escape probability formula** — for `a ≠ z` on a preconnected network, the walk from `a` reaches `z` before returning to `a` with probability `1/(c(a) R(a ↔ z))` ([`escapeProb_eq`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/EscapeProbability.html#TauCeti.ElectricalNetwork.escapeProb_eq)).
+- **The commute time identity** — on a preconnected network, `E_a τ_b + E_b τ_a = c_G R(a ↔ b)` ([`meanHittingTime_add_meanHittingTime`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/CommuteTime.html#TauCeti.ElectricalNetwork.meanHittingTime_add_meanHittingTime)). It is proved through the Laplacian of the mean hitting times rather than the roadmap's occupation-measure route.
+- **Foster's theorem** — on a connected network with `n` vertices, `∑ x, ∑ y, c(x, y) R(x ↔ y) = 2(n − 1)` ([`sum_cond_mul_effResistance`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Foster.html#TauCeti.ElectricalNetwork.sum_cond_mul_effResistance)). Its equality case for single edges is also proved: on a preconnected network, `c(x, y) R(x ↔ y) = 1` [exactly when `xy` is a bridge](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Bridge.html#TauCeti.ElectricalNetwork.cond_mul_effResistance_eq_one_iff).
+
+### Notable definitions and infrastructure
+
+- **Hitting probabilities as normalized voltages** ([`hitBefore_singleton_eq_voltage_div`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/HitBefore.html#TauCeti.ElectricalNetwork.hitBefore_singleton_eq_voltage_div)) — `P_x(τ_a < τ_z) = v(x)/R(a ↔ z)`. This is the bridge between the walk and the electrical quantities, and the escape probability formula follows from it by first-step analysis.
+- **Occupation measures before a random time** ([`occupationMeasure`](https://taucetiproject.org/docs/TauCeti/Probability/Process/Occupation/Measure.html#MeasureTheory.Measure.occupationMeasure)) — for any process, the measure that counts expected visits before a random time `τ`, with total mass `E τ`. For a chain, occupation before an almost surely returning stopping time is [invariant](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Occupation/Stopped.html#ProbabilityTheory.Kernel.invariant_occupationMeasure_of_returns). On a network this gives the [occupation identity](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Occupation.html#TauCeti.ElectricalNetwork.lintegral_encard_before_eq_stationaryMeasure_mul) of 3.2: visits to `x` before `T` number `π{x} · E_a T` in expectation, read in `ℝ≥0∞` with no finiteness hypothesis.
+- **Visits before a hitting time** ([`markovChainLaw_setOf_lt_encard_before_hittingAfter`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/KilledVisits.html#MeasureTheory.Measure.markovChainLaw_setOf_lt_encard_before_hittingAfter)) — for a general chain, the visits to `a` before hitting `B` have a geometric tail. On a network this gives the Green function of 3.1, with [mean `c(a) R(a ↔ z)`](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/GreenFunction.html#TauCeti.ElectricalNetwork.lintegral_encard_before_hittingAfter).
+
+### Roadmap coverage
+
+Layers 1, 2 and 3 are all done. In Layer 1 the maximum principle and the Dirichlet problem are proved per component: each vertex is only assumed to reach the boundary, which is weaker than connectivity. Layer 2 covers voltages and effective resistance, Dirichlet's and Thomson's principles, Rayleigh monotonicity, the metric property and Nash-Williams. Worked examples check its numbers on the unit path, triangle and 4-cycle, and disconnected examples show where connectivity is needed. Layer 3 covers the escape probability formula with its monotonicity and the Green function in 3.1, the commute time identity and the occupation identity in 3.2, and Foster's theorem in 3.3. Several checks go beyond the special cases the roadmap names. Resistance in a unit tree is [distance](https://taucetiproject.org/docs/TauCeti/Combinatorics/ElectricalNetwork/Tree.html#SimpleGraph.IsTree.effResistance_unitNetwork), and a network is acyclic exactly when every edge has `c(e) R(e) = 1`. The complete-graph resistance `R = 2/n` holds for every `n`. The roadmap's closing examples are all checked: escape probability `2/3` and commute time `6` on `K₄`, and the [commute time `8`](https://taucetiproject.org/docs/TauCeti/Examples/Combinatorics/ElectricalNetwork/EffectiveResistance.html#TauCeti.Examples.ElectricalNetworkEffectiveResistance.meanHittingTime_add_meanHittingTime_unitSquare) on the 4-cycle.
+
+## The frontier
+
+- **No stated target remains.** Every milestone and check in the README has a proof in the tree. The roadmap could be marked complete, or extended with new targets.
+- **The roadmap's own route to the commute time** — optional. The README derives the commute time identity from the occupation identity applied to the commute time, using the Green function at `a`. Both ingredients now exist, so this second proof is possible. The identity itself is already proved by another route, so this would only reconcile the proof with the README.

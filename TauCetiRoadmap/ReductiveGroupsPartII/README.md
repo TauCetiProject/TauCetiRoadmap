@@ -1,124 +1,60 @@
 # Roadmap: reductive algebraic groups, part II — local structure and arithmetic models
 
-**Summary.** This roadmap builds the local structure of a connected reductive group over a nonarchimedean local field: the topology on rational points, Weil restriction, valued root data and the Bruhat–Tits building, parahoric and Iwahori subgroups with their Moy–Prasad filtrations, integral models and hyperspecial points, the Iwasawa, Cartan and Iwahori–Bruhat decompositions with their double-coset combinatorics, and the dual group with its L-group. We want it because the representation theory of p-adic groups, Hecke algebras at parahoric level, local models and integral models of Shimura varieties, and the unramified local Langlands correspondence all start from this material, and none of it exists in Mathlib or Tau Ceti beyond root data. It is the local foundation on which the adelic, smooth-representation and Hecke roadmaps are built.
+**Summary.** Let G be a connected reductive group over a nonarchimedean local field E, such as GLₙ over ℚₚ. Its rational points G(E) form a totally disconnected, locally compact group. This roadmap builds the Bruhat–Tits building on which G(E) acts, the integral models of G attached to its points, and the decompositions of G(E) they produce. It ends with the Langlands dual group and the L-group over ℤ.
 
-A root datum alone gives neither a building nor a parahoric group scheme. This roadmap takes a
-connected reductive group over a nonarchimedean local field `E`, and over the completion `Ĕ` of its
-maximal unramified extension, and builds the structures that local representation theory, Shimura
-varieties with parahoric level, local shtukas and geometric Satake need: the topology on rational
-points, Weil restriction and the Deligne torus, valued root data and apartments, the Bruhat–Tits
-building with its group action, integral models (Bruhat–Tits, parahoric, Néron models of tori, hyperspecial), the
-Iwasawa, Cartan and Iwahori–Bruhat decompositions with their double-coset combinatorics, and the
-integral dual group with its L-group. The end results are the parahoric group schemes `𝒢°_F` with
-their Moy–Prasad filtrations, the decompositions
+Throughout, the base field is complete or henselian for a nontrivial discrete valuation of rank one, with perfect residue field. Its two main instances are E and the completion Ĕ of the maximal unramified extension of E.
 
-```text
-G(E) = ⊔_{w ∈ W̃} IẇI,      G(E) = K Z(E) K,      G(E) = K P(E),
-```
+The first main result is the building. Fix a maximal split torus S with centralizer Z. A valuation of the root datum of G relative to S, in the sense of Bruhat and Tits, attaches to each rational root subgroup a function to `ℝ ∪ {∞}`, subject to axioms. The roadmap proves that a valuation compatible with that of the field exists, unique up to translation by a vector of `V = X_*(S) ⊗ ℝ`. The construction descends from Ĕ, using Steinberg's theorem: over a field complete or henselian for a discrete valuation with algebraically closed residue field, every connected reductive group has trivial first Galois cohomology. The building is glued from copies of the apartment, an affine space under V. It carries an invariant metric satisfying the CAT(0) inequality, and when the valuation is discrete, every subgroup with a bounded orbit fixes a point.
 
-with their index formulas, and the L-group `ᴸG = Ĝ ⋊ Γ` as a group functor over `ℤ`.
+The second result is the integral models. For each facet F the roadmap constructs the parahoric group scheme `𝒢°_F`, a smooth affine model of G over the valuation ring O with connected special fibre. Its integral points form the parahoric subgroup of F; the full fixer of F can be larger. The minimal parahorics, the Iwahori subgroups, are all conjugate. Over E the parahorics are compact open and fall into finitely many conjugacy classes.
 
-It extends the Reductive groups roadmap (`TauCetiRoadmap/ReductiveGroups/README.md`), which remains
-the owner of the unvalued theory of its layers 0–9: group schemes as Hopf algebras and their functors
-of points, representations, Lie algebras, subgroups and quotients, tori and diagonalizable groups,
-unipotent radicals, reductivity, the structure theory of layer 7 (maximal split tori, relative and
-absolute root data with Galois action, root subgroups, parabolic and Levi subgroups, Bruhat
-decomposition and BN-pairs) and the pinned Chevalley–Demazure groups over `ℤ` of layer 9. The shared algebraic carriers in RG2 refine layer 7 for both local and adelic consumers;
-the structure theorems retain that supplier and its library vocabulary.
+The third result is the decompositions. Let I be an Iwahori subgroup and W̃ the Iwahori–Weyl group, a quotient of the rational points of the normalizer of S. Then G(E) is the disjoint union of the double cosets IẇI, one for each w in W̃. If K is the parahoric subgroup of a special point, then G(E) = K Z(E) K (Cartan) and G(E) = K P(E) for a minimal parabolic P (Iwasawa). For GLₙ with K = GLₙ(O), the Cartan decomposition is the theory of elementary divisors: each g lies in K diag(ϖ^λ₁, …, ϖ^λₙ) K for exactly one λ₁ ≥ ⋯ ≥ λₙ.
 
-## Scope and ownership
+A companion Lean file states the headline theorems that Mathlib and Tau Ceti can already express. Buildings and parahoric models are absent there, so the three results above have no Lean form. One is Lang's theorem: for a smooth, geometrically connected group of finite type over a finite field with q elements, g ↦ g⁻¹F(g) is surjective on points over an algebraic closure, F being the q-power Frobenius. It fails for μ₂ over a finite field of odd order. Another says that, for a smooth affine group over a nonarchimedean local field, right translation by g carries each left Haar measure to its multiple by the normalized absolute value of det Ad(g). When G is connected reductive, G(E) is unimodular.
 
-The roadmap owns, layer by layer:
+This is the second part of the Reductive groups roadmap, which provides the unvalued structure theory and the Chevalley–Demazure groups over ℤ. The Local fields and ramification roadmap provides the maximal unramified extension with its Frobenius, and tame ramification. The Adelic algebraic groups roadmap uses the topology on points, Weil restriction and the integral Iwasawa decomposition at almost all places. The roadmap on smooth representations of local groups builds Hecke algebras and the Satake isomorphism on these decompositions.
 
-- RG2.0: affine point topology over topological rings, including the adelic case used by
-  AdelicAlgebraicGroups; scheme point topology over local topological rings whose units are open
-  and whose inversion is continuous in the subspace topology; local analytic charts, tangent
-  comparison and Haar Jacobians in characteristic zero and positive characteristic; integral points
-  and congruence subgroups; the completed maximal unramified extension `Ĕ` with its Frobenius. It does
-  not own adeles, Haar measures on restricted products or arithmetic quotients, and it does not
-  state the compatibility of the scheme point topology with fibre products, the transcendence
-  degree of `Ĕ` over `E` in equal characteristic, or a Witt-vector description of `O_Ĕ` for
-  `E ≠ ℚ_p`.
-- RG2.0a: restriction of scalars for affine schemes along finite locally free maps and its field
-  specialization, with affine representability, fibre-product preservation, formal smoothness,
-  smoothness and closed immersions; norm tori and abstract quotients of roots-of-unity
-  point groups; the Deligne torus. Restriction of scalars for non-affine schemes, general projective
-  parameter spaces and algebraic spaces lie outside this roadmap, as do the preservation by
-  restriction of scalars of étale and surjective maps and of open immersions, its
-  commutation with centres and derived groups, and the multiplicities of the
-  relative roots of a Weil-restricted group.
-- RG2.1: valued structure only — valuations of root data, apartments, affine roots, the affine Weyl
-  group, `π₁(G)`, z-extensions and the Kottwitz homomorphism. The unvalued relative root system and
-  the absolute root datum with Galois action are the Reductive groups roadmap's; RG2.1.2 states from
-  the coordinate Hopf algebra only the objects of that theory which the valued theory consumes
-  (`GeometricRoots`, `LocalRootData`, `AbsoluteRootData`). The vanishing of `κ_G` on unipotent
-  elements is not stated.
-- RG2.2: the Bruhat–Tits building, its axioms, metric, fixed points, facets and fixers, unramified
-  and tame descent, functoriality for finite extensions, central surjections, Levi inclusions and
-  twisted Levi subgroups, the lattice-chain models and the tree of `SL_2`. Uniqueness and Galois
-  equivariance of toral embeddings into the building of `GL_n` for non-split groups are not stated.
-- RG2.3: smooth affine and reductive models, Néron lft models of tori over discrete valuation rings, Bruhat–Tits and parahoric group
-  schemes, hyperspecial vertices, Moy–Prasad filtrations, Lang's theorem and level subgroups. RG2.3 is
-  the single owner in Tau Ceti of Lang's theorem for connected smooth groups over finite fields, of
-  the Moy–Prasad filtrations and of the parahoric group schemes; it does not own affine Grassmannians,
-  local models or Schubert varieties. It also owns Lang's theorem for inverse limits of smooth
-  connected groups over finite fields; it does not state it for torsors under smooth models with
-  connected special fibre.
-- RG2.4: the decompositions of `G(E)`, the Iwahori–Weyl combinatorics up to admissible sets,
-  the local adjoint-modulus formula and the algebraic parabolic adjoint determinant identity. The
-  Hecke algebras, the Satake isomorphism and the smooth representations built on them belong to the
-  representation-theoretic roadmaps that cite this one.
-- RG2.5: the dual group, its Galois action, the abstract L-group functors and the finite
-  semidirect-product group scheme, with their pointwise comparisons and standard Levi subgroups
-  over coefficient fields. Spaces of Langlands parameters, Weil–Deligne parameters and the moduli of L-parameters are not part of this
-  roadmap; neither is Shapiro's lemma comparing parameters of a Weil restriction with those of the
-  original group, nor the dual embedding `Ĝ ↪ Ĝ̃` of a z-extension as a morphism of `ℤ`-group
-  schemes.
+The seven layers follow the construction. The first two topologize rational points, construct Ĕ and treat Weil restriction. The third builds valued root data, π₁(G) and the Kottwitz homomorphism. The fourth builds the building, the fifth the integral models with Moy–Prasad filtrations and Lang's theorem, and the sixth the decompositions. The last constructs the dual group Ĝ, a split reductive group over ℤ, and the L-group ᴸG = Ĝ ⋊ Γ.
 
-The associated-parahoric interface in RG2.3 is restricted to central surjections. The following
-constructions lie outside this roadmap:
+## How to read the build
 
-- `associatedParahoricAdjoint`: association for arbitrary identified adjoint groups, independence
-  of central lifts, and the corresponding morphism and composition API. The source for association
-  is [Kisin–Zhou], §2.3.1, arXiv v2 pp. 11–12. The retained `associatedParahoric` uses the apartment
-  map of a specified central surjection.
-- `r-smooth-torus`: the closure in the restriction of scalars of a non-affine lft Néron model,
-  R-smoothness of tori and centralizers, and its independence and base-change criteria
-  ([Kisin–Zhou], §2.4.2, Def. 2.4.3, p. 13; [Kisin–Pappas–Zhou], §2.1.4, arXiv v3 p. 11).
-  The R-smoothness criteria and Néron closed-immersion
-  results of Lem. 2.4.4 and Prop. 2.4.6, pp. 13–14, are also outside the scope. The lft,
-  finite-type and connected Néron models themselves remain in RG2.3.2.
-- `centralExtension_exact_rSmooth`: the smooth schematic kernel, its components and fppf exact
-  sequence for an R-smooth torus kernel ([Kisin–Zhou], §2.4.12, Prop. 2.4.13 and proof,
-  pp. 17–18). The split-kernel specialization `centralExtension_exact_split` remains in RG2.3.4.
-- `fixer_closedImmersion_of_rSmooth`: fixer immersions under a closed immersion inducing an
-  isomorphism of derived groups, and under finite separable field extension ([Kisin–Zhou],
-  §2.4.7, Prop. 2.4.8, §2.4.9 and Prop. 2.4.10, pp. 15–16). The latter proposition imposes
-  `p > 2`; Prop. 2.4.8 and Prop. 2.4.13 do not. The R-smoothness and Hodge-intersection
-  consequences in [Kisin–Pappas–Zhou], Lems. 7.2.11 and 7.2.13, arXiv v3 pp. 84–85,
-  are outside the scope as well.
-
-Types for tame groups (Adler–Roche forms and tameness of tori), z-embeddings and central pushouts
-`G ×_Z T`, and the identification of the affine Grassmannian embeddings of Zhu are deliberately not
-here; they belong to later roadmaps which cite RG2.2–RG2.5.
-
-Seven Tau Ceti roadmaps are cited by layer. The Reductive groups roadmap supplies the functor of
-points and the three-way dictionary (layer 0), Lie algebras and the adjoint representation
-(layer 2), identity components, quotients and exact sequences (layer 3), character modules of groups
-of multiplicative type (layer 4; their Galois action is layer 7), unipotent radicals (layer 5),
-reductivity and semisimplicity with simply connected covers and central isogenies (layer 6), the
-structure theory (layer 7) and the pinned Chevalley–Demazure group schemes over `ℤ` with their
-isomorphism theorem (layer 9). The Local fields and ramification roadmap supplies finite extensions
-and the extension of the valuation (layer 0), the maximal unramified extension with its Frobenius
-(layer 2), and tame ramification (layer 3). The Modular curves roadmap, layer 0F, supplies the
-affine finitely presented Hom scheme along a finite locally free map, which RG2.0a extends to
-arbitrary affine targets. On finitely presented targets, identify the representing object
-and point adjunction with that Hom-scheme supplier by Yoneda, compatibly with base change,
-rather than introducing a second Hom-scheme carrier. Its layer 4D supplies strict henselisation. The Root systems roadmap supplies Coxeter combinatorics for a general Coxeter system
-(layer 3) and chambers with the fundamental domain (layer 4). The Profinite and pro-p groups
-roadmap, layer 3, supplies pro-p groups, and the Class field theory roadmap, layer 9, the local Weil
-group for the Weil form of the L-group. MassFormula, Layer 2, supplies the DVR lattice index
-and the regular-Haar linear image law used by the positive-characteristic analytic charts.
+`README.md` specifies the mathematics; `Suggested.lean` states the headline theorems that
+can be expressed against the pinned Mathlib and Tau Ceti. It is not an exhaustive list of the
+results of any layer. Each target ends with a *Lean:* line naming its declarations in
+`Suggested.lean`, relative to `TauCetiRoadmap.ReductiveGroupsPartII`, or saying
+"none (README-only)". Other names describe the definitions and theorems to be built in the
+specified target; they do not assert declarations in `Suggested.lean`. Checks specify
+representative cases and boundaries in prose. Read each
+construction with its stated hypotheses and the supplier contracts below. RG2.0 gives the topologies
+on rational points, integral points and congruence subgroups, and the field `Ĕ`. RG2.0a gives Weil
+restriction of affine schemes and groups along finite locally free maps, norm tori and the Deligne
+torus. RG2.1 gives root data in a group, valuations, apartments, affine roots and the affine Weyl
+group, and the arithmetic invariants `π₁(G)`, z-extensions and the Kottwitz homomorphism. RG2.2
+gives the Bruhat–Tits building with its axioms, metric, fixed points, facets and fixers, unramified
+descent, functoriality for finite extensions, central surjections and Levi inclusions, the
+lattice-chain models and the tree of `SL_2`. RG2.3 gives smooth affine
+and reductive models, Néron models of tori, Bruhat–Tits and parahoric group schemes, hyperspecial
+vertices, Moy–Prasad filtrations, Lang's theorem and level subgroups, and in RG2.3.8 tame descent of
+buildings and twisted Levi subgroups. RG2.4 gives the Iwahori–Weyl
+group, the Iwahori–Bruhat, Cartan and Iwasawa decompositions, double cosets, indices, admissible
+sets and unimodularity. RG2.5 gives the dual based root datum, the Langlands dual group over `ℤ`,
+its Galois action, the L-group and its functoriality. Each *Needs:* line identifies mathematical
+inputs by name or supplier layer. Within RG2.0a.2, build formal smoothness, smoothness and
+closed-immersion preservation first, then *weil-restriction-separable-splitting*, then
+`ringKrullDim_res` and the inseparable dimension comparison. RG2.0a supplies smooth fixed schemes;
+RG2.3.2 supplies their connected Néron comparison. RG2.1.1 supplies the rational torus;
+RG2.1.3 supplies its compatible valuation and RG2.1.4 its fixed apartment. In constructing
+RG2.1.3, build *unramified-descent-of-valuation* from the quasi-split datum before the
+general *valued-root-datum-existence* conclusion. RG2.2.3 supplies field fixed groups and
+building actions; build the unramified instances of RG2.3.1–RG2.3.3 and their fixed models
+before the model-based proof of tame building descent in RG2.3.8. RG2.2.4, RG2.3.5 and RG2.3.6
+then consume tame descent. RG2.3.7's *smooth-model-reduction* and
+*finite-level-jet-realizations* precede RG2.4.5's *positive-depth-intersection-presentation*,
+which also uses the ordinary RG2.4.2 *iwahori-bruhat-decomposition* over `L`. For RG2.4's
+local adjoint-modulus theorem, build RG2.0 *smooth-group-analytic-charts* in characteristic zero, and RG2.0
+*equal-characteristic-smooth-group-analytic-charts* in positive characteristic, before
+`LocalIntegration.modularCharacter_eq_adjointModulus`. The chart targets use local point
+topology, cotangent duality, the inverse function theorem and local additive Haar measures.
 
 ## Conventions
 
@@ -185,255 +121,6 @@ characters between the finite enumeration and the shared subtype of nonzero adjo
 AA's supplier table records that its local modulus, the product over positive relative roots, is
 formed on the identical `Root S` and `weightSpace S χ`, with no independently chosen root indices.
 
-## Exact supplier contracts
-
-| Object | Exact supplier | File |
-| --- | --- | --- |
-| Dual pairing and double flip | `RootPairing.flip`, `RootPairing.flip_flip` | `Mathlib/LinearAlgebra/RootSystem/Defs.lean` |
-| Dual base and support | `RootPairing.Base.flip`, `RootPairing.Base.flip_support` | `Mathlib/LinearAlgebra/RootSystem/Base.lean` |
-| Points of the dual torus | `TauCeti.DiagonalizableGroup.pointsMulEquiv` | `TauCeti/Algebra/AlgebraicGroup/DiagonalizableGroup/Basic.lean` |
-| L-group projection, inclusion, section, multiplication | `SemidirectProduct.rightHom`, `SemidirectProduct.inl`, `SemidirectProduct.inr`, `SemidirectProduct.mul_left` | `Mathlib/GroupTheory/SemidirectProduct.lean` |
-| Projection surjectivity and kernel | `SemidirectProduct.rightHom_surjective`, `SemidirectProduct.range_inl_eq_ker_rightHom` | `Mathlib/GroupTheory/SemidirectProduct.lean` |
-| Section and split product | `SemidirectProduct.rightHom_comp_inr`, `SemidirectProduct.mulEquivProd` | `Mathlib/GroupTheory/SemidirectProduct.lean` |
-| Norm on units | `TauCeti.Algebra.normUnits`, `TauCeti.Algebra.coe_normUnits` | `TauCeti/RingTheory/Norm/Units.lean` |
-| Completion of a uniform space and its dense inclusion | `UniformSpace.Completion`, `UniformSpace.Completion.denseRange_coe` | `Mathlib/Topology/UniformSpace/Completion.lean` |
-| Extension of a continuous ring automorphism to completion | `UniformSpace.Completion.mapRingEquiv` | `Mathlib/Topology/Algebra/UniformRing.lean` |
-| Valuation comparison on completion | `UniformSpace.Completion.coe_vle_coe_iff` | `Mathlib/Topology/Algebra/ValuativeRel/Completion.lean` |
-| Maximal unramified extension, its adjoin presentation and its Frobenius | `TauCeti.maximalUnramifiedExtension`, `TauCeti.maximalUnramifiedExtension_eq_adjoin`, `TauCeti.maximalUnramifiedFrobenius`, `TauCeti.eq_maximalUnramifiedFrobenius_iff`, `TauCeti.fixedField_zpowers_maximalUnramifiedFrobenius` | `TauCeti/NumberTheory/LocalField/Unramified/Maximal.lean` |
-| Points of a closed subgroup given by a Hopf ideal | `TauCeti.CommHopfAlgCat.quotientPointsSubgroup`, `TauCeti.CommHopfAlgCat.mem_quotientPointsSubgroup_iff` | `TauCeti/Algebra/AlgebraicGroup/HopfIdeal/Points/Basic.lean` |
-| Adjoint action on counit derivations | `Derivation.adDerivation` | `TauCeti/Algebra/AlgebraicGroup/Tangent/Adjoint.lean` |
-| Maps of points along Hopf maps and coefficient maps | `BialgHom.mapDomain`, `AlgHom.mapValue` | `TauCeti/Algebra/AlgebraicGroup/Hopf/Map.lean`, `TauCeti/Algebra/AlgebraicGroup/FunctorOfPoints.lean` |
-| Points after base change | `TauCeti.AlgHom.baseChangePointsMulEquiv` | `TauCeti/Algebra/AlgebraicGroup/BaseChange/Basic.lean` |
-| Root groups of `GL_n` and their conjugation by the diagonal torus | `TauCeti.transvectionHom`, `TauCeti.diagGL_mul_transvectionUnit_mul_inv` | `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Transvection.lean` |
-| Diagonal torus and root subgroups of `GL_n` | `TauCeti.GeneralLinear.diagonalTorusDefiningIdeal`, `TauCeti.GeneralLinear.isMaximalTorus_diagonalTorusDefiningIdeal`, `TauCeti.GeneralLinear.DiagonalRootIndex`, `TauCeti.GeneralLinear.rootSubgroup` | `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/DiagonalTorus/Maximal.lean`, `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/Root/Datum.lean`, `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/Root/Subgroup.lean` |
-| Extension of a valuative relation and the decomposition group | `ValuativeExtension`, `ValuationSubring.decompositionSubgroup` | `Mathlib/RingTheory/Valuation/ValuativeRel/Basic.lean`, `Mathlib/RingTheory/Valuation/RamificationGroup.lean` |
-| Coinvariants of a representation and quotient representations | `Representation.Coinvariants`, `Representation.quotientToCoinvariants`, `Representation.quotient` | `Mathlib/RepresentationTheory/Coinvariants.lean`, `Mathlib/RepresentationTheory/Basic.lean` |
-| Induced maps of quotient groups | `QuotientGroup.map` | `Mathlib/GroupTheory/QuotientGroup/Defs.lean` |
-| Lower closure and transport by an order isomorphism | `lowerClosure`, `lowerClosure_image` | `Mathlib/Order/UpperLower/Closure.lean` |
-| Modular character of a locally compact group | `MeasureTheory.Measure.modularCharacter` | `Mathlib/MeasureTheory/Group/ModularCharacter.lean` |
-| DVR lattice indices and linear Haar images | MassFormula, Layer 2 (target-level supplier): the image-lattice index and regular-Haar scaling law | `MassFormula/README.md`, Layer 2; RG2.0 supplies denominator clearing, normalized-absolute-value comparison and the inverse-map pushforward adapter, followed by positive-characteristic nonlinear charts. |
-
-*NormTorus.norm* differs from the units norm by swapping `k' ⊗[k] R` to `R ⊗[k] k'`
-before taking the norm over `R`. The affine point topology here allows general topological
-coefficient rings, whereas `TauCeti.Toric.affinePointTopology` in
-`TauCeti/Geometry/Toric/Analytic/AffinePoint.lean` concerns complex points of affine toric varieties.
-`Model.closure` in `TauCeti/AlgebraicGeometry/Curves/StableReduction/Model/Closure.lean`
-is specific to curve models; it does not supply the general affine Hopf-ideal closure in RG2.3.
-
-The following interfaces use Tau Ceti objects at the pin or an explicit presentation of them.
-`MaxUnramifiedCompletion.Unramified` abbreviates
-`TauCeti.maximalUnramifiedExtension E (AlgebraicClosure E)`, whose presentation is supplied by
-`TauCeti.maximalUnramifiedExtension_eq_adjoin`, and `unramifiedFrobenius` is
-`TauCeti.maximalUnramifiedFrobenius` on it (`TauCeti/NumberTheory/LocalField/Unramified/Maximal.lean`).
-Scalar extension of a Hopf ideal uses `TauCeti.CommHopfAlgCat.baseChangeHopfIdeal` and
-`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_toIdeal`
-(`TauCeti/Algebra/AlgebraicGroup/HopfIdeal/BaseChange.lean`). The derived subgroup uses
-`TauCeti.CommHopfAlgCat.derivedDefiningIdeal`,
-`TauCeti.CommHopfAlgCat.commutator_mem_derivedPointsSubgroup` and
-`TauCeti.CommHopfAlgCat.derivedDefiningIdeal_eq_augmentation_iff_isCocomm`
-(`TauCeti/Algebra/AlgebraicGroup/Derived/Basic.lean`). A formalization of these targets imports
-these modules directly.
-*SchematicClosure.closureIdeal* at the zero ideal is `TauCeti.scalarTorsionIdeal`, with Hopf form
-`TauCeti.HopfIdeal.scalarTorsion` (`TauCeti/RingTheory/Ideal/ScalarTorsion.lean`,
-`TauCeti/Algebra/HopfAlgebra/HopfIdeal/ScalarTorsion.lean`). *IntegralModel.SmoothModel.IsReductive*
-is the two-fibre form of `TauCeti.reductiveCommHopfAlgPropertyOver`
-(`TauCeti/Algebra/AlgebraicGroup/Reductive/Over.lean`). Contraction by a cocharacter is membership
-in Tau Ceti's `TauCeti.Cocharacter.unipotent`, with `TauCeti.Cocharacter.mem_unipotent_iff`
-and `TauCeti.Cocharacter.unipotent_eq_bot`
-(`TauCeti/Algebra/AlgebraicGroup/Dynamic/Parabolic.lean`),
-and the torus of *GLBuilding.standardData* is `TauCeti.GeneralLinear.diagonalTorusDefiningIdeal`.
-*BruhatTits.IsMinuscule* is the root-pairing condition on an arbitrary coweight, whereas
-`TauCeti.IsMinuscule` (`TauCeti/Algebra/Lie/HighestWeight/Minuscule.lean`) concerns dominant weights.
-
-
-The integral chamber, dominance cone and Weyl vector use `TauCeti.dominantChamber`
-(`TauCeti/LinearAlgebra/RootSystem/Chamber.lean`),
-`TauCeti.existsUnique_mem_orbit_inter_dominantChamber_of_finite_weylGroup`
-(`TauCeti/LinearAlgebra/RootSystem/FundamentalDomain.lean`), `TauCeti.posRootCone`
-(`TauCeti/LinearAlgebra/RootSystem/Positive.lean`) and `TauCeti.twoWeylVector`
-(`TauCeti/LinearAlgebra/RootSystem/Weyl/Vector.lean`), applied to the flipped pairing and a base.
-
-### From Mathlib
-
-Mathlib supplies nonarchimedean local fields with their valuative relation and the compactness of
-closed balls (`IsNonarchimedeanLocalField`, `IsNonarchimedeanLocalField.isCompact_closedBall`,
-`Valuation`), henselian rings, topological groups and open subgroups (`OpenSubgroup`), module
-topologies (`IsModuleTopology`), uniform completions (`UniformSpace.Completion`), Witt vectors
-(`WittVector.isDiscreteValuationRing`, `FractionRing (WittVector p k)`,
-`WittVector.FractionRing.frobenius`), the continuity of polynomial evaluation
-(`MvPolynomial.continuous_eval`), the units embedding `Units.isEmbedding_embedProduct` and the
-determinant criterion `Matrix.isUnit_iff_isUnit_det`, the algebra categories `CommAlgCat` and
-`CommHopfAlgCat`, representability (`CategoryTheory.Functor.RepresentableBy`), tensor products of
-algebras (`Algebra.TensorProduct.map`, `Algebra.TensorProduct.basis`, `Algebra.TensorProduct.assoc`,
-`Algebra.TensorProduct.cancelBaseChange`), duals (`Module.Dual`), finiteness and smoothness of
-algebras (`Algebra.FiniteType`, `Algebra.FinitePresentation`, `Algebra.FormallySmooth`,
-`Algebra.Smooth`, `Algebra.FormallyEtale.equivPiOfIsSepClosed`,
-`Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`), norms (`Algebra.norm`,
-`Algebra.norm_algebraMap`, `Module.finrank_baseChange`, `Algebra.norm_eq_matrix_det`,
-`AlgHom.card`), ideals (`Ideal.comap`), schemes and their morphism properties
-(`AlgebraicGeometry.Scheme`), root pairings with their Weyl groups, bases and flips (`RootPairing`,
-`RootPairing.IsReduced`, `RootPairing.Aut`, `RootPairing.flip`, `RootPairing.Base.flip`,
-`RootPairing.Base.flip_support`, `RootPairing.flip_flip`), Coxeter systems with length
-(`CoxeterSystem`, `CoxeterSystem.length`, `CoxeterSystem.length_inv`,
-`CoxeterSystem.length_simple_mul`), double cosets (`DoubleCoset.Quotient`, `DoubleCoset.mk`,
-`DoubleCoset.doubleCoset`), subgroup indices and complements (`Subgroup.index`, `Subgroup.relIndex`,
-`Subgroup.IsComplement'`, `Subgroup.quotient_finite_of_isOpen'`), quotient groups
-(`QuotientGroup.mk'`, `QuotientGroup.lift`), semidirect products (`SemidirectProduct`,
-`SemidirectProduct.rightHom`, `SemidirectProduct.rightHom_surjective`,
-`SemidirectProduct.range_inl_eq_ker_rightHom`, `SemidirectProduct.map`, `SemidirectProduct.inr`,
-`SemidirectProduct.mulEquivProd`), amalgamated products (`Monoid.PushoutI`), Haar measures
-(`MeasureTheory.Measure.haar`, `MeasureTheory.Measure.IsHaarMeasure`,
-`MeasureTheory.Measure.IsMulRightInvariant`), lattices in modules over a DVR
-(`Submodule.IsLattice`), Smith normal form (`Module.Basis.SmithNormalForm`), trees
-(`SimpleGraph.IsTree`), absolute Galois groups (`Field.absoluteGaloisGroup`), and group cohomology
-with Hilbert 90 (`groupCohomology`, `groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`).
-Each of these is assumed in its Mathlib form; the roadmap defines no copy of any of them.
-
-### From Tau Ceti
-
-Tau Ceti supplies commutative Hopf algebras as affine group schemes with their convolution groups of
-points and points functors (`TauCeti.AlgHom.instGroup`, `TauCeti.HopfAlgebra.pointsFunctor`), the
-general linear, special linear and multiplicative groups with their point comparisons
-(`TauCeti.GeneralLinear.pointsMulEquiv`, `TauCeti.SpecialLinear.pointsMulEquiv`,
-`TauCeti.SpecialLinear.finiteTypeCoordinateHopfAlgebra`
-(`TauCeti/Algebra/AlgebraicGroup/SpecialLinear/Basic.lean`),
-`TauCeti.MultiplicativeGroup.pointsMulEquiv`,
-`TauCeti.GeneralLinear.instSmoothCoordinateHopfAlgebra`,
-`TauCeti.GeneralLinear.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`,
-`TauCeti.GeneralLinear.diagonalRootDatum`,
-`TauCeti.GeneralLinear.commutatorElement_rootSubgroupPoints`, the upper-triangular subgroup
-`TauCeti.GeneralLinear.UpperTriangular.finiteTypeCoordinateHopfAlgebra` with its points
-`TauCeti.GeneralLinear.UpperTriangular.pointsMulEquiv`
-(`TauCeti/Algebra/AlgebraicGroup/GeneralLinear/UpperTriangular/Basic.lean`),
-`TauCeti.Symplectic.diagonalTorus`,
-`TauCeti.GL2NonSplitTorusHom`), split tori and diagonalizable groups with their character lattices
-and pairings (`TauCeti.SplitTorus.pointsMulEquiv`, `TauCeti.DiagonalizableGroup.pointsMulEquiv`,
-`TauCeti.DiagonalizableGroup.pairing`, `TauCeti.CommHopfAlgCat.geometricCharacterGroup`,
-`TauCeti.CommHopfAlgCat.centerGroupScheme`), Hopf ideals (`TauCeti.HopfIdeal`), smoothness and
-reductivity predicates (`TauCeti.smoothCommHopfAlgProperty`, `TauCeti.reductiveCommHopfAlgProperty`,
-`TauCeti.torusCommHopfAlgProperty`, `TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty`), the
-unipotent radical (`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadical`), the centre, faithfully flat
-descent of points (`TauCeti.AlgHom.faithfullyFlatDescentMulEquiv`), the normalized valuation and
-unit filtration of a local field (`TauCeti.unitFiltration`,
-`unitFiltrationGradedSuccEquivResidueField`, `relIndex_unitFiltration_succ_succ`,
-`unitFiltration_one_isProP`), and pro-p groups (`TauCeti.IsProP`). Tau Ceti also has the
-maximal unramified extension of a local field with its Frobenius
-(`TauCeti.maximalUnramifiedExtension`, `TauCeti.maximalUnramifiedFrobenius`), pinnings of split
-groups (`TauCeti.Pinning`), Borel subgroups (`TauCeti.HopfIdeal.IsBorel`), dynamic parabolic
-subgroups with their Levi decompositions (`TauCeti.Cocharacter.parabolic`,
-`TauCeti.Cocharacter.levi`), central isogenies (`TauCeti.CommHopfAlgCat.IsCentralIsogeny`), simply
-connected semisimple groups, root-datum isogenies (`TauCeti.RootPairingIsogeny`), the flip of a
-based root pairing (`RootPairing.Base.flipSupportEquiv`),
-Tits systems with the Bruhat decomposition (`TauCeti.TitsSystem`,
-`TauCeti.TitsSystem.bruhatCells_eq_univ`, `TitsSystem.bruhatCell_mul_eq_of_wordLength_le`,
-`bruhatCell_mul_eq_union_of_wordLength_lt`), the Bruhat order on a Coxeter system
-(`CoxeterSystem.BruhatLE`, `bruhatPartialOrder`, `BruhatLE.length_lt_of_ne`,
-`CoxeterSystem.IsMinimalCosetRep`, `existsUnique_isMinimalCosetRep_mul`), double-coset
-decompositions (`DoubleCoset.doubleCoset_eq_iUnion_leftCosets`,
-`doubleCoset_eq_iUnion_rightCosets`), dominant chambers (`dominantChamber`,
-`existsUnique_mem_orbit_inter_dominantChamber_of_finite_weylGroup`, `posRootCone`,
-`twoWeylVector`), norms on units (`Algebra.normUnits`), the toric point topology
-(`Toric.affinePointTopology`) and flat closures over a DVR (`Model.closure`,
-`HopfIdeal.scalarTorsion`). This roadmap extends those objects; the few targets that restate one
-of them through its points or an explicit presentation are listed after the supplier table, each
-with the Tau Ceti object it equals.
-
-### From TauCetiRoadmap.ReductiveGroups
-
-Layer 0 is assumed for the functor of points and the three-way dictionary between Hopf algebras,
-group schemes and group functors; layer 2 for Lie algebras and the adjoint representation (used by
-the congruence quotients of RG2.0 and the Moy–Prasad lattices of RG2.3); layer 3 for identity
-components, quotients and exact sequences; layer 4 for character modules of groups of
-multiplicative type; layer 5 for unipotent radicals; layer 6 for the predicates "connected
-reductive", "semisimple", "simply connected" and for central isogenies; layer 7 for the structure
-theory over a field — maximal split tori `S`, `Z = Z_G(S)`, `N`, the relative root system
-`Φ(G,S)`, the root subgroups `U_a`, parabolic and Levi subgroups, the absolute root datum with its
-Galois action, the Bruhat decomposition and BN-pairs; layer 9 for the pinned Chevalley–Demazure
-group schemes over `ℤ` and the isomorphism theorem for pinned groups. The valued theory here
-consumes these objects; RG2.1.2 states from the coordinate Hopf algebra the maximal split torus,
-relative roots, root subgroups, coroots, centralizer, normalizer and absolute root datum that it
-uses, without their structure theory; no parabolic is defined, and the dual group of RG2.5 is
-layer 9's Chevalley–Demazure construction applied to the flipped based root datum.
-
-### From TauCetiRoadmap.LocalFieldsRamification
-
-Layer 0 supplies finite extensions of a local field and the extension of the valuation; layer 2
-the maximal unramified extension with its Frobenius (which RG2.0 completes to `Ĕ`); layer 3 tame
-ramification, used for the tame descent of buildings, quasi-tame groups and the
-tame realization of stabilizers.
-
-### From TauCetiRoadmap.ModularCurves
-
-Layer 0F supplies the affine finitely presented Hom scheme along a finite locally free map; for
-finitely presented `A'` it is RG2.0a's `(Res A', universal)`, with `finitePresentation_res`
-(RG2.0a *weil-restriction-finiteness*); layer 4D supplies strict henselisation.
-
-### From TauCetiRoadmap.RepresentationTheory.RootSystems
-
-Layer 3 supplies Coxeter combinatorics for a general Coxeter system (lengths, reduced words,
-parabolic subgroups), used for the affine Weyl group and the Iwahori–Weyl group; layer 4 supplies
-chambers with the fundamental domain, used for facets, special points and dominance.
-
-### From TauCetiRoadmap.ProfiniteProPGroups and TauCetiRoadmap.ClassFieldTheory
-
-ProfiniteProPGroups layer 3 supplies pro-p groups, for the pro-p property of congruence subgroups and
-positive-depth Moy–Prasad subgroups. ClassFieldTheory layer 9 supplies the local Weil group `W_K`
-with its map to `Γ_K`, for the Weil form of the L-group.
-
-### Additional supplier contracts
-
-The ChevalleyGroups specification
-supplies C2–C4 below. The CFSGBasicProperties specification
-supplies T0–T2. C2–C4 concern every Chevalley datum; only the full-weight datum is
-simply connected. T0 requires perfectness and a nontrivial central quotient; T1–T2
-prove these inputs in the validity range of the ordinary and graph-twisted finite families.
-
-| Object | Supplier | Exact interface consumed | Convention and scope bridge |
-| --- | --- | --- | --- |
-| Integral Chevalley big cell | ChevalleyGroups §C4 / The big cell, Points and Generality | Open immersion `U⁻ × T × U → G_D` over `ℤ` and its base changes | Identify the chosen Chevalley datum, torus, signs and ordered root coordinates; `Φ_nd = Φ` in the reduced split case. RG2.3.1 supplies the relative non-reduced root-ray product and the conditional DVR closure/extension criteria. |
-| Semisimple Chevalley point centre | ChevalleyGroups §C3 / Centralizer and centre, with §C4 / Points and Generality | Centre of the field-point group by root-character equations and the character-lattice/root-lattice quotient | Use `E(k) = G_D(k)` from §C4, flip roots and coroots, and identify the datum's character lattice with `X_*(T)`; only the full-weight datum gives `P/Q`. Its all-field theorem supplies the algebraically closed semisimple specialization; RG2.5.2 supplies the general reductive scheme centre, central torus and Galois/coinvariant comparisons. |
-| Finite ordinary Tits input | CFSGBasicProperties §T0 / a reusable simplicity criterion and §T1–T2 / ordinary and graph-twisted groups | Normal-subgroup theorem, central quotient and finite ordinary root-generated perfectness in the common validity range | Match `H⁺`, `[H,H]`, `G(k)^+` and their centres; check a connected nonempty Coxeter graph, `Z ∩ U = 1` and quotient nontriviality. §T0 assumes perfectness, supplied by §T1–T2 for the finite applications, including their allowed small fields; RG2.4.4 supplies infinite-field geometric perfectness and local Whitehead-group vanishing. |
-
-## How to read the build
-
-`README.md` specifies the mathematics; `Suggested.lean` states the headline theorems that
-can be expressed against the pinned Mathlib and Tau Ceti. It is not an exhaustive list of the
-results of any layer. Each target ends with a *Lean:* line naming its declarations in
-`Suggested.lean`, relative to `TauCetiRoadmap.ReductiveGroupsPartII`, or saying
-"none (README-only)". Other names describe the definitions and theorems to be built in the
-specified target; they do not assert declarations in `Suggested.lean`. Checks specify
-representative cases and boundaries in prose. Read each
-construction with its stated hypotheses and the supplier contracts above. RG2.0 gives the topologies
-on rational points, integral points and congruence subgroups, and the field `Ĕ`. RG2.0a gives Weil
-restriction of affine schemes and groups along finite locally free maps, norm tori and the Deligne
-torus. RG2.1 gives root data in a group, valuations, apartments, affine roots and the affine Weyl
-group, and the arithmetic invariants `π₁(G)`, z-extensions and the Kottwitz homomorphism. RG2.2
-gives the Bruhat–Tits building with its axioms, metric, fixed points, facets and fixers, unramified
-and tame descent, functoriality for finite extensions, central surjections, Levi inclusions and
-twisted Levi subgroups, the lattice-chain models and the tree of `SL_2`. RG2.3 gives smooth affine
-and reductive models, Néron models of tori, Bruhat–Tits and parahoric group schemes, hyperspecial
-vertices, Moy–Prasad filtrations, Lang's theorem and level subgroups. RG2.4 gives the Iwahori–Weyl
-group, the Iwahori–Bruhat, Cartan and Iwasawa decompositions, double cosets, indices, admissible
-sets and unimodularity. RG2.5 gives the dual based root datum, the Langlands dual group over `ℤ`,
-its Galois action, the L-group and its functoriality. Each *Needs:* line identifies mathematical
-inputs by name or supplier layer. Within RG2.0a.2, build formal smoothness, smoothness and
-closed-immersion preservation first, then *weil-restriction-separable-splitting*, then
-`ringKrullDim_res` and the inseparable dimension comparison. RG2.0a supplies smooth fixed schemes;
-RG2.3.2 supplies their connected Néron comparison. RG2.1.1 supplies the rational torus;
-RG2.1.3 supplies its compatible valuation and RG2.1.4 its fixed apartment. In constructing
-RG2.1.3, build *unramified-descent-of-valuation* from the quasi-split datum before the
-general *valued-root-datum-existence* conclusion. RG2.2.3 supplies field fixed groups and
-building actions; build the unramified instances of RG2.3.1–RG2.3.3 and their fixed models
-before the model-based proof of tame building descent. The remaining RG2.3 constructions
-then consume tame descent. In RG2.3.7, *smooth-model-reduction* and
-*finite-level-jet-realizations* precede *positive-depth-intersection-presentation*;
-build the ordinary RG2.4 *iwahori-bruhat-decomposition* over `L` before that intersection
-target. For RG2.4's local adjoint-modulus theorem, build RG2.0
-*smooth-group-analytic-charts* in characteristic zero, and RG2.0
-*equal-characteristic-smooth-group-analytic-charts* in positive characteristic, before
-`LocalIntegration.modularCharacter_eq_adjointModulus`. The chart targets use local point
-topology, cotangent duality, the inverse function theorem and local additive Haar measures.
-
 ## Layer RG2.0: topologies on rational points
 
 The point topology on `X(R)` is defined for every topological ring `R` and every affine scheme
@@ -446,7 +133,7 @@ compact open subset, and makes the congruence subgroups of a finite-type model a
 of the identity. For smooth affine groups it supplies local analytic charts and the tangent and
 Haar-Jacobian comparisons, over characteristic-zero nondiscrete locally compact fields and over
 positive-characteristic nonarchimedean local fields. The layer also constructs the completion `Ĕ`
-of the maximal unramified extension with its Frobenius. AdelicAlgebraicGroups AA.0–AA.1 and the
+of the maximal unramified extension with its Frobenius. AdelicAlgebraicGroups Layers 0–1 and the
 smooth-representation and Shimura-level consumers use these objects under these names: the
 evaluation topology on `WithConv (H →ₐ[E] R)`
 (`PointTopology.instTopologicalSpaceWithConv`), the instances `T2Space`, `TotallyDisconnectedSpace`,
@@ -951,7 +638,7 @@ composition and base change, transport of Hopf structures, the splitting over a 
 extension, the preservation and reflection of reductivity for finite separable field extensions,
 the points of Weil-restricted split tori, norm-one tori, the compatibility of the point topology
 with RG2.0, Weil restriction of integral points, Edixhoven's tame fixed-point theorem, and the
-Deligne torus `S = Res_{ℂ/ℝ} G_m` with its weight and norm conventions. AdelicAlgebraicGroups AA.1
+Deligne torus `S = Res_{ℂ/ℝ} G_m` with its weight and norm conventions. AdelicAlgebraicGroups Layer 1
 and the Shimura-datum consumers use the functor `WeilRestriction.functor`, the representing
 algebra *WeilRestriction.Res*, the point adjunction *WeilRestriction.homEquiv*, the Hopf algebra
 *WeilRestriction.ResHopf* with its Hopf structure *WeilRestriction.instHopfAlgebraRes*, point
@@ -1015,7 +702,7 @@ and 1.5.10, pp. 26–29). On finitely presented targets, identify this construct
 ModularCurves layer 0F by Yoneda; this target extends that supplier to arbitrary affine algebras. `Suggested.lean` states the representability in existence form: for `k'`
 finite projective over `k`, the functor `R ↦ Hom_{k'}(A', k' ⊗_k R)` is corepresentable for every
 `A'`; the explicit algebra `Res`, the universal map and `homEquiv` are specified here. *Needs:*
-*weil-restriction-functor*; ModularCurves layer 0F; Mathlib
+*weil-restriction-functor*; ModularCurves layer 0.6; Mathlib
 `CategoryTheory.Functor.RepresentableBy`, `Algebra.TensorProduct.basis`, `Module.Dual`.
 *Lean:* `WeilRestriction.functor_isCorepresentable` (affine representability for every target algebra along a finite locally free map).
 
@@ -1428,6 +1115,63 @@ Tau Ceti `TauCeti.MultiplicativeGroup.pointsMulEquiv`.
 - `characterGroup_norm` — on real points the character `(1, 1)` is the norm.
 - `characterGroup_weight` — the character `(p, q)` takes the value `r^{−(p+q)}` on `w(r)`.
 
+### RG2.0a.4 Hermitian forms over quadratic étale algebras and unitary group schemes
+
+**Hermitian modules over a quadratic étale algebra.** (*etale-hermitian-modules*) Let `k` be a
+field of characteristic `≠ 2`, `E` a quadratic étale `k`-algebra with its nontrivial
+`k`-involution `c` (a separable quadratic field extension, or `k × k` with `c(x, y) = (y, x)`),
+`ε ∈ {±1}`, and `M` a finitely generated projective `E`-module of constant rank `n ≥ 0` with a
+nondegenerate `ε`-Hermitian form `h`: `c`-semilinear in the first variable, `E`-linear in the
+second, `h(y, x) = ε·c(h(x, y))`, and `M → Hom_E(M, E)^c` bijective. Prove: (1) for every
+submodule `N` on which `h` is nondegenerate, `M = N ⊕ N^⊥` ([GGP] §2, p. 7); (2) every totally
+isotropic direct summand `X` of constant rank `r` has a totally isotropic direct summand `X'` of
+constant rank `r` with `h : X' × X → E` perfect, so that `X ⊕ X'` has a hyperbolic basis
+`e_i, f_i`, `1 ≤ i ≤ r` (`h(e_i, f_j) = δ_ij`, `h(e_i, e_j) = h(f_i, f_j) = 0`), and
+`M = (X ⊕ X') ⊕ (X ⊕ X')^⊥`; (3) Witt's theorem: an isometry between two direct summands of
+`M` extends to an isometry of `M`, and `h₁ ⊕ h ≅ h₂ ⊕ h` implies `h₁ ≅ h₂` ([Scharlau], Chapter 7,
+for a field `E`); (4) for `E = k × k`, `M = M₀ ⊕ M₀'` with `M₀ = (1,0)M`, `h` identifies `M₀'`
+with the `k`-dual of `M₀`, and the isometries of `M` are the pairs `(g, (g⁻¹)^∨)` with
+`g ∈ GL(M₀)` ([GGP] §2, p. 6); in this case (1)–(3) are statements of linear algebra over `k`
+about `M₀` and its dual.
+*Needs:* Mathlib `LinearMap.Nondegenerate`; ReductiveGroups layer 0.
+
+**The unitary group scheme of a Hermitian module.** (*unitary-group-scheme*) In the setting of
+*etale-hermitian-modules*, let `U(h)` be the functor on commutative `k`-algebras `R` whose
+`R`-points are the `E ⊗_k R`-linear automorphisms `g` of `M ⊗_k R` with `h_R(gx, gy) = h_R(x, y)`.
+Prove that `U(h)` is represented by a closed `k`-subgroup scheme of `Res_{E/k} GL(M)`, smooth,
+connected and reductive of dimension `n²` (the trivial group for `n = 0`); that for `E = k × k`
+the projection `g ↦ g|_{M₀}` of (4) is an isomorphism `U(h) ≅ GL(M₀)` ([GGP] §2, p. 6); that for
+a field extension `k'/k` the scalar extension `h ⊗_k k'` is a nondegenerate `ε`-Hermitian module
+over the quadratic étale `k'`-algebra `E ⊗_k k'` with `U(h)_{k'} = U(h ⊗_k k')`; and that when `E`
+is a field with `c` as its star operation and `h(x, y) = Σ c(x_i) y_i` on `M = E^n`, `U(h)(k)` is Mathlib's
+`Matrix.unitaryGroup (Fin n) E`, including `n = 0`. For a local field `k` of characteristic zero,
+the isometry classes of Hermitian modules of rank `n` (fixed `ε`) correspond bijectively to
+`H¹(k, U(h))`, so their unitary groups are exactly the pure inner forms of `U(h)`; for `E = k × k`
+there is one class in each rank ([GGP] §2, Lemma 2.1, p. 6).
+*Needs:* *etale-hermitian-modules*; *weil-restriction-group-scheme*;
+*weil-restriction-descent-of-properties*; *weil-restriction-separable-splitting*; ReductiveGroups
+layers 0, 3 and 7; Mathlib `Matrix.unitaryGroup`.
+
+**Checks.**
+
+- For `n = 1`, `E` a field and `h(x, y) = a·c(x)y` with `a ∈ k^×`, `U(h)(k)` is the norm-one group
+  `{z ∈ E^× : z c(z) = 1}` of *norm-torus*; for `E = k × k` it is `{(t, t⁻¹)} ≅ k^×`: the split
+  case is `GL_1`, not the anisotropic torus.
+- For `n = 0` the unitary group is the trivial group, of dimension `0 = n²`, and the
+  identity-Gram-matrix comparison holds for the empty matrix.
+- In the hyperbolic plane, `h(e + f, e + f) = 1 + ε`. For `ε = 1` the line `E(e + f)` is
+  nondegenerate with complement `E(e − f)` and `h(e − f, e − f) = −2`; for `ε = −1` the vector
+  `e + f` is isotropic and `h(e + af, e + af) = a − c(a)`, a unit for `a = (1, 0)` when
+  `E = k × k` and for every `a ∉ k` when `E` is a field: (1) needs the nondegeneracy hypothesis on
+  `N`, not merely `N ≠ 0`.
+- (non-example) Over `E = k × k` with `M = E` and `h(x, y) = c(x)y`, the summand `X = (1, 0)E` is
+  totally isotropic (`h((a, 0), (b, 0)) = (0, a)(b, 0) = 0`) but not of constant rank: its only
+  partner in (2) is `X' = (0, 1)E`, and `X ⊕ X' = M` is free of rank one, with no hyperbolic basis
+  `e, f`. (2) needs the constant rank.
+- Over `k = ℝ`, `E = ℂ`, the forms of signature `(2, 0)` and `(1, 1)` are not isometric (the first
+  has no isotropic vector), while their unitary groups `U(2)` and `U(1, 1)` are inner forms of each
+  other: the classification is by the form, not by the group up to inner twisting.
+
 ### Examples
 
 The worked examples are the affine line `Res_{k'/k}(k'[t]) ≃ MvPolynomial (Fin d) k`, the
@@ -1440,7 +1184,7 @@ and its non-surjectivity on real points, and the Deligne torus with `Nm ∘ d` t
 ### Dependencies
 
 RG2.0 for the point topology and `Ĕ`; ModularCurves layer 0F; ReductiveGroups layers 0, 4, 6 and 7;
-Mathlib and Tau Ceti as listed in the supplier contracts.
+Mathlib and Tau Ceti as listed in the supplier contracts. RG2.0a.4 also uses ReductiveGroups layer 3 and cites [GGP].
 
 ## Layer RG2.1: relative roots and valued root data
 
@@ -1478,7 +1222,8 @@ the vanishing by finite Galois cocycle equations on native Hopf-algebra points: 
 `c_{γδ} = c_γ γ(c_δ)` has the form `b⁻¹γ(b)`. The signature includes the connected
 linear characteristic-zero case and the reductive case in every characteristic.
 `exists_rational_maximalUnramifiedSplitTorus` below depends on this vanishing. *Needs:* RG2.0
-*completed-maximal-unramified-extension*; ReductiveGroups layer 7; LocalFieldsRamification layer 3.
+*completed-maximal-unramified-extension*; ReductiveGroups layer 7; LocalFieldsRamification (Tau Ceti's
+tame ramification `TauCeti.IsTamelyRamified`, under that roadmap's *Exact supplier contracts*).
 *Lean:* `Steinberg.h1_vanishes`.
 
 **A rational maximal L-split torus.** (*rational-maximal-unramified-split-torus*) Let `E` be a
@@ -1527,7 +1272,7 @@ the structure `(T, (U_a, M_a)_{a∈Φ})` with (DR1)–(DR6), `RootDatum.IsGenera
 isomorphism `ν : N/T ≃* W(Φ)` with `n U_a n^{-1} = U_{ν(n)a}` for every `n ∈ N` and every root `a`
 ([Bruhat–Tits I], 6.1.1, p. 107; 6.1.2 (3) and (10), pp. 108–109; 6.1.11 (ii), p. 115). *Needs:*
 RootSystems layer 4; Mathlib `RootPairing`.
-ChevalleyGroups §C3 / The Weyl group states the split Chevalley special case, to be reconciled by
+ChevalleyGroups §3.3 / The Weyl group states the split Chevalley special case, to be reconciled by
 checking (DR1)–(DR6) and identifying its torus and reflection cosets so that `n_α` maps to `s_α`.
 *Lean:* none (README-only).
 
@@ -2674,21 +2419,6 @@ The same convention applies to their Néron-model, parahoric and Iwahori–Weyl 
 - `IsBoundedPoints.empty` — the empty set is bounded.
 - `IsBoundedPoints.units` — the units `O_L^×` form a bounded subset of `G_m(L)`.
 - `IsBoundedPoints.not_all` (non-example) — `G_m(L) = L^×` is not bounded.
-
-`torus_ker_connected` and `torus_ft_iff` are stated in layer RG2.3, after the Néron models:
-`ker κ_T` is the group of integral points of the connected Néron model `𝒯°`, and the integral
-points of the finite-type Néron model `𝒯` are `κ_T^{-1}((X_*(T)_I)_tors)` ([Haines–Rapoport],
-proof of Lemma 5, p. 3, citing [Rapoport]; [Pappas–Rapoport], §5.a, p. 20; [Bruhat–Tits II],
-4.4.12, pp. 110–111; [Kisin–Zhou], §2.4.1, pp. 12–13, over `Ŏ`). *Needs:* RG2.3
-*neron-finite-type-and-connected-models*.
-
-**Checks.**
-
-- `KottwitzMap.connected_zero` — zero Kottwitz invariant means membership in the connected model.
-- `KottwitzMap.torsion_not_connected` — nonzero torsion belongs to the finite-type model but not
-  the connected model.
-- `KottwitzMap.torsionFree_models_agree` — the two integral-point subgroups agree for torsion-free
-  coinvariants.
 - `KottwitzMap.Examples.normOne_ramified` — if `L'/L` is separable quadratic and `a² = ϖ` for some
   `a ∈ L'` (so `char L ≠ 2` and `L'/L` is ramified), the norm-one torus has coinvariants `ℤ/2` and Kottwitz image of
   order two, in every residue characteristic; the component count is a conclusion. The nontrivial
@@ -2702,6 +2432,9 @@ proof of Lemma 5, p. 3, citing [Rapoport]; [Pappas–Rapoport], §5.a, p. 20; [B
 - `KottwitzMap.Examples.normOne_minus_one_unit` (non-example for residue characteristic `2`) — if
   instead `a² = u` with `u ∈ O_L^×` and `a ∉ L`, which happens only in residue characteristic `2`
   (for instance `L = ℚ̆_2`, `a = i`), then `−1 = a/τ(a)` with `a` a unit, and `κ_T(−1) = 0`.
+
+The Néron-model description of `ker κ_T` and of the integral points of the finite-type model
+(`torus_ker_connected`, `torus_ft_iff`) is RG2.3.9.
 
 **The Kottwitz homomorphism.** (*kottwitz-homomorphism*) Keep `L` as above and let `G` be connected
 reductive over `L`. Kottwitz constructs a surjection `κ_G : G(L) → π₁(G)_I` ([Kottwitz 1997], 7.4,
@@ -2836,9 +2569,10 @@ intersections of apartments, the stabilizer of an apartment, retractions), equip
 its complete CAT(0) metric, proves the fixed-point theorem for bounded subgroups, defines facets,
 chambers, special points, pointwise fixers and stabilizers, relates the enlarged and the reduced
 building, and proves cocompactness of the action and independence of all choices. It then
-establishes how buildings behave under unramified and tame descent, finite extensions, Weil
-restriction, central surjections, products and Levi subgroups, twisted Levi subgroups, and toral
-embeddings into the building of `GL(V)`, the Kisin–Pappas minuscule embeddings included. It
+establishes how buildings behave under unramified descent, finite extensions, Weil
+restriction, central surjections, products and Levi subgroups, and toral
+embeddings into the building of `GL(V)`, the Kisin–Pappas minuscule embeddings included. Tame
+descent and twisted Levi subgroups, whose proofs use the unramified models of RG2.3, are RG2.3.8. It
 finishes with the concrete models: norms and periodic lattice chains for `GL(V)`, self-dual chains
 for `GSp(V)`, `GL_m` over a division algebra, the tree of `SL_2` with Ihara's amalgam, and the
 buildings of tori and of anisotropic groups.
@@ -2949,13 +2683,13 @@ bounded subgroup of `G(K)¹` is the stabilizer of a point (the converse fails: f
 stabilizer of an interior point of an edge is the Iwahori, which is not maximal); for `G` simply
 connected semisimple the maximal bounded subgroups are the maximal parahorics, the stabilizers of
 vertices, and their conjugacy classes correspond to the vertices of a closed chamber, since `G(K)`
-acts type-preservingly when `G` is simply connected. (4) Fixed points of a compact `H ⊂ G(E)`
-persist in `B(G,E')` for every finite `E'/E`, through the equivariant map of
-*building-field-extension-embedding*. The proposed Lean statement is
+acts type-preservingly when `G` is simply connected. Clause (4), the persistence of fixed points
+under finite extensions, is RG2.2.3 *fixed-points-under-field-extension*, stated after the
+extension embedding. The proposed Lean statement is
 *Building.exists_fixedPoint_of_bounded* (a subgroup
 of `G(K)` with a bounded orbit fixes a point of `B`) ([Bruhat–Tits I], 3.2.1–3.2.4 and Thm 3.3.1
 with Cors. 3.3.2–3.3.3, pp. 63–65; [Garrett], §§14.6–14.8, pp. 229–236). *Needs:*
-*building-metric*; *building-field-extension-embedding* for (4).
+*building-metric*.
 *Lean:* none (README-only).
 
 **Checks.**
@@ -3097,10 +2831,10 @@ acts trivially on `B_red`). The identification `B_red(G,K) ≃ B(G^ad,K)` is
 closure of a chamber of `B_red` is a fundamental domain for `G(E)⁰ := ⟨parahorics⟩`. Hence `G(E)`
 has finitely many orbits of facets and finitely many conjugacy classes of parahorics, and it acts
 cocompactly on `B_red(G,E)`, and on `B(G,E)` as well because `θ(G(E))` is a lattice in `V¹`
-(`Building.exists_bounded_fundamentalDomain`: a bounded subset of `B(G,E)` meets every orbit). The
-same holds for a tame twisted Levi `G' ⊂ G` under `G'(E)` ([Bruhat–Tits I], Théorème 7.4.18 and
-Remarque 7.4.22, pp. 174–176; 2.2.3–2.2.8, pp. 35–36; [Fintzen], proof of Thm 6.1, after
-Lem. 6.1.1, p. 23; [Bruhat–Tits II], 4.2.16, p. 94). *Needs:* *facets-and-special-points*;
+(`Building.exists_bounded_fundamentalDomain`: a bounded subset of `B(G,E)` meets every orbit)
+([Bruhat–Tits I], Théorème 7.4.18 and Remarque 7.4.22, pp. 174–176; 2.2.3–2.2.8, pp. 35–36;
+[Fintzen], proof of Thm 6.1, after Lem. 6.1.1, p. 23; [Bruhat–Tits II], 4.2.16, p. 94). The same
+for a tame twisted Levi subgroup is RG2.3.8's. *Needs:* *facets-and-special-points*;
 *enlarged-and-reduced-building*; RG2.1 *affine-weyl-group*.
 *Lean:* none (README-only).
 
@@ -3136,7 +2870,7 @@ that with the valuation of each field normalized, as in this roadmap, it multipl
 `e(K'/K)` (for scalar products on `S ⊂ S'` that correspond); it is transitive in towers,
 equivariant for valued field isomorphisms (`Building.extensionEmbedding_natural`).
 The image lies in the Galois-fixed points by *building-extension-fixed-containment*;
-its equality with those points is *tame-descent-of-building*, and can fail for wild
+its equality with those points is RG2.3.8 *tame-descent-of-building*, and can fail for wild
 ramification ([Tits], 2.6.1, p. 47). For `K'/K`
 unramified, a point of `B(G,K)` that is special in `B(G,K')` is special in `B(G,K)`, and
 hyperspecial if `G` splits over `K'` ([Tits], 2.6.1, p. 47). For `G` split semisimple, `G^ad(K)`
@@ -3168,6 +2902,12 @@ root-group filtrations. Construction and transitivity do not use a fixed-point e
 - `Building.pointsExtension_apply` — the image of `g` takes the value `g(a) ∈ K ⊆ K'` on the element
   presenting `1 ⊗ a`.
 
+**Fixed points under finite extensions.** (*fixed-points-under-field-extension*) This is clause (4)
+of RG2.2.1 *bruhat-tits-fixed-point-theorem*, in its notation. (4) Fixed points of a compact
+`H ⊂ G(E)` persist in `B(G,E')` for every finite `E'/E`, through the equivariant map of
+*building-field-extension-embedding*. *Needs:* *building-field-extension-embedding*.
+*Lean:* none (README-only).
+
 **Unramified descent of the building.** (*unramified-descent-of-building*) Let `K` be henselian,
 discretely valued, with perfect residue field, `K^sh` its strict henselization and
 `Σ := Gal(K^sh/K)`. The `G(K)`-equivariant isometry `j : B(G,K) → B(G,K^sh)` has as image the
@@ -3195,14 +2935,14 @@ actions on reductive groups and buildings*, Invent. Math. 147 (2002), Thm. 2.1, 
 disconnected (inversion on `G_m` has fixed points `μ_2`), which is why the reductivity clause
 concerns the identity component only. If `k = K` is henselian and discretely valued, `Θ` acts on
 `B(H,K)` by transport of structure, by isometries for a `Θ`-invariant scalar product, compatibly
-with the action of `H(K)` ([Bruhat–Tits II], 4.2.12, p. 92; [Prasad], §2.4, p. 6). In Lean,
+with the action of `H(K)` ([Bruhat–Tits II], 4.2.12, p. 92; [Prasad], §2.4, p. 6). The model
+clause is *finite-group-fixed-points-model* of RG2.3.3. In Lean,
 `TameDescent.smooth_fixedPoints` (a surjective Hopf map `H → H'` onto a smooth `H'` whose `R`-points
 are the `Θ`-fixed points of `H(R)` for every `k`-algebra `R`; its signature also covers any
 smooth affine finite-type group over a commutative ring with `|Θ|` invertible) ([Edixhoven], Props. 3.1 and 3.4,
-pp. 293–294). *Needs (field clause):* ReductiveGroups layer 6;
-RG2.0a *tame-fixed-points-of-weil-restriction*. *Needs (building action):* *building*;
-*building-independence-of-choices*; a `Θ`-invariant scalar product. The model clause is
-*finite-group-fixed-points-model* of RG2.3.3.
+pp. 293–294). *Needs:* ReductiveGroups layer 6; RG2.0a *tame-fixed-points-of-weil-restriction*
+(these two for the field clause); *building*; *building-independence-of-choices*; a `Θ`-invariant
+scalar product (for the building action).
 *Lean:* `TameDescent.smooth_fixedPoints` (the smooth fixed-group assertion).
 
 **Checks.**
@@ -3219,10 +2959,9 @@ RG2.0a *tame-fixed-points-of-weil-restriction*. *Needs (building action):* *buil
 `G'` connected reductive over `K'` and `H := Res_{K'/K} G'`. There is an `H(K)`-equivariant
 bijection `B(H,K) ≅ B(G',K')`, unique up to translation by `V¹` (and unique on the reduced
 buildings), affine on apartments (the maximal split torus of `H` is the split part of `Res S'`),
-and isometric up to the ratio of normalized valuations. The stabilizer models correspond: the one
-for `H` over `O_K` is `Res_{O_{K'}/O_K}` of the one for `G'`, a consequence of the identification of
-fixers and of the characterization of `𝒢_Ω` by its strictly henselian points (RG2.3)
-([Kisin–Pappas–Zhou], §2.1.2, p. 11; [Bruhat–Tits II], 4.2.12 and 4.2.9, pp. 91–93). *Needs:*
+and isometric up to the ratio of normalized valuations ([Kisin–Pappas–Zhou], §2.1.2, p. 11;
+[Bruhat–Tits II], 4.2.12 and 4.2.9, pp. 91–93). The correspondence of the stabilizer models is
+RG2.3.8's. *Needs:*
 *building*; RG2.0a *weil-restriction-group-scheme*; *building-independence-of-choices*.
 *Lean:* none (README-only).
 
@@ -3231,51 +2970,14 @@ For a finite Galois valued extension, *TameDescent.extensionEmbedding_galois_fix
 asserts that every point in the image of `Building.extensionEmbedding` is fixed under
 `galoisBuilding`. This follows from the construction's functoriality for field
 isomorphisms; it needs no tameness. The unramified equality above uses unramified
-root-group descent; the tame equality below uses both this containment and unramified
+root-group descent; the tame equality of RG2.3.8 uses both this containment and unramified
  descent ([Tits], §2.6.1, p. 47; [Bruhat–Tits II], 5.1.41, pp. 161–162).
 *Needs:* *building-field-extension-embedding*; the transport action on buildings.
 *Lean:* none (README-only).
 
 **Checks.** `extensionEmbedding_fixed_containment` uses an arbitrary finite Galois
-extension, with no tameness hypothesis.
+extension, with no tameness hypothesis, and:
 
-**Tame descent of buildings.** (*tame-descent-of-building*) Let `K` be henselian for a nontrivial
-discrete valuation with perfect residue field of characteristic `p` (so that `G` is quasi-split
-over the maximal unramified extension, [Bruhat–Tits II], 5.1.1, pp. 145–146), `G` connected
-reductive over `K`, and `K̃/K` finite Galois with group `Γ` and ramification index `e` prime to `p`.
-Then `Γ` acts on `B(G,K̃)` by isometries, compatibly with its action on `G(K̃)` (whose fixed points are
-`G(K)`) and fixing the image of `B(G,K)`; the map `B(G,K) → B(G,K̃)` is injective with image
-`B(G,K̃)^Γ`, both sides being buildings with the metric scaled by `e` and valuations normalized.
-(The action is the one by transport of structure: the trivial action also fixes the image, and for
-it the statement is false.) For the inertia subgroup `I ⊂ Γ`,
-`B(G,K̃)^I = B(G,K̃^I)`. If `T` is a maximal `K`-torus split over `K̃`, the apartment `A(T,K̃)` meets
-`B(G,K)` (it is `Γ`-stable, so the finite group `Γ` fixes a point of it). If `G_{K̃} ≅ H_{K̃}` with `H`
-a pinned Chevalley group, then `G(K) = H(K̃)^Γ` for the twisted action `γ·h = c(γ)γ(h)`, `c` a
-cocycle with values in `H^ad(K̃) ⋊ Ξ` (`Ξ` the pinned automorphisms), and likewise
-`B(G,K) = B(H,K̃)^Γ`. The proposed Lean statement *TameDescent.building_eq_fixedPoints* is the main
-assertion over
-`K` as above (`ModelField`): for `K̃ = K'` with the valuation extending that of `K`, `e` defined by
-`ω_{K'}(u) = e·ω_K(u)` on `Kˣ` and `p ∤ e`, the range of `Building.extensionEmbedding` is the set
-of points fixed by the decomposition group (all of `Γ`, `K` being henselian), acting through
-*TameDescent.galoisBuilding* ([Prasad], §4.5, p. 27, over the maximal unramified extension of `K`,
-deduced there from Thm 3.17, p. 23, by Weil restriction, the statement over `K` following by
-unramified descent, [Bruhat–Tits II], 5.1.25, p. 155; [Tits], 2.6.1, p. 47, citing Rousseau;
-[Kisin–Pappas], §1.2.14, pp. 135–136 (arXiv v3 pp. 13–14); §1.2.22, p. 138 (arXiv v3 pp. 15–16);
-display (1.3.8), p. 142 (arXiv v3 p. 19); [Kisin–Pappas–Zhou], §2.1.2, display (2.1.3), p. 11).
-*Needs:* *building-field-extension-embedding*; *building-extension-fixed-containment*;
-*unramified-descent-of-building*; *finite-group-fixed-points-reductive*; *weil-restriction-building*; RG2.1 *steinberg-quasi-split*;
-LocalFieldsRamification layer 3; RG2.3.1–RG2.3.3's unramified instances of
-*smooth-affine-model*, *big-cell-criteria*, *neron-finite-type-and-connected-models*,
-*bruhat-tits-group-scheme* and *finite-group-fixed-points-model*. Construct these over the
-strict henselization using quasi-split root coordinates and unramified building descent;
-they do not use tame building descent. Apply the fixed-model construction there before
-proving the tame fixed-building equality and descending it to `K`.
-*Lean:* none (README-only).
-
-**Checks.**
-
-- *TameDescent.unramified_degree_p_is_tame* — an unramified extension has `e = 1` and satisfies
-  `p ∤ e` whatever its degree, even degree `p`: the tameness hypothesis is on `e`, not on `[K̃ : K]`.
 - *TameDescent.galoisPoints_one* — the identity of `K'` acts trivially on `G(K')`.
 - *TameDescent.galoisPoints_rational* — every `σ` fixes the image of `G(K)` in `G(K')`.
 - *TameDescent.galoisPoints_descent* — for `K'/K` finite Galois the points of `G(K')` fixed by all
@@ -3370,40 +3072,6 @@ image ([Bruhat–Tits II], 4.2.18, p. 96).
 - `Building.leviApartment_roots` — on the common apartment the root `M.roots a` of `G` restricts to
   the root `a` of `M`.
 
-**Twisted Levi subgroups and their buildings.** (*twisted-levi-subgroup*) A smooth closed subgroup
-`G' ⊂ G` is a twisted Levi if `G'_{K'}` is a Levi subgroup of `G_{K'}` for some finite `K'/K`
-([Fintzen], Def. 3.3, p. 9), and tame if `K'` can be chosen tamely ramified Galois (when the tori of
-`G` split over tamely ramified extensions, every twisted Levi subgroup is tame, [Fintzen], Rem. 3.9,
-p. 11); twisted Levis are connected reductive, torus centralizers being examples. For `K` local,
-`G'` tame, `K'/K` tame Galois and `G'_{K'}` a Levi, the
-Galois-equivariant Levi embeddings `B(G',K') → B(G,K')` descend to a toral `G'(K)`-equivariant
-injection `B(G',K) ↪ B(G,K)` with a well-defined image. In `TwistedLevi`, define `IsTwistedLevi` (a
-Hopf ideal whose base change to some finite `K'/K` is the centralizer ideal of a split subtorus of a
-maximal `K'`-split torus) and `IsTame` (the same with `K'/K` Galois and ramification index prime to
-the residue characteristic); prove `of_isLevi` (a Levi over `K` is a twisted Levi),
-`centralizer_torus` (the centralizer of a `K`-torus of a reductive group is a twisted Levi) and
-`baseChange` (twisted Levis are stable under finite base change) ([Fintzen], Def. 3.3, p. 9, for
-twisted Levi subgroups; [Fintzen], Rem. 3.9, p. 11, for the tame splitting field and the descent of
-the embedding). *Needs:* *building-products-and-levis*; *tame-descent-of-building*;
-ReductiveGroups layer 7.
-*Lean:* none (README-only).
-
-**Checks.**
-
-- `maximalTorus` — every maximal `K`-torus of a reductive `G` is a twisted Levi.
-- `whole_group` — `G` is a twisted Levi of itself.
-- `elliptic_not_levi` (non-example) — for `E'/E` finite separable quadratic,
-  `E'^× ⊂ GL_2(E)` is a twisted Levi but a Levi of no `E`-parabolic.
-- `tame_isTwistedLevi` — a tame twisted Levi subgroup is a twisted Levi subgroup.
-- `levi_isTame` — a `K`-Levi subgroup is tame (`K' = K`, `e = 1`).
-- `wild_not_tame` (non-example) — for residue characteristic `2` and `E'/E` ramified separable quadratic,
-  `E'^× ⊂ GL_2(E)` is a twisted Levi that is not tame: every extension splitting it contains `E'`,
-  so its ramification index is even.
-- `inseparable_not_twistedLevi` (non-example) — for `E = 𝔽₂((t))` and
-  `E' = E(√t)`, the multiplication representation still embeds `Res_{E'/E} G_m`
-  as a closed subgroup of `GL_2`. Over an algebraic closure its algebra is
-  `Ω[ε]/(ε²)`, whose units `a(1+bε)` form `G_m × G_a`. It is not reductive,
-  so cannot become a Levi subgroup.
 
 ### RG2.2.4 classical groups, the tree and examples
 
@@ -3436,7 +3104,7 @@ period `r` of a chain, with `period_eq_ncard` (`r` is the number of lattices `Λ
 1984], 1.1, p. 262, 1.4–1.5, pp. 263–264, 1.7–1.8, pp. 266–267, 1.9, p. 268, 1.17(i),
 pp. 273–274, 1.25, p. 277, 2.10–2.11, pp. 282–283, and 2.13–2.15, pp. 284–285; [Kisin–Pappas],
 §1.1.9, p. 130). The total lattice of a determining segment is the object of RG2.3
-*lattice-chain-stabilizer-schemes*. *Needs:* *building*; Mathlib `Submodule.IsLattice`.
+*lattice-chain-stabilizer-schemes*. *Needs:* *building*; Mathlib `Submodule.IsFullLattice`.
 
 The comparison `buildingEquiv n` uses the pinned coordinate Hopf algebra of `GL_n` and
 `standardData n`, whose torus is diagonal on every coefficient algebra (`standardData_torus`): it is
@@ -3560,7 +3228,7 @@ Galois action, and passing to inertia fixed points gives a `G(K^ur)`-equivariant
 ([Kisin–Pappas], §1.2.14, pp. 135–136; Prop. 1.2.21 and §§1.2.22–1.2.26, pp. 137–138;
 (1.3.11)–(1.3.12), p. 143). For `K = k((π))` the same map is obtained when `ρ` is given as a
 direct sum of restrictions of scalars of twisted Weyl modules with minuscule highest weight
-([Kisin–Pappas], §1.2.27, p. 139). *Needs:* *toral-embedding-into-gl-building*; *tame-descent-of-building*; RG2.1
+([Kisin–Pappas], §1.2.27, p. 139). *Needs:* *toral-embedding-into-gl-building*; RG2.3.8 *tame-descent-of-building*; RG2.1
 *minuscule-coweight*; *building-functoriality-central-extensions*.
 *Lean:* none (README-only).
 
@@ -3592,7 +3260,7 @@ The ungraded dual-stable chain admits a determining segment
 Retain the diagonal embedding into the symplectic sum indexed by
 `−(r−1)−a≤i≤r−1` and the integral rescaling of `⊕Λ^i`
 ([Kisin–Pappas], §1.1.11 and (1.1.12), pp. 130–131).
-*Needs:* *gl-building-lattice-chains*; *tame-descent-of-building*.
+*Needs:* *gl-building-lattice-chains*; RG2.3.8 *tame-descent-of-building*.
 
 In dimension two `SLTwo.symplecticNormEquiv` identifies this norm model with
 `Building (SLTwo.standardData p) (SLTwo.valuation p)` for `Sp₂ = SL₂`.
@@ -3673,7 +3341,7 @@ with `r = 1` (the valued root datum of `SL_2`)). `Vertex`, `Adj`, `tree`, `neigh
 use only the valuation ring and, for `neighborEquiv`, a uniformizer `ϖ`, so they are stated for any
 field with a valuation; `type` and the theorems assume
 `K` local. *Needs:* *gl-building-lattice-chains*; Mathlib `SimpleGraph.IsTree`; Mathlib
-`Submodule.IsLattice`.
+`Submodule.IsFullLattice`.
 *Lean:* none (README-only).
 
 **Checks.**
@@ -3738,24 +3406,23 @@ being the choice of scalar product), the vertex fixer `GL_2(O)` of `[O²]` in
 `GL_2(E)`, the element `(0 1; ϖ 0)` of `GL_2(E)` that stabilizes an edge chamber without fixing it
 and has orientation sign `−1` on it, the non-special midpoint of an edge, the central vector
 `θ(ϖ·1) = (−1,−1)` of `GL_2`, and the rank-zero and torus cases in which the reduced building is a
-point; RG2.2.3 checks that the tameness hypothesis concerns the ramification index, that the
-valuation of `K'` must extend that of `K`, that rational points are fixed by the Galois action on
-`G(K')`, and the twisted Levi subgroups of `GL_2`.
+point; RG2.2.3 checks that the valuation of `K'` must extend that of `K` and that rational points
+are fixed by the Galois action on `G(K')`. RG2.3.8 checks that the tameness hypothesis of tame
+descent concerns the ramification index, and the twisted Levi subgroups of `GL_2`.
 
 ### Dependencies
 
 RG2.1 (apartments, affine roots and filtrations, the valued root datum, the affine Weyl group, the
 torus valuation map, the Frobenius action and the nonsplit torus example) and RG2.0a for the Weil
-restrictions; the Reductive groups roadmap, layers 6 and 7; the Local fields and ramification
-roadmap, layer 3, for tame descent; Tau Ceti `AlgHom.mapDomain`, `AlgHom.mapValue` and
-`AlgHom.baseChangePointsMulEquiv` for the maps on points; and Mathlib `Submodule.IsLattice`,
+restrictions; the Reductive groups roadmap, layers 6 and 7; Tau Ceti `AlgHom.mapDomain`, `AlgHom.mapValue` and
+`AlgHom.baseChangePointsMulEquiv` for the maps on points; and Mathlib `Submodule.IsFullLattice`,
 `SimpleGraph.IsTree`, `Monoid.PushoutI`, `ValuativeExtension` and
-`ValuationSubring.decompositionSubgroup`. The model comparisons in
-*weil-restriction-building* and the proof of *tame-descent-of-building* also use the
-unramified instances of RG2.3.1–RG2.3.3: *smooth-affine-model*, *big-cell-criteria*,
-*neron-finite-type-and-connected-models*, *bruhat-tits-group-scheme* and
-*finite-group-fixed-points-model*. The field and building-action clauses of
-*finite-group-fixed-points-reductive* precede its separate RG2.3 model clause.
+`ValuationSubring.decompositionSubgroup`. No section of this layer except RG2.2.4 uses Layer
+RG2.3. Tame descent of buildings, the buildings of twisted Levi subgroups and the comparison of
+stabilizer models under Weil restriction use the unramified instances of RG2.3.1–RG2.3.3 and are
+RG2.3.8; RG2.2.4's minuscule embeddings and self-dual chains consume RG2.3.8's tame descent. The
+field and building-action clauses of *finite-group-fixed-points-reductive* precede its separate
+RG2.3 model clause.
 
 ## Layer RG2.3: parahoric and congruence group schemes
 
@@ -3775,7 +3442,9 @@ parahorics, parahorics under central extensions, the integral models of stabiliz
 and Hodge-type groups (lattice chains, closed immersions of fixers, tame realization as fixed points
 of hyperspecial models), the Moy–Prasad filtrations with their Lie-algebra lattices, Lang's
 theorem (of which this layer is the single owner in Tau Ceti) with its fixed-coset form, the
-reduction of smooth models, and explicit level subgroups. A parahoric subgroup is always the group of integral
+reduction of smooth models, and explicit level subgroups. It closes with tame descent of buildings
+and twisted Levi subgroups, which use the unramified models of RG2.3.1–RG2.3.3, and with the
+Néron-model description of the Kottwitz kernel of a torus. A parahoric subgroup is always the group of integral
 points of the connected group scheme; the fixer and the stabilizer of a facet can be larger.
 
 In Lean the base is `O = 𝒪[K]` for a field `K` with a valuative relation. The definitions of smooth
@@ -3982,7 +3651,7 @@ product over the nondivisible elements `Ψ_nd` of a quasi-closed `Ψ ⊆ Φ^+`; 
 of Prop. 1.1.4 (arXiv p. 8) and step 1) of the proof of Prop. 1.3.3 (arXiv pp. 17–18)). *Needs:*
 *schematic-closure*; *smooth-affine-model*; RG2.1 *rational-points-root-datum*; ReductiveGroups
 layer 7.
-ChevalleyGroups §C3 / The unipotent radical and Borel subgroup states the split reduced field
+ChevalleyGroups §3.2 / The unipotent radical and Borel subgroup states the split reduced field
 special case of the ordered product isomorphism, to be reconciled by identifying `Φ_nd = Φ` and
 matching the root coordinates and signs.
 *Lean:* none (README-only).
@@ -4133,7 +3802,7 @@ for every finite separable `K'/K`, even wildly ramified; the norm-one torus of a
 quadratic extension `L` of `ℚ_2` is not quasi-tame, since it is one-dimensional and split exactly
 over the extensions containing `L`. These definitions and statements carry no Lean signature.
 *Needs:* RG2.0a *weil-restriction-group-scheme*; LocalFieldsRamification
-layer 3; Tau Ceti `TauCeti.IsTamelyRamified`.
+(tame ramification, under that roadmap's *Exact supplier contracts*); Tau Ceti `TauCeti.IsTamelyRamified`.
 *Lean:* none (README-only).
 
 **Exact sequences of tori and their models.** (*torus-models-exact-sequences*) Let
@@ -4183,7 +3852,7 @@ nonempty bounded-set fixer is already in `G(K)^1`. Prove `GroupScheme.integralPo
 (see *extension-principle*); over a base that is not strictly henselian the `O`-points alone do not
 determine a smooth model, and `𝒢_Ω` is the étale descent of its base change to `O^sh`
 ([Bruhat–Tits II], 5.1.8, p. 148). *Needs:* *extension-principle*; *big-cell-criteria*;
-*neron-finite-type-and-connected-models*; RG2.2 *unramified-descent-of-building*; RG2.2
+*neron-finite-type-and-connected-models*; RG2.2.3 *unramified-descent-of-building*; RG2.2.2
 *stabilizers-and-fixers*; RG2.1 *affine-roots-and-filtrations*; RG2.1
 *valued-root-datum-existence*.
 *Lean:* none (README-only).
@@ -4226,7 +3895,7 @@ and `Ω` a nonempty bounded `Θ`-stable subset of an apartment. The action exten
 the fixed functor `(𝓗_Ω)^Θ` is a closed smooth `O`-subgroup scheme with generic fibre `H^Θ`
 ([Prasad], §2.5(i), pp. 6–7; [Edixhoven], Props. 3.1 and 3.4, pp. 293–295).
 *Needs:* *bruhat-tits-group-scheme*; *extension-principle*;
-RG2.2 *finite-group-fixed-points-reductive* (its field and building-action clauses);
+RG2.2.3 *finite-group-fixed-points-reductive* (its field and building-action clauses);
 RG2.0a *tame-fixed-points-of-weil-restriction*.
 *Lean:* none (README-only).
 
@@ -4302,8 +3971,8 @@ parahorics are compact open in `G(E)`), *iwahori_conj* (Iwahoris are `G(K)`-conj
 `parahoric_le_stabilizer` (`P°_x ≤ Fix(x) ≤ Stab(x)`) and `finite_conjClasses` (for `E` local
 there are finitely many conjugacy classes) ([Bruhat–Tits II], 5.2.6–5.2.8, pp. 164–165;
 [Haines–Rapoport], Def. 1 and Rem. 2, p. 1; [He 2021], §2.1, p. 4). *Needs:*
-*parahoric-group-scheme*; RG2.0 *integral-points-compact-open*; RG2.2
-*building-cocompact-action*; RG2.2 *facets-and-special-points*.
+*parahoric-group-scheme*; RG2.0 *integral-points-compact-open*; RG2.2.2
+*building-cocompact-action*; RG2.2.2 *facets-and-special-points*.
 *Lean:* none (README-only).
 
 **Checks.**
@@ -4346,7 +4015,7 @@ apartment) and `parahoricSubgroup_eq_fixer_inf_kottwitz` (the statement over a n
 field `E`) ([Haines–Rapoport], Def. 1, Prop. 3 and its proof, Rem. 4, pp. 1–3; Rem. 9, p. 5;
 Rem. 11, p. 7; Lem. 17, p. 9; [Kisin–Pappas], §1.1.2, arXiv pp. 6–7; [Kisin–Pappas–Zhou], 2.1.1,
 arXiv pp. 10–11). *Needs:* *parahoric-group-scheme*; RG2.1 *kottwitz-homomorphism*;
-*neron-finite-type-and-connected-models*; RG2.1 *z-extension-existence*; RG2.2
+*neron-finite-type-and-connected-models*; RG2.1 *z-extension-existence*; RG2.2.2
 *enlarged-and-reduced-building*.
 *Lean:* none (README-only).
 
@@ -4362,7 +4031,7 @@ Lem. 2.2.4, arXiv pp. 13–15; [Kisin–Zhou], Lem. 4.2.4, arXiv pp. 34–35, fo
 4.6.32, p. 137, for (4)). In *BruhatTits.Parahoric*, prove `fixer_eq_parahoric_of_simplyConnected`
 (the fixer of a
 point of the apartment is its parahoric when `π₁(G)` is trivial). *Needs:*
-*parahoric-kottwitz-characterization*; RG2.1 *algebraic-fundamental-group*; RG2.2
+*parahoric-kottwitz-characterization*; RG2.1 *algebraic-fundamental-group*; RG2.2.2
 *stabilizers-and-fixers*.
 *Lean:* none (README-only).
 
@@ -4441,7 +4110,7 @@ of `σ`-stable facets of `B(G, Ĕ)` are the `σ`-fixed `Ĕ`-parahorics ([Bruhat�
 5.1.8–5.1.9 and 5.1.30–5.1.31, pp. 148, 157–158; 5.2.6–5.2.8, pp. 164–165; [He 2018], §4.3,
 p. 12; [van Hoften], §2.2.3, arXiv p. 14). This statement carries no Lean signature; its
 local-field consequence for parahoric subgroups is `Parahoric.parahoricSubgroup_eq_fixer_inf_kottwitz`.
-*Needs:* *parahoric-group-scheme*; RG2.2 *unramified-descent-of-building*; *extension-principle*.
+*Needs:* *parahoric-group-scheme*; RG2.2.3 *unramified-descent-of-building*; *extension-principle*.
 *Lean:* none (README-only).
 
 **Hyperspecial vertices.** (*hyperspecial-vertices*) For `x ∈ B(G, K)` the following are
@@ -4463,7 +4132,7 @@ Lem. 4.2, p. 7; [Kisin–Pappas–Zhou], proof of Prop. 2.2.2, arXiv p. 12, for 
 `parahoric_eq_of_isReductive` (if `𝒢_x` is reductive, `toParahoric` is an isomorphism) and
 *isHyperspecialSubgroup_iff* (the hyperspecial subgroups are the conjugates of the parahorics of
 points `x` with `𝒢°_x` reductive). *Needs:* *reductive-quotient-of-special-fibre*;
-*reductive-model*; *extension-principle*; RG2.2 *building-field-extension-embedding*; RG2.2
+*reductive-model*; *extension-principle*; RG2.2.3 *building-field-extension-embedding*; RG2.2.2
 *facets-and-special-points*.
 *Lean:* none (README-only).
 
@@ -4478,7 +4147,8 @@ point inside an alcove of `GL_2` is not (*SmoothModel.iwahori_not_reductive*), a
 `g ∈ G(ℚ_p)` lies in a compact open subgroup, then for a finite extension `F/ℚ_p` splitting `G` and a
 maximal torus containing the semisimple part `g_s`, `g` lies in the parahoric of a hyperspecial
 vertex of `B(G, F)` ([Kisin–Zhou], Lem. 6.2.1 and its proof, Rem. 6.2.2, arXiv p. 57). *Needs:*
-RG2.2 *bruhat-tits-fixed-point-theorem*; RG2.2 *building-field-extension-embedding*;
+RG2.2.1 *bruhat-tits-fixed-point-theorem*; RG2.2.3 *building-field-extension-embedding*;
+RG2.2.3 *fixed-points-under-field-extension*;
 *hyperspecial-vertices*; *neron-finite-type-and-connected-models*; ReductiveGroups layer 7.
 *Lean:* none (README-only).
 
@@ -4681,7 +4351,7 @@ and 3.9, p. 289, and [Kisin–Pappas], §1.1.9, arXiv v3 pp. 8–9, for (a); [Ki
 and Lem. 2.3.1, arXiv v3 pp. 13–14, for (b); [Kisin–Pappas], §1.1.11, pp. 9–10, for (c), the memoir
 [Bruhat–Tits 1984] treating `GL` only). *Needs:* RG2.2 *gl-building-lattice-chains*; RG2.2
 *gsp-building-self-dual-chains*; *bruhat-tits-group-scheme*; *extension-principle*; Mathlib
-`Submodule.IsLattice`.
+`Submodule.IsFullLattice`.
 *Lean:* none (README-only).
 
 **Closed immersion of fixer schemes for minuscule embeddings.** (*hodge-type-fixer-immersion*) Let
@@ -4719,7 +4389,7 @@ immersion (tameness is not needed for this), and `𝒢 ↪ (R GL(Λ̃))^Γ ↪ G
 ([Kisin–Pappas–Zhou], §2.2.1, Prop. 2.2.2 and proof, arXiv v3 pp. 12–13; §2.3.2, Lem. 2.3.3, pp.
 14–15; §2.3.6, p. 15; Prop. 2.4.2 and Rem. 2.4.3, p. 16; §2.4.4 and (2.4.5), pp. 16–17; Lem. 6.1.2,
 p. 65). *Needs:* *hyperspecial-vertices*; *reductive-closed-immersion-criterion*; RG2.0a
-*tame-fixed-points-of-weil-restriction*; *lattice-chain-stabilizer-schemes*; RG2.2
+*tame-fixed-points-of-weil-restriction*; *lattice-chain-stabilizer-schemes*; RG2.3.8
 *tame-descent-of-building*; RG2.0a *integral-weil-restriction*.
 *Lean:* none (README-only).
 
@@ -4953,14 +4623,14 @@ The proposed Lean representatives `MoyPrasad.yuGroup` and `yuLieLattice` use the
 `G_{y,r_i} ∩ Gⁱ(K)` and the sum of `g_{y,r_i} ∩ Lie(Gⁱ)(K)`; the latter tangent space is exactly the
 counit derivations annihilating `I_i`. Constructing the compatible tame building maps and
 identifying these intersections with the intrinsic stage filtrations at positive depth is part of
-this target, using RG2.2 *twisted-levi-subgroup*. At depth zero, construct the product from the
+this target, using RG2.3.8 *twisted-levi-subgroup*. At depth zero, construct the product from the
 intrinsic stage parahorics: a twisted Levi's parahoric can be strictly smaller than its intersection
 with an ambient parahoric (the ramified norm-one torus gives an example). Thus the intersection
 formula represents the positive-depth target and the listed constant-depth degeneracies, not every
 nonnegative-depth sequence. `yuGroup_le`, `yuGroup_self` and `yuGroup_inf_twistedLevi` give the
 algebraic properties of that representative. `yuGroup_independent` is the algebraic comparison once
 the stage filtrations agree; the geometric independence theorem for the root-defined group is also a
-target here. *Needs:* RG2.2 *twisted-levi-subgroup*; *moy-prasad-filtration*;
+target here. *Needs:* RG2.3.8 *twisted-levi-subgroup*; *moy-prasad-filtration*;
 *moy-prasad-lie-lattices*; RG2.1.2 (relative root groups).
 *Lean:* none (README-only).
 
@@ -5158,7 +4828,7 @@ depth congruences. `mockExp_graded` gives the quotient homomorphism in `0 < r �
 factor interchange estimate modulo depth `2r`. The general character-basis/root-coordinate
 map, tame descent and its independence theorems are targets of this subsection. There is no
 claim of a map on the depth-zero lattice. *Needs:* *moy-prasad-lie-lattices*;
-*moy-prasad-filtration*; *moy-prasad-isomorphism*; RG2.2 *twisted-levi-subgroup*;
+*moy-prasad-filtration*; *moy-prasad-isomorphism*; RG2.3.8 *twisted-levi-subgroup*;
 ReductiveGroups layer 2 (tangent Lie algebra and adjoint action).
 *Lean:* none (README-only).
 
@@ -5314,7 +4984,7 @@ represented multiplication, inverse and identity maps. Prove
 The construction descends to `κ`; arithmetic Frobenius on `O_L` corresponds to
 the coordinatewise `q`-Frobenius on these geometric points. Smoothness and
 connectedness of the intersection groups are the separate deduction in
-*positive-depth-intersection-presentation*.
+RG2.4.5 *positive-depth-intersection-presentation*.
 *Needs:* RG2.0 *completed-maximal-unramified-extension*; RG2.0a
 *weil-restriction-representing-algebra*; *smooth-model-reduction*; Mathlib Witt vectors
 and inverse limits; ReductiveGroups layer 0.
@@ -5331,78 +5001,152 @@ and inverse limits; ReductiveGroups layer 0.
 - `jets_trivial_group` — the trivial group model has singleton jet groups at every
   level and a singleton inverse limit; each transition and Frobenius is the identity.
 
-**Connected finite-level presentation of an intersection.**
-(*positive-depth-intersection-presentation*) Fix a local field `E`, `L=Ĕ`, its actual
-arithmetic Frobenius `σ`, a `σ`-stable alcove `C`, `n≥1`, and `g∈G(E)`.
-The precise supplier for `J=Ĭ_n∩gĬ_ng⁻¹` consists of a directed inverse system
-`(J_i)` of smooth geometrically connected affine groups of finite type over `𝔽_q`,
-transition homomorphisms over `𝔽_q`, and a group isomorphism
-`J ≅ lim_i J_i(𝔽̄_q)` intertwining `σ` with coordinatewise `q`-power Frobenius.
-The point identification must be proved using the positive-depth root filtrations
-and completeness of `O_L`, including both injectivity and surjectivity; an abstract
-pro-`p` structure does not give this presentation. This is the exact hypothesis of
-the concrete lifting endpoint below and of the positive-level parts of
-*double-coset-cardinalities*, for every intersection used there. Construct its
-finite-level groups using *finite-level-jet-realizations* ([Zhu], §1.1.1, arXiv
-v3 p. 7, in mixed characteristic, and the explicit truncated coefficient equations
-in equal characteristic). Use the ordinary *iwahori-bruhat-decomposition* over `L`
-to write `g = h₁ẇh₂` with `h₁,h₂ ∈ Ĭ`. Normality of `Ĭ_n` in `Ĭ` identifies the
-intersection with the `h₁`-conjugate of `Ĭ_n ∩ ẇĬ_nẇ⁻¹`. For this latter group,
-use ordered positive-depth root-ray and torus coordinates, taking the stronger
-of the two thresholds on each factor and retaining separate rounded cutoffs for
-`a` and `2a`. Construct cofinal truncations compatible with multiplication and
-inverse, and prove smoothness and geometric connectedness. Transport the
-coordinate equations by conjugation, choose Frobenius-stable truncations and
-descend their group laws to `κ`; prove that the transition homomorphisms and
-point isomorphism intertwine arithmetic Frobenius with `q`-Frobenius. This
-descent and these intersection properties are deductions to be proved here.
-Zhu's general jet representability does not assert them, and
-[Haines–Rapoport], Remark 9, p. 5, treats parahoric intersections.
-*Needs:* *moy-prasad-filtration*; *positive-depth-filtration-basis*;
-*unramified-base-change-of-parahorics*; *smooth-model-reduction*;
-*finite-level-jet-realizations*; RG2.4 *iwahori-bruhat-decomposition*;
-RG2.3 *big-cell-criteria*.
+### RG2.3.8 tame descent of buildings and twisted Levi subgroups
+
+This section consumes the buildings of RG2.2.1–RG2.2.3 and the unramified instances of the models
+of RG2.3.1–RG2.3.3; RG2.2.4, RG2.3.5 and RG2.3.6 consume it.
+
+**Tame descent of buildings.** (*tame-descent-of-building*) Let `K` be henselian for a nontrivial
+discrete valuation with perfect residue field of characteristic `p` (so that `G` is quasi-split
+over the maximal unramified extension, [Bruhat–Tits II], 5.1.1, pp. 145–146), `G` connected
+reductive over `K`, and `K̃/K` finite Galois with group `Γ` and ramification index `e` prime to `p`.
+Then `Γ` acts on `B(G,K̃)` by isometries, compatibly with its action on `G(K̃)` (whose fixed points are
+`G(K)`) and fixing the image of `B(G,K)`; the map `B(G,K) → B(G,K̃)` is injective with image
+`B(G,K̃)^Γ`, both sides being buildings with the metric scaled by `e` and valuations normalized.
+(The action is the one by transport of structure: the trivial action also fixes the image, and for
+it the statement is false.) For the inertia subgroup `I ⊂ Γ`,
+`B(G,K̃)^I = B(G,K̃^I)`. If `T` is a maximal `K`-torus split over `K̃`, the apartment `A(T,K̃)` meets
+`B(G,K)` (it is `Γ`-stable, so the finite group `Γ` fixes a point of it). If `G_{K̃} ≅ H_{K̃}` with `H`
+a pinned Chevalley group, then `G(K) = H(K̃)^Γ` for the twisted action `γ·h = c(γ)γ(h)`, `c` a
+cocycle with values in `H^ad(K̃) ⋊ Ξ` (`Ξ` the pinned automorphisms), and likewise
+`B(G,K) = B(H,K̃)^Γ`. The proposed Lean statement *TameDescent.building_eq_fixedPoints* is the main
+assertion over
+`K` as above (`ModelField`): for `K̃ = K'` with the valuation extending that of `K`, `e` defined by
+`ω_{K'}(u) = e·ω_K(u)` on `Kˣ` and `p ∤ e`, the range of `Building.extensionEmbedding` is the set
+of points fixed by the decomposition group (all of `Γ`, `K` being henselian), acting through
+*TameDescent.galoisBuilding* ([Prasad], §4.5, p. 27, over the maximal unramified extension of `K`,
+deduced there from Thm 3.17, p. 23, by Weil restriction, the statement over `K` following by
+unramified descent, [Bruhat–Tits II], 5.1.25, p. 155; [Tits], 2.6.1, p. 47, citing Rousseau;
+[Kisin–Pappas], §1.2.14, pp. 135–136 (arXiv v3 pp. 13–14); §1.2.22, p. 138 (arXiv v3 pp. 15–16);
+display (1.3.8), p. 142 (arXiv v3 p. 19); [Kisin–Pappas–Zhou], §2.1.2, display (2.1.3), p. 11).
+*Needs:* RG2.2.3 *building-field-extension-embedding*; RG2.2.3 *building-extension-fixed-containment*;
+RG2.2.3 *unramified-descent-of-building*; RG2.2.3 *finite-group-fixed-points-reductive*; RG2.2.3
+*weil-restriction-building*; RG2.1 *steinberg-quasi-split*;
+LocalFieldsRamification (Tau Ceti's tame ramification `TauCeti.IsTamelyRamified`, under that roadmap's
+*Exact supplier contracts*); RG2.3.1–RG2.3.3's unramified instances of
+*smooth-affine-model*, *big-cell-criteria*, *neron-finite-type-and-connected-models*,
+*bruhat-tits-group-scheme* and *finite-group-fixed-points-model*. Construct these over the
+strict henselization using quasi-split root coordinates and unramified building descent;
+they do not use tame building descent. Apply the fixed-model construction there before
+proving the tame fixed-building equality and descending it to `K`.
 *Lean:* none (README-only).
 
 **Checks.**
 
-- `intersection_split_torus` — for `G_m`, `n ≥ 1` and every `g`, the intersection
-  is `1 + π^n O_L`. For `i > n`, its truncation has underlying scheme
-  `𝔸^{i−n}_κ`, with multiplication inherited from the truncated ring; truncation
-  and `q`-Frobenius give the required inverse system.
-- `intersection_GL2_shifted` — for `E = 𝔽_q((π))`, the `GL_2` alcove barycentre
-  `(0,−1/2)`, `n = 1` and `g = diag(π,1)`, elements of `J` have diagonal entries
-  in `1+πO_L` and both off-diagonal entries in `π²O_L`. Modulo `π³` and `π⁴` the
-  underlying schemes are respectively `𝔸^6_κ` and `𝔸^10_κ`, smooth and
-  geometrically connected, and truncation commutes with Frobenius.
-- `intersection_disconnected_boundary` (non-example) — the constant group `ℤ/2`
-  over `𝔽₂` has a pro-`2` geometric-point group but trivial Lang map. A pro-`p`
-  presentation alone cannot replace the geometric connectedness of the `J_i`.
+- *TameDescent.unramified_degree_p_is_tame* — an unramified extension has `e = 1` and satisfies
+  `p ∤ e` whatever its degree, even degree `p`: the tameness hypothesis is on `e`, not on `[K̃ : K]`.
 
-**Frobenius-fixed coset lifting at positive level.** (*frobenius-fixed-coset-lifting*)
-Under *positive-depth-intersection-presentation*, with `I_n=Ĭ_n^σ`, prove
-`I_n/(I_n∩gI_ng⁻¹) ≅ (Ĭ_n/(Ĭ_n∩gĬ_ng⁻¹))^σ`.
-First apply `Lang.lang_proAlgebraic_surjective` to the specified system and transport
-through its Frobenius-equivariant point isomorphism to obtain Lang surjectivity on `J`.
-Then apply *Lang.fixedCoset_lift*. The endpoint is conditional on that presentation;
-any use of this endpoint in positive-level counts retains the same hypothesis for
-`Ĭ_n∩gĬ_ng⁻¹` and for the intersections occurring in its reduced-word argument.
-No connectedness assertion for a positive-depth intersection is inferred from
-pro-`p` alone. [He 2018], Lemma 4.5 and proof, arXiv v3 p. 13 (published Lemma 15,
-pp. 16–17), gives the fixed-coset endpoint; the additional hypothesis here specifies
-the geometric input to its Lang step.
-*Needs:* *positive-depth-intersection-presentation*; *lang-for-pro-algebraic-groups*;
-*fixed-coset-lifting*; *parahoric-subgroup*.
+**Stabilizer models of Weil restrictions.** For `K'/K`, `G'` and `H := Res_{K'/K} G'` as in
+RG2.2.3 *weil-restriction-building*, the stabilizer models correspond: the one for `H` over `O_K` is
+`Res_{O_{K'}/O_K}` of the one for `G'`, a consequence of the identification of fixers and of the
+characterization of `𝒢_Ω` by its strictly henselian points ([Kisin–Pappas–Zhou], §2.1.2, p. 11;
+[Bruhat–Tits II], 4.2.12 and 4.2.9, pp. 91–93). *Needs:* RG2.2.3 *weil-restriction-building*;
+*bruhat-tits-group-scheme*; *extension-principle*; RG2.0a *integral-weil-restriction*.
+*Lean:* none (README-only).
+
+**Twisted Levi subgroups and their buildings.** (*twisted-levi-subgroup*) A smooth closed subgroup
+`G' ⊂ G` is a twisted Levi if `G'_{K'}` is a Levi subgroup of `G_{K'}` for some finite `K'/K`
+([Fintzen], Def. 3.3, p. 9), and tame if `K'` can be chosen tamely ramified Galois (when the tori of
+`G` split over tamely ramified extensions, every twisted Levi subgroup is tame, [Fintzen], Rem. 3.9,
+p. 11); twisted Levis are connected reductive, torus centralizers being examples. For `K` local,
+`G'` tame, `K'/K` tame Galois and `G'_{K'}` a Levi, the
+Galois-equivariant Levi embeddings `B(G',K') → B(G,K')` descend to a toral `G'(K)`-equivariant
+injection `B(G',K) ↪ B(G,K)` with a well-defined image. In `TwistedLevi`, define `IsTwistedLevi` (a
+Hopf ideal whose base change to some finite `K'/K` is the centralizer ideal of a split subtorus of a
+maximal `K'`-split torus) and `IsTame` (the same with `K'/K` Galois and ramification index prime to
+the residue characteristic); prove `of_isLevi` (a Levi over `K` is a twisted Levi),
+`centralizer_torus` (the centralizer of a `K`-torus of a reductive group is a twisted Levi) and
+`baseChange` (twisted Levis are stable under finite base change) ([Fintzen], Def. 3.3, p. 9, for
+twisted Levi subgroups; [Fintzen], Rem. 3.9, p. 11, for the tame splitting field and the descent of
+the embedding). *Needs:* RG2.2.3 *building-products-and-levis*; *tame-descent-of-building*;
+ReductiveGroups layer 7.
 *Lean:* none (README-only).
 
 **Checks.**
 
-- `positiveLevel_presentation_lifting` — transporting
-  `Lang.lang_proAlgebraic_surjective` through a Frobenius-equivariant group
-  isomorphism from `J` to the compatible tuples gives *Lang.fixedCoset_lift*.
-  Its Lean form retains the directed system, smoothness, geometric
-  connectedness, transition laws and equivariant isomorphism as hypotheses;
-  these are the presentation inputs inherited by the positive-level counts.
+- `maximalTorus` — every maximal `K`-torus of a reductive `G` is a twisted Levi.
+- `whole_group` — `G` is a twisted Levi of itself.
+- `elliptic_not_levi` (non-example) — for `E'/E` finite separable quadratic,
+  `E'^× ⊂ GL_2(E)` is a twisted Levi but a Levi of no `E`-parabolic.
+- `tame_isTwistedLevi` — a tame twisted Levi subgroup is a twisted Levi subgroup.
+- `levi_isTame` — a `K`-Levi subgroup is tame (`K' = K`, `e = 1`).
+- `wild_not_tame` (non-example) — for residue characteristic `2` and `E'/E` ramified separable quadratic,
+  `E'^× ⊂ GL_2(E)` is a twisted Levi that is not tame: every extension splitting it contains `E'`,
+  so its ramification index is even.
+- `inseparable_not_twistedLevi` (non-example) — for `E = 𝔽₂((t))` and
+  `E' = E(√t)`, the multiplication representation still embeds `Res_{E'/E} G_m`
+  as a closed subgroup of `GL_2`. Over an algebraic closure its algebra is
+  `Ω[ε]/(ε²)`, whose units `a(1+bε)` form `G_m × G_a`. It is not reductive,
+  so cannot become a Levi subgroup.
+
+**Cocompact action for tame twisted Levi subgroups.** Let `E` be local. The statements of RG2.2.2
+*building-cocompact-action* hold for a tame twisted Levi `G' ⊂ G` under `G'(E)` ([Bruhat–Tits I],
+Théorème 7.4.18 and Remarque 7.4.22, pp. 174–176; 2.2.3–2.2.8, pp. 35–36; [Fintzen], proof of
+Thm 6.1, after Lem. 6.1.1, p. 23; [Bruhat–Tits II], 4.2.16, p. 94). *Needs:* RG2.2.2
+*building-cocompact-action*; *twisted-levi-subgroup*.
+*Lean:* none (README-only).
+
+### RG2.3.9 Kottwitz kernels of tori and their Néron models
+
+For `L` and `T` as in RG2.1 *kottwitz-homomorphism-torus*, `torus_ker_connected` and `torus_ft_iff`
+describe the Kottwitz map of a torus through its Néron models: `ker κ_T` is the group of integral
+points of the connected Néron model `𝒯°`, and the integral points of the finite-type Néron model
+`𝒯` are `κ_T^{-1}((X_*(T)_I)_tors)` ([Haines–Rapoport],
+proof of Lemma 5, p. 3, citing [Rapoport]; [Pappas–Rapoport], §5.a, p. 20; [Bruhat–Tits II],
+4.4.12, pp. 110–111; [Kisin–Zhou], §2.4.1, pp. 12–13, over `Ŏ`). *Needs:*
+*neron-finite-type-and-connected-models*; RG2.1 *kottwitz-homomorphism-torus*.
+
+**Checks.**
+
+- `KottwitzMap.connected_zero` — zero Kottwitz invariant means membership in the connected model.
+- `KottwitzMap.torsion_not_connected` — nonzero torsion belongs to the finite-type model but not
+  the connected model.
+- `KottwitzMap.torsionFree_models_agree` — the two integral-point subgroups agree for torsion-free
+  coinvariants.
+
+### RG2.3.10 stable lattices for full fixers
+
+**Stable lattices for full fixers.** (*fixer-stable-lattices*) Let `K` be a `ModelField` with
+valuation ring `O`, `G` a connected reductive `K`-group, `x` a point of its enlarged building
+`B(G,K)` with full fixer scheme `𝒢_x` (*bruhat-tits-group-scheme*), and `ρ : G → GL(V)` a
+finite-dimensional algebraic representation. Then `V` contains an `O`-lattice `Λ` for which `ρ`
+extends to a morphism of `O`-group schemes `𝒢_x → GL(Λ)`. By *extension-principle* this holds
+exactly when `Λ ⊗_O O^sh` is stable under `𝒢_x(O^sh)`. For `K = E` a nonarchimedean local field it
+holds exactly when `Λ ⊗_O O_L` is stable under `𝒢_x(O_L)`, `L = Ĕ`: apply *extension-principle*
+over the strictly henselian `O_L` and descend along the faithfully flat `O → O_L`. No tameness,
+minuscule or closed-immersion hypothesis is made, and none is concluded: `ρ` may have a kernel, and
+the extension need not be a closed immersion. Route: `ρ` makes `V` a comodule over
+`O(G) = K ⊗_O O(𝒢_x)`, which contains `O(𝒢_x)` because `O(𝒢_x)` is flat over `O`. Choose a lattice
+`Λ₀ ⊂ V` and `N ≥ 0` with `ρ(Λ₀) ⊂ ϖ^{−N}Λ₀ ⊗_O O(𝒢_x)`, and let `Λ` be the set of `v ∈ V` with
+`ρ(v) ∈ ϖ^{−N}Λ₀ ⊗_O O(𝒢_x)`. Then `Λ₀ ⊂ Λ ⊂ ϖ^{−N}Λ₀`, the second inclusion by the counit, so `Λ`
+is a lattice. `Λ` is the kernel of the `O`-linear map `V → (V ⊗_K O(G))/(ϖ^{−N}Λ₀ ⊗_O O(𝒢_x))`
+induced by `ρ`; tensoring with the flat `O(𝒢_x)` keeps this kernel, and coassociativity then gives
+`ρ(Λ) ⊂ Λ ⊗_O O(𝒢_x)`. So `Λ` is an `O(𝒢_x)`-subcomodule of `V`, which the comodule/action
+dictionary over `O` (ReductiveGroups §1.1) turns into a morphism `𝒢_x → GL(Λ)` extending `ρ`.
+[Kisin–Zhou], §4.3.5, arXiv v2 p. 40, obtain such a lattice over `ℚ_p`, self-dual after replacing
+the Hodge embedding, from Landvogt's `G(ℚ_p^{ur})`- and Galois-equivariant embedding of buildings
+attached to a Hodge embedding, which is faithful; this roadmap does not state that Galois
+equivariance, and the route above does not use it. *Needs:*
+*bruhat-tits-group-scheme*; *extension-principle*; *smooth-affine-model*; ReductiveGroups §1.1.
+
+**Checks.**
+
+- For `G=G_m`, `V=K` with weight `1` and `x` any point of `B(G_m,K)=ℝ`, each of which has fixer
+  `O^×`, `𝒢_x=G_{m,O}` and `Λ=O` works; the lattice `ϖO` works as well, so `Λ` is not unique.
+- For `G=GL₂`, `ρ` the standard representation and `x` the midpoint of the edge joining the vertices
+  of `O²` and `O⊕ϖO`, `𝒢_x` is the Iwahori group scheme with `O`-points `[[a,b],[ϖc,d]]`; the
+  lattices `O²` and `O⊕ϖO` are stable, while `ϖO⊕O` is not: `[[1,1],[0,1]]` maps `(0,1)` to
+  `(1,1)`. So which lattices are stable depends on `x`.
 
 ### Examples
 
@@ -5496,15 +5240,16 @@ for the Néron models; the index and congruence computation for the norm-one tor
 
 ### Dependencies
 
-Layers RG2.0, RG2.0a, RG2.1 and RG2.2 of this roadmap; RG2.4
-*iwahori-bruhat-decomposition* over `L` for *positive-depth-intersection-presentation*;
-ReductiveGroups layers 0, 2, 3, 5, 6 and 7;
-LocalFieldsRamification layer 3; Mathlib `AlgebraicGeometry.Scheme`,
+Layers RG2.0, RG2.0a, RG2.1 and RG2.2 of this roadmap (of RG2.2, RG2.3.1–RG2.3.3 and RG2.3.8 use
+RG2.2.1–RG2.2.3 only); ReductiveGroups layers 0, 2, 3, 5, 6 and 7;
+LocalFieldsRamification (tame ramification, Tau Ceti's `TauCeti.IsTamelyRamified`);
+Mathlib `AlgebraicGeometry.Scheme`,
 `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`, `QuotientGroup.comapMk'OrderIso`,
-`Matrix.GeneralLinearGroup.map`, `groupCohomology` and `Submodule.IsLattice`; Tau Ceti
+`Matrix.GeneralLinearGroup.map`, `groupCohomology` and `Submodule.IsFullLattice`; Tau Ceti
 `TauCeti.unitFiltration`, `TauCeti.IsProP`, `TauCeti.HopfIdeal`,
 `TauCeti.GeneralLinear.pointsMulEquiv`, `TauCeti.GeneralLinear.genericMatrix`,
 `Derivation.adRepresentation` and `Derivation.coe_bracket`.
+ReductiveGroups §1.1 for the comodule/action dictionary over `O` used by *fixer-stable-lattices*.
 
 ## Layer RG2.4: decompositions and double cosets
 
@@ -5512,13 +5257,16 @@ With the parahoric subgroups of RG2.3 in hand, this layer defines the Iwahori–
 `W̃ = N(K)/Z(K)_0` with its exact sequences, its length function and its Bruhat order, and proves the
 Iwahori–Bruhat decomposition together with the affine Tits system of the subgroup generated by the
 parahorics (the abstract BN-pair theory is Tau Ceti's `TitsSystem`), the Kottwitz quotient
-`G(K) → Ω` and the surjectivity of the Kottwitz map on rational points, the parahoric double-coset
-formula, the multiplication and the cardinalities of Iwahori double cosets, and the finiteness of a
-compact double coset with its index formula (the Cartan double-coset set itself is infinite). It then
+`G(K) → Ω`, the parahoric double-coset formula, the multiplication and the cardinalities of Iwahori
+double cosets, and the finiteness of a compact double coset with its index formula (the Cartan
+double-coset set itself is infinite). It then
 treats dominant inertia-coinvariant cocharacters, the length formula for translations, the dominant
 normal form and the `μ`-admissible sets, the Cartan and Iwasawa decompositions at a special point
 in their exact generality, unimodularity, the parabolic modulus and the Iwasawa integration
-formula, the Iwahori factorization, and the comparison with an unramified group. The layer closes
+formula, the Iwahori factorization, and the comparison with an unramified group. RG2.4.5 then
+presents the positive-depth intersections by jet groups, lifts Frobenius-fixed cosets at positive
+level, and proves the surjectivity of the Kottwitz map on rational points and the positive-level
+double-coset counts. The layer closes
 with the examples (`GL_n`, rank one, nonsplit unitary groups) that show why the index formula of a
 split simply connected group cannot be used universally. The Hecke algebras, the Satake isomorphism
 and the smooth representations built on these decompositions belong to the representation-theoretic
@@ -5767,21 +5515,6 @@ p. 118, Lem. 1.3, (1.5) and (1.6), p. 119 (arXiv p. 2); [Haines–Rapoport], Lem
 - `kottwitzToLengthZero_sl2` — for the simply connected `SL_2`, `κ` is trivial.
 - `kottwitzToLengthZero_gl2_det` — for `GL_2`, `κ(g) = κ(g')` iff `|det g| = |det g'|`.
 
-**Surjectivity of the Kottwitz map on rational points.** (*kottwitz-rational-surjectivity*) First,
-`κ_G : G(E) → (π₁(G)_I)^σ` is surjective. Second, for `𝒢` a parahoric over `O_E` and
-`ρ : G_sc → G_der`, the subgroup `H = ρ(G_sc(E))𝒢(O_E)` is normal in `G(E)` and `κ_G` induces
-`G(E)/H ≅ (π₁(G)_I)^σ`, because `ker κ_G ∩ G(E) = H`. Third, for `G` reductive over `ℤ_p`, `T` the
-centralizer of a maximal split torus and `Γ = Gal(ℚ̄_p/ℚ_p)`, both `X_*(T)^Γ → π₁(G)^Γ` and
-`κ̃_G : G(ℚ_p) → π₁(G)^Γ` are surjective, and `G(ℚ_p)/(ρ(G_sc(ℚ_p))G(ℤ_p)) ≅ π₁(G)^Γ`. Fourth, if
-`κ̃_{G_ad}(g_ad)` lifts to `π₁(G)^Γ`, then `g_ad G_ad(ℤ_p)` lies in the image of `G(ℚ_p)/G(ℤ_p)`
-([van Hoften], Lem. 3.4.2, p. 40, and its proof, p. 41 (for `G` split over a tamely ramified
-extension; the general form of the second statement is derived here from [Richarz], Lem. 1.3, p. 119,
-and Rem. 1.5, p. 120 (arXiv pp. 2–3), with [Haines–Rapoport], Lem. 17, p. 9); [Kisin], Lem. (1.2.3)
-and Lem. (1.2.4), p. 13 of the linked preprint). *Needs:* *kottwitz-quotient*;
-*iwahori-weyl-exact-sequences*; RG2.3 *frobenius-fixed-coset-lifting*; RG2.1
-*kottwitz-homomorphism*.
-*Lean:* none (README-only).
-
 **Double cosets of parahoric subgroups.** (*parahoric-double-cosets*) Let `F, F' ⊂ C̄` be facets,
 `P = 𝒢°_F(O)` and `Q = 𝒢°_{F'}(O)` the corresponding parahorics containing `I`, and
 `W_F = (P ∩ N(K))/Z(K)_0`, `W_{F'}` the standard parabolic subgroups of `(W_a, S̃)` generated by the
@@ -5936,24 +5669,15 @@ root datum). *Needs:* RG2.3 *moy-prasad-filtration*; RG2.3 *parahoric-subgroup*;
 
 **Cardinalities of Iwahori double cosets.** (*double-coset-cardinalities*) Let `I` be the Iwahori of a
 `σ`-stable alcove, `Ĭ` and `Ĭ_n` the corresponding groups over `L`, `I_n` (`n ≥ 1`) its Moy–Prasad
-subgroups, and `ℓ̆` the length of `W̃_L` restricted to `W̃_E = (W̃_L)^σ`. First, `#(IẇI/I) = q^{ℓ̆(w)}`;
+subgroups, and `ℓ̆` the length of `W̃_L` restricted to `W̃_E = (W̃_L)^σ`. Then `#(IẇI/I) = q^{ℓ̆(w)}`;
 for `s ∈ S̃`, `ℓ(s) = 1` while `ĬṡĬ/Ĭ` is an affine space over `κ̄` of dimension `ℓ̆(s)`, and
 `ℓ̆(s) = 1` iff the `σ`-orbit of `s` in `S̃_L` is a singleton; `ℓ̆ = ℓ` when `G` is residually split, in
-particular when `G` is split. This ordinary Iwahori count does not assume
-*positive-depth-intersection-presentation*. Second, assume
-*positive-depth-intersection-presentation* for `Ĭ_n∩gĬ_ng⁻¹` and every intersection
-used in the reduced-word and fixed-coset argument. For `n ≥ 1` and `g ∈ IẇI`,
-`#(I_n g I_n/I_n) = q^{ℓ̆(w)}`, independently of `g`, under these hypotheses
-(via a reduced word in `W̃_L`, contraction, and the conditional Lang lifting endpoint).
-Third, under these presentation hypotheses for all the intersections used as `g`
-ranges through `IẇI`, `IẇI`
-has `q^{ℓ̆(w)}[I : I_n]` left `I_n`-cosets, hence is a disjoint union of `[I : I_n]` double cosets
-of `I_n` ([He 2018], Lem. 4.5, p. 13, Lem. 4.6, pp. 13–14, and the proof of Thm 5.3, p. 16;
-[Richarz], Proposition 1.11, p. 122, and Remark 1.13, p. 124 (arXiv pp. 4–5)). These are statements of
-this document. *Needs (ordinary Iwahori count):* *simple-cell-multiplication*;
-*length-and-bruhat-order*. *Needs (positive-level counts):* the ordinary count;
-RG2.3 *positive-depth-intersection-presentation* as an explicit hypothesis for the
-intersections used; RG2.3 *frobenius-fixed-coset-lifting*; *iwahori-factorization*.
+particular when `G` is split ([He 2018], Lem. 4.5, p. 13, Lem. 4.6, pp. 13–14, and the proof of
+Thm 5.3, p. 16; [Richarz], Proposition 1.11, p. 122, and Remark 1.13, p. 124 (arXiv pp. 4–5)). These
+are statements of this document. This ordinary Iwahori count does not assume
+*positive-depth-intersection-presentation*.
+The counts at positive level `n` are RG2.4.5's. *Needs:* *simple-cell-multiplication*;
+*length-and-bruhat-order*.
 *Lean:* none (README-only).
 
 **Finiteness of compact double cosets.** (*compact-double-coset-finiteness*) Let `G` be a
@@ -6311,7 +6035,7 @@ of `K`. Fourth, the integral form: for `𝒢` a reductive `O`-model (RG2.3 *redu
 `𝒢(O)` hyperspecial, so that `𝒢(O) = 𝒢°_x(O)` for a hyperspecial `x` (RG2.3 *hyperspecial-vertices*),
 and `𝒬 ⊆ 𝒢` the parabolic `O`-subgroup scheme with generic fibre `Q`, `𝒬 = 𝒩 ⋊ ℳ`, one has
 `G(E) = 𝒢(O)Q(E)` and `𝒢(O) ∩ Q(E) = 𝒬(O) = 𝒩(O)ℳ(O)`. This is the local statement
-"`G(F_v) = K_v P(F_v)` with `K_v ∩ P(F_v) = P(O_v)`" that AdelicAlgebraicGroups AA.3 assembles at
+"`G(F_v) = K_v P(F_v)` with `K_v ∩ P(F_v) = P(O_v)`" that AdelicAlgebraicGroups Layer 3 assembles at
 almost all places of a number field, where its model is reductive and hyperspecial. In
 *BruhatTits.Decomposition*, define `parabolicOfVector` as `P_v = M_v U_v` (generated by `M_v` of
 `leviOfVector` and `U_v(K)`; it differs from Tau Ceti's dynamic `TauCeti.Cocharacter.parabolic` in
@@ -6355,7 +6079,7 @@ local field (hence infinite), `G(E)^+ = G(E)`, that is `W(E,G) = 1` (Platonov 19
 [Prasad–Raghunathan] in general). Third, consequently `G(E)` has no proper subgroup of finite index:
 a finite-index subgroup contains a normal one, which by the first two statements is central or
 everything, and the centre is finite; this is the input for the elimination of arithmetic
-finite-index closures in AdelicAlgebraicGroups AA.4. Fourth, for `G` anisotropic `G(K)^+ = 1`, and for
+finite-index closures in AdelicAlgebraicGroups Layer 4. Fourth, for `G` anisotropic `G(K)^+ = 1`, and for
 `G` not simply connected the second statement fails: `W(E, PGL_2) = E^×/(E^×)²`, and
 `GL_2(E)^+ = SL_2(E)`. In *BruhatTits.Decomposition*, define `plusSubgroup` as `G(K)^+`; prove
 *plusSubgroup_normal* (it is normal), `unipotentRadical_le_plusSubgroup` (the rational points of every
@@ -6576,7 +6300,9 @@ for `Q^∨(Σ)` inside the translation lattice; [Conrad RGS], Theorems 6.1.16(2)
 pp. 196–197, for the pinned group realizing the specified root datum). *Needs:*
 *dominant-coinvariant-cocharacters*; *iwahori-weyl-exact-sequences*; RG2.1
 *echelonnage-root-system*; *translation-length-formula*; *length-and-bruhat-order*;
-*admissible-set*; ReductiveGroups layers 7 and 9.
+*admissible-set*; ReductiveGroups layer 7; ReductiveGroups §§9B, 9B.3 and 9B.9 (the pinned Chevalley
+construction and pinned diagram automorphisms); ReductiveGroups Layer 9D (forms of a split model,
+for the unramified descent).
 *Lean:* none (README-only).
 
 **Checks.**
@@ -6610,6 +6336,115 @@ factorization `I_C = (I_C ∩ 𝒰^-)(I_C ∩ 𝒯)(I_C ∩ 𝒰)` and the decom
 Théorème (7.3.4), p. 165 (the Bruhat decomposition)). *Needs:* *iwahori-factorization*; RG2.3
 *hyperspecial-vertices*; *parahoric-double-cosets*; RG2.3
 *pro-unipotent-radical-and-nested-facets*; RG2.0 *smooth-model-congruence-quotients*.
+*Lean:* none (README-only).
+
+### RG2.4.5 positive-level intersections, Frobenius-fixed lifting and rational surjectivity
+
+This section consumes the Iwahori–Weyl group and the decompositions of RG2.4.1–RG2.4.2, the Cartan
+decomposition of RG2.4.4, and the parahoric, Moy–Prasad and Lang results of RG2.3.
+
+**Connected finite-level presentation of an intersection.**
+(*positive-depth-intersection-presentation*) Fix a local field `E`, `L=Ĕ`, its actual
+arithmetic Frobenius `σ`, a `σ`-stable alcove `C`, `n≥1`, and `g∈G(E)`.
+The precise supplier for `J=Ĭ_n∩gĬ_ng⁻¹` consists of a directed inverse system
+`(J_i)` of smooth geometrically connected affine groups of finite type over `𝔽_q`,
+transition homomorphisms over `𝔽_q`, and a group isomorphism
+`J ≅ lim_i J_i(𝔽̄_q)` intertwining `σ` with coordinatewise `q`-power Frobenius.
+The point identification must be proved using the positive-depth root filtrations
+and completeness of `O_L`, including both injectivity and surjectivity; an abstract
+pro-`p` structure does not give this presentation. This is the exact hypothesis of
+the concrete lifting endpoint below and of the positive-level double-coset counts
+below, for every intersection used there. Construct its
+finite-level groups using *finite-level-jet-realizations* ([Zhu], §1.1.1, arXiv
+v3 p. 7, in mixed characteristic, and the explicit truncated coefficient equations
+in equal characteristic). Use the ordinary *iwahori-bruhat-decomposition* over `L`
+to write `g = h₁ẇh₂` with `h₁,h₂ ∈ Ĭ`. Normality of `Ĭ_n` in `Ĭ` identifies the
+intersection with the `h₁`-conjugate of `Ĭ_n ∩ ẇĬ_nẇ⁻¹`. For this latter group,
+use ordered positive-depth root-ray and torus coordinates, taking the stronger
+of the two thresholds on each factor and retaining separate rounded cutoffs for
+`a` and `2a`. Construct cofinal truncations compatible with multiplication and
+inverse, and prove smoothness and geometric connectedness. Transport the
+coordinate equations by conjugation, choose Frobenius-stable truncations and
+descend their group laws to `κ`; prove that the transition homomorphisms and
+point isomorphism intertwine arithmetic Frobenius with `q`-Frobenius. This
+descent and these intersection properties are deductions to be proved here.
+Zhu's general jet representability does not assert them, and
+[Haines–Rapoport], Remark 9, p. 5, treats parahoric intersections.
+*Needs:* RG2.3 *moy-prasad-filtration*; RG2.3 *positive-depth-filtration-basis*;
+RG2.3 *unramified-base-change-of-parahorics*; RG2.3 *smooth-model-reduction*;
+RG2.3 *finite-level-jet-realizations*; *iwahori-bruhat-decomposition*;
+RG2.3 *big-cell-criteria*.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `intersection_split_torus` — for `G_m`, `n ≥ 1` and every `g`, the intersection
+  is `1 + π^n O_L`. For `i > n`, its truncation has underlying scheme
+  `𝔸^{i−n}_κ`, with multiplication inherited from the truncated ring; truncation
+  and `q`-Frobenius give the required inverse system.
+- `intersection_GL2_shifted` — for `E = 𝔽_q((π))`, the `GL_2` alcove barycentre
+  `(0,−1/2)`, `n = 1` and `g = diag(π,1)`, elements of `J` have diagonal entries
+  in `1+πO_L` and both off-diagonal entries in `π²O_L`. Modulo `π³` and `π⁴` the
+  underlying schemes are respectively `𝔸^6_κ` and `𝔸^10_κ`, smooth and
+  geometrically connected, and truncation commutes with Frobenius.
+- `intersection_disconnected_boundary` (non-example) — the constant group `ℤ/2`
+  over `𝔽₂` has a pro-`2` geometric-point group but trivial Lang map. A pro-`p`
+  presentation alone cannot replace the geometric connectedness of the `J_i`.
+
+**Frobenius-fixed coset lifting at positive level.** (*frobenius-fixed-coset-lifting*)
+Under *positive-depth-intersection-presentation*, with `I_n=Ĭ_n^σ`, prove
+`I_n/(I_n∩gI_ng⁻¹) ≅ (Ĭ_n/(Ĭ_n∩gĬ_ng⁻¹))^σ`.
+First apply `Lang.lang_proAlgebraic_surjective` to the specified system and transport
+through its Frobenius-equivariant point isomorphism to obtain Lang surjectivity on `J`.
+Then apply *Lang.fixedCoset_lift*. The endpoint is conditional on that presentation;
+any use of this endpoint in positive-level counts retains the same hypothesis for
+`Ĭ_n∩gĬ_ng⁻¹` and for the intersections occurring in its reduced-word argument.
+No connectedness assertion for a positive-depth intersection is inferred from
+pro-`p` alone. [He 2018], Lemma 4.5 and proof, arXiv v3 p. 13 (published Lemma 15,
+pp. 16–17), gives the fixed-coset endpoint; the additional hypothesis here specifies
+the geometric input to its Lang step.
+*Needs:* *positive-depth-intersection-presentation*; RG2.3 *lang-for-pro-algebraic-groups*;
+RG2.3 *fixed-coset-lifting*; RG2.3 *parahoric-subgroup*.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `positiveLevel_presentation_lifting` — transporting
+  `Lang.lang_proAlgebraic_surjective` through a Frobenius-equivariant group
+  isomorphism from `J` to the compatible tuples gives *Lang.fixedCoset_lift*.
+  Its Lean form retains the directed system, smoothness, geometric
+  connectedness, transition laws and equivariant isomorphism as hypotheses;
+  these are the presentation inputs inherited by the positive-level counts.
+
+**Surjectivity of the Kottwitz map on rational points.** (*kottwitz-rational-surjectivity*) First,
+`κ_G : G(E) → (π₁(G)_I)^σ` is surjective. Second, for `𝒢` a parahoric over `O_E` and
+`ρ : G_sc → G_der`, the subgroup `H = ρ(G_sc(E))𝒢(O_E)` is normal in `G(E)` and `κ_G` induces
+`G(E)/H ≅ (π₁(G)_I)^σ`, because `ker κ_G ∩ G(E) = H`. Third, for `G` reductive over `ℤ_p`, `T` the
+centralizer of a maximal split torus and `Γ = Gal(ℚ̄_p/ℚ_p)`, both `X_*(T)^Γ → π₁(G)^Γ` and
+`κ̃_G : G(ℚ_p) → π₁(G)^Γ` are surjective, and `G(ℚ_p)/(ρ(G_sc(ℚ_p))G(ℤ_p)) ≅ π₁(G)^Γ`. Fourth, if
+`κ̃_{G_ad}(g_ad)` lifts to `π₁(G)^Γ`, then `g_ad G_ad(ℤ_p)` lies in the image of `G(ℚ_p)/G(ℤ_p)`
+([van Hoften], Lem. 3.4.2, p. 40, and its proof, p. 41 (for `G` split over a tamely ramified
+extension; the general form of the second statement is derived here from [Richarz], Lem. 1.3, p. 119,
+and Rem. 1.5, p. 120 (arXiv pp. 2–3), with [Haines–Rapoport], Lem. 17, p. 9); [Kisin], Lem. (1.2.3)
+and Lem. (1.2.4), p. 13 of the linked preprint). *Needs:* *kottwitz-quotient*;
+*iwahori-weyl-exact-sequences*; RG2.3.7 *lang-theorem*; RG2.3.7 *smooth-model-reduction*; RG2.3.3
+*parahoric-kottwitz-characterization*; RG2.4.4 *cartan-decomposition*; RG2.1
+*kottwitz-homomorphism*.
+*Lean:* none (README-only).
+
+**Positive-level double-coset counts.** In the notation of *double-coset-cardinalities*, assume
+*positive-depth-intersection-presentation* for `Ĭ_n∩gĬ_ng⁻¹` and every intersection
+used in the reduced-word and fixed-coset argument. For `n ≥ 1` and `g ∈ IẇI`,
+`#(I_n g I_n/I_n) = q^{ℓ̆(w)}`, independently of `g`, under these hypotheses
+(via a reduced word in `W̃_L`, contraction, and the conditional Lang lifting endpoint).
+Under these presentation hypotheses for all the intersections used as `g`
+ranges through `IẇI`, `IẇI`
+has `q^{ℓ̆(w)}[I : I_n]` left `I_n`-cosets, hence is a disjoint union of `[I : I_n]` double cosets
+of `I_n` ([He 2018], Lem. 4.5, p. 13, Lem. 4.6, pp. 13–14, and the proof of Thm 5.3, p. 16;
+[Richarz], Proposition 1.11, p. 122, and Remark 1.13, p. 124 (arXiv pp. 4–5)). These are statements of
+this document. *Needs:* the ordinary count of *double-coset-cardinalities*;
+*positive-depth-intersection-presentation* as an explicit hypothesis for the
+intersections used; *frobenius-fixed-coset-lifting*; *iwahori-factorization*.
 *Lean:* none (README-only).
 
 ### Examples
@@ -6694,8 +6529,9 @@ relative Coxeter length from the unramified weighted length. *Needs:*
 RG2.0 (the point topology, compact open integral points and congruence neighbourhood bases), RG2.1
 (the apartment, affine chamber structure, affine Weyl group, échelonnage system, Kottwitz
 homomorphism and fundamental group), RG2.2 (stabilizers and fixers in the building) and RG2.3
-(parahoric subgroups, Néron models, Moy–Prasad filtrations, hyperspecial vertices and
-Frobenius-fixed coset lifting). Outside this roadmap: ReductiveGroups layers 6–7, RootSystems layer 3,
+(parahoric subgroups, Néron models, Moy–Prasad filtrations, hyperspecial vertices, and, for RG2.4.5,
+Lang's theorem for pro-algebraic groups, fixed-coset lifting, the reduction of smooth models and the
+finite-level jet realizations). Outside this roadmap: ReductiveGroups layers 6–7, RootSystems layer 3,
 Tau Ceti's `TauCeti.TitsSystem`, `CoxeterSystem.BruhatLE` and
 `DoubleCoset.doubleCoset_eq_iUnion_leftCosets`, and Mathlib's `CoxeterSystem`,
 `DoubleCoset.Quotient`, `QuotientGroup.lift`, `SemidirectProduct`, Haar measures and
@@ -6718,8 +6554,8 @@ over `ℚ̄` and over `ℂ`; the integral group is the pinned split reductive `�
 theirs. No square root of `q` enters: normalizations used by Satake transforms are coefficient
 choices of the consumers. Spaces of Langlands parameters, including the comparison of parameters of
 a Weil restriction with those of the original group (Shapiro's lemma), are not part of this
-roadmap; nor is the dual embedding `Ĝ ↪ Ĝ̃` of a z-extension `G̃ → G` as a morphism of `ℤ`-group
-schemes.
+roadmap; nor, for an arbitrary z-extension `G̃ → G`, is the dual embedding `Ĝ ↪ Ĝ̃` as a morphism
+of `ℤ`-group schemes (RG2.5.3 constructs it for the canonical `G_m`-extension).
 
 ### RG2.5.1 the dual group and its Galois action
 
@@ -6808,18 +6644,20 @@ subgroups) do not depend on that sign. Use `TauCeti.DiagonalizableGroup.pointsMu
 `dualRootSubgroup_conj` (`t x_{α^∨}(r) t⁻¹ = x_{α^∨}(α^∨(t) r)`), `dualGroup_smooth` (`Ĝ` is smooth
 over `ℤ`), `dualGroup_reductive_fibres` (`Ĝ_k` is connected reductive for every field `k`) and
 `dualGroup_torus_points` (for a torus, `Ĝ(R) ≃* Hom(X_*(T), R^×)`). *Needs:*
-*dual-based-root-datum*; ReductiveGroups layer 9; Mathlib `CommHopfAlgCat`; Tau Ceti
+*dual-based-root-datum*; ReductiveGroups §§9B, 9B.1 and 9B.3 (the Chevalley–Demazure construction,
+its root subgroups and torus; smoothness and reductive fibres from the integral charts; uniqueness
+of the pinned group); Mathlib `CommHopfAlgCat`; Tau Ceti
 `TauCeti.DiagonalizableGroup.pointsMulEquiv`, `AlgHom.mapValue`.
-ChevalleyGroups §C2 / Root subgroups for every root states the semisimple Chevalley special case
+ChevalleyGroups §2.4 / Root subgroups for every root states the semisimple Chevalley special case
 of the closed root-immersion interface, to be reconciled after identifying its constructed datum
 with the flipped datum.
-ChevalleyGroups §C2 / The torus states the semisimple torus-inclusion special case, to be reconciled
+ChevalleyGroups §2.5 / The torus states the semisimple torus-inclusion special case, to be reconciled
 by identifying its numbered weight lattice with `X_*(T)`.
-ChevalleyGroups §C2 / The torus also states the all-root conjugation equation in that special case,
-to be reconciled by matching its root characters with the flipped roots `α^∨` and its root
-coordinates with ours, with the non-simple sign cancelling in conjugation.
-ChevalleyGroups §C4 / Fibres and Generality states the semisimple smoothness and connected-fibre
-special case, to be reconciled through ReductiveGroups layer 9's identification of its construction
+ChevalleyGroups §2.6 / The pinning equation states the all-root conjugation equation in that
+special case, to be reconciled by matching its root characters with the flipped roots `α^∨` and
+its root coordinates with ours, with the non-simple sign cancelling in conjugation.
+ChevalleyGroups §4.3 / Fibres and Generality states the semisimple smoothness and connected-fibre
+special case, to be reconciled through ReductiveGroups §9B's identification of its construction
 before applying the abstract reductivity conclusions.
 *Lean:* none (README-only).
 
@@ -6865,7 +6703,9 @@ faithful on `Ĝ(R)` for `R` an infinite field, but not for every `R`: on `Ĝ(ℤ
 `Ĝ(F_2) = 1` for `Ĝ = G_m` the inversion acts trivially (`pinnedLift_exists`,
 `pinnedLift_injective`, `pinnedLift_not_injective`). The domain `basedAutomorphisms D` is Mathlib's
 `MulAction.stabilizer` of `D.base.support` for the action of `Aut(D.Ψ.flip)` on root indices; Weyl
-automorphisms are excluded. *Needs:* *langlands-dual-group*; ReductiveGroups layers 7 and 9;
+automorphisms are excluded. *Needs:* *langlands-dual-group*; ReductiveGroups layer 7;
+ReductiveGroups §§9B.2 and 9B.3 (the adjoint quotient; the pinned isomorphism theorem);
+ReductiveGroups Layer 9D (the automorphism sheaf with its inner/outer and pinned interfaces);
 Mathlib `MulAction.stabilizer`; Tau Ceti `TauCeti.Pinning`.
 *Lean:* none (README-only).
 
@@ -7004,7 +6844,7 @@ pinned isomorphism `Ĝ ≅ Ĝ'` is `Γ`-equivariant, so `^LG ≅ ^LG'` over `Γ`
 `Ĝ_k` (`k` algebraically closed) with lifts `μ̂`, `μ̂'` and `h ∈ Ĝ(k)` moving one pinning to the other,
 `μ̂' = Int(h)μ̂Int(h)⁻¹`, and `(g,γ) ↦ (hgh⁻¹,γ) : ^LG(k) ≅ ^LG'(k)` over `Γ` depends only on `h`
 modulo the centre ([Buzzard–Gee], §2.1, pp. 4–5). *Needs:* *l-group*; *pinned-automorphisms*;
-ReductiveGroups layer 9.
+ReductiveGroups §9B.3 (the unique pinned isomorphism).
 *Lean:* none (README-only).
 
 **Centre of the dual group and `π₁`.** (*dual-centre-and-fundamental-group*) Provides the semisimple
@@ -7080,7 +6920,8 @@ coroots of `G̃` map bijectively onto those of `G`, `π₁(G̃)` is torsion-free
 ([Springer], §2.15(b), (e), (f), p. 11, for the centre and the simply connected derived group
 through the root and coroot lattices); these are README-only statements about lattices.
 *Needs:* *l-group*; *dual-based-root-datum*; RG2.1 *z-extension*; RG2.1 *z-extension-existence*;
-ReductiveGroups layer 9; Tau Ceti `TauCeti.RootPairingIsogeny`,
+ReductiveGroups §§9B.2 and 9B.3 (the central isogeny of a lattice inclusion; pinned isomorphisms);
+Tau Ceti `TauCeti.RootPairingIsogeny`,
 `TauCeti.CommHopfAlgCat.IsCentralIsogeny`.
 *Lean:* none (README-only).
 
@@ -7095,6 +6936,348 @@ via `μ_{G'}` ([Springer], §3.3, p. 12); so `Ĥ = ∏_τ Ĝ'` and `^LH = Ĥ ⋊
 *dual-isogenies-and-products*; RG2.0a *weil-restriction-character-lattices*; RG2.0a
 *weil-restriction-separable-splitting*.
 *Lean:* none (README-only).
+
+### RG2.5.3 twisting elements, the canonical G_m-extension and the C-group
+
+In this section `G` is connected reductive over a field `K`, with absolute based root datum
+`Ψ_0(G) = (X^*, Δ, X_*, Δ^∨)`, based Galois action `μ_G` and pinned dual `Ĝ ⊃ T̂` as in RG2.5.1,
+and `δ ∈ ½X^*` is half the sum of the positive roots, so that `2δ` is `TauCeti.twoWeylVector` of
+the base `Δ`. `G̃` denotes the canonical extension of *canonical-gm-extension*, not a z-extension,
+and `Ĝ̃` its pinned dual. The dual objects are group schemes over `ℤ`, with points in every
+commutative ring `R`.
+
+**Twisting elements.** (*twisting-element*) A twisting element of `G` is an element `θ ∈ X^*`
+fixed by `μ_G(γ)` for every `γ ∈ Γ_K` with `⟨θ, α^∨⟩ = 1` for every `α^∨ ∈ Δ^∨` ([Buzzard–Gee],
+Definition 5.2.1, p. 28). The Galois condition is on the based action `μ_G`, not on the actual
+action on the characters of a maximal `K`-torus, and the notion depends on no choice, because
+`Ψ_0(G)` and `μ_G` are canonical (*l-group-change-of-pinning* (1)). Prove: (1) `δ` is fixed by
+`μ_G`, since each `μ_G(γ)` preserves `Δ` and so permutes the positive roots, and `⟨δ, α^∨⟩ = 1`
+for `α^∨ ∈ Δ^∨` (`TauCeti.coroot'_twoWeylVector`); so `δ` is a twisting element iff `δ ∈ X^*`.
+(2) For twisting elements `θ` and `θ'`, `θ − δ ∈ ½X^*` and `θ − θ' ∈ X^*` are orthogonal to every
+coroot, each coroot being an integral combination of `Δ^∨`, and `2θ − 2δ` is fixed by the Weyl
+group (`TauCeti.smul_two_smul_sub_twoWeylVector_of_forall_coroot'_eq_one`). (3) The `μ_G`-fixed
+elements of `X^*` orthogonal to every coroot are the characters `G → G_m` defined over `K`: for a
+maximal torus `T` of `G_{K^sep}`, the characters of `G_{K^sep}` are those of the torus `G/G_der`,
+the elements of `X^* = X^*(T)` that vanish on `X_*(T ∩ G_der)`, the saturation of the coroot
+lattice ([Springer], 2.15 (a), p. 11), and the
+based and the actual Galois actions agree on them, Weyl elements fixing them. Hence the twisting
+elements of `G`, if there is one, form a torsor under the group `X^*(G)_K` of characters of `G`
+defined over `K`. Whether one exists depends on `μ_G` and not only on the root datum
+(`twistingElement_unitary`). ([Buzzard–Gee], §5.2, pp. 28–29, for (1) and for `θ − δ` lying in
+`½X^*(S′)`, `S′` the maximal split torus quotient of `G`; (2) and (3) are derived from the
+definition.)
+
+*Needs:* RG2.5.1 (*dual-based-root-datum*); RG2.5.2 (*l-group-change-of-pinning*); ReductiveGroups
+§§3.3, 4.2, 6.1 and 7.2 (quotients by normal subgroups; Galois descent for groups of multiplicative
+type; the derived group; the absolute based root datum with its Galois action); Mathlib
+`RootPairing.Base`; Tau Ceti `TauCeti.twoWeylVector`,
+`TauCeti.coroot'_twoWeylVector`, `TauCeti.smul_two_smul_sub_twoWeylVector_of_forall_coroot'_eq_one`.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `twistingElement_gl_n` — for `GL_n` (`X^* = ℤ^n`, simple coroots `e_k − e_{k+1}`, trivial `μ_G`)
+  the twisting elements are `(n−1, n−2, …, 0) + c(1, …, 1)`, `c ∈ ℤ`, the vector `(1, …, 1)` being
+  `det`; `δ = ((n−1)/2, (n−3)/2, …, (1−n)/2)` is one of them iff `n` is odd.
+- `twistingElement_pgl_2` (non-example) — for `PGL_2`, `X^* = ℤα` and `⟨kα, α^∨⟩ = 2k ≠ 1`, so
+  there is no twisting element, although `δ = α/2 ∈ ½X^*` satisfies both conditions. For `SL_2`,
+  `X^* = ℤϖ` with `⟨ϖ, α^∨⟩ = 1`, and `δ = ϖ` is the only twisting element: a semisimple simply
+  connected group has `δ ∈ X^*` and no nontrivial character.
+- `twistingElement_torus` — for a torus `T`, `Δ` is empty and the twisting elements are the
+  elements of `X^*(T)^{Γ_K}`, `0` among them.
+- `twistingElement_unitary` — for a quasi-split unitary group, with the absolute datum of `GL_n`
+  and `γ ∈ Γ_K` acting on `X^* = ℤ^n` by `(a_k) ↦ (−a_{n+1−k})` (RG2.5.1, check
+  `galoisAction_unitary`), the elements pairing to `1` with every simple coroot are
+  `θ = (a, a−1, …, a−n+1)`, `a ∈ ℤ`, and `γθ = θ` iff `2a = n − 1`. So a twisting element exists
+  iff `n` is odd, and it is then `δ`; the split form `GL_n` has one for every `n`.
+
+**The canonical `G_m`-extension.** (*canonical-gm-extension*) Let `G^ad = G/Z(G)`,
+`π : G^sc → G^ad` its simply connected central cover and `Z^sc = ker π = Z(G^sc)`, a finite
+`K`-group of multiplicative type, not smooth when `char K` divides its order. For a maximal torus
+`T` of `G_{K^sep}` with image `T^ad` in `G^ad` and `T^sc = π⁻¹(T^ad)`, `X^*(T^ad) = Q` is the root
+lattice, `X^*(T^sc) = P = {λ ∈ Q ⊗ ℚ : ⟨λ, α^∨⟩ ∈ ℤ for every coroot}` and `X^*(Z^sc) = P/Q`
+([Springer], 2.15 (b) and (e), pp. 10–11). Since `δ ∈ P` and `2δ ∈ Q`, the class of `δ` is a
+homomorphism `γ_G : Z^sc → μ_2 ⊂ G_m`. It is defined over `K` and depends on no choice: `μ_G`
+fixes `δ`, the Weyl group acts trivially on `P/Q`, and the Galois action on `X^*(Z^sc)` is the one
+induced by `μ_G`, since the based and the actual actions on the characters of a maximal `K`-torus
+differ by Weyl elements. Let `G^1 = (G^sc × G_m)/{(z, γ_G(z)) : z ∈ Z^sc}`, the push-out of
+`1 → Z^sc → G^sc → G^ad → 1` along `γ_G`, mapping to `G^ad` by `[(h, λ)] ↦ π(h)`, and define
+`G̃ = G ×_{G^ad} G^1`, with `c : G̃ → G` the projection, `ι : G_m → G̃` the map
+`λ ↦ (1, [(1, λ)])` and `ξ : G̃ → G_m` the character induced by `(h, λ) ↦ λ²`, trivial on the
+embedded `Z^sc` because `γ_G² = 1`. All of this is defined over `K`. Prove:
+(1) `1 → G_m → G̃ → G → 1`, with the maps `ι` and `c`, is an exact sequence of `K`-groups with
+`ι` central, and `G̃` is connected reductive. An isomorphism `G ≅ G'` induces an isomorphism
+`G̃ ≅ G̃'` compatible with `ι` and `c`; a quotient map `G' → G` of connected reductive groups with
+central kernel identifies their adjoint groups, and then `G̃' = G' ×_G G̃`.
+(2) `(c, ξ) : G̃ → G × G_m` is a central isogeny with kernel `ι(μ_2)`. In the coordinates it
+gives, for `T̃ = c⁻¹(T)`, the cocharacters of `T̃` form
+`X_*(T̃) = {(μ, m) ∈ X_* ⊕ ℤ : m ≡ ⟨2δ, μ⟩ (mod 2)}` and the characters form
+`X^*(T̃) = (X^* ⊕ ℤ) + ℤ(δ, ½)` inside `(X^* ⊕ ℤ) ⊗ ℚ`, with
+the pairing `⟨(x, n), (μ, m)⟩ = ⟨x, μ⟩ + nm`; the roots of `G̃` are the `(α, 0)`, the coroots the
+`(α^∨, 0)`, the base is `Δ`, `ι = (0, 2)` and `ξ = (0, 1)`, and `μ_{G̃}` acts through `μ_G` on the
+first coordinate and trivially on the second.
+(3) `θ̃ = (δ, ½)`, the pull-back of the character `[(t, λ)] ↦ δ(t)λ` of `(T^sc × G_m)/Z^sc`, is a
+twisting element of `G̃`, its canonical twisting element, with `⟨θ̃, ι⟩ = 1` and
+`2θ̃ = 2δ ∘ c + ξ`.
+(4) The splittings of the extension, the homomorphisms `r : G̃ → G_m` defined over `K` with
+`r ∘ ι = id`, correspond bijectively to the twisting elements `t` of `G` by `r = θ̃ − (t, 0)`, and
+a splitting `r` gives the isomorphism `(c, r) : G̃ ≅ G × G_m`; so the extension splits over `K`
+iff `G` has a twisting element.
+([Buzzard–Gee], Proposition 5.3.1 and its proof, pp. 30–31, stated over a number field: the
+push-out along `γ_G`, the pull-back to `G`, `θ̃` and the bijection of (4); the argument uses only
+the root datum and Galois descent. The character `ξ` is the one of the proof of Proposition 5.3.3,
+p. 32; the coordinates of (2) are derived from the construction.)
+
+*Needs:* *twisting-element*; RG2.5.1 (*dual-based-root-datum*); ReductiveGroups §§3.3, 4.2, 6.1
+and 9D.5 (quotients by central subgroups; groups of multiplicative type and their Galois descent;
+the centre; the simply connected cover of the adjoint group and its kernel).
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `canonicalExtension_torus` — for a torus `T`, `G^ad = G^sc = 1`, `G̃ = T × G_m`, `ξ(t, λ) = λ²`
+  and `θ̃` is the projection to `G_m`; the splittings `θ̃ − (t, 0)`, `t ∈ X^*(T)^{Γ_K}`, are all
+  the characters of `T × G_m` defined over `K` that restrict to the identity on `G_m`.
+- `canonicalExtension_pgl_2` — for `PGL_2`, `Z^sc = μ_2 ⊂ SL_2` and `γ_G` is the identity of
+  `μ_2` (`δ` is the fundamental weight, with `δ(−1) = −1`); `[(h, λ)] ↦ λh` identifies
+  `G̃ = G^1` with `GL_2`, `ι` with the scalars and `ξ` with `det`. As there is no twisting element,
+  no character `r` of `GL_2` has `r(λ·1) = λ`: the characters are the powers of `det`, and
+  `det(λ·1) = λ²`.
+- `canonicalExtension_sl_2` — for `SL_2`, `G^1 = GL_2` as for `PGL_2`, and
+  `G̃ = {(g, h) ∈ SL_2 × GL_2 : h ∈ G_m·g}`; writing `h = λg` identifies `G̃` with `SL_2 × G_m`,
+  and `(g, λg) ↦ λ` is the splitting `θ̃ − (δ, 0)` given by the twisting element `δ = ϖ`.
+- `canonicalExtension_pgl_3` (non-example) — for `PGL_3`, `Z^sc = μ_3 ⊂ SL_3` and
+  `δ = α_1 + α_2 ∈ Q`, so `γ_G = 1`, `G̃ = PGL_3 × G_m` and `δ` is a twisting element. All of
+  `Z^sc` has to be divided out of `G^sc × G_m`: the quotient of `SL_3 × G_m` by a subgroup of order
+  at most `2`, such as the one generated by `(z, −1)` for a central `z` of order at most `2`,
+  maps onto `PGL_3` with kernel `μ_3 × G_m`, not `G_m`.
+
+**The dual of the canonical extension.** (*dual-of-canonical-extension*) Regard
+`2δ ∈ X^* = X_*(T̂)` as a cocharacter of `T̂`, `RootPairing.twoWeylCocharacter` of `Ψ_0(G)^∨` and
+`Δ^∨`, and let `ε_G : μ_2 → T̂` be its restriction to `μ_2 ⊂ G_m`; through
+`Hom(μ_2, T̂) = X^*/2X^*` it is the class of `2δ`, trivial iff `δ ∈ X^*`. Put
+`e_G = ε_G(−1) ∈ T̂(ℤ)`. Prove:
+(1) `ε_G` is central in `Ĝ`: each root `α^∨` of `Ĝ` composed with `2δ` is `u ↦ u^{2 ht(α^∨)}`
+(`RootPairing.charPoints_comp_cocharPoints_twoWeylCocharacter`), trivial on `μ_2`. It is fixed by
+the Galois action, which acts on the cocharacters of `T̂` through `μ_G`, and it does not change
+when `2δ` is replaced by `w(2δ)` for `w` in the Weyl group, as `w(2δ) − 2δ ∈ 2Q`
+(`TauCeti.smul_twoWeylVector_sub_twoWeylVector`). So `e_G` is a central element of order dividing
+`2`.
+(2) The pinned dual of the central isogeny `(c, ξ)` of *canonical-gm-extension*
+(*dual-isogenies-and-products* (1) and (2), the dual of `G_m` being `G_m` with trivial action) is a
+`Γ_K`-equivariant central isogeny `Ĝ × G_m → Ĝ̃` whose kernel is `μ_2`, embedded by
+`ζ ↦ (ε_G(ζ), ζ)`: the character lattice `X_*(T̃)` of `T̂̃` is the sublattice
+`{(μ, m) : m ≡ ⟨2δ, μ⟩ (mod 2)}` of `X_* ⊕ ℤ`, and the kernel `D((X_* ⊕ ℤ)/X_*(T̃))` of
+ReductiveGroups §9B.2 is the image of `μ_2` under the cocharacter `(2δ, 1)`. So
+`Ĝ̃ ≅ (Ĝ × G_m)/μ_2`, with `Γ_K` acting through the factor `Ĝ`.
+(3) `d : Ĝ̃ → G_m`, `[(g, z)] ↦ z²`, and `ĵ : Ĝ → Ĝ̃`, `g ↦ [(g, 1)]`, are `Γ_K`-equivariant
+homomorphisms of `ℤ`-group schemes. `d` is the character of `Ĝ̃` whose restriction to `T̂̃` is
+`ι ∈ X_*(T̃) = X^*(T̂̃)`, the dual of `ι`, and on `T̂` the cocharacter map of `ĵ` is `x ↦ (x, 0)`,
+the dual of `c`. The canonical twisting element `θ̃ ∈ X^*(T̃) = X_*(T̂̃)` is a `Γ_K`-fixed
+cocharacter of `T̂̃` with `d ∘ θ̃ = id`, since `⟨θ̃, ι⟩ = 1`.
+(4) `1 → Ĝ → Ĝ̃ → G_m → 1`, with the maps `ĵ` and `d`, is an exact sequence of `ℤ`-group schemes:
+`ĵ` identifies `Ĝ` with the kernel of `d`, not only up to identity components, and `θ̃` splits
+`d`. So for every commutative ring `R`, `ĵ` identifies `Ĝ(R)` with the kernel of `d` on `Ĝ̃(R)`,
+and `d` maps `Ĝ̃(R)` onto `R^×`.
+(5) For every commutative ring `R` the sequence
+`1 → μ_2(R) → Ĝ(R) × R^× → Ĝ̃(R) → R^×/R^{×2} → 1` is exact, the first map being
+`ζ ↦ (ε_G(ζ), ζ)` and the last `d` modulo squares. Over a field `k` of characteristic different
+from `2`, `μ_2(k) = {±1}` and the kernel is generated by `(e_G, −1)`; if moreover every element of
+`k^×` is a square, as for `k` algebraically closed, `Ĝ̃(k) = (Ĝ(k) × k^×)/⟨(e_G, −1)⟩`.
+([Buzzard–Gee], Proposition 5.3.3 and its proof, pp. 32–33, over `ℚ̄`: `e_G` is central and
+independent of the choices, and `Ĝ × G_m → Ĝ̃` is a Galois-equivariant surjection with kernel
+generated by `(e_G, −1)`. The form over `ℤ` with `μ_2`, which keeps the kernel in characteristic
+`2`, and (3)–(5) are derived here.)
+
+*Needs:* *canonical-gm-extension*; RG2.5.1 (*langlands-dual-group*, *galois-action-on-dual-group*);
+RG2.5.2 (*dual-isogenies-and-products*); ReductiveGroups §§9B.2 and 9D.1 (central quotients of
+pinned groups by diagonalizable subgroups of the torus; homomorphisms of diagonalizable groups over
+`ℤ`); Tau Ceti `RootPairing.twoWeylCocharacter`,
+`RootPairing.charPoints_comp_cocharPoints_twoWeylCocharacter`,
+`TauCeti.smul_twoWeylVector_sub_twoWeylVector`.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `dualCanonical_gl_n` — for `GL_n`, `2δ = (n−1, n−3, …, 1−n)`, `ε_G(ζ) = ζ^{n−1}·1` and
+  `e_G = (−1)^{n−1}`; `[(g, z)] ↦ (z^{n−1}g, z²)` is an isomorphism `(GL_n × G_m)/μ_2 ≅ GL_n × G_m`
+  carrying `d` to the second projection.
+- `dualCanonical_pgl_2` — for `PGL_2`, `Ĝ = SL_2`, `2δ` is the coroot `t ↦ diag(t, t⁻¹)` of
+  `SL_2`, `ε_G(ζ) = ζ·1` and `e_G = −1`; `[(g, z)] ↦ zg` is an isomorphism
+  `(SL_2 × G_m)/μ_2 ≅ GL_2` carrying `d` to `det`, as it must be, `G̃ = GL_2` being self-dual.
+  `diag(2, 1) ∈ GL_2(ℚ)` has determinant `2 ∉ ℚ^{×2}`, so it is not the image of a point of
+  `SL_2(ℚ) × ℚ^×`: the quotient of the groups of points is a proper subgroup of `Ĝ̃(ℚ)`.
+- `dualCanonical_sl_2` — for `SL_2`, `Ĝ = PGL_2` and `2δ = 2ϖ ∈ 2X^*`, so `ε_G = 1`, and
+  `[(g, z)] ↦ (g, z²)` is an isomorphism `(PGL_2 × G_m)/μ_2 ≅ PGL_2 × G_m` carrying `d` to the
+  second projection.
+- `dualCanonical_product` — for `G = G_1 × G_2`, `ε_G = (ε_{G_1}, ε_{G_2})`, and
+  `[(g_1, g_2, z)] ↦ ([(g_1, z)], [(g_2, z)])` is a `Γ_K`-equivariant isomorphism of `Ĝ̃` onto the
+  fibre product of `Ĝ̃_1` and `Ĝ̃_2` over `d_1` and `d_2`, carrying `d` to their common value.
+
+**The C-group.** (*c-group*) The C-group of `G` is the L-group of `G̃`, `^CG := ^LG̃` of
+*l-group*, in each of its forms: `^CG(R) = Ĝ̃(R) ⋊ Γ` with `Γ = Γ_K` (Galois form),
+`Γ = Gal(K'/K)` for a finite Galois `K'/K` through which `μ_G` factors (finite form; `μ_{G̃}`
+factors through the same quotients, being `μ_G` on `X^*` and fixing `ξ` and `θ̃`) or a group `W`
+acting through a homomorphism `W → Γ_K` (Weil form), and, for finite `Γ`, the group scheme
+`Ĝ̃ ⋊ Γ_ℤ` ([Buzzard–Gee], Definition 5.3.2, p. 32). Since `d` is fixed by the Galois action,
+`d(g, γ) = d(g)` defines a homomorphism `d : ^CG(R) → R^×`, trivial on the Galois section and
+natural in `R` (on `Ĝ̃ ⋊ Γ_ℤ`, a character), and `(g, γ) ↦ (ĵ(g), γ)` is an injective homomorphism
+`^LG(R) → ^CG(R)` over `Γ`. Prove: (1) the image of `^LG(R)` is the kernel of `d`, and
+`(d, pr) : ^CG(R) → R^× × Γ` is onto with kernel `ĵ(Ĝ(R))`. (2) The coefficient maps `mapCoeff`
+of *l-group* for `G̃` commute with `d` and with the inclusion of `^LG`. (3) The change of pinning
+of *l-group-change-of-pinning* for `G̃`, conjugation by an element of `Ĝ̃(k)`, preserves `d` and
+`ĵ(Ĝ(k))`, and an isomorphism `G ≅ G'` induces an isomorphism `^CG ≅ ^CG'` over `Γ` compatible
+with `d`. (4) A central isogeny `G' → G` induces the central isogeny `G̃' = G' ×_G G̃ → G̃`, which
+carries `ι'` to `ι`; its pinned dual (*dual-isogenies-and-products* (1)) gives a homomorphism
+`^CG(R) → ^CG'(R)` over `Γ` whose composite with `d'` is `d`. (5) For `G = G_1 × G_2`, `^CG(R)` is
+the fibre product of `^CG_1(R)` and `^CG_2(R)` over the maps `(d_i, pr)` to `R^× × Γ`
+(`dualCanonical_product`). (6) For an algebraically closed field `k` of characteristic different
+from `2`, `(e_G, 1)` is central in `^LG(k)` and
+`^CG(k) = (^LG(k) × k^×)/⟨((e_G, 1), −1)⟩`, with `d` the square of the second coordinate, by (5)
+of *dual-of-canonical-extension*. SmoothRepresentationsOfLocalGroups SR.4.2
+(*c-group-formulation*) uses this description for unramified groups over local fields, with
+algebraically closed coefficient fields of characteristic different from `p` and `2`; its
+`Σ*(−1)` is `e_G`.
+
+*Needs:* *dual-of-canonical-extension*; RG2.5.2 (*l-group*, *l-group-change-of-pinning*,
+*dual-isogenies-and-products*); Mathlib `SemidirectProduct.map`, `SemidirectProduct.rightHom`.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- `cGroup_gl_n` — for `GL_n` the Galois action on `Ĝ̃ ≅ GL_n × G_m` (`dualCanonical_gl_n`) is
+  trivial, so `^CG(R) ≅ GL_n(R) × R^× × Γ` over `Γ`, with `d` the projection to `R^×`.
+- `cGroup_torus` — for a torus `T`, `[(t, z)] ↦ (t, z²)` identifies `Ĝ̃` with `T̂ × G_m`, `Γ`
+  acting on `T̂` alone, so `^CT(R) ≅ ^LT(R) × R^×` with `d` the projection to `R^×`.
+- `cGroup_pgl_2` — for split `PGL_2`, `^CG(R) ≅ GL_2(R) × Γ` with `d = det`, and `^LG(R)` is
+  `SL_2(R) × Γ`, the kernel of `d`. Through the isomorphism of `dualCanonical_pgl_2` the
+  cocharacter `θ̃` is `z ↦ diag(z, 1)`, a section of `det`, and `d` takes the value `2` on
+  `^CG(ℚ)` although no point of `SL_2(ℚ) × ℚ^×` has image of determinant `2`.
+
+### RG2.5.4 L-homomorphisms
+
+**L-homomorphisms.** (*l-homomorphism*) In this section `K` is any field,
+with no valuation assumed. Let `H` and `G` be connected reductive over `K`, with pinned duals `Ĥ`
+and `Ĝ` and pinned actions `μ̂_H` and `μ̂_G` (RG2.5.1, *galois-action-on-dual-group*). Let `W` be a topological group with a continuous homomorphism `W → Γ_K`, where `Γ_K` is Mathlib's
+`Field.absoluteGaloisGroup K` with its Krull topology: `W = Γ_K` for the Galois form, a Weil group
+for the Weil form. Let `E` be a Hausdorff topological field of coefficients. Examples are
+`E = ℂ` for the complex L-groups of automorphic representations, and `E = ℚ̄_ℓ` with its
+`ℓ`-adic topology for the Galois-form L-groups of `ℓ`-adic Galois representations. Neither `W` nor
+`E` is fixed below. Give `Ĝ(E)` the point topology of RG2.0, and give `^LG(E) = Ĝ(E) ⋊ W`
+(RG2.5.2, *l-group*, with the action pulled back to `W`) the product topology. The action factors through
+the finite image of `μ̂_G`, so it is trivial on an open subgroup of `W` and `^LG(E)` is a
+topological group.
+
+**Semisimple elements.** Let `E` be perfect. The image `μ̂_G(W)` is a finite group of automorphisms
+of `Ĝ`, so `Ĝ_E ⋊ μ̂_G(W)` is an affine algebraic group over `E`, with `μ̂_G(W)` a constant finite
+group. An element `(g, w)` of `^LG(E)` is *semisimple* if its image `(g, μ̂_G(w))` in the `E`-points
+of this group is semisimple, that is, equal to its semisimple part in the Jordan decomposition of
+ReductiveGroups §4.1. When `E` has characteristic zero there is an equivalent form: for one, hence
+every, `n ≥ 1` such that `w^n` acts trivially on `Ĝ`, the element
+`N = g · μ̂_G(w)(g) ⋯ μ̂_G(w^{n−1})(g)` of `Ĝ(E)`, for which `(g, w)^n = (N, w^n)`, is semisimple.
+
+An *L-homomorphism* `^LH(E) → ^LG(E)` over `W` is a pair `(f, a)` with the following
+components.
+
+- `f : Ĥ_E → Ĝ_E` is a homomorphism of `E`-group schemes.
+- `a : W → Ĝ(E)` is a continuous 1-cocycle, `a(ww') = a(w) μ̂_G(w)(a(w'))`.
+
+They must satisfy `Int(a(w)) ∘ μ̂_G(w) ∘ f = f ∘ μ̂_H(w)` as morphisms of `E`-group schemes, for
+every `w ∈ W`. The *point homomorphism* of `(f, a)` is `ρ(h, w) = (f(h) a(w), w)`. It is a
+continuous group homomorphism `^LH(E) → ^LG(E)` with `pr ∘ ρ = pr`, and the L-homomorphism is
+written ρ when no confusion arises. Two L-homomorphisms are *equivalent* if they differ by
+conjugation by some `g ∈ Ĝ(E)`, which replaces `(f, a)` by
+`(Int(g) ∘ f, w ↦ g a(w) μ̂_G(w)(g)⁻¹)`. When `E` has characteristic zero, an L-homomorphism is
+*admissible* if `ρ(1, w)` is semisimple for every `w ∈ W`. No admissibility
+condition is defined in positive characteristic. There, `(1, w)` is semisimple only when the order
+of the automorphism by which `w` acts is nonzero in `E`, so even the identity can fail the
+condition.
+
+Let `ι : W' → W` be a continuous homomorphism, with `W'` mapping to `Γ_K` through `W`. The
+*pull-back* `ι^*(f, a) = (f, a ∘ ι)` is an L-homomorphism over `W'`. The pull-back along
+`W_K → Γ_K` of an L-homomorphism of Galois forms is its *inflation* to the Weil form, and the
+pull-back along a local Weil map is its *restriction* to that place. For a continuous field
+homomorphism `E → E'`, the *base change* of `(f, a)` is `(f_{E'}, a_{E'})` over `E'`,
+where `a_{E'}` is `a` followed by the coefficient map `Ĝ(E) → Ĝ(E')` (Tau Ceti's
+`AlgHom.mapValue`), which is continuous by RG2.0 *affine-point-topology-functoriality*.
+([Borel], §15.1, p. 54, for `E = ℂ` and `W = Γ_K`; [Arthur 2003], §4, p. 44.)
+
+Prove the following.
+
+- Semisimple elements, for `E` perfect. Semisimplicity is invariant under conjugation in `^LG(E)`,
+  and the product of two commuting semisimple elements is semisimple. If `n` is nonzero in `E`,
+  then `x^n` is semisimple exactly when `x` is. The element `(1, w)` is semisimple exactly when the
+  order of `μ̂_G(w)` is nonzero in `E`. In characteristic zero the two descriptions above agree.
+- The identity `(id, 1)` is an L-homomorphism. The composite `(f', a') ∘ (f, a)` is
+  `(f' ∘ f, w ↦ f'(a(w)) a'(w))`, whose point homomorphism is the composite of the point
+  homomorphisms. Composites and `Ĝ(E)`-conjugates of L-homomorphisms are L-homomorphisms, and pull-back
+  and base change are compatible with composition and conjugation. When `E` has characteristic
+  zero, the identity is admissible, and composites, conjugates, pull-backs and base changes to
+  fields of characteristic zero preserve admissibility.
+- If `E` is infinite, `(f, a)` is determined by its point homomorphism. Every continuous
+  homomorphism `^LH(E) → ^LG(E)` with `pr ∘ ρ = pr`, whose restriction to `Ĥ(E)` is the map on
+  `E`-points of a homomorphism `Ĥ_E → Ĝ_E`, is the point homomorphism of a unique L-homomorphism.
+  Proof route: `Ĥ(E)` is Zariski dense in `Ĥ_E`, because the big cell of the split group is an
+  open subscheme isomorphic to a product of copies of `G_a` and `G_m`. Hence the compatibility
+  identity on `E`-points holds as an identity of morphisms.
+- If `E` has characteristic zero, an admissible L-homomorphism maps semisimple elements of
+  `^LH(E)` to semisimple elements of `^LG(E)`. It therefore maps semisimple `Ĥ(E)`-conjugacy
+  classes to semisimple `Ĝ(E)`-conjugacy classes. Proof route: for a semisimple `x = (h, w)`,
+  choose `n ≥ 1` such that `w^n` acts trivially on `Ĥ` and on `Ĝ`. Then `x^n = (N, w^n)` with
+  `N ∈ Ĥ(E)` semisimple, and `ρ(x)^n = (f(N) a(w^n), w^n)`. Here `f(N)` is semisimple because `f`
+  is algebraic, `a(w^n)` is semisimple because `ρ(1, w^n)` is, and the two commute by the
+  compatibility identity. Conclude with the first item: products of commuting semisimple
+  elements are semisimple, and `ρ(x)` is semisimple because `ρ(x)^n` is.
+- For `E = ℂ`, every L-homomorphism of Galois forms is admissible, and so is its inflation. Proof
+  route: let `U` be an open normal subgroup of `Γ_K` acting trivially on `Ĝ`. On `U`, `a` is a
+  continuous homomorphism from a profinite group to `Ĝ(ℂ)`, which is a topological subgroup of
+  some `GL_n(ℂ)`. So its kernel is open, by
+  `ContinuousMonoidHom.isOpen_ker_of_compactSpace_of_totallyDisconnectedSpace`, and `a` takes
+  finitely many values. The homomorphism `w ↦ (a(w), μ̂_G(w))` to the `ℂ`-points of
+  `Ĝ_ℂ ⋊ μ̂_G(Γ_K)` therefore has finite image, and elements of finite order are semisimple in
+  characteristic zero. For `E = ℚ̄_ℓ` the statement is false; see the Checks.
+- Inflation is injective when `W_K → Γ_K` has dense image, as it does for the Weil groups of local
+  and global fields, because `Ĝ(E)` is Hausdorff.
+
+*Needs:* RG2.5.2 (*l-group*); RG2.5.1 (*galois-action-on-dual-group*); RG2.0 *affine-point-topology*;
+RG2.0 *affine-point-topology-functoriality*; RG2.0 *affine-point-topology-embedding*;
+RG2.0 *points-topological-group*; ReductiveGroups §4.1 (Jordan decomposition); ReductiveGroups §9B.1 (the integral big cell); Tau Ceti `AlgHom.mapValue`,
+`ContinuousMonoidHom.isOpen_ker_of_compactSpace_of_totallyDisconnectedSpace`; Mathlib
+`Field.absoluteGaloisGroup`, `ContinuousMonoidHom`.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- *lHom_GL1_characters*: take `H` trivial and `G = GL₁`. The L-homomorphisms over `W` are the
+  pairs `(1, χ)` for the continuous characters `χ : W → Eˣ`, with point homomorphisms
+  `w ↦ (χ(w), w)`. When `E` has characteristic zero, all are admissible. Only `χ = 1` comes from
+  RG2.5.2's functoriality, so the cocycle `a` is not redundant.
+  In the Galois form with `E = ℂ` these characters have finite order. With `E = ℚ̄_ℓ` they need
+  not: the `ℓ`-adic cyclotomic character is one.
+- *lHom_unipotent_not_admissible* (non-example): let `E` have characteristic zero, take `H`
+  trivial, `G = GL₂`, and a nonzero continuous homomorphism `ν : W → E` to the additive group. Then
+  `w ↦ (!![1, ν(w); 0, 1], w)` is the point homomorphism of an L-homomorphism that is not
+  admissible. For `E = ℂ` and a Weil group, `ν = log‖·‖` is an example; for `E = ℂ` and
+  `W = Γ_K` there is none, since `Γ_K` is profinite. For `K = ℚ`, `W = Γ_ℚ` and `E = ℚ̄_ℓ`,
+  `ν = log_ℓ ∘ χ_cyc` is an example, with `χ_cyc` the `ℓ`-adic cyclotomic character and `log_ℓ`
+  the `ℓ`-adic logarithm. So with `ℓ`-adic coefficients a Galois-form L-homomorphism need not be
+  admissible.
+- *lHom_semisimple_char_two* (non-example): take `K = ℝ`, `G` the norm-one torus of `ℂ/ℝ`,
+  `W = Γ_ℝ` and `E = 𝔽̄₂` with the discrete topology. The nontrivial element c of `W` acts on
+  `Ĝ = G_m` by inversion, an automorphism of order two. So `(1, c)` has order two in
+  the points of `Ĝ_E ⋊ C₂`; it is unipotent and not semisimple, and the identity would fail admissibility; this
+  is why admissibility is defined only in characteristic zero.
+- *lHom_frobenius_not_determined* (non-example): take `E = 𝔽_q`, trivial `W` and
+  `H = G = GL₁`. The pairs `(id, 1)` and `(t ↦ t^q, 1)` have the same point homomorphism, since
+  `t^q = t` on `𝔽_qˣ`, but their base changes to `𝔽_{q²}` differ. So over a finite field `f` is
+  not determined by the point homomorphism, and it must be part of the data.
+- *lHom_conj_not_algebraic* (non-example): take `E = ℂ` and `H = G = GL₁`. The map
+  `(z, w) ↦ (z̄, w)` is a continuous homomorphism over `W`. It is the point homomorphism of no
+  L-homomorphism, because complex conjugation on `ℂˣ` is not algebraic.
+- *lHom_projection* (non-example): take `H = G = GL₁` and nontrivial `W`. The map
+  `(z, w) ↦ (z, 1)` is a continuous homomorphism that is algebraic on `Ĥ(E)`, but it does not lie
+  over `W`. It is the point homomorphism of no L-homomorphism: a map of dual groups alone does not
+  determine one.
 
 ### Examples
 
@@ -7156,25 +7339,29 @@ transposition without inverse).
 ### Dependencies
 
 RG2.0a for Weil restrictions and norm tori; RG2.1 for `π₁(G)` and z-extensions; ReductiveGroups
-layers 7 and 9; ClassFieldTheory layer 9 for the Weil group; Mathlib `RootPairing`,
+layers 7 and 9; ReductiveGroups §§3.3, 4.2, 6.1, 9D.1 and 9D.5 for RG2.5.3; ClassFieldTheory
+layer 9 for the Weil group; Mathlib `RootPairing`,
 `MulAction.stabilizer` and `SemidirectProduct`; Tau Ceti `TauCeti.Pinning`,
 `TauCeti.DiagonalizableGroup.pointsMulEquiv`, `AlgHom.mapValue`,
 `TauCeti.CommHopfAlgCat.centerGroupScheme`, `TauCeti.RootPairingIsogeny`,
-`TauCeti.CommHopfAlgCat.IsCentralIsogeny`.
+`TauCeti.CommHopfAlgCat.IsCentralIsogeny`, and, for RG2.5.3, `TauCeti.twoWeylVector`,
+`TauCeti.coroot'_twoWeylVector`, `TauCeti.smul_twoWeylVector_sub_twoWeylVector`,
+`TauCeti.smul_two_smul_sub_twoWeylVector_of_forall_coroot'_eq_one`, `RootPairing.twoWeylCocharacter`
+and `RootPairing.charPoints_comp_cocharPoints_twoWeylCocharacter`.
 
 ## Downstream consumers
 
-AdelicAlgebraicGroups consumes RG2.0 (AA.0–AA.1: the evaluation topology
+AdelicAlgebraicGroups consumes RG2.0 (AdelicAlgebraicGroups Layers 0–1: the evaluation topology
 `PointTopology.instTopologicalSpaceWithConv`, the `T2Space`, `TotallyDisconnectedSpace`,
 `LocallyCompactSpace` and `SecondCountableTopology` instances, *PointTopology.isTopologicalGroup*, the compact open integral
 points *PointTopology.isOpenEmbedding_integralPoints* and `compactSpace_integralPoints`, and the
-congruence subgroups *CongruenceSubgroup.subgroup*; AA.2.4: *smooth-group-analytic-charts*
-with its tangent and Haar-Jacobian comparisons), RG2.0a (AA.1: `WeilRestriction.functor`,
+congruence subgroups *CongruenceSubgroup.subgroup*; AdelicAlgebraicGroups §2.4: *smooth-group-analytic-charts*
+with its tangent and Haar-Jacobian comparisons), RG2.0a (AdelicAlgebraicGroups Layer 1: `WeilRestriction.functor`,
 *WeilRestriction.Res*, *WeilRestriction.homEquiv*, *WeilRestriction.ResHopf* with
 *WeilRestriction.instHopfAlgebraRes*, *WeilRestriction.pointsMulEquiv*, *WeilRestriction.mapHopf*
 and the Deligne torus), the integral Iwasawa decomposition of RG2.4
-(AA.3: `G(F_v) = K_v P(F_v)` with `K_v ∩ P(F_v) = P(O_v)` at almost all places) and the Kneser–Tits
-consequence that `G(E)` has no proper subgroup of finite index (AA.4). AA.2.2 consumes RG2.4
+(AdelicAlgebraicGroups Layer 3: `G(F_v) = K_v P(F_v)` with `K_v ∩ P(F_v) = P(O_v)` at almost all places) and the Kneser–Tits
+consequence that `G(E)` has no proper subgroup of finite index (AdelicAlgebraicGroups Layer 4). AdelicAlgebraicGroups §2.2 consumes RG2.4
 `LocalIntegration.modularCharacter_eq_adjointModulus` and *parabolic-adjoint-determinant*.
 It states the adelic and `F_v` instances of RG2.0 and RG2.0a itself.
 SmoothRepresentationsOfLocalGroups consumes the local
@@ -7191,14 +7378,338 @@ hyperspecial vertices and tame realizations of RG2.3, and the admissible sets of
 roadmaps on types for tame groups (Adler–Roche forms, tameness of tori), z-embeddings and central
 pushouts `G ×_Z T`, affine Grassmannians and local models cite RG2.2–RG2.5 for the building, the
 Moy–Prasad filtrations, the Iwahori–Weyl combinatorics and the L-group.
+ShimuraVarietiesPartII §5.4 uses RG2.3.10 (*fixer-stable-lattices*) for a lattice to which a Hodge
+embedding over `ℚ_p` extends from the full fixer scheme of a very special point.
+GanGrossPrasadUnitaryGroups §§1.1, 1.3 and 3.4 use RG2.0a.4 (*etale-hermitian-modules*, *unitary-group-scheme*), and SmoothRepresentationsOfLocalGroups §SR.3.5 uses it for unitary groups.
+
+## Scope and ownership
+
+The roadmap owns, layer by layer:
+
+- RG2.0: affine point topology over topological rings, including the adelic case used by
+  AdelicAlgebraicGroups; scheme point topology over local topological rings whose units are open
+  and whose inversion is continuous in the subspace topology; local analytic charts, tangent
+  comparison and Haar Jacobians in characteristic zero and positive characteristic; integral points
+  and congruence subgroups; the completed maximal unramified extension `Ĕ` with its Frobenius. It does
+  not own adeles, Haar measures on restricted products or arithmetic quotients, and it does not
+  state the compatibility of the scheme point topology with fibre products, the transcendence
+  degree of `Ĕ` over `E` in equal characteristic, or a Witt-vector description of `O_Ĕ` for
+  `E ≠ ℚ_p`.
+- RG2.0a: restriction of scalars for affine schemes along finite locally free maps and its field
+  specialization, with affine representability, fibre-product preservation, formal smoothness,
+  smoothness and closed immersions; norm tori and abstract quotients of roots-of-unity
+  point groups; the Deligne torus. Restriction of scalars for non-affine schemes, general projective
+  parameter spaces and algebraic spaces lie outside this roadmap, as do the preservation by
+  restriction of scalars of étale and surjective maps and of open immersions, its
+  commutation with centres and derived groups, and the multiplicities of the
+  relative roots of a Weil-restricted group.
+- RG2.1: valued structure only — valuations of root data, apartments, affine roots, the affine Weyl
+  group, `π₁(G)`, z-extensions and the Kottwitz homomorphism. The unvalued relative root system and
+  the absolute root datum with Galois action are the Reductive groups roadmap's; RG2.1.2 states from
+  the coordinate Hopf algebra only the objects of that theory which the valued theory consumes
+  (`GeometricRoots`, `LocalRootData`, `AbsoluteRootData`). The vanishing of `κ_G` on unipotent
+  elements is not stated.
+- RG2.2: the Bruhat–Tits building, its axioms, metric, fixed points, facets and fixers, unramified
+  descent, functoriality for finite extensions, central surjections and Levi inclusions, the
+  lattice-chain models and the tree of `SL_2`. Uniqueness and Galois
+  equivariance of toral embeddings into the building of `GL_n` for non-split groups are not stated.
+- RG2.3: smooth affine and reductive models, Néron lft models of tori over discrete valuation rings, Bruhat–Tits and parahoric group
+  schemes, hyperspecial vertices, Moy–Prasad filtrations, Lang's theorem, level subgroups, tame
+  descent of buildings and twisted Levi subgroups. RG2.3 is
+  the single owner in Tau Ceti of Lang's theorem for connected smooth groups over finite fields, of
+  the Moy–Prasad filtrations and of the parahoric group schemes; it does not own affine Grassmannians,
+  local models or Schubert varieties. It also owns Lang's theorem for inverse limits of smooth
+  connected groups over finite fields; it does not state it for torsors under smooth models with
+  connected special fibre.
+- RG2.4: the decompositions of `G(E)`, the Iwahori–Weyl combinatorics up to admissible sets,
+  the local adjoint-modulus formula and the algebraic parabolic adjoint determinant identity. The
+  Hecke algebras, the Satake isomorphism and the smooth representations built on them belong to the
+  representation-theoretic roadmaps that cite this one.
+- RG2.5: the dual group, its Galois action, the abstract L-group functors and the finite
+  semidirect-product group scheme, with their pointwise comparisons and standard Levi subgroups
+  over coefficient fields; L-homomorphisms of topological L-groups, in every form and over every
+  topological coefficient field, with their admissibility, pull-back, inflation and base change
+  (RG2.5.4); twisting elements, the canonical `G_m`-extension `G̃` of a connected
+  reductive group with its canonical twisting element, the dual `Ĝ̃ = (Ĝ × G_m)/μ_2` with
+  `d : Ĝ̃ → G_m`, and the C-group `^CG = ^LG̃`. Spaces of Langlands parameters, Weil–Deligne parameters and the moduli of L-parameters are not part of this
+  roadmap; neither is Shapiro's lemma comparing parameters of a Weil restriction with those of the
+  original group, nor, for an arbitrary z-extension, the dual embedding `Ĝ ↪ Ĝ̃` as a morphism of
+  `ℤ`-group schemes (RG2.5.3 constructs it for the canonical `G_m`-extension).
+
+The associated-parahoric interface in RG2.3 is restricted to central surjections. The following
+constructions lie outside this roadmap:
+
+- `associatedParahoricAdjoint`: association for arbitrary identified adjoint groups, independence
+  of central lifts, and the corresponding morphism and composition API. The source for association
+  is [Kisin–Zhou], §2.3.1, arXiv v2 pp. 11–12. The retained `associatedParahoric` uses the apartment
+  map of a specified central surjection.
+- `r-smooth-torus`: the closure in the restriction of scalars of a non-affine lft Néron model,
+  R-smoothness of tori and centralizers, and its independence and base-change criteria
+  ([Kisin–Zhou], §2.4.2, Def. 2.4.3, p. 13; [Kisin–Pappas–Zhou], §2.1.4, arXiv v3 p. 11).
+  The R-smoothness criteria and Néron closed-immersion
+  results of Lem. 2.4.4 and Prop. 2.4.6, pp. 13–14, are also outside the scope. The lft,
+  finite-type and connected Néron models themselves remain in RG2.3.2.
+- `centralExtension_exact_rSmooth`: the smooth schematic kernel, its components and fppf exact
+  sequence for an R-smooth torus kernel ([Kisin–Zhou], §2.4.12, Prop. 2.4.13 and proof,
+  pp. 17–18). The split-kernel specialization `centralExtension_exact_split` remains in RG2.3.4.
+- `fixer_closedImmersion_of_rSmooth`: fixer immersions under a closed immersion inducing an
+  isomorphism of derived groups, and under finite separable field extension ([Kisin–Zhou],
+  §2.4.7, Prop. 2.4.8, §2.4.9 and Prop. 2.4.10, pp. 15–16). The latter proposition imposes
+  `p > 2`; Prop. 2.4.8 and Prop. 2.4.13 do not. The R-smoothness and Hodge-intersection
+  consequences in [Kisin–Pappas–Zhou], Lems. 7.2.11 and 7.2.13, arXiv v3 pp. 84–85,
+  are outside the scope as well.
+
+Types for tame groups (Adler–Roche forms and tameness of tori), z-embeddings and central pushouts
+`G ×_Z T`, and the identification of the affine Grassmannian embeddings of Zhu are deliberately not
+here; they belong to later roadmaps which cite RG2.2–RG2.5.
+
+Seven Tau Ceti roadmaps are cited by layer. The Reductive groups roadmap supplies the functor of
+points and the three-way dictionary (layer 0), Lie algebras and the adjoint representation
+(layer 2), identity components, quotients and exact sequences (layer 3), character modules of groups
+of multiplicative type (layer 4; their Galois action is layer 7), unipotent radicals (layer 5),
+reductivity and semisimplicity with simply connected covers and central isogenies (layer 6), the
+structure theory (layer 7) and the pinned Chevalley–Demazure group schemes over `ℤ` with their
+isomorphism theorem (layer 9). The Local fields and ramification roadmap supplies finite extensions
+and the extension of the valuation (layer 0), the maximal unramified extension with its Frobenius
+(layer 2), and tame ramification (layer 3). The Modular curves roadmap, layer 0F, supplies the
+affine finitely presented Hom scheme along a finite locally free map, which RG2.0a extends to
+arbitrary affine targets. On finitely presented targets, identify the representing object
+and point adjunction with that Hom-scheme supplier by Yoneda, compatibly with base change,
+rather than introducing a second Hom-scheme carrier. Its layer 4D supplies strict henselisation. The Root systems roadmap supplies Coxeter combinatorics for a general Coxeter system
+(layer 3) and chambers with the fundamental domain (layer 4). The Profinite and pro-p groups
+roadmap, layer 3, supplies pro-p groups, and the Class field theory roadmap, layer 9, the local Weil
+group for the Weil form of the L-group. MassFormula, Layer 2, supplies the DVR lattice index
+and the regular-Haar linear image law used by the positive-characteristic analytic charts.
+
+## Exact supplier contracts
+
+| Object | Exact supplier | File |
+| --- | --- | --- |
+| Dual pairing and double flip | `RootPairing.flip`, `RootPairing.flip_flip` | `Mathlib/LinearAlgebra/RootSystem/Defs.lean` |
+| Dual base and support | `RootPairing.Base.flip`, `RootPairing.Base.flip_support` | `Mathlib/LinearAlgebra/RootSystem/Base.lean` |
+| Points of the dual torus | `TauCeti.DiagonalizableGroup.pointsMulEquiv` | `TauCeti/Algebra/AlgebraicGroup/DiagonalizableGroup/Basic.lean` |
+| Sum of the positive roots, its coroot pairings and Weyl translates; the cocharacter `2ρ^∨` | `TauCeti.twoWeylVector`, `TauCeti.coroot'_twoWeylVector`, `TauCeti.smul_twoWeylVector_sub_twoWeylVector`, `TauCeti.smul_two_smul_sub_twoWeylVector_of_forall_coroot'_eq_one`, `RootPairing.twoWeylCocharacter`, `RootPairing.charPoints_comp_cocharPoints_twoWeylCocharacter` | `TauCeti/LinearAlgebra/RootSystem/Weyl/Vector.lean`, `TauCeti/Algebra/AlgebraicGroup/SplitTorus/RootDatum/TwoWeylCocharacter.lean` |
+| L-group projection, inclusion, section, multiplication | `SemidirectProduct.rightHom`, `SemidirectProduct.inl`, `SemidirectProduct.inr`, `SemidirectProduct.mul_left` | `Mathlib/GroupTheory/SemidirectProduct.lean` |
+| Projection surjectivity and kernel | `SemidirectProduct.rightHom_surjective`, `SemidirectProduct.range_inl_eq_ker_rightHom` | `Mathlib/GroupTheory/SemidirectProduct.lean` |
+| Section and split product | `SemidirectProduct.rightHom_comp_inr`, `SemidirectProduct.mulEquivProd` | `Mathlib/GroupTheory/SemidirectProduct.lean` |
+| Norm on units | `TauCeti.Algebra.normUnits`, `TauCeti.Algebra.coe_normUnits` | `TauCeti/RingTheory/Norm/Units.lean` |
+| Completion of a uniform space and its dense inclusion | `UniformSpace.Completion`, `UniformSpace.Completion.denseRange_coe` | `Mathlib/Topology/UniformSpace/Completion.lean` |
+| Extension of a continuous ring automorphism to completion | `UniformSpace.Completion.mapRingEquiv` | `Mathlib/Topology/Algebra/UniformRing.lean` |
+| Valuation comparison on completion | `UniformSpace.Completion.coe_vle_coe_iff` | `Mathlib/Topology/Algebra/ValuativeRel/Completion.lean` |
+| Maximal unramified extension, its adjoin presentation and its Frobenius | `TauCeti.maximalUnramifiedExtension`, `TauCeti.maximalUnramifiedExtension_eq_adjoin`, `TauCeti.maximalUnramifiedFrobenius`, `TauCeti.eq_maximalUnramifiedFrobenius_iff`, `TauCeti.fixedField_zpowers_maximalUnramifiedFrobenius` | `TauCeti/NumberTheory/LocalField/Unramified/Maximal.lean` |
+| Points of a closed subgroup given by a Hopf ideal | `TauCeti.CommHopfAlgCat.quotientPointsSubgroup`, `TauCeti.CommHopfAlgCat.mem_quotientPointsSubgroup_iff` | `TauCeti/Algebra/AlgebraicGroup/HopfIdeal/Points/Basic.lean` |
+| Adjoint action on counit derivations | `Derivation.adDerivation` | `TauCeti/Algebra/AlgebraicGroup/Tangent/Adjoint.lean` |
+| Maps of points along Hopf maps and coefficient maps | `BialgHom.mapDomain`, `AlgHom.mapValue` | `TauCeti/Algebra/AlgebraicGroup/Hopf/Map.lean`, `TauCeti/Algebra/AlgebraicGroup/FunctorOfPoints.lean` |
+| Points after base change | `TauCeti.AlgHom.baseChangePointsMulEquiv` | `TauCeti/Algebra/AlgebraicGroup/BaseChange/Basic.lean` |
+| Root groups of `GL_n` and their conjugation by the diagonal torus | `TauCeti.transvectionHom`, `TauCeti.diagGL_mul_transvectionUnit_mul_inv` | `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Transvection.lean` |
+| Diagonal torus and root subgroups of `GL_n` | `TauCeti.GeneralLinear.diagonalTorusDefiningIdeal`, `TauCeti.GeneralLinear.isMaximalTorus_diagonalTorusDefiningIdeal`, `TauCeti.GeneralLinear.DiagonalRootIndex`, `TauCeti.GeneralLinear.rootSubgroup` | `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/DiagonalTorus/Maximal.lean`, `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/Root/Datum.lean`, `TauCeti/Algebra/AlgebraicGroup/GeneralLinear/Root/Subgroup.lean` |
+| Extension of a valuative relation and the decomposition group | `ValuativeExtension`, `ValuationSubring.decompositionSubgroup` | `Mathlib/RingTheory/Valuation/ValuativeRel/Basic.lean`, `Mathlib/RingTheory/Valuation/RamificationGroup.lean` |
+| Coinvariants of a representation and quotient representations | `Representation.Coinvariants`, `Representation.quotientToCoinvariants`, `Representation.quotient` | `Mathlib/RepresentationTheory/Coinvariants.lean`, `Mathlib/RepresentationTheory/Basic.lean` |
+| Induced maps of quotient groups | `QuotientGroup.map` | `Mathlib/GroupTheory/QuotientGroup/Defs.lean` |
+| Lower closure and transport by an order isomorphism | `lowerClosure`, `lowerClosure_image` | `Mathlib/Order/UpperLower/Closure.lean` |
+| Modular character of a locally compact group | `MeasureTheory.Measure.modularCharacter` | `Mathlib/MeasureTheory/Group/ModularCharacter.lean` |
+| DVR lattice indices and linear Haar images | MassFormula, Layer 2 (target-level supplier): the image-lattice index and regular-Haar scaling law | `MassFormula/README.md`, Layer 2; RG2.0 supplies denominator clearing, normalized-absolute-value comparison and the inverse-map pushforward adapter, followed by positive-characteristic nonlinear charts. |
+
+*NormTorus.norm* differs from the units norm by swapping `k' ⊗[k] R` to `R ⊗[k] k'`
+before taking the norm over `R`. The affine point topology here allows general topological
+coefficient rings, whereas `TauCeti.Toric.affinePointTopology` in
+`TauCeti/Geometry/Toric/Analytic/AffinePoint.lean` concerns complex points of affine toric varieties.
+`Model.closure` in `TauCeti/AlgebraicGeometry/Curves/StableReduction/Model/Closure.lean`
+is specific to curve models; it does not supply the general affine Hopf-ideal closure in RG2.3.
+
+The following interfaces use Tau Ceti objects at the pin or an explicit presentation of them.
+`MaxUnramifiedCompletion.Unramified` abbreviates
+`TauCeti.maximalUnramifiedExtension E (AlgebraicClosure E)`, whose presentation is supplied by
+`TauCeti.maximalUnramifiedExtension_eq_adjoin`, and `unramifiedFrobenius` is
+`TauCeti.maximalUnramifiedFrobenius` on it (`TauCeti/NumberTheory/LocalField/Unramified/Maximal.lean`).
+Scalar extension of a Hopf ideal uses `TauCeti.CommHopfAlgCat.baseChangeHopfIdeal` and
+`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_toIdeal`
+(`TauCeti/Algebra/AlgebraicGroup/HopfIdeal/BaseChange.lean`). The derived subgroup uses
+`TauCeti.CommHopfAlgCat.derivedDefiningIdeal`,
+`TauCeti.CommHopfAlgCat.commutator_mem_derivedPointsSubgroup` and
+`TauCeti.CommHopfAlgCat.derivedDefiningIdeal_eq_augmentation_iff_isCocomm`
+(`TauCeti/Algebra/AlgebraicGroup/Derived/Basic.lean`). A formalization of these targets imports
+these modules directly.
+*SchematicClosure.closureIdeal* at the zero ideal is `TauCeti.scalarTorsionIdeal`, with Hopf form
+`TauCeti.HopfIdeal.scalarTorsion` (`TauCeti/RingTheory/Ideal/ScalarTorsion.lean`,
+`TauCeti/Algebra/HopfAlgebra/HopfIdeal/ScalarTorsion.lean`). *IntegralModel.SmoothModel.IsReductive*
+is the two-fibre form of `TauCeti.reductiveCommHopfAlgPropertyOver`
+(`TauCeti/Algebra/AlgebraicGroup/Reductive/Over.lean`). Contraction by a cocharacter is membership
+in Tau Ceti's `TauCeti.Cocharacter.unipotent`, with `TauCeti.Cocharacter.mem_unipotent_iff`
+and `TauCeti.Cocharacter.unipotent_eq_bot`
+(`TauCeti/Algebra/AlgebraicGroup/Dynamic/Parabolic.lean`),
+and the torus of *GLBuilding.standardData* is `TauCeti.GeneralLinear.diagonalTorusDefiningIdeal`.
+*BruhatTits.IsMinuscule* is the root-pairing condition on an arbitrary coweight, whereas
+`TauCeti.IsMinuscule` (`TauCeti/Algebra/Lie/HighestWeight/Minuscule.lean`) concerns dominant weights.
+
+
+The integral chamber, dominance cone and Weyl vector use `TauCeti.dominantChamber`
+(`TauCeti/LinearAlgebra/RootSystem/Chamber.lean`),
+`TauCeti.existsUnique_mem_orbit_inter_dominantChamber_of_finite_weylGroup`
+(`TauCeti/LinearAlgebra/RootSystem/FundamentalDomain.lean`), `TauCeti.posRootCone`
+(`TauCeti/LinearAlgebra/RootSystem/Positive.lean`) and `TauCeti.twoWeylVector`
+(`TauCeti/LinearAlgebra/RootSystem/Weyl/Vector.lean`), applied to the flipped pairing and a base.
+
+### From Mathlib
+
+Mathlib supplies nonarchimedean local fields with their valuative relation and the compactness of
+closed balls (`IsNonarchimedeanLocalField`, `IsNonarchimedeanLocalField.isCompact_closedBall`,
+`Valuation`), henselian rings, topological groups and open subgroups (`OpenSubgroup`), module
+topologies (`IsModuleTopology`), uniform completions (`UniformSpace.Completion`), Witt vectors
+(`WittVector.isDiscreteValuationRing`, `FractionRing (WittVector p k)`,
+`WittVector.FractionRing.frobenius`), the continuity of polynomial evaluation
+(`MvPolynomial.continuous_eval`), the units embedding `Units.isEmbedding_embedProduct` and the
+determinant criterion `Matrix.isUnit_iff_isUnit_det`, the algebra categories `CommAlgCat` and
+`CommHopfAlgCat`, representability (`CategoryTheory.Functor.RepresentableBy`), tensor products of
+algebras (`Algebra.TensorProduct.map`, `Algebra.TensorProduct.basis`, `Algebra.TensorProduct.assoc`,
+`Algebra.TensorProduct.cancelBaseChange`), duals (`Module.Dual`), finiteness and smoothness of
+algebras (`Algebra.FiniteType`, `Algebra.FinitePresentation`, `Algebra.FormallySmooth`,
+`Algebra.Smooth`, `Algebra.FormallyEtale.equivPiOfIsSepClosed`,
+`Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`), norms (`Algebra.norm`,
+`Algebra.norm_algebraMap`, `Module.finrank_baseChange`, `Algebra.norm_eq_matrix_det`,
+`AlgHom.card`), ideals (`Ideal.comap`), schemes and their morphism properties
+(`AlgebraicGeometry.Scheme`), root pairings with their Weyl groups, bases and flips (`RootPairing`,
+`RootPairing.IsReduced`, `RootPairing.Aut`, `RootPairing.flip`, `RootPairing.Base.flip`,
+`RootPairing.Base.flip_support`, `RootPairing.flip_flip`), Coxeter systems with length
+(`CoxeterSystem`, `CoxeterSystem.length`, `CoxeterSystem.length_inv`,
+`CoxeterSystem.length_simple_mul`), double cosets (`DoubleCoset.Quotient`, `DoubleCoset.mk`,
+`DoubleCoset.doubleCoset`), subgroup indices and complements (`Subgroup.index`, `Subgroup.relIndex`,
+`Subgroup.IsComplement'`, `Subgroup.quotient_finite_of_isOpen'`), quotient groups
+(`QuotientGroup.mk'`, `QuotientGroup.lift`), semidirect products (`SemidirectProduct`,
+`SemidirectProduct.rightHom`, `SemidirectProduct.rightHom_surjective`,
+`SemidirectProduct.range_inl_eq_ker_rightHom`, `SemidirectProduct.map`, `SemidirectProduct.inr`,
+`SemidirectProduct.mulEquivProd`), amalgamated products (`Monoid.PushoutI`), Haar measures
+(`MeasureTheory.Measure.haar`, `MeasureTheory.Measure.IsHaarMeasure`,
+`MeasureTheory.Measure.IsMulRightInvariant`), lattices in modules over a DVR
+(`Submodule.IsFullLattice`), Smith normal form (`Module.Basis.SmithNormalForm`), trees
+(`SimpleGraph.IsTree`), absolute Galois groups (`Field.absoluteGaloisGroup`), and group cohomology
+with Hilbert 90 (`groupCohomology`, `groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units`).
+Each of these is assumed in its Mathlib form; the roadmap defines no copy of any of them.
+
+### From Tau Ceti
+
+Tau Ceti supplies commutative Hopf algebras as affine group schemes with their convolution groups of
+points and points functors (`TauCeti.AlgHom.instGroup`, `TauCeti.HopfAlgebra.pointsFunctor`), the
+general linear, special linear and multiplicative groups with their point comparisons
+(`TauCeti.GeneralLinear.pointsMulEquiv`, `TauCeti.SpecialLinear.pointsMulEquiv`,
+`TauCeti.SpecialLinear.finiteTypeCoordinateHopfAlgebra`
+(`TauCeti/Algebra/AlgebraicGroup/SpecialLinear/Basic.lean`),
+`TauCeti.MultiplicativeGroup.pointsMulEquiv`,
+`TauCeti.GeneralLinear.instSmoothCoordinateHopfAlgebra`,
+`TauCeti.GeneralLinear.reductiveCommHopfAlgProperty_finiteTypeCoordinateHopfAlgebra`,
+`TauCeti.GeneralLinear.diagonalRootDatum`,
+`TauCeti.GeneralLinear.commutatorElement_rootSubgroupPoints`, the upper-triangular subgroup
+`TauCeti.GeneralLinear.UpperTriangular.finiteTypeCoordinateHopfAlgebra` with its points
+`TauCeti.GeneralLinear.UpperTriangular.pointsMulEquiv`
+(`TauCeti/Algebra/AlgebraicGroup/GeneralLinear/UpperTriangular/Basic.lean`),
+`TauCeti.Symplectic.diagonalTorus`,
+`TauCeti.GL2NonSplitTorusHom`), split tori and diagonalizable groups with their character lattices
+and pairings (`TauCeti.SplitTorus.pointsMulEquiv`, `TauCeti.DiagonalizableGroup.pointsMulEquiv`,
+`TauCeti.DiagonalizableGroup.pairing`, `TauCeti.CommHopfAlgCat.geometricCharacterGroup`,
+`TauCeti.CommHopfAlgCat.centerGroupScheme`), Hopf ideals (`TauCeti.HopfIdeal`), smoothness and
+reductivity predicates (`TauCeti.smoothCommHopfAlgProperty`, `TauCeti.reductiveCommHopfAlgProperty`,
+`TauCeti.torusCommHopfAlgProperty`, `TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty`), the
+unipotent radical (`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadical`), the centre, faithfully flat
+descent of points (`TauCeti.AlgHom.faithfullyFlatDescentMulEquiv`), the normalized valuation and
+unit filtration of a local field (`TauCeti.unitFiltration`,
+`unitFiltrationGradedSuccEquivResidueField`, `relIndex_unitFiltration_succ_succ`,
+`unitFiltration_one_isProP`), and pro-p groups (`TauCeti.IsProP`). Tau Ceti also has the
+maximal unramified extension of a local field with its Frobenius
+(`TauCeti.maximalUnramifiedExtension`, `TauCeti.maximalUnramifiedFrobenius`), pinnings of split
+groups (`TauCeti.Pinning`), Borel subgroups (`TauCeti.HopfIdeal.IsBorel`), dynamic parabolic
+subgroups with their Levi decompositions (`TauCeti.Cocharacter.parabolic`,
+`TauCeti.Cocharacter.levi`), central isogenies (`TauCeti.CommHopfAlgCat.IsCentralIsogeny`), simply
+connected semisimple groups, root-datum isogenies (`TauCeti.RootPairingIsogeny`), the flip of a
+based root pairing (`RootPairing.Base.flipSupportEquiv`),
+Tits systems with the Bruhat decomposition (`TauCeti.TitsSystem`,
+`TauCeti.TitsSystem.bruhatCells_eq_univ`, `TitsSystem.bruhatCell_mul_eq_of_wordLength_le`,
+`bruhatCell_mul_eq_union_of_wordLength_lt`), the Bruhat order on a Coxeter system
+(`CoxeterSystem.BruhatLE`, `bruhatPartialOrder`, `BruhatLE.length_lt_of_ne`,
+`CoxeterSystem.IsMinimalCosetRep`, `existsUnique_isMinimalCosetRep_mul`), double-coset
+decompositions (`DoubleCoset.doubleCoset_eq_iUnion_leftCosets`,
+`doubleCoset_eq_iUnion_rightCosets`), dominant chambers (`dominantChamber`,
+`existsUnique_mem_orbit_inter_dominantChamber_of_finite_weylGroup`, `posRootCone`,
+`twoWeylVector`), norms on units (`Algebra.normUnits`), the toric point topology
+(`Toric.affinePointTopology`) and flat closures over a DVR (`Model.closure`,
+`HopfIdeal.scalarTorsion`). This roadmap extends those objects; the few targets that restate one
+of them through its points or an explicit presentation are listed after the supplier table, each
+with the Tau Ceti object it equals.
+
+### From TauCetiRoadmap.ReductiveGroups
+
+Layer 0 is assumed for the functor of points and the three-way dictionary between Hopf algebras,
+group schemes and group functors; layer 2 for Lie algebras and the adjoint representation (used by
+the congruence quotients of RG2.0 and the Moy–Prasad lattices of RG2.3); layer 3 for identity
+components, quotients and exact sequences; layer 4 for character modules of groups of
+multiplicative type; layer 5 for unipotent radicals; layer 6 for the predicates "connected
+reductive", "semisimple", "simply connected" and for central isogenies; layer 7 for the structure
+theory over a field — maximal split tori `S`, `Z = Z_G(S)`, `N`, the relative root system
+`Φ(G,S)`, the root subgroups `U_a`, parabolic and Levi subgroups, the absolute root datum with its
+Galois action, the Bruhat decomposition and BN-pairs; layer 9 for the pinned Chevalley–Demazure
+group schemes over `ℤ` and the isomorphism theorem for pinned groups. The valued theory here
+consumes these objects; RG2.1.2 states from the coordinate Hopf algebra the maximal split torus,
+relative roots, root subgroups, coroots, centralizer, normalizer and absolute root datum that it
+uses, without their structure theory; no parabolic is defined, and the dual group of RG2.5 is
+layer 9's Chevalley–Demazure construction applied to the flipped based root datum.
+For RG2.5.3, ReductiveGroups §9D.5 supplies the simply connected central cover of the adjoint
+group with its kernel, §9D.1 the homomorphisms between diagonalizable groups over `ℤ` and §9B.2
+the central quotients of pinned groups by diagonalizable subgroups of the torus.
+ReductiveGroups §1.1 supplies the comodule/action dictionary over a commutative ring with flat
+coordinate Hopf algebra, which RG2.3.10 (*fixer-stable-lattices*) applies over `O` to turn an
+`O(𝒢_x)`-subcomodule lattice `Λ` into a morphism `𝒢_x → GL(Λ)`.
+
+### From TauCetiRoadmap.LocalFieldsRamification
+
+Tau Ceti's declarations listed under that roadmap's *Exact supplier contracts* supply finite
+extensions of a local field and the extension of the valuation (*Finite extensions*), the maximal
+unramified extension with its Frobenius (which RG2.0 completes to `Ĕ`; *Unramified extensions*)
+and tame ramification (`TauCeti.IsTamelyRamified` and *Ramified extensions*), the last used for the
+tame descent of buildings, quasi-tame groups and the tame realization of stabilizers.
+
+### From TauCetiRoadmap.ModularCurves
+
+Layer 0F supplies the affine finitely presented Hom scheme along a finite locally free map; for
+finitely presented `A'` it is RG2.0a's `(Res A', universal)`, with `finitePresentation_res`
+(RG2.0a *weil-restriction-finiteness*); layer 4D supplies strict henselisation.
+
+### From TauCetiRoadmap.RepresentationTheory.RootSystems
+
+Layer 3 supplies Coxeter combinatorics for a general Coxeter system (lengths, reduced words,
+parabolic subgroups), used for the affine Weyl group and the Iwahori–Weyl group; layer 4 supplies
+chambers with the fundamental domain, used for facets, special points and dominance.
+
+### From TauCetiRoadmap.ProfiniteProPGroups and TauCetiRoadmap.ClassFieldTheory
+
+ProfiniteProPGroups layer 3 supplies pro-p groups, for the pro-p property of congruence subgroups and
+positive-depth Moy–Prasad subgroups. ClassFieldTheory layer 9 supplies the local Weil group `W_K`
+with its map to `Γ_K`, for the Weil form of the L-group.
+
+### Additional supplier contracts
+
+The ChevalleyGroups specification
+supplies C2–C4 below. The CFSGBasicProperties specification
+supplies T0–T2. C2–C4 concern every Chevalley datum; only the full-weight datum is
+simply connected. T0 requires perfectness and a nontrivial central quotient; T1–T2
+prove these inputs in the validity range of the ordinary and graph-twisted finite families.
+
+| Object | Supplier | Exact interface consumed | Convention and scope bridge |
+| --- | --- | --- | --- |
+| Integral Chevalley big cell | ChevalleyGroups §C4 / The big cell, Points and Generality | Open immersion `U⁻ × T × U → G_D` over `ℤ` and its base changes | Identify the chosen Chevalley datum, torus, signs and ordered root coordinates; `Φ_nd = Φ` in the reduced split case. RG2.3.1 supplies the relative non-reduced root-ray product and the conditional DVR closure/extension criteria. |
+| Semisimple Chevalley point centre | ChevalleyGroups §C3 / Centralizer and centre, with §C4 / Points and Generality | Centre of the field-point group by root-character equations and the character-lattice/root-lattice quotient | Use `E(k) = G_D(k)` from §C4, flip roots and coroots, and identify the datum's character lattice with `X_*(T)`; only the full-weight datum gives `P/Q`. Its all-field theorem supplies the algebraically closed semisimple specialization; RG2.5.2 supplies the general reductive scheme centre, central torus and Galois/coinvariant comparisons. |
+| Finite ordinary Tits input | CFSGBasicProperties §T0 / a reusable simplicity criterion and §T1–T2 / ordinary and graph-twisted groups | Normal-subgroup theorem, central quotient and finite ordinary root-generated perfectness in the common validity range | Match `H⁺`, `[H,H]`, `G(k)^+` and their centres; check a connected nonempty Coxeter graph, `Z ∩ U = 1` and quotient nontriviality. §T0 assumes perfectness, supplied by §T1–T2 for the finite applications, including their allowed small fields; RG2.4.4 supplies infinite-field geometric perfectness and local Whitehead-group vanishing. |
 
 ## References
 
 - [Adler] Jeffrey D. Adler, *Refined anisotropic K-types and supercuspidal representations*,
   Pacific J. Math. 185 (1998), 1–32. https://msp.org/pjm/1998/185-1/
+- [Arthur 2003] James Arthur, *The principle of functoriality*, Bull. Amer. Math. Soc. (N.S.) 40
+  (2003), 39–53. https://www.claymath.org/library/cw/arthur/pdf/57.pdf
 - [Anantharaman] Sivaramakrishna Anantharaman, *Schémas en groupes, espaces homogènes et espaces
   algébriques sur une base de dimension 1*, Mém. Soc. Math. France 33 (1973), 5–79.
   http://www.numdam.org/item/MSMF_1973__33__5_0.pdf
+- [Borel] Armand Borel, *Automorphic L-functions*, in *Automorphic forms, representations and
+  L-functions* (Corvallis, 1977), Part 2, Proc. Sympos. Pure Math. 33 (1979), 27–61.
+  https://doi.org/10.1090/pspum/033.2/546608
 - [Bernstein] J. Bernstein, *Representations of p-adic groups*, Harvard lectures (1992),
   written by K. Rumelhart, Ch. II §2.1, pp. 39–42.
   https://www.math.tau.ac.il/~bernstei/Publication_list/publication_texts/Bernst_Lecture_p-adic_repr.pdf
@@ -7240,6 +7751,9 @@ Moy–Prasad filtrations, the Iwahori–Weyl combinatorics and the L-group.
   arXiv:1810.04198v2. https://arxiv.org/abs/1810.04198
 - [Fintzen MP] Jessica Fintzen, *On the Moy–Prasad filtration*, J. Eur. Math. Soc. 23 (2021),
   4009–4063; arXiv:1511.00726v4. https://arxiv.org/abs/1511.00726
+- [GGP] Wee Teck Gan, Benedict H. Gross, Dipendra Prasad, *Symplectic local root numbers, central
+  critical L-values, and restriction problems in the representation theory of classical groups*,
+  arXiv:0909.2999v1 (2009), §2, pp. 5–7. https://arxiv.org/abs/0909.2999v1
 - [Garrett] Paul Garrett, *Buildings and Classical Groups*, Chapman & Hall (1997).
 - [Geck–Iancu] Meinolf Geck, Lacrimioara Iancu, *Coxeter groups and automorphisms*,
   arXiv:1412.5428v1 (2014). https://arxiv.org/abs/1412.5428
@@ -7324,6 +7838,8 @@ Moy–Prasad filtrations, the Iwahori–Weyl combinatorics and the L-group.
   author preprint (40-page version). https://www.mi.uni-koeln.de/mi/Forschung/Rapoport/redshi.pdf
 - [Richarz] Timo Richarz, *On the Iwahori–Weyl group*, Bull. Soc. Math. France 144 (2016), 117–124;
   arXiv:1310.4635v1. https://arxiv.org/abs/1310.4635
+- [Scharlau] Winfried Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen
+  Wissenschaften 270, Springer (1985), Chapter 7. https://doi.org/10.1007/978-3-642-69971-9
 - [Serre] Jean-Pierre Serre, *Arbres, amalgames, SL₂*, Astérisque 46, Société Mathématique de
   France (1977); English translation *Trees*, Springer (1980). Page numbers are those of the Numdam
   scan.

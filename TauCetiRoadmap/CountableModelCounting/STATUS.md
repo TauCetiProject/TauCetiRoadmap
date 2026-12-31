@@ -1,0 +1,43 @@
+<!--tauceti-status:v1 {"roadmap":"CountableModelCounting","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359","ts":"2026-12-29T08:33:28Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"several Suggested.lean targets exist under other names; a naming sweep remains","state":"done"},{"id":"Layer 6","remaining":"README writes RowAssembly.lang ℕ Language.empty; the library's witness is in lang (Label ℕ) Language.empty","state":"done"}],"readme_sha":"ee8ef61fe055aeac22b5ed9e5eb7e2760811028aa7d52afa3b722784277551d7","roadmap":"CountableModelCounting","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359"}-->
+# Status: CountableModelCounting
+
+This file documents the status of the CountableModelCounting roadmap up until `400c973` (2026-12-29T08:33:28Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Every layer's milestones are in the library. Morley's theorem, the bounded-rank dichotomy and the thinness criteria are proved. The Harnik–Makkai argument reduces Vaught's conjecture to the absence of minimally uncountable sentences. The conjecture itself is stated but not proved, as the roadmap intends. What remains is bookkeeping: some targets carry names other than those in `Suggested.lean`, and the README's spelling of the Layer 6 language does not match the library's.
+
+### Named results
+
+- **Morley's theorem** — a sentence of Lω₁ω in a countable relational language has at most ℵ₁ countable models up to isomorphism, finite ones included, or a perfect set of pairwise non-isomorphic ones, with no form of CH ([`morley_countableModelCount_le_aleph_one_or_hasPerfectlyMany`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/Morley.html#TauCeti.morley_countableModelCount_le_aleph_one_or_hasPerfectlyMany)).
+- **The bounded-rank dichotomy** — if an isolating rank such as the Scott height is bounded below ω₁ on the models of φ, then φ has at most ℵ₀ countable models or a perfect set of them ([`countableModelCount_le_aleph0_or_hasPerfectlyMany_of_bounded`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/BoundedRank.html#TauCeti.countableModelCount_le_aleph0_or_hasPerfectlyMany_of_bounded)).
+- **Thin is scattered** — with countably many relation symbols, a sentence has no perfect set of non-isomorphic models on ℕ exactly when its models meet countably many back-and-forth classes at every countable level ([`bfScattered_modelsOf_iff_isThinOnNatModels`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/Scattered/Thin.html#TauCeti.bfScattered_modelsOf_iff_isThinOnNatModels)).
+- **The Harnik–Makkai reduction** — a sentence whose models on ℕ are scattered and uncountably many up to isomorphism has a minimally uncountable strengthening ([`exists_minimallyUncountableOn_inf_of_bfScattered`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/MinimallyUncountable.html#TauCeti.exists_minimallyUncountableOn_inf_of_bfScattered)). So Vaught's conjecture is [equivalent to there being no minimally uncountable sentence](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/MinimallyUncountable.html#TauCeti.vaughtConjecture_iff_forall_not_minimallyUncountableOn).
+- **Internal Scott rank does not isolate** — a countable row assembly of internal Scott rank ω has a level-ω back-and-forth class that meets continuum many isomorphism classes, and every isolating rank exceeds ω throughout that class ([`not_isIsolatingRank_internalScottRank`](https://taucetiproject.org/docs/TauCeti/ModelTheory/RowAssembly/OmegaWitness.html#TauCeti.RowAssembly.not_isIsolatingRank_internalScottRank)).
+
+### Notable definitions and infrastructure
+
+- **The count of countable models** ([`countableModelCount`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/Classes.html#TauCeti.countableModelCount)) counts models on ℕ and on every `Fin n`. Because it is invariant under language equivalence, the conjectures can quantify over languages in universe 0. A nonempty perfect set at any tier [forces at least 𝔠 models in every relational language](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/Classes.html#TauCeti.HasPerfectlyManyCountableModels.continuum_le_countableModelCount). The finite tiers together [contribute countably many classes or a perfect set](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/Classes.html#TauCeti.sum_mk_quotient_isoSetoidOn_fin_le_aleph0_or_hasPerfectlyManyCountableModels).
+- **Isolating ranks** ([`IsIsolatingRank`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/Stratification.html#TauCeti.IsIsolatingRank)) are the abstract rank interface that every counting argument uses. The Scott height is the canonical instance.
+- **Truth sequences of sentence lists** ([`sentenceTheory`](https://taucetiproject.org/docs/TauCeti/ModelTheory/RelationalConfiguration/Sentence/Basic.html#TauCeti.RelationalConfiguration.sentenceTheory)) make López–Escobar a working tool. A Borel class is thin exactly when every list of sentences has countably many truth sequences on it.
+
+### Roadmap coverage
+
+All seven layers are done.
+
+- **Layer 0** has the count, perfect sets at every tier, the [finite-carrier dichotomy](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/Classes.html#TauCeti.RelationalConfiguration.countable_quotient_isoSetoidOn_or_hasPerfectAntichainOn) and the exact count 𝔠 under countably many relation symbols. Its example is in: the one-element sentence has [2 to the number of relation symbols](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/OneElement.html#TauCeti.countableModelCount_oneElementSentence) models.
+- **Layer 1** has the stratification, level-by-level transfer and both of its checks, including a limit level with [continuum many classes](https://taucetiproject.org/docs/TauCeti/Examples/ModelTheory/Counting/LimitLevel.html#TauCeti.LimitLevelExamples.mk_quotient_comap_bfEquivSetoid_omega0).
+- **Layers 2 and 3** carry the bounded-rank dichotomy and Morley's theorem, each in witnessed and cardinal forms.
+- **Layer 4** has scatteredness, concentration, sentence and fragment spectra, López–Escobar in relative form and Morleyization transport.
+- **Layer 5** has every stated form of Vaught's conjecture, saturation of a sentence, the minimal-counterexample reduction and the §5.7 non-examples.
+- **Layer 6** has invariance of internal Scott rank under isomorphism, the witness and all three §6.4 consequences.
+
+## The frontier
+
+- **Reconciling names with `Suggested.lean`** — about a fifth of its declaration names still do not occur verbatim in the library. Most of them exist under other names. For example, `countable_or_hasPerfectSetOfNonisoModelsOn_fin` is [`countable_quotient_isoSetoidOn_or_hasPerfectAntichainOn`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/Classes.html#TauCeti.RelationalConfiguration.countable_quotient_isoSetoidOn_or_hasPerfectAntichainOn), `not_hasCantorAntichainOn_of_bfScattered` is [`BFScattered.not_hasCantorAntichainOn`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/Scattered/Thin.html#TauCeti.BFScattered.not_hasCantorAntichainOn), and `vaughtConjecture_iff_forall_isIsolatingRank_bounded` is [`vaughtConjecture_iff_bounded_isolatingRank`](https://taucetiproject.org/docs/TauCeti/ModelTheory/Counting/Scattered/Vaught.html#TauCeti.vaughtConjecture_iff_bounded_isolatingRank). `HasPerfectSetOfNonisoModelsOn` has no named counterpart; the library uses `Setoid.HasPerfectAntichainOn` directly. `morleyBase` was not found under any name searched. A sweep of these would let the roadmap close.
+- **The Layer 6 language as written** — the README still writes `RowAssembly.lang ℕ Language.empty`, indexing by row letters. The library's [`RowAssembly.lang`](https://taucetiproject.org/docs/TauCeti/ModelTheory/RowAssembly/Basic.html#TauCeti.RowAssembly.lang) takes the fiber label type, so the [witness](https://taucetiproject.org/docs/TauCeti/ModelTheory/RowAssembly/OmegaWitness.html#TauCeti.RowAssembly.exists_internalScottRank_omega_with_large_bfClass) lives in `lang (Label ℕ) Language.empty`. This looks like the same language under a different parameter, but the README or the library should say so.
+- **Vaught's conjecture** — an open problem. The roadmap states it and its equivalent forms and does not aim to prove it, so it blocks nothing here.

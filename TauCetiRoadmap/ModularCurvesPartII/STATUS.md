@@ -1,0 +1,46 @@
+<!--tauceti-status:v1 {"roadmap":"ModularCurvesPartII","to_sha":"14737300615988e4a23e528695ecfb9b40c5c189","ts":"2026-12-28T18:21:26Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"§0.1 étale-local quotient structure of a DM stack over its coarse space","state":"partial"},{"id":"Layer 1","remaining":"period homomorphism on H₁ (§1.4), holomorphic vs algebraic morphisms (§1.2), Weil pairing under isogenies and duals (§1.5)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","remaining":"integral level stacks, Tate n-gons, level-H structures, the marked torus family, and §3.14 as analytic isomorphisms","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"integral coarse curves (§§5.1–5.5, 5.7–5.22); in §5.6 exact degree ψ(m), the prescribed-target criterion over K, coarse Y₀(m)_ℚ","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","remaining":"§§7.1–7.4 and the rational realization of the Hecke pairing on differentials of X₀(N)_ℚ","state":"partial"},{"id":"Layer 8","remaining":"in §8.2 Galois action, torsion representation, Fricke, comparison with algebraic X₀(N)_K; §§8.1, 8.3–8.8","state":"partial"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"},{"id":"Layer 12","state":"untouched"},{"id":"Layer 13","remaining":"modular Jacobians, the Pic⁰ norm with f_*f^* = [deg f], and Hecke operators; only general degree-zero Picard pullback exists","state":"untouched"},{"id":"Layer 14","state":"untouched"},{"id":"Layer 15","remaining":"§15.1 geometric degeneracy pullbacks, compact Ihara (§15.7), §§15.8–15.10","state":"partial"},{"id":"Layer 16","state":"untouched"},{"id":"Layer 17","state":"untouched"},{"id":"Layer 18","remaining":"the Jacobi line bundles of §18.1, integral sections Θ¹² and Θ²⁴, and the integral units F_r of §18.3 with their divisor","state":"partial"}],"readme_sha":"ae961388ffd1d172dfa431e17cfca3c176bbedace8f185d4b22c577dfb0cdc8d","roadmap":"ModularCurvesPartII","to_sha":"14737300615988e4a23e528695ecfb9b40c5c189"}-->
+# Status: ModularCurvesPartII
+
+This file documents the status of the ModularCurvesPartII roadmap up until `1473730` (2026-12-28T18:21:26Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The arithmetic core of Layer 15 is now in place: the congruence subgroup property of SL₂(ℤ[1/p]) and Ihara's lemma at principal level, modulo congruence classes. Layer 0's §0.2 is complete. The perfect Hecke pairing holds analytically but not yet on differentials of X₀(N)_ℚ. Nothing integral at the level of curves has been built: there are no level stacks, no coarse curves X_H over ℤ and no modular Jacobians.
+
+### Named results
+
+- **The congruence subgroup property of SL₂(ℤ[1/m])**: following Mennicke and Serre, [every finite-index subgroup contains a principal congruence subgroup](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/SpecialLinearGroup/SerreSubgroup/CongruenceProperty.html#Subgroup.exists_ker_map_quotientMk_le_of_isLocalization_away), and [the same holds inside Γ_N(ℤ[1/p])](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/Gamma/SArithmetic.html#TauCeti.GammaOver.exists_subgroupOf_le_of_isLocalization_away).
+- **Ihara's lemma at principal level**: for p ∤ N, [the kernel of the degeneracy difference D_p on characters of Γ(N) consists of pairs of congruence classes](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/CongruenceClasses/Ihara.html#TauCeti.ker_gammaAwayDegeneracyDiff_le_congruenceClasses). It also holds [in H¹](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/CongruenceClasses/Ihara.html#Rep.ker_amalgamDiff_gammaAway_le_congruenceClassesH1).
+- **Serre's pseudo-reflection criterion**: for a tame finite group acting on a regular local ring, trivially on the residue field, [the invariants are regular exactly when pseudo-reflections generate the image of the group in GL(m/m²)](https://taucetiproject.org/docs/TauCeti/RingTheory/RegularLocalRing/Invariant.html#TauCeti.FixedPoints.isRegularLocalRing_subring_iff_pseudoreflectionSubgroup_sup_ker_eq_top).
+- **Perfection of the full Hecke pairing**: (T, f) ↦ a₁(Tf) is [a perfect pairing between the full Hecke algebra, bad-prime operators included, and S_k(N, χ)](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/HeckeSlash/Nebentypus/Pairing.html#TauCeti.isPerfPair_firstCoefficientHeckePairing).
+- **The elliptic-curve criterion for the modular polynomial**: over a characteristic-zero field, [Φ_n(j(E), j(E′)) = 0 exactly when the curves are cyclically n-isogenous over an algebraic closure](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/LevelOne/ModularPolynomial/CyclicIsogeny.html#TauCeti.ModularForm.aevalAeval_modularPolynomial_eq_zero_iff_exists_isogeny_baseChange).
+
+### Notable definitions and infrastructure
+
+- **The formal function field of X₀(N)** ([`qExpansionField`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/FunctionField/Formal/Basic.html#TauCeti.qExpansionField)): the subfield of K((q)) generated by the j(q^d) for d ∣ N, over any field K. It is a function field of one variable with a degree-one cusp at infinity. In characteristic zero it is K(j(q), j(q^N)), and over ℂ it is the field of meromorphic functions on X₀(N).
+- **Jacobi's theta function** ([`normalizedJacobiTheta`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/JacobiTheta/Normalized/Basic.html#TauCeti.normalizedJacobiTheta)): Θ = iθ₁(πz|τ)/η(τ), with its elliptic and modular laws. Its twelfth-power [torsion products](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/JacobiTheta/Normalized/Torsion.html#TauCeti.thetaTorsionProduct) give units on Y₁(N)_ℂ that depend only on the cyclic subgroup ⟨P⟩.
+- **Quotients by subgroup schemes** ([`SubgroupQuotient.toAbelianScheme`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/Scheme/Geom/SubgroupQuotient/AbelianScheme.html#TauCeti.AlgebraicGeometry.EllipticCurveGeom.SubgroupQuotient.toAbelianScheme)): the quotient of an elliptic curve by a finite locally free subgroup scheme is an abelian scheme.
+
+### Roadmap coverage
+
+Layers 0, 1, 3, 5, 7, 8, 15 and 18 are partial. Layers 2, 4, 6, 9–14, 16 and 17 are untouched.
+
+- **Layer 0**: §0.2 is done, now including the completion comparison B̂ = (Â)^G ([`completionToFixedPoints_bijective_of_isUnit_card`](https://taucetiproject.org/docs/TauCeti/RingTheory/Invariant/CompletedLocalRing.html#TauCeti.Algebra.IsInvariant.completionToFixedPoints_bijective_of_isUnit_card)). No search found §0.1, the étale-local structure of a DM stack.
+- **Layer 1**: §§1.1, 1.3 and 1.4a are done, and most of §1.2 is too. §1.5 is done except compatibility with isogenies and duals. The period homomorphism of §1.4 was not found.
+- **Layer 3**: §3.8 and the point-level comparisons of §3.14 are in place. So are fpqc recognition of elliptic curves and the rank ψ(N) of the Γ₀(N) moduli problem. There are no level stacks, Tate n-gons or marked torus family.
+- **Layer 5**: In §5.6, the forgetful map from cyclic data to the j-line is finite flat, but its generic degree is only bounded by ψ(N). [Rational cyclic isogenies correspond to Galois-stable cyclic subgroups](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/Cyclic.html#WeierstrassCurve.hasCyclicIsogeny_iff_exists_addSubgroup). The prescribed-target criterion E/C ≅ E′ over K was not found, and neither was the coarse Y₀(m)_ℚ.
+- **Layers 7 and 8**: §§7.5–7.6 hold in analytic form. In §8.2, the formal field, its cusp and its degeneracy embeddings are done, while the Galois action, the torsion representation, Fricke and the comparison with the algebraic X₀(N)_K are not.
+- **Layer 15**: §§15.2–15.6 are done, including double-coset equivariance of the Lyndon sequence. §15.1's geometric pullbacks and §§15.7–15.10 are open.
+- **Layer 18**: §18.2 is done. §18.3 holds over ℂ in its Θ¹² form. §18.1 and the integral F_r are not begun.
+
+## The frontier
+
+- **Congruence invariance and the Γ₁(p) bound (§§15.9–15.10)**: show that a character whose SL₂(ℤ/N)-conjugation differences are congruence is itself congruence, then extend the principal-level kernel bound to Γ(N) ∩ Γ₁(p). §15.9 needs Calegari–Dimitrov–Tang's continuous-cohomology computations.
+- **Jacobi line bundles (§18.1)**: build 𝒥_{k,m} on the universal curve. The complex torsion products then become the integral units F_r on 𝒴₀(N), with their divisor.
+- **The rest of §8.2**: the coefficientwise Galois action on qExpansionField with its divisor-class representation, and the Fricke automorphism. The identification with the function field of X₀(N)_K waits on the algebraic curve of §5.2.
+- **Exact degree in §5.6**: raise the bound on the forgetful map's generic degree to equality with ψ(N), and prove the K-rational criterion with a prescribed target.
+- **Compact Ihara (§15.7)**: this needs the modular Jacobians of §13.1 and the compact curves, neither of which exists yet.

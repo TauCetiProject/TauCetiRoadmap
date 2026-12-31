@@ -1,0 +1,34 @@
+<!--tauceti-status:v1 {"roadmap":"QuadratureRulesAndPeanoKernels","to_sha":"a95df791fb4503b05fe4d06415952ec2dc2634cf","ts":"2026-12-25T13:38:48Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"}],"readme_sha":"1f31226a31a8965f4a4312c0f4de5842fdae6019d2260d4597faee6d89d44c3b","roadmap":"QuadratureRulesAndPeanoKernels","to_sha":"a95df791fb4503b05fe4d06415952ec2dc2634cf"}-->
+# Status: QuadratureRulesAndPeanoKernels
+
+This file documents the status of the QuadratureRulesAndPeanoKernels roadmap up until `a95df79` (2026-12-25T13:38:48Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All five layers are done. The roadmap proves the Peano kernel theorem, the mean value errors of the composite trapezoidal, midpoint and Simpson rules together with the step-halving identities, the closed Newton–Cotes weights, the Pólya–Steklov convergence criterion, and both error bounds for the periodic trapezoidal rule. No target in the README remains open.
+
+### Named results
+
+- **The Peano kernel theorem**: for a rule that is exact in degree `m` and has its nodes in `[a, b]`, and for `f` of class `C^{m+1}`, the error is `(1/m!) ∫_a^b K(t) f⁽ᵐ⁺¹⁾(t) dt` ([`integral_sub_sum_eq_integral_peanoKernel`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/PeanoKernel.html#TauCeti.integral_sub_sum_eq_integral_peanoKernel)). When `K` keeps one sign, a [mean value form](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/PeanoKernel.html#TauCeti.exists_integral_sub_sum_eq_of_peanoKernel_sign) follows.
+- **The composite error formulas**: for `n ≥ 1` panels, `∫_a^b f − S_n(f) = −(b − a) h⁴/180 · f⁽⁴⁾(ξ)` for `f` of class `C⁴` ([`exists_integral_sub_simpsonRule_eq`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/SimpsonRule.html#TauCeti.exists_integral_sub_simpsonRule_eq)). For `f` of class `C²`, the [trapezoidal](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/TrapezoidalRule/Basic.html#TauCeti.exists_trapezoidal_error_eq) error is `(b − a) h²/12 · f''(ξ)` and the [midpoint](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/MidpointRule.html#TauCeti.exists_integral_sub_midpointRule_eq) error is `(b − a) h²/24 · f''(ξ)`.
+- **Step halving and Richardson extrapolation**: `T_{2n} = (T_n + M_n)/2`, and `(4T_{2n} − T_n)/3 = S_n`, so one extrapolation step turns the trapezoidal rule into Simpson's rule ([`trapezoidal_two_mul_and_richardson`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/TrapezoidalRule/StepHalving.html#TauCeti.trapezoidal_two_mul_and_richardson)).
+- **The Pólya–Steklov criterion**: a sequence of rules, each with distinct nodes in `[a, b]`, converges for every continuous integrand if and only if it converges on polynomials and the sums `∑ |wᵢ|` stay bounded ([`tendsto_sum_mul_integral_iff`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/QuadratureConvergence.html#TauCeti.tendsto_sum_mul_integral_iff)). A [repeated-nodes example](https://taucetiproject.org/docs/TauCeti/Examples/MeasureTheory/Integral/RepeatedNodes.html#TauCeti.exists_tendsto_sum_mul_integral_and_unbounded_sum_abs) shows that the criterion fails without distinct nodes.
+- **The analytic strip bound for the periodic trapezoidal rule**: if `f` is holomorphic and bounded by `M` on `|Im z| < a`, and `2π`-periodic on `ℝ`, the `N`-point rule on `[0, 2π]` has error at most `4πM/(e^{aN} − 1)` ([`norm_trapezoid_sub_integral_le_of_strip`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/TrapezoidalRule/Strip.html#TauCeti.norm_trapezoid_sub_integral_le_of_strip)). It assumes periodicity only on the real line, a weaker hypothesis than the roadmap's.
+
+### Notable definitions and infrastructure
+
+- **The Peano kernel**: the rule's error on the truncated power `(y − t)₊ᵐ` ([`peanoKernel`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/PeanoKernel.html#TauCeti.peanoKernel)). The midpoint and Simpson constants come from applying it to one panel at a time.
+- **Newton–Cotes weights**: the integrals of the Lagrange basis polynomials at the nodes `i/n` ([`newtonCotesWeight`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/NewtonCotes.html#TauCeti.newtonCotesWeight)). Because the weights are [the unique solution of the moment equations](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/NewtonCotes.html#TauCeti.eq_newtonCotesWeight_iff), each explicit weight table reduces to a finite check.
+- **Point evaluations as functionals**: on bounded continuous functions, a weighted sum of evaluations at distinct points has norm `∑ |wᵢ|` ([`norm_sum_smul_evalCLM`](https://taucetiproject.org/docs/TauCeti/Topology/ContinuousMap/Bounded/EvalCLM.html#BoundedContinuousFunction.norm_sum_smul_evalCLM)). This is how Banach–Steinhaus enters the necessity half of the convergence criterion.
+
+### Roadmap coverage
+
+All five layers are done. Layer 1 has the Peano kernel theorem and its mean value form. Layer 2 has the three composite error formulas (2.1–2.3) and the step-halving identities (2.4). Its example also holds: for convex integrands the [midpoint rule lies below the integral](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/TrapezoidalRule/Convex.html#ConvexOn.midpointRule_le_intervalIntegral) and the trapezoidal rule above it. In Layer 3 the Newton–Cotes rules are exact in degree `n`, and in degree `n + 1` for even `n`, and their weights are tabulated for up to eleven nodes, the [nine-node weights](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/NewtonCotes.html#TauCeti.newtonCotesWeight_eight) among them, with their negative entries. Layer 4 has the Pólya–Steklov criterion, the example showing that distinct nodes are needed, and the convergence of the composite trapezoidal, midpoint and Simpson rules for continuous integrands. Layer 5 has the [bound for matching odd derivatives](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/IntervalIntegral/TrapezoidalRule/EulerMaclaurin.html#TauCeti.abs_trapezoidal_error_le_of_odd_deriv_eq) (5.1) and the analytic strip bound (5.2).
+
+## The frontier
+
+- **No open targets**: the tree index holds every numbered target of the README and the worked examples of Layers 2 and 4. Not every numerical check in the README was searched for individually, so it is unclear which of them are formalised as separate statements.

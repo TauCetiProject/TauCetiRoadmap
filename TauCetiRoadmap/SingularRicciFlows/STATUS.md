@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"SingularRicciFlows","to_sha":"f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92","ts":"2026-12-24T05:43:48Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Ricci flow spacetimes with metric and Ricci equation; isometries; parabolic neighbourhoods; ρ on spacetimes, completeness, closeness; §§1.3–1.5","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"42f28755c8193f46b5ac559f09522a14bef06b0c7acd758a522f73b02d8869b5","roadmap":"SingularRicciFlows","to_sha":"f55e3bd6b47cc7c07822fbe7aeca57efcf54ec92"}-->
+# Status: SingularRicciFlows
+
+This file documents the status of the SingularRicciFlows roadmap up until `f55e3bd` (2026-12-24T05:43:48Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is partial. The spacetime clock has worldlines, product domains, maps and parabolic rescaling, and smooth metrics have the curvature scale `ρ`. The clock has no metric on `ker dt` and no Ricci equation yet, so there are no Ricci flow spacetimes. Completeness, the canonical neighbourhood assumption, singular Ricci flows and the surgery spacetime have not begun, and neither have Layers 2–7.
+
+### Named results
+
+- **Maximal product domain with a prescribed slice**: inside a time window, the largest product domain with a given slice is swept out by following each point of the slice over their common survival interval ([`isGreatest_productDomain`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/Worldline.html#TauCeti.SpacetimeClock.isGreatest_productDomain)). This is the domain half of Bamler–Kleiner 2017, Lemma 2.10.
+- **Two-sided comparison of the curvature scale with `|Rm|`**: `c₀|Rm| ≤ ρ⁻² ≤ n²|Rm|` ([upper](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Curvature/Scale.html#Bundle.ContMDiffRiemannianMetric.ofReal_curvatureScaleConstant_mul_riemannCurvatureNorm_le_inv_curvatureScale_sq), [`inv_curvatureScale_sq_le`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Curvature/Scale.html#Bundle.ContMDiffRiemannianMetric.inv_curvatureScale_sq_le)). This is Bamler–Kleiner 2019, Lemma 3.20, first part.
+- **Curvature scale equals `R^{−1/2}` under a sectional bound**: in dimension three, at a point whose sectional curvatures are bounded below in terms of `R`, `ρ` is the scalar curvature scale ([`curvatureScale_eq_rpow_scalarCurvature`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Curvature/Scale.html#Bundle.ContMDiffRiemannianMetric.curvatureScale_eq_rpow_scalarCurvature)).
+- **Worldlines are maximal integral curves**: the worldline is an integral curve of `∂_t` on its whole survival interval, with a one-sided derivative at time zero, and is unique there ([`isMIntegralCurveOn_worldline`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/Worldline.html#TauCeti.SpacetimeClock.isMIntegralCurveOn_worldline)).
+- **Maps preserve survival**: a time- and `∂ₜ`-preserving map carries worldlines to worldlines, and the image of a point survives at least as long as the point ([`worldlineInterval_subset`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/Map.html#TauCeti.SpacetimeClock.IsTimeVectorPreserving.worldlineInterval_subset)).
+
+### Notable definitions and infrastructure
+
+- **The spacetime clock** ([`SpacetimeClock`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/Worldline.html#TauCeti.SpacetimeClock)): the temporal data of a spacetime, a time function and a time vector field. Survival, worldline images, product domains and maps are all stated against it. It now has an [automorphism group](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/Map.html#TauCeti.SpacetimeClock.autSubgroup) and a [parabolic rescaling](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/ClockRescale.html#TauCeti.SpacetimeClock.parabolicRescale), under which every survival interval scales by the factor.
+- **The curvature scale** ([`curvatureScale`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Curvature/Scale.html#Bundle.ContMDiffRiemannianMetric.curvatureScale)): `ρ` of Conventions 3 for a smooth metric, with `c₀ = 1/13`. It is continuous, infinite exactly at flat points, invariant under local isometries and scales correctly. This is the quantity in which completeness and the canonical neighbourhood assumption will be phrased.
+- **The product spacetime of a classical flow** ([`productSpacetimeMetric`](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/Product/Metric.html#TauCeti.Manifold.productSpacetimeMetric)): the metric `dt² + g(t)` on `M × J`, where the horizontal Ricci equation along worldlines is [equivalent to the slicewise Ricci flow](https://taucetiproject.org/docs/TauCeti/Geometry/RicciFlow/Spacetime/Product/Basic.html#TauCeti.Manifold.hasDerivWithinAt_productHorizontalInner_neg_two_mul_ricciTensor_iff). It is not yet connected to the clock.
+
+### Roadmap coverage
+
+Layer 1 is partial. §1.1 has worldlines, survival, bad worldlines and product domains, and it now also has time-preserving and `∂ₜ`-preserving maps, the automorphism group, restriction to open subsets and parabolic rescaling, all at the level of the clock. The tree index has nothing for the Ricci flow spacetime with metric and Ricci equation, slices as embedded submanifolds, parabolic neighbourhoods, time-equivariant maps, metric isometries, the spacetime and quasiparabolic metrics, or the converse to the product construction. §1.2 has the curvature scale for metrics with its scaling, comparison and continuity. It has neither `ρ` on spacetimes, `r`-thickness, `(r₀, t₀)`-completeness nor closeness. §§1.3–1.5 have not begun: searches for `κ`-solutions in this roadmap's sense, the canonical neighbourhood assumption, singular Ricci flows, metric-continuity of the injectivity radius and `r_initial` found nothing. Layers 2–7 are untouched. There is no Bryant soliton, no `κ`-solution classification, no locally controlled compactness, and nothing toward uniqueness, families or long-time behaviour.
+
+## The frontier
+
+- **Ricci flow spacetime structure**: equip the clock with a metric on `ker dt` and the equation `L_{∂_t} g = −2 Ric(g)`, prove slices are embedded three-manifolds, and then define isometries as metric-preserving clock automorphisms. Everything after §1.1 waits on this.
+- **Curvature scale on spacetimes and completeness**: transport `ρ` slicewise to a spacetime, define `r`-thick sets and `(r₀, t₀)`-completeness, and prove that `0`-completeness agrees with the `|Rm|` form. The comparison needed for that agreement is already proved.
+- **Lemma 2.10 in full**: identify the maximal product domain over a compact union of slice components with the product spacetime of the maximal Ricci flow. The domain half is done. The rest needs the structure above and RicciFlow §3.1's maximal flows.
+- **Parabolic neighbourhoods and unscathedness**: define `P(x, a, b)` as a worldline image of a ball. This needs distances on slices.
+- **`κ`-solutions and the canonical neighbourhood assumption (§1.3)**: the bridge to Poincare3D §4.1's ancient `κ`-solutions, together with closeness at a scale. This is the gate to Layer 2, and it gives the canonical-neighbourhood case of `ρ = R^{−1/2}`.

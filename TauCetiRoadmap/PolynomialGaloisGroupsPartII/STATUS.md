@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"PolynomialGaloisGroupsPartII","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359","ts":"2026-12-29T08:33:28Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"the three-premise partition law, the five good anatomy events and their failure estimates","state":"untouched"},{"id":"Layer 4","remaining":"orbital distinguishers, primitive orbital connectivity, Babai's √n/2 obstruction and the primitive minimum theorem","state":"partial"},{"id":"Layer 5","remaining":"the cycle block orbit and the primitive and imprimitive exclusions","state":"untouched"},{"id":"Layer 6","remaining":"§6.1, the uniform generalized Łuczak–Pyber criterion","state":"partial"}],"readme_sha":"586fec26103893142667cfd9595c7da5586bf780d91c941a125d649aeddc2812","roadmap":"PolynomialGaloisGroupsPartII","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359"}-->
+# Status: PolynomialGaloisGroupsPartII
+
+This file documents the status of the PolynomialGaloisGroupsPartII roadmap up until `400c973` (2026-12-29T08:33:28Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Two of the three main theorems are proved: ramified Frobenius merging and the Galois merging certificate. Layers 0, 1 and 2 and the arithmetic half of Layer 6 are complete, and Layer 4 has its minimum-support vocabulary and Bochert's branch. The partition law (Layer 3), the group exclusions (Layer 5) and the uniform Łuczak–Pyber criterion (§6.1) have not begun.
+
+### Named results
+
+- **The Galois merging certificate** — if a monic integer polynomial irreducible over ℚ has Galois group neither alternating nor symmetric on its roots, and no factor modulo p is repeated more than y times, then the image contains a bad permutation whose full cycle type is a y-merging of the factor degrees modulo p ([`Polynomial.Monic.galois_merging_certificate`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Frobenius/Merging.html#Polynomial.Monic.galois_merging_certificate)).
+- **Ramified Frobenius merging** — for a monic integer polynomial separable over ℚ and any prime p, with no discriminant condition, some Galois element has full cycle type a y-merging of the factor degrees modulo p, where y is the largest multiplicity of a factor modulo p ([`TauCeti.NumberField.exists_gal_equalPartMerging_factorDegrees_fullCycleType`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Frobenius/CycleType.html#TauCeti.NumberField.exists_gal_equalPartMerging_factorDegrees_fullCycleType)).
+- **Higher irreducibility is multiple transitivity** — over any field, a separable polynomial is k-fold irreducible exactly when its Galois group acts k-transitively on its roots, for 1 ≤ k ≤ deg f ([`Polynomial.isKFoldIrreducible_iff_isMultiplyPretransitive`](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisGroups/KFoldIrreducible.html#Polynomial.isKFoldIrreducible_iff_isMultiplyPretransitive)).
+- **Alternating recognition by (n−2)-fold irreducibility** — a separable polynomial of degree n ≥ 3 is (n−2)-fold irreducible exactly when its Galois image contains the alternating group ([`Polynomial.isKFoldIrreducible_natDegree_sub_two_iff`](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisGroups/KFoldIrreducible.html#Polynomial.isKFoldIrreducible_natDegree_sub_two_iff)).
+- **Bochert's theorem** — a doubly transitive permutation group of degree n ≥ 38 that does not contain the alternating group has minimum support at least n/4 ([`Subgroup.card_le_four_mul_of_minSupport_eq_some`](https://taucetiproject.org/docs/TauCeti/GroupTheory/Perm/MinSupport/Bochert.html#Subgroup.card_le_four_mul_of_minSupport_eq_some)).
+
+### Notable definitions and infrastructure
+
+- **Bounded equal-part merging** ([`TauCeti.EqualPartMerging`](https://taucetiproject.org/docs/TauCeti/Data/Multiset/EqualPartMerging.html#TauCeti.EqualPartMerging)): b lists the sums of blocks of equal entries of a, with at most y entries per block. Mergings add and can be selected block by block, which let the ramified theorem be assembled one factor at a time. Layer 5's block arithmetic can reuse them.
+- **The bad-transitive set** ([`TauCeti.badTransitive`](https://taucetiproject.org/docs/TauCeti/GroupTheory/Perm/BadTransitive.html#TauCeti.badTransitive)): the union of the transitive permutation groups other than the alternating and symmetric groups. It is invariant under conjugation and relabelling, so a Galois image can be moved to `Fin n` for the criterion.
+- **Minimum support** ([`Subgroup.minSupport`](https://taucetiproject.org/docs/TauCeti/GroupTheory/Perm/MinSupport/Basic.html#Subgroup.minSupport)): the fewest points moved by a nonidentity element, valued in `Option ℕ`. Through Jordan's theorems, a primitive group not containing the alternating group has [minimum support at least four](https://taucetiproject.org/docs/TauCeti/GroupTheory/Perm/MinSupport/Basic.html#Subgroup.four_le_of_isPreprimitive_of_minSupport_eq_some). This settles the small-degree range 5 ≤ n < 38 of the primitive minimum theorem.
+
+### Roadmap coverage
+
+Layers 0, 1 and 2 are done. Layer 2 consists of the tuple root field and remaining-root quotient (§2.1), k-fold irreducibility (§2.2), tuple stabilizers as relative Galois groups (§2.3), the multiple-transitivity adapter (§2.4) and alternating recognition (§2.5). Layer 4 is partial. Minimum support (§4.1) and Bochert's obstruction (§4.5) are proved. Orbital distinguishers (§4.2), primitive orbital connectivity (§4.3), Babai's obstruction (§4.4) and the primitive minimum theorem (§4.6) are not. Layer 6 is partial: the polynomial certificate and its event inclusion (§6.2) are proved, but the uniform criterion (§6.1) is not. Layers 3 and 5 are untouched. Searches of the tree for orbital distinguishers, Babai's bound, the partition law, the good anatomy events, harmonic mass, the cycle block orbit and the two exclusions find nothing.
+
+## The frontier
+
+- **Babai's support obstruction (§§4.2–4.4).** What remains is orbital distinguishers and their API, connectivity of orbital graphs of a primitive group, and the bound |D(x,y)| ≥ √n/2 for primitive groups that are not doubly transitive. This is pure finite permutation-group theory.
+- **The primitive minimum theorem (§4.6).** Once §4.4 is in place, this combines it with Bochert's theorem and the existing bound of four for small degrees to give minimum support at least (√n−1)/2.
+- **The partition law and its anatomy (Layer 3).** This needs the three-premise law, the five good events and their five failure estimates. Both analytic suppliers appear in the tree: [Mertens's third theorem with bounded error](https://taucetiproject.org/docs/TauCeti/NumberTheory/Mertens/Basic.html#TauCeti.exists_abs_prod_primesLE_one_sub_inv_inv_sub_exp_mul_log_le) and the [divisor bound τ(n) ≤ n^δ for large n](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArithmeticFunction/DivisorBounds.html#TauCeti.eventually_card_divisors_le_rpow). Whether their exact forms match the README's contracts is not established here.
+- **Group exclusions (Layer 5).** The cycle block orbit and the primitive and imprimitive exclusions. The primitive exclusion waits on §4.6, and the imprimitive one on the imprimitivity quotient from PolynomialGaloisGroups.
+- **The uniform Łuczak–Pyber criterion (§6.1).** Its group-side inputs from Layer 0 are in place. It still waits on Layers 3 and 5.

@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"SphericalCodesAndKissingNumbers","to_sha":"4cab27443e99d25fbc06aed4485251807c6ffd71","ts":"2026-12-24T13:59:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"}],"readme_sha":"5d9be04685166ac45367e41e3677ae15d5bfd8088b85f2da2d9a41624466e782","roadmap":"SphericalCodesAndKissingNumbers","to_sha":"4cab27443e99d25fbc06aed4485251807c6ffd71"}-->
+# Status: SphericalCodesAndKissingNumbers
+
+This file documents the status of the SphericalCodesAndKissingNumbers roadmap up until `4cab274` (2026-12-24T13:59:13Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Every milestone of the roadmap is proved. The linear programming bound and its equality case are done, the kissing numbers of `ℝ²`, `ℝ⁸` and `ℝ²⁴` are done, and so are the inner-product values and counts of the optimal codes in dimensions eight and twenty-four. Nothing in the README's scope remains open.
+
+### Named results
+
+- **The kissing numbers of `ℝ⁸` and `ℝ²⁴`** — configurations of `240` and `196560` touching unit balls exist, and none is larger. This is the theorem of Levenshtein and of Odlyzko and Sloane ([`isGreatest_card_kissingConfiguration_eight`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/KissingNumbers.html#TauCeti.isGreatest_card_kissingConfiguration_eight), [`isGreatest_card_kissingConfiguration_twentyFour`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/KissingNumbers.html#TauCeti.isGreatest_card_kissingConfiguration_twentyFour)); the plane's kissing number `6` is proved alongside them ([`isGreatest_card_kissingConfiguration_two`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/Plane.html#TauCeti.isGreatest_card_kissingConfiguration_two)).
+- **The Delsarte–Goethals–Seidel linear programming bound** — a spherical code with inner-product bound `s` has at most `h(1)/c₀` points when `h` has nonnegative zonal coefficients, `c₀ > 0`, and `h ≤ 0` on `[−1, s]` ([`card_le_eval_one_div`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/LinearProgramming.html#TauCeti.IsSphericalCode.card_le_eval_one_div)).
+- **Equality in the linear programming bound** — a code with exactly `h(1)/c₀` points has `h(⟨x, y⟩) = 0` for distinct points, and its zonal sum vanishes at every unit axis in each degree `k ≥ 1` with `c_k > 0`; no sign is needed on `c₀` ([`eval_eq_zero_of_card_eq`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/LinearProgramming.html#TauCeti.IsSphericalCode.eval_eq_zero_of_card_eq)).
+- **Rigidity of the optimal codes** — in a `240`-point code in `ℝ⁸` with bound `1/2`, distinct points have inner product `−1, −1/2, 0, 1/2` with counts `1, 56, 126, 56` from every point. In a `196560`-point code in `ℝ²⁴` the values are `−1, ±1/2, ±1/4, 0` with counts `1, 4600, 47104, 93150, 47104, 4600` ([`inner_of_card_eq_240`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/KissingNumbers.html#TauCeti.IsSphericalCode.inner_of_card_eq_240), [`inner_of_card_eq_196560`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/KissingNumbers.html#TauCeti.IsSphericalCode.inner_of_card_eq_196560)). In particular both codes are antipodal ([`neg_mem_of_card_eq_240`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/KissingNumbers.html#TauCeti.IsSphericalCode.neg_mem_of_card_eq_240)).
+- **The minimal vectors of a lattice form a spherical code** — in a positive definite integral lattice of rank `n`, the minimal vectors, scaled to unit length in `ℝⁿ`, form a code with bound `1/2` whose size is the lattice kissing number ([`exists_isSphericalCode_card_eq_kissingNumber`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/MinimalVectors.html#TauCeti.IntegralLattice.exists_isSphericalCode_card_eq_kissingNumber)).
+
+### Notable definitions and infrastructure
+
+- **Spherical codes and kissing configurations** ([`IsSphericalCode`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/Basic.html#TauCeti.IsSphericalCode), [`IsKissingConfiguration`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/Basic.html#TauCeti.IsKissingConfiguration)), linked by [the halving correspondence](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/Basic.html#TauCeti.exists_isKissingConfiguration_card_iff). This turns every bound on codes with bound `1/2` into a kissing-number bound.
+- **Zonal harmonics under the Fischer pairing** ([`fischerRe_zonalHarmonic`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Zonal/Fischer.html#TauCeti.fischerRe_zonalHarmonic)). Pairing with a zonal harmonic is evaluation at its axis, up to a positive factor. This makes double zonal sums squared norms, which gives the [positivity](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Zonal/Fischer.html#TauCeti.sum_sum_zonalPolynomial_nonneg) behind the bound and the [vanishing](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Zonal/Fischer.html#TauCeti.sum_zonalPolynomial_eq_zero_of_sum_sum_eq_zero) behind its equality case. The route avoids the integrals over the sphere that the README proposed.
+- **The linear programming polynomials of dimensions eight and twenty-four**, with explicit zonal coefficient lists such as [`zonalCoeffTwentyFour`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/KissingNumbers.html#TauCeti.zonalCoeffTwentyFour) and their expansion identities. Both the kissing-number bounds and the rigidity theorems use these polynomials, through versions of the bound and its equality case [specialised to `(t + 1) g(t)² (t − 1/2)`](https://taucetiproject.org/docs/TauCeti/Geometry/Euclidean/SphericalCode/LinearProgramming.html#TauCeti.IsSphericalCode.eval_eq_zero_of_zonalPolynomial_factorization_of_card_eq).
+
+### Roadmap coverage
+
+All four layers are done. Layer 1 covers codes, kissing configurations and lattice minimal vectors. Layer 2 covers the bound (2.1) and its equality case (2.2), including both of its clauses. Layer 3 covers the kissing numbers of `ℝ²`, `ℝ⁸` and `ℝ²⁴`. Layer 4 covers the inner-product values and per-point counts for `240` points in `ℝ⁸` (4.1, with antipodality) and `196560` points in `ℝ²⁴` (4.2).
+
+## The frontier
+
+- **No in-scope target remains.** Every milestone the README states is in the tree.
+- **Beyond the README's scope.** The README explicitly excludes several neighbouring results: the kissing numbers of `ℝ³` and `ℝ⁴`, where the linear programming bound is not sharp, and the uniqueness of the optimal configurations in dimensions eight and twenty-four. Semidefinite programming bounds and the Kabatiansky–Levenshtein asymptotics are excluded too. Any of them would need a new roadmap rather than a further milestone here.

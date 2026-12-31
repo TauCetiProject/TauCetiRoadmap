@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"PerfectSamplingAndMixingTimes","to_sha":"70bbc0d8454159067760de92e60a35c90023abea","ts":"2026-12-26T06:26:27Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"1.4: the exact separation distance of the top-to-random shuffle (only the bound n(1 - 1/n)^t is proved)","state":"partial"},{"id":"Layer 2","remaining":"all of 2.1-2.4; the CouplingFromThePast inputs (coalescence times, equal laws, P(T \u003e t) \u003c= l d(t)) are now in the tree","state":"untouched"},{"id":"Layer 3","remaining":"visitTime, readOnceSample and their independence with law pi (3.1)","state":"untouched"}],"readme_sha":"e27a882fc49514cb3249737ec47edcd6e59dde91907fbbf5d5d087f9d29f9326","roadmap":"PerfectSamplingAndMixingTimes","to_sha":"70bbc0d8454159067760de92e60a35c90023abea"}-->
+# Status: PerfectSamplingAndMixingTimes
+
+This file documents the status of the PerfectSamplingAndMixingTimes roadmap up until `70bbc0d` (2026-12-26T06:26:27Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done except for its last milestone: the halting state criterion, the optimal strong stationary time and the exact separation distance of the hypercube walk are proved, while the exact formula for the top-to-random shuffle is still missing. Layers 2 and 3 are untouched. The CouplingFromThePast inputs that Layer 2 was waiting for are now all in the tree.
+
+### Named results
+
+- **The optimal strong stationary time** (Aldous–Diaconis; Levin–Peres, Proposition 6.21). This is milestone 1.2. From every starting state there is a strong stationary time, on paths paired with sequences of reals, with `P(τ > t) = s_x(t)` at every `t`. When `π` charges every state, it is optimal. No irreducibility is assumed: [`exists_strongStationaryTime_measureReal_eq_sepDist`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/StrongStationaryTime/Optimal.html#TauCeti.Probability.exists_strongStationaryTime_measureReal_eq_sepDist).
+- **The halting state criterion** (Levin–Peres, Proposition 6.14). A strong stationary time with a halting state has tail equal to the separation distance, so no strong stationary time of the chain does better: [`sepDist_eq_of_haltingState`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/HaltingState.html#TauCeti.Probability.IsStrongStationaryTime.sepDist_eq_of_haltingState). The tree also holds the converse, which the roadmap does not ask for: on a finite space with a positive invariant measure, the separation bound is attained exactly when some state is a halting witness ([`sepDist_eq_iff_exists_haltingState`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/HaltingState.html#TauCeti.Probability.IsStrongStationaryTime.sepDist_eq_iff_exists_haltingState)).
+- **The exact separation distance of the hypercube walk.** This is milestone 1.3. For `n ≥ 1`, every start and every `t`, `s_x(t)` is the probability that `t` uniform draws from `n` coupons miss one of them. That is the roadmap's count of non-surjective words, read as a probability: [`sepDist_hypercubeWalk_eq`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Examples/HypercubeWalk.html#TauCeti.Probability.sepDist_hypercubeWalk_eq). Earlier reports missed this result.
+
+### Notable definitions and infrastructure
+
+- **Strong stationary times with a prescribed distribution.** Suppose a chain carries adapted uniform variables, each independent of the past, and `a` is a nondecreasing sequence with `a t • π` below the law of `X t`. Then some strong stationary time has `P(τ ≤ t) = a t`: [`exists_isStrongStationaryTime_measure_eq`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/StrongStationaryTime/Optimal.html#TauCeti.Probability.IsMarkovChain.exists_isStrongStationaryTime_measure_eq). The proof rests on thinning by an independent uniform variable, and the result applies beyond the optimal time.
+- **Separation distance and its bounds.** The [separation distance](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Separation.html#ProbabilityTheory.Kernel.sepDist) is nonincreasing, and it bounds half the total variation distance. A strong stationary time bounds it from above: [`sepDist_le`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/StrongStationaryTime.html#TauCeti.Probability.IsStrongStationaryTime.sepDist_le).
+- **Coalescence times from CouplingFromThePast.** The tree has the backward and forward coalescence times and the equality of their laws ([`map_backwardCoalescenceTime_eq_map_forwardCoalescenceTime`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/CouplingFromThePast/Coalescence.html#TauCeti.Probability.map_backwardCoalescenceTime_eq_map_forwardCoalescenceTime)). It also has the reduction of monotone updates to the two extreme trajectories and Propp and Wilson's bound `P(T > t) ≤ ℓ d̄(t)` ([`measureReal_lt_backwardCoalescenceTime_le_height_mul`](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/CouplingFromThePast/Monotone.html#TauCeti.Probability.measureReal_lt_backwardCoalescenceTime_le_height_mul)). These were the blockers for Layer 2.
+
+### Roadmap coverage
+
+Layer 1 is partial. Milestones 1.1, 1.2 and 1.3 are proved, and 1.4 is not. For the top-to-random shuffle the tree has only the bound `s(t) ≤ n (1 − 1/n)^t` and a strong stationary time built from the original bottom card. It has no `sepDist_topToRandom_eq`. Layers 2 and 3 are untouched. A search of the index finds none of the Layer 2 milestones: no mean coalescence bound, no randomized tail bounds, no separation formula from an extreme state and no `pathUpdate`. For Layer 3 it finds no `readOnceSample` and no visit times of the noise.
+
+## The frontier
+
+- **Separation from an extreme state (2.3).** Prove `s_⊥(t) = 1 − P(G_t ≡ ⊥)/π(⊥)` for monotone updates of reversible chains. All its inputs exist: the monotonicity of the compositions, the law of `G_t(y)`, and the equality of the laws of the backward and forward compositions.
+- **The mean coalescence time (2.1).** Sum the tail bound `P(T > t) ≤ ℓ d̄(t)` and the submultiplicativity of the tail of `T` to get `E T ≤ t (log ℓ + e/(e − 1))` whenever `d̄(t) ≤ e⁻¹`. Both of those bounds are already in the tree.
+- **The top-to-random shuffle (1.4).** Prove the exact formula: `s(t)` is `1` minus the fraction of words taking at least `n − 1` values. The strong stationary time in the tree comes from the original bottom card. The roadmap's route needs a different time, one step after the next-to-bottom card first reaches the top, together with its halting states and the identification of its tail with the word count.
+- **Randomized tail bounds and the walk on a path (2.2, 2.4).** Both are unstarted. The second first needs `pathUpdate`, `stepSum` and `stepRange` to be defined.
+- **Read-once coupling from the past (3.1).** Define the visit times of the noise to `C` and `readOnceSample`. Then prove that the samples are independent, each with law `π`. The only input from CouplingFromThePast is the composition of maps, which exists.

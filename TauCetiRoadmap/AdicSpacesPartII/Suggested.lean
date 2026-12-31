@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.NumberTheory.Padics.Complex
+import Mathlib.Topology.Compactification.OnePoint.Basic
+import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.RingTheory.RingHom.Etale
+import Mathlib.RingTheory.RingHom.Smooth
 import TauCeti.AlgebraicGeometry.AdicSpace.PreAdicSpace.Adic
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Analytic
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.Completion.Homeomorph
@@ -1045,7 +1049,8 @@ example (p : ℕ) [Fact p.Prime] :
     haveI : DiscreteTopology (TrivSqZeroExt (ZMod p) (ℕ →₀ ZMod p)) := ⟨rfl⟩
     ∃ _ : IsHuberRing (TrivSqZeroExt (ZMod p) (ℕ →₀ ZMod p)),
       Huber.IsHuberStandard (TrivSqZeroExt (ZMod p) (ℕ →₀ ZMod p)) ∧
-        ¬ (RingHom.ker (TrivSqZeroExt.fstHom (ZMod p) (ZMod p) (ℕ →₀ ZMod p))).FG := sorry
+        ¬ (RingHom.ker
+          (TrivSqZeroExt.fstHom (ZMod p) (ZMod p) (ℕ →₀ ZMod p)).toRingHom).FG := sorry
 
 /-- The diagonal of a morphism locally of weakly finite type is a locally closed immersion
 (Zavyalov-Q, Lemma B.7.3). -/

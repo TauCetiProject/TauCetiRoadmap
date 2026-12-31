@@ -1,0 +1,43 @@
+<!--tauceti-status:v1 {"roadmap":"ProfiniteCohomologyPartII","to_sha":"6eb5ff9da9da0e6c1b2f2798046e081b773cecc8","ts":"2026-12-29T08:54:21Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"signed Leibniz rule and DG algebra structure (0.1), cup compatibility of the comparison (0.2), independence of representatives (0.4)","state":"partial"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"the boundary submodule B_bdry (2.3)","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"5.1 done; conjugacy-class form of 5.2 and all of 5.3–5.7 remain","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","remaining":"twisted boundary sequence for P_(r,s), connecting map, easy local cases, obstruction cancellation, refined lifting (7.2–7.5, 7.8)","state":"partial"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"}],"readme_sha":"006c526366ab48e99814a4214dcbdc9ca0c394a80634d607bf5b7198328cfbc2","roadmap":"ProfiniteCohomologyPartII","to_sha":"6eb5ff9da9da0e6c1b2f2798046e081b773cecc8"}-->
+# Status: ProfiniteCohomologyPartII
+
+This file documents the status of the ProfiniteCohomologyPartII roadmap up until `6eb5ff9` (2026-12-29T08:54:21Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 1 and 3 are done: Dwyer's criteria and correspondence, and the nilpotent group theory of `U^2` through Harpaz–Wittenberg's outer powering lemma. Layers 0, 2, 5 and 7 are partial. Layer 2 lacks only the boundary submodule, and Layer 5 has only its first milestone. Layers 4, 6 and 8–11 have not begun.
+
+### Named results
+
+- **Dwyer's criteria** — for continuous characters into a discrete ring with trivial action and `n ≥ 2`, the Massey product [is defined](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/Massey/Dwyer.html#TauCeti.ContCohomology.masseyDefined_iff_exists_lift) exactly when the characters are the adjacent entries of a continuous homomorphism to `Uₙ₊₁(R)/Z`. It [contains zero](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/Massey/Dwyer.html#TauCeti.ContCohomology.masseyContainsZero_iff_exists_lift) exactly when such a homomorphism lifts to `Uₙ₊₁(R)`.
+- **Dwyer's correspondence** — [defining systems are in bijection](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/Massey/Dwyer.html#TauCeti.ContCohomology.DefiningSystem.quotientLiftEquiv) with continuous lifts `β : Γ → Uₙ₊₁(R)/Z` of the characters, and [the value of each is `−β*u`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/Massey/CornerClass.html#TauCeti.ContCohomology.DefiningSystem.H2pi_value_eq_neg_pullbackCornerExtensionClass), Harpaz–Wittenberg Proposition 2.2.
+- **The triple Massey criterion** — with trivial coefficients, `⟨α₀, α₁, α₂⟩` [is defined exactly when `α₀ ∪ α₁ = 0` and `α₁ ∪ α₂ = 0`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/Massey/Triple.html#TauCeti.ContCohomology.masseyDefined_three_iff_explicitCup11_eq_zero).
+- **Outer powering in small rank** — over a ring of prime characteristic `p` and for `n ≤ 6`, [every `Q ∈ U^2` is conjugate to `Qᵃ` when `a ≡ 1 (mod p)`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/UpperUnitriangular/OuterPowering.html#TauCeti.UpperUnitriangularGroup.isConj_pow_superdiagonalSubgroup_two), Harpaz–Wittenberg Lemma 4.7. So the outer exponent of `U^2` is [`p` for odd `p`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/UpperUnitriangular/OuterPowering.html#TauCeti.UpperUnitriangularGroup.outerExponent_superdiagonalSubgroup_two_eq) and [`1` for `p = 2`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/UpperUnitriangular/OuterPowering.html#TauCeti.UpperUnitriangularGroup.outerExponent_superdiagonalSubgroup_two_eq_one).
+- **Sparse conjugation** — for the sparse lift `S` of `a ∈ Rⁿ`, [`SQS⁻¹` is given entrywise](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/UpperUnitriangular/SparseConjugation.html#TauCeti.UpperUnitriangularGroup.conj_sparseLift_apply) by HW (4.8). This is the exact formula that the fixed-class arguments of Layer 5 use.
+
+### Notable definitions and infrastructure
+
+- **The [corner extension](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/UpperUnitriangular/CornerExtension.html#TauCeti.UpperUnitriangularGroup.cornerExtension)** `1 → R → Uₙ₊₁(R) → Uₙ₊₁(R)/Z → 1` and its class `u`, which turn Massey vanishing into an embedding problem.
+- **The abelianized stabilizer `B ≅ R^{2n−3}`**, with [the action of the adjacent quotient](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/UpperUnitriangular/AbelianizedStabilizer.html#TauCeti.UpperUnitriangularGroup.stabilizerRep) in explicit coordinates and the [reversal involution](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/UpperUnitriangular/Reversal.html#TauCeti.UpperUnitriangularGroup.reversal) acting compatibly on it. This is the module whose duals carry the obstructions of Layers 4–6.
+- **The [outer exponent](https://taucetiproject.org/docs/TauCeti/Algebra/Group/Conj/OuterExponent.html#TauCeti.outerExponent)**, the modulus through which powering acts on conjugacy classes. It is what lets the conjugacy-power evaluation of 5.2 take a cyclotomic character known only modulo `e`.
+
+### Roadmap coverage
+
+- **Layers 1 and 3 are done.** Layer 3 covers support submodules, the exponent bound for every `U^r`, the outer exponent and outer powering for `n ≤ 6`.
+- **Layer 0 is partial.** The cochains have an associative, unital cup forming a graded ring, and a differential squaring to zero. The tree [identifies their cohomology with continuous cohomology in every degree](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/Inhomogeneous/Comparison.html#TopRep.continuousInhomogeneousCochainsHomologyIso), naturally. Defining systems and the [Massey product](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/Massey/Product.html#TauCeti.ContCohomology.masseyProduct) with restriction maps (0.3) exist for trivial coefficients. Still missing: the signed Leibniz rule and DG algebra structure (0.1), compatibility of the comparison with cup products (0.2), and independence of representatives (0.4).
+- **Layer 2 is partial.** 2.1, 2.2, 2.4 and 2.5 are done. The boundary submodule `B_bdry` (2.3) is not in the tree.
+- **Layer 5 is partial.** [Cyclically trivial `H¹`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/ContCohomology/H1/CyclicallyTrivial.html#TauCeti.ContCohomology.H1Cyc) (5.1) is done. Evaluation of `H¹` classes at an eigenvector is the groundwork for 5.2, but its conjugacy-class form has not landed. Nothing for 5.3–5.7 was found.
+- **Layer 7 is partial.** 7.1, 7.6 and 7.7 are done. 7.2–7.5 and 7.8 are not.
+- **Layers 4, 6 and 8–11 are untouched.**
+
+## The frontier
+
+- **Fixed second-diagonal lifts (5.4).** Both prerequisites, the action formula and sparse conjugation, are in place. What remains is to show that the fixedness equations kill every correction term in `SQS⁻¹`.
+- **The boundary submodule (2.3).** What remains is `B_bdry` with its three- or four-element basis, its `A`-stability and the equivariant restriction of duals. With the reversal now in place, it is the last Layer 2 input to boundary fixed-class generation (5.5) and dual cyclic vanishing (5.6).
+- **Conjugacy-power evaluation (5.2).** The outer exponent and `H¹_cyc` are now available. What remains is the evaluation on conjugacy classes fixed up to a cyclotomic twist, and its independence of the unit lift modulo the outer exponent. The pointwise-scalar lemma (5.3) is independent and also open.
+- **The twisted boundary sequence (7.2–7.3).** The general splitting-class suppliers exist. What remains is to instantiate them for `0 → Z → P_(r,s) → P_(r,s)/Z → 0`, then do the easy local cases (7.4) and obstruction cancellation (7.5).
+- **The cochain DG algebra (0.1–0.2).** What remains is the signed Leibniz rule for the inhomogeneous cup, the `IsDGAlgebra` structure, and the cup-compatibility of the comparison. Independence of representatives (0.4) waits on DGAInfinity §8.5.

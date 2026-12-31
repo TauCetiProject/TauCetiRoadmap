@@ -1,0 +1,34 @@
+<!--tauceti-status:v1 {"roadmap":"HigherTeichmullerTheoryDictionary","to_sha":"454fb9bf9e66b47ee768e8cc4761c5f3cf6741db","ts":"2026-12-30T07:02:56Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"IsProjConvex, IsProperlyConvex and the cone description; topology on the sphere of rays and joint continuity of the PGL(V) action","state":"untouched"},{"id":"Layer 2","remaining":"convex hulls and relative boundaries, supporting hyperplanes, faces as exposed faces, strict convexity, divisible convex sets","state":"untouched"},{"id":"Layer 3","remaining":"transverse flags (3.1), the Cartan projection of G and integral gaps over a DVR (3.2), flow spaces (3.3)","state":"partial"},{"id":"Layer 4","remaining":"conjugation invariance, IsIntegralKAnosov, Cartan-projection form and comparison (4.1); boundary maps, flow form, Anosov loci (4.2-4.4)","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"}],"readme_sha":"27825d428df2f43451ad982f817a944602f4d54b6a1057f312aaf56531aaf0af","roadmap":"HigherTeichmullerTheoryDictionary","to_sha":"454fb9bf9e66b47ee768e8cc4761c5f3cf6741db"}-->
+# Status: HigherTeichmullerTheoryDictionary
+
+This file documents the status of the HigherTeichmullerTheoryDictionary roadmap up until `454fb9b` (2026-12-30T07:02:56Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Only the opening of the geometric strand's Anosov layer exists. The singular-value-gap definition of a `k`-Anosov representation over `ℝ` or `ℂ` is in place, and is proved independent of the generating family and invariant under automorphisms of the source group. The convex projective layers, flags, flow spaces, limit sets and the whole algebraic strand (isotropy data, twisted pairs, stability, moduli) have not begun. Searches of the tree under the roadmap's own names (`IsProperlyConvex`, `IsSupportingHyperplane`, `face`, `IsCartanExponents`, flow spaces, limit sets, twisted pairs) found nothing.
+
+### Named results
+
+- **Generating-set independence of the Anosov condition** — a homomorphism from a finitely generated group into `GL_d(ℝ)` or `GL_d(ℂ)` is `k`-Anosov for one finite generating family exactly when it is for any other ([`isKAnosov_iff_of_generators`](https://taucetiproject.org/docs/TauCeti/Geometry/Group/Anosov.html#Group.Generators.isKAnosov_iff_of_generators)). A finite family also gives the condition for every family, infinite ones included ([`IsKAnosov.of_generators`](https://taucetiproject.org/docs/TauCeti/Geometry/Group/Anosov.html#Group.Generators.IsKAnosov.of_generators)).
+- **Invariance under automorphisms of the source** — precomposing with an automorphism of `Γ` preserves `k`-Anosov representations, and the notion is carried along isomorphisms of source groups together with their generators ([`isKAnosov_comp_mulAut_iff`](https://taucetiproject.org/docs/TauCeti/Geometry/Group/Anosov.html#Group.Generators.isKAnosov_comp_mulAut_iff), [`isKAnosov_comp_mulEquiv_iff_of_generators`](https://taucetiproject.org/docs/TauCeti/Geometry/Group/Anosov.html#Group.Generators.isKAnosov_comp_mulEquiv_iff_of_generators)).
+
+### Notable definitions and infrastructure
+
+- **`k`-Anosov representations in gap form** — [`IsKAnosov`](https://taucetiproject.org/docs/TauCeti/Geometry/Group/Anosov.html#Group.Generators.IsKAnosov) asks for a linear lower bound `c|γ|_S − C` on the `k`-th singular-value gap. [`isKAnosov_iff`](https://taucetiproject.org/docs/TauCeti/Geometry/Group/Anosov.html#Group.Generators.isKAnosov_iff) unfolds it, which makes it the hook for the conjugation and comparison statements of README 4.1 and for the Anosov loci of 4.4.
+- **Singular-value gaps** — [`singularValueGap`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/GeneralLinearGroup/SingularValueGap.html#Matrix.GeneralLinearGroup.singularValueGap) is `log(σ_k/σ_{k+1})` for invertible matrices, using the roadmap's indexing, with value `0` outside `1 ≤ k ≤ d − 1`. It comes with nonnegativity and an exponential comparison of consecutive singular values ([`le_singularValueGap_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/GeneralLinearGroup/SingularValueGap.html#Matrix.GeneralLinearGroup.le_singularValueGap_iff)). The roadmap's KAK input, [the KAK decomposition of `GLₙ`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Cartan/Basic.html#Matrix.GeneralLinearGroup.existsUnique_pos_antitone_and_eq_unitary_mul_diagonal_mul_unitary), was already in the library.
+
+### Roadmap coverage
+
+Layers 3 and 4 are partial. In Layer 3, only the archimedean half of 3.2 exists: the singular-value gaps over `ℝ` and `ℂ`. The Cartan projection `μ` of a general real reductive group, the Cartan-exponent predicate and integral gaps over a discrete valuation ring, transverse flags (3.1) and flow spaces (3.3) are not found. In Layer 4, 4.1 has the `k`-Anosov definition over `ℝ`/`ℂ` with generating-set and automorphism invariance. Still absent are conjugation invariance, the integral version `IsIntegralKAnosov`, the `P_Θ`-Anosov Cartan-projection form, the comparison and opposition items, boundary maps (4.2), the flow form (4.3) and Anosov loci (4.4). Layers 1, 2 and 5–9 are untouched.
+
+## The frontier
+
+- **Conjugation invariance of `k`-Anosov** — the other half of the README 4.1 headline over `ℝ` and `ℂ`. It needs the bound `σ_i(hgh⁻¹) ∈ [σ_i(g)/κ, κσ_i(g)]` with `κ = ‖h‖‖h⁻¹‖`, which moves each gap by at most `2 log κ`.
+- **The integral Anosov condition** — Cartan exponents `IsCartanExponents`, the integral gap `exponentGap` and `IsIntegralKAnosov` over the fraction field of a discrete valuation ring, with generator independence (formal, as over `ℝ`) and conjugation invariance via Cauchy–Binet on minors.
+- **Properly convex sets in `ℙ(V)` (Layer 1)** — `IsProjConvex`, `IsProperlyConvex` and the cone description `isProperlyConvex_iff_exists_convexCone`. Nothing here depends on other layers, and Layer 2's faces and strict convexity wait on it.
+- **Comparison with the Cartan-projection form** — for `GL_d(ℝ)`, `k`-Anosov should be `P_{α_k}`-Anosov. The general form needs a Cartan projection of a real reductive Lie group (Cartan involution datum, Iwasawa datum, KAK), which the roadmap's own target file records as unavailable at its pins.
+- **α-stability of twisted pairs (Layer 8)** — blocked upstream: the roadmap's target file notes that the associated vector bundle `E ×^H V` and the degree of the line bundle of a reduction and a character are not yet available. Layers 6 and 7 come first.

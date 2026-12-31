@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"ColemanIntegrationPartII","to_sha":"e2c8ac2987a2e87e2003d6742532d36824f7ad20","ts":"2026-12-29T21:58:14Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"analytic finite-map residue and index transport of degree n, formal–analytic germ comparison, analytic trace law, AnnulusLogRing identification","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"fa2f8401879ad23daab34f23172b27ef253f6e4adffaffb45350f21debe9f967","roadmap":"ColemanIntegrationPartII","to_sha":"e2c8ac2987a2e87e2003d6742532d36824f7ad20"}-->
+# Status: ColemanIntegrationPartII
+
+This file documents the status of the ColemanIntegrationPartII roadmap up until `e2c8ac2` (2026-12-29T21:58:14Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1's finite-graph theory is done. Layer 2's double index now exists on formal germs and on analytic annuli, with uniqueness, both residue rules and the orientation-reversal law. What remains of Layer 2 is analytic finite-map transport of degree n, the comparison between formal and analytic germs, and the analytic trace law. Layers 3 to 7 have not begun.
+
+### Named results
+
+- **The harmonic–exact decomposition**: on a finite multigraph, loops and parallel edges allowed, with positive rational lengths and coefficients in a field of characteristic zero, every edge cochain is uniquely a harmonic cochain plus an exact one ([`Graph.harmonic_exact_decomposition`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Graph/HarmonicCochain.html#Graph.harmonic_exact_decomposition)).
+- **Harmonic representatives of first cohomology**: sending a harmonic edge cochain to the class of its dart cochain is a linear isomorphism onto the first cohomology of the simple graph, natural under relabelling ([`Graph.Orientation.harmonicCochainsEquivFirstCohomology`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Graph/Orientation/FirstCohomology.html#Graph.Orientation.harmonicCochainsEquivFirstCohomology)).
+- **Subdivision invariance with a fixed metric**: cutting edges into pieces of positive length, with each jump spread in proportion to length, identifies the harmonic cochains of the two graphs ([`Graph.subdivideHarmonicEquiv`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Graph/Orientation/Subdivision/Basic.html#Graph.subdivideHarmonicEquiv)), compatibly with common refinement.
+- **Uniqueness of the analytic local index**: on an annulus, the only alternating bilinear form on functions f + aL with B(f, G) = Res(f dG) is the local index ([`TauCeti.LaurentOn.eq_logIndex_of_isAlt`](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/LocalIndex.html#TauCeti.LaurentOn.eq_logIndex_of_isAlt)). The formal counterpart is [`TauCeti.eq_logLaurentIndex_of_isAlt`](https://taucetiproject.org/docs/TauCeti/RingTheory/LaurentSeries/LocalIndex.html#TauCeti.eq_logLaurentIndex_of_isAlt).
+- **Orientation reversal for the index**: inverting the coordinate t ↦ t⁻¹ reverses the annulus, sends L to −L and negates the index ([`TauCeti.LaurentOn.logIndex_invert`](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/LocalIndex.html#TauCeti.LaurentOn.logIndex_invert)). On formal germs, a substitution of order n multiplies the index by n ([`TauCeti.logLaurentIndex_logLaurentSubst`](https://taucetiproject.org/docs/TauCeti/RingTheory/LaurentSeries/LocalIndex.html#TauCeti.logLaurentIndex_logLaurentSubst)).
+
+### Notable definitions and infrastructure
+
+- **The harmonic projection** ([`Graph.harmonicProjectionOnto`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Graph/Orientation/Harmonic.html#Graph.harmonicProjectionOnto)) is the linear map whose kernel is the exact cochains. It commutes with reorienting, relabelling, coefficient extension and subdivision. Layer 3 will apply it to the jump cochains of a semistable model.
+- **The analytic logarithmic ring** ([`TauCeti.LaurentOn.derivativeAdjoinLog`](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/LogarithmicPrimitive.html#TauCeti.LaurentOn.derivativeAdjoinLog)) is the derivation d/dt on polynomials in L with coefficients Laurent series converging on an annulus, where dL = dt/t. Over a complete ultrametric field of characteristic zero it is [surjective on open sets of radii](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/LogarithmicPrimitive.html#TauCeti.LaurentOn.derivativeAdjoinLog_surjective), and its kernel is the constants. This supplies the logarithmic primitives that Layer 3's wide opens need.
+- **The analytic alternating local index** ([`TauCeti.LaurentOn.logIndex`](https://taucetiproject.org/docs/TauCeti/RingTheory/Robba/LocalIndex.html#TauCeti.LaurentOn.logIndex)) is B(f + aL, g + bL) on an annulus. It satisfies both residue rules, is alternating with no 2-torsion hypothesis, and is preserved by restriction, by t ↦ ct and by isometric coefficient extension. Layer 3's end-sums and Layer 5's triple index build on it.
+
+### Roadmap coverage
+
+Layer 1 is done: §§1.1–1.3 are in the tree, including the cohomology bridge, the per-component Laplacian rank and subdivision up to common refinement. Layer 2 is partial. §§2.1 and 2.2 are proved on both the formal and the analytic side. §2.1a, the analytic polynomial-logarithm algebra with its primitives, constant kernel, chain rule, restriction and coefficient extension, is in the tree. Its identification with ColemanIntegration's `AnnulusLogRing` over subfields of ℂ_p was not found, and no such carrier appears in the tree. §2.3 has formal substitution transport of order n, the formal finite-separable trace law and analytic orientation reversal, restriction and rescaling. It lacks analytic finite maps of degree n > 1 and an analytic trace law. Of §2.0, the residue rules exist only for t ↦ ct and t ↦ t⁻¹, and no comparison between formal point expansions and analytic germs was found. Layers 3–7 are untouched.
+
+## The frontier
+
+- **Analytic finite-map transport (§§2.0, 2.3)**: prove Res(φ*ω) = n Res(ω) for finite maps of annuli of positive degree n. The index law B(φ*F, φ*G) = n B(F, G) would then follow from uniqueness, as it does formally. The degree ±1 cases are already in place.
+- **Formal–analytic germ comparison (§2.0)**: identify a convergent meromorphic point germ with its analytic Laurent germ, compatibly with differentiation, restriction, residue and coefficient trace. This would also carry the formal trace law over to annuli.
+- **Comparison with `AnnulusLogRing` (§2.1a)**: over complete subfields of ℂ_p, match the analytic logarithmic ring with ColemanIntegration's carrier and its `changeParam`. No such carrier was found in the tree, so this waits on ColemanIntegration.
+- **Coleman domains of a nodal model (§3.0a)**: the entry point of Layer 3. It waits on StableReduction and on ColemanIntegration's good-reduction wide opens. The graph side from Layer 1 and the analytic primitives of §2.1a are ready for it.
+- **Albanese existence (§4.0b)**: the proper Albanese existence theorem of `Suggested.lean`. The universal property is defined ([`TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/AbelianVariety/Albanese.html#TauCeti.AlgebraicGeometry.AbelianVariety.IsAlbanese)), but no general existence theorem was found.

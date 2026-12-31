@@ -1,0 +1,40 @@
+<!--tauceti-status:v1 {"roadmap":"ConditioningAndPerturbation","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359","ts":"2026-12-29T08:33:28Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"}],"readme_sha":"7695fe0fbf74161aa013794b8e2e711a346388dec84d775d541591d9c28a04e5","roadmap":"ConditioningAndPerturbation","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359"}-->
+# Status: ConditioningAndPerturbation
+
+This file documents the status of the ConditioningAndPerturbation roadmap up until `400c973` (2026-12-29T08:33:28Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All four layers are done. Every numbered target in the README is proved: the linear-system and distance-to-singularity bounds, both backward-error formulas, the three eigenvalue inclusion theorems, and both simple-eigenvalue results. The eigenvalue condition number from the README's Cauchy–Schwarz remark under 4.2 is now in as well. The only remaining item is the unnumbered remark connecting 1.2 to approximation numbers.
+
+### Named results
+
+- **First-order perturbation of a simple eigenvalue** — if `λ` is a simple eigenvalue of a complex matrix `A`, with right eigenvector `x` and left eigenvector `yᴴ`, the eigenvalue branch of `A + tE` through `λ` is analytic at `0` with derivative `yᴴ E x / yᴴ x`. A [version along any analytic curve of matrices](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Eigenvalues/Perturbation.html#Matrix.exists_analyticAt_eigenvalue_hasDerivAt) accompanies it ([`Matrix.exists_eigenvalue_branch_hasDerivAt`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Eigenvalues/Perturbation.html#Matrix.exists_eigenvalue_branch_hasDerivAt)).
+- **The eigenvalue condition number is sharp** — over the spectral unit ball, the largest value of `|yᴴ E x / yᴴ x|` is `‖x‖ ‖y‖ / |yᴴ x|`, attained by the normalized outer product `y xᴴ` ([`TauCeti.isGreatest_norm_eigenvalueVariation`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Eigenvalues/ConditionNumber.html#TauCeti.isGreatest_norm_eigenvalueVariation)).
+- **The Bauer–Fike theorem** — if `V` carries the coordinate vectors of `ℓ^p` to eigenvectors of `A`, every spectral point of `A + Δ` lies within `‖V‖ ‖V⁻¹‖ ‖Δ‖` of an eigenvalue of `A` ([`ContinuousLinearMap.exists_norm_sub_le_cond_mul_norm_of_mem_spectrum`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/BauerFike.html#ContinuousLinearMap.exists_norm_sub_le_cond_mul_norm_of_mem_spectrum)).
+- **The Gastinel–Kahan theorem** — on a nonzero Banach space, the perturbations that make an invertible `A` non-invertible have norms with greatest lower bound `‖A⁻¹‖⁻¹`, and in finite dimension the bound [is attained](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/DistanceToNonunits.html#ContinuousLinearMap.isLeast_norm_of_not_isUnit_add) ([`ContinuousLinearMap.isGLB_norm_of_not_isUnit_add`](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/DistanceToNonunits.html#ContinuousLinearMap.isGLB_norm_of_not_isUnit_add)).
+- **Gershgorin's count** — if the discs of the rows in `I` are disjoint from those of the other rows, their union contains exactly `#I` eigenvalues, counted with multiplicity ([`Matrix.card_filter_roots_charpoly_eq_card_of_disjoint_closedBall`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/GershgorinCount.html#Matrix.card_filter_roots_charpoly_eq_card_of_disjoint_closedBall)).
+
+### Notable definitions and infrastructure
+
+- **Analytic eigenvalue and eigenvector branches** — near a simple eigenvalue of an analytic matrix family, the roots of the characteristic polynomial [form an analytic graph](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Charpoly/Analytic.html#Matrix.exists_analyticAt_isRoot_charpoly). When the eigenspace is a line, such a root [lifts to an analytic eigenvector](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Eigenvalues/Perturbation.html#Matrix.exists_analyticAt_mulVec_eq_smul_of_eventually_isRoot). That lift is what replaces the README's adjugate computation for the derivative.
+- **The eigenvalue condition number and first variation** — the [condition number](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Eigenvalues/ConditionNumber.html#TauCeti.eigenvalueConditionNumber) `‖x‖ ‖y‖ / |yᴴ x|` and the [first variation](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Eigenvalues/ConditionNumber.html#TauCeti.eigenvalueVariation) `E ↦ yᴴ E x / yᴴ x` are defined over general normed star rings. They are invariant under rescaling either eigenvector, and the condition number is at least one exactly when the pairing is nonzero.
+- **Root counts are constant along connected families** — for polynomials of fixed degree with continuously varying coefficients, the number of roots in a closed set does not change along a preconnected set of parameters ([`Polynomial.countP_roots_eq_of_isPreconnected`](https://taucetiproject.org/docs/TauCeti/Analysis/Polynomial/ContinuityOfRoots/Count.html#Polynomial.countP_roots_eq_of_isPreconnected)). This is the homotopy step behind Gershgorin's count.
+
+### Roadmap coverage
+
+All four layers are done.
+
+- **Layer 1:** 1.1 is proved in [absolute](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/PerturbedSystem.html#ContinuousLinearMap.norm_sub_le_of_perturbed_system) and relative forms. 1.2 is proved together with its attainment in finite dimension.
+- **Layer 2:** the [Rigal–Gaches normwise formula](https://taucetiproject.org/docs/TauCeti/Analysis/Normed/Operator/BackwardError.html#ContinuousLinearMap.isLeast_normwise_backwardError) (2.1) and the [Oettli–Prager componentwise formula](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/BackwardError.html#Matrix.isLeast_componentwise_backwardError) (2.2) are both proved.
+- **Layer 3:** Bauer–Fike with its residual form (3.1), the [inclusion for normal elements of a C⋆-algebra](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Spectrum/Perturbation.html#TauCeti.exists_mem_spectrum_norm_sub_le_of_isStarNormal) (3.2), and Gershgorin's count (3.3) are all proved.
+- **Layer 4:** over any field, [left and right eigenvectors of a simple eigenvalue satisfy `w x ≠ 0`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Eigenspace/Matrix.html#Matrix.dotProduct_ne_zero_of_rootMultiplicity_eq_one) (4.1). The derivative formula (4.2) is proved, and so is the condition-number consequence: the [bound](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Eigenvalues/ConditionNumber.html#Matrix.norm_eigenvalueVariation_le) and its equality case are stated for the quotient `yᴴ E x / yᴴ x`. The README's checks are formal examples, including the condition number [`√10001`](https://taucetiproject.org/docs/TauCeti/Examples/Analysis/Matrix/SimpleEigenvalue.html#TauCeti.Examples.SimpleEigenvalue.eigenvalueConditionNumber_eq_sqrt) for `[[1, 100], [0, 2]]`.
+
+## The frontier
+
+- **The approximation-number reading of 1.2** — in finite dimension `d ≥ 1`, the attained distance to singularity should equal the approximation number of index `d − 1`. This is a remark rather than a numbered target, and a search of the tree finds no statement of it. A Euclidean ingredient exists: the [minimal stretch of an invertible map is `‖A⁻¹‖⁻¹`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/SingularValues/Least.html#LinearMap.minimalStretch_mul_norm_symm). The README's remark, however, covers every norm.
+- **The condition-number bound on the branch itself** — the condition-number bound is stated for the first-variation quotient. Writing it directly as `|f′(0)| ≤ ‖E‖ · κ(λ)` for the analytic branch is a one-step combination with the derivative formula, and no single statement in the tree does that.

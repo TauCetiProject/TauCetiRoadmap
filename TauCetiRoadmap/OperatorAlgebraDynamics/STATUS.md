@@ -1,37 +1,59 @@
-<!--tauceti-status:v1 {"roadmap":"OperatorAlgebraDynamics","to_sha":"e8ea0d187d0e20fa24ab5f68cfc27b2d40b876bd","ts":"2026-10-25T17:19:50Z"}-->
+<!--tauceti-status:v1 {"roadmap":"OperatorAlgebraDynamics","to_sha":"a6aa384582d87000366d08332f0d2562829cbe9d","ts":"2026-12-22T20:08:48Z"}-->
 # Status: OperatorAlgebraDynamics
 
-This file documents the status of the OperatorAlgebraDynamics roadmap up until `e8ea0d1` (2026-10-25T17:19:50Z). There may have been subsequent updates.
+This file documents the status of the OperatorAlgebraDynamics roadmap up until `a6aa384` (2026-12-22T20:08:48Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Two layers have started. D1 has its convolution ⋆-algebra, a multiplicative integrated form and the regular covariant representation, but no completed crossed product yet. D7 has its basic KMS theory, including the dense criterion, invariance, and compactness and convexity of K_β, but none of the modular, simplex or ground-state theory. D2–D6 and D8–D9 have not begun.
+**At a glance.** D1's full crossed product is in place., and the twisted crossed product of a central cocycle now exists as a C⋆-algebra. In D2, Powers' unique-trace theorem for free groups is proved, but simplicity is not. D1, D2, D7 and D9 are partial. D3–D6 and D8 have not begun.
 
 ### Named results
 
-- **The dense analytic KMS criterion** — a state is β-KMS exactly when ω(a α_{iβ}(b)) = ω(ba) holds for a and b in some norm-dense invariant set of entire analytic elements ([`isKMSState_iff_of_dense`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/KMS/Dense.html#TauCeti.CStarAction.isKMSState_iff_of_dense)). Gaussian smearing provides such a set.
-- **Invariance of KMS states** — for β ≠ 0, every β-KMS state is invariant under the dynamics ([`IsKMSState.apply_action`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/KMS/Basic.html#TauCeti.CStarAction.IsKMSState.apply_action)). At β = 0 the KMS states are exactly the tracial states, which need not be invariant.
-- **Compactness and convexity of K_β** — for a unital algebra, the β-KMS states form a [convex](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/KMS/StateSpace.html#TauCeti.CStarAction.convex_kmsStates), [weak-* compact](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/KMS/StateSpace.html#TauCeti.CStarAction.isCompact_kmsStates) set. A pointwise limit of KMS states is again a KMS state whenever it has norm one ([`IsKMSState.of_tendsto`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/KMS/StateSpace.html#TauCeti.CStarAction.IsKMSState.of_tendsto)).
-- **Uniqueness and the norm bound for KMS functions** — Schwarz reflection makes the KMS function of each pair unique, and Phragmén–Lindelöf bounds it on the strip by ‖φ‖‖a‖‖b‖ (`IsKMSFunction.eqOn`, `IsKMSFunction.norm_le`).
-- **Multiplicativity of the integrated form** — for a covariant pair, the integrated form satisfies (π⋊U)(f⋆g) = (π⋊U)(f)(π⋊U)(g) and is bounded by the L¹ norm ([`integratedOperator_convolution`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/Covariant/Integrated.html#TauCeti.CStarAction.CovariantRepresentation.integratedOperator_convolution), [`norm_integratedOperator_le`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/Covariant/Integrated.html#TauCeti.CStarAction.CovariantRepresentation.norm_integratedOperator_le)). It holds for arbitrary locally compact G, with no σ-finiteness.
+- **Powers' unique-trace theorem.** On the reduced C⋆-algebra of a Powers group, every continuous linear functional φ with φ(1) = 1 and φ(ab) = φ(ba) is the canonical trace ⟨δ₁, xδ₁⟩ ([`apply_eq_canonicalTrace_of_trace`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/ReducedGroupAlgebra/Powers.html#TauCeti.IsPowersGroup.apply_eq_canonicalTrace_of_trace)). This covers free groups on at least two generators of any cardinality ([`FreeGroup.apply_eq_inner_of_trace`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/ReducedGroupAlgebra/FreeGroup.html#FreeGroup.apply_eq_inner_of_trace)).
+- **Exactness of the crossed-product ideal sequence.** For a closed invariant ideal I, 0 → I⋊G → A⋊G → (A/I)⋊G → 0 is exact, as in Williams' Proposition 3.19 ([`fullCrossedProductMap_idealSubtypeHom_quotientMkHom_exact`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/CrossedProduct/Exact.html#TauCeti.CStarAction.fullCrossedProductMap_idealSubtypeHom_quotientMkHom_exact)).
+- **The universal property of the full crossed product.** Nondegenerate homomorphisms A⋊_αG → M(B) correspond exactly to covariant pairs into M(B) whose coefficient map is nondegenerate, as in Williams' Theorem 2.61 ([`existsUnique_isMultiplierNondegenerate_extendToMultiplier_eq`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/CrossedProduct/Universal.html#TauCeti.CStarAction.CovariantMultiplierHom.existsUnique_isMultiplierNondegenerate_extendToMultiplier_eq)).
+- **Extreme KMS states are factor states.** For a unital C⋆-dynamical system and any real β, a β-KMS state is extreme in K_β exactly when its GNS von Neumann algebra is a factor, as in Bratteli–Robinson's Theorem 5.3.30 ([`mem_extremePoints_kmsStates_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/KMS/Extreme.html#TauCeti.CStarAction.mem_extremePoints_kmsStates_iff)).
+- **Strong subadditivity of the von Neumann entropy.** S(ρ_ABC) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC) for positive semidefinite tripartite matrices ([`vonNeumannEntropy_strong_subadditivity`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/StrongSubadditivity.html#Matrix.PosSemidef.vonNeumannEntropy_strong_subadditivity)).
 
 ### Notable definitions and infrastructure
 
-- **The convolution ⋆-algebra of a C⋆-dynamical system** ([`ConvolutionAlgebra`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/Convolution/Algebra.html#TauCeti.CStarAction.ConvolutionAlgebra)) — C_c(G,A) with twisted convolution and the modular-twisted involution, packaged as a nonunital star ring and star module. Both the full norm and the reduced norm will be defined on this algebra.
-- **The regular covariant representation** ([`CovariantRepresentation.regular`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/Covariant/Regular.html#TauCeti.CStarAction.CovariantRepresentation.regular)) — the covariant pair on L²(G,H) induced by any representation ρ of A. Its coefficient map is multiplication by an operator-valued function, and its group part is the strongly continuous left regular representation. Its integrated forms will give definiteness of the full norm and, in D2, the reduced norm.
-- **Entire analytic elements and Gaussian smearing** ([`entireAnalytic`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/Analytic.html#TauCeti.CStarAction.entireAnalytic), [`dense_entireAnalytic`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/GaussianSmearing.html#TauCeti.CStarAction.dense_entireAnalytic)) — a dense star subalgebra on which complex-time evolution α_z is defined. This is the domain on which the analytic form of the KMS condition is stated and checked.
+- **The full crossed product** ([`FullCrossedProduct`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/CrossedProduct/Full.html#TauCeti.CStarAction.FullCrossedProduct)) completes C_c(G,A) in the universal norm, for any locally compact G and with no separability assumption.
+- **The twisted full crossed product** ([`CentralCocycle.FullCrossedProduct`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/CentralTwist/Full.html#TauCeti.CStarAction.CentralCocycle.FullCrossedProduct)) is A⋊_(α,ω)G for a central multiplier cocycle ω. Every twisted covariant pair [extends to it](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/CentralTwist/Full.html#TauCeti.CStarAction.CentralCovariantPair.integratedFull), and its twisted L¹ completion is [isometrically Bochner L¹](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/CentralTwist/L1.html#TauCeti.CStarAction.CentralCocycle.ConvolutionAlgebra.completionEquivL1).
+- **The modular conjugation of a KMS state** ([`modularConjugation`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Action/KMS/ModularConjugation.html#TauCeti.CStarAction.IsKMSState.modularConjugation)) is an antiunitary J₀ with J₀M′J₀ ⊆ M.
 
 ### Roadmap coverage
 
-**D1** is partial. In place are actions and multiplier extensions, twisted convolution with its associativity and L¹ bound, the involution's reversal of convolution, the convolution ⋆-algebra, the bounded and multiplicative integrated form, and the regular covariant representation. Still missing are the star law for the integrated form, ‖f*‖₁ = ‖f‖₁ and the L¹ Banach ⋆-algebra with its approximate units, nondegeneracy and injectivity of the regular representation, the full norm and `A⋊αG` with its universal property, the ideal exact sequence, and the group-algebra identifications. **D7** is partial. Beyond the generator and the KMS definition, it now has the dense criterion, invariance for β ≠ 0, pullback along quotients, restriction to invariant subalgebras, and the convexity, compactness and weak-* closedness of K_β. Still missing are tensor products of KMS states, bounded perturbations of the generator, the modular characterization, the simplex and extreme-state theory, ground states and the finite-dimensional Gibbs state. **D2–D6** and **D8–D9** are untouched.
+**D1** is partial. Done:
+- the full product, with functoriality, the universal property, the ideal exact sequence and the Bochner L¹ identification;
+- the discrete unital case and the free-group identification;
+- in the Borel prefix, the Polish unitary group and automatic continuity of Borel homomorphisms;
+- in the central-twist section, the twisted L¹ algebra and its Bochner identification, the full twisted product A⋊_(α,ω)G, and injectivity of C_c(G,A) into it for inner-regular measures.
+
+Missing from D1:
+- A⋊_idG ≅ A⊗_max C*(G);
+- for the twisted product, the multiplier maps i_A and i_G with its universal property, cochain transport, the twisted exact sequence and the ω = 1 comparison with the untwisted product;
+- the Borel circle extensions.
+
+**D2** is partial. Done:
+- the regular algebra, discrete Fourier coefficients with a faithful identity coefficient, and the twisted regular pair;
+- a projective left-regular family for measurable circle multipliers;
+- the Powers partition, averaging and Dixmier property, and the unique trace.
+
+Missing from D2: independence of the regular norm from ρ, the regular Hilbert module, simplicity of reduced Powers-group algebras and amenability.
+
+**D7** is partial. It has KMS and ground-state theory, Gibbs states, perturbations and the factor characterisation, but no Choquet simplex and no modular characterisation.
+
+**D9** is partial. It has finite-volume spin systems and entropy through strong subadditivity, but no quasi-local algebra and no thermodynamic limit.
+
+**D3–D6** and **D8** are untouched.
 
 ## The frontier
 
-- **The integrated form as a ⋆-representation** — prove (π⋊U)(f*) = (π⋊U)(f)*. Multiplicativity is already done, so this is the last step before the integrated form becomes a ⋆-homomorphism of the convolution algebra.
-- **The twisted L¹ Banach ⋆-algebra** — prove that the twisted involution is L¹-isometric, complete C_c(G,A), and build approximate units compatible with those of A.
-- **The full crossed product** — prove that the integrated regular representation of a faithful ρ is injective on C_c(G,A). Then define the full norm over a bounded family of cyclic representations, complete to `A⋊αG`, and prove its universal property into multiplier algebras.
-- **The Gibbs state and ground states** — for a matrix Hamiltonian K, the unique β-KMS state is Tr(e^{−βK}·)/Tr(e^{−βK}), and the β → ∞ limits are ground states. Both build directly on the existing KMS and state-space API.
-- **The KMS simplex and modular characterization** — show that extreme KMS states are exactly the factor states and that K_β is a Choquet simplex, and identify the modular flow with τ_{−βt}. These need the GNS normal extension and V10's modular operator, and are the heaviest remaining part of D7.
+- **Simplicity of reduced Powers-group algebras.** The averaging estimate and the unique trace are in place. What remains is the ideal argument: average a positive element of a nonzero ideal to within distance 1 of the unit, then pass to algebraic ideals.
+- **The universal property of A⋊_(α,ω)G.** The completion, the lift and the extended integrated forms exist. Still needed are the canonical maps i_A and i_G into its multiplier algebra, disintegration, the twisted approximate identity and the ω = 1 isomorphism with D1's product.
+- **The reduced crossed product.** Prove that the regular norm does not depend on the faithful ρ, and package the identity Fourier coefficient as a conditional expectation. The regular Hilbert module waits on gap:hilbert-module-adjointables.
+- **The rest of D1's untwisted targets.** Prove A⋊_idG ≅ A⊗_max C*(G). The tree has a maximal tensor norm but not this identification. Also build the Borel circle extensions on the automatic-continuity results.
+- **The KMS simplex and the thermodynamic limit.** Show that K_β is a Choquet simplex now that its extreme points are known. Identifying the modular group with τ_{−βt} still needs a modular operator. In D9, build the quasi-local algebra and show that cluster points of finite-volume Gibbs states are KMS.

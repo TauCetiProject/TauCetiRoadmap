@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"VariationalMethods","to_sha":"addc90d241877d5c6b91cbe09b4d502bc85bd91c","ts":"2026-12-30T13:39:26Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"composite energies g ∘ j for norm-continuous g (1.3 item 3)","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"resolvent-norm formula, spectral projections and dual-forcing weak equation in 5.2; the 5.3 checks","state":"partial"},{"id":"Layer 6","remaining":"Ritz values as generalized matrix eigenvalues, projection and Ritz-vector convergence, most 6.2 acceptance examples","state":"partial"}],"readme_sha":"912baf5132a9f1f49a4d5122b9ef06f649d50f4ad475c568054f9a69ffa2f722","roadmap":"VariationalMethods","to_sha":"addc90d241877d5c6b91cbe09b4d502bc85bd91c"}-->
+# Status: VariationalMethods
+
+This file documents the status of the VariationalMethods roadmap up until `addc90d` (2026-12-30T13:39:26Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 2, 3 and 4 are done, and Layer 1 is done apart from one item. Compact form pairs have an ordered eigenbasis, so Courant–Fischer, Ritz–Galerkin convergence and the spectrum of the represented operator hold without an eigenbasis hypothesis. Layer 5 now has its differential-energy adapter, and what remains of it is in 5.2. The matrix side of Ritz–Galerkin has not begun.
+
+### Named results
+
+- **The ordered eigenbasis of a compact form pair**: if `V` and `H` are complete and `H` is infinite dimensional, there are `uₙ` whose images form a Hilbert basis of `H`, with nondecreasing eigenvalues `λₙ → +∞` and `a(uₙ, v) = λₙ⟨j uₙ, j v⟩` for all `v` ([`exists_ordered_eigenbasis`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Variational/CompactFormPair/SuccessiveMinima.html#TauCeti.CompactFormPair.exists_ordered_eigenbasis)). A finite-dimensional version gives an orthonormal basis of length `dim H`.
+- **Courant–Fischer on the form domain**: `λₙ` is the min–max of the Rayleigh quotient over `(n+1)`-dimensional subspaces of `V` ([`eigenvalue_eq_rayleighMinMax`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Variational/CourantFischer.html#TauCeti.CompactFormPair.eigenvalue_eq_rayleighMinMax)). The dual max–min form and finite-codimension interlacing are also proved.
+- **Ritz–Galerkin convergence**: for nested subspaces with dense union, the `n`-th min–max values converge to `λₙ` ([`tendsto_rayleighMinMax`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Variational/RitzGalerkin.html#TauCeti.CompactFormPair.tendsto_rayleighMinMax)). For coercive pairs, Boffi's double-order estimate [bounds the Ritz values](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Eigenvalue/DoubleOrder.html#TauCeti.CompactFormPair.rayleighMinMax_le_add_sq_directedGap) by the square of a directed gap between eigenvectors and the subspace.
+- **The spectrum of the represented operator** is exactly the set of the `λₙ` ([`spectrum_closedFormOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Variational/CompactFormPair/SpectralCoordinates.html#TauCeti.CompactFormPair.spectrum_closedFormOperator)). The weak equation at `μ` with forcing in `H` is solvable exactly when the forcing is orthogonal to the `μ`-eigenvectors.
+- **The operator of a differential energy**: when `a(u, v) = ⟨D u, D v⟩`, the represented operator is the restricted composite `D₀† D₀`, where `D₀` is `j u ↦ D u` ([`adjointComp_differentialOperator_eq_closedFormOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Variational/CompactFormPair/Differential.html#TauCeti.CompactFormPair.adjointComp_differentialOperator_eq_closedFormOperator)). ComplexKahlerGeometry K5a consumes this identification.
+
+### Notable definitions and infrastructure
+
+- **Compact form pairs** ([`CompactFormPair`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Variational/CompactFormPair/Basic.html#TauCeti.CompactFormPair)) are the setting of Layers 3–6. They are closed under restriction, shifts, sums and transport, and the energy [attains its minimum](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Variational/CompactFormPair/Basic.html#TauCeti.CompactFormPair.exists_isMinOn_energy_unitConstraint) on every nonempty constrained sphere.
+- **Successive minimizers** ([`IsSuccessiveMinima`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Variational/CompactFormPair/SuccessiveMinima.html#TauCeti.CompactFormPair.IsSuccessiveMinima)) are families in which each vector minimizes the energy on the sphere orthogonal to the earlier images. The predicate does not choose one family, so it handles the non-canonical case `diag(1, 1, 3)`.
+- **The ambient differential** ([`differentialOperator`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Variational/CompactFormPair/Differential.html#TauCeti.CompactFormPair.differentialOperator)) is densely defined, with graph norm equivalent to the norm of `V`, and closed when the energy is at most `‖D u‖²`. Through the [adjoint-domain criterion](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Variational/CompactFormPair/Differential.html#TauCeti.CompactFormPair.mem_operatorDomainV_iff_mem_adjoint_domain) it turns membership in the operator domain into a question about `D₀†`.
+
+### Roadmap coverage
+
+**Layers 2, 3 and 4** are done, including the whole of Courant–Fischer, multiplicities and the real comparison with the solution operator. **Layer 1** is done except for the composite energies `g ∘ j` of 1.3 item 3. The tree has the weak-to-norm continuity of compact maps on bounded sets, but no statement about `g ∘ j`. **Layer 5** is partial. 5.1 is proved, and 5.3 is proved apart from its checks: closedness, density, the graph-norm equivalence, the adjoint-domain identification and the composite. 5.2 has the domain expansion, the spectrum, the resolvent in coordinates and the `H`-forcing alternative. It still lacks the resolvent-norm formula, the spectral projections and the dual-forcing weak equation. **Layer 6** is partial. Convergence, exact Ritz values, a double-order bound and a Galerkin estimate for eigenvectors are proved. The generalized matrix eigenvalue form, convergence of spectral projections and of Ritz vectors, and most of the 6.2 acceptance set are missing.
+
+## The frontier
+
+- **The rest of 5.2**: prove `‖R_A(z)‖ = 1/dist(z, {λₙ})`, identify the spectral projections with eigenprojections over `ℂ`, and solve the weak equation with forcing `ℓ : V*`. The dual-forcing map of Layer 2 and the coordinate resolvent are already available.
+- **The 5.3 checks**: the weighted pair with `(D u)ₙ = (n+1) uₙ`, where `D₀† D₀ = A`, the case `D = 2·id` on `ℂ`, and the example showing the composite is not `LinearPMap.comp`.
+- **Ritz values as matrix eigenvalues (6.1)**: show that the Ritz values are the generalized eigenvalues of `A_m c = λ G_m c` for a non-orthonormal basis. Then add convergence of spectral projections and of Ritz vectors up to rotation.
+- **The 6.2 acceptance examples**: the noncompact `ℓ²` example with spectrum `{1 + 1/(n+1)} ∪ {1}`, the zero space, and the finite-dimensional matrix pair through PolarDecomposition.
+- **Composite energies (1.3 item 3)**: prove that `g ∘ j` is weakly continuous on bounded sets for norm-continuous `g`. The compact-map continuity it needs is in place.

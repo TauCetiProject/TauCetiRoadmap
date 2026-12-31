@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "EquivariantGlNLinkHomology"
+kind = "editorial"
+fp_rule = 1
+sections = 1
+digest = "1c43ee8c3dcb67c3aacc548b6eb411a92e1577a92230658921629ee9d18ec032"
+note = "the out-of-scope paragraph on triply graded homology now names the SoergelBimodules roadmap as its owner"

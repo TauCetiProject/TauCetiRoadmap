@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"RandomWalkFluctuationTheory","to_sha":"7e5df5431275b4b4a2ed2abb835344a65ddb57ac","ts":"2026-12-26T16:54:09Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"}],"readme_sha":"1feb0dfeddc227755a25c7eca31ae0a8ab506eda1602f92d2a570567a7782bf5","roadmap":"RandomWalkFluctuationTheory","to_sha":"7e5df5431275b4b4a2ed2abb835344a65ddb57ac"}-->
+# Status: RandomWalkFluctuationTheory
+
+This file documents the status of the RandomWalkFluctuationTheory roadmap up until `7e5df54` (2026-12-26T16:54:09Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All three layers are done. Every headline theorem in the README is proved: the reflection principle and the ballot theorem for the walk on `ℤ`, both arcsine laws with their limit in distribution, and Pólya's theorem in every dimension.
+
+### Named results
+
+- **Pólya's theorem** — the simple random walk on `ℤ^d` returns to the origin almost surely if and only if `d ≤ 2`: [`measure_exists_partialSum_eq_zero_eq_one_iff_le_two`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/Polya.html#TauCeti.Probability.IsLatticeWalk.measure_exists_partialSum_eq_zero_eq_one_iff_le_two). The two halves are also stated separately: [infinitely many visits in the plane](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/Polya.html#TauCeti.Probability.IsLatticeWalk.ae_frequently_partialSum_eq_zero_two) and [return probability below one for `d ≥ 3`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/Polya.html#TauCeti.Probability.IsLatticeWalk.measure_exists_partialSum_eq_zero_lt_one) (Durrett, Theorem 5.4.4).
+- **The arcsine laws** — the last zero and the time spent positive up to time `2n` both have law `k ↦ u₂ₖ u₂ₙ₋₂ₖ` ([`measure_lastZero_eq`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/LastZero.html#TauCeti.Probability.IsSimpleRandomWalk.measure_lastZero_eq), [`measure_timePositive_eq`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/TimePositive.html#TauCeti.Probability.IsSimpleRandomWalk.measure_timePositive_eq)). Divided by `2n`, both converge in distribution to the arcsine law: [`tendstoInDistribution_lastZero_div`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/ArcsineLaw.html#TauCeti.Probability.IsSimpleRandomWalk.tendstoInDistribution_lastZero_div), [`tendstoInDistribution_timePositive_div`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/ArcsineLaw.html#TauCeti.Probability.IsSimpleRandomWalk.tendstoInDistribution_timePositive_div) (Durrett, Theorems 4.9.5 and 4.9.6).
+- **The reflection principle** — the walk reaches level `a` by time `n` and ends at `b ≤ a` with the same probability as it ends at `2a − b`. This also gives the law of the maximum: [`measure_exists_le_partialSum_and_partialSum_eq`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/Reflection.html#TauCeti.Probability.IsSimpleRandomWalk.measure_exists_le_partialSum_and_partialSum_eq).
+- **The ballot theorem** — `n · P(S_j > 0 for j ≤ n, Sₙ = k) = k · P(Sₙ = k)`. It leads to avoiding zero and to the law of the first return: [`natCast_mul_measure_forall_pos_and_partialSum_eq`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/Ballot.html#TauCeti.Probability.IsSimpleRandomWalk.natCast_mul_measure_forall_pos_and_partialSum_eq).
+- **The return criterion for random walks** — for independent steps on `ℤ^d` with any common law, the walk returns to `0` almost surely exactly when `∑ₙ P(Sₙ = 0) = ∞`: [`measure_exists_partialSum_eq_zero_eq_one_iff`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/Return.html#TauCeti.Probability.measure_exists_partialSum_eq_zero_eq_one_iff).
+
+### Notable definitions and infrastructure
+
+- **The two walk hypotheses** — [`IsSimpleRandomWalk`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/Simple.html#TauCeti.Probability.IsSimpleRandomWalk) turns every statement of Layers 1 and 2 into counting sign sequences. [`IsLatticeWalk`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/Lattice.html#TauCeti.Probability.IsLatticeWalk) comes with the closed-path formula for `P(S₂ₙ = 0)` that feeds both halves of Pólya's theorem.
+- **The beta-binomial limit** — [beta-binomial frequencies converge in distribution to the beta law](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/BetaBinomial/Limit.html#ProbabilityTheory.HasLaw.tendstoInDistribution_betaBinomialMeasure). The arcsine limit is its case with shapes `½`. This replaces the README's route through local Stirling estimates and the portmanteau theorem.
+- **Green sums through Bessel functions** — `∑ₙ P(Sₙ = 0) = d ∫₀^∞ (e⁻ᵗ I₀(t))^d dt` ([`tsum_measure_partialSum_eq_zero_eq_mul_lintegral`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/GreenComparison.html#TauCeti.Probability.IsLatticeWalk.tsum_measure_partialSum_eq_zero_eq_mul_lintegral)). It gives [the comparison of Green sums](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/GreenComparison.html#TauCeti.Probability.IsLatticeWalk.tsum_measure_partialSum_eq_zero_le_div_mul) between dimensions `d ≤ d'`, with factor `d'/d`, without the README's embedded three-dimensional walk.
+
+### Roadmap coverage
+
+Layer 1 is done, sections 1.1 to 1.4, including the first-return law. Layer 2 is done. The arcsine limit (2.3) is proved in distribution and in distribution-function form, [`P(lastZero ≤ 2nx) → (2/π) arcsin √x`](https://taucetiproject.org/docs/TauCeti/Probability/RandomWalk/ArcsineLaw.html#TauCeti.Probability.IsSimpleRandomWalk.tendsto_measureReal_lastZero_le). Layer 3 is done. The plane return probability is `(C(2n, n)/4ⁿ)²`, and the Green sum diverges for `d = 1, 2`. For `d ≥ 3` the transience proof treats every dimension at once: the return probability at time `2n` is `O(n^(−d/2))`, the Green sum is finite, and almost surely the walk visits the origin only finitely often. Both bullets of 3.4 are covered, though the comparison is proved by a different route than the README's.
+
+## The frontier
+
+- **No roadmap target remains open.** Every milestone in the README's three layers is in the tree. The theorems the README sets aside are owned by other roadmaps. MarkovChainsAndRenewal has the classification of the walk on `ℤ`, though the `d ≤ 2` statement here already includes recurrence for `d = 1`. StochasticCalculus has the Brownian counterparts.
+- **Worked examples** — the README's Examples sections ask for small numeric checks, such as the laws up to time `4`, `P(lastZero ξ 14 ≤ 7) = 1/2`, and return probabilities after two and four steps in `ℤ²` and `ℤ³`. The tree index lists only documented declarations, so it cannot show whether these exist. An examples module for the arcsine law exists, but its contents are not listed here.

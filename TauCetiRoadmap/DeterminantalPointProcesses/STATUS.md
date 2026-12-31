@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"DeterminantalPointProcesses","to_sha":"7e5df5431275b4b4a2ed2abb835344a65ddb57ac","ts":"2026-12-26T16:54:09Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"thinning (2.3) and the Poisson process as a determinantal process (2.4)","state":"partial"},{"id":"Layer 3","remaining":"canonical version of a trace-class kernel and the operator statements of 3.2","state":"partial"},{"id":"Layer 4","remaining":"Bernoulli mixture, count law and CLT for spectral-form kernels (4.2; only finite ensembles done); Janossy densities (4.3)","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","remaining":"stationarity criterion (7.1), the spectral condition (7.2), existence criteria for the Gaussian, Cauchy, Matérn and power exponential models","state":"partial"}],"readme_sha":"799a6716b4565eec4ef6818119902fa363f78a358b2ebe46639ab53874c51c8d","roadmap":"DeterminantalPointProcesses","to_sha":"7e5df5431275b4b4a2ed2abb835344a65ddb57ac"}-->
+# Status: DeterminantalPointProcesses
+
+This file documents the status of the DeterminantalPointProcesses roadmap up until `7e5df54` (2026-12-26T16:54:09Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1, kernel matrices, is done. Layer 2 is done except thinning and the Poisson process as a determinantal process. Layers 3, 4 and 7 are partial. The operator side of spectral forms, the count law for general kernels, Janossy densities and the stationary existence criteria are absent. Layers 5 (Macchi–Soshnikov) and 6 (Palm) have not begun.
+
+### Named results
+
+- **Uniqueness of the law** — two determinantal point processes with the same kernel have the same law (HKPV Lemma 4.2.6; BBK Corollary 5.1.14; [`IsDeterminantal.map_eq_map`](https://taucetiproject.org/docs/TauCeti/Probability/Determinantal/Uniqueness.html#TauCeti.IsDeterminantal.map_eq_map)).
+- **Agreement with correlation functions** — a process is determinantal with kernel K exactly when, for every n, the kernel determinant det[K(xᵢ, xⱼ)] is its n-th product density (HKPV (1.2.3); [`isDeterminantal_iff_isProductDensity`](https://taucetiproject.org/docs/TauCeti/Probability/Determinantal/ProductDensity.html#TauCeti.isDeterminantal_iff_isProductDensity)).
+- **Continuous kernels are spectral kernels** — by Mercer's theorem on each bounded window, with carrier the window intersected with the support of μ restricted to it ([`isSpectralKernel_of_continuous`](https://taucetiproject.org/docs/TauCeti/Probability/Determinantal/Continuous.html#TauCeti.isSpectralKernel_of_continuous)).
+- **Simplicity of determinantal processes** — for an a.e. positive-semidefinite kernel with locally integrable diagonal, almost surely no point is counted twice (BBK Lemma 5.1.4; [`IsDeterminantal.ae_isSimple`](https://taucetiproject.org/docs/TauCeti/Probability/Determinantal/Simplicity.html#TauCeti.IsDeterminantal.ae_isSimple)).
+- **A rank-n projection process has exactly n points** — almost surely. The proof shows that the factorial moment of order n + 1 vanishes (HKPV Lemma 4.4.1; [`IsDeterminantal.count_univ_projectionKernel`](https://taucetiproject.org/docs/TauCeti/Probability/Determinantal/Projection.html#TauCeti.IsDeterminantal.count_univ_projectionKernel)). Finite projection processes [exist](https://taucetiproject.org/docs/TauCeti/Probability/Determinantal/Correlation.html#TauCeti.exists_isDeterminantal_projectionKernel).
+
+### Notable definitions and infrastructure
+
+- **Determinantal point processes** ([`IsDeterminantal`](https://taucetiproject.org/docs/TauCeti/Probability/Determinantal/PointProcess.html#TauCeti.IsDeterminantal)) — the count form of the definition, through factorial count moments on disjoint bounded windows. It is closed under [restriction](https://taucetiproject.org/docs/TauCeti/Probability/Determinantal/Restrict.html#TauCeti.IsDeterminantal.restrict), change of reference measure, gauge changes and translation. Its exponential moments [are bounded by Poisson ones](https://taucetiproject.org/docs/TauCeti/Probability/Determinantal/ExponentialMoment.html#TauCeti.IsDeterminantal.lintegral_one_add_pow_count_le).
+- **Product densities** ([`IsProductDensity`](https://taucetiproject.org/docs/TauCeti/Probability/RandomMeasure/FactorialMoment.html#MeasureTheory.Measure.IsProductDensity)) — this is the correlation-function language of the literature. Through the [higher-order Campbell formula](https://taucetiproject.org/docs/TauCeti/Probability/Determinantal/ProductDensity.html#TauCeti.IsDeterminantal.lintegral_factorialMeasure) it is what the Palm and thinning statements of the README are phrased in.
+- **Spectral forms** ([`SpectralForm`](https://taucetiproject.org/docs/TauCeti/Probability/Determinantal/SpectralForm.html#TauCeti.SpectralForm)) — eigen-expansions on a bounded window, with summable eigenvalues and a trace identity. They now cover all continuous positive-semidefinite kernels. The general count law of 4.2 and Layer 5 depend on them.
+
+### Roadmap coverage
+
+**Layer 1** is done. **Layer 2** is partial. 2.1 and 2.2 are done. 2.3 is done except thinning. 2.4 is done except the Poisson process as a determinantal process. Thinning needs a general marking of point processes, and the tree has none. **Layer 3** is partial. Integral operators of square-integrable kernels are in the general operator library, and 3.3 is done. The canonical version of a trace-class kernel and the operator statements of 3.2 (nuclear gauge, spectrum in [0, 1]) are absent. **Layer 4** is partial. 4.1 is done. 4.2 holds only for finite determinantal ensembles, which have a Poisson-binomial count law and a central limit theorem. The Bernoulli mixture and the count law for spectral-form kernels are absent, and so are Janossy densities (4.3). **Layers 5 and 6** are untouched. **Layer 7** is partial. It has the stationary kernel, its intensity, and the Gaussian covariance with its spectral density. The stationarity criterion, the spectral condition (7.2) and the existence criteria for the four models are absent.
+
+## The frontier
+
+- **The Poisson process is determinantal (2.4)** — both prerequisites are in the tree: uniqueness of the law, and the factorial moments of Poisson counts. What remains is identifying the Poisson law on point measures as determinantal with kernel 1{x = y}.
+- **The stationarity criterion (7.1)** — its route is the shifted process plus uniqueness. Both are now available, as translation of determinantal processes and `map_eq_map`.
+- **Reduced Palm distributions (6.1)** — a [reduced Palm kernel exists](https://taucetiproject.org/docs/TauCeti/Probability/RandomMeasure/Palm.html#MeasureTheory.Measure.exists_isReducedPalmKernel) in the general theory. Product densities, uniqueness and the Schur complement of 1.3 are all in place. What remains is showing that the Palm law at Λ-a.e. u is determinantal with the reduced kernel.
+- **The count law for general kernels (4.2)** — this extends the ensemble Poisson-binomial law to kernels with a spectral form on a window, including the bound λₖ ≤ 1. The Bernoulli mixture, Janossy densities and the general central limit theorem build on it.
+- **The operator side of spectral forms (3.2), then Macchi–Soshnikov (5.1)** — this means the canonical version and the nuclear-gauge and spectrum statements. Layer 5 also needs the Bernoulli mixture of 4.2, and it is the gateway to the stationary models of 7.2–7.3.

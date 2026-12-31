@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"KrylovSubspaceMethodsAndOptimalRelaxation","to_sha":"017645e1e702a05c75900a92601120c608b8fde3","ts":"2026-12-26T21:52:07Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"full-grade Hessenberg reduction with uniqueness up to phases (§1.4) and the Kaniel–Paige–Saad bound (§1.5)","state":"partial"},{"id":"Layer 2","remaining":"Householder bidiagonalization (exists_householder_isUpperBidiagonal) and the Golub–Reinsch step as a shifted QR step (§2.2)","state":"partial"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"GMRES as Hessenberg least squares via the Arnoldi relation (§5.1, isGMRESIterate_iff_arnoldiMatrix)","state":"partial"},{"id":"Layer 6","state":"done"}],"readme_sha":"013337e05d600836f8f3aaa599f39078f910efa35f89e5f1781370bc9738416b","roadmap":"KrylovSubspaceMethodsAndOptimalRelaxation","to_sha":"017645e1e702a05c75900a92601120c608b8fde3"}-->
+# Status: KrylovSubspaceMethodsAndOptimalRelaxation
+
+This file documents the status of the KrylovSubspaceMethodsAndOptimalRelaxation roadmap up until `017645e` (2026-12-26T21:52:07Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Three layers are done: the stationary-iteration layers (weak regular splittings and Young's SOR theory up to the optimal relaxation parameter) and preconditioned conjugate gradients, including the recurrence and the κ = Γ/γ convergence bound. The other three are partial. The Arnoldi layer has its basis, relation and least-residual polynomial. GMRES has every milestone except the Hessenberg least-squares form. Bidiagonalization has its definition and spectral facts but not the reduction itself or the Golub–Reinsch step.
+
+### Named results
+
+- **The optimal relaxation parameter** — for a consistently ordered matrix whose Jacobi matrix has real spectrum and spectral radius β < 1, SOR at ω_opt = 2/(1 + √(1 − β²)) has spectral radius ω_opt − 1, every other real ω does strictly worse, and Gauss–Seidel has spectral radius β² ([`Matrix.IsConsistentlyOrdered.spectralRadius_sorMatrix_omegaOpt`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/JacobiSOR/OptimalRelaxation.html#Matrix.IsConsistentlyOrdered.spectralRadius_sorMatrix_omegaOpt)).
+- **Convergence of preconditioned conjugate gradients** — if γM ≤ A ≤ ΓM in the Loewner order, the energy error after k steps is at most 2((√κ − 1)/(√κ + 1))^k times the initial error, with κ = Γ/γ ([`Matrix.IsPCGIterate.energyNorm_sub_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IterativeMethods/PreconditionedConjugateGradient/Convergence.html#Matrix.IsPCGIterate.energyNorm_sub_le)).
+- **The Arnoldi relation** — A Q_m = Q_{m+1} H̲_m for every A, b and m, with zero columns past the grade, closing up to A Q_m = Q_m H_m at an invariant Krylov space ([`Matrix.mul_arnoldiBasis`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Arnoldi.html#Matrix.mul_arnoldiBasis)).
+- **The Arnoldi polynomial** — when dim K_m(A, b) = m, the characteristic polynomial of H_m satisfies the Galerkin condition and is the unique monic polynomial of degree m minimising ‖p(A) b‖ ([`Matrix.charpoly_lanczosMatrix_spec`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Arnoldi/Polynomial.html#Matrix.charpoly_lanczosMatrix_spec)).
+- **The Greenbaum–Pták–Strakoš theorem** — any nonincreasing positive residual curve is the GMRES residual curve of some matrix with any prescribed nonzero spectrum ([`Matrix.exists_isGMRESIterate_residual_eq`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IterativeMethods/MinimalResidual/ResidualCurve.html#Matrix.exists_isGMRESIterate_residual_eq)).
+
+### Notable definitions and infrastructure
+
+- **The Arnoldi vectors** — [`Matrix.lanczosVec`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Arnoldi.html#Matrix.lanczosVec) is the normalized Gram–Schmidt orthogonalization of the Krylov sequence. It is zero from the grade of b on, which lets the Arnoldi relation hold without grade hypotheses. With [Krylov QR](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Arnoldi.html#Matrix.exists_krylovColumns_eq_arnoldiBasis_mul) and the unreduced Hessenberg form of H_m, it is what §1.4 and §5.1 build on.
+- **The preconditioned recurrence** — [`Matrix.pcgIterate`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IterativeMethods/PreconditionedConjugateGradient/Recurrence.html#Matrix.pcgIterate) updates iterate, residual and direction together. It is [carried to Hestenes–Stiefel](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IterativeMethods/PreconditionedConjugateGradient/Recurrence.html#Matrix.pcgIterate_eq_hsIterate) for C⁻¹ A C⁻ᴴ when M = C Cᴴ, and so it computes the energy-norm minimisers [`Matrix.IsPCGIterate`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IterativeMethods/PreconditionedConjugateGradient.html#Matrix.IsPCGIterate).
+- **Upper bidiagonal matrices** — [`Matrix.IsUpperBidiagonal`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Bidiagonal.html#Matrix.IsUpperBidiagonal), with [the spectral facts](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/Bidiagonal.html#Matrix.IsUpperBidiagonal.spec) of a unitary bidiagonal form: the top block J has the singular values of A, and Jᴴ J is Hermitian tridiagonal. This is what the Golub–Reinsch step will be stated about.
+
+### Roadmap coverage
+
+**Layers 3, 4 and 6 are done**: every milestone of §§3.1–3.2, §§4.1–4.4 and §§6.1–6.3 is in the tree. **Layer 1 is partial.** §§1.1–1.3 are proved. Two sections remain: the full-grade Hessenberg reduction with uniqueness up to phases (§1.4), and the Kaniel–Paige–Saad bound (§1.5). **Layer 2 is partial.** The definition and spectral facts of §2.1 are proved; Householder bidiagonalization (§2.1) and the Golub–Reinsch step (§2.2) are not in the tree. **Layer 5 is partial.** §§5.2–5.4 are proved, including Elman's field-of-values bound. The Hessenberg least-squares form of GMRES (§5.1) is missing.
+
+## The frontier
+
+- **GMRES as Hessenberg least squares (§5.1)** — show that x₀ + Q_k y is a GMRES iterate exactly when y minimises ‖β e₀ − H̲_k y‖. Its prerequisite, the Arnoldi relation, is now proved. No `isGMRESIterate_iff_arnoldiMatrix` is in the tree.
+- **Arnoldi as a Hessenberg reduction (§1.4)** — at full grade, show Q is unitary with Qᴴ A Q = H_{n+1}, and that any unitary Hessenberg reduction with first column a multiple of b is Q up to a phase matrix. Krylov QR and the unreduced Hessenberg form are in place, as is the implicit Q theorem [`TauCeti.exists_phase_eq_shiftedQRStep`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Eigenvalue/ImplicitQ.html#TauCeti.exists_phase_eq_shiftedQRStep).
+- **Householder bidiagonalization (§2.1)** — reduce an m × n matrix (n ≤ m) to upper bidiagonal form by alternating left and right reflectors. The target form exists; the reduction does not.
+- **The Golub–Reinsch step (§2.2)** — show that one bidiagonal step is, up to phases, a shifted QR step on Jᴴ J, including the deflation case. Its statement uses only the bidiagonal definition, and its route runs through the shifted QR step, its deflation and the implicit Q theorem, all already in the tree.
+- **Kaniel–Paige–Saad (§1.5)** — bound the smallest Ritz value of a Hermitian Lanczos matrix by a Chebyshev ratio. The README routes it through the largest-Ritz-value bound of KrylovMethodsAndOrthogonalPolynomials §5.1, applied to −A. The Hermitian Lanczos theory appears in the tree, but whether that bound is there is not established here.

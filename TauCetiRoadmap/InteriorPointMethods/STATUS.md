@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"InteriorPointMethods","to_sha":"6eb5ff9da9da0e6c1b2f2798046e081b773cecc8","ts":"2026-12-29T08:54:21Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","remaining":"the one-step estimate dampedNewtonMap_spec (4.2) and the two-phase theorem dampedNewtonSeq_two_phase (4.3)","state":"partial"},{"id":"Layer 5","remaining":"centering_dampedNewtonSeq (5.1), which follows from the two-phase theorem and the centering gap","state":"untouched"}],"readme_sha":"47f3e935de3d2c29b7281a5f2938a387593e0d0153db0dd12e1259aa188b8eaa","roadmap":"InteriorPointMethods","to_sha":"6eb5ff9da9da0e6c1b2f2798046e081b773cecc8"}-->
+# Status: InteriorPointMethods
+
+This file documents the status of the InteriorPointMethods roadmap up until `6eb5ff9` (2026-12-29T08:54:21Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 1–3 are done. These are the barrier and the central points, self-concordance with its calculus and examples, and the full local theory up to the Newton decrement and suboptimality. Layer 4 has its definitions but not yet its two theorems, the one-step estimate and the two-phase count. Layer 5 has not begun.
+
+### Named results
+
+- **Central points are `m/t`-optimal** — [`centralPath_sub_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/CentralPath.html#TauCeti.centralPath_sub_le): if the objective and the `m` constraints are convex and `t > 0`, then a strictly feasible minimizer of `t f₀ + φ` is within `m/t` of optimal. It needs no differentiability or constraint qualification. Its companion [`centering_gap`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/CentralPath.html#TauCeti.centering_gap) bounds by `m(μ − 1 − log μ)` how much `μ t f₀ + φ` at that point exceeds its value at any strictly feasible point.
+- **The logarithmic barrier of a polyhedron** — [`logBarrier_linear`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/Barrier/Calculus.html#TauCeti.logBarrier_linear): `−∑ log(bᵢ − aᵢ x)` is self-concordant on the open polyhedron and tends to infinity at its frontier. This is the standing example for Layers 3–5.
+- **Hessian comparison** — [`SelfConcordantOn.hessian_comparison`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/HessianComparison.html#TauCeti.SelfConcordantOn.hessian_comparison): over a step of local length `r < 1`, the Hessian changes by a factor between `(1 − r)²` and `(1 − r)⁻²`.
+- **The Dikin ellipsoid** — [`SelfConcordantOn.add_mem_of_localNorm_lt_one`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/DikinEllipsoid.html#TauCeti.SelfConcordantOn.add_mem_of_localNorm_lt_one): if a self-concordant function tends to infinity at the frontier of its domain, then the open unit ball of its local norm about any point lies in the domain.
+- **Suboptimality from the Newton decrement** — [`SelfConcordantOn.sub_le_of_newtonDecrement_lt_one`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/Suboptimality.html#TauCeti.SelfConcordantOn.sub_le_of_newtonDecrement_lt_one): if the decrement satisfies `λ < 1`, then `f(x) − f(y) ≤ −λ − log(1 − λ)` for every `y` in the domain. This is the stopping criterion that the two-phase theorem will use.
+
+### Notable definitions and infrastructure
+
+- **Self-concordance and the local norm** — [`SelfConcordantOn`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/Basic.html#TauCeti.SelfConcordantOn): the function is `C³` and convex on an open set, with `|D³f(x)[v, v, v]| ≤ 2 (D²f(x)[v, v])^(3/2)`. It is measured in [`localNorm`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/LocalNorm.html#TauCeti.localNorm), `|h|ₓ = √(D²f(x)[h, h])`. Affine substitution and weighted sums with weights at least `1` preserve it.
+- **The Newton decrement** — [`newtonDecrement`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/NewtonDecrement.html#TauCeti.newtonDecrement), `λ = √(Df(x)[D²f(x)⁻¹ Df(x)])`. The tree shows that it is the supremum of `Df(x)[v]/|v|ₓ` and the local length of the Newton step. These facts are stated under an invertible, positive semidefinite second derivative.
+- **The damped Newton map** — [`dampedNewtonMap`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/DampedNewton.html#TauCeti.dampedNewtonMap) `x ↦ x + (1 + λ)⁻¹ e(x)` and its iterates [`dampedNewtonSeq`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/DampedNewton.html#TauCeti.dampedNewtonSeq). [Its step has local length `λ/(1 + λ)`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/DampedNewton.html#TauCeti.localNorm_dampedNewtonMap_sub), which is below `1`, so the Dikin ellipsoid keeps the iterate in the domain.
+
+### Roadmap coverage
+
+Layers 1, 2 and 3 are done. Layer 1 covers 1.1–1.4. In Layer 2, 2.4 is the polyhedral barrier and 2.5 is the [log-determinant along lines](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/LogDet.html#Matrix.selfConcordantOn_neg_log_det). In Layer 3, 3.1–3.5 are all in the tree, including the two-sided [function bounds](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/Bounds.html#TauCeti.SelfConcordantOn.bounds) of 3.3. Layer 4 is partial. Its definitions (4.1) are in place, but a search of the tree finds no one-step theorem `dampedNewtonMap_spec` (4.2) and no two-phase theorem `dampedNewtonSeq_two_phase` (4.3). Layer 5 is untouched: there is no `centering_dampedNewtonSeq`. The tree also has a `ν`-self-concordant barrier notion, [`IsSelfConcordantBarrier`](https://taucetiproject.org/docs/TauCeti/Analysis/Optimization/InteriorPoint/SelfConcordant/Barrier/Basic.html#TauCeti.IsSelfConcordantBarrier), but the README puts barriers with a complexity parameter outside this roadmap's scope.
+
+## The frontier
+
+- **One damped step (4.2)** — prove that the damped iterate `x₊` stays in the domain, that `f(x₊) ≤ f(x) − (λ − log(1 + λ))`, and that `λ(x₊) ≤ 2λ²`. The first follows from the Dikin ellipsoid and the step length `λ/(1 + λ)`, and the second from the upper function bound. The third needs two integrations of the second derivative of `s ↦ Df(x + s e)[h]`, bounded using the basic inequality and Hessian comparison. Every input is in the tree.
+- **The two phases (4.3)** — while `λ > 1/4`, each step lowers `f` by more than `γ = 1/4 − log(5/4)`. This bounds the damped phase by `(f(x₀) − p)/γ` steps, after which `2λ₊ ≤ (2λ)²` gives quadratic convergence and suboptimality gives `ε`-optimality. It waits only on 4.2.
+- **Newton steps per centering step (5.1)** — this is short once 4.3 is in: the centering gap already supplies the lower bound `p = F(x) − m(μ − 1 − log μ)` that the two-phase count needs.

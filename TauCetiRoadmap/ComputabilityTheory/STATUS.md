@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"ComputabilityTheory","to_sha":"4cab27443e99d25fbc06aed4485251807c6ffd71","ts":"2026-12-24T13:59:13Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"L0","state":"done"},{"id":"L1","state":"done"},{"id":"L2","state":"done"},{"id":"L3","state":"done"},{"id":"L4","state":"done"},{"id":"L5","state":"done"},{"id":"L6","state":"done"},{"id":"L7","state":"done"},{"id":"L8","state":"done"},{"id":"L9","state":"done"}],"readme_sha":"c6bba16fee1cf4824e0aa4b96f3bfebeec2ab5328e2aad174ae44eb922f6327e","roadmap":"ComputabilityTheory","to_sha":"4cab27443e99d25fbc06aed4485251807c6ffd71"}-->
+# Status: ComputabilityTheory
+
+This file documents the status of the ComputabilityTheory roadmap up until `4cab274` (2026-12-24T13:59:13Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All ten layers are done. The four headline theorems are proved: the low simple set, Friedberg–Muchnik, Sacks splitting with low halves, and relativized Post's theorem with the Limit Lemma. Kleene–Post is proved as well. The last open item has now closed: bounded quantifiers are computable operations on normal-form codes.
+
+### Named results
+
+- **Sacks's splitting theorem with low halves** — every c.e. set is the [disjoint union of two low c.e. sets](https://taucetiproject.org/docs/TauCeti/Computability/SacksSplitting/Low.html#TauCeti.SacksSplitting.exists_split_low_not_turingReducible), neither of which computes a given noncomputable c.e. set. Its corollaries include that [no nonzero c.e. degree is minimal](https://taucetiproject.org/docs/TauCeti/Computability/SacksSplitting/Degree.html#TauCeti.exists_low_degree_mem_Ioo).
+- **The Friedberg–Muchnik theorem** — two c.e. sets, neither Turing reducible to the other, built by the [original witness-and-restraint construction](https://taucetiproject.org/docs/TauCeti/Computability/FriedbergMuchnik/Basic.html#TauCeti.friedberg_muchnik).
+- **Relativized Post's theorem** — for every oracle Z and every n, the Σ⁰ₙ₊₁(Z) predicates are exactly [the domains of functions recursive in Z⁽ⁿ⁾](https://taucetiproject.org/docs/TauCeti/Computability/Hierarchy/Post.html#TauCeti.ArithmeticalHierarchy.isSigma_succ_iff_exists_recursiveIn_domain), and the Δ⁰ₙ₊₁(Z) sets are exactly [those computable from Z⁽ⁿ⁾](https://taucetiproject.org/docs/TauCeti/Computability/Hierarchy/Post.html#TauCeti.ArithmeticalHierarchy.isDelta_succ_mem_iff_turingReducible_iterate_jump). Every level is strict, since Z⁽ⁿ⁺¹⁾ is [not Π⁰ₙ₊₁(Z)](https://taucetiproject.org/docs/TauCeti/Computability/Hierarchy/Post.html#TauCeti.ArithmeticalHierarchy.not_isPi_succ_iterate_jump).
+- **The Limit Lemma, relativized** — a total function is computable in Z′ exactly when it is [a pointwise eventually constant limit of uniformly Z-computable functions](https://taucetiproject.org/docs/TauCeti/Computability/Approximation/Jump.html#TauCeti.Approximation.computableIn_jump_iff_exists_converges). Its Δ⁰₂ form says the same of [characteristic functions of Δ⁰₂(Z) sets](https://taucetiproject.org/docs/TauCeti/Computability/Hierarchy/Limit.html#TauCeti.ArithmeticalHierarchy.isDelta_two_mem_iff_exists_converges).
+- **The Kleene–Post theorem** — there are [two Turing-incomparable sets below ∅′](https://taucetiproject.org/docs/TauCeti/Computability/KleenePost.html#TauCeti.kleene_post). They are built by a finite-extension procedure that is itself computable in the jump.
+
+### Notable definitions and infrastructure
+
+- **Single-oracle programs** — a numbered [oracle-program type](https://taucetiproject.org/docs/TauCeti/Computability/SingleOracle/Code.html#TauCeti.Oracle.Single.Code) whose bounded runs record their use and satisfy the [use principle](https://taucetiproject.org/docs/TauCeti/Computability/SingleOracle/Evaln.html#TauCeti.Oracle.Single.Code.evaln_eq_some_of_eqOn). The principle extends to finite families of runs. Every negative reducibility result in the roadmap quantifies over these programs.
+- **Injury calculus** — public [injury sets](https://taucetiproject.org/docs/TauCeti/Computability/Priority/Injury/Basic.html#TauCeti.Priority.injurySet) together with [Soare's Lemma 1](https://taucetiproject.org/docs/TauCeti/Computability/Priority/Agreement/Basic.html#TauCeti.Oracle.Single.Code.computablePred_mem_stageLimit_of_eval_eq), which turns finite injury into nonreduction. All three finite-injury constructions are built on it.
+- **Normal-form codes** — [coded arithmetical normal forms](https://taucetiproject.org/docs/TauCeti/Computability/Hierarchy/NormalForm/Basic.html#TauCeti.ArithmeticalHierarchy.NormalFormCode), each an alternating quantifier prefix over a matrix program. [Every pointclass predicate has a valid code](https://taucetiproject.org/docs/TauCeti/Computability/Hierarchy/NormalForm/Basic.html#TauCeti.ArithmeticalHierarchy.isClass_iff_exists_normalFormCode). The codes support Boolean operations, unbounded quantification with contraction and substitution, and now bounded ∃ and ∀, including bounds [computed by a program from the other variables](https://taucetiproject.org/docs/TauCeti/Computability/Hierarchy/NormalForm/BoundedQuantifier.html#TauCeti.ArithmeticalHierarchy.NormalFormCode.forallLtBound). All of these are primitive recursive maps with semantic equations valid for every oracle. Bounded quantifiers are handled by [pushing them inward past the prefix](https://taucetiproject.org/docs/TauCeti/Computability/Hierarchy/NormalForm/Prefix/BoundedQuantifier.html#TauCeti.ArithmeticalHierarchy.QuantifierPrefix.eval_forall_lt_iff), which codes each block of witnesses as one sequence.
+
+### Roadmap coverage
+
+Every layer, L0 to L9, is done. L3 was the last to close. Its jump and low-set theory, Post's theorem with strictness, the normal-form theorem and the classifications of `TOT`, `FIN` and `INF` were already in place. The bounded-quantifier operations on codes were the one missing L3.2 item, and they have now landed (TauCeti#60937). A search of the tree finds each closure operation that L3.2 names realised on codes: conjunction, disjunction, negation, bounded and unbounded quantifiers, and preimage under computable functions. The other layers keep their earlier results: the oracle-program foundation of L0 to L2, the Modulus and Limit Lemmas of L4, Kleene–Post and the simple and inseparable sets of L5, and the injury calculus with the three priority constructions of L6 to L9.
+
+## The frontier
+
+- **No open mathematical targets.** Every milestone in the README's layers now has realising declarations in the tree. The README rules infinite injury, density, jump inversion and the hyperarithmetical theory out of scope, so they are not open items here.
+- **Record the L3.2 realisations in the README** — L3.2 has no *In Tau Ceti:* lines, unlike the other layers. Adding them would let readers find the normal-form-code API, Post's theorem and the index-set classifications directly.

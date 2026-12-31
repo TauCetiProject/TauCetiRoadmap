@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"RotationDiscrepancy","to_sha":"c7483bbfab1e53caab482e0efec3939a7ed90ee5","ts":"2026-12-26T12:17:55Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"}],"readme_sha":"f342c61c156361c5111ac3285c21a673b752e0f5fde6915a32fe1d879e898081","roadmap":"RotationDiscrepancy","to_sha":"c7483bbfab1e53caab482e0efec3939a7ed90ee5"}-->
+# Status: RotationDiscrepancy
+
+This file documents the status of the RotationDiscrepancy roadmap up until `c7483bb` (2026-12-26T12:17:55Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All three layers are done: the Ostrowski numeration, the Denjoy–Koksma inequality, and every discrepancy bound for the orbit `{jα}`. The bounds include the explicit constant `G(K)`, the golden rotation and the badly approximable case. The README's downstream application to quadrature is the only thing it mentions that is still unformalised, and it is not a target of the roadmap.
+
+### Named results
+
+- **Niederreiter's bound for bounded partial quotients**: if every partial quotient of an irrational `α` is at most `K`, then `N D*_N(α) < G(K) log(N + 1)`, where `G(K) = 2/log 2` for `K ≤ 3` and `(K + 1)/log(K + 1)` beyond ([`Irrational.natCast_mul_starDiscrepancy_fract_lt_of_partQuot_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Discrepancy/Rotation.html#Irrational.natCast_mul_starDiscrepancy_fract_lt_of_partQuot_le)). The weaker `O(log N)` form for bounded averages of the partial quotients [is also proved](https://taucetiproject.org/docs/TauCeti/NumberTheory/Discrepancy/Rotation.html#Irrational.exists_natCast_mul_starDiscrepancy_fract_le_log).
+- **Badly approximable rotations are low-discrepancy**: for badly approximable `α` and any starting point `x`, the first `N ≥ 2` points `{x + jα}` satisfy `N D*_N ≤ C log N` with `C` depending only on `α` ([`TauCeti.exists_natCast_mul_starDiscrepancy_fract_le_log_of_badlyApproximable`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Discrepancy/BadlyApproximable.html#TauCeti.exists_natCast_mul_starDiscrepancy_fract_le_log_of_badlyApproximable)). A companion example shows that [irrationality alone does not give the bound with constant `2/log 2`](https://taucetiproject.org/docs/TauCeti/Examples/Dynamics/Rotation/Discrepancy.html#TauCeti.RotationDiscrepancyExamples.exists_irrational_two_div_log_two_mul_log_lt_mul_starDiscrepancy).
+- **The golden rotation is low-discrepancy**: for every `N ≥ 1`, the first `N` points of the rotation by `φ` satisfy `N D*_N < (2/log 2) log(N + 1)` ([`TauCeti.natCast_mul_starDiscrepancy_fract_goldenRatio_lt`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Discrepancy/Rotation.html#TauCeti.natCast_mul_starDiscrepancy_fract_goldenRatio_lt)).
+- **The Denjoy–Koksma inequality**: take `p/q` in lowest terms with `|α − p/q| ≤ 1/q²`, and `f` of period `1` and bounded variation. Then the sum of `f` over `q` consecutive orbit points is within the variation of `f` over a period of `q ∫₀¹ f` ([`TauCeti.denjoyKoksma`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Discrepancy/DenjoyKoksma.html#TauCeti.denjoyKoksma)).
+- **Ostrowski's numeration theorem**: for an irrational base, every natural number can be written in exactly one way as a sum of convergent denominators with admissible digits ([`TauCeti.existsUnique_isOstrowskiRep`](https://taucetiproject.org/docs/TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Ostrowski/Representation.html#TauCeti.existsUnique_isOstrowskiRep)). For the golden ratio it [coincides with Zeckendorf's representation](https://taucetiproject.org/docs/TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Zeckendorf.html#TauCeti.IsOstrowskiRep.goldenRatio_apply).
+
+### Notable definitions and infrastructure
+
+- **The digit bound and its building blocks**: if `b` is the Ostrowski representation of `N`, then `N D*_N` is less than the sum of `b_k + 1` over the nonzero digits ([`TauCeti.natCast_mul_starDiscrepancy_fract_lt`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Discrepancy/Rotation.html#TauCeti.natCast_mul_starDiscrepancy_fract_lt)). It is assembled from [one block at a convergent denominator](https://taucetiproject.org/docs/TauCeti/NumberTheory/Discrepancy/Rotation.html#Real.convDen_mul_starDiscrepancy_block_lt), whose weighted discrepancy is less than `1 + q_k/q_{k+1}`, and from [subadditivity under appending samples](https://taucetiproject.org/docs/TauCeti/NumberTheory/Discrepancy/Star.html#TauCeti.add_mul_starDiscrepancy_append_le). Every later bound runs through it.
+- **Partial quotients and bad approximability**: [`Real.partQuot`](https://taucetiproject.org/docs/TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Convergents.html#Real.partQuot) gives the partial quotients as natural numbers, with the convergent recurrence. The tree also holds the equivalence [an irrational is badly approximable exactly when its partial quotients are bounded](https://taucetiproject.org/docs/TauCeti/NumberTheory/DiophantineApproximation/BadlyApproximable.html#Irrational.badlyApproximable_iff_exists_partQuot_le), and that is the bridge to the badly approximable corollary.
+- **The constant `G(K)`** ([`Nat.boundedQuotientConst`](https://taucetiproject.org/docs/TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Ostrowski/DigitBound.html#Nat.boundedQuotientConst)): when the digits are at most `K`, the Ostrowski digit cost of `N` is [at most `G(K) log(N + 1)`](https://taucetiproject.org/docs/TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Ostrowski/DigitBound.html#TauCeti.IsOstrowskiRep.sum_support_le_boundedQuotientConst_mul_log).
+
+### Roadmap coverage
+
+All three layers are done. Layer 1 has partial quotients, admissibility, existence and uniqueness, and the golden ratio (1.1–1.4). Layer 2 has the Denjoy–Koksma inequality and its form at the convergent denominators (2.1–2.2). Layer 3 has concatenation, the one-block bound, both halves of the digit bound, all three estimates of 3.4 (bounded averages, the explicit `G(K)` bound and the badly approximable corollary) and the golden rotation (3.1–3.5).
+
+## The frontier
+
+- **Quadrature along the orbit**: the README's downstream remark composes the bounded-quotient bound with Koksma's inequality, bounding the error of `(1/N) Σ_{j<N} f({jα})` against `∫₀¹ f` by `Var(f) G(K) log(N + 1)/N`. A search of the index finds no one-dimensional Koksma inequality to compose it with. That inequality belongs to ProbabilisticAndMetricNumberTheory §2.7 and is the real prerequisite.
+- **The converse of 3.4**: Schoißengeier's theorem, that `N D_N(α) = O(log N)` only if the averages of the partial quotients are bounded. The README lists it beyond the roadmap, and nothing in the index addresses it.
+- **Schmidt's lower bound**: every sequence in `[0, 1)` has `N D_N > c log N` infinitely often. This would show the rotations above have the least possible order of discrepancy. It is not a continued-fraction argument and is outside the roadmap as written.
