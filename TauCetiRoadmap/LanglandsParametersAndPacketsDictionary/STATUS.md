@@ -1,62 +1,55 @@
-<!--tauceti-status:v1 {"roadmap":"LanglandsParametersAndPacketsDictionary","to_sha":"14737300615988e4a23e528695ecfb9b40c5c189","ts":"2026-12-28T18:21:26Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"ᴸG built from the pinned dual group of a reductive G, transition maps between finite forms, the GLₙ Check; blocked on ReductiveGroupsPartII §RG2.5","state":"partial"},{"id":"Layer 1","remaining":"nonarchimedean H²(Γ, u) and W; rigid and extended pure inner twists; J_b, B(F,T) and κ in §1.4; §§1.1, 1.9","state":"partial"},{"id":"Layer 2","remaining":"Levi subgroups of ᴸG (§2.1); relevant parabolics and relevant homomorphisms (§§2.3–2.4)","state":"partial"},{"id":"Layer 3","remaining":"L-parameters into ᴸG (§3.1), the Weil–Deligne bijection (§3.2), the Buzzard–Gee involution (§3.4); §3.3 exists only in cocycle form","state":"partial"},{"id":"Layer 4","remaining":"the four component groups of §4.1 for L-parameters; §4.2 stated for L-parameters rather than cocycles","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"Ψ⁺(G) and Ψ(G) as classes; S_ψ and S̄_ψ in general; the unitary restriction bijection of §6.2","state":"partial"},{"id":"Layer 7","remaining":"formal parameters Ψ(N), Ψ̃(N) and their Satake classes; Ψ(G) of §7.2 beyond the parity condition; §7.3 localization","state":"partial"}],"readme_sha":"57e7aee80e1e83d06d01f4f7da87bfd79b0e477734141cc0e9aa55bf7d9960b5","roadmap":"LanglandsParametersAndPacketsDictionary","to_sha":"14737300615988e4a23e528695ecfb9b40c5c189"}-->
+<!--tauceti-status:v1 {"roadmap":"LanglandsParametersAndPacketsDictionary","to_sha":"addc90d241877d5c6b91cbe09b4d502bc85bd91c","ts":"2026-12-30T13:39:26Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"ᴸG built from the pinned dual group of a reductive G, transition maps between finite forms, the GLₙ Check; blocked on ReductiveGroupsPartII §RG2.5","state":"partial"},{"id":"Layer 1","remaining":"nonarchimedean H²(Γ, u) ≅ ℤ̂ and W; rigid twists for u → W; J_b, B(F,T) and κ in §1.4; §§1.1, 1.3, 1.5, 1.9; the §1.8 pairing","state":"partial"},{"id":"Layer 2","remaining":"Levi subgroups of ᴸG (§2.1); relevant parabolics and relevant homomorphisms (§§2.3–2.4)","state":"partial"},{"id":"Layer 3","remaining":"relevant subsets Φ(G') in §3.1; the Weil–Deligne bijection (§3.2); descent of the Buzzard–Gee involution to parameter classes (§3.4)","state":"partial"},{"id":"Layer 4","remaining":"the four component groups of §4.1 (only a general enhancement group exists); §4.2's criterion stated for parameters rather than cocycles","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"§6.2: the unitary restriction bijection and the structure of S_ψ and S̄_ψ","state":"partial"},{"id":"Layer 7","remaining":"formal parameters Ψ(N), Ψ̃(N) with cuspidal constituents and their Satake classes; Ψ(G) of §7.2 beyond parity; §7.3 localization","state":"partial"}],"readme_sha":"57e7aee80e1e83d06d01f4f7da87bfd79b0e477734141cc0e9aa55bf7d9960b5","roadmap":"LanglandsParametersAndPacketsDictionary","to_sha":"addc90d241877d5c6b91cbe09b4d502bc85bd91c"}-->
 # Status: LanglandsParametersAndPacketsDictionary
 
-This file documents the status of the LanglandsParametersAndPacketsDictionary roadmap up until `1473730` (2026-12-28T18:21:26Z). There may have been subsequent updates.
+This file documents the status of the LanglandsParametersAndPacketsDictionary roadmap up until `addc90d` (2026-12-30T13:39:26Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 0 is done except that the L-group has not yet been built from the pinned dual group of a reductive group. Layers 1, 2, 4, 6 and 7 are partial. Kaletha's group u now has its cohomology computed at the archimedean places, and the L-group has parabolic subgroups, but relevance is missing. Layer 3 has only a general-coefficient parameter in cocycle form, and Layer 5 has not begun.
+**At a glance.** Layer 0 is done except for the L-group of a reductive group built from its pinned dual group. §6.1, the definition of local Arthur parameters and their Langlands parameters, is now done. Layers 1–4, 6 and 7 are otherwise partial. Rigid inner twists exist but are not yet attached to Kaletha's group u, and relevance is missing. Layer 5 has not begun.
 
 ### Named results
 
-**The cohomology of Kaletha's group u** — `H¹(Γ, u)` vanishes over [every nonarchimedean local field](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/KalethaGroup/FirstCohomology/Nonarchimedean.html#TauCeti.KalethaGroup.subsingleton_H1_of_isNonarchimedeanLocalField) and at the archimedean places. Also, [`H²(ℝ, u) ≅ ℤ/2`](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/KalethaGroup/SecondCohomology/Archimedean.html#TauCeti.KalethaGroup.nonempty_H2_real_addEquiv) and `H²` [vanishes at a complex place](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/KalethaGroup/SecondCohomology/Archimedean.html#NumberField.InfinitePlace.subsingleton_H2_kalethaGroup_completion_of_isComplex). This is the second headline, except for its nonarchimedean `H²`.
+**Tempered parameters as Arthur parameters** — up to conjugation, [tempered Langlands parameters are the bounded Arthur parameters trivial on the Arthur `SL₂`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/Arthur/Parameter/Class.html#TauCeti.Langlands.AdmissibleParameterClass.temperedEquiv), and the associated Langlands parameter of such a class is the one it came from (TauCeti#74024).
 
-**The central-twist criterion** — a crossed cocycle into a connected complex reductive group is essentially tempered exactly when [some central twist makes it tempered](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/Tempered/Reductive.html#TauCeti.reductiveCommHopfAlgProperty.isEssentiallyTempered_iff_exists_isTempered_centralTwist). This is the third headline, proved for cocycles.
+**The cohomology of Kaletha's group u** — `H¹(Γ, u)` vanishes over [every nonarchimedean local field](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/KalethaGroup/FirstCohomology/Nonarchimedean.html#TauCeti.KalethaGroup.subsingleton_H1_of_isNonarchimedeanLocalField) and at the infinite places, and [`H²(ℝ, u) ≅ ℤ/2`](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/KalethaGroup/SecondCohomology/Archimedean.html#TauCeti.KalethaGroup.nonempty_H2_real_addEquiv). In the nonarchimedean case, only the finite levels have their `H²` computed, as [`ℤ/n`](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/KalethaGroup/SecondCohomology/Level.html#TauCeti.KalethaGroup.levelInvariant).
 
-**Standard representatives of parabolics of the L-group** — given a stable self-normalizing Borel subgroup, every parabolic subgroup of `G(k) ⋊ W` is [conjugate to exactly one standard one](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LGroup/Parabolic/Basic.html#TauCeti.Langlands.LGroup.IsParabolic.existsUnique_conj_inl_smul_eq). The roadmap's examples for `GL₂` and for the [unitary group in three variables](https://taucetiproject.org/docs/TauCeti/Examples/RepresentationTheory/Langlands/LGroup/Parabolic.html#TauCeti.Langlands.LGroup.ParabolicChecks.eq_top_or_exists_conj_eq_of_unitary) are proved.
+**Rigid inner twists and restricted cohomology** — isomorphism classes of rigid inner twists [embed in `H¹(N → W, Z → G)`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/RigidInnerTwist/Cohomology.html#TauCeti.RigidInnerTwist.isoClassToH1_injective), and [fill it](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/RigidInnerTwist/Cohomology.html#TauCeti.RigidInnerTwist.isoClassToH1_bijective) for commutative G. This holds for any extension W of the Galois group.
 
-**The complex Kottwitz set** — the Newton map identifies `B(ℂ, G)` with [the conjugacy classes of cocharacters of G](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/Archimedean/KottwitzSet/Basic.html#TauCeti.ClassFieldTheory.WeilGroupComplex.kottwitzSet_newtonPoint_bijective).
+**The central-twist criterion** — a crossed cocycle into a connected complex reductive group is essentially tempered exactly when [some central twist makes it tempered](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/Tempered/Reductive.html#TauCeti.reductiveCommHopfAlgProperty.isEssentiallyTempered_iff_exists_isTempered_centralTwist). This is the third headline, in cocycle form.
 
-**The standard embedding of a classical L-group** — composing with the [standard embedding](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/Classical/StandardEmbedding.html#MonoidHom.standardEmbedding) into `GL_N` is [injective on conjugacy classes](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/Classical/StandardEmbedding.html#MonoidHom.conjugacyClass_standardEmbedding_comp_eq_iff), as §6.2 requires.
+**Standard representatives of parabolics of the L-group** — given a stable Borel subgroup, every parabolic subgroup of `G(k) ⋊ W` is [conjugate to exactly one standard one](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LGroup/Parabolic/Basic.html#TauCeti.Langlands.LGroup.IsParabolic.existsUnique_conj_inl_smul_eq).
 
 ### Notable definitions and infrastructure
 
-- **The L-group.** [`LGroup`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LGroup/Basic.html#TauCeti.Langlands.LGroup) is `G(K) ⋊ W` for any affine group with an action, with comparison maps to finite forms, a semisimplicity test and now [parabolic subgroups](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LGroup/Parabolic/Basic.html#TauCeti.Langlands.LGroup.IsParabolic).
-- **Pure inner twists.** [`PureInnerTwist`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/PureInnerTwist/Basic.html#TauCeti.PureInnerTwist) is a groupoid whose classes inject into `H¹`. Hilbert 90 for `GLₙ`, `SLₙ` and split tori makes [all pure inner twists of `GLₙ` trivial](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/PureInnerTwist/Hilbert90.html#TauCeti.PureInnerTwist.nonempty_iso_trivial_generalLinear), and likewise for `SLₙ` and split tori.
-- **Algebraic 1-cocycles.** [`AlgebraicCocycle`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/AlgebraicCocycle/Basic.html#TauCeti.AlgebraicCocycle) carries the Newton map. Over ℝ, a [quaternionic cocycle](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/Archimedean/KottwitzSet/Quaternion.html#TauCeti.ClassFieldTheory.WeilGroupReal.stabilizer_quaternionCocycle) has stabilizer `ℍˣ`, which is the input §1.5 needs.
+- **The L-group.** [`LGroup`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LGroup/Basic.html#TauCeti.Langlands.LGroup) is `G(K) ⋊ W` for any affine group with an action. With its finite forms, semisimple elements and parabolics, later layers can be stated before the reductive dual group arrives.
+- **Admissible parameters.** An [`AdmissibleParameter`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/AdmissibleParameter/Basic.html#TauCeti.Langlands.AdmissibleParameter) is a continuous homomorphism from `W × SL₂` over W, semisimple on W, algebraic on `SL₂` and with finite image on inertia. This is §3.1's L-parameter. With [enhanced parameters](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/AdmissibleParameter/Enhanced.html#TauCeti.Langlands.EnhancedParameter) `(φ, χ)` and Arthur parameters, it is the parameter side of Layers 4–6.
+- **Algebraic 1-cocycles.** [`AlgebraicCocycle`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/AlgebraicCocycle/Basic.html#TauCeti.AlgebraicCocycle) carries the Newton map. It gives the Kottwitz set at both archimedean places, including [`B(ℂ, G)` as cocharacter classes](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/Archimedean/KottwitzSet/Basic.html#TauCeti.ClassFieldTheory.WeilGroupComplex.kottwitzSet_newtonPoint_bijective).
 
 ### Roadmap coverage
 
-**Layer 0** is partial: §§0.1, 0.2 and 0.4 are done. §0.3 lacks the L-group of a reductive group built from its pinned dual group, the transition maps between finite forms and the `GLₙ` example.
-
-**Layer 1** is partial.
-- §1.2 is done except for surjectivity onto `H¹` for noncommutative G.
-- §1.4 has the Kottwitz set, the Newton map, the embedding of `H¹`, the case `F = ℂ` and the `ℍˣ` cocycle. The inner form `J_b`, the torus formula, Kottwitz's Proposition 10.4 and κ are missing.
-- §1.6 lacks only the nonarchimedean `H²` and the extension W.
-- §1.7 has a restricted `H¹` with inflation–restriction and criteria for finiteness and surjectivity, not yet specialised to `u → W`.
-- §1.8 has only the [`U(1)` duality](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/RealNormOneTorus/Duality.html#TauCeti.Langlands.RealNormOneTorus.dualityEquiv).
-- §§1.1, 1.3, 1.5 and 1.9 are untouched.
-
-**Layer 2** is partial: §2.2 is done for parabolics, with its examples, but neither §2.1's Levi subgroups nor §§2.3–2.4 (relevance) exist.
-
-**Layer 3** has, through its supplier, [general-coefficient parameters](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LParameter/Basic.html#TauCeti.LParameter) in cocycle form (§3.3). §§3.1, 3.2 and 3.4 are untouched.
-
-**Layer 4** is partial: §4.2 holds for cocycles, including the diagonal `GLₙ` example. §4.1 has an enhancement group but not the four component groups.
-
-**Layer 5** is untouched.
-
-**Layer 6** is partial: Arthur restriction and [`s_ψ`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/Arthur/Element.html#MonoidHom.arthurElement), with its centrality, exist for homomorphisms. So does the standard embedding. Missing are the classes `Ψ⁺(G)` and `Ψ(G)`, the unitary restriction bijection and the structure of `S_ψ`.
-
-**Layer 7** is partial: §7.1 has twist-string recovery and an ellipticity test, and §7.2 has the [parity condition](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/ArthurParameter/Parity.html#TauCeti.ArthurParameter.HasParity). Formal parameters are not defined, and §7.3 is untouched.
+- **Layer 0** is done except §0.3's reductive L-group, its transition maps and the `GLₙ` example.
+- **Layer 1** is partial.
+  - §1.2 is done except for surjectivity onto `H¹` for noncommutative G.
+  - §1.4 lacks `J_b`, the torus formula and κ.
+  - §1.6 lacks the nonarchimedean limit `ℤ̂` and W.
+  - §1.7 is done for a general extension, but not for `u → W`.
+  - §1.8 has Kaletha's Fact 4.1 and the `U(1)` duality.
+  - §§1.1, 1.3, 1.5 and 1.9 are untouched.
+- **Layer 2** has §2.2 only.
+- **Layer 3** has §3.1, without the relevant subsets `Φ(G')`. It also has §3.3 in cocycle form, and the [Buzzard–Gee element](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/RealInvolution.html#MonoidHom.realInvolution) `A(i, i) r(j)`, which squares to 1 and passes the `GL₁` Check. Not established here are §3.2's bijection and the descent of §3.4 to classes.
+- **Layer 4** has §4.2 for cocycles and an enhancement group (centralizer modulo identity component and centre). The four component groups of §4.1 are not defined as such.
+- **Layer 5** is untouched: there are no Whittaker data, assignments or packets.
+- **Layer 6** has §6.1, `s_ψ` and the standard embedding. The unitary restriction bijection and the structure of `S_ψ` (§6.2) remain.
+- **Layer 7** has twist recovery, ellipticity, the parity condition, determinants, and strong multiplicity one for finite-order Hecke blocks. `Ψ(N)` with cuspidal constituents and §7.3 are missing.
 
 ## The frontier
 
-- **`H²(Γ, u) ≅ ℤ̂` and the extension W (§1.6).** With W, the restricted `H¹` specialises to rigid inner twists (§1.7).
-- **Levi subgroups and relevance (§§2.1, 2.3–2.4).** Parabolics and their standard forms exist. Relevance also needs the identification of simple roots along an inner twist, from §1.1, which is untouched.
-- **`ᴸG` of a reductive group (§0.3).** The general L-group still has to be instantiated at the pinned dual group. This is blocked on ReductiveGroupsPartII §§RG2.5.1–RG2.5.2.
-- **Finishing §1.4, then §1.5.** The inner form `J_b` and `B(F, T) ≅ X_*(T)_Γ` remain. After that, `ℍˣ` can be made an extended pure inner twist of `GL₂` over ℝ.
-- **Arthur parameters as classes (§§6.1, 7.1).** Define `Ψ⁺(G)` and the formal parameters `Ψ(N)`. Then carry Arthur restriction, `s_ψ`, the parity condition and twist recovery over to them.
+- **`H²(Γ, u) ≅ ℤ̂` and the extension W (§1.6).** The finite levels are done; the limit and the extension remain. Then rigid inner twists and the `SL₂` Checks can be specialised to `u → W` (§1.7).
+- **Levi subgroups and relevance (§§2.1, 2.3–2.4).** These would give `Φ(G')` in §3.1 and are needed by Layer 5's assignments. They also need §1.1's identification of L-groups along an inner twist, which is untouched.
+- **`ᴸG` of a reductive group (§0.3).** Instantiating the general L-group at the pinned dual group is blocked on ReductiveGroupsPartII §§RG2.5.1–RG2.5.2.
+- **Finishing §1.4, then §1.5.** The inner form `J_b`, `B(F, T) ≅ X_*(T)_Γ` and κ remain. After that, `ℍˣ` can be made an extended pure inner twist of `GL₂` over ℝ.
+- **Formal global parameters (§7.1).** Determinants and Satake spectra exist for abstract labelled blocks. The next step is to define `Ψ(N)` and `Ψ̃(N)` with cuspidal constituents, which needs the automorphic suppliers named in §7.1.
