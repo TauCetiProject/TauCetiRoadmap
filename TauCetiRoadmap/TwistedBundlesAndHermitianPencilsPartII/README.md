@@ -462,8 +462,8 @@ center, blow, exceptional_numbers, step) with VeryPoint.lean (IsVeryAmple.cuts_s
 Blowup.lean (graph, exceptional); Adjust.lean (IsoOpen.inter, square, Saved, Saved.next, squares,
 adjust). Status: (a) T2; (b) T1 given (a); both proved in the collection's Lean development.
 
-*Needs:* SchemeAndStackFoundations §§0.3, 4.11, 4.26 and 5.9; StableReduction §4.1;
-AlgebraicModuliForArithmeticGeometry §§1.4 and 1.10; CyclotomicClassGroupsAndStickelberger §4.3;
+*Needs:* SchemeAndStackFoundations §§0.3, 4.11, 4.27 and 5.9; StableReduction §4.1;
+AlgebraicModuliForArithmeticGeometry §§1.4 and 1.11; CyclotomicClassGroupsAndStickelberger §4.3;
 NeronModelsAndSemistableAbelianVarietiesPartII §4.0;
 Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.isProjective_blowupToBase`,
 `AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_blowupToBase_comp_of_closedPoint`,
@@ -544,7 +544,7 @@ for (a); Separate.lean (IsCover.sections, separate, IsCover.separating) for (b);
 Position.lean (Surface.position, position) for (d). Status: (a), (c), (d) T2; (b) T1; proved in the
 collection's Lean development, (a) there for every infinite field; (e) T2; (f) T2.
 
-*Needs:* §§1.1, 1.2, 2.1; SchemeAndStackFoundations §§4.13 and 4.27; ModularCurves §0.9;
+*Needs:* §§1.1, 1.2, 2.1; SchemeAndStackFoundations §§4.13 and 4.28; ModularCurves §0.9;
 StableReduction §2.5;
 CyclotomicClassGroupsAndStickelberger §4.3; Tau Ceti `AlgebraicGeometry.Scheme.Hom.isFinite_of_isAmple_pullback`,
 `AlgebraicGeometry.Scheme.Hom.flat_of_locallyQuasiFinite_to_projectivePlane`; Mathlib
@@ -620,7 +620,7 @@ collection's Lean development.
 
 2.1 needs SchemeAndStackFoundations §§0.3 and 4.11 for blow-ups, SchemeAndStackFoundations §4.27
 for their embedding by generators of the centre, SchemeAndStackFoundations §5.9 for the
-intersection pairing, StableReduction §4.1, AlgebraicModuliForArithmeticGeometry §§1.4 and 1.10
+intersection pairing, StableReduction §4.1, AlgebraicModuliForArithmeticGeometry §§1.4 and 1.11
 for relative very ampleness and its powers and composites, CyclotomicClassGroupsAndStickelberger
 §4.3 and NeronModelsAndSemistableAbelianVarietiesPartII §4.0. 2.2 needs 1.1, 1.2 and 2.1,
 SchemeAndStackFoundations §4.13 for Bertini's theorem, SchemeAndStackFoundations §4.28 for the

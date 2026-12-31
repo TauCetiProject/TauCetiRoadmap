@@ -238,9 +238,9 @@ and this is all of `ℙ³_k`, which contains `(0 : 0 : 0 : 1)`. -/
 noncomputable abbrev endpointSurface (k : Type u) [Field k] (d : ℕ) : Scheme.{u} :=
   Proj (endpointIdeal k d).quotientGrading
 
-/-- **README 4.1(f), explicit parametrisation.** Let `k` be algebraically closed of characteristic
-`p`, `q = p ^ e > 1`, `K` a field of characteristic `p` and `s : Spec K ⟶ X` a point of the endpoint
-surface `X` of degree `q + 1` lying in the chart `y + w ≠ 0`. Then there are
+/-- **README 4.1(f), the hypersurface form of 4.1(d).** Let `k` be algebraically closed of
+characteristic `p`, `q = p ^ e > 1`, `K` a field of characteristic `p` and `s : Spec K ⟶ X` a point
+of the endpoint surface `X` of degree `q + 1` lying in the chart `y + w ≠ 0`. Then there are
 `β : Spec k[t₁, t₂] ⟶ X` and a ring homomorphism `γ : k[t₁, t₂] →+* K` with `s ∘ F^e = β ∘ Spec γ`,
 `F` the absolute Frobenius of `Spec K`. The route solves `v^q + v + D·U = 0`, an identity of the
 form `F_(q+1)` after the substitution `x = U + c·a^q`, `w = −(W + c)` with `c^q + c = −1`. -/
