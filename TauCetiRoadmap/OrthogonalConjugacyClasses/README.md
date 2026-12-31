@@ -476,7 +476,7 @@ Layer 5 uses Layer 1, and §5.6 uses Layer 4.
 
 ## Downstream consumers
 
-- TwistedAutomorphicDescents §0.3 compares Bessel data with rational nilpotent orbits of orthogonal groups. §§5.1–5.5 (with §1.1 for scalar extension) give the rational nilpotent orbits of `so(V)`, their multiplicity-space forms, and their two `SO`-labels in the very even case.
+- TwistedAutomorphicDescents §0.3 compares Bessel data with rational nilpotent orbits of orthogonal groups. §§1.1, 5.1–5.5 (§1.1 for scalar extension) give the rational nilpotent orbits of `so(V)`, their multiplicity-space forms, and their two `SO`-labels in the very even case.
 - EndoscopicTransferAndUnitaryTraceComparison §1.14 describes the rational classes in a stable class for general groups in characteristic zero. §2.2 and §5.2 make the rational classification explicit for orthogonal groups and extend it to every field in which `2` is invertible.
 
 ## Scope and ownership

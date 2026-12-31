@@ -1,7 +1,55 @@
 [[section]]
-key = "TwistedAutomorphicDescents.0.3"
-from_fp = "7402e1dbdce9"
-to_fp = "4605fd19c0a9"
+key = "TwistedAutomorphicDescents.Layer0"
+from_fp = "29082c019790"
+to_fp = "78941ee233e7"
 fp_rule = 1
 kind = "editorial"
-note = "What must be proved in §0.3 is unchanged: its Needs line now cites OrthogonalConjugacyClasses §§5.1–5.5 for rational orthogonal nilpotent orbits and very-even SO-splitting, narrowing the orthogonal portion of gap:rational-nilpotent-orbits."
+note = "Only the Layer 0 Dependencies paragraph changed: it now names OrthogonalConjugacyClasses §§1.1, 5.1–5.5, a supplier of §0.3. What must be proved is unchanged."
+
+[[section]]
+key = "TwistedAutomorphicDescents.0.1"
+from_fp = "e35529239c27"
+to_fp = "c3da689e30f2"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 0 Dependencies paragraph changed: it now names OrthogonalConjugacyClasses §§1.1, 5.1–5.5, a supplier of §0.3. What must be proved is unchanged."
+
+[[section]]
+key = "TwistedAutomorphicDescents.0.2"
+from_fp = "357197f8b9a7"
+to_fp = "f9f03a7e2ecc"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 0 Dependencies paragraph changed: it now names OrthogonalConjugacyClasses §§1.1, 5.1–5.5, a supplier of §0.3. What must be proved is unchanged."
+
+[[section]]
+key = "TwistedAutomorphicDescents.0.3"
+from_fp = "7402e1dbdce9"
+to_fp = "c107e8396183"
+fp_rule = 1
+kind = "editorial"
+note = "What must be proved in §0.3 is unchanged: its Needs line and the Layer 0 Dependencies now cite OrthogonalConjugacyClasses §§1.1, 5.1–5.5 for rational orthogonal nilpotent orbits, their scalar extension and very-even SO-splitting, narrowing the orthogonal portion of gap:rational-nilpotent-orbits."
+
+[[section]]
+key = "TwistedAutomorphicDescents.0.4"
+from_fp = "e295beaa865c"
+to_fp = "fae3f632d633"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 0 Dependencies paragraph changed: it now names OrthogonalConjugacyClasses §§1.1, 5.1–5.5, a supplier of §0.3. What must be proved is unchanged."
+
+[[section]]
+key = "TwistedAutomorphicDescents.0.5"
+from_fp = "e2f220a261fa"
+to_fp = "f683414a00e3"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 0 Dependencies paragraph changed: it now names OrthogonalConjugacyClasses §§1.1, 5.1–5.5, a supplier of §0.3. What must be proved is unchanged."
+
+[[section]]
+key = "TwistedAutomorphicDescents.0.6"
+from_fp = "1b445f50785c"
+to_fp = "3d13bf90d034"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 0 Dependencies paragraph changed: it now names OrthogonalConjugacyClasses §§1.1, 5.1–5.5, a supplier of §0.3. What must be proved is unchanged."
