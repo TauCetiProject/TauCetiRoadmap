@@ -1,0 +1,23 @@
+[[roadmap]]
+roadmap = "CrystallineCohomology"
+kind = "editorial"
+fp_rule = 1
+sections = 110
+digest = "9ad6ff132dfdc756489593eb344b1ecb54e4ca94e6f7580b17f41b02a52cddc3"
+note = "The opening summary of the supplier PerfectoidSpaces P1.25 and the label of that supplier in one Needs line now state the comparison with the hypothesis its converse carries (a pseudo-uniformizer of the Tate ring in the ring of integral elements whose p-th power divides p there). The sections of this roadmap use only the direction from a perfectoid Tate pair to its integral perfectoid ring, which has no further hypothesis, so what they require is unchanged."
+
+[[section]]
+key = "PerfectoidQuotientsPartII.Q6.6"
+from_fp = "bc6b975c42ce"
+to_fp = "ab3145b55da4"
+fp_rule = 1
+kind = "strengthened"
+note = "The route applied the converse of the supplier comparison PerfectoidSpaces P1.25 without hypothesis; that converse now requires a pseudo-uniformizer of the Tate ring in the ring of integral elements whose p-th power divides p there. The route now produces it (a p-th root of a unit multiple of p, from PerfectoidSpaces P1.24), and the Needs line gains P1.24. The statement is unchanged."
+
+[[section]]
+key = "PerfectoidQuotientsPartII.P1.25"
+from_fp = "247b771d1e25"
+to_fp = "24a7529e89b8"
+fp_rule = 1
+kind = "strengthened"
+note = "The supplier contract for PerfectoidSpaces P1.25 now states the comparison as the supplier does: the converse direction carries the hypothesis of a pseudo-uniformizer of the Tate ring in the ring of integral elements whose p-th power divides p there."
