@@ -1352,6 +1352,7 @@ body:
         - Trusses
         - TurningPointsAndUniformAiryExpansions
         - TuttePolynomialAndArrangements
+        - TweedieDistributions
         - TwistedAutomorphicDescents
         - TwistedBundlesAndHermitianPencils
         - TwoKacMoodyAlgebras
