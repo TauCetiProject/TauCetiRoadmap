@@ -7267,22 +7267,35 @@ with `CategoryTheory.Abelian.Ext.mapExactFunctor_mk₀`, and compatibility with 
 the same composition lemma with `CategoryTheory.Abelian.Ext.mapExactFunctor_extClass`, the lift of
 a short exact sequence being short exact. The lift commutes with inverse images because `f⁻¹` and
 the lift both preserve colimits of `u`-small diagrams and the comparison map is an isomorphism on
-the free abelian sheaves of the objects of the dense subsite of `C'`, which generate. The compatibility with pullback follows from the universality of
-`Hⁱ(C', −)` as a `δ`-functor on sheaves with values in `u`: both composites are morphisms of
-`δ`-functors, by the two compatibilities above, those of `CategoryTheory.Sheaf.H.pullback` (§2.1)
-and Mathlib's `CategoryTheory.Sheaf.H.δ_naturality` for the natural isomorphism
-`f⁻¹(G↑) ≅ (f⁻¹G)↑`, both pullbacks being determined in degree zero by restriction of sections.
+the free abelian sheaves of the objects of the dense subsite of `C'`, which generate. The
+compatibility with pullback is a computation in `Ext`. By Tau Ceti's
+`CategoryTheory.Sheaf.H.pullback_apply` the pullback of a class `x` is the image of `x` under `f⁻¹`
+preceded by the class in degree zero of the map of constant sheaves, and by
+`CategoryTheory.Sheaf.H.uliftEquiv_apply` the isomorphism has the same shape with the lift in place
+of `f⁻¹`. By `CategoryTheory.Abelian.Ext.mapExactFunctor_comp`,
+`CategoryTheory.Abelian.Ext.mapExactFunctor_mk₀` and Mathlib's
+`CategoryTheory.Abelian.Ext.comp_mapExactFunctor` (the map of a composite of exact functors), the
+composite through `Hⁱ(C', G↑)` sends `x` to its image under the exact functor `G ↦ f⁻¹(G↑)`,
+preceded by the class of a map of constant sheaves and followed by that of `f⁻¹(G↑) ≅ (f⁻¹G)↑`;
+the composite through `Hⁱ(C, f⁻¹G)` sends it to its image under `G ↦ (f⁻¹G)↑`, preceded by the
+class of a map of constant sheaves. Mathlib's
+`CategoryTheory.Abelian.Ext.mapExactFunctor_comp_mk₀_natTransApp`, applied to this natural
+isomorphism between the two exact functors, moves its class from the end of the first composite to
+the front, at the constant sheaf, with the second functor in place of the first; the two maps of
+constant sheaves then agree by the compatibility of the maps of constant sheaves stated above.
 
-*Needs:* §2.1; Mathlib `CategoryTheory.Sheaf.H`, `CategoryTheory.Sheaf.H.δ_naturality`,
+*Needs:* §2.1; Mathlib `CategoryTheory.Sheaf.H`,
 `CategoryTheory.sheafCompose`, `AddCommGrpCat.uliftFunctor`, `CategoryTheory.IsGrothendieckAbelian`,
 `CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall`,
 `AlgebraicGeometry.Scheme.AffineEtale`, `CategoryTheory.Abelian.Ext.mapExactFunctor_comp`,
 `CategoryTheory.Abelian.Ext.mapExactFunctor_mk₀`,
-`CategoryTheory.Abelian.Ext.mapExactFunctor_extClass`; Tau Ceti
+`CategoryTheory.Abelian.Ext.mapExactFunctor_extClass`,
+`CategoryTheory.Abelian.Ext.comp_mapExactFunctor`,
+`CategoryTheory.Abelian.Ext.mapExactFunctor_comp_mk₀_natTransApp`; Tau Ceti
 `CategoryTheory.Sheaf.H.uliftEquiv`, `CategoryTheory.Sheaf.H.uliftEquiv_apply`,
 `TauCeti.CategoryTheory.preservesInjectiveObjects_sheafCompose_addCommGrpCat_uliftFunctor`,
 `AlgebraicGeometry.Scheme.preservesInjectiveObjects_sheafCompose_smallEtaleTopology_addCommGrpCat_uliftFunctor`,
-`CategoryTheory.Sheaf.H.pullback`,
+`CategoryTheory.Sheaf.H.pullback`, `CategoryTheory.Sheaf.H.pullback_apply`,
 `AlgebraicGeometry.Scheme.preservesSheafification_smallEtaleTopology_addCommGrpCat_uliftFunctor`.
 
 The second Check uses the Kummer sequence of §2.11; the statement and its route do not.
