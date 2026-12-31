@@ -1,7 +1,7 @@
 [[section]]
 key = "HamiltonJacobiAndConservationLaws.1.2"
 from_fp = "96d8ab297680"
-to_fp = "62a4f55aa4cd"
+to_fp = "440a000d1ca3"
 fp_rule = 1
 kind = "editorial"
-note = "Name the declarations in pinned Tau Ceti (9843f4fa) that prove section 1.2. The mathematical statements are unchanged."
+note = "Name the declarations on Tau Ceti main (38ecd6e1) that prove the indicated parts of 1.2, and state what is not covered. The mathematical statements are unchanged."
