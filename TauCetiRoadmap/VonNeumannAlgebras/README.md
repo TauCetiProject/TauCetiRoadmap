@@ -2692,7 +2692,8 @@ no V12 theorem or unbounded-operator calculus is needed here.
 Use Mathlib's `LinearPMap.adjoint`, `LinearPMap.adjoint_isClosed` and
 `LinearPMap.isSelfAdjoint_def`. For a self-adjoint T consume Tau Ceti's resolvent and Cayley
 transform: every λ∉ℝ is a resolvent point with `‖(T−λ)⁻¹‖≤|Im λ|⁻¹`
-(`IsSelfAdjoint.mem_resolventSet_of_im_ne_zero`, `IsSelfAdjoint.norm_resolvent_le`; Reed–Simon
+(`IsSelfAdjoint.mem_continuousResolventSet_of_im_ne_zero`, `IsSelfAdjoint.norm_resolvent_le`;
+Reed–Simon
 I, Theorem VIII.3); the Cayley transform `U=LinearPMap.cayley T`, `1+2i(−i−T)⁻¹`, which is
 `(T−i)(T+i)⁻¹`, is unitary (`IsSelfAdjoint.cayley_mem_unitary`); 1 is not an eigenvalue of U
 (`LinearPMap.cayley_apply_eq_self_iff`); and the graph of T is `{(x−Ux, i(x+Ux)) : x∈H}`
@@ -5518,7 +5519,7 @@ continuous calculus `cfcHom`, with `ContinuousLinearMap.integral_diagMeasure_eq_
 (`TauCeti/Analysis/InnerProductSpace/BorelCalculus/DiagonalMeasure.lean`). The resolvent and Cayley
 inputs of V10.ClosedOperators, for a self-adjoint partial linear map T on H (Mathlib's
 `IsSelfAdjoint` for the adjoint `LinearPMap.adjoint`): every nonreal λ is a resolvent point,
-`IsSelfAdjoint.mem_resolventSet_of_im_ne_zero`, with `‖(λ−T)⁻¹‖≤|Im λ|⁻¹`,
+`IsSelfAdjoint.mem_continuousResolventSet_of_im_ne_zero`, with `‖(λ−T)⁻¹‖≤|Im λ|⁻¹`,
 `IsSelfAdjoint.norm_resolvent_le` (`TauCeti/Analysis/InnerProductSpace/LinearPMap/Resolvent.lean`);
 the Cayley transform `LinearPMap.cayley`, `U=1+2i(−i−T)⁻¹`, which is `(T−i)(T+i)⁻¹`, with
 `LinearPMap.mem_graph_iff_exists_cayley` (the graph of T is `{(x−Ux, i(x+Ux)) : x∈H}`) and

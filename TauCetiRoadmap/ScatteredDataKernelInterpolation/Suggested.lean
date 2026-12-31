@@ -427,6 +427,11 @@ theorem powerFunction_sq_le (K : X → X → ℝ) (hK : Matrix.PosSemidef K) {N 
       ∀ u : Fin N → ℝ, powerFunction K x z ^ 2 ≤ powerQuadraticForm K x z u :=
   sorry
 
+/-- `KolmogorovSpace` unfolds to a type on which the default search for this instance times out. -/
+local instance continuousConstSMul_kolmogorovSpace {K : X → X → ℝ} (hK : Matrix.PosSemidef K) :
+    ContinuousConstSMul ℝ hK.KolmogorovSpace :=
+  IsBoundedSMul.continuousSMul.continuousConstSMul
+
 /-- **4.3** (Wendland, Lemma 11.3 and Theorem 11.4 with `α = 0`) In the native space
 `hK.KolmogorovSpace` of `K`, the interpolant of `f` is the orthogonal projection of `f` onto the
 span of the kernel sections at the centres, `P(z)` is the distance of the kernel section at `z`

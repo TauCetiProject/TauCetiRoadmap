@@ -20,8 +20,8 @@ The roadmap is `README.md`; this file is not the roadmap. It states the roadmap'
 that are statable against the pinned Mathlib and Tau Ceti, each with `sorry`, on Mathlib's carriers
 `groupHomology`, `groupCohomology` and `tateCohomology`, Tau Ceti's corestriction
 `TauCeti.groupCohomology.corestriction`, transfer `TauCeti.groupHomology.transfer`, Tate
-restriction `TauCeti.TateCohomology.res`, Tate change of group `TauCeti.TateCohomology.map`, Tate
-cup product `TauCeti.TateCohomology.cup` and character class
+restriction `TauCeti.TateCohomology.res`, Mathlib's Tate change of group
+`TateCohomology.map`, Tau Ceti's Tate cup product `TauCeti.TateCohomology.cup` and character class
 `TauCeti.TateCohomology.characterConnectingClass`, and on Tau Ceti's Kronecker map
 `TauCeti.ChainComplex.kronecker` and universal coefficient map
 `TauCeti.ChainComplex.extToHomology`. Nine definitions make them statable: `conjRes` and
@@ -356,7 +356,7 @@ def IsTateStableClass {k G : Type u} [CommRing k] [Group G] [Fintype G] (M : Rep
   ∀ g : G,
     TauCeti.TateCohomology.res (Rep.res P.subtype M)
         ((P.comap (MulAut.conj g⁻¹).toMonoidHom).subgroupOf P) n z =
-      TauCeti.TateCohomology.map
+      TateCohomology.map
         (M := Rep.res ((P.comap (MulAut.conj g).toMonoidHom).subgroupOf P).subtype
           (Rep.res P.subtype M))
         (N := Rep.res ((P.comap (MulAut.conj g⁻¹).toMonoidHom).subgroupOf P).subtype
@@ -380,12 +380,11 @@ def IsTateStableClass {k G : Type u} [CommRing k] [Group G] [Fintype G] (M : Rep
               ext
               simp only [MulMemClass.coe_mul]
               group })
-        (φ := M.ρ g)
-        ⟨fun y v => by
+        (Rep.ofHom ⟨M.ρ g, fun y => LinearMap.ext fun v => by
           change M.ρ g (M.ρ ((y : ↥P) : G) v) = M.ρ (g * ((y : ↥P) : G) * g⁻¹) (M.ρ g v)
           rw [← mul_apply_eq_comp, ← map_mul, ← mul_apply_eq_comp, ← map_mul]
           congr 2
-          group⟩ n
+          group⟩) n
         (TauCeti.TateCohomology.res (Rep.res P.subtype M)
           ((P.comap (MulAut.conj g).toMonoidHom).subgroupOf P) n z)
 

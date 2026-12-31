@@ -743,8 +743,15 @@ Related formal work:
   finite type with the number of parts of `Equiv.Perm.partition σ`; 2.4.
 
 The pinned Tau Ceti has free cumulants over non-crossing partitions and
-graph-homomorphism counts, which are different objects; it has no exponential generating
-functions of labelled structures.
+graph-homomorphism counts, which are different objects. It has the exponential generating function
+of a sequence, `TauCeti.egf`, the block-product sum, `TauCeti.blockProductSum`, and the exponential
+formula, `TauCeti.factorial_mul_coeff_egf_pow` for `k` blocks and `TauCeti.egf_blockProductSum`
+(`TauCeti/Combinatorics/Enumerative/ExponentialFormula.lean`), and the series of the Stirling and
+Bell numbers, `TauCeti.factorial_smul_egf_stirlingSecond` and `TauCeti.egf_bell`
+(`TauCeti/Combinatorics/Enumerative/ExponentialFormula/SetPartitions.lean`); it has no exponential
+generating functions of permutations or of labelled graphs. `Suggested.lean` does not import these
+modules and defines `egf`, over a commutative ring where the library's is over a semiring, and
+`blockProductSum`, which agrees with the library's, under local names.
 
 ### From TauCetiRoadmap.SpanningTreesAndShortestPaths
 

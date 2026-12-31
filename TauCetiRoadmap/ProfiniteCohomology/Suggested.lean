@@ -94,7 +94,6 @@ universe u v
 namespace TauCetiRoadmap.ProfiniteCohomology
 
 open CategoryTheory
-open TauCeti.ContinuousCohomology (continuousCohomologyFunctor)
 
 /-! ## Layer 0: discrete modules and continuous sections -/
 
@@ -114,13 +113,12 @@ abbrev TopRep (R : Type v) [Ring R] [TopologicalSpace R] (G : Type u) [Monoid G]
   _root_.TopRep.{u} R G
 
 /-- **Coefficient maps**: the map `Hⁿ(G, X) ⟶ Hⁿ(G, Y)` induced by a morphism `f : X ⟶ Y` of
-coefficient objects, Mathlib's `ContinuousCohomology.map` at the identity of `G`. It is Tau Ceti's
-`TauCeti.ContinuousCohomology.coeffMap`. -/
+coefficient objects, the value at `f` of Mathlib's functor `continuousCohomologyFunctor R G n`. -/
 noncomputable abbrev coeffMap (R : Type v) [CommRing R] [TopologicalSpace R] {G : Type u} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] {X Y : TopRep R G} (f : X ⟶ Y) (n : ℕ) :
     (continuousCohomologyFunctor R G n).obj X ⟶
       (continuousCohomologyFunctor R G n).obj Y :=
-  TauCeti.ContinuousCohomology.coeffMap f n
+  (continuousCohomologyFunctor R G n).map f
 
 /-- **The class of a homogeneous cocycle**: for a homogeneous continuous `n`-cochain `a` of `X`
 with vanishing differential, its class in `Hⁿ(G, X)`. It is Tau Ceti's `TopRep.cochainClass`, the

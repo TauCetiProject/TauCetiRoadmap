@@ -1,44 +1,71 @@
-<!--tauceti-status:v1 {"roadmap":"LanglandsParameterStacks","to_sha":"017645e1e702a05c75900a92601120c608b8fde3","ts":"2026-12-26T21:52:07Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"geometric degree and Tate character (0.4); Lang(G) → Wild(G) in 0.9; classical Sp₂/SO₃ checks; cyclotomic normalisation in 0.2","state":"partial"},{"id":"Layer 1","remaining":"1.1 identification with the condensed functor; 1.3/1.10 beyond the tame group; scheme-level 1.13-1.15; 1.6-1.9, 1.11, 1.16-1.18","state":"partial"},{"id":"Layer 2","remaining":"2.2 beyond linearly reductive, 2.3-2.4 beyond GL_n, 2.6, SR.6.3 identifications, 2.10 twisted; 2.8, 2.11-2.16","state":"partial"},{"id":"Layer 3","remaining":"3.1 rational trace-determinant bijection; 3.2-3.6, 3.9; the 3.8 comparison itself","state":"partial"},{"id":"Layer 4","remaining":"good filtrations (4.1) and everything built on them; very-good-characteristic half of 4.23; descent in 4.24","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"groundwork only: relative Hopf modules, rigid comodules, equivariant bundles as retracts of induced bundles","state":"untouched"}],"readme_sha":"079e7e47e198f027cdc67f6f1163949ebf14aef6e7fbc629c0aaaa9ba3cb74b0","roadmap":"LanglandsParameterStacks","to_sha":"017645e1e702a05c75900a92601120c608b8fde3"}-->
+<!--tauceti-status:v1 {"roadmap":"LanglandsParameterStacks","to_sha":"454fb9bf9e66b47ee768e8cc4761c5f3cf6741db","ts":"2026-12-30T07:02:56Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"geometric degree and Tate character (0.4); classical isotypic decomposition and Sp₂/SO₃ checks (0.8–0.9); cyclotomic normalisation in 0.2","state":"partial"},{"id":"Layer 1","remaining":"continuous W_E cohomology (1.3, 1.10); invariant forms in 1.12; 1.16 and the rest of 1.17–1.18; geometric-degree form of 1.13; 1.6–1.9, 1.11","state":"partial"},{"id":"Layer 2","remaining":"Haboush and finite generation beyond GLₙ (2.2); semisimple closed orbits (2.6); 2.13–2.15 laws and centre map; 2.8, 2.16","state":"partial"},{"id":"Layer 3","remaining":"reconstruction beyond GL_d (3.3); Weil continuity for reconstructed lifts (3.4–3.5); universal projected algebra in 3.2; 3.6, 3.9","state":"partial"},{"id":"Layer 4","remaining":"Donkin's criterion, tensor stability and O(G) for 4.1 and what builds on them; very-good half of 4.23; descent in 4.24","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"groundwork only: relative Hopf modules, rigid comodules, equivariant bundles as retracts of induced bundles","state":"untouched"}],"readme_sha":"079e7e47e198f027cdc67f6f1163949ebf14aef6e7fbc629c0aaaa9ba3cb74b0","roadmap":"LanglandsParameterStacks","to_sha":"454fb9bf9e66b47ee768e8cc4761c5f3cf6741db"}-->
 # Status: LanglandsParameterStacks
 
-This file documents the status of the LanglandsParameterStacks roadmap up until `017645e` (2026-12-26T21:52:07Z). There may have been subsequent updates.
+This file documents the status of the LanglandsParameterStacks roadmap up until `454fb9b` (2026-12-30T07:02:56Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** No layer is finished. Layers 0–3 have many milestones, usually only for GLₙ, the discrete tame group, linearly reductive groups or abstract groups. Layer 4 has §4.24's stabilizer criterion and the GLₙ and reductive-pair parts of §4.23. Layers 5–6 have only groundwork.
+**At a glance.** No layer is finished. Layers 0–3 each have many milestones. These are usually for GLₙ, linearly or geometrically reductive groups, the discretized Weil group, or ℚ_ℓ-coefficients. Layer 4 has scattered pieces. Layers 5 and 6 have not begun beyond groundwork.
 
 ### Named results
 
-- **Smooth centralizers.** Over a semisimple commutative ring, the centralizer of a homomorphism into a smooth group G is smooth when some representation of G has an equivariant retraction of its differential. In particular every centralizer in GLₙ is formally smooth ([`smooth_quotient_centralizerHopfIdeal_of_retraction`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/Centralizer/Smooth.html#BialgHom.smooth_quotient_centralizerHopfIdeal_of_retraction), [`formallySmooth_quotient_centralizerHopfIdeal_generalLinear`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/GeneralLinear/Centralizer.html#BialgHom.formallySmooth_quotient_centralizerHopfIdeal_generalLinear)).
+- **The Taylor–Rouquier theorem.** Over an algebraically closed field of characteristic zero, every d-dimensional pseudocharacter is the trace of a d-dimensional representation, which can be taken semisimple for groups ([`exists_algHom_trace_eq`](https://taucetiproject.org/docs/TauCeti/RingTheory/Pseudocharacter/Reconstruction.html#TauCeti.IsPseudocharacter.exists_algHom_trace_eq), [`exists_gl_trace_eq`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Character/TraceIdentities.html#TauCeti.IsPseudocharacter.exists_gl_trace_eq)).
+- **Grothendieck's monodromy theorem and the Weil–Deligne comparison.** An L-parameter over ℚ_ℓ is exp(τN) near the identity of inertia ([`exists_hasExpMonodromy`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/WeilDeligne/Local/LParameter.html#TauCeti.LParameter.exists_hasExpMonodromy)). L-parameters therefore correspond to Weil–Deligne parameters, compatibly with gauge and coefficients ([`weilDeligneEquiv`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/WeilDeligne/Local/LParameter.html#TauCeti.LParameter.weilDeligneEquiv)).
 - **Finite wild ramification of Langlands parameters.** Over a noetherian I-adic ring with p invertible, a cocycle on the Weil group is trivial on an open subgroup of wild inertia exactly when its coordinates are FG-continuous there ([`isOpen_wildCutoff_comap_wildInertiaSubgroup_subgroupOf_iff_forall_fgContinuous`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/FiniteWildRamification.html#TauCeti.ClassFieldTheory.isOpen_wildCutoff_comap_wildInertiaSubgroup_subgroupOf_iff_forall_fgContinuous)).
-- **Weil–Deligne parameters are cocycles with exponential monodromy.** The map (c, N) ↦ exp(τ(w)N)·c(w) is a bijection onto the cocycles of the local Weil group that equal exp(τN) near the identity, and N is unique ([`tameCocycleEquiv`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/WeilDeligne/Local/CocycleExponential.html#TauCeti.LocalCrossedWeilDeligneParameter.tameCocycleEquiv)).
-- **Tate duality for the tame group.** With finite projective coefficients, the derived cohomology of the discrete tame group is perfect and dual to the cohomology of the dual twisted by χ(F) = q ([`derivedDualityIso`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupCohomology/Tame/DerivedDuality.html#TauCeti.TameCohomology.derivedDualityIso)).
-- **Enhancements of classical parameters are characters.** For fixed-inverted actions, which cover orthogonal, symplectic and unitary L-groups, enhancement groups have exponent two, so every irreducible enhancement is one-dimensional ([`enhancementGroup_sq_eq_one`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/Classical/EnhancementGroup.html#MonoidHom.IsFixedInvertedAction.enhancementGroup_sq_eq_one)).
+- **Geometric reductivity of GLₙ.** GLₙ is geometrically reductive over any infinite field, in every characteristic ([`isGeometricallyReductive_coordinateHopfAlgebra`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/GeneralLinear/GeometricallyReductive.html#TauCeti.GeneralLinear.isGeometricallyReductive_coordinateHopfAlgebra)). As a result, affine quotients by GLₙ are universally submersive, with one closed orbit in each geometric fibre.
+- **Tate duality for the finite-wild Weil quotients.** With finite projective coefficients and p invertible, the cohomology of W_K⁰/P is perfect of amplitude [0, 2] with Euler characteristic zero, and it is dual to the cohomology of the dual twisted by q ([`derivedDualityIsoQuotient`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/Cohomology.html#TauCeti.ClassFieldTheory.WeilDiscretization.derivedDualityIsoQuotient)).
 
 ### Notable definitions and infrastructure
 
-- **L-parameters.** An [L-parameter](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LParameter/Basic.html#TauCeti.LParameter) is a crossed cocycle with FG-continuous coordinates. It is [equivalently a condensed crossed cocycle](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LParameter/Condensed.html#TauCeti.LParameter.condensedEquiv). It now [extends from dense subgroups](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LParameter/DenseExtension.html#TauCeti.LParameter.exists_forall_apply_eq), which is the start of §0.4's ℓ-adic comparison.
-- **The centralizer Hopf ideal.** The [centralizer](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/Centralizer/Basic.html#BialgHom.centralizerHopfIdeal) of a homomorphism L → G is a scheme-theoretic subgroup, finitely generated when G has finite type. It is the object in which §4.23's smoothness questions are posed.
-- **Coinvariant base change.** For a linearly reductive group, [invariants commute with every base change over the invariant ring](https://taucetiproject.org/docs/TauCeti/Algebra/Bialgebra/ComoduleAlgebra/BaseChange/Coinvariants.html#TauCeti.ComoduleAlgebra.coinvariantsBaseChangeEquiv). This underlies §2.2's universal submersiveness.
+- **L-parameters on the discretized Weil group.** An [L-parameter](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LParameter/Basic.html#TauCeti.LParameter) is a crossed cocycle with FG-continuous coordinates. Restriction [identifies those of W_K with those of W_K⁰](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Langlands/LParameter/Weil/Discretization.html#TauCeti.LParameter.weilDiscretizationEquiv), so Layer 1 can work with a finitely presented group.
+- **The parameter scheme.** The [parameter scheme](https://taucetiproject.org/docs/TauCeti/NumberTheory/ClassFieldTheory/WeilGroup/ParameterScheme/Basic.html#TauCeti.ClassFieldTheory.WeilDiscretization.parameterScheme) of W_K⁰ is a disjoint union of affine strata of finite presentation.
+- **Excursion families.** The invariant word algebra [represents excursion families](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/InvariantWord/ExcursionFamily/Basic.html#TauCeti.InvariantWordAlgebra.ExcursionFamily.homEquiv). Its torsion-free quotient [represents the condensed ones](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/InvariantWord/ExcursionFamily/TorsionFree.html#TauCeti.CrossedCocycle.IsDiscretization.torsionFreePointsEquiv), independently of the discretization. This is the bridge from Layer 2's excursion algebras to Layer 3's pseudocharacters.
 
 ### Roadmap coverage
 
-**Layer 0 is partial.** §§0.1 and 0.7 are done, and §0.3 is done for crossed cocycles. §0.2 is done except the comparison of cyclotomic normalisations after adjoining √q. §§0.5, 0.6 and 0.8 hold for abstract groups, without the Sp₂/SO₃ checks. §0.4 has dense-model extension of cocycles and L-parameters. A search found only the arithmetic Weil degree, with no geometric degree and no Tate character. In §0.9, enhancements of classical parameters are one-dimensional. There is no restriction map to Wild(G), and no isotypic decomposition into GL, Sp and O factors.
+**Layer 0 is partial.**
+- Done: §§0.1, 0.3 and 0.7, and §0.2 except the cyclotomic normalisation.
+- §§0.5, 0.6 and 0.8 hold for abstract groups.
+- §0.9 lacks the classical isotypic decomposition.
+- §0.4 has its comparisons but no geometric degree or Tate character.
 
-**Layer 1 is partial.** §§1.3 and 1.10 hold for the discrete tame group, and §1.5 for tame GLₙ. §1.1 has the generators-and-relators presentation but not the identification with the condensed functor. §1.2 is abstract, §1.4 a bound, §1.12 lacks invariant forms. §1.13 holds for finite Q, and §§1.14–1.15 cocycle by cocycle. §§1.6–1.9, 1.11 and 1.16–1.18 are not done.
+**Layer 1 is partial.**
+- §1.2 is done for W_K⁰.
+- §§1.14–1.15 hold for L-parameters over ℚ_ℓ.
+- §§1.3 and 1.10 hold for W_K⁰/P, but not yet for W_E.
+- §1.12 has the scheme-theoretic coadjoint nilpotent cone and the fundamental-degree criterion for very good primes, but no invariant forms.
+- §1.17 has only the degree-two Ext operators.
+- §1.18 has only nilpotence of twisted coadjoint invariants.
+- Nothing was found for §§1.6–1.9, 1.11 or 1.16.
 
-**Layer 2 is partial.** §2.1 is done. §2.2 is done for linearly reductive groups. §§2.3–2.4 hold for GLₙ and §2.5 for abstract groups. §2.6 has its reduction to tuples. §§2.7 and 2.9 lack their SR.6.3 identifications, §2.10 is untwisted, and §§2.8, 2.11–2.16 are not done. **Layer 3 is partial.** §3.7 is done. §3.1 lacks the rational trace–determinant bijection: a search found only that traces of determinants are pseudocharacters. §3.8 has its first fundamental theorem for GL_d.
+**Layer 2 is partial.**
+- Done: §§2.1 and 2.10, and most of §2.11.
+- §2.2 holds for GLₙ and linearly reductive groups.
+- §§2.3–2.4 hold for GLₙ.
+- §2.6 has closed gauge orbits, which invariants separate, but not their identification with semisimple parameters.
+- §2.13 has data but no laws.
+- Nothing was found for §§2.8, 2.15 or 2.16.
 
-**Layer 4 is partial.** It has §4.24's stabilizer criterion and the GLₙ and reductive-pair parts of §4.23. Nothing was found for good filtrations. **Layers 5 and 6 are untouched** apart from groundwork., such as equivariant bundles as retracts of induced ones.
+**Layer 3 is partial.**
+- Done: §3.1, whose rational [trace–determinant bijection](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/Determinant/OfPseudocharacter.html#TauCeti.Determinant.traceEquiv) is in the tree, §3.7, and §3.8 for GL_d in characteristic zero.
+- §3.3 holds only for GL_d.
+- §§3.4–3.5 have continuity from invariants for linearly reductive groups.
+
+**Layer 4 is partial.**
+- §4.1 has good filtrations relative to induced comodules, a dimension function and H¹ vanishing for GLₙ.
+- §4.23 has its GLₙ and reductive-pair parts.
+- §4.24 has its stabilizer criterion.
+
+**Layers 5 and 6 are untouched.**
 
 ## The frontier
 
-- **Geometric degree and Tate character (§0.4).** Dense-model extension now exists. The degree negation, the Tate character, and the natural identification of ℓ-adic dense-model cocycles with L-parameters remain. They block §1.1's identification and the Weil-group forms of §§1.3, 1.10 and 1.13.
-- **Very good characteristic in §4.23.** The reductive-pair criterion is done. Smoothness of centralizers in very good characteristic, and separability of orbit maps on tuples, remain.
-- **Extended wild parameters (§0.9).** One-dimensionality of classical enhancements is done. The classical centralizer decomposition, the restriction Lang(G) → Wild(G) and its compatibility with forgetting remain.
-- **Closed parameter orbits (§2.6).** Cocycle orbits now reduce to tuple orbits. The theorem still needs §2.2 beyond linearly reductive groups and §2.4 for generalized reductive groups.
-- **Good filtrations (§4.1).** Not begun. Most of Layers 4–6 depend on it.
+- **Geometric degree and Tate character (§0.4).** The degree negation and w ↦ q^{−d_geo(w)} remain. The Weil-group form of §1.13 waits on them.
+- **Good filtrations (§4.1).** Good filtrations are now defined. Donkin's criterion, tensor stability and the filtration of O(G) remain, and a search found none of them.
+- **Closed orbits are semisimple (§2.6).** Invariants already separate closed gauge orbits. The Hilbert–Mumford–Kempf limit and Richardson's criterion remain.
+- **Geometric reductivity beyond GLₙ (§2.2).** Haboush's theorem for reductive groups and finite generation of invariants remain.
+- **Excursion operator laws (§§2.13–2.15).** The reindexing and tensor laws, the coefficient-function comparison and the excursion centre map remain.

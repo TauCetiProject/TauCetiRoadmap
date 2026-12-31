@@ -15,7 +15,8 @@ import TauCeti.InformationTheory.Coding.GeneratorParityCheck
 import TauCeti.InformationTheory.Coding.Hamming
 import TauCeti.InformationTheory.Coding.Hexacode.D4
 import TauCeti.InformationTheory.Coding.Hexacode.WeightEnumerator
-import TauCeti.InformationTheory.Coding.Krawtchouk
+import TauCeti.InformationTheory.Coding.Krawtchouk.Basic
+import TauCeti.InformationTheory.Coding.Krawtchouk.MacWilliams
 import TauCeti.InformationTheory.Coding.MacWilliams.Elementary
 import TauCeti.InformationTheory.Coding.MacWilliams.Normalized
 import TauCeti.InformationTheory.Coding.MacWilliams.ZeroWhole

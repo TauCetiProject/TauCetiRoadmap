@@ -440,7 +440,7 @@ and the real function of `g` is differentiable at `1`, the supremum of the left 
 probability measures equals the right side (`iSup_fDiv_div_fDiv_eq_iSup_div`).
 
 *Route.* Two-point laws `μ = (tε, 1 − tε)`, `ν = (ε, 1 − ε)` with `ε → 0`:
-`D_f ~ ε f(t) + O(ε) f(1 − ε(t − 1)/(1 − ε))/ε`, and the second term of `D_g / ε` tends to
+`D_f = ε f(t) + (1 − ε) f(1 − ε(t − 1)/(1 − ε)) ≥ ε f(t)`, and the second term of `D_g / ε` tends to
 `(1 − t) g'(1) = 0`, since `g` has a minimum at `1`.
 
 *Needs:* §1.2, §2.1, §2.2, §2.7.
@@ -535,7 +535,8 @@ the prior `π` (DeGroot 1962).
    `2 · deGrootInfo = ∫ |a dμ/dξ − b dν/dξ| dξ − |a μ(X) − b ν(X)|` for `ξ = a • μ + b • ν`, as real
    numbers.
 
-*Route.* Target 2 is Mathlib's `riskIncrease_comp_le`.
+*Route.* Target 2 is Mathlib's `riskIncrease_comp_le` for the kernel `boolKernel μ ν`: it checks the
+definition, and gives the inequality a name.
 
 *Needs:* §§3.1–3.2; Mathlib `riskIncrease_eq_iInf_sub'`, `riskIncrease_comp_le`.
 
@@ -851,8 +852,8 @@ pull request #41549, which calls the same integral `∫ᵉ x, g x ∂μ`.
 **Checks.**
 - `Ber (1/2)`, `Ber (1/4)`: `R_{1/2} = 0.06934`, `h = 0.06815`, and at `n = 1`,
   `0.4665 ≤ 0.75 ≤ 0.9659`.
-- For `a > 1` a bound on `1 + (a − 1) H` from below by `1` gives `R ≥ 0`; for `a < 1` the argument
-  of the logarithm lies in `[0, 1]`.
+- For `a > 1` the argument `1 + (a − 1) hellingerDiv a μ ν` of the logarithm is at least `1`, which
+  gives `renyiDiv a μ ν ≥ 0`; for `a < 1` it lies in `[0, 1]`.
 
 ### 5.3 The order zero and continuity in the order
 
@@ -975,22 +976,32 @@ along the first `n` coordinates, and finite products.
 1. *First properties.* Symmetry, invariance under scaling of `μ` and `ν`, value `∞` if one of them
    is `0`, monotonicity in `a`. For probability measures
    `chernoffDiv 1 μ ν = inf_ξ max(klDiv ξ μ, klDiv ξ ν)`.
-2. *Chernoff's formula* (van Erven–Harremoës).
-   `chernoffDiv 1 μ ν = sup_{0 ≤ a ≤ 1} (1 − a) renyiDiv a μ ν`
-   (`chernoffDiv_one_eq_iSup_mul_renyiDiv`).
+2. *Chernoff's formula.* `chernoffDiv 1 μ ν = sup_{0 ≤ a ≤ 1} (1 − a) renyiDiv a μ ν`
+   (`chernoffDiv_one_eq_iSup_mul_renyiDiv`). Van Erven–Harremoës, Theorem 32 with (56), is the case
+   of probability measures with `klDiv μ ν ≠ ∞` for which the Rényi measure of some order in `(0, 1)`
+   has the same divergence to `μ` and to `ν`; the general case is by the route below.
 3. *Products.* `chernoffDiv a (⊗ μ_i) (⊗ ν_i) ≤ ∑ i, chernoffDiv a μ_i ν_i` for finite products.
 4. *Bernoulli laws.* For `0 < p < q < 1`, `chernoffDiv 1 (Ber p) (Ber q) = klBin r p = klBin r q`
    with `r = log((1 − p)/(1 − q)) / (log(q/p) + log((1 − p)/(1 − q)))`.
 
-*Route.* Target 2: `≥` is §5.4. For `≤`, let `a*` maximize the concave function
-`a ↦ (1 − a) renyiDiv a μ ν`: at an interior maximum the two divergences of the Rényi measure of
-order `a*` are equal, and at an end point use the limit of the Rényi measures.
+*Route.* Target 2: by target 1, let `μ` and `ν` be probability measures. `≥` is §5.4, and if `μ`
+and `ν` are mutually singular both sides are `∞`. For `≤` in the other case, let
+`g(a) = (1 − a) renyiDiv a μ ν`, which is finite and concave on `(0, 1)` and has the same supremum
+there as on `[0, 1]` (§5.3 target 3), and let `ρ_a = renyiMeasure a μ ν`. Then
+`klDiv ρ_a μ = g(a) + (1 − a) g'(a)` and `klDiv ρ_a ν = g(a) − a g'(a)`. If `g` has a maximum at
+some `a ∈ (0, 1)`, both are equal to `g(a)`. Otherwise `g` is monotone. If it is increasing, the larger
+one is `klDiv ρ_a μ`, and it tends to `sup g` as `a → 1`: `g` has the finite limit
+`−log μ{dν/dμ > 0}`, and `0 ≤ (1 − a) g'(a) ≤ g(a) − g(2a − 1)` for `a > 1/2`, by concavity. The
+decreasing case is the same one after the exchange of `μ` and `ν`.
 
-*Needs:* §§5.3–5.4; RenyiDivergenceAndPrivacy §§2.1–2.2, §3.2; Tau Ceti `klBin`.
+*Needs:* §§5.3–5.4; RenyiDivergenceAndPrivacy §1.3, §§2.1–2.2, §3.2; Tau Ceti `klBin`.
 
 **Checks.**
 - `Ber (1/4)`, `Ber (1/2)`: `r = 0.36907` and `chernoffDiv 1 = 0.034688`, larger than the value
   `0.034668` of `(1 − a) renyiDiv a` at `a = 1/2`.
+- The supremum in target 2 may not be attained: for `μ = Ber (1/2)` and `ν = δ_false`,
+  `(1 − a) renyiDiv a μ ν` is `a log 2` for `a < 1` and `0` for `a = 1`, and
+  `chernoffDiv 1 μ ν = log 2`, the divergence of `δ_false` from `μ`.
 - The inequality for products can be strict. The Chernoff divergence of `Ber (1/4) ⊗ Ber (1/2)` and
   `Ber (1/2) ⊗ Ber (1/10)` is `0.14676`, less than `0.03469 + 0.11238 = 0.14707`: the suprema of
   target 2 for the two factors are attained at the different orders `0.488` and `0.542`.
@@ -1034,7 +1045,8 @@ Let `π_α = boolMeasure α (1 − α)` and `ξ` range over probability measures
 
 1. `mutualInfo (π_α ⊗ₘ boolKernel μ ν) = jensenShannon α μ ν` (`mutualInfo_compProd_boolKernel`).
 2. *Compensation identity*, for finite measures:
-   `α klDiv μ ξ + (1 − α) klDiv ν ξ = jensenShannon α μ ν + klDiv (α • μ + (1 − α) • ν) ξ`. Hence
+   `α klDiv μ ξ + (1 − α) klDiv ν ξ = jensenShannon α μ ν + klDiv (α • μ + (1 − α) • ν) ξ`. Hence,
+   for probability measures `μ` and `ν`,
    `jensenShannon α μ ν = inf_ξ (α klDiv μ ξ + (1 − α) klDiv ν ξ)`.
 3. *Products.* `jensenShannon α (⊗ μ_i) (⊗ ν_i) ≤ ∑ i, jensenShannon α μ_i ν_i` for finite products.
 
@@ -1060,15 +1072,18 @@ conjugate function (§1.3).
 1. *Data processing* on the output, for both.
 2. *Kullback–Leibler.* For a probability measure `μ` and a Markov kernel, the right information for
    `klDivFun` is `mutualInfo (μ ⊗ₘ κ)`.
-3. *A bit.* For a probability measure `π` on `Bool` with `π{false} ≠ 0` and a Markov kernel `κ`, the
-   right information is `jensenShannon π{false} (κ false) (κ true)` and the left information is
+3. *Kullback–Leibler, for a bit.* For a probability measure `π` on `Bool` with `π{false} ≠ 0` and a
+   Markov kernel `κ`, the right information for `klDivFun` is
+   `jensenShannon π{false} (κ false) (κ true)`, and the left information for `klDivFun` is
    `π{true} · renyiDiv π{false} (κ false) (κ true)`.
 
 *Needs:* §2.3, §4.2, §5.4, §§6.1–6.2.
 
 **Checks.**
-- Uniform prior and `Ber (1/2)`, `Ber (1/4)`: the right information is `0.03382` and the left one
-  `0.03467`.
+- `klDivFun`, uniform prior and `Ber (1/2)`, `Ber (1/4)`: the right information is `0.03382` and the
+  left one `0.03467`.
+- Target 3 is about `klDivFun` only: for `|1 − x|`, the uniform prior and `δ₀`, `δ₁`, the right
+  information is `1`, while the Jensen–Shannon divergence is `log 2`.
 
 ### 6.4 Fano's inequality
 
@@ -1177,15 +1192,21 @@ integral of §5.1, under the name `eintegral`. This roadmap does not wait for th
 ### From Tau Ceti
 
 - `TauCeti/InformationTheory/Hellinger/`: `hellingerIntegral`, `hellingerAffinity`, `sqHellinger`
-  and their properties for probability measures; `chiSqDiv` in
+  and their properties for probability measures; `convexOn_log_toReal_hellingerIntegral`, for
+  σ-finite measures that are not mutually singular; `chiSqDiv` in
   `TauCeti/InformationTheory/ChiSquaredDivergence/`.
-- `TauCeti/InformationTheory/RenyiDivergence/`: `renyiDiv`, with the values at orders `0` and `1`
-  specified in RenyiDivergenceAndPrivacy §1.2.
+- `TauCeti/InformationTheory/RenyiDivergence/`: `renyiDiv`. The values at the orders `0` and `1` and
+  the normalization of the arguments are the target of RenyiDivergenceAndPrivacy §1.2.
 - `TauCeti/InformationTheory/KullbackLeibler/`: `klBin`, `klDiv_bernoulliMeasure`,
   `klDiv_infinitePi`, `klDiv_smul_add_smul_le`, `ProbabilityTheory.Kernel.measurable_klDiv`.
 - `TauCeti/Statistics/Testing/Affinity.lean`: `iInf_kernel_test_eq_one_sub_tvDist`.
 - `TauCeti/MeasureTheory/Integral/EReal/Basic.lean`: `erealIntegral`, its values `⊥` and `⊤`,
   monotonicity, negation and monotone convergence.
+
+The version of Tau Ceti that `Suggested.lean` is compiled against has `chiSqDiv`
+(`TauCeti/InformationTheory/ChiSquaredDivergence/Basic.lean`) and does not have `erealIntegral` and
+`convexOn_log_toReal_hellingerIntegral`. `Suggested.lean` writes out the definition of
+`erealIntegral` and does not use the other two.
 
 ### From RenyiDivergenceAndPrivacy
 
@@ -1349,8 +1370,9 @@ lemma), follow the roadmap.
 | §6.3 | `Statlib/Divergence/MutualInformation/LeftRight.lean` | copy (© 2026 Rémy Degenne) | Rémy Degenne |
 | §6.4 | `Statlib/Divergence/MutualInformation/Estimation.lean` | copy (© 2026 Rémy Degenne) | Rémy Degenne |
 
-When copying, rename `statInfo`, `statInfoFun`, `statInfoDivFun` and the declarations named after
-them as said in the Conventions. Statlib's `klBerReal` is Tau Ceti's `klBin`: when copying a file
+`Suggested.lean` declares only some of the names in this README; the others are those of Statlib,
+renamed as said in the Conventions. When copying, apply the same renaming to `statInfo`,
+`statInfoFun`, `statInfoDivFun` and the declarations named after them. Statlib's `klBerReal` is Tau Ceti's `klBin`: when copying a file
 that uses it, use Tau Ceti's function and lemmas, and take from
 `Statlib/ForMathlib/InformationTheory/KullbackLeibler/Bernoulli.lean` and
 `Statlib/ForMathlib/Probability/Distributions/Bernoulli.lean` only what Tau Ceti lacks. The same

@@ -135,9 +135,10 @@ they are `P` and `Q` for probability measures. Define `renyiDiv α P Q`
 
 The order `1` is part of the definition, so that a statement about all the orders, monotonicity,
 data processing or additivity, contains the one about the Kullback–Leibler divergence. The bare
-formula returns `0` at order `1`. If Tau Ceti's `renyiDiv` is this bare formula, change it to the
-definition above, and in the same change restate the lemmas about the value at order `1` and remove
-the hypothesis `α ≠ 1` from the lemmas that hold without it (1.2–1.4, 2.2, 3.1–3.3, 4.2). A
+formula returns `0` at order `1`. The definition above replaces the bare formula as
+`TauCeti.renyiDiv` in `TauCeti/InformationTheory/RenyiDivergence/Basic.lean`. The same change
+restates the lemmas about the value at order `1`, and removes the hypothesis `α ≠ 1` from the lemmas
+that hold without it (1.2–1.4, 2.2, 3.1–3.3, 4.2). A
 definition with the same values, for all finite measures, is in Statlib
 (`Statlib/Divergence/Renyi/Basic.lean`). It may be copied with the attribution given in
 FDivergencesAndStatisticalInformation, *Implementation provenance: Statlib*.
@@ -145,7 +146,8 @@ FDivergencesAndStatisticalInformation, *Implementation provenance: Statlib*.
 API, for probability measures and an order `α ≥ 0`:
 
 - *Values.* `renyiDiv 1 P Q = klDiv P Q` (`renyiDiv_one`) and
-  `renyiDiv 0 P Q = -log Q {x | 0 < P.rnDeriv Q x}` (`renyiDiv_zero`); `renyiDiv α P P = 0`.
+  `renyiDiv 0 P Q = -log Q {x | 0 < P.rnDeriv Q x}` (`renyiDiv_zero`), which check the definition
+  and hold by unfolding it; `renyiDiv α P P = 0`.
 - *Scaling.* For all measures `P`, `Q` and `c`, `d ∈ (0, ∞)`,
   `renyiDiv α (c • P) (d • Q) = renyiDiv α P Q`.
 - *No truncation.* Let `α` be a simple order. When the Hellinger integral is neither `0` nor `∞`,
@@ -157,8 +159,8 @@ API, for probability measures and an order `α ≥ 0`:
 - *Skew symmetry.* For `0 < α < 1`, `(1 - α) · renyiDiv α P Q = α · renyiDiv (1 - α) Q P` (van
   Erven–Harremoës, Proposition 2, p. 11), from the skew symmetry of 1.1.
 - *Infinite values for `α ≥ 1`.* If `α ≥ 1` and `P` is not absolutely continuous with respect to
-  `Q`, then `renyiDiv α P Q = ∞` (van Erven–Harremoës, p. 4, the sentence before (11)). The converse
-  fails: see the Checks of 2.1.
+  `Q`, then `renyiDiv α P Q = ∞` (van Erven–Harremoës, p. 4, the sentence before (11), for `α > 1`,
+  and p. 6, the sentence before Theorem 5, for `α = 1`). The converse fails: see the Checks of 2.1.
 
 *Remark (orders `1/2` and `2`).* With the Hellinger affinity and the chi-squared divergence of
 MathematicalStatisticsNonparametric 1.1 and 1.2, `hellingerIntegral (1/2) P Q` is the affinity and
@@ -192,7 +194,7 @@ restated here.
   Jensen's inequality as in the source, with equality exactly when `dQ/dP` is `P`-almost surely
   constant and `Q ≪ P`.
 - `renyiDiv_eq_top_iff_mutuallySingular`: for `0 ≤ α < 1`, `renyiDiv α P Q = ∞ ↔ P ⟂ₘ Q` (van
-  Erven–Harremoës, Theorem 24, p. 15, the equivalence of (i) and (iii) for `α ∈ (0, 1)`). Route: the
+  Erven–Harremoës, Theorem 24, p. 15, the equivalence of (i) and (iii) for `α ∈ [0, 1)`). Route: the
   Hellinger integral of a pair is `0` exactly when `p q = 0` almost everywhere, and it is never `∞`
   for `α < 1` (1.1); and `Q(p > 0) = 0` is the same condition.
 
@@ -219,7 +221,7 @@ square, so the Hellinger integral is `exp(α(α - 1)(m₀ - m₁)² / (2 v))`. A
 Kullback–Leibler divergence of two Gaussian laws, and at order `0` both sides are `0`.
 
 *Needs:* 1.1, 1.2; Mathlib `gaussianReal`, `gaussianPDF`, `rnDeriv_gaussianReal`,
-`integral_gaussian`.
+`integral_gaussian`; Tau Ceti `Real.klDiv_gaussianReal`.
 
 **Checks.**
 - `D_α(N(0, 1) ‖ N(1, 1)) = α/2`; numerical integration agrees at `α = 0.1, 0.5, 0.9, 1.5, 2, 5`,
@@ -294,7 +296,7 @@ against `P`. Across `1`: the two limits of 2.1 and the monotonicity on each side
 `D_α ≤ KL ≤ D_β`. From order `0` to `α ∈ (0, 1)`: Hölder's inequality on `{p > 0}` bounds the
 Hellinger integral by `Q(p > 0)^(1-α)`.
 
-*Needs:* 1.1, 1.2, 2.1; Mathlib `ConvexOn.map_integral_le`.
+*Needs:* 1.1, 1.2, 2.1; Mathlib `ConvexOn.map_integral_le`, `ENNReal.lintegral_mul_le_Lp_mul_Lq`.
 
 **Checks.**
 - `Ber(1/2)`, `Ber(1/4)`:
@@ -317,9 +319,10 @@ Layer 1 (1.1, 1.2); Mathlib's `klDiv`. Within the layer, 2.2 uses 2.1. No use of
 ### 3.1 Data processing
 
 `renyiDiv_comp_le`: for probability measures `P`, `Q` on `X`, a Markov kernel `κ : Kernel X Y` and
-an order `α ≥ 0`, `renyiDiv α (κ ∘ₘ P) (κ ∘ₘ Q) ≤ renyiDiv α P Q` (van Erven–Harremoës, Theorem 1,
-p. 4, for sub-σ-algebras and simple orders, and Example 2, p. 5, for kernels). Measurable maps are
-the deterministic kernels, so `renyiDiv α (P.map g) (Q.map g) ≤ renyiDiv α P Q` for measurable `g`.
+an order `α ≥ 0`, `renyiDiv α (κ ∘ₘ P) (κ ∘ₘ Q) ≤ renyiDiv α P Q` (van Erven–Harremoës, Theorem 9,
+p. 8, for sub-σ-algebras and every order, Theorem 1, p. 4, for simple orders, and Example 2, p. 5,
+for kernels). Measurable maps are the deterministic kernels, so
+`renyiDiv α (P.map g) (Q.map g) ≤ renyiDiv α P Q` for measurable `g`.
 
 Route: `κ ∘ₘ P` is the second marginal of `P ⊗ₘ κ` (`Measure.snd_compProd`), and
 `d(P ⊗ₘ κ)/d(Q ⊗ₘ κ) = (dP/dQ) ∘ Prod.fst` (`ProbabilityTheory.rnDeriv_measure_compProd_left`), so
@@ -338,7 +341,7 @@ larger still; dividing by `α - 1 < 0` reverses the inequality. Order `1` is Mat
 
 *Needs:* 1.1, 1.2; Mathlib `Measure.snd_compProd`, `ProbabilityTheory.rnDeriv_measure_compProd_left`,
 `ConvexOn.comp_rnDeriv_map_le`, `ConvexOn.integrable_comp_rnDeriv_map`,
-`Measure.haveLebesgueDecomposition_add`.
+`Measure.haveLebesgueDecomposition_add`, `InformationTheory.klDiv_comp_right_le`.
 
 **Checks.**
 - A kernel that merges the two points of `Ber(1/2)`, `Ber(1/4)` into one gives `δ₀`, `δ₀` and
@@ -398,7 +401,8 @@ replaced by the average over `μ`: see the Checks.
 
 *Needs:* 1.1, 1.2; Mathlib `ProbabilityTheory.rnDeriv_measure_compProd`,
 `ProbabilityTheory.Kernel.rnDeriv`, `Kernel.rnDeriv_eq_rnDeriv_measure`,
-`Measure.lintegral_compProd`, `MeasurableSpace.CountableOrCountablyGenerated`.
+`Measure.lintegral_compProd`, `MeasurableSpace.CountableOrCountablyGenerated`,
+`InformationTheory.klDiv_compProd_eq_add`; Tau Ceti `TauCeti.klDiv_compProd_eq_add_lintegral`.
 
 **Checks.**
 - With `κ`, `η` constant kernels the joint laws are products (`Measure.compProd_const`) and the
@@ -423,12 +427,13 @@ Layer 1 (1.1, 1.2). No use of Layer 2.
 ### 4.1 From a Rényi bound to an `(ε, δ)` bound
 
 - *Probability preservation.* For probability measures `P`, `Q`, `α > 1` with
-  `renyiDiv α P Q < ∞` and every measurable `A`,
+  `renyiDiv α P Q < ∞` and every set `A`,
   `P(A) ≤ (exp(renyiDiv α P Q) · Q(A))^((α - 1)/α)` (Mironov, Proposition 10, p. 13, stated
   there for laws with a common support; here the finiteness gives `P ≪ Q` by 1.2, and the bound is
-  Hölder's inequality applied to `∫_A (dP/dQ) dQ`).
+  Hölder's inequality applied to `∫_A (dP/dQ) dQ`; a set that is not measurable has the outer
+  measure of a measurable set that contains it, for `Q`).
 - `measureReal_le_of_renyiDiv_le`: if `α > 1`, `renyiDiv α P Q ≤ ρ` for some `ρ ∈ ℝ≥0`, and
-  `δ > 0`, then `P(A) ≤ exp(ρ + log(1/δ)/(α - 1)) · Q(A) + δ` for every measurable `A`
+  `δ > 0`, then `P(A) ≤ exp(ρ + log(1/δ)/(α - 1)) · Q(A) + δ` for every set `A`
   (Mironov, Proposition 3, p. 5, stated there for `0 < δ < 1`; for `δ ≥ 1` the bound holds
   because `P(A) ≤ 1 ≤ δ`). Route: Mironov's two cases, according as `e^ρ Q(A)` exceeds
   `δ^(α/(α - 1))` or not, applied to probability preservation; they give the stronger bound
@@ -460,7 +465,7 @@ mechanism `M : 𝒟 → Measure Y`, an order `α ≥ 0` and `ε ∈ ℝ≥0`: `r
 - *Post-processing.* If `IsRenyiDP Adj M α ε` and `κ : Kernel Y Z` is Markov, the mechanism
   `D ↦ κ ∘ₘ M D` is `(α, ε)`-Rényi differentially private, by 3.1.
 - *Conversion.* If `α > 1`, the mechanisms take probability measures as values and
-  `IsRenyiDP Adj M α ε`, then for every `δ > 0`, all adjacent `D`, `D'` and measurable `A`,
+  `IsRenyiDP Adj M α ε`, then for every `δ > 0`, all adjacent `D`, `D'` and every set `A`,
   `(M D)(A) ≤ exp(ε + log(1/δ)/(α - 1)) (M D')(A) + δ`, by 4.1 (Mironov, Proposition 3, p. 5):
   the inequality of `(ε + log(1/δ)/(α - 1), δ)`-differential privacy for the relation `Adj`.
 - *Monotonicity in the order.* `IsRenyiDP Adj M β ε` implies `IsRenyiDP Adj M α ε` for orders
@@ -478,11 +483,12 @@ mechanism `M : 𝒟 → Measure Y`, an order `α ≥ 0` and `ε ∈ ℝ≥0`: `r
 
 `isRenyiDP_compProd`: let `M : 𝒟 → Measure Y` have probability measures as values and
 `K : 𝒟 → Kernel Y Z` Markov kernels as values, with `Y` countable or `Z` countably generated, and
-`α > 1`. If `IsRenyiDP Adj M α ε₁` and, for every first output `y`,
+`α ≥ 0`. If `IsRenyiDP Adj M α ε₁` and, for every first output `y`,
 `IsRenyiDP Adj (fun D ↦ K D y) α ε₂`, then the joint release `D ↦ M D ⊗ₘ K D` satisfies
-`IsRenyiDP Adj _ α (ε₁ + ε₂)` (Mironov, Proposition 1, p. 4). By induction, the adaptive
-composition of `k` such mechanisms, each a kernel from the earlier outputs, is
-`(α, ε₁ + ⋯ + ε_k)`-private.
+`IsRenyiDP Adj _ α (ε₁ + ε₂)` (Mironov, Proposition 1, p. 4, for `α > 1`). By induction, the
+adaptive composition of `k` such mechanisms, each a kernel from the earlier outputs, is
+`(α, ε₁ + ⋯ + ε_k)`-private, if at every step the product of the earlier output spaces is countable
+or the new output space is countably generated.
 
 Route: 3.3 with `μ = M D`, `ν = M D'`, `κ = K D`, `η = K D'` and `c = ε₂`.
 
@@ -496,10 +502,10 @@ Route: 3.3 with `μ = M D`, `ν = M D'`, `κ = K D`, `η = K D'` and `c = ε₂`
 ### 4.4 The Gaussian mechanism
 
 `isRenyiDP_gaussianMechanism`: let `f : 𝒟 → (Fin d → ℝ)` satisfy
-`∑ i, (f D i - f D' i)² ≤ Δ²` for all adjacent `D`, `D'`, let `v ≠ 0` in `ℝ≥0` and `α > 1`. Then
+`∑ i, (f D i - f D' i)² ≤ Δ²` for all adjacent `D`, `D'`, let `v ≠ 0` in `ℝ≥0` and `α ≥ 0`. Then
 the mechanism `D ↦ Measure.pi (fun i ↦ gaussianReal (f D i) v)` is
-`(α, α Δ² / (2 v))`-Rényi differentially private (Mironov, Corollary 3, p. 8, for `d = 1` and
-`Δ = 1`). Route: 3.2 in its finite form and 1.4 give the divergence
+`(α, α Δ² / (2 v))`-Rényi differentially private (Mironov, Corollary 3, p. 8, for `d = 1`, `Δ = 1`
+and `α > 1`). Route: 3.2 in its finite form and 1.4 give the divergence
 `α ∑ i (f D i - f D' i)² / (2 v)` exactly.
 
 *Needs:* 1.4, 3.2, 4.2; Mathlib `Measure.pi`, `gaussianReal`.
@@ -558,12 +564,12 @@ Left to other roadmaps:
   restated. Its 1.4 bounds `klDiv P Q` by `log (1 + chiSqDiv P Q)`, which through the remark of 1.2
   is the case `β = 2` of the comparison `KL ≤ D_β` in 2.2 above. The general-order statements here
   (2.2, 3.1, 3.2) are different statements, about the Rényi divergence of every order.
-- StatisticalLearningTheory (an open roadmap, not on main), Layer 7, defines `(ε, δ)`-differential
-  privacy for the substitution relation and proves the privacy of the Laplace, Gaussian and
-  exponential mechanisms in that sense, basic and advanced composition and local privacy. This
-  roadmap defines no `(ε, δ)` notion: its conversion (4.1, 4.2) concludes the `(ε, δ)` inequality
-  for an arbitrary adjacency relation, and its Gaussian mechanism (4.4) is the Rényi curve, not an
-  `(ε, δ)` guarantee. This roadmap does not depend on that one.
+- StatisticalLearningTheory, Layer 7, defines `(ε, δ)`-differential privacy for the substitution
+  relation and proves the privacy of the Laplace, Gaussian and exponential mechanisms in that sense,
+  basic and advanced composition and local privacy. This roadmap defines no `(ε, δ)` notion: its
+  conversion (4.1, 4.2) concludes the `(ε, δ)` inequality for an arbitrary adjacency relation, and
+  its Gaussian mechanism (4.4) is the Rényi curve, not an `(ε, δ)` guarantee. This roadmap does not
+  depend on that one.
 
 Outside the scope: the order `∞`, negative orders, the convexity properties of van Erven–Harremoës
 beyond those used above, Rényi entropy of a single law, concentrated differential privacy, privacy
@@ -598,11 +604,16 @@ privacy accountant.
 - `Mathlib/InformationTheory/KullbackLeibler/Basic.lean`: `InformationTheory.klDiv` (`∞` unless
   `P ≪ Q` and `llr P Q` is `P`-integrable, then `ofReal (∫ llr P Q dP + Q.real univ - P.real univ)`),
   `InformationTheory.klDiv_eq_integral_klFun` (the same value as `∫ klFun (dP/dQ) dQ`, for finite
-  measures).
+  measures), `InformationTheory.klDiv_eq_zero_iff` (for finite measures, `klDiv P Q = 0 ↔ P = Q`).
+  `Mathlib/InformationTheory/KullbackLeibler/ChainRule.lean`:
+  `InformationTheory.klDiv_compProd_eq_add` (for finite measures and Markov kernels on arbitrary
+  spaces, `klDiv (μ ⊗ₘ κ) (ν ⊗ₘ η) = klDiv μ ν + klDiv (μ ⊗ₘ κ) (μ ⊗ₘ η)`).
+- `Mathlib/Analysis/SpecialFunctions/Log/ENNRealLog.lean`: `ENNReal.log`, with values in `EReal`.
 - `Mathlib/InformationTheory/KullbackLeibler/DataProcessing.lean`: `ConvexOn.comp_rnDeriv_map_le`
   and `ConvexOn.integrable_comp_rnDeriv_map` (for finite measures `μ ≪ ν`, a measurable map `g`
   and a convex `f` on `[0, ∞)` continuous at `0` with `f (dμ/dν)` integrable: `f` of the density
-  of the image laws is bounded by the conditional expectation of `f (dμ/dν)`, and is integrable).
+  of the image laws is bounded by the conditional expectation of `f (dμ/dν)`, and is integrable);
+  `InformationTheory.klDiv_comp_right_le` (a Markov kernel does not increase `klDiv`).
 - `Mathlib/Probability/Kernel/Defs.lean`: `ProbabilityTheory.Kernel`, `IsMarkovKernel`.
   `Mathlib/Probability/Kernel/Composition/CompNotation.lean`: the notation `κ ∘ₘ μ` for
   `Measure.bind μ κ`. `Mathlib/Probability/Kernel/Composition/MeasureCompProd.lean`:
@@ -640,6 +651,15 @@ privacy accountant.
   `renyiEntropy N m μ = -∫⁻ (dμ/dm)^(1 - 1/N) dm`); `TauCeti.neg_rpow_mul_rpow_le_renyiEntropy`
   (for `N ≥ 1` and `μ(Aᶜ) = 0`, `-(m(A)^(1/N) μ(X)^(1 - 1/N)) ≤ renyiEntropy N m μ`);
   `TauCeti.renyiEntropy_of_mutuallySingular` (for `N > 0` and `μ ⟂ₘ m`, the value is `0`).
+- `TauCeti/InformationTheory/KullbackLeibler/ChainRule.lean`:
+  `TauCeti.klDiv_compProd_eq_add_lintegral` (for finite measures and Markov kernels, under the
+  countability hypothesis of 3.3,
+  `klDiv (μ ⊗ₘ κ) (ν ⊗ₘ η) = klDiv μ ν + ∫⁻ x, klDiv (κ x) (η x) ∂μ`);
+  `TauCeti.klDiv_prod_prod_eq_add` (for finite measures with `μ' univ = ν' univ`,
+  `klDiv (μ.prod μ') (ν.prod ν') = μ' univ * klDiv μ ν + μ univ * klDiv μ' ν'`, where the two masses
+  are `1` in 3.2).
+- `TauCeti/InformationTheory/KullbackLeibler/Gaussian.lean`: `Real.klDiv_gaussianReal` (for `v ≠ 0`,
+  `klDiv (gaussianReal a v) (gaussianReal b v) = ENNReal.ofReal ((a - b)² / (2 v))`).
 
 ## References
 
@@ -652,5 +672,5 @@ privacy accountant.
 - Ilya Mironov, Kunal Talwar and Li Zhang, *Rényi differential privacy of the sampled Gaussian
   mechanism*, arXiv:1908.10530 (2019), read for the scope decision on subsampling only.
 - Attributions in prose without a locator: Alfréd Rényi (the divergence of order `α`, 1961);
-  Friedrich Liese and Igor Vajda (the Laplace–Gaussian example of 2.2, as credited by van
+  Friedrich Liese and Igor Vajda (the Laplace–Gaussian example of 2.1, as credited by van
   Erven–Harremoës).

@@ -255,7 +255,8 @@ theorem deGrootInfo_eq_min_sub (μ ν : Measure X) [IsFiniteMeasure μ] [IsFinit
     deGrootInfo μ ν π = min (π {false} * μ univ) (π {true} * ν univ) - bayesBinaryRisk μ ν π := by
   sorry
 
-/-- 3.3 Data processing for the statistical information. -/
+/-- 3.3 Data processing for the statistical information. This is a check of the definition: it is
+Mathlib's `riskIncrease_comp_le` for the kernel `boolKernel μ ν`. -/
 theorem deGrootInfo_comp_le (μ ν : Measure X) (π : Measure Bool) (κ : Kernel X Y)
     [IsMarkovKernel κ] :
     deGrootInfo (κ ∘ₘ μ) (κ ∘ₘ ν) π ≤ deGrootInfo μ ν π := by

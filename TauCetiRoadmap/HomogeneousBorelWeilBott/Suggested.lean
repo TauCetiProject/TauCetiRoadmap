@@ -16,7 +16,7 @@ public import TauCeti.Algebra.Homology.ModuleCat.FlatQuotient
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.FlatBaseChange
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.ProjectionFormula
 public import TauCeti.AlgebraicGeometry.Cohomology.HigherDirectImage.Quasicoherent
-public import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Separated
+public import TauCeti.AlgebraicGeometry.Modules.Pullback.Fpqc
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Invertible
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Section
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Power
@@ -1157,8 +1157,10 @@ open TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle
 variable {Y : Scheme.{u}}
 
 /-- Multiplication `𝒪(m) ⊗ 𝒪(n) ≅ 𝒪(k)` for `m + n = k` on a projective bundle (§1.6). For
-`k = m + n` later versions of Tau Ceti than the pinned one have it as
-`projectiveBundle.twistingSheafTensorProductIso`. -/
+`k = m + n` the pinned Tau Ceti has it as `projectiveBundle.twistingSheafTensorProductIso`, in
+`TauCeti/AlgebraicGeometry/ProjectiveBundle/TwistingSheaf.lean`, which this file does not import.
+There the source is `TauCeti.SheafOfModules.tensorProduct` of the two sheaves in place of `⊗`, and
+the scheme, `W`, `m` and `n` are explicit arguments. -/
 noncomputable def twistingSheafMulIso (W : Y.Modules) [W.IsQuasicoherent] {m n k : ℤ}
     (h : m + n = k) :
     (twistingSheaf Y W m).obj ⊗ (twistingSheaf Y W n).obj ≅ (twistingSheaf Y W k).obj :=

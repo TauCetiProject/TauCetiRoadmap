@@ -48,8 +48,8 @@ symmetric powers as composites and the character of a composite at the torus; mu
 Schur coordinates; characteristic polynomials and characters at every element; the ring `Ξₙ`
 with its Schur basis and the determination of rational `SLₙ` representations by their characters
 on the determinant-one torus; and the multiplicities in `Symᵈ(V ⊕ Λ²V)`. The plethystic form of
-the character of a composite is not stated here, plethysm on the symmetric functions not being
-built at the pins.
+the character of a composite is not stated here; Tau Ceti's plethysm of a symmetric function with
+an element of a pre-λ ring is `TauCeti.SymmetricFunction.plethysm`.
 -/
 
 namespace TauCetiRoadmap.RepresentationTheory.ClassicalGroups
@@ -106,7 +106,7 @@ theorem IsRationalSLRep.isSemisimpleRepresentation {n : ℕ} {W : Type u} [AddCo
 /-- The character of every Schur image on the diagonal torus is its Schur
 polynomial, including shapes taller than the dimension, when both sides vanish. -/
 theorem schur_character (n : ℕ) (μ : YoungDiagram) (t : Fin n → ℂˣ) :
-    (TauCeti.schurFunctor n μ).character (TauCeti.diagGL t) =
+    (TauCeti.schurFunctor n μ).character (Matrix.GeneralLinearGroup.diagonal t) =
       MvPolynomial.eval (fun i => (t i : ℂ))
         (TauCeti.diagramSchurPoly n ℂ μ) := sorry
 
@@ -170,8 +170,8 @@ theorem character_comp_matrixHom_diagGL {n N : ℕ} {W : Type u} {U : Type v} [A
     [Module ℂ W] [AddCommGroup U] [Module ℂ U] (ρ : Representation ℂ (GL (Fin n) ℂ) W)
     (ψ : Representation ℂ (GL (Fin N) ℂ) U) (b : Module.Basis (Fin N) ℂ W)
     (a : Fin N → Fin n → ℤ) (hb : ∀ j, b j ∈ TauCeti.weightSpace ρ (a j)) (t : Fin n → ℂˣ) :
-    Representation.character (ψ.comp (matrixHom ρ b)) (TauCeti.diagGL t) =
-      ψ.character (TauCeti.diagGL fun j => ∏ i, t i ^ a j i) := by
+    Representation.character (ψ.comp (matrixHom ρ b)) (Matrix.GeneralLinearGroup.diagonal t) =
+      ψ.character (Matrix.GeneralLinearGroup.diagonal fun j => ∏ i, t i ^ a j i) := by
   sorry
 
 /-- **The Schur functor of a representation** (§4.4): its torus character is the Schur
@@ -181,7 +181,8 @@ theorem character_schurFunctor_comp_matrixHom_diagGL {n N : ℕ} {W : Type u} [A
     [Module ℂ W] (ρ : Representation ℂ (GL (Fin n) ℂ) W) (b : Module.Basis (Fin N) ℂ W)
     (a : Fin N → Fin n → ℤ) (hb : ∀ j, b j ∈ TauCeti.weightSpace ρ (a j)) (μ : YoungDiagram)
     (t : Fin n → ℂˣ) :
-    Representation.character ((TauCeti.schurFunctor N μ).ρ.comp (matrixHom ρ b)) (TauCeti.diagGL t) =
+    Representation.character ((TauCeti.schurFunctor N μ).ρ.comp (matrixHom ρ b))
+        (Matrix.GeneralLinearGroup.diagonal t) =
       MvPolynomial.eval (fun j => ((∏ i, t i ^ a j i : ℂˣ) : ℂ))
         (TauCeti.diagramSchurPoly N ℂ μ) := by
   sorry
@@ -192,7 +193,7 @@ Schur module of shape `μ` is `c_μ`. -/
 theorem finrank_hom_schurFunctor {n : ℕ} (V : FDRep ℂ (GL (Fin n) ℂ))
     (hV : TauCeti.IsPolynomialRep V.ρ) (c : YoungDiagram →₀ ℕ)
     (hsupp : ∀ ν ∈ c.support, ν.colLen 0 ≤ n)
-    (hc : ∀ t : Fin n → ℂˣ, V.character (TauCeti.diagGL t) =
+    (hc : ∀ t : Fin n → ℂˣ, V.character (Matrix.GeneralLinearGroup.diagonal t) =
       c.sum fun ν m => (m : ℂ) * MvPolynomial.eval (fun i => (t i : ℂ))
         (TauCeti.diagramSchurPoly n ℂ ν))
     (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ n) :

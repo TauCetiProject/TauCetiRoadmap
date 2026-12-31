@@ -56,56 +56,56 @@ note = "Only the Layer 2 Dependencies paragraph changed: it gains a sentence nam
 
 [[section]]
 key = "LocalFieldsRamificationPartII.5.1"
-from_fp = "da97729efd10"
-to_fp = "e909013ded32"
+from_fp = "5e5ce9e60ef6"
+to_fp = "2187cd892a64"
 fp_rule = 1
 kind = "editorial"
 note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 uses (5.3, the graded-ring section, AddMonoidAlgebra, UniqueSums, Valuation.gauss, le_gauss_iff, gaussNorm_mul); nothing removed; own text and Lean statements unchanged."
 
 [[section]]
 key = "LocalFieldsRamificationPartII.5.2"
-from_fp = "41ff858de87f"
-to_fp = "ece7ff0dd932"
+from_fp = "1bb381bcbd2b"
+to_fp = "59e4a627bfe0"
 fp_rule = 1
 kind = "editorial"
 note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 uses (5.3, the graded-ring section, AddMonoidAlgebra, UniqueSums, Valuation.gauss, le_gauss_iff, gaussNorm_mul); nothing removed; own text and Lean statements unchanged."
 
 [[section]]
 key = "LocalFieldsRamificationPartII.5.3"
-from_fp = "e7198e8b47b7"
-to_fp = "3230c2a60fdc"
+from_fp = "958c6f7ef9d1"
+to_fp = "e793446c4412"
 fp_rule = 1
 kind = "editorial"
 note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 uses (5.3, the graded-ring section, AddMonoidAlgebra, UniqueSums, Valuation.gauss, le_gauss_iff, gaussNorm_mul); nothing removed; own text and Lean statements unchanged."
 
 [[section]]
 key = "LocalFieldsRamificationPartII.5.4"
-from_fp = "7fdcb5457344"
-to_fp = "3b0c6fd5533a"
+from_fp = "e88b0436a930"
+to_fp = "6005f7aa8d72"
 fp_rule = 1
 kind = "editorial"
 note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 uses (5.3, the graded-ring section, AddMonoidAlgebra, UniqueSums, Valuation.gauss, le_gauss_iff, gaussNorm_mul); nothing removed; own text and Lean statements unchanged."
 
 [[section]]
 key = "LocalFieldsRamificationPartII.5.5"
-from_fp = "42dd811c8cf9"
-to_fp = "fecf97982b99"
+from_fp = "b2db304b6752"
+to_fp = "45b6b7fa044a"
 fp_rule = 1
 kind = "editorial"
 note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 uses (5.3, the graded-ring section, AddMonoidAlgebra, UniqueSums, Valuation.gauss, le_gauss_iff, gaussNorm_mul); nothing removed; own text and Lean statements unchanged."
 
 [[section]]
 key = "LocalFieldsRamificationPartII.5.6"
-from_fp = "4df45ca03d0b"
-to_fp = "dd158dcf2daa"
+from_fp = "577883a87ecd"
+to_fp = "6e618f6c87cb"
 fp_rule = 1
 kind = "editorial"
 note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 uses (5.3, the graded-ring section, AddMonoidAlgebra, UniqueSums, Valuation.gauss, le_gauss_iff, gaussNorm_mul); nothing removed; own text and Lean statements unchanged."
 
 [[section]]
 key = "LocalFieldsRamificationPartII.Layer5"
-from_fp = "3580366983fd"
-to_fp = "1c46053011e8"
+from_fp = "61bb20dbfffb"
+to_fp = "4f1170cfe893"
 fp_rule = 1
 kind = "editorial"
 note = "Only change to the layer own text is one Dependencies sentence naming what the new 5.7 uses; the layer introduction and Examples are unchanged, nothing is removed, and no hypothesis or conclusion changes."
@@ -125,3 +125,43 @@ to_fp = "469ca723a14c"
 fp_rule = 1
 kind = "editorial"
 note = "Four series names are replaced by prose names of the same criteria, which are still built with the Mathlib series' statements. No criterion is added or dropped, and the prototyped hasQuantifierElimination_iff_ex_isQFEquivalent_of_isQF is unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.Layer8"
+from_fp = "4bab7e237e39"
+to_fp = "29e28da76b7d"
+fp_rule = 1
+kind = "editorial"
+note = "Only change to the layer own text is one Dependencies sentence naming what the new 8.5 uses; the layer introduction and Examples are unchanged, nothing is removed, and no hypothesis or conclusion changes."
+
+[[section]]
+key = "DefectOfValuedFields.8.1"
+from_fp = "312252ec7f72"
+to_fp = "6bf8f4903ff7"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 Dependencies gain one sentence naming what the new 8.5 uses (LocalFieldsRamificationPartII Layer 5, its section on the graded ring of a valuation and Gauss valuations); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.8.2"
+from_fp = "fc08baa47f7a"
+to_fp = "14555923aa66"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 Dependencies gain one sentence naming what the new 8.5 uses (LocalFieldsRamificationPartII Layer 5, its section on the graded ring of a valuation and Gauss valuations); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.8.3"
+from_fp = "7e788f06cd30"
+to_fp = "079f7061845f"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 Dependencies gain one sentence naming what the new 8.5 uses (LocalFieldsRamificationPartII Layer 5, its section on the graded ring of a valuation and Gauss valuations); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.8.4"
+from_fp = "4a5ef507005a"
+to_fp = "b6974ab159be"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 Dependencies gain one sentence naming what the new 8.5 uses (LocalFieldsRamificationPartII Layer 5, its section on the graded ring of a valuation and Gauss valuations); nothing removed; own text and Lean statements unchanged."

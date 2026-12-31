@@ -1793,39 +1793,8 @@ coefficients.
   `TauCeti.ComoduleAlgebra.baseChangeContractedProductEquiv` and
   `TauCeti.ComoduleAlgebra.exact_contractedProductMap`.
 
-*Versions.* The Tau Ceti names in this README were checked at commit `c7483bbfab1e` of its main branch. The
-following are not yet in `f98bd9c3c208`, the commit that this repository pins. `Suggested.lean` compiles at the
-pin and uses none of them.
-
-- In `AlgebraicGeometry.Scheme`: `IdealSheafData.dualSheafSection` and
-  `Modules.isFiniteLocallyFree_iff_forall_pullback_of_mem_fpqcTopology`.
-- In `BialgHom`: `isUnipotentRadicalCandidate_unipotentDefiningHopfIdeal_map_parabolic`,
-  `lTensor_coact_eq_tmul_one_of_forall_pairing_le` and `parabolicCharacterEquivLevi`.
-- In `CategoryTheory`: `Adjunction.rightDerivedTensorIdentityIso`,
-  `CommSq.higherDirectImageBaseChange_horiz_comp`,
-  `CommSq.isIso_higherDirectImageBaseChange_app_horiz_comp_iff_of_flat`, `Functor.rightAcyclic`,
-  `Functor.rightDerivedCompObjIsoOfRightAcyclic`, `Functor.rightDerivedObjIsoOfAcyclicResolution`,
-  `Functor.rightDerivedPrecompIsoOfAdapted` and `ShortComplex.ShortExact.rightAcyclic_X₃`.
-- In `CoalgHom`: `preservesInjectiveObjects_inducedFunctor`.
-- In `CommHopfAlgCat`: `isTorsor_representedQuotientProjection`.
-- In `Module.Basis`: `cohomologyTopBasis_repr_cohomologyMul` and `cohomologyTopTrace`.
-- In `RootPairing`: `eq_one_of_latticeDotAction_mem_dominantChamber`,
-  `exists_latticeDotAction_mem_dominantChamber_or`, `latticeDotAction`, `latticeDotAction_ofIdx_eq_self_iff` and
-  `two_smul_latticeDotAction_add`.
-- In `TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle`:
-  `isZero_higherDirectImage_projection_of_rank_le`, `symmetricPowerIsoPushforwardTwistingSheaf` and
-  `twistingSheafTensorProductIso`.
-- In `TauCeti.AlgebraicGeometry.projectiveLine`:
-  `cohomologyOneDifferentialsLinearEquiv_eq_relativeDifferentialsResidueTrace` and
-  `exists_mem_pullback_mk_eq_pullback_twistingSheafClass`.
-- In `TauCeti`: `Comodule.inducedBaseChangeEquiv`, `Comodule.quasiIso_toCobarResolution`,
-  `Comodule.tensorInducedIso`, `ComoduleAlgebra.baseChangeContractedProductEquiv`,
-  `ComoduleAlgebra.exact_contractedProductMap`, `ComoduleCat.instEnoughInjectivesOfFlat`,
-  `ComoduleCat.retractCofreeOfInjective`,
-  `DescentDatum.exists_baseChange_hom_isIso_and_isRelativelyAmple_invertibleSheaf_of_isRelativelyAmple`,
-  `SchemeAction.Linearization`, `SchemeAction.LinearizedModules`,
-  `SpecialLinear.dualBinaryFormsHom_bijective_iff`, `SpecialLinear.tensorMap_subtype_binaryFormsInvariantTensor`
-  and `binaryFormDualEquiv`.
+*Versions.* The Tau Ceti names in this README were checked at commit `c7483bbfab1e` of its main branch, an
+ancestor of the commit that this repository pins.
 
 ### From AutomorphicBundles
 
