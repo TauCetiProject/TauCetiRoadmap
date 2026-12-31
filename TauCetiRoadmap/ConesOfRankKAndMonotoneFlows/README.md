@@ -267,6 +267,16 @@ The family is bounded by `Module.rank 𝕜 M`, so the supremum is a least upper 
   symmetric and has rank `ℵ₀`, and every subspace inside it lies in one of them, because a sum
   of nonzero vectors of two of them lies in none.
 
+*In Tau Ceti:* all of this section, in `TauCeti/LinearAlgebra/Dimension/SubspaceRank.lean`
+(pinned commit `9843f4fa61c9aac863f258e8f4542716b8e7bc39`): `TauCeti.subspaceRank`,
+`TauCeti.subspaceRank_def`, `TauCeti.rank_le_subspaceRank`, `TauCeti.subspaceRank_le_iff`,
+`TauCeti.subspaceRank_le_rank`, `TauCeti.subspaceRank_mono`, `TauCeti.subspaceRank_coe`,
+`TauCeti.subspaceRank_univ`, `TauCeti.subspaceRank_singleton_zero`,
+`TauCeti.subspaceRank_eq_zero_of_zero_notMem`, `TauCeti.subspaceRank_eq_zero_iff`,
+`TauCeti.exists_finrank_eq_of_subspaceRank_eq`, `TauCeti.subspaceRank_eq_finrank_iff`,
+`TauCeti.subspaceRank_image_of_injective`, `TauCeti.subspaceRank_preimage_of_surjective`,
+and `TauCeti.subspaceRank_prod`.
+
 *Needs:* 1.1; Mathlib `Module.rank`, `Module.finrank`, `Submodule.finrank_mono`,
 `LinearMap.ker`, `Cardinal.lift`, `Cardinal.ciSup_add`, `LinearEquiv.lift_rank_eq`. (Proved
 here.)

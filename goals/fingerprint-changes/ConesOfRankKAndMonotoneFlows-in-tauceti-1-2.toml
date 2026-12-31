@@ -1,0 +1,7 @@
+[[section]]
+key = "ConesOfRankKAndMonotoneFlows.1.2"
+from_fp = "0d8f7546e946"
+to_fp = "a810e9a77cc6"
+fp_rule = 1
+kind = "editorial"
+note = "Name the declarations in pinned Tau Ceti (9843f4fa) that prove section 1.2. The mathematical statements are unchanged."
