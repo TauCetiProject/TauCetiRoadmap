@@ -179,6 +179,36 @@ nothing about `u`.
 - `d = 1`, `u(x) = x sin(1/x)`, `u(0) = 0`: `D⁺u(0) = D⁻u(0) = ∅`.
 - `d = 1`, `u(x) = √|x|`: `D⁻u(0) = ℝ` and `D⁺u(0) = ∅`.
 
+*In Tau Ceti:* all of this section, in `TauCeti/Analysis/Calculus/FrechetSubdifferential.lean`
+(pinned commit `9843f4fa61c9aac863f258e8f4542716b8e7bc39`): `TauCeti.frechetSuperdifferential`,
+`TauCeti.frechetSubdifferential`, `TauCeti.frechetSubdifferential_neg`,
+`TauCeti.convex_frechetSuperdifferential`, `TauCeti.convex_frechetSubdifferential`,
+`TauCeti.isClosed_frechetSuperdifferential`, `TauCeti.isClosed_frechetSubdifferential`,
+`TauCeti.differentiableAt_iff_nonempty_frechetSuperdifferential_and_nonempty_frechetSubdifferential`,
+`DifferentiableAt.frechetSuperdifferential_eq`, `DifferentiableAt.frechetSubdifferential_eq`,
+`TauCeti.mem_frechetSuperdifferential_iff_exists_isLocalMax`,
+`TauCeti.mem_frechetSubdifferential_iff_exists_isLocalMin`,
+`ContinuousOn.subset_closure_setOf_nonempty_frechetSuperdifferential`,
+`ContinuousOn.subset_closure_setOf_nonempty_frechetSubdifferential`,
+`IsLocalMax.mem_frechetSuperdifferential`, `HasFDerivAt.mem_frechetSuperdifferential_add_iff`,
+`HasFDerivAt.mem_frechetSubdifferential_add_iff`, and
+`ConvexOn.innerSL_mem_frechetSubdifferential_iff`.
+
+*In Tau Ceti:* all of this section, in `TauCeti/Analysis/Calculus/FrechetSubdifferential.lean`
+(pinned commit `9843f4fa61c9aac863f258e8f4542716b8e7bc39`): `TauCeti.frechetSuperdifferential`,
+`TauCeti.frechetSubdifferential`, `TauCeti.frechetSubdifferential_neg`,
+`TauCeti.convex_frechetSuperdifferential`, `TauCeti.convex_frechetSubdifferential`,
+`TauCeti.isClosed_frechetSuperdifferential`, `TauCeti.isClosed_frechetSubdifferential`,
+`TauCeti.differentiableAt_iff_nonempty_frechetSuperdifferential_and_nonempty_frechetSubdifferential`,
+`DifferentiableAt.frechetSuperdifferential_eq`, `DifferentiableAt.frechetSubdifferential_eq`,
+`TauCeti.mem_frechetSuperdifferential_iff_exists_isLocalMax`,
+`TauCeti.mem_frechetSubdifferential_iff_exists_isLocalMin`,
+`ContinuousOn.subset_closure_setOf_nonempty_frechetSuperdifferential`,
+`ContinuousOn.subset_closure_setOf_nonempty_frechetSubdifferential`,
+`IsLocalMax.mem_frechetSuperdifferential`, `HasFDerivAt.mem_frechetSuperdifferential_add_iff`,
+`HasFDerivAt.mem_frechetSubdifferential_add_iff`, and
+`ConvexOn.innerSL_mem_frechetSubdifferential_iff`.
+
 *Needs:* Mathlib `fderiv`, `IsLocalMax`.
 
 ### 1.3 Semiconcave functions
