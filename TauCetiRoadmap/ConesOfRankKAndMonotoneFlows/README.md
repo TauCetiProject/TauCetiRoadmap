@@ -267,15 +267,32 @@ The family is bounded by `Module.rank 𝕜 M`, so the supremum is a least upper 
   symmetric and has rank `ℵ₀`, and every subspace inside it lies in one of them, because a sum
   of nonzero vectors of two of them lies in none.
 
-*In Tau Ceti:* all of this section, in `TauCeti/LinearAlgebra/Dimension/SubspaceRank.lean`
-(pinned commit `9843f4fa61c9aac863f258e8f4542716b8e7bc39`): `TauCeti.subspaceRank`,
+*In Tau Ceti:* the statements of this section except the checks of the union of the two coordinate
+axes, the closed upper half plane, the unit ball, and the union of subspaces of `ℓ²`, in
+`TauCeti/LinearAlgebra/Dimension/SubspaceRank.lean`,
+`TauCeti/Topology/Algebra/QuadraticForm/Cone.lean` and `TauCeti/Analysis/Convex/Cone/UnionNeg.lean`
+(Tau Ceti `main` commit `38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99`): `TauCeti.subspaceRank`,
 `TauCeti.subspaceRank_def`, `TauCeti.rank_le_subspaceRank`, `TauCeti.subspaceRank_le_iff`,
-`TauCeti.subspaceRank_le_rank`, `TauCeti.subspaceRank_mono`, `TauCeti.subspaceRank_coe`,
-`TauCeti.subspaceRank_univ`, `TauCeti.subspaceRank_singleton_zero`,
-`TauCeti.subspaceRank_eq_zero_of_zero_notMem`, `TauCeti.subspaceRank_eq_zero_iff`,
-`TauCeti.exists_finrank_eq_of_subspaceRank_eq`, `TauCeti.subspaceRank_eq_finrank_iff`,
-`TauCeti.subspaceRank_image_of_injective`, `TauCeti.subspaceRank_preimage_of_surjective`,
-and `TauCeti.subspaceRank_prod`.
+`TauCeti.subspaceRank_le_rank` and `TauCeti.subspaceRank_mono` define the rank and its basic bounds;
+`TauCeti.subspaceRank_coe`, `TauCeti.subspaceRank_univ`, `TauCeti.subspaceRank_singleton_zero`,
+`TauCeti.subspaceRank_eq_zero_of_zero_notMem` and `TauCeti.subspaceRank_eq_zero_iff` give the rank
+of submodules and the rank-zero criteria. Attainment and top rank are
+`TauCeti.exists_finrank_eq_of_subspaceRank_eq` and `TauCeti.subspaceRank_eq_finrank_iff`. Across
+universes, linear maps are treated by `TauCeti.lift_subspaceRank_image_of_injective`,
+`TauCeti.lift_subspaceRank_preimage_of_surjective` and `LinearEquiv.lift_subspaceRank_image`; in one
+universe by `TauCeti.subspaceRank_image_of_injective`, `TauCeti.subspaceRank_preimage_of_surjective`
+and `LinearEquiv.subspaceRank_image`. Products are `TauCeti.subspaceRank_prod` across universes and
+`TauCeti.subspaceRank_prod'` in one universe. For the checks,
+`ConvexCone.Salient.subspaceRank_union_neg` gives rank 1 for the union of a closed salient convex
+cone with a nonzero vector and its negative, such as the closed first and third quadrants. The two
+quadratic-cone ranks and their complementarity are general cases of
+`QuadraticForm.subspaceRank_eq_and_isSolidOfRank_and_isComplementedOfRank_setOf_nonpos`,
+`QuadraticForm.closure_compl_setOf_nonpos` and `QuadraticForm.closure_compl_setOf_nonneg`. The unit
+sphere and an affine line missing the origin have rank 0 by
+`TauCeti.subspaceRank_eq_zero_of_zero_notMem`, and the rank of the whole space is
+`TauCeti.subspaceRank_univ`. The checks for the union of the two coordinate axes, the closed upper
+half plane, the unit ball, and the union of subspaces of `ℓ²` showing that an infinite rank need not
+be attained remain.
 
 *Needs:* 1.1; Mathlib `Module.rank`, `Module.finrank`, `Submodule.finrank_mono`,
 `LinearMap.ker`, `Cardinal.lift`, `Cardinal.ciSup_add`, `LinearEquiv.lift_rank_eq`. (Proved
