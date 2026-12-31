@@ -25,7 +25,7 @@ note = "The section asked for the ordinary projector to commute with both pullba
 [[section]]
 key = "PadicFamilies.5.5"
 from_fp = "2c60b0f28410"
-to_fp = "b1c6a4a6a8b2"
+to_fp = "2dfb6029b22d"
 fp_rule = 1
 kind = "strengthened"
-note = "The adjoint pair of towers was formed along the pullbacks and traces, which do not preserve the ordinary parts involved. It is now formed along the pullbacks and traces conjugated by the right translations by (0 1; p^a 0), which do; these translations identify the adjoint pair with the first pair. The first pair and both dualities are unchanged."
+note = "The adjoint pair of towers was formed along pullbacks and traces; pullback need not keep the image of e⁺, and the traces scale the image of e by p^{d(b−a)}, so that limit is zero. It is now formed along the maps twisted by (0 1; p^a 0). The first pair and both dualities are unchanged."
