@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import TauCeti.NumberTheory.CircleMethod.AdditiveCharacter
 public import TauCeti.NumberTheory.CircleMethod.Arcs
+public import TauCeti.NumberTheory.CircleMethod.PrimeExpSum
 public import TauCeti.NumberTheory.CircleMethod.RamanujanSum
 
 /-!
@@ -16,7 +17,7 @@ Discharging all of them finishes neither a layer nor the roadmap. `sorry` marks 
 
 Design choices made explicit here:
 
-* the exponent of a base modulo `d` is Mathlib's `orderOf (a : ZMod d)`;
+* the order of a base modulo `d` is Mathlib's `orderOf (a : ZMod d)`;
 * exponents of powers start at `1`; the statements of Layer 2 that exclude representations also
   exclude the exponent `0`;
 * `L` is `Nat.log 2 N`, the integer part of the logarithm of `N` to the base `2`;
@@ -24,8 +25,7 @@ Design choices made explicit here:
 * a constant that is uniform in a variable is quantified before it: in Layer 5 the constant `C` is
   chosen before the number `k` of powers of two, and the threshold `N₀` after `k`;
 * the arcs are Tau Ceti's `majorArcs N P` and `minorArcs N P`, of half-width `P / N`;
-* `primeExpSum` is CircleMethodThreePrimes §2.1, kept as a local copy with the same arguments and
-  body because it is not importable at the pins.
+* `S(α)` is Tau Ceti's `primeExpSum`, the sum of `Λ(n) e(n α)` over `1 ≤ n ≤ N`.
 -/
 
 @[expose] public section
@@ -37,27 +37,30 @@ open scoped Classical Topology ArithmeticFunction.Moebius ArithmeticFunction.von
 
 namespace TauCetiRoadmap.PrimesAndPowersOfTwo
 
-/-! ## Layer 0: the exponent of a base modulo `d`, and Romanov's series -/
+open TauCeti (primeExpSum)
+
+/-! ## Layer 0: the order of a base modulo `d`, and Romanov's series -/
 
 section Layer0
 
-/-- **0.1** `d` divides `a ^ k - 1` exactly when the exponent of `a` modulo `d` divides `k`. -/
+/-- **0.1** `d` divides `a ^ k - 1` exactly when the order of `a` modulo `d` divides `k`. This is a
+sanity check: it is Mathlib's `orderOf_dvd_iff_pow_eq_one`, rewritten for natural numbers. -/
 theorem dvd_pow_sub_one_iff_orderOf_dvd {a : ℕ} (ha : 1 ≤ a) (d k : ℕ) :
     d ∣ a ^ k - 1 ↔ orderOf (a : ZMod d) ∣ k := by
   sorry
 
-/-- **0.1** The exponent of `a` modulo `d` is more than `log d / log a`. -/
+/-- **0.1** The order of `a` modulo `d` is more than `log d / log a`. -/
 theorem lt_pow_orderOf {a d : ℕ} (ha : 2 ≤ a) (hd : 1 ≤ d) (had : a.Coprime d) :
     d < a ^ orderOf (a : ZMod d) := by
   sorry
 
 /-- **0.1** Among `K` consecutive exponents from `1` on, at most `K / e + 1` give a prescribed
-residue modulo `d`, where `e` is the exponent of `a` modulo `d`. -/
+residue modulo `d`, where `e` is the order of `a` modulo `d`. -/
 theorem card_filter_pow_modEq_le {a d : ℕ} (hd : 1 ≤ d) (had : a.Coprime d) (b K : ℕ) :
     (#{k ∈ Icc 1 K | a ^ k ≡ b [MOD d]} : ℝ) ≤ K / orderOf (a : ZMod d) + 1 := by
   sorry
 
-/-- **0.2** The squarefree `q` prime to `a` for which the exponent of `a` is at most `x` have
+/-- **0.2** The squarefree `q` prime to `a` for which the order of `a` is at most `x` have
 `∑ q / φ(q)² ≤ C log x`. -/
 theorem sum_div_totient_sq_le (a : ℕ) (ha : 2 ≤ a) :
     ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x → ∀ s : Finset ℕ,
@@ -65,7 +68,7 @@ theorem sum_div_totient_sq_le (a : ℕ) (ha : 2 ≤ a) :
         ∑ q ∈ s, (q : ℝ) / (q.totient : ℝ) ^ 2 ≤ C * Real.log x := by
   sorry
 
-/-- **0.2** Romanov's series, with any positive power of the exponent in the denominator. -/
+/-- **0.2** Romanov's series, with any positive power of the order in the denominator. -/
 theorem summable_div_totient_sq_mul_orderOf_rpow (a : ℕ) (ha : 2 ≤ a) (s : ℝ) (hs : 0 < s) :
     Summable fun q : ℕ => if Squarefree q ∧ a.Coprime q then
       (q : ℝ) / ((q.totient : ℝ) ^ 2 * (orderOf (a : ZMod q) : ℝ) ^ s) else 0 := by
@@ -203,7 +206,7 @@ theorem volume_large_powTwoExpSum_le :
   sorry
 
 /-- **3.2** At a reduced fraction with odd denominator `q > 1`, `G` is smaller than `L` by a
-factor `1 - c / e(q)`, provided that `L` is at least the exponent `e(q)` of `2` modulo `q`. -/
+factor `1 - c / e(q)`, provided that `L` is at least the order `e(q)` of `2` modulo `q`. -/
 theorem norm_powTwoExpSum_div_le :
     ∃ c : ℝ, 0 < c ∧ ∀ (q L : ℕ) (b : ℤ), 1 < q → Odd q → Int.gcd b q = 1 →
       orderOf (2 : ZMod q) ≤ L →
@@ -313,11 +316,6 @@ end Layer3
 
 section Layer4
 
-/-- `S(α) = ∑_{n = 1}^{N} Λ(n) e(n α)`, the function `primeExpSum` of
-CircleMethodThreePrimes §2.1. -/
-def primeExpSum (N : ℕ) (α : ℝ) : ℂ :=
-  ∑ n ∈ Icc 1 N, (Λ n : ℂ) * TauCeti.expTwoPiI (n * α)
-
 /-- **4.1** `β` is an exceptional zero of the primitive real nonprincipal character `χ` modulo
 `q ≤ P`, at width `κ`. -/
 def IsExceptionalAt (κ P : ℝ) {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (β : ℝ) : Prop :=
@@ -348,10 +346,13 @@ theorem exists_eq_mul_squarefree_of_isPrimitive {q : ℕ} [NeZero q] (χ : Diric
   sorry
 
 /-- **4.2** The expected value of `χ(n) Λ(n)` for a primitive character `χ`: it is `1` for the
-character modulo `1`, `-n ^ (β - 1)` when `β` is an exceptional zero of `χ`, and `0` otherwise. -/
+character modulo `1`, `-n ^ (β - 1)` when `β` is the largest exceptional zero of `χ`, and `0` when
+there is none. It is used only for `κ` so small that the exceptional zero is unique. -/
 def mainCoeff (κ P : ℝ) {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (n : ℕ) : ℝ :=
   if χ = 1 then 1
-  else if h : ∃ β : ℝ, IsExceptionalAt κ P χ β then -(n : ℝ) ^ (h.choose - 1) else 0
+  else if ∃ β : ℝ, IsExceptionalAt κ P χ β then
+    -(n : ℝ) ^ (sSup {β : ℝ | IsExceptionalAt κ P χ β} - 1)
+  else 0
 
 /-- **4.2** Gallagher's prime number theorem on average over all primitive characters, with the
 interval `(y - h, y]` allowed to depend on the character. The moduli are `q + 1` for `q < P`. -/

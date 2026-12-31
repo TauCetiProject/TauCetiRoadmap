@@ -23,11 +23,11 @@ The headline theorems are these.
 The theorems are unconditional; the constants and thresholds are existential, and no value of `K`
 is asserted.
 
-Tau Ceti's library supplies Selberg's upper bound for the number of primes `p ≤ x` with `p + h`
-prime, uniform in `h`, which is the only sieve input. CircleMethodThreePrimes supplies the
-exponential sum over primes, its bound on the minor arcs, and the arcs. AnalyticNumberTheoryPartI and
-RieszSumsOverPrimesAndExceptionalZeros supply the log-free zero-density estimate and the explicit
-formula, which are what makes arcs up to a fixed power of `N` possible.
+Tau Ceti's library supplies Selberg's upper bound for the number of primes `p ≤ x` with `p + h` prime,
+uniform in `h`, which is the only sieve input; it also supplies the exponential sum over primes and the
+arcs. CircleMethodThreePrimes supplies the bound for that sum on the minor arcs.
+AnalyticNumberTheoryPartI and RieszSumsOverPrimesAndExceptionalZeros supply the log-free zero-density
+estimate and the explicit formula, which are what makes arcs up to a fixed power of `N` possible.
 
 Layer 0 bounds, on average over `q`, the reciprocal of the multiplicative order of `a` modulo `q`.
 Layer 1 proves Romanov's theorem. Layer 2 treats covering congruences and Erdős's progression. Layer 3
@@ -46,10 +46,9 @@ theorems of Gallagher and Linnik.
 - **Counting.** Representations are ordered: `6 = 2 + 2 + 2` is one representation as two primes and
   one power of two, and the exponents `(1, 2)` and `(2, 1)` count separately.
 - **Weights.** `Λ` is Mathlib's `ArithmeticFunction.vonMangoldt`. Layers 4 and 5 work with
-  `S(α) = ∑_{1 ≤ n ≤ N} Λ(n) e(nα)`, the function `primeExpSum` of CircleMethodThreePrimes §2.1, and
-  not with the sum of `e(pα)` over primes `p ≤ N` used in the source. With this weight the expected
-  number of pairs with difference `n` is exactly `N − |n|`. The passage to the number of primes is
-  made in §5.2.
+  `S(α) = ∑_{1 ≤ n ≤ N} Λ(n) e(nα)`, Tau Ceti's `TauCeti.primeExpSum`, and not with the sum of `e(pα)`
+  over primes `p ≤ N` used in the source. With this weight the expected number of pairs with difference
+  `n` is exactly `N − |n|`. The passage to the number of primes is made in §5.2.
 - **Additive character and arcs.** `e(α) = exp(2πiα)` is Tau Ceti's `TauCeti.expTwoPiI`. For `P ≥ 1`
   the major arcs `𝔐` are `TauCeti.majorArcs N P`, the points of `[P/N, 1 + P/N]` at distance at most
   `P/N` from a fraction `b/q` with `1 ≤ b ≤ q ≤ P` and `gcd(b, q) = 1`. The minor arcs are
@@ -73,8 +72,9 @@ Let `a ≥ 1` and `d ≥ 1`. Prove:
 - `card_filter_pow_modEq_le`: if `gcd(a, d) = 1`, then for every `b` at most `K/e_a(d) + 1` of the
   exponents `1 ≤ k ≤ K` satisfy `a^k ≡ b` modulo `d`.
 
-The second holds because `d` divides the positive integer `a^(e_a(d)) − 1`. For the third, two such
-exponents differ by a multiple of `e_a(d)`.
+The first is a sanity check: it is Mathlib's `orderOf_dvd_iff_pow_eq_one`, rewritten for natural
+numbers. The second holds because `d` divides the positive integer `a^(e_a(d)) − 1`. For the third, two
+such exponents differ by a multiple of `e_a(d)`.
 
 *Needs:* Mathlib `orderOf_dvd_iff_pow_eq_one`.
 
@@ -225,8 +225,9 @@ In the order of the classes of 2.1 the primes are `3, 7, 5, 17, 13, 241`, which 
 `m = 2, 3, 4, 8, 12, 24`, and `n` is `1, 1, 2, 8, 11, 121` modulo these primes, that is
 `2^0, 2^0, 2^1, 2^3, 2^7, 2^23`. By 2.2 one of the six primes divides `n − 2^k`. The difference is
 never equal to one of them: `n ≡ p + 2^k` modulo `11184810/2` fails for each of the six primes `p` and
-each residue of `k` modulo `24`. The progression is Erdős's; it is recorded in the On-Line
-Encyclopedia of Integer Sequences, A080340.
+each residue of `k` modulo `24`. Source: Erdős, Theorem 3, p. 113, with its proof, p. 119, for the
+covering system, the primes and the residues, of which that modulo `3` is not printed there; the On-Line
+Encyclopedia of Integer Sequences, A080340, for the two numbers `7629217` and `11184810`.
 
 *Needs:* §§2.1, 2.2.
 
@@ -385,12 +386,12 @@ Prove `abs_sum_twinSingularSeries_sub_le`: there is an absolute `C` such that fo
 `|∑_{n ≠ 0} r_{k,k}(n) 𝔖₂(n) − 2 L^(2k)| ≤ C ((log k)²/k) L^(2k)` for `L ≥ L₀`.
 
 Every `n` in the sum is even, so `𝔖₂(n) = 2 ∑ μ(q)² c_q(n)/φ(q)²` over odd `q`. Truncate at
-`R = 2^(L/k)` by 3.5 and the divisor bound, and insert the term `n = 0`. The sum becomes
-`2 ∑_{q ≤ R, q odd} (μ(q)²/φ(q)²) ∑_{b mod q, (b, q) = 1} |G(b/q)|^(2k)`. The term `q = 1` is `2 L^(2k)`.
-The terms with `1 < e(q) ≤ E` are bounded by 3.2 and 0.2, those with `e(q) > E` by 3.3 and 0.2, and
-`E` is a small constant times `k/log k`. Source: Gallagher, Lemma 6, pp. 134-135.
+`R = 2^(L/k)` by 3.5 and the bound `τ(n) ≤ C_ε n^ε` at `ε = 1/(2k)`, and insert the term `n = 0`. The
+sum becomes `2 ∑_{q ≤ R, q odd} (μ(q)²/φ(q)²) ∑_{b mod q, (b, q) = 1} |G(b/q)|^(2k)`. The term `q = 1`
+is `2 L^(2k)`. The terms with `1 < e(q) ≤ E` are bounded by 3.2 and 0.2, those with `e(q) > E` by 3.3
+and 0.2, and `E` is a small constant times `k/log k`. Source: Gallagher, Lemma 6, pp. 134-135.
 
-*Needs:* §§0.2, 3.2, 3.3, 3.5; Mathlib `Nat.divisors`.
+*Needs:* §§0.2, 3.2, 3.3, 3.5; Tau Ceti `exists_pos_card_divisors_le_rpow`; Mathlib `Nat.divisors`.
 
 **Checks.**
 
@@ -409,7 +410,10 @@ Layer 0, Mathlib, and Tau Ceti's additive character, Ramanujan sums and bound fo
 
 For `κ > 0` and `P ≥ 2`, `IsExceptionalAt κ P χ β` means that `χ` is a primitive real nonprincipal
 character of conductor `q ≤ P` and that `β` is a real zero of `L(s, χ)` with
-`1 − κ/log P ≤ β < 1`. Nothing asserts that such a pair exists. Prove:
+`1 − κ/log P ≤ β < 1`. Nothing asserts that such a pair exists. Since `log q ≤ log P`, such a `β`
+satisfies `1 − c/log q < β` for every `c > κ`, so it is a `c`-exceptional zero in the sense of
+AnalyticNumberTheoryPartI §0.1; that section compares its predicate, at small widths, with
+*IsExceptionalZero* of ZerosOfLFunctions §6.3. Prove:
 
 - `exists_isExceptionalAt_unique`: there is `κ₀ > 0` such that for `0 < κ ≤ κ₀` and every `P ≥ 2` at
   most one character and one zero are exceptional;
@@ -434,10 +438,11 @@ the conductor, which is not needed here.
 
 ### 4.2 Primes in short intervals, on average over all characters
 
-For a primitive character `χ` let `m_χ(n)` be `1` if `χ` is the character modulo `1`, `−n^(β−1)` if `β`
-is an exceptional zero of `χ` for `κ` and `P`, and `0` otherwise. In Lean it is `mainCoeff`. Prove
-`sum_primitive_shortInterval_le`: there is `κ₀ > 0` such that for `0 < κ ≤ κ₀` there are `b, c > 0`
-and `C` such that, whenever `exp(√(log N)) ≤ P ≤ N^b`,
+For a primitive character `χ` let `m_χ(n)` be `1` if `χ` is the character modulo `1`, `−n^(β−1)` if `χ`
+has an exceptional zero for `κ` and `P` and `β` is the largest one, and `0` otherwise. In Lean it is
+`mainCoeff`. It is used only for `κ` at most the `κ₀` of 4.1, where the exceptional zero is unique.
+Prove `sum_primitive_shortInterval_le`: there is `κ₀ > 0` such that for `0 < κ ≤ κ₀` there are
+`b, c > 0` and `C` such that, whenever `exp(√(log N)) ≤ P ≤ N^b`,
 
 `∑_{q ≤ P} ∑_{χ primitive mod q} max_{y ≤ N, h ≤ N} (h + N/P)^(−1) |∑_{y−h < n ≤ y} (χ(n) Λ(n) − m_χ(n))| ≤ C exp(−c log N/log P)`,
 
@@ -506,18 +511,19 @@ there is `N₀` with the following property. For `N ≥ N₀`, `P = N^θ` and ev
 where `E = 0` if there is no exceptional character for `κ` and `P`, and
 `E = r φ(gcd(r, |n|))/φ(r)²` or `0` if there is one, of conductor `r`.
 
-On the arc at `b/q` expand `S(b/q + β)` in characters modulo `q` and replace each by the primitive
-character that induces it; the `n ≤ N` not prime to `q` contribute `O((log N)²)` to `S`. The terms with two characters different from the exceptional one and from
-the character modulo `1` are bounded by 4.3 and the sum over `χ` of the `L²` norm of
-`∑_{n ≤ N} (χ(n) Λ(n) − m_χ(n)) e(nβ)` over `|β| ≤ P/N`. By Gallagher's lemma this norm is at most a
-constant times `N^(1/2)` times the maximum in 4.2. The character modulo `1` gives the main term
-through `∑_{m ≤ N} e(mβ)` and 3.5. The terms that contain the exceptional character and either itself
-or the character modulo `1` are bounded by the last statement of 4.3. Source: Gallagher, Theorem 3,
-p. 127, with its proof, pp. 128-132, for sums over primes; Montgomery and Vaughan, §§6 and 7,
-pp. 361-366, for the corresponding integral in Goldbach's problem.
+Take `θ₀ < 1/3`, so that `2P³ < N` for large `N` and the arcs are disjoint. On the arc at `b/q` expand
+`S(b/q + β)` in characters modulo `q` and replace each by the primitive character that induces it; the
+`n ≤ N` not prime to `q` contribute `O((log N)²)` to `S`. The terms with two characters different from
+the exceptional one and from the character modulo `1` are bounded by 4.3 and the sum over `χ` of the
+`L²` norm of `∑_{n ≤ N} (χ(n) Λ(n) − m_χ(n)) e(nβ)` over `|β| ≤ P/N`. By Gallagher's lemma this norm is
+at most a constant times `N^(1/2)` times the maximum in 4.2. The character modulo `1` gives the main
+term through `∑_{m ≤ N} e(mβ)` and 3.5. The terms that contain the exceptional character and either
+itself or the character modulo `1` are bounded by the last statement of 4.3. Source: Gallagher,
+Theorem 3, p. 127, with its proof, pp. 128-132, for sums over primes; Montgomery and Vaughan, §§6 and
+7, pp. 361-366, for the corresponding integral in Goldbach's problem.
 
-*Needs:* §§3.5, 4.1, 4.2, 4.3; ExplicitZetaBounds §6.3; CircleMethodThreePrimes §§2.1, 4.2; Tau Ceti
-`majorArcs`, `pairwiseDisjoint_majorArc`; Mathlib `DirichletCharacter.sum_char_inv_mul_char_eq`.
+*Needs:* §§3.5, 4.1, 4.2, 4.3; ExplicitZetaBounds §6.3; Tau Ceti `primeExpSum`, `majorArcs`,
+`pairwiseDisjoint_majorArc`; Mathlib `DirichletCharacter.sum_char_inv_mul_char_eq`.
 
 **Checks.**
 
@@ -547,9 +553,9 @@ For `k` below an absolute bound the first statement and `|G| ≤ L` suffice. For
 `η = (log k)/k`, `ε = C₁ η log(e/η)` as in 3.1, `θ = 2ε`, which is `O((log k)²/k)`, and `P = N^θ`.
 
 - *Major arcs.* By 3.3 the integral is `∑_n r_{k,k}(n) ∫_𝔐 |S(α)|² e(nα) dα`. The term `n = 0` is
-  `O(L^(2k−2) N log N)`. For the others use 4.4; 3.6 bounds the main term, and 3.4 the errors. When
-  there is an exceptional character, its conductor tends to infinity with `N` by 4.1, so the
-  contribution of `E` is `o(N L^(2k))`.
+  `O(L^(2k−2) N log N)`. For the others use 4.4; 3.6 bounds the main term, and 3.4 the errors, with
+  `τ(|n|) ≤ C_ε |n|^ε` at `ε = θ/2`. When there is an exceptional character, its conductor tends to
+  infinity with `N` by 4.1, so the contribution of `E` is `o(N L^(2k))`.
 - *Minor arcs, `|G(α)| ≥ (1 − η) L`.* A minor arc point has an approximation with denominator between
   `P` and `N/P`, so `|S(α)|` is at most a constant times `N P^(−1/2) (log N)⁴`. By 3.1 the set has
   measure at most a constant times `N^(ε−1)`. The product is `N^(1+ε−θ)` up to logarithms.
@@ -558,8 +564,9 @@ For `k` below an absolute bound the first statement and `|G| ≤ L` suffice. For
 
 Source: Gallagher, Lemma 12, p. 138, and Lemma 13, pp. 138-139, for sums over primes.
 
-*Needs:* §§1.1, 3.1, 3.3, 3.4, 3.6, 4.1, 4.4; CircleMethodThreePrimes §§2.1, 2.2, 4.2; Tau Ceti
-`exists_abs_sub_div_le_of_mem_minorArcs`.
+*Needs:* §§1.1, 3.1, 3.3, 3.4, 3.6, 4.1, 4.4; CircleMethodThreePrimes §2.1; Tau Ceti
+`exists_abs_sub_div_le_of_mem_minorArcs`, `integral_norm_sq_primeExpSum`,
+`exists_pos_card_divisors_le_rpow`.
 
 **Checks.**
 
@@ -678,12 +685,13 @@ arcs of 4.4; and the theorems of Layer 5.
 
 Already in Mathlib or Tau Ceti and therefore not targets: `orderOf` and its elementary theory, Gauss
 sums of primitive characters, the prime number theorem, Selberg's upper bound for prime pairs, the
-additive character, Ramanujan sums, and the major and minor arcs as sets.
+additive character, Ramanujan sums, the exponential sum over primes `TauCeti.primeExpSum` with
+Parseval's identity, the divisor bound `τ(n) ≤ C_ε n^ε`, and the major and minor arcs as sets.
 
 Left to other roadmaps:
 
 - SieveMethodsAndPrimePatterns owns every sieve.
-- CircleMethodThreePrimes owns the exponential sum over primes, its bound on the minor arcs, and the
+- CircleMethodThreePrimes owns the bound for the exponential sum over primes on the minor arcs and the
   three-primes theorem. Its major arcs have denominators up to a power of `log N` and rest on
   Siegel-Walfisz; the arcs here go up to a power of `N` and rest on zero-density estimates. Neither
   implies the other.
@@ -730,18 +738,23 @@ plus an almost prime.
   `C x/(log x)² · ∏ (p − 1)/(p − 2)`, the product over the odd primes `p` dividing `c`. Used in 1.1.
 - `TauCeti.exists_div_totient_le_mul_log_log`, in `TauCeti/NumberTheory/Mertens/Totient.lean`: there is
   `C > 0` with `n/φ(n) ≤ C log log n` for `n ≥ 3`. Used in 0.2 and 3.4.
+- `TauCeti.exists_pos_card_divisors_le_rpow`, in
+  `TauCeti/NumberTheory/ArithmeticFunction/DivisorBounds.lean`: for every `ε > 0` there is `C > 0` with
+  `τ(n) ≤ C n^ε` for every natural `n`. Used in 3.6 and 5.1.
+- `TauCeti.primeExpSum` (`S(α) = ∑_{1 ≤ n ≤ N} Λ(n) e(nα)`) and `TauCeti.integral_norm_sq_primeExpSum`
+  (Parseval's identity for `S`), in `TauCeti/NumberTheory/CircleMethod/PrimeExpSum.lean`. Used in
+  Layers 4 and 5.
 - `TauCeti.expTwoPiI`, `TauCeti.integral_expTwoPiI_intCast`, `TauCeti.ramanujanSum`,
   `TauCeti.ramanujanSum_mul`, `TauCeti.majorArcs`, `TauCeti.minorArcs`,
   `TauCeti.pairwiseDisjoint_majorArc` (the arcs are disjoint when `2P³ < N`) and
   `TauCeti.exists_abs_sub_div_le_of_mem_minorArcs` (a point of the minor arcs has an approximation `b/q`
-  with `P < q ≤ N/P` and error at most `1/q²`), in `TauCeti/NumberTheory/CircleMethod/`.
+  with `P < q ≤ N/P` and error at most `1/q²`, when `P ≥ 1` and `2P² ≤ N`), for every real `P`, in
+  `TauCeti/NumberTheory/CircleMethod/`.
 
 ### From TauCetiRoadmap.CircleMethodThreePrimes
 
-- `primeExpSum` and `norm_primeExpSum_le` (§2.1): for `|α − b/q| ≤ q⁻²` with `gcd(b, q) = 1`,
-  `|S(α)| ≤ C (N q^(−1/2) + N^(4/5) + (Nq)^(1/2)) (log N)⁴`. `Suggested.lean` keeps a local copy of
-  `primeExpSum` with the same arguments and body, because it is not importable at the pins.
-- Parseval's identity for `S` (§2.2) and the arcs (§4.2).
+- `norm_primeExpSum_le` (§2.1): for `|α − b/q| ≤ q⁻²` with `gcd(b, q) = 1`,
+  `|S(α)| ≤ C (N q^(−1/2) + N^(4/5) + (Nq)^(1/2)) (log N)⁴`. Used in 5.1.
 
 ### From TauCetiRoadmap.AnalyticNumberTheoryPartI
 
@@ -794,8 +807,8 @@ plus an almost prime.
 - N. P. Romanoff, *Über einige Sätze der additiven Zahlentheorie*, Mathematische Annalen 109 (1934),
   668-678: the origin of 1.3, cited through Nathanson's book.
 - P. Erdős, *On integers of the form 2^k + p and some related problems*, Summa Brasiliensis Mathematicae
-  2 (1950), 113-123: the origin of Layer 2, cited through Nathanson's book.
-- *The On-Line Encyclopedia of Integer Sequences*, A080340: the progression of 2.3.
+  2 (1950), 113-123: Theorem 3, p. 113, with its proof, p. 119, the origin of Layer 2.
+- *The On-Line Encyclopedia of Integer Sequences*, A080340: the two numbers of the progression of 2.3.
 - Yu. V. Linnik, *Prime numbers and powers of two*, Trudy Matematicheskogo Instituta imeni V. A. Steklova
   38 (1951), 152-169, and *Addition of prime numbers and powers of one and the same number*,
   Matematicheskii Sbornik 32 (1953), 3-60: the origin of 5.6, the first under the extended Riemann
