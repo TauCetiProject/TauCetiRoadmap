@@ -1,0 +1,7 @@
+[[section]]
+key = "CharacterSumsOverFiniteFields.7.5"
+from_fp = "54533aa53e82"
+to_fp = "897f20ec00b4"
+fp_rule = 1
+kind = "strengthened"
+note = "7.5 gains a required statement, the dyadic Kloosterman bound |S(m, n; 2^k)| ≤ 2^((k+3)/2) for mn odd, with its proof route, and now needs 7.3"
