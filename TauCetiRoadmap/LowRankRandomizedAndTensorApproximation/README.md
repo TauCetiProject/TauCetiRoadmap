@@ -639,8 +639,12 @@ distance to a closed set in finite dimension.
 
 - 300 random tensors of order `3` with dimensions `2`–`4`, random `r`: the bound holds up to
   rounding (largest excess `5.7 · 10⁻¹⁴`).
-- `d = 2`, `r = (k, k)`: the HOSVD projection is `truncSVD T k`, with error the tail, and the
-  bound is twice the tail.
+- `d = 2`, `r = (k, k)`: if the two frames come from the same matrix SVD, the HOSVD
+  projection gives that SVD's rank-`k` truncation, with squared error the tail. For independent
+  leading frames, this can fail when the cutoff splits a tied singular value. Take `T = I₂`,
+  `k = 1`, and choose `e₀` for the first frame and `e₁` for the second. Both unfoldings have
+  Gram matrix `I₂`, but `diag(1, 0) I₂ diag(0, 1) = 0`. The squared error is `2`, whereas the
+  rank-one SVD squared error is `1`. The HOSVD bound is twice the tail and is attained here.
 
 ### 5.3 Quasi-optimality
 
@@ -684,8 +688,11 @@ dimension.
 **Checks.**
 
 - `d = 2`: a tensor train with bond `(1, r, 1)` is a matrix of rank at most `r`.
-- A sum of two products of order `4` has all cut ranks `2`, and the TT-SVD returns bonds
-  `(1, 2, 2, 2, 1)`.
+- The sum `e₀⊗e₀⊗e₀⊗e₀ + e₁⊗e₁⊗e₁⊗e₁` has cut ranks `(2, 2, 2)` and minimal bonds
+  `(1, 2, 2, 2, 1)`: every cut has two ones in distinct rows and columns. For a general sum
+  of two product tensors, the cut ranks are at most `2`. For instance,
+  `e₀⊗e₀⊗e₀⊗e₀ + e₀⊗e₁⊗e₁⊗e₁` has cut ranks `(1, 2, 2)`: the two ones share the first
+  row at the first cut and occupy different rows and columns at the other two.
 - Negative control for `d ≥ 1`: with `d = 0`, a tensor train is the scalar `1`, while the cut
   condition is empty, so the characterization fails at every other scalar.
 
