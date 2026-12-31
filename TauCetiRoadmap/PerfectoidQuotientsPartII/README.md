@@ -550,10 +550,10 @@ localization, so `(V♭)_{𝔮♭}` is a complete perfect valuation ring whose u
 identifies valuation rings. A rank-one `p`-complete integral perfectoid valuation ring of mixed
 characteristic is the ring of integers of the perfectoid field `V_𝔭[1/p]` by the converse of
 PerfectoidSpaces P1.25: `V_𝔭` is bounded in `V_𝔭[1/p]`, and a unit multiple of `p` has a `p`-th
-root `ϖ ∈ V_𝔭` (PerfectoidSpaces P1.24), which is a non-zero non-unit because `p` is, hence a
+root `ϖ ∈ V_𝔭` (PerfectoidQuotients §0.2), which is a non-zero non-unit because `p` is, hence a
 pseudo-uniformizer of `V_𝔭[1/p]` with `ϖ^p | p` in `V_𝔭`.
 
-*Needs:* Q6.5, Q6.4, Q6.1, Q5.3; PerfectoidSpaces P1.24 and P1.25.
+*Needs:* Q6.5, Q6.4, Q6.1, Q5.3; PerfectoidQuotients §0.2; PerfectoidSpaces §P1.25.
 
 **Checks.**
 
