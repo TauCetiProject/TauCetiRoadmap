@@ -6,14 +6,14 @@ A continuous rank lattice is a lattice L with least and greatest elements and a 
 
 The headline theorems:
 
-- *Continuous rank lattices.* If val : L → ℝ on a lattice L is modular and strictly monotone and has the monotone sequential limits, then L is a modular lattice and rd(a, b) = val(a ⊔ b) − val(a ⊓ b) is a complete metric on L. If moreover L has ⊥ and ⊤ and val(⊥) = 0, every subset of L has a join, meets distribute over directed joins, and joins over codirected meets.
+- *Continuous rank lattices.* If val : L → ℝ on a lattice L is modular and strictly monotone and has the monotone sequential limits, then L is a modular lattice and rd(a, b) = val(a ⊔ b) − val(a ⊓ b) is a complete metric on L. Meets distribute over the joins of directed families, and joins over the meets of codirected families, whenever these exist. If moreover L has ⊥ and ⊤ and val(⊥) = 0, every subset of L has a join.
 - *Joint rank measures and the L² distance.* A bounded nonnegative function G on ℝ² that is 2-increasing, left-continuous in each variable and has vanishing marginal tails is ν([a, ∞) × [b, ∞)) for exactly one finite Borel measure ν on ℝ². Hence two square-integrable filtrations x, y have exactly one finite Borel measure ν_(x,y) on ℝ² with ν_(x,y)([a, ∞) × [b, ∞)) = val(x_a ⊓ y_b). The distance d(x, y) = (∫ (s − t)² dν_(x,y))^(1/2) is a complete metric on these filtrations, in which those with finitely many values are dense.
-- *Convolution and superadditivity.* The sup-convolution (x ∗ y)_c = ⨅_(c′<c) ⨆_b (x_b ⊓ y_(c′−b)) of two square-integrable filtrations is again one, with rank measure the image of ν_(x,y) under (s, t) ↦ s + t. If deg is supermodular on a sublattice P with deg(⊥) = 0, and x, y have finitely many values, all in P, the integrated degree is superadditive: ID_deg(x) + ID_deg(y) ≤ ID_deg(x ∗ y). In particular the mixed moments M(z, w) = ∫ st dν_(z,w) satisfy M(z, x) + M(z, y) ≤ M(z, x ∗ y) for every square-integrable z.
+- *Convolution and superadditivity.* The sup-convolution (x ∗ y)_c = ⨅_(c′<c) ⨆_b (x_b ⊓ y_(c′−b)) of two square-integrable filtrations is again one, with rank measure the image of ν_(x,y) under (s, t) ↦ s + t. If deg is supermodular on a sublattice P with deg(⊥) = 0, and x, y have finitely many values, all in P, the integrated degree is superadditive: ID_deg(x) + ID_deg(y) ≤ ID_deg(x ∗ y). The mixed moments M(z, w) = ∫ st dν_(z,w) satisfy M(z, x) + M(z, y) ≤ M(z, x ∗ y) for all square-integrable x, y and z; so the square-integrable filtrations with d form a complete CAT(0) space whose geodesic segments are the sums of dilations r ↦ (1 − r)·x ∗ r·y, and convolution is non-expansive for d.
 - *Finite-mass submodule systems.* If the relative size is complete, strict and of finite mass, each lattice of distinguished submodules of W^ι, ranked by relative size over 0, is a continuous rank lattice of total rank card(ι)·mass.
 
 Three neighbours place the roadmap. Tau Ceti supplies the measure algebra of sets of finite measure, and lattices with an integer-valued modular rank, which are real-valued lattices. VonNeumannAlgebras supplies the projection lattices, Vigier's theorem and the traces behind the third example. CopulasAndDependenceBounds treats copulas as laws and leaves aside the function-level description that the survival-function theorem gives.
 
-Below, Layer 1 treats real-valued lattices, the rank distance and the classical examples, and Layer 2 the two-chain identity for modular lattices. Layers 3–8 are the filtration strand: filtrations, the joint rank measure, the distance, completeness and density, convolution, and integrated degrees. Layers 9–11 are the submodule-system strand: submodule systems, measured and finite-mass systems, and rank-preserving and lax morphisms. The two strands depend only on Layers 1–2, apart from one Check of 10.3, which applies 3.4 to power maps.
+Below, Layer 1 treats real-valued lattices, the rank distance and the classical examples, and Layer 2 the two-chain identity for modular lattices. Layers 3–8 are the filtration strand: filtrations, the joint rank measure, the distance, completeness and density, convolution, and integrated degrees with the CAT(0) geometry of the distance. Layers 9–11 are the submodule-system strand: submodule systems, measured and finite-mass systems, and rank-preserving and lax morphisms. The two strands depend only on Layers 1–2, apart from one Check of 10.3, which applies 3.4 to power maps.
 
 ## Conventions
 
@@ -28,11 +28,11 @@ Below, Layer 1 treats real-valued lattices, the rank distance and the classical 
 - **Supermodularity.** f is supermodular on a sublattice P if f(S) + f(T) ≤ f(S ⊔ T) + f(S ⊓ T) for S, T ∈ P. Equivalently, −f is Tau Ceti `TauCeti.IsSubmodular` on P.
 - **Partial objects.** The joint rank measure and the coupling of 4.1 are given by existence and uniqueness statements. The square-integrable filtrations form a set of functions ℝ → L cut out by a predicate, and convolution is a formula proved to satisfy it. A formalisation may give junk values outside the hypotheses, and no statement depends on them.
 - **Routes.** Every route below is complete from Mathlib, Tau Ceti, the cited sections of VonNeumannAlgebras and earlier sections.
-- **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems under its folder projects/11-abc-roth-subspace-class-groups/src/. The terminology (real-valued lattices, L² filtrations, submodule systems, measured and finite-mass systems) and the letters val and rel are the source's; none of its machine-made theorem names is used, no declaration name of the companion file is one of its declaration names (a few field names that Mathlib's conventions dictate coincide), and the statements here are self-contained. Li21 and Loc10 are classical comparisons, and LSABC26 is cited where its Lean statements take another form.
+- **Sources.** AAC26 locates statements, with SS = P/Framework/SubmoduleSystems under its folder projects/11-abc-roth-subspace-class-groups/src/. The terminology (real-valued lattices, L² filtrations, submodule systems, measured and finite-mass systems) and the letters val and rel are the source's; none of its machine-made theorem names is used, no declaration name of the companion file is one of its declaration names (a few field names that Mathlib's conventions dictate coincide), and the statements here are self-contained. Li21 and Loc10 are classical comparisons, and LSABC26 is cited where its Lean statements take another form, and for the routes of 8.3 and of the inequality of 8.4.
 - **Formal statements.** The headline statements are stated against the pinned Mathlib and Tau Ceti in the companion Lean file, in the namespace of this roadmap, and each declaration is named at its section below. There:
   - real-valued and continuous rank lattices are predicates on a function val on a lattice, `IsRealValuedLattice` and `IsContinuousRankLattice`, with rd and rel as `rankDist` and `relRank`;
   - the filtration strand takes a continuous rank lattice with its complete-lattice structure, which exists and is unique by 1.3(d), so that the joins and meets of 3.1 and 7.1 are those of the lattice; L² filtrations are the functions ℝ → L satisfying `IsSquareIntegrableFiltration`, and `SquareIntegrableFiltration` is their set as a type;
-  - a joint rank measure is a measure satisfying `IsJointRankMeasure`, and moments are integrals against it; the distance is `filtrationDist`, defined by the formula of 5.1, and the completeness statement takes a metric on the filtrations tied to it, whose existence is the theorem of 5.3;
+  - a joint rank measure is a measure satisfying `IsJointRankMeasure`, and moments are integrals against it; the distance is `filtrationDist`, defined by the formula of 5.1, and the completeness and CAT(0) statements take a metric on the filtrations tied to it, whose existence is the theorem of 5.3;
   - a submodule system is a family D(ι) of sets of submodules of W^ι, indexed by all types ι of the lowest universe, with the axioms required for finite ι (`IsSubmoduleSystem`), and `distLattice` is the sublattice of distinguished subspaces of W^ι; a relative size is defined on all pairs of submodules, with its axioms required on distinguished ones (`IsMeasuredSystem`, `IsFiniteMassSystem`).
 
   Every headline statement is in the Lean file. The other targets, their Checks and the worked examples are not restated there; among them is rank–nullity in a measured system (10.2), which follows from three of the axioms of 10.1.
@@ -52,9 +52,9 @@ A continuous rank lattice is a real-valued lattice that is a bounded lattice, wi
 
 **Theorem.** A real-valued lattice is modular. Lean: `IsRealValuedLattice.isModularLattice`.
 
-Route: let x ≤ z and y be given, and put u = x ⊔ (y ⊓ z) and v = (x ⊔ y) ⊓ z. Then u ≤ v. Apply (i) to the pairs (x, y ⊓ z), (x ⊔ y, z), (x, y) and (y, z), using x ⊓ (y ⊓ z) = x ⊓ y and (x ⊔ y) ⊔ z = y ⊔ z, to get val(u) = val(v). Then (ii) gives u = v. By (ii), val is monotone, and on a continuous rank lattice it takes values in [0, val(⊤)]. Moreover rel(a, b) ≥ 0, and rel(a, b) = 0 exactly when a ≤ b.
+Route: this is Tau Ceti `StrictMono.isModularLattice` for f = val, whose hypotheses are (ii) and (i). A direct argument: let x ≤ z and y be given, and put u = x ⊔ (y ⊓ z) and v = (x ⊔ y) ⊓ z. Then u ≤ v. Apply (i) to the pairs (x, y ⊓ z), (x ⊔ y, z), (x, y) and (y, z), using x ⊓ (y ⊓ z) = x ⊓ y and (x ⊔ y) ⊔ z = y ⊔ z, to get val(u) = val(v). Then (ii) gives u = v. By (ii), val is monotone, and on a continuous rank lattice it takes values in [0, val(⊤)]. Moreover rel(a, b) ≥ 0, and rel(a, b) = 0 exactly when a ≤ b.
 
-*Needs:* Mathlib `IsModularLattice`, `BoundedOrder`.
+*Needs:* Mathlib `IsModularLattice`, `BoundedOrder`; Tau Ceti `StrictMono.isModularLattice`.
 
 **Checks.**
 
@@ -98,13 +98,13 @@ Route:
 
 ### 1.3 Directed joins, completeness and intervals
 
-In a real-valued lattice:
+In a real-valued lattice, unless the item says otherwise:
 
 - (a) The bound in (iii) is the least upper bound of the sequence, and the bound in (iv) its greatest lower bound.
 - (b) Every nonempty directed subset D with val bounded above on D has a least upper bound s, and val(s) = sup of val over D. Dually, every nonempty codirected subset with val bounded below has a greatest lower bound, and val of it is the infimum.
 - (c) (L, rd) is a complete metric space. Lean: `IsRealValuedLattice.completeSpace`, for a metric on L whose distance is rd.
-- (d) A continuous rank lattice is a complete lattice. In it, b ⊓ ⨆_i a_i = ⨆_i (b ⊓ a_i) for every directed family (a_i), and b ⊔ ⨅_i a_i = ⨅_i (b ⊔ a_i) for every codirected family. Lean: `IsContinuousRankLattice.exists_isLUB` (every subset has a least upper bound), `IsContinuousRankLattice.isLUB_inf_image` and `IsContinuousRankLattice.isGLB_sup_image`, for directed and codirected subsets. The complete-lattice structure meant here, in the Conventions and in Layers 3–8, is the one whose order, ⊔, ⊓, ⊤ and ⊥ are the given ones, with the join of a subset S its least upper bound and the meet of S the least upper bound of its lower bounds. Mathlib's `CompleteLattice` extends a lattice with bounds by these two operations and their least-upper-bound and greatest-lower-bound properties, so a formalisation builds it from `IsContinuousRankLattice.exists_isLUB`, and this is how the lattices Sub(ι) of 10.3 receive their L² filtrations.
-- (e) For b ≤ a in a continuous rank lattice, the interval [b, a] with val − val(b) is a continuous rank lattice. The map u ↦ (u ⊓ a) ⊔ b from L onto [b, a] is monotone and 1-Lipschitz for rd, and sends ⊤ to a and ⊥ to b.
+- (d) A continuous rank lattice is a complete lattice. In every real-valued lattice, b ⊓ ⨆_i a_i = ⨆_i (b ⊓ a_i) for every directed family (a_i) that has a join, and b ⊔ ⨅_i a_i = ⨅_i (b ⊔ a_i) for every codirected family that has a meet; by (b), a nonempty directed family has a join exactly when val is bounded above on it, and a nonempty codirected family has a meet exactly when val is bounded below on it. In particular, in a continuous rank lattice the two laws hold for every directed and every codirected family. For nonempty families the two laws say that u ↦ b ⊓ u is upper Scott continuous and u ↦ b ⊔ u is lower Scott continuous (Mathlib `UpperScottContinuous` and `LowerScottContinuous`: least upper bounds of nonempty directed sets, and greatest lower bounds of nonempty codirected sets, are preserved). These predicates do not cover the empty family: its join, when it exists, is the least element of L, and both sides of the first law equal it; dually for the second law. Lean: `IsContinuousRankLattice.exists_isLUB` (every subset of a continuous rank lattice has a least upper bound), `IsRealValuedLattice.upperScottContinuous_inf_right` and `IsRealValuedLattice.lowerScottContinuous_sup_right`, for nonempty directed subsets with a least upper bound and nonempty codirected subsets with a greatest lower bound in a real-valued lattice. The complete-lattice structure meant here, in the Conventions and in Layers 3–8, is the one whose order, ⊔, ⊓, ⊤ and ⊥ are the given ones, with the join of a subset S its least upper bound and the meet of S the least upper bound of its lower bounds. Mathlib's `CompleteLattice` extends a lattice with bounds by these two operations and their least-upper-bound and greatest-lower-bound properties, so a formalisation builds it from `IsContinuousRankLattice.exists_isLUB`, and this is how the lattices Sub(ι) of 10.3 receive their L² filtrations.
+- (e) Let b ≤ a in a lattice L. The map u ↦ (u ⊓ a) ⊔ b from L onto the interval [b, a] is monotone and is the identity on [b, a], and it sends ⊤ to a and ⊥ to b when L has them; when L is linearly ordered it is Mathlib `Set.projIcc`, u ↦ max(b, min(a, u)). If val : L → ℝ satisfies (i), then val((u ⊓ a) ⊔ b) − val(b) = val(u ⊓ a) − val(u ⊓ b) for every u ∈ L; if it satisfies (i) and (ii), so does val − val(b) on [b, a], where it vanishes at b. If L is a real-valued lattice, then [b, a] with val − val(b) is a continuous rank lattice, and the map is 1-Lipschitz for rd. In particular, for b ≤ a in a continuous rank lattice, the interval [b, a] with val − val(b) is a continuous rank lattice, and the map u ↦ (u ⊓ a) ⊔ b from L onto [b, a] is monotone and 1-Lipschitz for rd, and sends ⊤ to a and ⊥ to b.
 
 Route:
 
@@ -112,8 +112,8 @@ Route:
 - (c) A Cauchy sequence has a subsequence with Σ_n rd(u_n, u_(n+1)) < ∞, and val(u_n) converges by 1.2(b).
   - Adjoining u_(N+1) to a finite join containing u_N raises val by rel(u_(N+1), ·) ≤ rd(u_N, u_(N+1)). So the tail joins v_n = ⨆_(k≥n) u_k exist by (b), with val(v_n) − val(u_n) ≤ Σ_(k≥n) rd(u_k, u_(k+1)).
   - The v_n decrease and have a meet w by (b), and rd(u_n, w) ≤ (val(v_n) − val(u_n)) + (val(v_n) − val(w)) → 0.
-- (d) Every subset S has as its join the join of the directed set of finite joins of S ∪ {⊥}, which exists by (b) since val ≤ val(⊤). Dually for meets. For the distributive law put s = ⨆_i a_i. Then ⨆_i (b ⊓ a_i) ≤ b ⊓ s, and by 1.2(c), val(b ⊓ s) − val(b ⊓ a_i) ≤ rd(s, a_i) = val(s) − val(a_i). The infimum over i of the right side is 0, so val(b ⊓ s) equals val(⨆_i (b ⊓ a_i)) by (b), and 1.1 gives equality. Codirected families are dual.
-- (e) Joins and meets of subsets of [b, a] stay in [b, a]. The Lipschitz bound is 1.2(c) applied with a′ = b′ = a and then with a′ = b′ = b.
+- (d) In a continuous rank lattice, every subset S has as its join the join of the directed set of finite joins of S ∪ {⊥}, which exists by (b) since val ≤ val(⊤). Dually for meets. For the distributive law in a real-valued lattice, an empty family with a join has the least element of L as its join, and both sides equal it. For a nonempty family put s = ⨆_i a_i, so that val(s) = sup_i val(a_i) by (b); the join ⨆_i (b ⊓ a_i) exists by (b), since the b ⊓ a_i form a nonempty directed family with val ≤ val(b). Then ⨆_i (b ⊓ a_i) ≤ b ⊓ s, and by 1.2(c), val(b ⊓ s) − val(b ⊓ a_i) ≤ rd(s, a_i) = val(s) − val(a_i). The infimum over i of the right side is 0, so val(b ⊓ s) equals val(⨆_i (b ⊓ a_i)) by (b), and 1.1 gives equality. Codirected families are dual.
+- (e) Both u ⊓ a and b lie below a, so b ≤ (u ⊓ a) ⊔ b ≤ a. The map is monotone because ⊓ and ⊔ are; it sends u ∈ [b, a] to u ⊔ b = u, ⊤ to a ⊔ b = a and ⊥ to b; and on a chain ⊓ and ⊔ are min and max. Conditions (i) and (ii) pass to the sublattice [b, a] and are unchanged by subtracting the constant val(b). The formula is (i) for the pair (u ⊓ a, b), whose meet is u ⊓ b because b ≤ a. Joins and meets of nonempty subsets of [b, a], where they exist in L, stay in [b, a]; by (a) these include the bounds in (iii) and (iv) of monotone sequences in [b, a]. The Lipschitz bound is 1.2(c) applied with a′ = b′ = a and then with a′ = b′ = b.
 
 *Needs:* 1.1, 1.2; Mathlib `CompleteLattice`, `CompleteSpace`, `Metric.complete_of_cauchySeq_tendsto`.
 
@@ -123,6 +123,12 @@ Route:
 - *Directedness is needed in (d).* In the subspaces of K² take three distinct lines ℓ₁, ℓ₂, ℓ₃, which form a family that is not directed. Then ℓ₃ ⊓ (ℓ₁ ⊔ ℓ₂) = ℓ₃, while (ℓ₃ ⊓ ℓ₁) ⊔ (ℓ₃ ⊓ ℓ₂) = 0.
 - In a real-valued lattice without ⊤, such as ℕ with val(n) = n, the directed set ℕ has unbounded val and no join. So the bound in (b) is needed.
 - *Interval.* In [0, 1], the interval [1/4, 1/2] with val − 1/4 has total rank 1/4.
+- *(d) without ⊤.* In the measure algebra of Lebesgue measure on ℝ (1.4(b)), a real-valued lattice without ⊤, the classes of [0, 1 − 1/n], n ≥ 1, form a directed family with join the class of [0, 1], and for every class b, b ⊓ [0, 1] is the join of the b ⊓ [0, 1 − 1/n]. The classes of [0, n] have unbounded val and no join, and (d) says nothing about them.
+- *(e) without ⊤.* In ℕ with val(n) = n, a real-valued lattice without ⊤ (1.1, Checks), the interval [2, 5] with val − 2 is a continuous rank lattice of total rank 3.
+- *The order of ⊓ and ⊔ in (e).* In the pentagon of 1.1, take the interval [a, c]. The map u ↦ (u ⊓ c) ⊔ a sends b to a, while u ↦ (u ⊔ a) ⊓ c sends b to c. In a modular lattice the two maps agree, by the modular law.
+- *The formula in (e).* In the subspaces of K² with val the dimension, take the interval [ℓ₁, K²] and u = ℓ₂. Then (u ⊓ K²) ⊔ ℓ₁ = K², and val(K²) − val(ℓ₁) = 1 = val(ℓ₂) − val(ℓ₂ ⊓ ℓ₁).
+- *ℚ ∩ [0, 1].* With val the identity, (i) and (ii) hold and (iii) fails (1.1, Checks). So the interval [1/4, 3/4] with val − 1/4, which satisfies (i) and (ii) and vanishes at 1/4, is not a continuous rank lattice: the rational approximations of 1/√2 of 1.1, Checks lie in it from some term on, and no upper bound in it has the limit value. So (e) needs L to be real-valued for the claim that the interval is a continuous rank lattice.
+- *Condition (iv) is needed in (d).* The subgroups of ℤ with the val of 1.1, Checks satisfy (i)–(iii), and the codirected family 2ⁿℤ has meet 0. But 3ℤ ⊔ 0 = 3ℤ, while ⨅_n (3ℤ ⊔ 2ⁿℤ) = ℤ.
 
 (AAC26, SS/MeasuredSystems/DirectedPartialSups.lean, SS/MeasuredSystems/RealValuedLattice.lean, SS/L2Filtrations/AEqTop.lean.)
 
@@ -158,7 +164,7 @@ The submodules of a module of finite length; the subspaces of K² with three dis
 
 ### Dependencies
 
-1.1 uses Mathlib's modular lattices. 1.2 uses 1.1. 1.3 uses 1.1–1.2. 1.4 uses 1.1 and 1.3, Mathlib's module length, the Tau Ceti measure algebra, VonNeumannAlgebras Layers 2 and 5, and VonNeumannAlgebras §§V4.Core and V4.Normality.
+1.1 uses Mathlib's modular lattices and Tau Ceti's criterion `StrictMono.isModularLattice`. 1.2 uses 1.1. 1.3 uses 1.1–1.2. 1.4 uses 1.1 and 1.3, Mathlib's module length, the Tau Ceti measure algebra, VonNeumannAlgebras Layers 2 and 5, and VonNeumannAlgebras §§V4.Core and V4.Normality.
 
 ## Layer 2: Two decreasing chains in a modular lattice
 
@@ -671,23 +677,24 @@ For L² filtrations x, z and S, T ∈ L:
 
 - (a) *Supermodularity.* M(z, 1_(S⊔T)) + M(z, 1_(S⊓T)) ≥ M(z, 1_S) + M(z, 1_T).
 - (b) *Layer-cake identities.* M(1_S, x) = ∫ (val(S ⊓ x_a) − [a ≤ 0]·val(S)) da, and M(1_⊤, x) = m(x). Moreover M(z, x) = ID_deg(z) for deg(S) = M(1_S, x).
-- (c) d(1_S, 1_T)² = rd(S, T), and abs(M(1_S, x) − M(1_T, x)) ≤ M(x, x)^(1/2)·rd(S, T)^(1/2).
+- (c) d(1_S, 1_T)² = rd(S, T). For L² filtrations y and y′, abs(M(y, x) − M(y′, x)) ≤ d(y, y′)·M(x, x)^(1/2); in particular abs(M(1_S, x) − M(1_T, x)) ≤ M(x, x)^(1/2)·rd(S, T)^(1/2).
 - (d) x ≤ y implies M(1_S, x) ≤ M(1_S, y). If x ≤ y and m(y) ≤ m(x), then x = y.
 
 Route:
 
 - (a) In a modular lattice with modular val, (u ⊓ S) ⊔ (u ⊓ T) ≤ u ⊓ (S ⊔ T), and the two elements u ⊓ S and u ⊓ T meet in u ⊓ S ⊓ T. So val(u ⊓ S) + val(u ⊓ T) ≤ val(u ⊓ (S ⊔ T)) + val(u ⊓ S ⊓ T). Integrate over u = z_a in the formula of (b) with the roles of x and z exchanged; the term [a ≤ 0]·val(S) is modular in S.
 - (b) ν_(1_S, x) restricted to {s = 1} is the slice measure σ_(x,S) of 4.3(e), so M(1_S, x) = ∫ t dσ_(x,S). The formula is the layer-cake identity for this measure. For M(z, x), write s = ∫_0^s da, use Fubini, and identify ∫ [s ≥ a]·t dν_(z,x) with M(1_(z_a), x).
-- (c) The squared distance counts the mass of ν_(1_S,1_T) at (1, 0) and (0, 1), which is rel(S, T) + rel(T, S). For the bound: σ_(x,S) − σ_(x,T) has total variation at most σ_(x,S⊔T) − σ_(x,S⊓T), a measure of mass rd(S, T) below μ_x. Then apply Cauchy–Schwarz.
+- (c) The squared distance counts the mass of ν_(1_S,1_T) at (1, 0) and (0, 1), which is rel(S, T) + rel(T, S). For the bound, let t > 0. By 5.1(c) and 4.4, d(y, t·x)² = M(y, y) + t²·M(x, x) − 2t·M(y, x), and likewise for y′. So 2t·(M(y, x) − M(y′, x)) = M(y, y) − M(y′, y′) + d(y′, t·x)² − d(y, t·x)², which by the triangle inequality d(y′, t·x) ≤ d(y, y′) + d(y, t·x) of 5.3 is at most M(y, y) − M(y′, y′) + d(y, y′)² + 2d(y, y′)·d(y, t·x). Divide by 2t and let t → ∞, using d(y, t·x)/t → M(x, x)^(1/2); then exchange y and y′. The bound for 1_S and 1_T is the case y = 1_S, y′ = 1_T, by the first claim.
 - (d) The first claim is the formula (b). For the second, m(y) − m(x) = ∫ (val(y_a) − val(x_a)) da has a nonnegative integrand. So val(y_a) = val(x_a) almost everywhere, x_a = y_a there by (ii), and everywhere by left-continuity.
 
-*Needs:* 1.1, 3.2, 4.3, 5.1; Mathlib `MeasureTheory.integral_prod`.
+*Needs:* 1.1, 3.2, 3.3, 4.3, 4.4, 5.1, 5.3; Mathlib `MeasureTheory.integral_prod`.
 
 **Checks.**
 
 - *Two lines.* With normalised dimension, M(1_(ℓ₁), 1_(ℓ₁)) = 1/2 and M(1_(ℓ₁), 1_(ℓ₂)) = 0. For S = ℓ₁ and T = ℓ₂, M(1_(ℓ₁), 1_(K²)) + M(1_(ℓ₁), 1_0) = 1/2 + 0 ≥ 1/2 + 0.
 - *Strict supermodularity.* With z = 1_(ℓ₃), both M(z, 1_(ℓ₁)) and M(z, 1_(ℓ₂)) are 0, while M(z, 1_(K²)) = m(z) = 1/2. So (a) can be strict.
 - *Distance.* d(1_(ℓ₁), 1_(ℓ₂))² = 1 = rd(ℓ₁, ℓ₂).
+- *The bound for constants.* For y = const_c and y′ = const_e, M(y, x) − M(y′, x) = (c − e)·m(x) by 4.4, and d(y, y′) = abs(c − e)·val(⊤)^(1/2) (5.1, Checks). So the bound of (c) is the Cauchy–Schwarz inequality abs(m(x)) ≤ val(⊤)^(1/2)·M(x, x)^(1/2) for μ_x, an equality for x = const_1.
 
 (AAC26, SS/FiniteMassSystems/ShiftIsCompl.lean, SS/L2Filtrations/ProdIdentity.lean, SS/L2Filtrations/MixedMoment.lean, SS/L2Filtrations/DegIdentityTopIdentityGt.lean.)
 
@@ -715,27 +722,64 @@ Route:
 
 ### 8.3 Superadditivity of the mixed moment
 
-For finite-step filtrations x, y and every L² filtration z, M(z, x) + M(z, y) ≤ M(z, x ∗ y). Lean: `integral_mul_add_integral_mul_le`, with each M(z, ·) the integral of st against a joint rank measure.
+For L² filtrations x, y and z, M(z, x) + M(z, y) ≤ M(z, x ∗ y). In particular this holds for finite-step filtrations x, y and every L² filtration z. Lean: `integral_mul_add_integral_mul_le`, with each M(z, ·) the integral of st against a joint rank measure.
 
-LSABC26 proves the inequality for all L² filtrations x, y, by another route (src/Lib/ValuedLattice/RealFiltration/Sum.lean, `inner_add_inner_le`).
+The statement for all L² filtrations and the route below are those of LSABC26 (src/Lib/ValuedLattice/RealFiltration/Sum.lean, `mean_restrict`, `restrict_coneAdd_restrict_le`, `integrable_and_inner_coneAdd_sub` and `inner_add_inner_le`).
 
-Route: apply 8.2 with P = L and deg(S) = M(z, 1_S). This deg is supermodular by 8.1(a), and deg(⊥) = M(z, const_0) = 0. By 8.1(b) and the symmetry of M, M(z, w) = ID_deg(w) for every w.
+Route: first let z = 1_S with S ∈ L. The interval L′ = [⊥, S] with val is a continuous rank lattice by 1.3(e), and for every L² filtration w of L, w|_S = (w_a ⊓ S)_a is an L² filtration of L′, the interval filtration of 3.4 with b = ⊥ and a = S. By 8.1(b), applied in L and in L′ with S the greatest element of L′, M(1_S, w) = ∫ (val(S ⊓ w_a) − [a ≤ 0]·val(S)) da is the first moment m′(w|_S) of w|_S in L′. Since (x_a ⊓ S) ⊓ (y_b ⊓ S) ≤ (x ∗ y)_(a+b) ⊓ S for all a, b, the characterisation of convolution in 7.1, applied in L′, gives x|_S ∗ y|_S ≤ (x ∗ y)|_S. So 7.2(b) and the monotonicity of m′ (8.1(d) in L′, with S the greatest element) give M(1_S, x) + M(1_S, y) = m′(x|_S ∗ y|_S) ≤ m′((x ∗ y)|_S) = M(1_S, x ∗ y). For general z put D(S) = M(1_S, x) + M(1_S, y) − M(1_S, x ∗ y), so that D ≤ 0, and D(⊤) = m(x) + m(y) − m(x ∗ y) = 0 by 8.1(b) and 7.2(b). By 8.1(b) for x, y and x ∗ y, and linearity of the integral, M(z, x) + M(z, y) − M(z, x ∗ y) = ID_D(z), which is ∫ D(z_a) da ≤ 0 because D(⊤) = 0.
 
-*Needs:* 8.1, 8.2, 7.1.
+For finite-step x and y, 8.2 gives another route: apply it with P = L and deg(S) = M(z, 1_S). This deg is supermodular by 8.1(a), and deg(⊥) = M(z, const_0) = 0. By 8.1(b) and the symmetry of M, M(z, w) = ID_deg(w) for every w.
+
+*Needs:* 1.3, 3.4, 7.1, 7.2, 8.1.
 
 **Checks.**
 
 - *Two lines.* For z = 1_(ℓ₁), x = 1_(ℓ₁) and y = 1_(ℓ₂): 1/2 + 0 ≤ M(z, const_1) = 1/2, an equality. For z = 1_(ℓ₃): 0 + 0 < 1/2.
+- *Measure algebra.* For filtrations of square-integrable random variables Z, X and Y, x ∗ y is the filtration of X + Y (7.1, Checks), and M(z, x) + M(z, y) = E[ZX] + E[ZY] = M(z, x ∗ y). This is an equality for all square-integrable X and Y, not only for those with finitely many values.
 
-(AAC26, SS/L2Filtrations/MixedMoment.lean, SS/L2Filtrations/DegIdentityTopIdentityGt.lean.)
+(AAC26, SS/L2Filtrations/MixedMoment.lean, SS/L2Filtrations/DegIdentityTopIdentityGt.lean, for finite-step x and y.)
+
+### 8.4 The CAT(0) inequality for square-integrable filtrations
+
+For L² filtrations x, y, z and r ∈ [0, 1], put w_r = (1 − r)·x ∗ r·y, with the dilations of 3.3(b). Then d(w_r, z)² ≤ (1 − r)·d(x, z)² + r·d(y, z)² − r(1 − r)·d(x, y)². Moreover w_0 = x, w_1 = y and d(w_r, w_s) = abs(r − s)·d(x, y) for r, s ∈ [0, 1], so r ↦ w_r, extended by w_r = x for r < 0 and w_r = y for r > 1, is a geodesic segment from x to y (Tau Ceti `TauCeti.IsGeodesicSegment`, which constrains a map ℝ → X on [0, 1] only). Hence the L² filtrations of L with d form a complete CAT(0) space (Tau Ceti `TauCeti.IsCATZeroSpace`), every geodesic segment from x to y agrees with r ↦ w_r on [0, 1], and the inequality is the comparison inequality `TauCeti.IsGeodesicSegment.dist_sq_le` for this segment. In particular d(x, w_r) = r·d(x, y) and d(w_r, y) = (1 − r)·d(x, y). Lean: `isCATZeroSpace_and_isGeodesicSegment_supConv`, for the CAT(0) property and the geodesic segments, with a metric on the L² filtrations whose distance is d.
+
+For L² filtrations x, x′, y and y′, M(x, y) − M(x′, y) − M(x, y′) + M(x′, y′) ≤ d(x, x′)·d(y, y′). The bound of 8.1(c) is the case of (y, y′, x, const_0) in place of (x, x′, y, y′), together with that of (y′, y, x, const_0), since M(u, const_0) = 0 by 4.4 and d(x, const_0) = M(x, x)^(1/2) by 5.1(c).
+
+LSABC26 proves the inequality, by the route below, for the points a·x ∔ b·y, a + b = 1, of its CAT(0) cones; it proves the four-point inequality by another route. The filtrations form such a cone (src/Lib/CatZero/Basic.lean, `dist_combination_sq_le` and `inner_sub_sub_add_le_dist_mul_dist`; src/Lib/ValuedLattice/RealFiltration/Sum.lean, its `CatZeroCone` instance).
+
+Route: w_r is an L² filtration by 3.3(a) and 7.1. By 5.1(c) and the symmetry of M (4.3(b)), d(w_r, z)² = M(w_r, w_r) + M(z, z) − 2M(z, w_r). By 7.2(c) and 4.4, applied to the maps s ↦ (1 − r)s and s ↦ rs, M(w_r, w_r) = (1 − r)²·M(x, x) + r²·M(y, y) + 2r(1 − r)·M(x, y). By 8.3 with test filtration z, and 4.4, M(z, w_r) ≥ M(z, (1 − r)·x) + M(z, r·y) = (1 − r)·M(z, x) + r·M(z, y). Expanding the right side of the claim by 5.1(c) gives (1 − r)²·M(x, x) + r²·M(y, y) + 2r(1 − r)·M(x, y) + M(z, z) − 2(1 − r)·M(z, x) − 2r·M(z, y), which is the bound obtained. Taking z = x and z = y gives d(x, w_s) ≤ s·d(x, y) and d(w_s, y) ≤ (1 − s)·d(x, y) for s ∈ [0, 1]. For r ≤ s in [0, 1], the inequality with z = w_s then gives d(w_r, w_s)² ≤ ((1 − r)·s² + r·(1 − s)² − r(1 − r))·d(x, y)² = (s − r)²·d(x, y)². Moreover w_0 = x ∗ const_0 = x and w_1 = const_0 ∗ y = y by 3.3(b) and 7.2(a). These are the hypotheses of Tau Ceti `TauCeti.isGeodesicSegment_of_dist_le` for the extended map: the values x at 0 and y at 1, and d(w_r, w_s) ≤ (s − r)·d(x, y) for 0 ≤ r ≤ s ≤ 1. It gives the geodesic segment, and with it the equalities. The L² filtrations with d form a metric space by 5.3, complete by 6.2. The case r = 1/2 of the inequality gives, for any two L² filtrations x and y, a point w_(1/2) with the CN inequality d(z, w_(1/2))² ≤ (d(z, x)² + d(z, y)²)/2 − d(x, y)²/4 for every z. Tau Ceti `TauCeti.IsCATZeroSpace.of_exists_dist_sq_le` asks for exactly this on a complete pseudometric space, and gives `TauCeti.IsCATZeroSpace`. Uniqueness of the segment on [0, 1] is `TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace`, for a CAT(0) metric space. For the four-point inequality apply Tau Ceti `TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le` to the points x, x′, y′ and y in this order: d(x, y′)² + d(x′, y)² ≤ d(x′, y′)² + d(y, x)² + 2d(x, x′)·d(y′, y). Expand each squared distance by 5.1(c) and the symmetry of M; the terms M(u, u) cancel, and halving gives the claim.
+
+*Needs:* 3.3, 4.3, 4.4, 5.1, 5.3, 6.2, 7.1, 7.2, 8.3; Tau Ceti `TauCeti.IsGeodesicSegment`, `TauCeti.isGeodesicSegment_of_dist_le`, `TauCeti.IsCATZeroSpace`, `TauCeti.IsCATZeroSpace.of_exists_dist_sq_le`, `TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace`, `TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le`.
+
+**Checks.**
+
+- *Measure algebra.* For filtrations of square-integrable X, Y and Z, w_r is the filtration of (1 − r)X + rY (3.3 and 7.1, Checks), and the inequality is the identity E[((1 − r)X + rY − Z)²] = (1 − r)·E[(X − Z)²] + r·E[(Y − Z)²] − r(1 − r)·E[(X − Y)²], an equality. With M(z, w) = E[ZW] (8.3, Checks), the four-point inequality for the filtrations of X, X′, Y and Y′ is the Cauchy–Schwarz inequality E[(X − X′)(Y − Y′)] ≤ E[(X − X′)²]^(1/2)·E[(Y − Y′)²]^(1/2).
+- *Strict in K².* With normalised dimension, take x = 1_(ℓ₁), y = 1_(ℓ₂), z = 1_(ℓ₃) and r = 1/2. By 4.4 and 7.1 the rank measure of w_(1/2) is the image of (δ_(1,0) + δ_(0,1))/2 under (s, t) ↦ s/2 + t/2, which is δ_(1/2), so w_(1/2) = const_(1/2). Then d(w_(1/2), z)² = 1/4 + 1/2 − 2·(1/2)·m(z) = 1/4, while the right side is 1/2 + 1/2 − 1/4 = 3/4.
+- *A geodesic in K².* With normalised dimension, take x = 1_(ℓ₁) and y = 1_(ℓ₂), so d(x, y) = 1 (5.1, Checks). For r < 1, 4.4 and 7.1 give ν_(x, w_r) = (δ_(1,1−r) + δ_(0,r))/2, the image of ν_(x,y) = (δ_(1,0) + δ_(0,1))/2 under (s, t) ↦ (s, (1 − r)s + rt). So M(x, w_r) = (1 − r)/2, M(w_r, w_r) = ((1 − r)² + r²)/2 and d(x, w_r)² = 1/2 + ((1 − r)² + r²)/2 − (1 − r) = r², as the geodesic requires.
+- *Four points in K².* With normalised dimension, x = y = 1_(ℓ₁) and x′ = y′ = 1_(ℓ₂) give 1/2 − 0 − 0 + 1/2 = 1 = d(1_(ℓ₁), 1_(ℓ₂))² (4.3 and 5.1, Checks), so the four-point inequality is an equality there.
+
+### 8.5 Convolution is non-expansive
+
+For L² filtrations x, y and w, d(x ∗ w, y ∗ w) ≤ d(x, y). In particular d(x ∗ y, x′ ∗ y′) ≤ d(x, x′) + d(y, y′) for L² filtrations x, x′, y, y′, so convolution is jointly continuous for d. Lean: `filtrationDist_supConv_right_le`, for the first claim.
+
+LSABC26 proves both claims for the sum of its CAT(0) cones, of which the filtrations form one (src/Lib/CatZero/Basic.lean, `dist_coneAdd_right_le` and `dist_coneAdd_coneAdd_le`).
+
+Route: by 5.1(c) and 7.2(c), d(x ∗ w, y ∗ w)² = M(x, x) + M(y, y) + 2M(w, w) + 2M(x, w) + 2M(y, w) − 2M(x ∗ w, y ∗ w). The superadditivity of 8.3 with test filtration x ∗ w, and then with test filtration y, gives with the symmetry of M (4.3(b)) M(x ∗ w, y ∗ w) ≥ M(x ∗ w, y) + M(x ∗ w, w) ≥ M(x, y) + M(y, w) + M(x ∗ w, w). Moreover M(x ∗ w, w) = M(w, w ∗ x) = M(w, w) + M(w, x) by 7.2(a) and (c). Substituting leaves d(x ∗ w, y ∗ w)² ≤ M(x, x) + M(y, y) − 2M(x, y) = d(x, y)². For the second claim go through x′ ∗ y with the triangle inequality of 5.3, using x′ ∗ y = y ∗ x′ (7.2(a)).
+
+*Needs:* 4.3, 5.1, 5.3, 7.1, 7.2, 8.3.
+
+**Checks.**
+
+- *Measure algebra.* For x, y and w the filtrations of square-integrable X, Y and V, x ∗ w and y ∗ w are the filtrations of X + V and Y + V (7.1, Checks), and both sides equal E[(X − Y)²]^(1/2).
+- *Strict in K².* With normalised dimension, 1_(ℓ₁) ∗ 1_(ℓ₃) = 1_(ℓ₂) ∗ 1_(ℓ₃) = const_1 (7.1, Checks). So for x = 1_(ℓ₁), y = 1_(ℓ₂) and w = 1_(ℓ₃) the left side is 0, while d(x, y) = 1.
 
 ### Examples
 
-One-step filtrations of the lines of K² and their pairings; the non-supermodular degree −val²; the modular degree val.
+One-step filtrations of the lines of K² and their pairings; the non-supermodular degree −val²; the modular degree val; the midpoint const_(1/2) of 1_(ℓ₁) and 1_(ℓ₂) and the geodesic segment between them; convolution with 1_(ℓ₃), which sends 1_(ℓ₁) and 1_(ℓ₂) to the same filtration.
 
 ### Dependencies
 
-8.1 uses 1.1, 3.2, 4.3 and 5.1. 8.2 uses 2.2, 3.2 and 7.1. 8.3 uses 8.1–8.2 and 7.1.
+8.1 uses 1.1, 3.2–3.3, 4.3–4.4, 5.1 and 5.3. 8.2 uses 2.2, 3.2 and 7.1. 8.3 uses 1.3, 3.4, 7.1–7.2 and 8.1. 8.4 uses 3.3, 4.3–4.4, 5.1, 5.3, 6.2, 7.1–7.2 and 8.3. 8.5 uses 4.3, 5.1, 5.3, 7.1–7.2 and 8.3.
 
 ## Layer 9: Submodule systems
 
@@ -982,7 +1026,8 @@ Existing roadmaps could cite results here:
 
 - VonNeumannAlgebras Layer 5, for 1.4(c) as an example of its finite factors;
 - CopulasAndDependenceBounds, for 4.1 as the bivariate survival functions behind its copulas;
-- MatroidOptimization 4.2–4.3 and CooperativeGames 2.3, for the comparison in 8.2.
+- MatroidOptimization 4.2–4.3 and CooperativeGames 2.3, for the comparison in 8.2;
+- CATZeroSpaces Layer 6, for 8.4 as an example of a complete CAT(0) space.
 
 ## Scope and ownership
 
@@ -990,7 +1035,7 @@ This roadmap owns:
 
 - real-valued and continuous rank lattices, the rank distance, directed joins and the distributive laws, intervals, and the classical examples of 1.4 as continuous rank lattices;
 - the staircase identity and the two-chain meet formula in modular lattices;
-- square-integrable filtrations of a continuous rank lattice: their operations, reparametrisations, images, joint rank measures and slice measures, distance and moments, completeness and density, sup-convolution, and integrated degrees with their supermodularity and superadditivity;
+- square-integrable filtrations of a continuous rank lattice: their operations, reparametrisations, images, joint rank measures and slice measures, distance and moments, completeness and density, sup-convolution, integrated degrees with their supermodularity and superadditivity, the CAT(0) property of the distance with the sums of dilations as geodesic segments, and the non-expansiveness of convolution;
 - bivariate survival functions on ℝ² and their measures (4.1);
 - submodule systems, morphisms, congruence preorders, generated families and the least system;
 - measured and finite-mass systems with their rank laws;
@@ -1003,11 +1048,12 @@ Roadmaps and libraries that use nearby words own other objects.
 - CopulasAndDependenceBounds treats copulas and the Hoeffding covariance identity; 4.1 treats general survival functions.
 - MatroidOptimization and CooperativeGames own the greedy argument for set functions on all subsets of a finite set.
 - PadicFamilies uses "open-submodule system" for a different notion.
+- CATZeroSpaces owns the metric theory of CAT(0) spaces on `TauCeti.IsCATZeroSpace`: the equivalent definitions, Reshetnyak's inequality, convex sets, projections, barycentres and fixed points. 8.4 states only that the L² filtrations form a complete CAT(0) space with the sums of dilations as geodesic segments, and what the comparison inequality, Reshetnyak's inequality and the uniqueness of geodesic segments say there; its CAT(0) inputs are the pinned Tau Ceti declarations.
 
 Stated elsewhere and used here, not restated:
 
 - Mathlib: modular lattices, metric completeness, module length and dimension, Stieltjes measures, Radon–Nikodym derivatives, product and image measures, π-system uniqueness, Tonelli, Fubini and the layer-cake formula, convergence in measure, Fatou's lemma and dominated convergence.
-- Tau Ceti: the measure algebra of sets of finite measure with its lattice operations and metric, and the submodularity predicate.
+- Tau Ceti: the measure algebra of sets of finite measure with its lattice operations and metric, the submodularity predicate, the modularity of a lattice with a strictly monotone modular function, and geodesic segments and CAT(0) spaces with the CN criterion, the comparison inequality, Reshetnyak's quadruple inequality and the uniqueness of geodesic segments.
 - VonNeumannAlgebras: the complete projection lattice with Vigier's theorem and Kaplansky's parallelogram law (Layer 2), normal functionals (V4.Core) and the tracial predicate (V4.Normality), and the faithful normal trace of a II₁ factor with its values (Layer 5).
 
 ## Exact supplier contracts
@@ -1018,6 +1064,7 @@ Stated elsewhere and used here, not restated:
 - `Order/CompleteLattice/Defs.lean`: `CompleteLattice`; `Order/GaloisConnection/Defs.lean`: `GaloisConnection`; used in 1.3 and 10.3.
 - `Topology/MetricSpace/Cauchy.lean`: `Metric.complete_of_cauchySeq_tendsto`, `Metric.complete_of_convergent_controlled_sequences`, used in 1.3 and 6.2.
 - `Topology/EMetricSpace/Defs.lean`: `EMetricSpace`; `Topology/UniformSpace/Cauchy.lean`: `CompleteSpace`; used in 1.3 and 10.1.
+- `Order/Interval/Set/ProjIcc.lean`: `Set.projIcc`, which the map of 1.3(e) is on a linear order.
 - `RingTheory/Length.lean`: `Module.length`, `Module.length_eq_add_of_exact`, `Submodule.height_strictMono`; `LinearAlgebra/FiniteDimensional/Lemmas.lean`: `Submodule.finrank_sup_add_finrank_inf_eq`, `Submodule.finrank_lt_finrank_of_lt`; used in 1.4(a) and 10.3.
 - `MeasureTheory/Measure/Basic.lean`: `MeasureTheory.measure_union_add_inter`, used in 1.4(b).
 - `MeasureTheory/Measure/Stieltjes.lean`: `StieltjesFunction`, `StieltjesFunction.measure`; `MeasureTheory/Constructions/BorelSpace/Order.lean`: `MeasureTheory.Measure.ext_of_Ici`; used in 4.1.
@@ -1025,12 +1072,12 @@ Stated elsewhere and used here, not restated:
 - `MeasureTheory/Measure/Typeclasses/Finite.lean`: `MeasureTheory.ext_of_generate_finite`, used in 4.1, 4.2, 4.4 and 7.1.
 - `MeasureTheory/Measure/Prod.lean`: `MeasureTheory.Measure.prod`, `MeasureTheory.lintegral_prod`; `MeasureTheory/Integral/Prod.lean`: `MeasureTheory.integral_prod`; used in 4.1, 5.1 and 8.1.
 - `MeasureTheory/Integral/Layercake.lean`: `MeasureTheory.lintegral_comp_eq_lintegral_meas_le_mul`, used in 5.1 and 8.1.
-- `MeasureTheory/Integral/Bochner/Basic.lean`: `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`, used in 5.2 and 8.1.
+- `MeasureTheory/Integral/Bochner/Basic.lean`: `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`, used in 5.2.
 - `MeasureTheory/Function/ConvergenceInMeasure.lean`: `MeasureTheory.tendstoInMeasure_of_tendsto_eLpNorm_of_ne_top`, `MeasureTheory.TendstoInMeasure.exists_seq_tendsto_ae`, used in 6.1.
 - `MeasureTheory/Integral/Lebesgue/Add.lean`: `MeasureTheory.lintegral_liminf_le`, used in 6.2; `MeasureTheory/Integral/DominatedConvergence.lean`: `MeasureTheory.tendsto_integral_of_dominated_convergence`, used in 6.4.
 - `Algebra/Module/Pi.lean`: `LinearMap.pi`, `LinearMap.proj`; `LinearAlgebra/Pi.lean`: `Submodule.pi`; `Algebra/Module/Submodule/Map.lean`: `Submodule.map`, `Submodule.comap`; used in Layers 9–11.
 - `Order/Hom/BoundedLattice.lean`: `BoundedLatticeHom`, used in 9.3.
-- `Order/Bounds/Defs.lean`: `IsLUB`, `IsGLB`; `Order/Directed.lean`: `DirectedOn`; used in 1.3(d).
+- `Order/Bounds/Defs.lean`: `IsLUB`, `IsGLB`; `Order/Directed.lean`: `DirectedOn`; `Order/ScottContinuity.lean`: `UpperScottContinuous`, `LowerScottContinuous`, of which the two laws of 1.3(d) for nonempty families are instances; used in 1.3(d).
 - `Order/Sublattice.lean`: `Sublattice`, used in 8.2 and 10.3; `Order/BoundedOrder/Basic.lean`: `Subtype.boundedOrder`, used in 10.3.
 - `Topology/MetricSpace/Defs.lean`: `MetricSpace`, used in 1.2, 5.3 and 6.2; `Topology/Defs/Filter.lean`: `ContinuousWithinAt`, used in 4.1; `Analysis/Real/Sqrt.lean`: `Real.sqrt`, used in 5.1.
 - `MeasureTheory/Measure/Typeclasses/Finite.lean`: `MeasureTheory.IsFiniteMeasure`, used in 4.1–4.2; `MeasureTheory/Measure/Map.lean`: `MeasureTheory.Measure.map`, used in 4.4 and 7.1.
@@ -1042,6 +1089,8 @@ Stated elsewhere and used here, not restated:
 - `TauCeti/MeasureTheory/Measure/FiniteMeasuredSets.lean`: `TauCeti.FiniteMeasuredSets` (sets of finite measure as a pseudometric generalized Boolean algebra), its separation quotient with `TauCeti.FiniteMeasuredSets.instGeneralizedBooleanAlgebraSeparationQuotient`, `TauCeti.FiniteMeasuredSets.mk_le_mk_iff`, `TauCeti.FiniteMeasuredSets.mk_eq_mk_iff_ae_eq`, `TauCeti.FiniteMeasuredSets.dist_mk_mk`, used in 1.2, 1.4(b) and the Checks of Layers 3–7.
 - `TauCeti/Order/Lattice/Submodular.lean`: `TauCeti.IsSubmodular`, used in the Conventions and 8.2.
 - `TauCeti/Order/HarderNarasimhan/Basic.lean`: `TauCeti.RankDegree` (a strictly monotone modular ℕ-valued rank with a supermodular degree), used in the Checks of 1.1.
+- `TauCeti/Order/ModularLattice/Grade.lean`: `StrictMono.isModularLattice` (a lattice with a strictly monotone f satisfying f(a ⊔ b) + f(a ⊓ b) = f(a) + f(b) is modular), used in 1.1.
+- `TauCeti/Topology/MetricSpace/Length.lean`: `TauCeti.IsGeodesicSegment`, `TauCeti.isGeodesicSegment_of_dist_le`; `TauCeti/Topology/MetricSpace/CATZero.lean`: `TauCeti.IsCATZeroSpace`, `TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le`; `TauCeti/Topology/MetricSpace/CATZero/Midpoint.lean`: `TauCeti.IsCATZeroSpace.of_exists_dist_sq_le`; `TauCeti/Topology/MetricSpace/CATZero/Geodesic.lean`: `TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace`; used in 8.4. Also in `TauCeti/Topology/MetricSpace/CATZero.lean`: `TauCeti.IsGeodesicSegment.dist_sq_le`, the comparison inequality along a geodesic segment, of which the inequality of 8.4 is the case of the segment r ↦ w_r.
 
 ### From TauCetiRoadmap.VonNeumannAlgebras
 
@@ -1053,6 +1102,6 @@ Stated elsewhere and used here, not restated:
 ## References
 
 - [AAC26] L. Alpöge, Anonymous and Claude, readable edition by A. V. Sutherland, *Lean proofs*, project 11-abc-roth-subspace-class-groups, GitHub repository AndrewVSutherland/alpoge-anon-claude, commit 91ea0fd, 2026; machine-written and unrefereed. Folder P/Framework/SubmoduleSystems. Locators only.
-- [LSABC26] L. Sernau (repository owner), with Claude; proof credited to L. Alpöge et al., with Claude. *abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4*, a rewriting of the Lean proofs of the release of Alpöge et al., GitHub repository lsernau/abc-lean, commit 6b1a33c, 2026; machine-written and unrefereed. Files src/Lib/ValuedLattice/Basic.lean, src/Lib/ValuedLattice/RealFiltration/Basic.lean and src/Lib/ValuedLattice/RealFiltration/Sum.lean. Locators only.
+- [LSABC26] L. Sernau (repository owner), with Claude; proof credited to L. Alpöge et al., with Claude. *abc-lean: abc, Riemann, Vojta and related theorems, in Lean 4*, a rewriting of the Lean proofs of the release of Alpöge et al., GitHub repository lsernau/abc-lean, commit 6b1a33c, 2026; machine-written and unrefereed. Files src/Lib/ValuedLattice/Basic.lean, src/Lib/ValuedLattice/RealFiltration/Basic.lean, src/Lib/ValuedLattice/RealFiltration/Sum.lean and src/Lib/CatZero/Basic.lean. Locators only.
 - [Li21] H. Li, *Bivariant and extended Sylvester rank functions*, J. Lond. Math. Soc. (2) 103 (2021), 222–249; arXiv 1901.07158v2, whose numbering is used. Definition 3.1 and Theorem 3.3; comparison for 10.1.
 - [Loc10] A. Lochmann, *Irreducible elements in metric lattices*, arXiv 1005.5155v1, 2010. Definition 3 and Lemma 4; comparison for 1.1–1.2.

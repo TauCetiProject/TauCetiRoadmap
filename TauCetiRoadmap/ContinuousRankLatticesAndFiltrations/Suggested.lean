@@ -6,6 +6,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Order.ModularLattice
 public import Mathlib.Order.Sublattice
+public import TauCeti.Topology.MetricSpace.CATZero
 
 /-!
 # Continuous rank lattices and their filtrations: target signatures
@@ -18,14 +19,17 @@ Every headline theorem of the README is statable at the pins and is stated here:
 
 * continuous rank lattices (1.1–1.3): `IsRealValuedLattice.isModularLattice`,
   `IsRealValuedLattice.exists_metricSpace`, `IsRealValuedLattice.completeSpace`,
-  `IsContinuousRankLattice.exists_isLUB`, `IsContinuousRankLattice.isLUB_inf_image`,
-  `IsContinuousRankLattice.isGLB_sup_image`;
+  `IsContinuousRankLattice.exists_isLUB`,
+  `IsRealValuedLattice.upperScottContinuous_inf_right`,
+  `IsRealValuedLattice.lowerScottContinuous_sup_right`;
 * bivariate survival functions and joint rank measures (4.1, 4.2):
   `existsUnique_measure_Ici_prod_Ici`, `existsUnique_isJointRankMeasure`;
 * the L² distance (5.1, 5.3, 6.2, 6.4): `filtrationDist_sq_eq_integral`,
   `exists_metricSpace_filtrationDist`, `completeSpace_and_dense_finite_range`;
-* sup-convolution and superadditivity (7.1, 8.2, 8.3): `isSquareIntegrableFiltration_supConv`,
-  `degreeIntegral_add_le`, `integral_mul_add_integral_mul_le`;
+* sup-convolution, superadditivity and the CAT(0) geometry (7.1, 8.2–8.5):
+  `isSquareIntegrableFiltration_supConv`, `degreeIntegral_add_le`,
+  `integral_mul_add_integral_mul_le`, `isCATZeroSpace_and_isGeodesicSegment_supConv`,
+  `filtrationDist_supConv_right_le`;
 * finite-mass systems (10.3):
   `IsFiniteMassSystem.isContinuousRankLattice`.
 
@@ -106,18 +110,21 @@ theorem IsContinuousRankLattice.exists_isLUB {L : Type*} [Lattice L] [BoundedOrd
     {val : L → ℝ} (h : IsContinuousRankLattice val) (s : Set L) : ∃ a, IsLUB s a := by
   sorry
 
-/-- README 1.3(d): in a continuous rank lattice, meets distribute over directed joins:
-`b ⊓ ⨆ D = ⨆_(d ∈ D) (b ⊓ d)` for every directed set `D`. -/
-theorem IsContinuousRankLattice.isLUB_inf_image {L : Type*} [Lattice L] [BoundedOrder L]
-    {val : L → ℝ} (h : IsContinuousRankLattice val) {D : Set L} (hD : DirectedOn (· ≤ ·) D)
-    {s : L} (hs : IsLUB D s) (b : L) : IsLUB ((b ⊓ ·) '' D) (b ⊓ s) := by
+/-- README 1.3(d): in a real-valued lattice, meets distribute over directed joins: `u ↦ b ⊓ u` is
+upper Scott continuous, that is, `b ⊓ ⨆ D = ⨆_(d ∈ D) (b ⊓ d)` for every nonempty directed set `D`
+that has a least upper bound. `UpperScottContinuous` leaves out the empty set, whose least upper
+bound, if any, is the least element; README 1.3(d) treats it in prose. In a continuous rank lattice
+every set has a least upper bound (`IsContinuousRankLattice.exists_isLUB`). -/
+theorem IsRealValuedLattice.upperScottContinuous_inf_right {L : Type*} [Lattice L] {val : L → ℝ}
+    (h : IsRealValuedLattice val) (b : L) : UpperScottContinuous fun u => b ⊓ u := by
   sorry
 
-/-- README 1.3(d): in a continuous rank lattice, joins distribute over codirected meets:
-`b ⊔ ⨅ D = ⨅_(d ∈ D) (b ⊔ d)` for every codirected set `D`. -/
-theorem IsContinuousRankLattice.isGLB_sup_image {L : Type*} [Lattice L] [BoundedOrder L]
-    {val : L → ℝ} (h : IsContinuousRankLattice val) {D : Set L} (hD : DirectedOn (· ≥ ·) D)
-    {s : L} (hs : IsGLB D s) (b : L) : IsGLB ((b ⊔ ·) '' D) (b ⊔ s) := by
+/-- README 1.3(d): in a real-valued lattice, joins distribute over codirected meets: `u ↦ b ⊔ u` is
+lower Scott continuous, that is, `b ⊔ ⨅ D = ⨅_(d ∈ D) (b ⊔ d)` for every nonempty codirected set
+`D` that has a greatest lower bound. `LowerScottContinuous` leaves out the empty set, whose
+greatest lower bound, if any, is the greatest element; README 1.3(d) treats it in prose. -/
+theorem IsRealValuedLattice.lowerScottContinuous_sup_right {L : Type*} [Lattice L] {val : L → ℝ}
+    (h : IsRealValuedLattice val) (b : L) : LowerScottContinuous fun u => b ⊔ u := by
   sorry
 
 /-! ## Layer 3: Square-integrable filtrations -/
@@ -242,15 +249,37 @@ theorem degreeIntegral_add_le {L : Type*} [CompleteLattice L] {val : L → ℝ}
       degreeIntegral deg x + degreeIntegral deg y ≤ degreeIntegral deg (supConv x y) := by
   sorry
 
-/-- README 8.3: for finite-step filtrations `x`, `y` and every L² filtration `z`, the mixed
-moments satisfy `M(z, x) + M(z, y) ≤ M(z, x ∗ y)`, where `M(z, w) = ∫ s t dν_(z,w)`. -/
+/-- README 8.3: for L² filtrations `x`, `y` and `z`, the mixed moments satisfy
+`M(z, x) + M(z, y) ≤ M(z, x ∗ y)`, where `M(z, w) = ∫ s t dν_(z,w)`. -/
 theorem integral_mul_add_integral_mul_le {L : Type*} [CompleteLattice L] {val : L → ℝ}
     (hL : IsContinuousRankLattice val) {x y z : ℝ → L} (hz : IsSquareIntegrableFiltration val z)
-    (hx : IsSquareIntegrableFiltration val x) (hxf : (range x).Finite)
-    (hy : IsSquareIntegrableFiltration val y) (hyf : (range y).Finite)
+    (hx : IsSquareIntegrableFiltration val x) (hy : IsSquareIntegrableFiltration val y)
     {ν₁ ν₂ ν₃ : Measure (ℝ × ℝ)} (h₁ : IsJointRankMeasure val z x ν₁)
     (h₂ : IsJointRankMeasure val z y ν₂) (h₃ : IsJointRankMeasure val z (supConv x y) ν₃) :
     ∫ p, p.1 * p.2 ∂ν₁ + ∫ p, p.1 * p.2 ∂ν₂ ≤ ∫ p, p.1 * p.2 ∂ν₃ := by
+  sorry
+
+/-- README 8.4: the L² filtrations with the distance `d` form a CAT(0) space, and for L² filtrations
+`x` and `y` there is a geodesic segment from `x` to `y` whose value at `r ∈ [0, 1]` is the
+sup-convolution of the dilations `(1 − r)·x` and `r·y`. The dilation `c·x` for `c ≥ 0` is written
+`a ↦ ⨆_(a ≤ c b) x_b`, which is `a ↦ x_(a/c)` for `c > 0` and the constant filtration at `0` for
+`c = 0`. -/
+theorem isCATZeroSpace_and_isGeodesicSegment_supConv {L : Type*} [CompleteLattice L]
+    {val : L → ℝ} [MetricSpace (SquareIntegrableFiltration val)] (hL : IsContinuousRankLattice val)
+    (hd : ∀ x y : SquareIntegrableFiltration val, dist x y = filtrationDist val x.1 y.1) :
+    TauCeti.IsCATZeroSpace (SquareIntegrableFiltration val) ∧
+      ∀ x y : SquareIntegrableFiltration val, ∃ γ : ℝ → SquareIntegrableFiltration val,
+        TauCeti.IsGeodesicSegment γ x y ∧ ∀ r ∈ Icc (0 : ℝ) 1,
+          (γ r).1 = supConv (fun a => ⨆ (b : ℝ) (_ : a ≤ (1 - r) * b), x.1 b)
+            (fun a => ⨆ (b : ℝ) (_ : a ≤ r * b), y.1 b) := by
+  sorry
+
+/-- README 8.5: sup-convolution with a fixed L² filtration is non-expansive for the distance `d`:
+`d(x ∗ w, y ∗ w) ≤ d(x, y)`. -/
+theorem filtrationDist_supConv_right_le {L : Type*} [CompleteLattice L] {val : L → ℝ}
+    (hL : IsContinuousRankLattice val) {x y w : ℝ → L} (hx : IsSquareIntegrableFiltration val x)
+    (hy : IsSquareIntegrableFiltration val y) (hw : IsSquareIntegrableFiltration val w) :
+    filtrationDist val (supConv x w) (supConv y w) ≤ filtrationDist val x y := by
   sorry
 
 /-! ## Layer 9: Submodule systems -/
