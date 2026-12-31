@@ -33,7 +33,8 @@ UnitaryLieSuperalgebras starts from the present roadmap and determines which of 
 $V(\Lambda)$ carry a positive definite invariant Hermitian form.
 
 Layer 0 contains the linear algebra of graded spaces. Layer 1 defines Lie superalgebras, their
-modules and invariant forms. Layer 2 proves the Poincaré–Birkhoff–Witt theorem and constructs
+modules and invariant forms, and compares them with the Lie algebra objects in the category of
+superspaces of MonoidalSupercategories. Layer 2 proves the Poincaré–Birkhoff–Witt theorem and constructs
 induced modules. Layer 3 studies the families $\mathfrak{gl}$, $\mathfrak{sl}$, $\mathfrak{psl}$
 and $\mathfrak{osp}$. Layer 4 constructs and classifies the simple modules, and Layer 5 proves the
 simplicity criterion and its consequences.
@@ -125,7 +126,8 @@ $(X\otimes Y)(X'\otimes Y')=(-1)^{[Y][X']}XX'\otimes YY'$. Prove that the unit a
 isomorphisms are even. The exchange $v\otimes w\mapsto(-1)^{[v][w]}w\otimes v$ is Mathlib's
 `TensorProduct.gradedComm` for the family $V_0,V_1$, transported along the decomposition of $V$. Prove
 that the transported map is an even isomorphism with square one which satisfies the hexagon identities,
-as formulas on homogeneous vectors. The category of superspaces is not constructed here.
+as formulas on homogeneous vectors. The category of superspaces is not constructed here, and §1.7
+compares these formulas with its braiding.
 
 Prove that exchanges of adjacent factors define an action of the symmetric group $S_N$ on
 $V^{\otimes N}$. On a tensor product of homogeneous vectors, a permutation acts by permuting the
@@ -281,6 +283,41 @@ determined by $M$ up to isomorphism.
 (Ordinary representation theory. The proof is indicated here.)
 
 *Needs:* Mathlib tensor products, Lie modules, Burnside's theorem and Schur's lemma.
+
+### 1.7 Lie superalgebras as Lie algebra objects
+
+Let $\mathrm{SVec}$ be the symmetric monoidal category of superspaces over $K$ of
+MonoidalSupercategories §0.1, whose braiding contains the sign. A graded space $V$ gives the object
+$\mathcal S(V)$ with components $V_0$ and $V_1$. Prove that even maps $V\to W$ are the same as
+morphisms $\mathcal S(V)\to\mathcal S(W)$, compatibly with composition, and that every object is
+isomorphic to some $\mathcal S(V)$. Construct isomorphisms
+$\mathcal S(V)\otimes\mathcal S(W)\cong\mathcal S(V\otimes W)$, natural for even maps and compatible
+with the unit and associativity isomorphisms, and prove that they carry the braiding to the exchange
+of §0.3.
+
+In a symmetric monoidal category with bilinear addition of morphisms, a Lie algebra object is an
+object $A$ with a morphism $\beta:A\otimes A\to A$ such that
+
+$$
+\beta\circ(1+\tau)=0,\qquad \beta\circ(1\otimes\beta)\circ(1+\sigma+\sigma^2)=0,
+$$
+
+where $\tau$ is the braiding of $A\otimes A$, and $\sigma$ is the automorphism of
+$A\otimes(A\otimes A)$ that moves the first factor past the other two by the braiding. A homomorphism
+is a morphism that commutes with $\beta$.
+
+Prove that the brackets of §1.1 on a graded space $L$ correspond to the structures of a Lie algebra object
+on $\mathcal S(L)$, and homomorphisms to homomorphisms. For this use the skew law to rewrite the Jacobi
+identity of §1.1 as the vanishing of the sum of $(-1)^{[x][z]}[x,[y,z]]$ over the cyclic permutations of
+$x,y,z$. No other section uses this one.
+
+(Derived here.)
+
+*Needs:* §0.1, §0.3, §1.1; MonoidalSupercategories §0.1; Mathlib symmetric monoidal categories and preadditive categories.
+
+**Check.** Let $L$ be spanned by an even central $z$ and an odd $q$ with $[q,q]=2z$. Then
+$\tau(q\otimes q)=-q\otimes q$, so $\beta\circ(1+\tau)$ vanishes on $q\otimes q$. With the braiding
+without signs its value would be $4z\ne0$.
 
 ## Layer 2: enveloping algebras and induction
 
@@ -461,8 +498,8 @@ $\mathfrak{sl}_ 2$.
 
 Let $n\ge1$, $\bar\imath=2n+1-i$ for $1\le i\le2n$, and $\eta_i=1$ for $i\le n$, $\eta_i=-1$ for
 $i\gt n$. Take a basis $e_+,e_-$ of the even part and $f_1,\dots,f_{2n}$ of the odd part of
-$K^{2|2n}$ with $(e_+,e_-)=1$ and $(f_{\bar\imath},f_i)=\eta_i$, where all other products of
-basis vectors in this order vanish. Define $\Omega e_\pm=\pm e_\pm$, $\Omega f_k=0$,
+$K^{2|2n}$ with $(e_+,e_-)=(e_-,e_+)=1$ and $(f_{\bar\imath},f_i)=\eta_i$ for all $i$, where all
+other products of basis vectors vanish. Define $\Omega e_\pm=\pm e_\pm$, $\Omega f_k=0$,
 $a_{ij}e_\pm=0$ and
 
 $$
@@ -634,16 +671,21 @@ $(\lambda_1,\dots,\lambda_n,0,\dots,0)$ contains a highest weight vector $v$ of 
 direct sum of simple ones, and $v$ has a nonzero projection to each summand, so it is simple.
 UnitaryLieSuperalgebras §2.1 uses this realisation.
 
-Prove by the theory of $\mathfrak{sl}_ 2$ for the simple roots that weight multiplicities are invariant
-under permutations of the $\varepsilon_i$ and of the $\delta_\mu$ in the first family, and under
-permutations and sign changes of the $\varepsilon_i$ in the second. Deduce that the dual of
-$V_0(\lambda\mid\omega)$ has highest weight
+Prove that the weight multiplicities of $V_0(\Lambda)$ are invariant under permutations of the
+$\varepsilon_i$ and of the $\delta_\mu$ in the first family, and under permutations and sign changes of
+the $\varepsilon_i$ in the second. Prove that the dual of $V_0(\lambda\mid\omega)$ has highest weight
 $(-\lambda_m,\dots,-\lambda_1\mid-\omega_n,\dots,-\omega_1)$ in the first family and
-$(\lambda\mid-\omega)$ in the second.
+$(\lambda\mid-\omega)$ in the second. For a Lie algebra with nondegenerate Killing form, Tau Ceti has the
+invariance under the Weyl group and the highest weight $-w_0\lambda$ of the dual, where $w_0$ is the
+longest element. What remains is to identify the Weyl group. For $\mathfrak{sp}_ {2n}$ it consists of
+the signed permutations of the $\varepsilon_i$, and $w_0=-1$. The element $\Omega$ acts on the dual by
+$-\omega$. In the first family apply the two theorems to $\mathfrak{sl}_ m\oplus\mathfrak{sl}_ n$, whose
+Weyl group is $S_m\times S_n$ and whose $w_0$ reverses the order in both blocks. The identity matrices
+of the two blocks act on $V_0(\Lambda)$ by scalars and on the dual by the negatives of these scalars.
 
 (Ordinary highest-weight theory. The realisation in a $\mathfrak{gl}_ {2n}$-module is derived here.)
 
-*Needs:* §1.6, §2.2, §§3.4–3.6; Tau Ceti classification of simple modules of the general linear Lie algebra, highest-weight classification for Lie algebras with nondegenerate Killing form, simplicity of the symplectic Lie algebra and complete reducibility.
+*Needs:* §1.6, §2.2, §§3.4–3.6; Tau Ceti classification of simple modules of the general linear Lie algebra, highest-weight classification, Weyl invariance and duals for Lie algebras with nondegenerate Killing form, simplicity of the symplectic Lie algebra and complete reducibility.
 
 **Check.** For $n=1$ the module for $(\lambda\mid\omega)$ has dimension $\lambda+1$ for each
 $\omega\in K$.
@@ -933,7 +975,8 @@ gradings on ordinary vector spaces, and signs appear in the formulas.
 MonoidalSupercategories owns the symmetric monoidal category of superspaces, in its §0.1, and
 superalgebras and supercategories over it. The present §0.3 owns only the formulas on internally
 graded spaces that the modules of Layer 1 use: the exchange, the action of $S_N$ on tensor powers, and
-the bases of $S^N(V)$ and $\Lambda^N(V)$. Neither roadmap needs the other.
+the bases of $S^N(V)$ and $\Lambda^N(V)$. The present §1.7 compares the two descriptions, and it is the
+only section here that uses MonoidalSupercategories. That roadmap does not use this one.
 
 RepresentationTheory/LieHighestWeight owns the representation theory of ordinary semisimple and
 reductive Lie algebras. UnitaryLieSuperalgebras owns star operations, Hermitian forms and
@@ -999,10 +1042,59 @@ Paths are relative to `TauCeti/`.
   `TauCeti.exists_isDominantIntegral_nonempty_lieModuleEquiv_irreducibleQuotient`. They give the
   classification for $\mathfrak{sp}_ {2n}$ in §4.1 once its Cartan subalgebra, base and dominant weights are
   identified.
+- `Algebra/Lie/Weights/WeylInvariance.lean` supplies `TauCeti.finrank_weightSpace_weylGroup_smul`, and
+  `Algebra/Lie/HighestWeight/Dual.lean` supplies `TauCeti.exists_isHighestWeightVector_dual`, for the
+  weight multiplicities and the duals in §4.1.
 - `Algebra/Lie/Symplectic/IsSimple.lean` supplies `LieAlgebra.Symplectic.isSimple_sp`, and
   `Algebra/Lie/HighestWeight/CompleteReducibility.lean` supplies `TauCeti.exists_isCompl_of_isKilling`.
 - `Algebra/Lie/Reductive/CompleteReducibility.lean` supplies
   `TauCeti.complementedLattice_lieSubmodule_of_isSemisimple_center` for §4.2.
+
+### From other roadmaps
+
+- MonoidalSupercategories §0.1 supplies the symmetric monoidal category of superspaces, there called
+  `SuperModuleCat`, its braiding with the sign, and the object given by an internally graded module.
+  Only §1.7 uses it.
+
+## Prior formalization
+
+This section is secondary. It records existing Lean developments and prescribes nothing. Both
+repositories are licensed under Apache-2.0, and a proof adapted from them keeps the attribution. Each
+statement is to be compared with the target here before it is used.
+
+- [formal-papers](https://github.com/google-deepmind/formal-papers), commit `2cc8a2f`, directory
+  `PaperLib/Algebra/LieSuperalgebra/`. Its README says that the formalizations are generated by AI
+  systems and that mistakes in definitions and statements are to be expected.
+  - [`Basic.lean`](https://github.com/google-deepmind/formal-papers/blob/2cc8a2f46a70c94aab71b4035c9d1f336232800d/PaperLib/Algebra/LieSuperalgebra/Basic.lean): the class `LieSuperalgebra`, over a commutative
+    ring, has the axioms of `SuperBracket` (§1.1). It is stated for a family of submodules with
+    `DirectSum.Decomposition` and not for `TauCeti.InternalGrading`.
+  - [`EnvelopingAlgebra.lean`](https://github.com/google-deepmind/formal-papers/blob/2cc8a2f46a70c94aab71b4035c9d1f336232800d/PaperLib/Algebra/LieSuperalgebra/EnvelopingAlgebra.lean) and
+    [`EnvelopingPBW.lean`](https://github.com/google-deepmind/formal-papers/blob/2cc8a2f46a70c94aab71b4035c9d1f336232800d/PaperLib/Algebra/LieSuperalgebra/EnvelopingPBW.lean): the
+    enveloping algebra with its grading and universal property (§2.1), and `pbwUnifiedBasis`, the basis
+    of §2.2 for any linearly ordered homogeneous basis. The theorem assumes characteristic zero, and
+    §2.2 asks for characteristic not 2 or 3. The places where the file invokes the assumption
+    explicitly need only that 2 and 3 are nonzero, so the proof may carry over.
+    The associated graded algebra of §2.2 is not there.
+  - [`RelativeEnvelopingPBW.lean`](https://github.com/google-deepmind/formal-papers/blob/2cc8a2f46a70c94aab71b4035c9d1f336232800d/PaperLib/Algebra/LieSuperalgebra/RelativeEnvelopingPBW.lean):
+    the factorisation of $U(L)$ for two complementary subalgebras, and induction from a character.
+    §2.3 induces from any module, as the Kac modules of §4.3 require.
+  - [`UniversalEnveloping.lean`](https://github.com/google-deepmind/formal-papers/blob/2cc8a2f46a70c94aab71b4035c9d1f336232800d/PaperLib/Algebra/LieSuperalgebra/UniversalEnveloping.lean): the
+    quadratic Casimir element of an invariant form and its centrality (§2.4).
+  - [`Morphism.lean`](https://github.com/google-deepmind/formal-papers/blob/2cc8a2f46a70c94aab71b4035c9d1f336232800d/PaperLib/Algebra/LieSuperalgebra/Morphism.lean): homomorphisms,
+    $\mathfrak{gl}(m|n)$ and $\mathfrak{sl}(m|n)$ as block matrices, and $\mathfrak{osp}$ as the
+    endomorphisms that preserve a bilinear form (§3.1, §3.3 and §3.4).
+  - [`HighestWeight.lean`](https://github.com/google-deepmind/formal-papers/blob/2cc8a2f46a70c94aab71b4035c9d1f336232800d/PaperLib/Algebra/LieSuperalgebra/HighestWeight.lean) and
+    [`IrreducibleQuotient.lean`](https://github.com/google-deepmind/formal-papers/blob/2cc8a2f46a70c94aab71b4035c9d1f336232800d/PaperLib/Algebra/LieSuperalgebra/IrreducibleQuotient.lean):
+    graded modules (§1.3), Verma modules for a triangular decomposition, and their simple quotients,
+    which are determined by the highest weight and the parity. The finite-dimensional classification of
+    §4.4, Kac modules and typical weights are not there.
+- [string-diagrams-lean](https://github.com/apellis/string-diagrams-lean), commit `4cce11c`:
+  [`SVec.lean`](https://github.com/apellis/string-diagrams-lean/blob/4cce11c56712c41a58a7bcca016645ae6938bf87/StringDiagrams/Super/SVec.lean) and
+  [`SVecBraided.lean`](https://github.com/apellis/string-diagrams-lean/blob/4cce11c56712c41a58a7bcca016645ae6938bf87/StringDiagrams/Super/SVecBraided.lean)
+  construct the supercategory of superspaces and its symmetric braiding, with the hexagon identities.
+  An object is a module with the projection onto its odd part, so the formulas are those of §0.3.
+  MonoidalSupercategories uses this repository as a source, and §1.7 is stated for the category of that
+  roadmap.
 
 ## References
 

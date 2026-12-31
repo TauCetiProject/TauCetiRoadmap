@@ -20,6 +20,8 @@ characteristic zero. Indices within each block start at zero.
 The following results of the README have no statement here.
 * The tensor calculus of §0.3, induced modules (§2.3) and Casimir elements (§2.4 and §5.4) need carriers
   whose design is left to the implementer.
+* The comparison with Lie algebra objects (§1.7) needs the category of superspaces, which
+  MonoidalSupercategories §0.1 constructs.
 * The Lie superalgebras of Layer 3 are not declared, and so neither are their simplicity, their invariant
   forms and the two types (§§3.1–3.7). `GlAction` and `OspAction` describe their modules by the relations.
 * The Kac module (§4.3) is not declared. The criterion of §5.2 is stated through the dimension of its
