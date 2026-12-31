@@ -1,6 +1,8 @@
 # Roadmap: Coulomb and Riesz gases
 
-**Summary.** Build the statistical mechanics of Coulomb and Riesz gases in `ℝ^d` at leading order.
+**Summary.** Build the probabilistic and analytic theory of Coulomb and Riesz gases in `ℝ^d` at
+leading order: equilibrium problems of potential theory, obstacle problems, large deviations, and
+functional inequalities in dimension one. The models come from statistical mechanics.
 `N` points `x₁, …, x_N` in `ℝ^d` interact through the kernel `g(x) = |x|^{−s}/s`
 (`g(x) = −log|x|` when `s = 0`), with `−1 ≤ s < d` for the
 gas, and are confined by an external potential `V`: the energy is
