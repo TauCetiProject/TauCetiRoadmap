@@ -24,7 +24,7 @@ import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Basic
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Weight.Basic
 import TauCeti.NumberTheory.NumberField.Global.InfinityType.Basic
 import TauCeti.NumberTheory.NumberField.Global.InfinityType.IdentityComponent
-import TauCeti.NumberTheory.NumberField.Global.Ideles.Congruence
+import TauCeti.NumberTheory.NumberField.Global.Ideles.Congruence.Basic
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Basic
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Basic
 import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Shift

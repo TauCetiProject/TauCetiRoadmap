@@ -1,0 +1,7 @@
+[[section]]
+key = "SpecialFunctionsEiLiErfIncompleteGamma.7.5"
+from_fp = "0a1e85fc5700"
+to_fp = "662964c1a690"
+fp_rule = 1
+kind = "strengthened"
+note = "Require an explicit positive-argument bound for the divergent integral and distinguish the right limit from the defined value at zero."

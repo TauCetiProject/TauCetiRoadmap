@@ -184,8 +184,8 @@ Route. Write `≤` for `le` and `≲` for `asympLE le`.
 - `ℕ` with its order satisfies every field (a proved example in `Suggested.lean`), and so do
   `ℚ≥0` and `ℝ≥0`; the spectrum of `ℕ` is the single map `n ↦ n`.
 - Positive pairs: the set of `(x, y) ∈ ℚ≥0²` with `x = 0 ↔ y = 0`, with coordinatewise operations
-  and order, is a Strassen preorder (compatibility and the Archimedean field checked on 17³ sampled
-  triples); the two coordinate projections are spectral points. Without the condition
+  and order, is a Strassen preorder (Archimedean because both coordinates of a nonzero pair are
+  positive); the two coordinate projections are spectral points. Without the condition
   `x = 0 ↔ y = 0`, `(1, 0)` is not below `0` but `(0, 1) ≤ r * (1, 0)` fails for every `r`.
 
 *Needs:* Mathlib `Nat.unaryCast`, `npowRec`, `IsStrictOrderedRing`, `Archimedean`,
@@ -301,8 +301,8 @@ Route.
   value of the second projection.
 - The gap hypothesis is needed (survey, Remark 3.32, p. 42, adapted to a semiring with zero): on
   `ℕ[x]` put `p ≤ q` when `p(2) ≤ q(2)` and, if `q` is a power of `x`, `p` is a power of `x` or
-  `0`. This is a Strassen preorder (all fields checked on the 27 polynomials of degree at most
-  `2` with coefficients at most `2`, and the natural numbers up to `5`), `1 ≤ x`, and
+  `0`. This is a Strassen preorder (a sum of two nonzero elements of `ℕ[x]` is never a power of
+  `x`, and a product is one only when both factors are), `1 ≤ x`, and
   `4 ≤ 2x ≤ 4` forces `φ x = 2` for every spectral point; but `s ≤ xⁿ` only for `s ≤ 1`, so
   `asympSubrank x = 1`, and `2 ≤ xᵏ` never holds.
 - Positive pairs, `b = (2, 3)`: `R(bⁿ) = 3ⁿ` and `Q(bⁿ) = 2ⁿ`, so the asymptotic rank `3` and
@@ -470,11 +470,14 @@ Route of `lovaszTheta_mem_asymptoticSpectrum`.
 
 ### 2.3 The fractional clique cover number
 
-Define `fracCliqueCover G`: the infimum of `∑ C, x C` over `x : Finset V → ℝ` that are fractional
+In this roadmap `fracCliqueCover G` stands for `χ_f(Gᶜ)`, that is, for
+`Gᶜ.fractionalChromaticNumber` with Tau Ceti's `SimpleGraph.fractionalChromaticNumber`.
+`Suggested.lean` states the results of 2.3 and 2.4 for `Gᶜ.fractionalChromaticNumber`; do not add a
+second definition. It is the infimum of `∑ C, x C` over `x : Finset V → ℝ` that are fractional
 covers of the system of all finite sets (`IsFractionalCover`, copied verbatim from
-ApproximationGuarantees 1.1) and vanish off the cliques of `G`. It is `0` on the empty vertex
-type, where the only set is `∅`. Mathlib and Tau Ceti have no fractional chromatic number; in the
-usual notation `fracCliqueCover G = χ_f(Gᶜ)`.
+ApproximationGuarantees 1.1) and vanish off the cliques of `G`: the fractional colourings of `Gᶜ`
+are exactly these covers of the vertices of `G`. It is `0` on the empty vertex type, where the only
+set is `∅`.
 
 Prove `fracCliqueCover_spec`: the infimum is attained, and it equals the largest `∑ v, y v` over
 `y ≥ 0` with `∑ v ∈ C, y v ≤ 1` for every clique `C`. (Proved here.)
@@ -519,7 +522,8 @@ Route.
   weight `1`, so the value of every nonempty graph would be `1`.
 
 *Needs:* 2.1; ConvexAnalysisAndDuality 5.3 (`linearProgramming_duality`); ApproximationGuarantees
-1.1 (`IsFractionalCover`, copied); Mathlib `Finset.product`.
+1.1 (`IsFractionalCover`, copied); Tau Ceti `SimpleGraph.fractionalChromaticNumber`; Mathlib
+`Finset.product`.
 
 ### 2.4 The asymptotic clique cover number
 
@@ -812,7 +816,7 @@ capacity and multiplicativity of the theta function it uses, and adds the additi
 monotonicity that make the theta function a spectral point; it uses the linear-programming
 duality of ConvexAnalysisAndDuality and the fractional covers and greedy bound of
 ApproximationGuarantees. It restates none of their theorems: `Θ ≤ ϑ`, `ϑ(C₅) = √5` and
-multiplicativity are LovaszThetaFunction 5.2, 5.3 and 3.2. Consequences such as
+multiplicativity are LovaszThetaFunction 5.2, 4.1 and 3.2. Consequences such as
 `Θ(G ⊔ H) ≤ ϑ(G) + ϑ(H)` (2.2 with LovaszThetaFunction 5.2) and `Θ ≤ fracCliqueCover` are not
 stated separately.
 
@@ -894,6 +898,9 @@ its development, which is not a pinned library and owns nothing here.
   `∏ i, A (v i) (u i)` of one matrix `A` acting at every factor; for comparison only (Conventions):
   restriction uses the Kronecker product of a family of matrices, of which it is the constant
   case.
+- `SimpleGraph.fractionalChromaticNumber`
+  (`TauCeti/Combinatorics/SimpleGraph/Coloring/Fractional/Basic.lean`): the infimum of the total
+  weights of the fractional colourings, taken at the complement; used in 2.3 and 2.4.
 
 ### From TauCetiRoadmap.LovaszThetaFunction
 
@@ -929,6 +936,6 @@ its development, which is not a pinned library and owns nothing here.
   (2019); arXiv:1807.00169v2. Cited as "Zuiddam 2019".
 - D. E. Knuth, *The sandwich theorem*, Electron. J. Combin. 1 (1994), #A1; arXiv:math/9312214.
 - V. Strassen, *Gaussian elimination is not optimal*, Numer. Math. 13 (1969); *The asymptotic
-  spectrum of tensors*, J. reine angew. Math. 384 (1988). Not consulted; attributions in prose.
+  spectrum of tensors*, J. reine angew. Math. 384 (1988). Cited for attribution only.
 - R. J. McEliece and E. C. Posner, *Hide and seek, data storage, and entropy*, Ann. Math. Statist.
-  42 (1971). Not consulted; the statement is taken from Zuiddam 2019.
+  42 (1971). The statement used is that of Zuiddam 2019.

@@ -33,8 +33,11 @@ The Hecke comparison and strict-complex theorems (ALS.3), Eisenstein boundary va
 orientation coefficients and Hecke adjoints (ALS.5a), and finite-cover descent and its
 Hochschild–Serre sequence (ALS.6) all require those missing arithmetic objects. The last-layer
 cuspidality, degree-range and semisimplicity theorems (ALS.5b) additionally require automorphic
-forms, compatible `(𝔤,K)`-modules and relative Lie algebra cohomology; the absolute cochain
-complex needed for Nomizu and Kostant is also absent. None of these results is stated here.
+forms, compatible `(𝔤,K)`-modules and relative Lie algebra cohomology. None of these results is
+stated here. Kostant's theorem (ALS.4.5) is derived from the finite-type case of the
+Garland–Lepowsky theorem of CohomologyOfGroupSchemesAndCurrentAlgebras 4.4, which that roadmap
+does not state at the pins (the Levi subalgebras and nilradicals of a Kac–Moody parabolic are
+absent), so it is not stated here either.
 -/
 
 namespace TauCetiRoadmap.ArithmeticLocallySymmetricSpaces

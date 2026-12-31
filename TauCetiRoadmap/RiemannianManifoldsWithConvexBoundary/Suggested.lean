@@ -302,7 +302,8 @@ theorem exists_contMDiff_eq_exitTime_sub_exitTime_neg [T2Space M] [CompactSpace 
         F z = (exitTime z).toReal -
           (exitTime (TotalSpace.mk z.proj (-z.snd) : TangentBundle (𝓡∂ (n + 1)) M)).toReal ∧
         mfderiv (𝓡∂ (n + 1)).tangent 𝓘(ℝ) F z
-          (TauCeti.Manifold.geodesicSpray (𝓡∂ (n + 1)) M z) = (-2 : ℝ) := by
+          ((CovariantDerivative.leviCivitaConnection (𝓡∂ (n + 1)) M).geodesicSpray z) =
+            (-2 : ℝ) := by
   sorry
 
 /-- **`T` is smooth.** On a compact Hausdorff non-trapping `(M, g)` with strictly convex boundary,
@@ -335,11 +336,11 @@ theorem isNonTrapping_tfae [T2Space M] [CompactSpace M]
           ∃ u : TangentBundle (𝓡∂ (n + 1)) M → ℝ, ContMDiff (𝓡∂ (n + 1)).tangent 𝓘(ℝ) ∞ u ∧
             ∀ z : TangentBundle (𝓡∂ (n + 1)) M, ‖z.snd‖ = 1 →
               mfderiv (𝓡∂ (n + 1)).tangent 𝓘(ℝ) u z
-                (TauCeti.Manifold.geodesicSpray (𝓡∂ (n + 1)) M z) = h z,
+                ((CovariantDerivative.leviCivitaConnection (𝓡∂ (n + 1)) M).geodesicSpray z) = h z,
         ∃ f : TangentBundle (𝓡∂ (n + 1)) M → ℝ, ContMDiff (𝓡∂ (n + 1)).tangent 𝓘(ℝ) ∞ f ∧
           ∀ z : TangentBundle (𝓡∂ (n + 1)) M, ‖z.snd‖ = 1 →
             (0 : ℝ) < mfderiv (𝓡∂ (n + 1)).tangent 𝓘(ℝ) f z
-              (TauCeti.Manifold.geodesicSpray (𝓡∂ (n + 1)) M z)] := by
+              ((CovariantDerivative.leviCivitaConnection (𝓡∂ (n + 1)) M).geodesicSpray z)] := by
   sorry
 
 /-- **The scattering relation is an involution of `∂SM` fixing exactly the glancing set.** On a

@@ -541,8 +541,10 @@ Chen, Remark 2.1.3, p. 8). *Needs:*
 For the linear category the useful form names the loop value: monoidally `R`-linear functors
 `TL(R, δ) ⥤ C` into an `R`-linear monoidal target correspond to self-dualities with
 `η ≫ ε = δ • 𝟙 (𝟙_ C)`. It is what the evaluation representation (§3.6) consumes. Its
-declarations, which we call TLCat.lift and TLCat.lift_unique, are stated among `R`-linear strong
-monoidal functors. The target binders are `[Category C] [Preadditive C] [Linear R C]
+declarations, which we call TLCat.lift and TLCat.lift_unique, are stated among additive `R`-linear
+strong monoidal functors; additivity is a separate hypothesis because Mathlib's `Functor.Linear`
+only asks for `F.map (r • f) = r • F.map f`, which over `R = 𝔽₂` does not imply it. The target
+binders are `[Category C] [Preadditive C] [Linear R C]
 [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear R C]`, each carried by every
 declaration that mentions `C`; an `R`-linear strong monoidal functor out of `TL(R, δ)` forces the
 left action of `δ • 𝟙 (𝟙_ C)` on `V` to be `δ • 𝟙 V`, which needs the last two. With them:
@@ -551,9 +553,10 @@ left action of `δ • 𝟙 (𝟙_ C)` on `V` to be `δ • 𝟙 V`, which needs
 def TLCat.lift (V : C) [ExactPairing V V] (hδ : η_ V V ≫ ε_ V V = δ • 𝟙 (𝟙_ C)) :
     TLCat R δ ⥤ C
 instance : (TLCat.lift R δ V hδ).Monoidal
+instance : (TLCat.lift R δ V hδ).Additive
 instance : (TLCat.lift R δ V hδ).Linear R
 def TLCat.liftObjIso : (TLCat.lift R δ V hδ).obj (TLCat.of 1) ≅ V
-theorem TLCat.lift_unique (G : TLCat R δ ⥤ C) [G.Monoidal] [G.Linear R]
+theorem TLCat.lift_unique (G : TLCat R δ ⥤ C) [G.Monoidal] [G.Additive] [G.Linear R]
     (e : G.obj (TLCat.of 1) ≅ V) (he : SendsSelfDuality G V e) :
     ∃ i : G ≅ TLCat.lift R δ V hδ, NatTrans.IsMonoidal i.hom ∧
       i.hom.app (TLCat.of 1) = e.hom ≫ (TLCat.liftObjIso R δ V hδ).inv
@@ -565,6 +568,14 @@ category `δ • 𝟙 (𝟙_ C)` acts as `δ • 𝟙 V` from both sides (Tau Ce
 `TauCeti.circlesCommuteAt_smul_id`). *Needs:* §§2.6, 3.1; Tau Ceti
 `TauCeti.circlesCommuteAt_smul_id`; Mathlib `MonoidalLinear`, `Functor.Linear`, `ExactPairing`,
 `NatTrans.IsMonoidal`.
+
+**Checks.**
+
+- Without `[G.Additive]` TLCat.lift_unique is false. Over `R = 𝔽₂` with `δ = 0`, let `V = 𝔽₂²` with
+  `η = e₁ ⊗ e₂ + e₂ ⊗ e₁` and the dual evaluation, and let `E` be its lift. The functor sending `f`
+  to `E f ⊗ E f` is strong monoidal and commutes with scalars, because `r² = r` in `𝔽₂`, but it
+  sends the sum of `𝟙` and the cup–cap diagram on two strands to the sum of their images plus two
+  cross terms that do not cancel. It is therefore not isomorphic to a lift.
 
 ### 3.2 Pivotal and spherical instances
 
@@ -1493,10 +1504,12 @@ categories with `F(z_X) = z_(F X)` (through its structure maps) is a monoidal fu
 `C` with braiding `β`, construct the **super braiding** `β^s_(X,Y) = β_(X,Y) ∘ (1 − 2 • (p_X ⊗ p_Y))`, again symmetric
 (the Koszul sign rule); and, given `i ∈ R` with `i² = −1`, the braiding
 `β^i_(X,Y) = β_(X,Y) ∘ (1 + (i − 1) • (p_X ⊗ p_Y))` on `C^z`, which is a braiding (the pair of the
-sign 3-cocycle and `(a, b) ↦ i^(ab)` is an abelian 3-cocycle of `ℤ/2`) and is not symmetric. These
-are the graded forms of EGNO's `Vec_G^ω` (Example 2.3.8, p. 28) and of its abelian 3-cocycles
-`(ω, c)` (Exercise 8.4.3, equations (8.11), p. 204); twisting `Rep(G)` by a 3-cocycle of the
-character group of the centre is EGNO §8.27.5, p. 266.
+sign 3-cocycle and `(a, b) ↦ i^(ab)` is an abelian 3-cocycle of `ℤ/2`). Its double braiding
+`β^i_(Y,X) ∘ β^i_(X,Y)` is `1 − 2 • (p_X ⊗ p_Y)`, so it is symmetric exactly when every `p_X ⊗ p_Y`
+is `0`, for example when `z = 1`. These constructions are the graded forms of EGNO's `Vec_G^ω`
+(Example 2.3.8, p. 28) and of its abelian 3-cocycles `(ω, c)` (Exercise 8.4.3, equations (8.11),
+p. 204); twisting `Rep(G)` by a 3-cocycle of the character group of the centre is EGNO §8.27.5,
+p. 266.
 
 On `TL(R, δ)` the parity `z_n = (−1)ⁿ • 𝟙` is such an involution (natural since a diagram `n → m`
 has `n ≡ m (mod 2)`, §3.2's Check). Prove: there is an `R`-linear monoidal equivalence
@@ -1510,13 +1523,13 @@ Mathlib `MonoidalCategory`, `BraidedCategory`, `SymmetricCategory`, `Invertible`
 
 **Checks.**
 
-- In `TL(R, δ)^z` the original pair `(cup, cap)` satisfies the snakes only up to the sign `−1`; the
-  pair `(cup, −cap)` satisfies them, with circle `−δ`. Without the twist, `(cup, −cap)` has circle
-  `−δ` but fails both snakes.
+- For `R` nontrivial, in `TL(R, δ)^z` the original pair `(cup, cap)` satisfies the snakes only up to
+  the sign `−1`; the pair `(cup, −cap)` satisfies them, with circle `−δ`. Without the twist,
+  `(cup, −cap)` has circle `−δ` but fails both snakes.
 - `e_i ↦ −e_i` respects `e_i² = δ e_i` at `δ` and `−δ` (`(−e)² = e² = δ e = (−δ)(−e)`) and
   `e_i e_(i±1) e_i = e_i` (three signs), so the restriction to `End(of n)` is an algebra map.
 - `β^s` on `V ⊗ V` with `V` odd is `−β`, and `(β^s)² = 1`; `β^i` on `V ⊗ V` is `i β`, with square
-  `−1 ≠ 1`.
+  `−1`, which is not `1` unless `V ⊗ V` is a zero object (`2` is invertible).
 
 ### 8.4 The `SL₂` evaluation functor
 
@@ -1537,7 +1550,7 @@ sent to the super braiding `β^s` of §8.3. *Needs:* §§3.1a, 3.5, 3.6, 8.2, 8.
 
 - `ω(η) = ω(e₁, e₀) − ω(e₀, e₁) = −1 − 1 = −2`, and the snake
   `(𝟙 ⊗ ω)(η ⊗ 𝟙)(e₀) = ω(e₀, e₀) e₁ − ω(e₁, e₀) e₀ = e₀`. With `η' = e₀ ⊗ e₁ − e₁ ⊗ e₀` the circle
-  would be `+2`, but the snake gives `−1`: no rescaling of an `SL₂`-invariant self-duality of `V`
+  would be `+2`, but the snake gives `−1`, which is not `1` when `2 ≠ 0` in `R`: no rescaling of an `SL₂`-invariant self-duality of `V`
   changes the circle `−2`.
 - `1 + η ∘ ω` sends `e₀ ⊗ e₁` to `e₀ ⊗ e₁ + (e₁ ⊗ e₀ − e₀ ⊗ e₁) = e₁ ⊗ e₀` and fixes `e₀ ⊗ e₀`: it
   is the flip.
@@ -1550,7 +1563,8 @@ Let `R` be a commutative ring in which `2` is invertible. Compose the isomorphis
 generator to `V` with cap `−ω` and cup `η`, and each planar matching to `±` its image under `Γ`
 (the hom-modules of `Rep(SL₂)^z` are those of `Rep(SL₂)`). If `R` contains `i` with `i² = −1`,
 prove that `Γ⁺` sends the Kauffman braiding (§3.5) of `TL(R, 2)` at `A = i` to the braiding `β^i`
-of §8.3, so `Γ⁺` is braided; neither braiding is symmetric. The even parts are untwisted: on the
+of §8.3, so `Γ⁺` is braided; when `R` is nontrivial, neither braiding is symmetric (each squares
+to `−1` on `of 1 ⊗ of 1`, respectively on `V ⊗ V`). The even parts are untwisted: on the
 even parts of §8.6 the twisted associator is `1`, so §8.3's isomorphism restricts to an
 isomorphism of monoidal categories `TL(R, 2)_even ≅ TL(R, −2)_even`, under which `Γ⁺` and `Γ`
 agree.
@@ -1614,14 +1628,14 @@ on it, and `Γ` sends it into the full subcategory of `Rep(SL₂)` on which the 
 
 - `Hom((2, 0), (0, 0)) = 0` in TLDetCat R δ, matching `Hom_GL₂(V ⊗ V, 𝟙) = 0` (`ω` is
   `det`-equivariant, not invariant), while `Hom((2, 0), (0, 1))` is spanned by the cap.
-- `Sym^k V ⊗ D_a` and `Sym^k V ⊗ D_b` restrict to the same `SL₂`-module: restriction is not
-  injective on objects, which is why the grading by `a` is kept in the objects.
+- For `R` nontrivial and `a ≠ b`, `Sym^k V ⊗ D_a` and `Sym^k V ⊗ D_b` are not isomorphic but
+  restrict to the same `SL₂`-module: restriction is not injective on objects, which is why the grading by `a` is kept in the objects.
 - The even part of `TL(R, δ)` contains no diagram with an odd number of boundary points, and its
-  envelope contains no summand of `of 1`.
+  envelope contains no nonzero summand of `of 1`.
 
 ### Examples
 
-- `Γ(e₁) = η ∘ ω` on `V ⊗ V` has rank one and trace `−2`; `1 + Γ(e₁)` is the flip (§8.4), and
+- For `R` nontrivial, `Γ(e₁) = η ∘ ω` on `V ⊗ V` has rank one and trace `−2`; `1 + Γ(e₁)` is the flip (§8.4), and
   `−1 − Γ(e₁)`, the image of the Kauffman braiding at `A = −1`, is minus the flip, the super
   braiding of `V ⊗ V` with `V` odd.
 - `Ψ` sends the cap `(2, 0) → (0, 1)` to `ω : V ⊗ V → D_1`, and the circle on `(0, 0)`, the cup

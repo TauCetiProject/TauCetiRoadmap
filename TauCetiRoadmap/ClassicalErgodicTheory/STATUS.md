@@ -1,45 +1,62 @@
-<!--tauceti-status:v1 {"roadmap":"ClassicalErgodicTheory","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760","ts":"2026-12-14T02:32:06Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the Borel marker lemma in the form the roadmap states it","state":"partial"},{"id":"Layer 1","remaining":"Cesàro and density forms of weak mixing for maps, Markov-shift criteria, relative weak mixing and natural-extension transfer","state":"partial"},{"id":"Layer 2","remaining":"group-representation spectral measures, eigenfunction/atomless and Rajchman criteria, compact abelian group rotations, §§2.4–2.5","state":"partial"},{"id":"Layer 3","remaining":"suspension flows, flows defined almost everywhere, rates of mixing, remaining weak-mixing equivalences via time-t maps","state":"partial"},{"id":"Layer 4","remaining":"Abramov induced-map formula, relative entropy and Abramov-Rokhlin, countable-label SMB, amenable entropy (4.6-4.9)","state":"partial"},{"id":"Layer 5","remaining":"amenable entropy and pressure (5.6)","state":"partial"},{"id":"Layer 6","remaining":"Brin-Katok, Abramov's formula for flows and suspensions, measure entropy of toral endomorphisms","state":"partial"},{"id":"Layer 7","remaining":"amenable variational principle (7.4)","state":"partial"},{"id":"Layer 8","remaining":"structure of equilibrium sets, amenable equilibria, specification and Bowen uniqueness, Franco's flow version, RPF theorem","state":"partial"}],"readme_sha":"87ba03e3153a975ece2c9d0add408954b97a1aa41e0aa5257c35140a42ce7bc3","roadmap":"ClassicalErgodicTheory","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760"}-->
+<!--tauceti-status:v1 {"roadmap":"ClassicalErgodicTheory","to_sha":"454fb9bf9e66b47ee768e8cc4761c5f3cf6741db","ts":"2026-12-30T07:02:56Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Borel marker lemma (descriptive form), the interval-plus-atoms normal form of §0.9, conjugacy along automorphisms (§0.10), factor maps along homomorphisms (§0.11)","state":"partial"},{"id":"Layer 1","remaining":"Markov-shift mixing criteria, rotations of compact abelian groups, natural-extension transfer and relative weak mixing (§1.5)","state":"partial"},{"id":"Layer 2","remaining":"compact abelian rotations beyond the circle, §2.4, Følner-average criteria for weak mixing and Wiener's atom formula (§2.5), densities (§§2.5a–2.5b)","state":"partial"},{"id":"Layer 3","remaining":"eigenfunction and weak-mixing criteria for suspension flows (§3.3 items 2–3)","state":"partial"},{"id":"Layer 4","remaining":"relative entropy and Abramov–Rokhlin (§4.8), countable-label Shannon–McMillan–Breiman, amenable entropy (§§4.6, 4.7, 4.9)","state":"partial"},{"id":"Layer 5","remaining":"amenable entropy and pressure (§5.6)","state":"partial"},{"id":"Layer 6","remaining":"Abramov's formula for suspension flows","state":"partial"},{"id":"Layer 7","remaining":"amenable variational principle (§7.4)","state":"partial"},{"id":"Layer 8","remaining":"periodic-orbit measures and SFT corollaries of Bowen (§8.4), §8.3, Franco (§8.5), RPF Gibbs measure and §8.6 items 4–6, §§8.7–8.9","state":"partial"}],"readme_sha":"b69cc39f72c4c3742d701c6ea2306eb60a20543a5082a0f55b24afa5cf06f018","roadmap":"ClassicalErgodicTheory","to_sha":"454fb9bf9e66b47ee768e8cc4761c5f3cf6741db"}-->
 # Status: ClassicalErgodicTheory
 
-This file documents the status of the ClassicalErgodicTheory roadmap up until `2255146` (2026-12-14T02:32:06Z). There may have been subsequent updates.
+This file documents the status of the ClassicalErgodicTheory roadmap up until `454fb9b` (2026-12-30T07:02:56Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The variational principles for continuous maps and real flows are proved. Expansive systems have equilibrium states and measures of maximal entropy, and the spectral form of the Halmos–von Neumann theorem is proved. Every layer is partial; the amenable branch, Bowen uniqueness, Ruelle–Perron–Frobenius, Brin–Katok, the Abramov formulas and the spectral mixing criteria for maps are open.
+**At a glance.** These are proved:
+
+- the variational principles for maps and flows;
+- Bowen's uniqueness theorem;
+- the Ruelle–Perron–Frobenius theorem for one-sided subshifts of finite type, and Sinai's lemma for two-sided ones;
+- the Brin–Katok formula;
+- the spectral criteria for mixing;
+- the Følner mean ergodic theorem;
+- Mackey's point realisation for flows.
+
+Every layer is still partial. The amenable entropy branch (§§4.6, 4.9, 5.6, 7.4, 8.3) has not begun, and neither has the Gibbs-measure half of Ruelle–Perron–Frobenius.
 
 ### Named results
 
-- **The variational principle for pressure.** For a continuous map of a compact metric space and a continuous potential, topological pressure is the supremum, over invariant probabilities, of measure entropy plus the mean of the potential. It holds in the extended reals, and there is a matching form for [continuous real flows](https://taucetiproject.org/docs/TauCeti/Dynamics/Entropy/Pressure/Flow/Variational.html#Flow.flowTopologicalPressure_eq_iSup_measureEntropy_add_integral) ([`topologicalPressure_eq_iSup_measureEntropy_add_integral`](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/MeasureEntropy/Pressure/Variational.html#TauCeti.topologicalPressure_eq_iSup_measureEntropy_add_integral)).
-- **Existence of equilibrium states for expansive systems.** An expansive homeomorphism of a compact metric space has an equilibrium state for every continuous potential, and it has a measure of maximal entropy ([`IsExpansive.exists_isEquilibriumState`](https://taucetiproject.org/docs/TauCeti/Dynamics/Entropy/Pressure/Equilibrium/Expansive.html#TauCeti.IsExpansive.exists_isEquilibriumState)).
-- **The Halmos–von Neumann theorem, spectral form.** Two ergodic measure-preserving maps with discrete spectrum have unitarily equivalent Koopman isometries exactly when they have the same eigenvalues ([`koopman_linearIsometryEquiv_iff_eigenvalues_eq`](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/DiscreteSpectrum.html#TauCeti.koopman_linearIsometryEquiv_iff_eigenvalues_eq)).
-- **The Kolmogorov–Sinai generator theorem.** The entropy of a system equals the entropy rate of any finite-entropy generator ([`measureEntropy_eq_partitionEntropyRate_of_generator`](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/MeasureEntropy/Generator.html#TauCeti.measureEntropy_eq_partitionEntropyRate_of_generator)).
-- **The Rokhlin lemma.** An aperiodic invertible finite-measure system has, for every `n`, a set whose first `n` images are disjoint and cover all but `ε` of the space ([`exists_rokhlinTower_of_aperiodic`](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/Rokhlin.html#MeasureTheory.MeasurePreserving.exists_rokhlinTower_of_aperiodic)).
+- **The variational principle for pressure**: for a continuous map of a compact metric space, topological pressure is the supremum over invariant probabilities of measure entropy plus the mean of the potential. The same holds for continuous real flows ([`topologicalPressure_eq_iSup_measureEntropy_add_integral`](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/MeasureEntropy/Pressure/Variational.html#TauCeti.topologicalPressure_eq_iSup_measureEntropy_add_integral)).
+- **Bowen's theorem**: take an expansive homeomorphism with weak specification and a potential with the Bowen property. It has exactly one equilibrium state, and that state is an ergodic Gibbs measure ([`exists_forall_isEquilibriumState_iff_eq`](https://taucetiproject.org/docs/TauCeti/Dynamics/Entropy/Pressure/Gibbs/Ergodic.html#TauCeti.IsExpansive.exists_forall_isEquilibriumState_iff_eq)).
+- **The Ruelle–Perron–Frobenius theorem**: take a primitive one-sided subshift of finite type and a `d_θ`-Lipschitz potential. The Ruelle operator has unique positive eigendata (λ, h, ν), its normalised iterates converge to h∫f dν, and the pressure is log λ ([`exists_ruelleOperator_eigen`](https://taucetiproject.org/docs/TauCeti/Dynamics/SymbolicDynamics/FiniteType/RuelleOperator/PerronFrobenius.html#TauCeti.exists_ruelleOperator_eigen)).
+- **The Følner mean ergodic theorem**: for a unitary representation of a group, averages over a Følner family converge in norm to the projection onto the invariant vectors ([`tendsto_foelner_average_starProjection`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/MeanErgodic/Foelner.html#ContRepresentation.IsUnitary.tendsto_foelner_average_starProjection)). For measure-preserving actions the limit is the [conditional expectation onto the invariant σ-algebra](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/Action/FoelnerAverage.html#IsFoelner.tendsto_eLpNorm_average_smul_sub_condExp).
+- **Mackey's point realisation for ℝ**: a measurable family of measure-preserving maps that obeys the group law only almost everywhere agrees, time by time, with a genuine flow on a conull set. That flow is unique up to null sets ([`exists_conullFlow_realization`](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/ConullFlow/Realization.html#TauCeti.exists_conullFlow_realization)).
 
 ### Notable definitions and infrastructure
 
-- The [spectral measure of a linear isometry](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/LinearIsometry/SpectralMeasure.html#LinearIsometry.spectralMeasure) is a measure on the circle whose moments are the correlations of a vector. The [pure point subspace](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/LinearIsometry/PurePoint.html#LinearIsometry.purePointSubspace) splits the space into a pure point part and a continuous part. A vector lies in the continuous part exactly when its spectral measure has no atoms.
-- [`NaturalExtensionSpace`](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/NaturalExtension/Space.html#TauCeti.NaturalExtensionSpace) is the space of backward histories. Natural extensions built on it are unique up to isomorphism mod 0, have the same entropy as the map, and [commute with products](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/NaturalExtension/Prod.html#TauCeti.measurePreserving_naturalExtensionProdEquiv).
-- The [relatively independent joining](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/Action/Factor/RelativeProduct.html#TauCeti.relativeIndependentJoining) over a common factor is the planned basis for relative weak mixing.
+- [Suspension flows](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/SuspensionFlow/Basic.html#TauCeti.SuspensionSpace.instVAdd) are built under measurable roofs with no positive lower bound, and are [ergodic exactly when their base is](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/SuspensionFlow/Measure.html#TauCeti.ergodicVAdd_suspensionMeasure_iff). [Conull flows](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/ConullFlow/Basic.html#TauCeti.ConullFlow) carry them, and billiard-type flows, through the flow theory.
+- The [future map](https://taucetiproject.org/docs/TauCeti/Dynamics/SymbolicDynamics/FiniteType/TwoSided/Shift.html#TauCeti.sftFuture) and Sinai's lemma ([`exists_eq_sftFuture_add_coboundary`](https://taucetiproject.org/docs/TauCeti/Dynamics/SymbolicDynamics/FiniteType/TwoSided/Sinai.html#TauCeti.exists_eq_sftFuture_add_coboundary)) reduce two-sided Lipschitz potentials to one-sided ones. They are the bridge to two-sided thermodynamic formalism.
+- [Følner families of finite sets](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Group/Foelner/Count.html#TauCeti.isFoelner_count_iff) are characterised through cardinalities of translation boundaries. [Integer boxes](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Group/Foelner/Int.html#TauCeti.isAddFoelner_pi_int_Icc) whose sides tend to infinity are shown to be Følner. This is the input that the densities of §§2.5a–2.5b need.
 
 ### Roadmap coverage
 
-- **Layer 0** is partial, with only the Borel marker lemma in the form the roadmap states it outstanding.
-- **Layer 1** is partial. Mixing of all orders (§1.2) and the toral and Bernoulli examples are done. Missing are the Cesàro and density forms of weak mixing for maps, the Markov-shift criteria, and relative weak mixing together with its transfer to natural extensions.
-- **Layer 2** is partial. Spectral measures of isometries and Wiener's lemma (§§2.1–2.2) are done. From §2.3, the eigenvalue theory of ergodic maps, the pure point/continuous decomposition, discrete spectrum, circle rotations and Halmos–von Neumann are done. Still missing are spectral measures of group representations, the weak-mixing and Rajchman criteria, rotations of general compact abelian groups, and all of §§2.4–2.5.
-- **Layer 3** is partial. The eigenfunction criterion for weak mixing of ℝ-actions is in place. Suspension flows, flows defined almost everywhere and rates of mixing are absent.
-- **Layer 4** is partial. §§4.0–4.3 are done, and K-systems are mixing of all orders. Abramov's formula exists only as worked checks. Relative entropy, countable-label Shannon–McMillan–Breiman and the amenable sections are not established here.
+- **Layer 0** is partial. §§0.1–0.8 are done, and so is §0.9 except the interval-plus-atoms normal form. The descriptive Borel marker lemma, §0.10 and §0.11 are missing.
+- **Layer 1** is partial. Markov-shift criteria, general compact abelian rotations, natural-extension transfer and relative weak mixing (§1.5) are missing.
+- **Layer 2** is partial:
+  - §§2.1–2.3 are done apart from compact abelian rotations other than the circle.
+  - The first half of §2.5 is done, the mean ergodic theorem with its specialisations.
+  - §2.4, the second half of §2.5 and §§2.5a–2.5b are untouched.
+- **Layer 3** is done except §3.3 items 2–3.
+- **Layer 4** is partial. Relative entropy and Abramov–Rokhlin (§4.8), countable-label Shannon–McMillan–Breiman and the amenable sections are missing.
 - **Layers 5 and 7** are done apart from their amenable sections, §5.6 and §7.4.
-- **Layer 6** has upper semicontinuity for expansive maps and Jacobs' formula. It lacks Brin–Katok, Abramov's formula for flows and the measure entropy of toral endomorphisms.
-- **Layer 8** has existence for expansive systems. §§8.2–8.6 are missing.
+- **Layer 6** is done except Abramov's formula for suspension flows.
+- **Layer 8** is partial:
+  - §§8.1–8.2 are done.
+  - In §8.4, Bowen's theorem is done. The periodic-orbit measures, the periodic-orbit formula for pressure and the subshift-of-finite-type corollaries are not.
+  - In §8.6, items 1–3 and the cohomology half of item 5 are done.
+  - §8.3, §8.5, the rest of §8.6 and §§8.7–8.9 are missing.
 
 ## The frontier
 
-- **Spectral criteria for weak mixing and mixing** (§2.3, items 1–2): the atom characterisation of the continuous subspace is in place. What remains is weak mixing of a map as having only constant eigenfunctions, or atomless spectral measures on mean-zero functions, and mixing as those measures being Rajchman. The ℝ-action version of the [eigenfunction criterion](https://taucetiproject.org/docs/TauCeti/Dynamics/Ergodic/Action/WeakMixing/Koopman.html#MeasureTheory.Measure.isWeaklyMixing_iff_forall_eigenfunction) is a model.
-- **Abramov's formula for induced maps** (§4.4): induced maps, towers and worked checks exist, but the theorem does not. The Abramov–Rokhlin formula (§4.8) also needs relative measure entropy, which is not established here.
-- **Brin–Katok and toral measure entropy** (§§6.3–6.4): neither has landed; the L¹ Shannon–McMillan–Breiman theorem and the toral topological upper bound are available inputs.
-- **Bowen's uniqueness theorem** (§8.4): it needs specification with periodic shadowing and Gibbs measures for maps. Franco's flow version (§8.5) waits on it. The Ruelle–Perron–Frobenius theorem is not established here either.
-- **The amenable branch** (§§4.6–4.10, 5.6, 7.4, 8.3): no action entropy, Følner limit lemma or action pressure yet.
+- **Gibbs measures from the eigentriple** (§8.6 item 4): prove that hν is the invariant Gibbs equilibrium state. Then come the two-sided equilibrium state as a natural extension (item 5) and the derivative of pressure (item 6).
+- **Completing Bowen's theorem** (§8.4): the periodic-orbit measures converging weakly to the equilibrium state, the periodic-orbit formula for pressure, and unique equilibrium states for irreducible subshifts of finite type. After that comes Franco's version for flows (§8.5).
+- **Averaged weak mixing and densities** (§§2.5–2.5b): with the Følner mean ergodic theorem in place, what remains is weak mixing through Følner averages of correlations, convergence along density-one sets, Wiener's atom formula, and upper and upper Banach densities.
+- **Eigenfunctions of suspension flows** (§3.3 items 2–3): the cohomological equation g∘T = e^{2πiαr}g and the weak-mixing criterion it gives have not landed.
+- **Abramov's suspension formula and relative entropy** (§§6.4, 4.8): h(ϕ1) = h(T)/∫r dμ has not landed, and no relative measure entropy exists yet.

@@ -29,8 +29,9 @@ interpretation of the residue field and value group, and the finitely ramified A
 SaturationAndQuantifierElimination, which supplies saturated extensions, model completeness,
 quantifier elimination tests, the theory of `ℤ`-groups and decidability; and on
 LocalFieldsRamificationPartII, which supplies henselization, coarsening and Krasner's lemma. It
-feeds two planned roadmaps of the same series: GaloisCharacterizationOfPadicallyClosedFields,
-which proves the converse of Layer 7, and CiFieldsAndArtinsConjecture. It is the general form of
+feeds GaloisCharacterizationOfPadicallyClosedFields, which proves the converse of Layer 7 for
+`ℚ_p` (`G_K ≅ G_{ℚ_p}` implies `K ≡ ℚ_p`), and the planned roadmap CiFieldsAndArtinsConjecture of
+the same series. It is the general form of
 the Macintyre elimination that LogicAndDefinabilityInNumberTheory states over a fixed finite
 extension of `ℚ_p`.
 
@@ -481,8 +482,8 @@ absolute Galois groups of p-adically closed fields are exactly those of the fini
   has finitely many extensions `K₀(θ₁), …, K₀(θ_m)` of degree at most `n`, and the sentence
   "every monic polynomial of degree `n` has a root in some `K(θ_i)`" holds in `K₀`, hence in `K`
   since `K₀ ≼ K`; so `K̄ = K·ℚᵃˡᵍ`.
-- `G_{K₀} ≅ G_F` is the decompletion of LocalFieldsRamificationPartII §4.1 for the henselian
-  field `K₀` of height one.
+- `G_{K₀} ≅ G_F` is LocalFieldsRamificationPartII §4.6 for the henselian field `K₀` of height
+  one, whose completion is `F`: restriction `G_F → G_{K₀}` is an isomorphism.
 
 **Checks.**
 
@@ -493,17 +494,17 @@ absolute Galois groups of p-adically closed fields are exactly those of the fini
 
 ### Dependencies
 
-Mathlib `Field.absoluteGaloisGroup`; LocalFieldsRamificationPartII §4.1; Completed/LocalGaloisGroups;
-Layer 3.
+Mathlib `Field.absoluteGaloisGroup`; LocalFieldsRamificationPartII §4.6;
+Completed/LocalGaloisGroups; Layer 3.
 
 ## Downstream consumers
 
-GaloisCharacterizationOfPadicallyClosedFields and CiFieldsAndArtinsConjecture are planned roadmaps
-of the same series.
+CiFieldsAndArtinsConjecture is a planned roadmap of the same series.
 
-- **GaloisCharacterizationOfPadicallyClosedFields.** Layer 7 as the direction it reverses: a field
-  whose absolute Galois group is an open subgroup of `G_{ℚ_p}` is p-adically closed. Layer 5's
-  uniqueness and definability of the p-valuation (Thm. 6.15).
+- **GaloisCharacterizationOfPadicallyClosedFields.** Layer 7 for the easy direction of its Main
+  Theorem, `K ≡ ℚ_p ⇒ G_K ≅ G_{ℚ_p}`, and §§1.1, 3.3 for the fields elementarily equivalent to
+  `ℚ_p`: the p-adically closed fields of p-rank `1`; for each, the relative algebraic closure of
+  `ℚ` is the henselization of `ℚ` at `p`. It proves the converse, `G_K ≅ G_{ℚ_p} ⇒ K ≡ ℚ_p`.
 - **CiFieldsAndArtinsConjecture.** Layer 3 for the models of `Th(ℚ_p)` and their fixed-prime
   theory.
 - **LogicAndDefinabilityInNumberTheory.** Its §2.2 states Macintyre's elimination over a fixed
@@ -533,12 +534,16 @@ Boundaries:
 - **SaturationAndQuantifierElimination** owns saturation, back-and-forth, quantifier elimination
   and model completeness tests, the theory of `ℤ`-groups and decidability.
 - **LocalFieldsRamificationPartII** owns henselization, composition and coarsening of valuations,
-  and Krasner's lemma with decompletion.
+  Krasner's lemma with decompletion, and the comparison `G_K ≅ G_K̂` for a henselian field of height
+  one and its completion.
 - **LogicAndDefinabilityInNumberTheory** owns Macintyre's elimination, cell decomposition and
   dimension theory over a fixed finite extension of `ℚ_p` in its language with coefficients from
   `F`, and the Denef–Pas language.
 - **MassFormula** owns the counting and finiteness of totally ramified extensions of a local field.
-- The converse of Layer 7, the Galois characterization, is GaloisCharacterizationOfPadicallyClosedFields'.
+- The converse of Layer 7 for `ℚ_p`, that `G_K ≅ G_{ℚ_p}` implies `K ≡ ℚ_p`, is
+  GaloisCharacterizationOfPadicallyClosedFields'. The converse for finite extensions `F ≠ ℚ_p`, that
+  `G_K` isomorphic to an open subgroup of `G_{ℚ_p}` implies `K` p-adically closed, is not built in
+  either roadmap.
 - Real closed fields are RealAlgebraicGeometry's; nothing about orderings is treated here.
 
 ## Exact supplier contracts
@@ -560,7 +565,8 @@ enumerable theories (4.3).
 ### From LocalFieldsRamificationPartII
 
 §1.3: the henselization of a valued field, immediate, with its universal property. §4.1: Krasner's
-lemma over a henselian base and decompletion in height one. §5.1: composition and coarsening of
+lemma over a henselian base and decompletion in height one. §4.6: for `K` henselian of height one,
+restriction `G_K̂ → G_K` is an isomorphism (Layer 7). §5.1: composition and coarsening of
 valuation subrings.
 
 ### From MassFormula and Completed/LocalFieldsRamification

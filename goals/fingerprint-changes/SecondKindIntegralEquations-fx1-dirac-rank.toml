@@ -1,0 +1,7 @@
+[[section]]
+key = "SecondKindIntegralEquations.1.2"
+from_fp = "ebb8dc0ed617"
+to_fp = "58a5f4450b9d"
+fp_rule = 1
+kind = "strengthened"
+note = "Require verifying the rank-zero Dirac case when the sampled kernel column vanishes."

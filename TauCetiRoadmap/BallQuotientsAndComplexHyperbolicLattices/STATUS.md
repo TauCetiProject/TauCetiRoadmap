@@ -1,53 +1,51 @@
-<!--tauceti-status:v1 {"roadmap":"BallQuotientsAndComplexHyperbolicLattices","to_sha":"b1f62893dc0edf54f08fcd82ee0a71ad9ed3fd70","ts":"2026-12-16T08:48:43Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"chart into projective space, G/K homeomorphism, KAK on the ball and unimodularity, Ad vs supplier's Ad, boundary stabilisers and Heisenberg group (1.5)","state":"partial"},{"id":"Layer 2","remaining":"omega as closed (1,1)-form, volume density, Ricci form and curvature (2.3), ballDist as Riemannian distance with geodesics and completeness (2.4)","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"},{"id":"Layer 12","state":"untouched"}],"readme_sha":"4dba4a38567497b874019c28840a0a2fa998c7003e912d12b83c01e0012a8c6c","roadmap":"BallQuotientsAndComplexHyperbolicLattices","to_sha":"b1f62893dc0edf54f08fcd82ee0a71ad9ed3fd70"}-->
+<!--tauceti-status:v1 {"roadmap":"BallQuotientsAndComplexHyperbolicLattices","to_sha":"14737300615988e4a23e528695ecfb9b40c5c189","ts":"2026-12-28T18:21:26Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Ad vs the supplier's Ad on sl(n+1) (1.2); comparison of P = N⋊(M×A) with the supplier's minimal parabolic datum (1.5)","state":"partial"},{"id":"Layer 2","remaining":"uniqueness of invariant Kähler forms up to a constant (2.3); n = 1 comparison with the half-plane metric (2.2)","state":"partial"},{"id":"Layer 3","remaining":"totally geodesic complex submanifolds through a point and their classification (3.2, 3.3)","state":"partial"},{"id":"Layer 4","remaining":"horoball displacement estimates (4.2), parabolic vs loxodromic in discrete groups (4.3), Margulis lemma (4.4), discrete groups fixing a boundary point (4.5)","state":"partial"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","remaining":"cusp structure theorem (6.1), finite presentation (6.2), neat lattices in PU(1,n) (6.4)","state":"partial"},{"id":"Layer 7","remaining":"the analytic space of the quotient, torsion-free quotients as Kähler manifolds, finite quotients, n = 1; only freeness of torsion-free actions is proved","state":"partial"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"},{"id":"Layer 12","state":"untouched"}],"readme_sha":"507bf8a896cced0061e5253a1317c21f1e4919da09e277571499c34b3f03443b","roadmap":"BallQuotientsAndComplexHyperbolicLattices","to_sha":"14737300615988e4a23e528695ecfb9b40c5c189"}-->
 # Status: BallQuotientsAndComplexHyperbolicLattices
 
-This file documents the status of the BallQuotientsAndComplexHyperbolicLattices roadmap up until `b1f6289` (2026-12-16T08:48:43Z). There may have been subsequent updates.
+This file documents the status of the BallQuotientsAndComplexHyperbolicLattices roadmap up until `1473730` (2026-12-28T18:21:26Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The biholomorphism group of the ball is identified with PU(1, n). The invariant Kähler metric, the invariant distance and the Schwarz–Pick contraction are proved, and so is the case n = 1, PSL(2, ℝ) ≅ PU(1, 1). Layers 1 and 2 are still partial: the projective model, G/K, the Cartan decomposition on the ball, the boundary structure, curvature and the Riemannian meaning of the distance are open. Layers 3–12 have not begun.
+**At a glance.** Layer 5, lattices in PU(1, n) and the volume of their quotients, is done. Layer 2 is now done apart from two small items, and Layers 1, 3 and 4 are partial but largely in place: the group and its boundary, sub-balls, and the classification of isometries. Of Layer 6 only Selberg's lemma is proved, Layer 7 has a single ingredient, and Layers 8–12 have not begun.
 
 ### Named results
 
-- **PU(1, n) is the biholomorphism group of the ball**: a map restricts to a biholomorphism of the open unit ball exactly when it agrees there with the fractional linear map of an element of U(1, n), and that element is unique up to a unit scalar ([`biholomorphic_ball_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Biholomorphism.html#TauCeti.Matrix.indefiniteUnitaryGroup.biholomorphic_ball_iff)).
-- **Invariance of the Kähler metric**: the Levi form of −log(1 − |w|²) is preserved by every element of U(1, n), because the potential changes by a pluriharmonic term log‖a + bᵀw‖² ([`leviForm_neg_log_one_sub_norm_sq_ballMap`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/KahlerPotential.html#Matrix.GeneralLinearGroup.leviForm_neg_log_one_sub_norm_sq_ballMap)). Its coefficients, its determinant (1 − |w|²)^−(n+1) and its Siegel-model counterpart under the Cayley transform are computed too.
-- **The Schwarz–Pick contraction between balls**: no holomorphic map from one complex ball into another, of any dimensions, increases the closed-form distance ([`ballDist_le_ballDist_of_mapsTo_ball`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/SchwarzPick.html#TauCeti.ballDist_le_ballDist_of_mapsTo_ball)), and U(1, n) [preserves that distance](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Isometry.html#Matrix.GeneralLinearGroup.ballDist_ballMap).
-- **PSL(2, ℝ) ≅ PU(1, 1)**: conjugation by the Cayley matrix is an isomorphism of topological groups, and it intertwines the action on the disc with the Möbius action on the upper half-plane ([`pslEquivProjectiveIndefiniteUnitaryGroup`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/PSL2R.html#TauCeti.Matrix.pslEquivProjectiveIndefiniteUnitaryGroup)).
-- **The spectrum of the conjugation representation**: when the characteristic polynomial of g in U(p, q) splits, the eigenvalues of Ad([g]) are the ratios λ/μ of eigenvalues of g, counted with multiplicity ([`charpoly_innerAut_mk`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/IndefiniteUnitaryGroup/Projective.html#TauCeti.Matrix.ProjectiveIndefiniteUnitaryGroup.charpoly_innerAut_mk)). The roadmap defines neatness through exactly these eigenvalues.
+- **PU(1, n) is the automorphism group of the ball**: a map is a biholomorphism of the ball exactly when it is the fractional linear map of an element of U(1, n), unique in PU(1, n) ([`biholomorphic_ball_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Biholomorphism.html#TauCeti.Matrix.indefiniteUnitaryGroup.biholomorphic_ball_iff)). These maps are also exactly the holomorphic isometries of the complex hyperbolic metric ([`exists_unitaryToIsom_eq_iff`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Ball/Isometry.html#TauCeti.ComplexUnitBall.exists_unitaryToIsom_eq_iff)).
+- **The curvature of the ball**: the holomorphic sectional curvature is −2, the sectional curvatures lie in [−2, −1/2], and the curvature tensor is −1/2 times the Fubini–Study tensor ([`curvatureFourTensor_eq_smul_fubiniStudy`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Ball/Curvature.html#TauCeti.ComplexUnitBall.curvatureFourTensor_eq_smul_fubiniStudy)). The metric is Kähler–Einstein, with Ricci tensor −(n + 1)g ([`ricciTensor_eq`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Ball/Curvature.html#TauCeti.ComplexUnitBall.ricciTensor_eq)).
+- **The classification of isometries**: every nontrivial element is exactly one of elliptic, parabolic or loxodromic ([`isElliptic_or_isParabolic_or_isLoxodromic`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Classification/Basic.html#TauCeti.Matrix.ProjectiveIndefiniteUnitaryGroup.isElliptic_or_isParabolic_or_isLoxodromic)). The loxodromic elements are exactly those of positive translation length.
+- **Lattices are the discrete groups whose quotients have finite volume**: for the Haar measure normalised by the invariant volume, the covolume is the volume of the quotient of the ball ([`isLattice_iff_discreteTopology_and_covolume_ball_lt_top`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Covolume.html#TauCeti.Matrix.ProjectiveIndefiniteUnitaryGroup.isLattice_iff_discreteTopology_and_covolume_ball_lt_top)).
+- **Selberg's lemma in eigenvalue form**: over any field, a finitely generated linear group has a normal subgroup of finite index in which the eigenvalues of each element generate a group with no nontrivial root of unity ([`selberg_lemma`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Neat/Selberg.html#TauCeti.selberg_lemma)). In characteristic zero that subgroup is torsion-free.
 
 ### Notable definitions and infrastructure
 
-- **The fractional linear map** ([`ballMap`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Ball.html#Matrix.GeneralLinearGroup.ballMap)) is defined for every invertible matrix and is smooth wherever its denominator does not vanish. The action, the biholomorphism theorem and the polarized transformation rule for 1 − ⟪w, w′⟫ are all stated through it.
-- **The closed-form distance** ([`ballDist`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Euclidean/BallDist.html#TauCeti.ballDist)) is the README's expression √2·arcosh(|1 − ⟪w, w′⟫|/√((1 − |w|²)(1 − |w′|²))). It is symmetric and nonnegative, and its value at the origin is √2·artanh|w|.
-- **The projective indefinite unitary group** ([`ProjectiveIndefiniteUnitaryGroup`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/IndefiniteUnitaryGroup/Projective.html#TauCeti.Matrix.ProjectiveIndefiniteUnitaryGroup)) is U(p, q) modulo the unit scalars. It is Hausdorff, and Ad embeds it as a closed subset.
+- **The ball as a Kähler manifold** ([`kahlerForm`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Ball/KahlerForm.html#TauCeti.ComplexUnitBall.kahlerForm)): ω = −i∂∂̄ log(1 − ‖x‖²) is a closed, invariant Kähler form. Its volume is [2ⁿ(1 − ‖x‖²)^−(n+1) times Lebesgue measure](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Ball/Volume.html#TauCeti.ComplexUnitBall.riemannianVolume_eq_withDensity), and the covolume theorems are stated in it.
+- **The ball as a complete Riemannian manifold**: the Riemannian distance [is the closed-form `ballDist`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Ball/Distance.html#TauCeti.ComplexUnitBall.riemannianEDist_eq_ofReal_ballDist), closed balls are compact, and [any two points are joined by a unique geodesic](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Complex/Ball/Geodesic.html#TauCeti.ComplexUnitBall.existsUnique_isGeodesicCurve), a U(1, n)-translate of a radial line.
+- **Sub-balls** ([`IsSubBall`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/SubBall/Basic.html#TauCeti.IsSubBall)): these are the nonempty affine sections of the ball, and PU(1, n) acts transitively on those of each dimension. The stabiliser of a sub-ball [maps onto PU(1, m) with compact kernel](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/SubBall/Restriction.html#TauCeti.IsSubBall.exists_continuous_surjective_isCompact_ker). The fixed set of an element with an interior fixed point is a proper sub-ball.
 
 ### Roadmap coverage
 
-**Layer 1 is partial.**
-- §1.1 is essentially done.
-- §1.2 lacks the comparison of Ad with the supplier's adjoint representation on 𝔰𝔩ₙ₊₁.
-- §1.3 has the Siegel model and the Cayley transform, but not the chart into projective space.
-- §1.4 has the action, transitivity, the kernel and the stabiliser of the origin. A polar decomposition of U(p, q) is present ([`existsUnique_fromBlocksHom_mul_exp`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Polar.html#TauCeti.Matrix.indefiniteUnitaryGroup.existsUnique_fromBlocksHom_mul_exp)), but G/K ≅ B, the KAK form on the ball and unimodularity are not.
-- §1.5 is untouched.
-- §1.6 is done.
-
-**Layer 2 is partial.**
-- §2.1 is done.
-- §2.2 has the Levi-form coefficients, the determinant, invariance and the Siegel form. It lacks ω as a closed real (1,1)-form identified with the supplier's metric, the volume density, and the comparison with the Poincaré metric for n = 1.
-- §2.3 is untouched.
-- §2.4 has the distance formula and its invariance. It lacks the identification with the Riemannian distance, the geodesics and completeness.
-- §2.5 is done in its distance form.
-
-**Layers 3–12 are untouched.**
+- **Layer 5 is done.**
+- **Layer 2 is done except for two items.**
+  - §2.3 lacks the uniqueness of invariant Kähler forms up to a constant.
+  - §2.2 lacks the n = 1 comparison with the half-plane metric (dx² + dy²)/(2y²).
+  - §§2.1, 2.4 and 2.5 are done.
+- **Layer 1 is done except for two comparisons with the supplier**: Ad against the adjoint representation on 𝔰𝔩ₙ₊₁ (§1.2), and P = N ⋊ (M × A) against the minimal parabolic datum (§1.5).
+- **Layer 3 is partial.** §§3.1 and 3.4 are done. The totally geodesic statements (§§3.2–3.3) have not started.
+- **Layer 4 is partial.**
+  - §4.1 is done.
+  - §4.2 has displacement bounds but not the horoball estimate.
+  - §§4.3–4.5 have not started.
+- **Layer 6 is partial.** §6.3 is done. §§6.1, 6.2 and 6.4 (cusps, finite presentation, neat lattices) have not started.
+- **Layer 7 is partial**: only the freeness of torsion-free discrete actions is proved.
+- **Layers 8–12 are untouched.**
 
 ## The frontier
 
-- **Ricci form and curvature (§2.3)**: Ric(ω) = −(n + 1)ω follows from the determinant formula that is already proved. Holomorphic sectional curvature −2 and the uniqueness of invariant Kähler forms are still to come.
-- **ω as a Kähler form and its Riemannian distance (§§2.2, 2.4)**: put the Levi form into ComplexKahlerGeometry's form carrier, prove it closed, and show that `ballDist` is its Riemannian distance. Neither the triangle inequality nor the geodesics through 0 are yet in the tree.
-- **Ad versus the supplier's Ad (§1.2)**: on 𝔰𝔩ₙ₊₁(ℂ), show that Ad is the complexification of RealSemisimpleLieGroups' adjoint representation. This is the last open item of §1.2.
-- **The projective model, G/K and the Cartan decomposition (§§1.3–1.4)**: identify w ↦ [1 : w] with the inverse affine chart, prove G/K ≅ B, read the KAK decomposition on the ball and deduce unimodularity.
-- **Boundary structure (§1.5)**: the boundary stabilisers, the Heisenberg group N and the horoballs {ρ > c} in the Siegel model. These open Layer 4.
+- **Invariant Kähler forms (§2.3)**: show that every G-invariant Kähler form is cω with c > 0. That closes Layer 2, apart from the n = 1 comparison.
+- **Horoball displacement estimates (§4.2)**: show that the points a parabolic element fixing ∞ moves by less than ε lie in a horoball. Also show that a vertical translation displaces by √2 arcsinh(|t|/(2ρ)).
+- **Parabolic against loxodromic (§4.3)**: show that in a discrete group these share no fixed point, so cusp stabilisers lie in M·N.
+- **The Margulis lemma (§4.4)**: this needs the Zassenhaus neighbourhood and the covering argument. A Zassenhaus commutator bound, the properness of the orbit map and a Margulis lemma for Fuchsian groups are already in the tree.
+- **Totally geodesic subvarieties (§§3.2–3.3)**: prove that a sub-ball is determined by a point and its tangent space there, then prove the classification. Geodesic completeness and unique geodesics are now available. The second fundamental form comes from RiemannianGeometry.

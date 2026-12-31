@@ -51,10 +51,11 @@ continuous characters, its descent to degree-one classes (`TauCeti.ContCohomolog
 its identities, the class-level `D₁₆` pullback formula, its transport to a quadratic field extension
 (`TauCeti.galoisEvens`) and the index-two exact sequence.
 
-One family of headline theorems remains, and it is stated below (Layer 11 of `README.md`): the
+Two families of theorems remain, and they are stated below (Layer 11 of `README.md`): the
 independence of `cd_p` and `scd_p` from the extra coefficient universe of Tau Ceti's invariants,
 between the value `v = u` used by the Tau Ceti theorems on subgroups and the value `v = 0`, which
-quantifies over the same coefficient universe.
+quantifies over the same coefficient universe (11.2), and the bound `cd_p G_K ≤ 1` for a field `K`
+of characteristic `p` (11.9).
 
 One headline theorem is not statable at the pins. The general Evens norm
 `H^{2q}(U, A) → H^{2lq}(G, A)` of an open subgroup `U` of index `l` with coefficients in a discrete
@@ -93,7 +94,6 @@ universe u v
 namespace TauCetiRoadmap.ProfiniteCohomology
 
 open CategoryTheory
-open TauCeti.ContinuousCohomology (continuousCohomologyFunctor)
 
 /-! ## Layer 0: discrete modules and continuous sections -/
 
@@ -113,13 +113,12 @@ abbrev TopRep (R : Type v) [Ring R] [TopologicalSpace R] (G : Type u) [Monoid G]
   _root_.TopRep.{u} R G
 
 /-- **Coefficient maps**: the map `Hⁿ(G, X) ⟶ Hⁿ(G, Y)` induced by a morphism `f : X ⟶ Y` of
-coefficient objects, Mathlib's `ContinuousCohomology.map` at the identity of `G`. It is Tau Ceti's
-`TauCeti.ContinuousCohomology.coeffMap`. -/
+coefficient objects, the value at `f` of Mathlib's functor `continuousCohomologyFunctor R G n`. -/
 noncomputable abbrev coeffMap (R : Type v) [CommRing R] [TopologicalSpace R] {G : Type u} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] {X Y : TopRep R G} (f : X ⟶ Y) (n : ℕ) :
     (continuousCohomologyFunctor R G n).obj X ⟶
       (continuousCohomologyFunctor R G n).obj Y :=
-  TauCeti.ContinuousCohomology.coeffMap f n
+  (continuousCohomologyFunctor R G n).map f
 
 /-- **The class of a homogeneous cocycle**: for a homogeneous continuous `n`-cochain `a` of `X`
 with vanishing differential, its class in `Hⁿ(G, X)`. It is Tau Ceti's `TopRep.cochainClass`, the
@@ -315,6 +314,17 @@ theorem abelianizationProPClass_generates (p : ℕ) [Fact p.Prime] (G : Type u) 
       Nat.card (H2 (G ⧸ V) (Additive (abelianizationProP p G V))) =
         p ^ padicValNat p (Nat.card (G ⧸ V)) :=
   TauCeti.abelianizationProPClass_generates Fact.out hG hV
+
+/-- **`cd_p G_K ≤ 1` in characteristic `p`** (README 11.9; Serre, *Galois Cohomology*, II §2.2,
+Proposition 3). For a field `K` of characteristic `p`, the absolute Galois group has
+`p`-cohomological dimension at most one. Route: additive Hilbert 90 in every degree, the
+Artin–Schreier sequence `0 → ℤ/p → Kˢ → Kˢ → 0` giving `H²(G_K, ℤ/p) = 0` for every such field,
+and a Sylow pro-`p` subgroup `P ≅ G_{K'}` with `cd_p G_K = cd_p P` and Tau Ceti's pro-`p`
+criterion. -/
+theorem cohomologicalDimensionAt_absoluteGaloisGroup_le_one_of_charP (p : ℕ) [Fact p.Prime]
+    (K : Type u) [Field K] [CharP K p] :
+    cd_p p (Field.absoluteGaloisGroup K) ≤ 1 := by
+  sorry
 
 /-! ## Layer 12: the graded cup product in all degrees -/
 

@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.InformationTheory.Coding.Krawtchouk
+import TauCeti.InformationTheory.Coding.Krawtchouk.Basic
 
 /-!
 # Delsarte theory of codes and designs: target signatures

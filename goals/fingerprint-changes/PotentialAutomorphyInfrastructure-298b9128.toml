@@ -1,0 +1,23 @@
+[[section]]
+key = "PotentialAutomorphyInfrastructure.0.4"
+from_fp = "820058d17399"
+to_fp = "d2a80b8b93cc"
+fp_rule = 1
+kind = "editorial"
+note = "Needs gains HomogeneousBorelWeilBott 4.5 and 7.1-7.2, which prove freeness, base change and the closed-bottom-alcove statements for every split group, and the last interface item says that it is their case GL_n; statements unchanged, nothing removed."
+
+[[section]]
+key = "PotentialAutomorphyInfrastructure.0.6"
+from_fp = "56a9d62ce556"
+to_fp = "b0ea8a138b91"
+fp_rule = 1
+kind = "editorial"
+note = "Needs gains HomogeneousBorelWeilBott 7.1-7.2, whose case GL_n over O is this duality; statement unchanged, nothing removed."
+
+[[roadmap]]
+roadmap = "PotentialAutomorphyInfrastructure"
+kind = "editorial"
+fp_rule = 1
+sections = 14
+digest = "9509fb5c6c5bb1f34b8264fa9e715e8ff3f07697613733ae834089f7d6baabba"
+note = "The Dependencies paragraph of Layer 0 gains HomogeneousBorelWeilBott 4.5 and 7.1-7.2, which 0.4 and 0.6 already cite; the statements of these sections are unchanged and nothing is removed."

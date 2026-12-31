@@ -83,10 +83,10 @@ theorem numerical_completeIntersection_criterion (C R T : Type*)
     [Module.Finite C T] [Module.Flat C T]
     (r : R →ₐ[C] T) (hr : Function.Surjective r)
     (ε : R →ₐ[C] C) (δ : T →ₐ[C] C) (hcompat : δ.comp r = ε)
-    (hη : Ideal.map δ.toRingHom (Submodule.annihilator (RingHom.ker δ)) ≠ ⊥) :
-    let η := Ideal.map δ.toRingHom (Submodule.annihilator (RingHom.ker δ))
-    Module.length C (C ⧸ η) ≤ Module.length C (RingHom.ker ε).Cotangent ∧
-      (Module.length C (RingHom.ker ε).Cotangent = Module.length C (C ⧸ η) ↔
+    (hη : Ideal.map δ.toRingHom (Submodule.annihilator (RingHom.ker δ.toRingHom)) ≠ ⊥) :
+    let η := Ideal.map δ.toRingHom (Submodule.annihilator (RingHom.ker δ.toRingHom))
+    Module.length C (C ⧸ η) ≤ Module.length C (RingHom.ker ε.toRingHom).Cotangent ∧
+      (Module.length C (RingHom.ker ε.toRingHom).Cotangent = Module.length C (C ⧸ η) ↔
         Function.Bijective r ∧ IsRelativeCompleteIntersection C R ∧
           IsRelativeCompleteIntersection C T) := by
   sorry
