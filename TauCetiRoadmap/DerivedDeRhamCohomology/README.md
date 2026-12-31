@@ -614,8 +614,6 @@ layer; Mathlib `KaehlerDifferential`, `Derivation`, `Algebra.FormallySmooth`,
 - For `R = k[t², t³]` localised at the origin, over a perfect `k`, the derivations into `κ = k` form a
   space of dimension `2 > 1 = trdeg_k R`, so `R` is not regular and has no finite p-basis.
 
-||||||| 7b4807105
-
 ### Examples
 
 The identity map has zero cotangent complex. A polynomial line has one degree-zero generator. The
