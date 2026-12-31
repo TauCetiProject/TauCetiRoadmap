@@ -20,6 +20,8 @@ headline theorems are:
 - the Medina–Revoy theorem: over a field of characteristic zero, a finite-dimensional
   indecomposable quadratic Lie algebra is simple, one-dimensional, or a double extension of a
   quadratic Lie algebra by a simple or a one-dimensional Lie algebra;
+- the Lorentzian classification: a real indecomposable quadratic Lie algebra of Lorentzian
+  signature is one-dimensional, `sl(2, ℝ)`, or an oscillator algebra;
 - a description of the nilpotent case: the nilpotent quadratic Lie algebras with
   `d` generators and nilpotency index `t` are exactly the quotients `n_{d,t} / rad B` of the free
   `t`-step nilpotent Lie algebra by the radical of a symmetric invariant form `B`, possibly
@@ -33,7 +35,8 @@ supplies metrics, connections and geodesics; RepresentationTheory/LieGroups supp
 exponential map, the Baker–Campbell–Hausdorff germ and Lie's third theorem.
 
 Layer 0 is the basic theory of invariant forms and quadratic Lie algebras. Layer 1 constructs
-double extensions. Layer 2 proves the structure theorem. Layer 3 treats nilpotent algebras through
+double extensions. Layer 2 proves the structure theorem and classifies the
+Lorentzian case. Layer 3 treats nilpotent algebras through
 free nilpotent ones. Layer 4 is the geometry.
 
 ## Conventions
@@ -153,6 +156,36 @@ from `0` and the one-dimensional ones using one-dimensional double extensions an
 
 *Needs:* §§1.2, 1.3, 2.1; Tau Ceti `LieAlgebra` Levi decomposition
 (`TauCeti/Algebra/Lie/LeviDecomposition/Solvable.lean`, `exists_leviComplement`).
+
+### 2.3 The Lorentzian classification
+
+Here the field is `ℝ` and *Lorentzian* means that the maximal dimension of a negative-definite
+subspace is one. For `0 < λ₁ ≤ … ≤ λ_m`, `m ≥ 1`, the *oscillator algebra* `d(λ)` is the double
+extension, with `γ = 0`, of Euclidean `ℝ^{2m}` by `ℝ` acting through the skew map which is
+rotation at speed `λᵢ` on the `i`-th coordinate plane. Prove that a finite-dimensional
+indecomposable Lorentzian quadratic Lie algebra is isometric to exactly one of:
+
+- `ℝ` with a negative form;
+- `sl(2, ℝ)` with a positive multiple of the Killing form;
+- an oscillator algebra `d(λ)`.
+
+Prove that every `d(λ)` is indecomposable and Lorentzian, that the choice of `γ` does not change
+the isometry class, and that `d(λ)` and `d(λ')` are isometric iff `λ'` is a positive multiple of
+`λ`. Deduce that every finite-dimensional Lorentzian quadratic Lie algebra is the orthogonal sum of
+one algebra in the list and a quadratic Lie algebra with a positive-definite form.
+
+A minimal ideal in the non-simple case is an isotropic line, so §2.2 gives a double extension by a
+one-dimensional algebra of a positive-definite quadratic algebra `w`. Such a `w` is the orthogonal
+sum of its centre and a compact semisimple ideal, on which the extending derivation is inner and
+can be removed, so indecomposability forces `w` to be abelian.
+
+*Needs:* §§1.1, 1.2, 2.1, 2.2.
+
+**Checks.**
+- `d(1)` is the diamond algebra of §1.1.
+- The extension of `ℝ²` by the zero map is abelian and decomposable, so the speeds must be nonzero.
+- `su(2)` has no Lorentzian invariant form: its invariant forms are multiples of the Killing form,
+  which is definite.
 
 ## Layer 3: nilpotent quadratic Lie algebras
 
