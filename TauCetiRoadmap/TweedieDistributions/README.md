@@ -86,17 +86,37 @@ monotonicity of m and existence of its inverse on m(I). Define V on m(I)
 by V(m(θ)) = κ″(θ). Prove the tilt by a gives P(θ+φa,φ) whenever the new
 parameter belongs to I. Prove invariance under translating the parameter
 interval and adding a constant to the correspondingly translated cumulant.
-Show that the average of n independent copies for n ≥ 1 has law P(θ,φ/n)
-by multiplying MGFs. Express this also as a scaled convolution power.
+
+Fix θ ∈ I. For precision w > 0 let Qθ(w) be the law of wX for
+X ∼ P(θ,1/w). Its CGF at t is w(κ(θ+t) − κ(θ)) whenever θ+t ∈ I.
+Prove the convolution identity Qθ(u) ∗ Qθ(v) = Qθ(u+v) for u,v > 0.
+
+For a finite nonempty family of dispersions φᵢ > 0 put wᵢ = 1/φᵢ and
+W = ∑ wᵢ. Prove that the convolution of the images of P(θ,φᵢ) under
+x ↦ wᵢx/W is P(θ,1/W). Equivalently, for independent Xᵢ ∼ P(θ,φᵢ),
+prove that (∑ wᵢ Xᵢ)/W has law P(θ,1/W). The common θ makes the
+increment of κ the same in every summand. For θ+t/W ∈ I,
+
+    ∑ᵢ K_{θ,φᵢ}(wᵢt/W) = W(κ(θ+t/W) − κ(θ)) = K_{θ,1/W}(t).
+
+For n ≥ 1 deduce that the average of n independent draws from P(θ,φ)
+has law P(θ,φ/n). Express this also as a scaled convolution power.
+Now take all n dispersions equal to nφ. The law of X/n for X ∼ P(θ,nφ)
+is an n-fold convolution root of P(θ,φ). Deduce
+`TauCeti.IsInfinitelyDivisible` for every P(θ,φ). This last step uses
+the availability of every positive dispersion.
 
 *Source.* Dunn and Smyth (2005), §2, opening density and moment
 formulas. Multiplying that density by exp(tx) and using normalization at
-θ+φt gives the displayed transform. Here it serves as a measure-level
-definition. Reproduction follows by evaluating nK(t/n).
+θ+φt gives the displayed model transform. Here it serves as a measure-level
+definition. The convolution and averaging identities follow from the CGFs
+above by uniqueness near zero (§0.1).
 
-*Needs:* §0.1; StandardDistributions §§7.1 and 7.5; Mathlib real differential calculus and finite independent sums.
+*Needs:* §0.1; StandardDistributions §§7.1 and 7.5; InfinitelyDivisibleLawsAndTriangularArrays §2.1; Mathlib real differential calculus and finite independent sums.
 
-**Check.** Averaging two copies preserves the mean and halves the variance.
+**Check.** For dispersions 1 and 3, the average (3X₁ + X₂)/4 has
+dispersion 3/4. For equal dispersions the ordinary average of two
+independent copies preserves the mean and halves the variance.
 
 ## Layer 1: the power variance equation
 
@@ -275,17 +295,19 @@ The third central moment then equals p.
 
 Write Tw(p,μ,φ) for the law of §4.1 at valid parameters. For c > 0
 prove that cX has law Tw(p,cμ,c^(2−p)φ) when X has law Tw(p,μ,φ).
-For a finite nonempty independent family Xᵢ with laws Tw(p,μ,φᵢ), set
-wᵢ = 1/φᵢ and W = ∑ wᵢ. Prove that (∑ wᵢ Xᵢ)/W has law Tw(p,μ,1/W).
-Give both the finite convolution identity for the scaled laws and the
-independent-sum theorem. Deduce infinite divisibility by constructing an
-n-fold convolution root Tw(p,μ/n,n^(p−1)φ) for each positive integer n.
 
-*Source.* Jørgensen (1999), PDF p. 91, last two displays, for
-scaling and reproduction. The weighted version follows by summing the CGFs
-at wᵢt/W. Scale each of n copies with dispersion nφ by 1/n for the root.
+For fixed p, a common mean μ fixes θ by strict monotonicity of m.
+Specialize the convolution and independent-sum identities of §0.2 to
+Tw(p,μ,φᵢ). Both give Tw(p,μ,1/W) with W = ∑ᵢ 1/φᵢ.
+Deduce infinite divisibility. Identify the n-fold convolution root of
+§0.2 explicitly for each n ≥ 1 by scaling Tw(p,μ,nφ) by 1/n.
+The new dispersion is (1/n)^(2−p) nφ = n^(p−1)φ, so the root is
+Tw(p,μ/n,n^(p−1)φ).
 
-*Needs:* §0.2, §4.1; StandardDistributions §§7.1 and 7.5; Mathlib finite products of MGFs for independent sums.
+*Source.* Jørgensen (1999), PDF p. 91, last two displays, for scaling
+and reproduction. The root formula combines scaling with §0.2.
+
+*Needs:* §0.2, §4.1; StandardDistributions §7.1; Mathlib real powers on positive bases.
 
 **Check.** At p = 2 scaling keeps dispersion fixed. At p = 1 the
 convolution root keeps the same lattice spacing.
@@ -355,6 +377,13 @@ this scope.
   `TauCeti.Probability.stableS1Location`, existence, support, density, and the one-sided
   `integrableExpSet_id_stableMeasure` and `mgf_id_stableMeasure_of_ne_one`
   in the same namespace.
+
+### From InfinitelyDivisibleLawsAndTriangularArrays
+
+- §2.1 supplies `TauCeti.iidSumLaw` and `TauCeti.IsInfinitelyDivisible`.
+  Use `TauCeti.iidSumLaw_eq_convolutionPower` in
+  `TauCeti.Probability.InfinitelyDivisible.Basic` to pass from the
+  convolution root in §0.2 to the independent-sum definition.
 
 ### From Tau Ceti
 
