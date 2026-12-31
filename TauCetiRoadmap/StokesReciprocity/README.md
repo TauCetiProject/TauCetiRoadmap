@@ -185,6 +185,15 @@ the PDE for this bilinearity assertion. Prove invariance of the total pairing un
 pressure shifts, using the box divergence theorem to show total flux is zero for an incompressible
 comparison velocity. Individual faces need not have pressure-invariant work.
 
+*In Tau Ceti:* all of this layer, in `TauCeti/Analysis/PDE/Stokes/BoxBoundaryWork.lean`
+(pinned commit `9843f4fa61c9aac863f258e8f4542716b8e7bc39`): `TauCeti.Stokes.boxBoundaryWork`,
+`boxBoundaryWork_eq_sum_faceIntegrals`, `boxBoundaryWork_fin_one`,
+`boxBoundaryWork_add_setIntegral_dotProduct`, `boxBoundaryWork_reciprocity`,
+`boxBoundaryWork_reciprocity_of_force_eq_zero`, `boxBoundaryWork_add_left`,
+`boxBoundaryWork_add_right`, `boxBoundaryWork_smul_left`, `boxBoundaryWork_smul_right`,
+`boxBoundaryWork_add_pressure`, and
+`boxBoundaryWork_add_pressure_of_trace_velocityGradient_eq_zero`.
+
 ## Layer 4: Box dissipation and finite boundary response
 
 For an incompressible solution `(u,p)` with force `f`, prove the work/dissipation identity

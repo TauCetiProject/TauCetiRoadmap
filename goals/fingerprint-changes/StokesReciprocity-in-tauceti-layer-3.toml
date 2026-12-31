@@ -1,0 +1,7 @@
+[[section]]
+key = "StokesReciprocity.Layer3"
+from_fp = "1d7f0f401b54"
+to_fp = "f00510c64905"
+fp_rule = 1
+kind = "editorial"
+note = "Name the declarations in pinned Tau Ceti (9843f4fa) that prove Layer 3. The mathematical statements are unchanged."
