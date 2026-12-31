@@ -185,14 +185,31 @@ the PDE for this bilinearity assertion. Prove invariance of the total pairing un
 pressure shifts, using the box divergence theorem to show total flux is zero for an incompressible
 comparison velocity. Individual faces need not have pressure-invariant work.
 
-*In Tau Ceti:* all of this layer, in `TauCeti/Analysis/PDE/Stokes/BoxBoundaryWork.lean`
-(pinned commit `9843f4fa61c9aac863f258e8f4542716b8e7bc39`): `TauCeti.Stokes.boxBoundaryWork`,
-`boxBoundaryWork_eq_sum_faceIntegrals`, `boxBoundaryWork_fin_one`,
-`boxBoundaryWork_add_setIntegral_dotProduct`, `boxBoundaryWork_reciprocity`,
-`boxBoundaryWork_reciprocity_of_force_eq_zero`, `boxBoundaryWork_add_left`,
-`boxBoundaryWork_add_right`, `boxBoundaryWork_smul_left`, `boxBoundaryWork_smul_right`,
-`boxBoundaryWork_add_pressure`, and
-`boxBoundaryWork_add_pressure_of_trace_velocityGradient_eq_zero`.
+*In Tau Ceti:* the statements of this layer except the final remark that individual faces need not
+have pressure-invariant work, in `TauCeti/Analysis/PDE/Stokes/BoxBoundaryWork.lean` and
+`TauCeti/Analysis/PDE/Stokes/LocalIdentities.lean` (Tau Ceti `main` commit
+`38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99`): `TauCeti.Stokes.boxBoundaryWork` and
+`TauCeti.Stokes.boxBoundaryWork_eq_boxBoundarySum` define the boundary work,
+`TauCeti.Stokes.boxBoundaryWork_eq_sum_faceIntegrals` gives the opposing faces with their
+orientation signs, and `TauCeti.Stokes.boxBoundaryWork_fin_one` the one-dimensional case.
+Integrability is `TauCeti.Stokes.integrableOn_dotProduct_stress_mulVec_insertNth` on faces and
+`TauCeti.Stokes.integrableOn_trace_transpose_stress_mul_velocityGradient`,
+`TauCeti.Stokes.integrableOn_two_mul_trace_sub_mul_trace_velocityGradient`,
+`TauCeti.Stokes.integrableOn_trace_velocityGradient_stress_mulVec` and
+`TauCeti.Stokes.integrableOn_dotProduct_of_stressDivergence_add_eq_zero` in the volume. The local
+pairing identity
+`TauCeti.Stokes.trace_velocityGradient_stress_mulVec_of_stressDivergence_add_eq_zero` gives the
+boundary-work identity `TauCeti.Stokes.boxBoundaryWork_add_setIntegral_dotProduct`. The reciprocal
+flux satisfies `TauCeti.Stokes.reciprocalFlux_dotProduct`, and its boundary flux is the difference
+of the two boundary works by `TauCeti.Stokes.boxBoundaryWork_sub_eq_boxBoundarySum_reciprocalFlux`;
+Lorentz reciprocity is `TauCeti.Stokes.boxBoundaryWork_reciprocity` and, for zero body forces,
+`TauCeti.Stokes.boxBoundaryWork_reciprocity_of_force_eq_zero`. Bilinearity is
+`TauCeti.Stokes.boxBoundaryWork_add_left`, `TauCeti.Stokes.boxBoundaryWork_add_right`,
+`TauCeti.Stokes.boxBoundaryWork_smul_left` and `TauCeti.Stokes.boxBoundaryWork_smul_right`, for
+continuous work fluxes, which exist under the stated regularity by
+`TauCeti.Stokes.continuousOn_stress_mulVec`. Constant pressure shifts are
+`TauCeti.Stokes.boxBoundaryWork_add_pressure` and
+`TauCeti.Stokes.boxBoundaryWork_add_pressure_of_trace_velocityGradient_eq_zero`.
 
 ## Layer 4: Box dissipation and finite boundary response
 

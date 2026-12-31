@@ -1,7 +1,7 @@
 [[section]]
 key = "StokesReciprocity.Layer3"
 from_fp = "1d7f0f401b54"
-to_fp = "f00510c64905"
+to_fp = "ff6683f88cd6"
 fp_rule = 1
 kind = "editorial"
-note = "Name the declarations in pinned Tau Ceti (9843f4fa) that prove Layer 3. The mathematical statements are unchanged."
+note = "Name the declarations on Tau Ceti main (38ecd6e1) that prove the indicated parts of Layer 3, and state what is not covered. The mathematical statements are unchanged."
