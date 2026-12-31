@@ -1,0 +1,7 @@
+[[section]]
+key = "PerfectoidSpaces.P1.25"
+from_fp = "e378abf1a759"
+to_fp = "3e6604cf0a55"
+fp_rule = 1
+kind = "strengthened"
+note = "The converse of the comparison gains the hypothesis that some pseudo-uniformizer of the Tate ring lies in the ring of integral elements with its p-th power dividing p there, without which it is false; the pinned Lean statement gains the same clause, and an example records why the hypothesis is needed."
