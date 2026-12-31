@@ -39,8 +39,8 @@ Headline theorems of the README that are not statable at the pins, and what each
   antiholomorphic automorphisms of a complex Lie group;
 * the geometry of the symmetric space `G ⧸ K` (§5.2, §5.3, §5.5, §5.6), complex hyperbolic space
   included (§5.7): the pins have no smooth structure on `G ⧸ K`;
-* the Jordan projection as asymptotic displacement (§5.9): the pins lack the general
-  symmetric-space construction and its vector-valued distance from §5.5.
+* the Jordan projection as asymptotic displacement (§5.9): the pins have no `KAK` decomposition
+  with its chamber-valued middle factor, hence no vector-valued distance (§5.5).
 -/
 
 @[expose] public section
@@ -206,12 +206,13 @@ theorem existsUnique_ad_mem_closedChamber [ConnectedSpace G]
     ∃! Y : 𝔞, (∀ μ ∈ restrictedRoots 𝔞, 0 < μ H₀ → 0 ≤ μ Y) ∧
       ∃ g : G, TauCeti.Lie.Ad (I := I) g X = Y := sorry
 
-/-- **§2.6.** Every element of a connected real Lie group with semisimple Lie algebra has a
+/-- **§2.6.** Every element of a real Lie group with semisimple Lie algebra has a
 unique product decomposition into three pairwise commuting factors: an elliptic element
 (its complexified adjoint is diagonalizable with eigenvalues of modulus one), the exponential
 of an element whose adjoint is diagonalizable over `ℝ`, and the exponential of an element with
-nilpotent adjoint. No finite-centre hypothesis is needed (Kostant, Proposition 2.1). -/
-theorem existsUnique_jordanDecomposition [ConnectedSpace G]
+nilpotent adjoint. Neither connectedness nor a finite centre is needed (Kostant,
+Proposition 2.1). -/
+theorem existsUnique_jordanDecomposition
     [IsSemisimple ℝ (LeftInvariantDerivation I G)] (g : G) :
     ∃! p : G × G × G,
       g = p.1 * p.2.1 * p.2.2 ∧

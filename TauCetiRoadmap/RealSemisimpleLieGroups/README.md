@@ -582,7 +582,7 @@ ArithmeticLocallySymmetricSpaces ALS.0.1 and ALS.F.1.
 
 ### 2.6 The Jordan decomposition and the Jordan projection
 
-Let `G` be a connected Lie group with semisimple Lie algebra `𝔤₀`, `θ` a Cartan involution of
+Let `G` be a Lie group with semisimple Lie algebra `𝔤₀`, `θ` a Cartan involution of
 `𝔤₀`, `𝔞 ⊆ 𝔭` maximal abelian and `Σ⁺` a positive system, with closed chamber `𝔞̄⁺`
 (Conventions), longest element `w₀` of `W(Σ)` and opposition involution `ι = −w₀`. Call `g ∈ G`
 **elliptic** if `Ad(g)` is semisimple with all its complex eigenvalues of modulus `1`, and
@@ -601,9 +601,9 @@ in `s`, and `e = sh⁻¹`). The logarithms of `h` and `u` are derivations, so th
 fixes `X` and `N`, so `g_h = lieExp X` and `g_u = lieExp N` commute with `g` and with each other,
 and `g_e = g g_u⁻¹ g_h⁻¹` has `Ad(g_e) = e`. For uniqueness, `Ad` carries a second decomposition to
 the decomposition of `Ad(g)`, and `exp` is injective on the operators diagonalizable over `ℝ` and
-on the nilpotent ones. Define the **Jordan projection** `λ(g) ∈ 𝔞̄⁺` as the unique element of the
-closed chamber that is `Ad(G)`-conjugate to `X`, where `g_h = lieExp X`
-(`existsUnique_ad_mem_closedChamber`, §2.4). Prove:
+on the nilpotent ones. For connected `G`, where `Ad(G) = Int(𝔤₀)` (§2.2), define the **Jordan
+projection** `λ(g) ∈ 𝔞̄⁺` as the unique element of the closed chamber that is `Ad(G)`-conjugate
+to `X`, where `g_h = lieExp X` (`existsUnique_ad_mem_closedChamber`, §2.4). Prove:
 
 - `λ(hgh⁻¹) = λ(g)` for `h ∈ G`, `λ(gⁿ) = nλ(g)` for every natural number `n`, and
   `λ(g⁻¹) = ι(λ(g))`, the last because `(g⁻¹)_h = lieExp(−X)` and `w₀` is the restriction of an
