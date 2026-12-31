@@ -7,14 +7,14 @@ These signatures are suggested forms, not an exhaustive checklist. `README.md` i
 specification; discharging these statements finishes neither a layer nor the roadmap.
 
 The carriers in §§0.1 and 1.1 use Mathlib's monoidal structure on graded modules and enrichment.
-The Koszul braiding of §0.1 still needs to be constructed. Its component formula, the enriched
-product and opposite, the central odd line for odd supernatural transformations and the monoidal
-supercategory data therefore remain in the README (§§0.1, 1.1, 2.1).
+The Koszul braiding is a target of README §0.1 and is not constructed here. Its component formula,
+the enriched product and opposite, the central odd line for odd supernatural transformations and the
+monoidal supercategory data are therefore stated only in the README (§§0.1, 1.1, 2.1).
 
 For §0.4 we state with `sorry` that two even symmetric Frobenius traces of the same degree
 differ by an even central unit of degree zero. Tau Ceti's
-  `LinearMap.IsFrobeniusFunctional.exists_unit_apply_eq_apply_mul` is the ungraded statement over
-  a field, without centrality.
+`LinearMap.IsFrobeniusFunctional.exists_unit_apply_eq_apply_mul` is the ungraded statement over
+a field, without centrality.
 
 Not prototyped here: the axioms of monoidal supercategories and 2-supercategories, `Π`-structures,
 the envelopes, the associated `Π`-supercategories and the comparison theorems (README Layers 1–3),
