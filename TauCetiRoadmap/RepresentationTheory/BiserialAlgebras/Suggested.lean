@@ -109,7 +109,7 @@ theorem exists_elementary_presentation (k A : Type u) [Field k] [Ring A]
     [Algebra k A] [FiniteDimensional k A] (hA : IsElementary k A) :
     ∃ (Q : Type u) (_ : Quiver Q) (_ : Fintype Q)
       (_ : ∀ i j : Q, Fintype (i ⟶ j)) (f : TauCeti.pathAlgebra k Q →ₐ[k] A),
-      Function.Surjective f ∧ TauCeti.IsAdmissibleIdeal (RingHom.ker f) := sorry
+      Function.Surjective f ∧ TauCeti.IsAdmissibleIdeal (RingHom.ker f.toRingHom) := sorry
 
 /-! ## Layer 2: conditions on an actual bound-quiver presentation -/
 
@@ -219,9 +219,9 @@ structure BisectedPresentation (k A Q : Type u) [Field k] [Ring A] [Algebra k A]
   /-- The second map is onto. -/
   q_surjective : Function.Surjective q
   /-- The first map induces the ordinary quiver. -/
-  p_admissible : TauCeti.IsAdmissibleIdeal (RingHom.ker p)
+  p_admissible : TauCeti.IsAdmissibleIdeal (RingHom.ker p.toRingHom)
   /-- The second map induces the same ordinary quiver. -/
-  q_admissible : TauCeti.IsAdmissibleIdeal (RingHom.ker q)
+  q_admissible : TauCeti.IsAdmissibleIdeal (RingHom.ker q.toRingHom)
   /-- The systems share vertex idempotents. -/
   vertices_equal : ∀ i : Q, p (vertexIdempotent k i) = q (vertexIdempotent k i)
   /-- Mixed products vanish on bad length-two paths. -/

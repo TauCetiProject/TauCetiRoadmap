@@ -4,7 +4,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.LinearAlgebra.Matrix.Stochastic
-import TauCeti.Combinatorics.Expanders.RotationMap.ZigZag
+import TauCeti.Combinatorics.Expanders.RotationMap.ZigZag.Basic
 import TauCeti.Probability.MarkovChain.DirichletForm
 import TauCeti.Topology.MetricSpace.CATZero
 

@@ -280,7 +280,7 @@ vanishes in the cohomology of `A` (README 3.4(b)). -/
 def pSelmer {K : Type u} [Field K] [NumberField K] (A : AbelianVariety K) (p : ℕ) :
     AddSubgroup (continuousCohomology (k := ℤ) (G := Field.absoluteGaloisGroup K) 1
       (TauCeti.ofDiscreteModule ℤ (Field.absoluteGaloisGroup K) (primaryPoints A p))) :=
-  (sha A).comap (TauCeti.ContinuousCohomology.coeffMap (primaryInclusion A p) 1).hom.toAddMonoidHom
+  (sha A).comap ((continuousCohomologyFunctor _ _ 1).map (primaryInclusion A p)).hom.toAddMonoidHom
 
 /-- README 3.2(b), through the Tate module: if the period bound holds in the universe of `K`, then
 for every abelian variety `A` over the number field `K` and every prime `p`, the `ℤ_p`-rank of the

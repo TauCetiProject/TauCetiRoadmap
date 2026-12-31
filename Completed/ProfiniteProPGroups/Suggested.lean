@@ -11,7 +11,7 @@ import TauCeti.NumberTheory.Padics.DyadicUnits
 import TauCeti.NumberTheory.Padics.GroupAlgebra.CyclicTwo
 import TauCeti.NumberTheory.Padics.InverseLimit
 import TauCeti.NumberTheory.Padics.Module
-import TauCeti.NumberTheory.Padics.PowerSeries
+import TauCeti.NumberTheory.Padics.PowerSeries.Basic
 import TauCeti.NumberTheory.Padics.PrincipalUnits
 import TauCeti.NumberTheory.Padics.ProcyclicSubgroups
 import TauCeti.NumberTheory.Padics.TwistedUnits
@@ -38,7 +38,7 @@ import TauCeti.Topology.Algebra.Group.OpenSubgroup.TopologicallyFinitelyGenerate
 import TauCeti.Topology.Algebra.Group.Profinite.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Discrete
-import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.DyadicCoordinate
+import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Prod.PadicIntCoordinate
 import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Filtration
 import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Map
 import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Module
@@ -158,7 +158,7 @@ import TauCeti.Topology.Algebra.Group.Profinite.ProP.Relation.Rank
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.StructureTheorem
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Surjective
-import TauCeti.Topology.Algebra.Group.Profinite.ProP.Torsion
+import TauCeti.Topology.Algebra.Group.Profinite.ProP.Torsion.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Transgression
 import TauCeti.Topology.Algebra.Group.Profinite.Rank
 import TauCeti.Topology.Algebra.Group.Profinite.Section
@@ -2773,11 +2773,11 @@ example (p : ℕ) (G : Type u) [Monoid G] [TopologicalSpace G] (x : ULift.{u} (Z
 
 /-- **Layer 5, `Hⁿ(G, 𝔽_p)`.** `cohomFp p G n` is Mathlib's continuous cohomology of
 `trivialFp p G`, and so the value at `trivialFp p G` of the coefficient functor
-`TauCeti.ContinuousCohomology.continuousCohomologyFunctor`: Tau Ceti's `TauCeti.cohomFp`. -/
+`continuousCohomologyFunctor`: Tau Ceti's `TauCeti.cohomFp`. -/
 example (p : ℕ) (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (n : ℕ) :
     TauCeti.cohomFp p G n = continuousCohomology n (TauCeti.trivialFp p G) ∧
       TauCeti.cohomFp p G n =
-        (TauCeti.ContinuousCohomology.continuousCohomologyFunctor (ZMod p) G n).obj
+        (continuousCohomologyFunctor (ZMod p) G n).obj
           (TauCeti.trivialFp p G) :=
   ⟨rfl, rfl⟩
 
@@ -5518,10 +5518,10 @@ example {R : Subgroup (TauCeti.freeProP p X)} [R.Normal] {G : Type v} [Group G]
           (TauCeti.gradedMk p (TauCeti.freeProP p X) 1 ⟨r, by
             rw [TauCeti.pLowerCentralSeries_one_eq_proPFrattini Fact.out]; exact hR r.2⟩)
           (((e.toContinuousMonoidHom : TauCeti.freeProP p X ⧸ R →ₜ* G).comp
-            (Subgroup.quotientMkContinuousMonoidHom R)).continuousZModDualMap
+            (QuotientTopGroup.mk R)).continuousZModDualMap
               (TauCeti.cohomFpLinearEquivContinuousZModDual p G a))
           (((e.toContinuousMonoidHom : TauCeti.freeProP p X ⧸ R →ₜ* G).comp
-            (Subgroup.quotientMkContinuousMonoidHom R)).continuousZModDualMap
+            (QuotientTopGroup.mk R)).continuousZModDualMap
               (TauCeti.cohomFpLinearEquivContinuousZModDual p G b)) :=
   TauCeti.freeProP.relatorFunctional_cupFp hRc hR e r a b
 
@@ -5799,10 +5799,10 @@ example (U : OpenNormalSubgroup Γ) (ψ : PowerSeries ℤ_[p]) :
         (TauCeti.completedGroupAlgebra.powerSeriesCoordinate hΓ hγ ψ) = 0 ↔
       (1 + PowerSeries.X) ^ Nat.card (Γ ⧸ U.toSubgroup) - 1 ∣ ψ) ∧
     RingHom.ker ((TauCeti.completedGroupAlgebra.proj ℤ_[p] Γ U).comp
-        (TauCeti.completedGroupAlgebra.powerSeriesCoordinate hΓ hγ).toAlgHom) =
+        (TauCeti.completedGroupAlgebra.powerSeriesCoordinate hΓ hγ).toAlgHom).toRingHom =
       Ideal.span {((1 + PowerSeries.X) ^ Nat.card (Γ ⧸ U.toSubgroup) - 1 :
         PowerSeries ℤ_[p])} ∧
-    RingHom.ker (TauCeti.completedGroupAlgebra.proj ℤ_[p] Γ U) =
+    RingHom.ker (TauCeti.completedGroupAlgebra.proj ℤ_[p] Γ U).toRingHom =
       Ideal.span {TauCeti.completedGroupAlgebra.of ℤ_[p] Γ γ ^ Nat.card (Γ ⧸ U.toSubgroup) - 1} :=
   ⟨TauCeti.completedGroupAlgebra.proj_powerSeriesCoordinate_eq_zero_iff hΓ hγ U ψ,
     TauCeti.completedGroupAlgebra.ker_proj_comp_powerSeriesCoordinate hΓ hγ U,
@@ -5857,56 +5857,57 @@ variable {Γ : Type u} [Group Γ] [TopologicalSpace Γ]
   (e : Γ ≃ₜ* Multiplicative (ZMod 2) × Multiplicative ℤ_[2])
 
 /-- **Layer 9, the dyadic coordinate** `ℤ₂[C₂][[T]] ≅ ℤ₂[[Γ]]`, `T ↦ γ - 1` for
-`γ = e⁻¹(1, ofAdd 1)` and `σ ↦ e⁻¹(σ, 1)`: Tau Ceti's `dyadicCoordinate e`, with
-`dyadicCoordinate_X`, `dyadicCoordinate_C_single` and the inverse values
-`dyadicCoordinate_symm_of_inl`, `dyadicCoordinate_symm_of_inr`. -/
+`γ = e⁻¹(1, ofAdd 1)` and `σ ↦ e⁻¹(σ, 1)`: Tau Ceti's `prodPadicIntCoordinate e`,
+with `prodPadicIntCoordinate_X`, `prodPadicIntCoordinate_C_single` and the inverse values
+`prodPadicIntCoordinate_symm_of_inl`, `prodPadicIntCoordinate_symm_of_inr`. -/
 example (σ : Multiplicative (ZMod 2)) (a : ℤ_[2]) :
-    TauCeti.completedGroupAlgebra.dyadicCoordinate e PowerSeries.X =
+    TauCeti.completedGroupAlgebra.prodPadicIntCoordinate e PowerSeries.X =
         TauCeti.completedGroupAlgebra.of ℤ_[2] Γ (e.symm (1, Multiplicative.ofAdd 1)) - 1 ∧
-      TauCeti.completedGroupAlgebra.dyadicCoordinate e
+      TauCeti.completedGroupAlgebra.prodPadicIntCoordinate e
           (PowerSeries.C (MonoidAlgebra.single σ a)) =
         algebraMap ℤ_[2] (TauCeti.completedGroupAlgebra ℤ_[2] Γ) a *
           TauCeti.completedGroupAlgebra.of ℤ_[2] Γ (e.symm (σ, 1)) ∧
-      (TauCeti.completedGroupAlgebra.dyadicCoordinate e).symm
+      (TauCeti.completedGroupAlgebra.prodPadicIntCoordinate e).symm
           (TauCeti.completedGroupAlgebra.of ℤ_[2] Γ (e.symm (σ, 1))) =
         PowerSeries.C (MonoidAlgebra.single σ 1) ∧
-      (TauCeti.completedGroupAlgebra.dyadicCoordinate e).symm
+      (TauCeti.completedGroupAlgebra.prodPadicIntCoordinate e).symm
           (TauCeti.completedGroupAlgebra.of ℤ_[2] Γ (e.symm (1, Multiplicative.ofAdd 1))) =
         1 + PowerSeries.X :=
-  ⟨TauCeti.completedGroupAlgebra.dyadicCoordinate_X e,
-    TauCeti.completedGroupAlgebra.dyadicCoordinate_C_single e σ a,
-    TauCeti.completedGroupAlgebra.dyadicCoordinate_symm_of_inl e σ,
-    TauCeti.completedGroupAlgebra.dyadicCoordinate_symm_of_inr e⟩
+  ⟨TauCeti.completedGroupAlgebra.prodPadicIntCoordinate_X e,
+    TauCeti.completedGroupAlgebra.prodPadicIntCoordinate_C_single e σ a,
+    TauCeti.completedGroupAlgebra.prodPadicIntCoordinate_symm_of_inl e σ,
+    TauCeti.completedGroupAlgebra.prodPadicIntCoordinate_symm_of_inr e⟩
 
 /-- **Layer 9, the finite levels through the dyadic coordinate.** For the open normal subgroup
 `U_m = e⁻¹({1} × 2^m ℤ₂)`, pinned by `hU`, the kernel of the projection to `U_m` read through
 the dyadic coordinate is generated by `(1 + T)^(2^m) - 1`: Tau Ceti's
-`TauCeti.completedGroupAlgebra.proj_dyadicCoordinate_eq_zero_iff` at the level
-`TauCeti.completedGroupAlgebra.dyadicLevel e m`, which is `U` by `mem_dyadicLevel_iff`. -/
+`TauCeti.completedGroupAlgebra.proj_prodPadicIntCoordinate_eq_zero_iff` at the level
+`TauCeti.completedGroupAlgebra.prodPadicIntLevel e m`, which is `U` by
+`mem_prodPadicIntLevel_iff`. -/
 theorem completedGroupAlgebra.dyadicCoordinate_proj_eq_zero_iff (m : ℕ)
     (U : OpenNormalSubgroup Γ)
     (hU : ∀ γ : Γ, γ ∈ U.toSubgroup ↔
       (e γ).1 = 1 ∧ (2 ^ m : ℤ_[2]) ∣ Multiplicative.toAdd (e γ).2)
     (ψ : PowerSeries (MonoidAlgebra ℤ_[2] (Multiplicative (ZMod 2)))) :
     TauCeti.completedGroupAlgebra.proj ℤ_[2] Γ U
-        (TauCeti.completedGroupAlgebra.dyadicCoordinate e ψ) = 0 ↔
+        (TauCeti.completedGroupAlgebra.prodPadicIntCoordinate e ψ) = 0 ↔
       ((1 + PowerSeries.X) ^ (2 ^ m) - 1 :
         PowerSeries (MonoidAlgebra ℤ_[2] (Multiplicative (ZMod 2)))) ∣ ψ := by
-  have hUm : U = TauCeti.completedGroupAlgebra.dyadicLevel e m := by
+  have hUm : U = TauCeti.completedGroupAlgebra.prodPadicIntLevel e m := by
     ext γ
-    exact (hU γ).trans (TauCeti.completedGroupAlgebra.mem_dyadicLevel_iff e m).symm
+    exact (hU γ).trans (TauCeti.completedGroupAlgebra.mem_prodPadicIntLevel_iff e m).symm
   subst hUm
-  exact TauCeti.completedGroupAlgebra.proj_dyadicCoordinate_eq_zero_iff e m ψ
+  exact TauCeti.completedGroupAlgebra.proj_prodPadicIntCoordinate_eq_zero_iff e m ψ
 
 /-- **Layer 9, those levels are cofinal.** Every open normal subgroup of `Γ` contains some
-`U_m`: Tau Ceti's `TauCeti.completedGroupAlgebra.exists_dyadicLevel_le` with
-`mem_dyadicLevel_iff`. -/
+`U_m`: Tau Ceti's `TauCeti.completedGroupAlgebra.exists_prodPadicIntLevel_le` with
+`mem_prodPadicIntLevel_iff`. -/
 theorem completedGroupAlgebra.exists_dyadicLevel_le (V : OpenNormalSubgroup Γ) :
     ∃ m : ℕ, ∀ γ : Γ, (e γ).1 = 1 → (2 ^ m : ℤ_[2]) ∣ Multiplicative.toAdd (e γ).2 →
       γ ∈ V.toSubgroup := by
-  obtain ⟨m, hm⟩ := TauCeti.completedGroupAlgebra.exists_dyadicLevel_le e V
+  obtain ⟨m, hm⟩ := TauCeti.completedGroupAlgebra.exists_prodPadicIntLevel_le e V
   exact ⟨m, fun γ h₁ h₂ ↦
-    hm ((TauCeti.completedGroupAlgebra.mem_dyadicLevel_iff e m).mpr ⟨h₁, h₂⟩)⟩
+    hm ((TauCeti.completedGroupAlgebra.mem_prodPadicIntLevel_iff e m).mpr ⟨h₁, h₂⟩)⟩
 
 /-- **Layer 9, the splitting after inverting `2`, and its failure over `ℤ₂`.**
 `ℚ₂[C₂] ≅ ℚ₂ × ℚ₂` (`TauCeti.monoidAlgebraRatPadicCyclicTwoEquiv`), while the only idempotents of
@@ -6406,10 +6407,10 @@ example {p : ℕ} [Fact p.Prime] {X : Type} [Finite X] {R : Subgroup (TauCeti.fr
       -TauCeti.freeProP.degreeOneForm (TauCeti.gradedMk p (TauCeti.freeProP p X) 1
           ⟨r, (TauCeti.pLowerCentralSeries_one_eq_proPFrattini Fact.out).symm.le (hR r.2)⟩)
         (((e.toContinuousMonoidHom : TauCeti.freeProP p X ⧸ R →ₜ* G).comp
-          (Subgroup.quotientMkContinuousMonoidHom R)).continuousZModDualMap
+          (QuotientTopGroup.mk R)).continuousZModDualMap
             (TauCeti.cohomFpLinearEquivContinuousZModDual p G a))
         (((e.toContinuousMonoidHom : TauCeti.freeProP p X ⧸ R →ₜ* G).comp
-          (Subgroup.quotientMkContinuousMonoidHom R)).continuousZModDualMap
+          (QuotientTopGroup.mk R)).continuousZModDualMap
             (TauCeti.cohomFpLinearEquivContinuousZModDual p G b)) :=
   TauCeti.freeProP.relatorFunctional_cupFp hRc hR e r a b
 

@@ -1,7 +1,7 @@
 module
 
 import Mathlib
-import TauCeti.Algebra.Order.Group.ConvexSubgroup
+import TauCeti.Algebra.Order.Group.ConvexSubgroup.Basic
 
 /-!
 # The defect of valued fields: target signatures
