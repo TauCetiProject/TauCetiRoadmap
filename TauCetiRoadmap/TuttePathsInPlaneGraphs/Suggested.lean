@@ -1,5 +1,5 @@
 import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
-import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity
+import TauCeti.Combinatorics.SimpleGraph.Connectivity.Vertex.Connectivity
 import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 
 /-!
