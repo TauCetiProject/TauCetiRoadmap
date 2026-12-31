@@ -8,7 +8,7 @@ judgement is worth the most, so that is what this repository asks of you.
 
 There are three ways to contribute, in rough order of how much they ask of you:
 
-- **Register an intention** to work on part of an existing roadmap, and claim it. See
+- **Register an intention** to work on part of an existing roadmap; registering claims it. See
   [Coordinating work](README.md#coordinating-work-intentions-and-claims).
 - **Report a problem** with a roadmap's content, using the **Roadmap issue** template, or with
   how this repository operates, using the **Meta** template.
@@ -254,9 +254,6 @@ demonstrably moved a roadmap forward.
 
 ## Building
 
-The Lean files in this repository are checked by the `build` check.
-
-```bash
-lake exe cache get
-lake build
-```
+The Lean files in this repository are checked by the `build` check. To build them locally, follow
+[Building](README.md#building) in the README: it fetches Tau Ceti's compiled modules from its
+public cache, without which `lake build` compiles them from source.

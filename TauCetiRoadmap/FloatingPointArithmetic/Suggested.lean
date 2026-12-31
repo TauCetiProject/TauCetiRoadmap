@@ -633,7 +633,7 @@ def priestSum (rnd : ℝ → ℝ) (x₀ : ℝ) (xs : List ℝ) : ℝ :=
 
 /-- **Kahan's compensated summation** (§6.3). There is an absolute constant `C` such that, with
 correct rounding to nearest, no overflow and `n u ≤ 1/2`, the computed sum is
-`∑ (1 + μᵢ) xᵢ` with `|μᵢ| ≤ 2u + C n u²`, hence `|Ŝ - S| ≤ (2u + C n u²) ∑ |xᵢ|`. -/
+`∑ (1 + μᵢ) xᵢ` with `|μᵢ| ≤ 3u + C n u²`, hence `|Ŝ - S| ≤ (3u + C n u²) ∑ |xᵢ|`. -/
 theorem exists_kahanSum_eq_sum_mul :
     ∃ C : ℝ, ∀ (F : FloatingPointFormat) (rnd : ℝ → ℝ) (xs : List ℝ),
       F.IsRoundToNearest rnd → (∀ x ∈ xs, x ∈ F.numbers) →
@@ -641,10 +641,10 @@ theorem exists_kahanSum_eq_sum_mul :
         (xs.get i), |z| ≤ F.maxFinite) →
       (xs.length : ℝ) * F.unitRoundoff .nearest ≤ 1 / 2 →
       (∃ μ : Fin xs.length → ℝ, kahanSum rnd xs = ∑ i, (1 + μ i) * xs.get i ∧
-        ∀ i, |μ i| ≤ 2 * F.unitRoundoff .nearest +
+        ∀ i, |μ i| ≤ 3 * F.unitRoundoff .nearest +
           C * xs.length * F.unitRoundoff .nearest ^ 2) ∧
       |kahanSum rnd xs - xs.sum| ≤
-        (2 * F.unitRoundoff .nearest + C * xs.length * F.unitRoundoff .nearest ^ 2) *
+        (3 * F.unitRoundoff .nearest + C * xs.length * F.unitRoundoff .nearest ^ 2) *
           (xs.map abs).sum := by
   sorry
 

@@ -1,0 +1,7 @@
+[[section]]
+key = "CompactQuantumMetricSpaces.0.1"
+from_fp = "c4410d6b2720"
+to_fp = "1e1c79b1d96a"
+fp_rule = 1
+kind = "strengthened"
+note = "Correct the norm identity in the self-adjoint example. The order-unit norm target keeps its existing statement."

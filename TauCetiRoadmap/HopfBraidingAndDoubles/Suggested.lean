@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Algebra.Category.FiniteHopfModuleCat.Monoidal
+import TauCeti.Algebra.Category.FiniteHopfModuleCat.Monoidal.Basic
 import TauCeti.Algebra.Category.HopfModuleCat.Monoidal
 import TauCeti.Algebra.Category.LieModuleCat.Basic
 import TauCeti.Algebra.Lie.UniversalEnveloping.Module

@@ -440,7 +440,7 @@ V(2) has weights 2,0,−2 and dimension 3; the d=2 monomial xy has norm squared 
   (`TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Finite.lean`) make a surjective image of
   `U(L)` module-finite over central scalars `S` once the images of a finite spanning
   family of `L` are integral over `S`, and `Subalgebra.centerAlgebra`
-  (`TauCeti/Algebra/Subalgebra/Center.lean`), with Mathlib's `Subalgebra.toAlgebra` and
+  (`TauCeti/Algebra/Subalgebra/Center/Basic.lean`), with Mathlib's `Subalgebra.toAlgebra` and
   Mathlib's scalar-tower instances for subalgebras, supplies the algebra and scalar-tower
   structure of a subalgebra of the center. Remark: for a subalgebra R≤Z(U(L)) and a
   finite basis of `L` whose members satisfy monic relations with coefficients in R, these
@@ -580,8 +580,6 @@ V(2) has weights 2,0,−2 and dimension 3; the d=2 monomial xy has norm squared 
   `SymmetricAlgebra.lift`, `SymmetricAlgebra.equivMvPolynomial` and `MvPolynomial.pderiv`;
   for the smooth reading, finite-dimensional biduality and the derivative of a polynomial
   function over ℝ.
-  The noncommutative Rees carrier is distinct from the commutative
-  weight-Rees families of GroebnerGeometry Layer 4.
 
   Acceptance cases include abelian `L` (the constant commutative family),
   the two-dimensional algebra `[x,y]=y`, and `sl₂` with

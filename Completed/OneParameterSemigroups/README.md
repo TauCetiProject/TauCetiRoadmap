@@ -146,7 +146,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X
 -- resolvent identity, analyticity, power bounds (the developed API), then:
 -- variable (M ω : ℝ)   -- growth constants; 1 ≤ M
 -- theorem hilleYosida_generation (A : DenseLinearOperator X)
---     (hρ : ∀ l : ℝ, ω < l → l ∈ resolventSet A)          -- (ω,∞) ⊆ ρ(A)
+--     (hρ : ∀ l : ℝ, ω < l → l ∈ continuousResolventSet A)          -- (ω,∞) ⊆ ρ(A)
 --     (hbound : ∀ n, 1 ≤ n → ∀ l : ℝ, ω < l → ‖resolvent A l ^ n‖ ≤ M / (l - ω) ^ n) :
 --     ∃ S : StronglyContinuousSemigroup X, S.generator = A ∧ S.HasGrowthBound M ω
 -- theorem lumerPhillips (A : DenseLinearOperator X)

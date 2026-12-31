@@ -13,15 +13,17 @@ file declares nothing. Mathlib has native categories, monoidal categories, `MonO
 `EndMonoidal`, `HalfBraiding`, `Center`, rigid categories, monoidal actions with their linear
 functors, module and bimodule objects with the bicategory `Bimod.monBicategory`, `CStarModule`,
 `VonNeumannAlgebra` and completely positive maps, and Tau Ceti has pivotal structures with their
-traces, the universal grading group, the twist of a braided pivotal category, free modules and the
-rigid, pivotal and abelian structures of the Drinfeld centre, but neither has a dagger category,
-C*-category or W*-category, and the headline theorems are statements about those. Each headline
-and the carrier it lacks:
+traces, the universal grading group, the twist of a braided pivotal category, free modules, the
+rigid, pivotal and abelian structures of the Drinfeld centre, dagger categories
+(`TauCeti.DaggerCategory`), dagger monoidal categories with their dagger tensor functors
+(`TauCeti.DaggerMonoidalCategory`, `TauCeti.DaggerTensorFunctor`) and C*-categories
+(`TauCeti.CStarCategory`). Neither has a W*-category, and every headline theorem needs a further
+carrier that neither has. Each headline and the carrier it lacks:
 
 * CA2a, the canonical bijections between pseudounitary pivotal structures, unitary dual functors
-  and positive characters of the universal grading groupoid (Penneys, Theorem A): no
-  C*-category, so no unitary multitensor category and no unitary dual functor, and no grading
-  groupoid for a nonsimple unit (Tau Ceti's universal grading group is its one-object case).
+  and positive characters of the universal grading groupoid (Penneys, Theorem A): no unitary
+  multitensor category or unitary dual functor, and no grading groupoid for a nonsimple unit (Tau
+  Ceti's universal grading group is its one-object case).
 * CA2b, the equivalence between shaded planar C*-algebras with finite-dimensional boxes and
   triples `(C, ∨, X)` (Penneys, Theorem C): no planar operad or planar algebra, and no unitary
   multitensor category.

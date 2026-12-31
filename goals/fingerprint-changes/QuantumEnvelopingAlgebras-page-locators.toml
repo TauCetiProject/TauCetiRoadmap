@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "QuantumEnvelopingAlgebras"
+kind = "editorial"
+fp_rule = 1
+sections = 54
+digest = "b7b02fb3d701d570d3773563b4ac6eb04ae74d8cb454cdf2ed8a867de9fae3d0"
+note = "Citations give theorem, section and page numbers instead of line numbers of a text extraction. In 5.3 the 1_lambda are named among the generators, and a Check shows why the module relations are needed on both sides. What must be proved is unchanged."

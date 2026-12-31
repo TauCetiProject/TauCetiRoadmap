@@ -134,8 +134,10 @@ values, so two operators with the same kernel agree.
 
 **Checks.**
 - For Lebesgue measure on [0, 1] and k ≡ 1, A maps φ to the constant ∫φ, and ‖A‖ = 1.
-- For the Dirac measure at a point p, Aφ = φ(p) k(·, p) has rank one and
-  ‖A‖ = sup over x of |k(x, p)|, the value of the formula.
+- For the Dirac measure at a point p, `Aφ = φ(p) k(·, p)` and `‖A‖ = supₓ |k(x, p)|`.
+  Constant functions realize every value of `φ(p)`, so the range is the span of `k(·, p)`.
+  The rank is one when that column is nonzero and zero when it vanishes. For `G = [0, 1]`,
+  `p = 0` and `k(x, y) = y`, the kernel is nonzero but `Aφ(x) = φ(0) · 0 = 0` for every `φ`.
 
 *Needs:* Mathlib `BoundedContinuousFunction.arzela_ascoli` and the regularity of finite Borel
 measures on metric spaces.

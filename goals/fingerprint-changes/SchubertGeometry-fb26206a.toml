@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "SchubertGeometry"
+kind = "editorial"
+fp_rule = 1
+sections = 7
+digest = "fb26206a7aed30e502ba9aaa0bb27cf875a83ec877a0769ed2d8b2db38775aa0"
+note = "The Dependencies paragraph of Layer 1 gains the inputs of the new §1.6; the statements of the seven sections are unchanged and nothing is removed."

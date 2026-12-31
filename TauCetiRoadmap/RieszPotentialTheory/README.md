@@ -65,7 +65,7 @@ arbitrary sets, proves capacitability and computes the capacity of balls. Layer 
   of `I_α(μ)⁻¹` over probability measures `μ` with `μ Aᶜ = 0`. For compact `K` it is `W_α(K)⁻¹` with
   `W_α(K) = inf I_α(μ)` over probability measures on `K`, and by Tau Ceti's
   `TauCeti.capacity_eq_iSup_isCompact` it is Landkof's **inner capacity** of `A` (bare
-  normalization); these declarations are newer than the Tau Ceti pin (Exact supplier contracts). The
+  normalization); these declarations are at the Tau Ceti pin (Exact supplier contracts). The
   **outer capacity** is `C*_α(A) = inf{C_α(U) : U ⊇ A open}` (`rieszOuterCapacity α A`). A property
   holds **quasi-everywhere** (q.e.) on `A` when it fails on a set of outer capacity zero, and
   **approximately everywhere** when it fails on a set of (inner) capacity zero ([L], pp. 135, 144);
@@ -375,7 +375,7 @@ constant `W` on `K` is `λ_K`: for `ν` on `K` of finite energy,
 
 *Needs:* §§1.1, 2.1–2.2; Tau Ceti `TauCeti.capacity`, `TauCeti.energy` and their API
 (`TauCeti.capacity_ne_zero_iff`, `TauCeti.capacity_eq_zero_iff`, `TauCeti.capacity_mono`,
-`TauCeti.energy_cond_le`, `TauCeti.capacity_eq_iSup_isCompact`; newer than the pin, Exact supplier
+`TauCeti.energy_cond_le`, `TauCeti.capacity_eq_iSup_isCompact`; at the pin, Exact supplier
 contracts); Mathlib `EuclideanGeometry.inversion`,
 `MeasureTheory.integral_fun_norm_addHaar`, `Real.Gamma_mul_Gamma_one_sub` (balls).
 
@@ -662,7 +662,7 @@ functions and the explicit Riesz integrals of the ball.
 - `TauCeti.energy`, `TauCeti.capacity` and their API `TauCeti.capacity_ne_zero_iff`,
   `TauCeti.capacity_eq_zero_iff`, `TauCeti.capacity_mono`, `TauCeti.energy_cond_le`,
   `TauCeti.capacity_eq_iSup_isCompact` (`TauCeti/MeasureTheory/Measure/RieszCapacity.lean`). This
-  file is on Tau Ceti's main branch and newer than this repository's Tau Ceti pin, so
+  file is at this repository's Tau Ceti pin, and
   `Suggested.lean` copies the definitions `energy` and `capacity` verbatim; the facts are those that
   ProjectionsSlicesAndKakeya §1.1 states.
 - `kelvinTransform` (`TauCeti/Analysis/InnerProductSpace/Harmonic/Kelvin.lean`), for Checks.

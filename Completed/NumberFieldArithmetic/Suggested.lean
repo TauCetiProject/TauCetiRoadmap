@@ -105,7 +105,7 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.LocalDegree
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Localization
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Monogenic
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.NatCastValuation
-import TauCeti.RingTheory.DedekindDomain.AdicValuation.RamificationIndex
+import TauCeti.RingTheory.DedekindDomain.AdicValuation.Ramification.Index
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeExtension
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.RingTheory.DedekindDomain.Discriminant.Basic
@@ -365,6 +365,8 @@ variable [IsGalois K L] [FiniteDimensional K L] [IsDedekindDomain A] [IsDomain B
 /-- **Layer 1.3, `e(P ∩ Z / p) = 1` and `f(P ∩ Z / p) = 1`**, with no residue separability. -/
 example :
     (P.under 𝓞D).ramificationIdx A = 1 ∧ (P.under 𝓞D).inertiaDeg A = 1 :=
+  have : FaithfulSMul 𝓞D B := .of_field_isFractionRing 𝓞D B D L
+  have : Module.IsTorsionFree 𝓞D B := Module.isTorsionFree_iff_faithfulSMul.2 this
   ⟨TauCeti.IsDecompositionField.ramificationIdx_under_eq_one A K L P D 𝓞D,
     TauCeti.IsDecompositionField.inertiaDeg_under_eq_one A K L P D 𝓞D⟩
 
@@ -436,6 +438,8 @@ example [Algebra.IsSeparable (A ⧸ P.under A) (B ⧸ P)] :
     (P.under 𝓞E).inertiaDeg 𝓞D = p.inertiaDegIn B := by
   have : FaithfulSMul A B := .of_field_isFractionRing A B K L
   have := IsGaloisGroup.of_isFractionRing (L ≃ₐ[K] L) A B K L
+  have : FaithfulSMul 𝓞D B := .of_field_isFractionRing 𝓞D B D L
+  have : Module.IsTorsionFree 𝓞D B := Module.isTorsionFree_iff_faithfulSMul.2 this
   have h := inertiaDeg_tower (R := A) (P.under 𝓞D) (P.under 𝓞E)
   rw [TauCeti.IsDecompositionField.inertiaDeg_under_eq_one A K L P D 𝓞D, one_mul,
     TauCeti.IsInertiaField.inertiaDeg_under_eq A K L P E 𝓞E,
@@ -1442,7 +1446,7 @@ example {K L M : Type*} [CommRing K] [CommRing L] [CommRing M] [Algebra K L] [Al
 /-- **Layer 4.5, Stickelberger's congruence**: `discr K ≡ 0` or `1 mod 4`. -/
 example (K : Type*) [Field K] [NumberField K] :
     NumberField.discr K % 4 = 0 ∨ NumberField.discr K % 4 = 1 :=
-  TauCeti.NumberField.discr_emod_four_eq_zero_or_one K
+  NumberField.discr_emod_four_eq_zero_or_one K
 
 end Layer4_4
 
