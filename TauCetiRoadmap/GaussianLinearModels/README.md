@@ -112,6 +112,19 @@ Define `IsLeastSquares X y b`: for every `b' : E`, `‖y − X b‖ ≤ ‖y −
 The proof is the characterization of the nearest point of a subspace by orthogonality of the
 residual, with `⟪X b', y − X b⟫ = ⟪b', X†(y − X b)⟫`.
 
+*In Tau Ceti:* all of this section, in
+`TauCeti/Analysis/InnerProductSpace/LeastSquares/Basic.lean`: the predicate
+`LinearMap.IsLeastSquares`; the normal equations
+`LinearMap.isLeastSquares_iff_adjoint_apply`; the projection
+`LinearMap.isLeastSquares_iff_apply_eq_starProjection`; existence
+`LinearMap.exists_isLeastSquares`; the solution set
+`LinearMap.IsLeastSquares.isLeastSquares_iff_sub_mem_ker`; uniqueness
+`LinearMap.existsUnique_isLeastSquares_iff_injective`; the common fitted value
+`LinearMap.IsLeastSquares.apply_eq`; and the solution of least norm
+`LinearMap.existsUnique_isLeastSquares_mem_orthogonal_ker`,
+`LinearMap.IsLeastSquares.norm_le_of_mem_orthogonal_ker` and
+`LinearMap.IsLeastSquares.eq_of_norm_le`.
+
 *Needs:* Mathlib `Submodule.starProjection`, `Submodule.starProjection_minimal`,
 `Submodule.norm_eq_iInf_iff_real_inner_eq_zero`, `LinearMap.adjoint`,
 `LinearMap.adjoint_inner_left`.
@@ -162,6 +175,17 @@ The hat operator of a design is `H = P_L`.
   `c = X† a`. So `c` is estimable exactly when `⟪c, β⟫` is the mean of some linear function of
   the observation, for every `β` and every error with mean zero.
 - Every `c` is estimable if and only if `X` is injective.
+
+*In Tau Ceti:* in `TauCeti/Analysis/InnerProductSpace/LeastSquares/Estimable.lean`, estimability
+`LinearMap.mem_range_adjoint_iff_forall_isLeastSquares_inner_eq`, the form with `(ker X)ᗮ`
+`LinearMap.IsLeastSquares.mem_orthogonal_ker_iff_forall_inner_eq`, and the value on a solution
+`LinearMap.IsLeastSquares.inner_adjoint_eq_inner_starProjection_right` and
+`LinearMap.IsLeastSquares.inner_adjoint_eq_inner_starProjection`; in
+`TauCeti/Analysis/InnerProductSpace/Adjoint.lean`, the representing vector
+`LinearMap.forall_inner_apply_eq_iff_eq_adjoint_apply` and
+`LinearMap.mem_range_adjoint_iff_exists_inner_apply_eq`, and the injective case
+`LinearMap.surjective_adjoint_iff_injective`. The sentence on the mean of a linear function of the
+observation is not there.
 
 *Needs:* 1.1; Mathlib `LinearMap.orthogonal_ker`, `Submodule.inner_starProjection_left_eq_right`.
 (Proved here.)
@@ -846,7 +870,7 @@ layout (Layer 4).
   first and the subspaces and their joint independence to the second.
 - The mean of a centred quadratic form in coordinates is already in the library:
   `TauCeti.integral_inner_toEuclideanLin_sub_integral_eq_trace_mul_covMatrix_map`
-  (`TauCeti/Probability/Moments/Covariance.lean`) gives, for a square-integrable random vector
+  (`TauCeti/Probability/Moments/Covariance/Basic.lean`) gives, for a square-integrable random vector
   `X` in `EuclideanSpace ℝ ι` and a matrix `B`, the mean of `⟪B (X − E X), X − E X⟫` as the
   trace of `B` times the covariance matrix. 2.2 above is the statement in a finite-dimensional
   inner product space, with the mean term `⟪μ, A μ⟫`. The moment generating function of a

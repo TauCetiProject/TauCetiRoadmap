@@ -104,7 +104,7 @@ Cartan involution, and Coxeter systems.
   HigherTeichmullerTheoryDictionary §3.2. For `G` connected with semisimple Lie algebra, the
   Jordan decomposition `g = g_e g_h g_u` and the Jordan projection `λ : G → 𝔞̄⁺`, the element of
   `𝔞̄⁺` conjugate to the logarithm of the hyperbolic part, are RealSemisimpleLieGroups §2.6, and
-  the spectral radius formula `λ(g) = lim_{n→∞} μ(gⁿ)/n` is RealSemisimpleLieGroups §5.8. Witness:
+  the spectral radius formula `λ(g) = lim_{n→∞} μ(gⁿ)/n` is RealSemisimpleLieGroups §5.9. Witness:
   `g = [[2, 1], [0, 1/2]] ∈ SL₂(ℝ)` has `λ(g) = diag(log 2, −log 2)` and `μ(g) = diag(log σ, −log σ)`
   with `σ² + σ⁻² = 21/4`, `σ ≈ 2.248`, so `λ(g) ≠ μ(g)`.
 - **Subgroups.** For a locally compact Hausdorff group `G`, `Sub(G)` is Mathlib's `ClosedSubgroup G`
@@ -825,14 +825,14 @@ API, proved here unless cited:
   (1), p. 17); part (3) follows from the bound `‖μ(g₁g₂) − μ(g₁)‖ ≤ ‖μ(g₂)‖` of part (2), which
   HigherTeichmullerTheoryDictionary §3.2 cites for that class.
 - For `G` connected with semisimple Lie algebra, the ray through the Jordan projection `λ(γ)` lies in
-  `L_Γ` for every `γ ∈ Γ`, because `λ(γ) = lim μ(γⁿ)/n` (RealSemisimpleLieGroups §5.8, with the
+  `L_Γ` for every `γ ∈ Γ`, because `λ(γ) = lim μ(γⁿ)/n` (RealSemisimpleLieGroups §5.9, with the
   Jordan projection `λ` of RealSemisimpleLieGroups §2.6; Qui02, §II.2.5, the spectral radius
   formula, for the real points of connected reductive groups).
 - Cited, not proved here: for `Γ` Zariski dense in the real points of a connected semisimple
   algebraic group, `L_Γ` is the closed cone spanned by `λ(Γ)`, Benoist's original limit cone, and it
   is convex with nonempty interior (Qui02, §II.2.7, Théorème II.2.6).
 
-*Needs:* HigherTeichmullerTheoryDictionary §3.2; RealSemisimpleLieGroups §§2.6, 5.5, 5.6 and 5.8.
+*Needs:* HigherTeichmullerTheoryDictionary §3.2; RealSemisimpleLieGroups §§2.6, 5.5, 5.6 and 5.9.
 
 **Checks.**
 
@@ -897,7 +897,7 @@ matrices as non-examples.
 
 3.1 uses RealSemisimpleLieGroups §§2.6 and 4.4 and HigherTeichmullerTheoryDictionary §3.1, and
 HigherTeichmullerTheoryDictionary §4.2 for the comparison of attracting fixed points. 3.2 uses
-HigherTeichmullerTheoryDictionary §3.2 and RealSemisimpleLieGroups §§2.6, 5.5, 5.6 and 5.8. 3.3
+HigherTeichmullerTheoryDictionary §3.2 and RealSemisimpleLieGroups §§2.6, 5.5, 5.6 and 5.9. 3.3
 uses 3.2, and 2.1 in its third Check. It also uses HigherTeichmullerTheoryDictionary §3.2 and
 RealSemisimpleLieGroups §§5.5 and 5.6.
 
@@ -1662,7 +1662,7 @@ It leaves the following to the roadmaps named:
   representations are HigherTeichmullerTheoryDictionary Layer 4.
 - Symmetric spaces and their discrete subgroups are RealSemisimpleLieGroups Layer 5; the Jordan
   decomposition and the Jordan projection are RealSemisimpleLieGroups §2.6, and the spectral radius
-  formula `λ(g) = lim_{n→∞} μ(gⁿ)/n` is RealSemisimpleLieGroups §5.8. The first is stated there for
+  formula `λ(g) = lim_{n→∞} μ(gⁿ)/n` is RealSemisimpleLieGroups §5.9. The first is stated there for
   connected Lie groups with semisimple Lie algebra and any centre, the second for those that carry a
   `CartanInvolution` datum, whose centre is then finite (RealSemisimpleLieGroups §2.2).
 - Lattices are Tau Ceti's `Subgroup.IsLattice` with ProbabilisticAndMetricNumberTheory §4.9a; closed
@@ -1777,7 +1777,7 @@ eigenvalues of modulus `1`, `g_h = lieExp X` with `X` hyperbolic and `g_u` unipo
 projection `λ(g) ∈ 𝔞̄⁺` is the element of the closed chamber conjugate to `X`. Used: conjugation
 invariance, `λ(gⁿ) = nλ(g)`, `λ(g⁻¹) = ι(λ(g))`, the moduli `e^{α(λ(g))}` and `1` of the
 eigenvalues of `Ad(g)`, and `λ(g) = diag(log|λ₁(g)|, …, log|λ_d(g)|)` for `SL_d(ℝ)` with the
-standard data, in 3.1 and 3.2. §5.8 (the Jordan projection as asymptotic displacement): for such `G`
+standard data, in 3.1 and 3.2. §5.9 (the Jordan projection as asymptotic displacement): for such `G`
 with a `CartanInvolution` datum, `λ(g) = lim_{n→∞} d_𝔞(o, gⁿ·o)/n`, with `d_𝔞` the vector-valued
 distance of §5.5, that is `λ(g) = lim_{n→∞} μ(gⁿ)/n`; used in 3.2.
 

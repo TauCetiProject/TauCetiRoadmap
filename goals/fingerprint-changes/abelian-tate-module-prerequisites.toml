@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "AbelianSchemesAndArithmeticModuli"
+kind = "editorial"
+fp_rule = 1
+sections = 18
+digest = "dc09c70f3a93c0232caf3937fd8b6847f535d37fe1549766a3c9fa5fc843d8e3"
+note = "Specify the existing descent, finite lisse and integral adic suppliers for A4.1 and align the Layer A4 dependency summary."

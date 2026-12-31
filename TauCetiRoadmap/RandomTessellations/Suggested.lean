@@ -12,16 +12,16 @@ This file is not the roadmap: the roadmap is `README.md`, and this file is not a
 checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the headlines
 of the README that carry a Lean name, each with every conclusion the README attaches to it, together
 with the definitions their statements need. The README's other headlines are targets of the same
-standing, stated there in prose: the measurability of the face maps and the union of the cell
-boundaries (2.1), the positivity of the face intensities and the independence of the intensity from
-the centre function (2.2), the zero cell as a random compact set and the inverse-volume form (2.3),
-the mean volume of the Voronoi cell under the Palm probability and the volume-biased form (2.4), the
-exchange formula, the measurability of incidence counts and the Euler relation for polytopes (3.1),
-the planar dual relation (3.2), the Mecke form of the intersection densities (4.3), the specific
-intrinsic volumes of the faces (5.2), the isoperimetric bound (5.3), the inball probability of the
-Poisson–Voronoi cell (6.2), and the specific `k`-volumes of the `k`-faces of the Poisson–Voronoi
-tessellation, the spherical moments of the simplex volume and the affine Blaschke–Petkantschin
-formula (6.3).
+standing, stated there in prose: the Euler relation for polytopes (1.3), the measurability of the
+face maps and the union of the cell boundaries (2.1), the positivity of the face intensities and the
+independence of the intensity from the centre function (2.2), the zero cell as a random compact set
+and the inverse-volume form (2.3), the mean volume of the Voronoi cell under the Palm probability
+and the volume-biased form (2.4), the exchange formula and the measurability of incidence counts
+(3.1), the planar dual relation (3.2), the Mecke form of the intersection densities (4.3), the
+specific intrinsic volumes of the faces (5.2), the isoperimetric bound (5.3), the inball probability
+of the Poisson–Voronoi cell (6.2), and the specific `k`-volumes of the `k`-faces of the
+Poisson–Voronoi tessellation, the spherical moments of the simplex volume and the affine
+Blaschke–Petkantschin formula (6.3).
 
 The conventions of the README are used throughout. The ambient space is `Eucl d`. Cells and
 faces are `TopologicalSpace.NonemptyCompacts (Eucl d)` with the Borel σ-algebra of the

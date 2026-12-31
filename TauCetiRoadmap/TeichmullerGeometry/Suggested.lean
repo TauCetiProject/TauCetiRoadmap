@@ -8,7 +8,7 @@ import TauCeti.Geometry.Diffeomorphism.Sphere
 import TauCeti.Topology.Homotopy.Isotopy.Basic
 import TauCeti.Topology.PL.Map
 import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Basic
-import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.PL
+import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.PL.Basic
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 import TauCeti.Topology.Covering.LocalPower
 import TauCeti.Analysis.Sobolev.WeakDeriv.Basic

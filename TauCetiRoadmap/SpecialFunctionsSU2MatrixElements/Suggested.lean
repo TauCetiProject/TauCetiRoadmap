@@ -8,7 +8,7 @@ public import TauCeti.RepresentationTheory.Compact.PeterWeyl
 public import TauCeti.RepresentationTheory.Continuous.Transport
 public import TauCeti.RepresentationTheory.Continuous.MatrixCoefficient.Basic
 public import TauCeti.RepresentationTheory.Compact.Convolution
-public import TauCeti.InformationTheory.Coding.Krawtchouk
+public import TauCeti.InformationTheory.Coding.Krawtchouk.Basic
 
 /-!
 # Matrix elements of SU(2) and SO(3): suggested target signatures

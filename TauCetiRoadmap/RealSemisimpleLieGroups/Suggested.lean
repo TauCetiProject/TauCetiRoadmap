@@ -39,7 +39,7 @@ Headline theorems of the README that are not statable at the pins, and what each
   antiholomorphic automorphisms of a complex Lie group;
 * the geometry of the symmetric space `G ⧸ K` (§5.2, §5.3, §5.5, §5.6), complex hyperbolic space
   included (§5.7): the pins have no smooth structure on `G ⧸ K`;
-* the Jordan projection as asymptotic displacement (§5.8): the pins lack the general
+* the Jordan projection as asymptotic displacement (§5.9): the pins lack the general
   symmetric-space construction and its vector-valued distance from §5.5.
 -/
 

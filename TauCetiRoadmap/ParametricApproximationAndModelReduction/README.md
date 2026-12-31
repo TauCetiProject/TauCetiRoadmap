@@ -394,15 +394,21 @@ A P + P Aᵀ + B Bᵀ = 0 and Aᵀ Q + Q A + Cᵀ C = 0 [BGW, (3.15), p. 501].
 `btTrial U Z η hr` is V = U Zᵣ Sᵣ^(−1/2) and `btTest L Y η hr` is W = L Yᵣ Sᵣ^(−1/2),
 with Zᵣ, Yᵣ the first r columns and Sᵣ = diag(η₀, …, ηᵣ₋₁) [BGW, (3.16), p. 501].
 
-- **Balancing** (`balancedTruncation_spec`). For positive η and r ≤ n, Wᵀ V = Iᵣ, and the
-  reduced system (Wᵀ A V, Wᵀ B, C V) has both Gramians equal to Sᵣ. Route: Lᵀ U = Y diag(η) Zᵀ
-  gives Wᵀ V = I; P W = V Sᵣ and Q V = W Sᵣ turn Wᵀ (A P + P Aᵀ + B Bᵀ) W = 0 into the reduced
-  equation. No stability hypothesis is used.
+- **Balancing** (`balancedTruncation_spec`). For positive η and r ≤ n, Wᵀ V = Iᵣ, and Sᵣ
+  solves both reduced Lyapunov equations for (Wᵀ A V, Wᵀ B, C V). If the reduced state matrix is
+  Hurwitz, Sᵣ equals both infinite-horizon Gramians by uniqueness. Route: Lᵀ U = Y diag(η) Zᵀ
+  gives Wᵀ V = I. The identities P W = V Sᵣ and Q V = W Sᵣ transform the full equations under
+  congruence by W and V, respectively.
 
 **Checks.**
 - The example of §5.1 with r = 1 and r = 2: Wᵀ V = I and both reduced Lyapunov residuals are
   below 2 · 10⁻¹⁶.
 - r = n: V and W are inverse transposes and the full system is balanced.
+- At a tied cutoff, take `A = [[0, 1], [−1, −1]]`, `B = (0, √2)ᵀ`, `C = Bᵀ` and `P = Q = I₂`.
+  The full system is Hurwitz, and `A + Aᵀ = −BBᵀ = −CᵀC = diag(0, −2)` verifies both equations.
+  With `U = L = Z = Y = I₂`, `η = (1, 1)` and `r = 1`, the projections select the first
+  coordinate and give `Aᵣ = Bᵣ = Cᵣ = 0`. Then `Sᵣ = [1]` solves both reduced Lyapunov equations,
+  while both infinite-horizon Gramian integrands are identically zero.
 
 ### 5.3 Stability and the error bound
 

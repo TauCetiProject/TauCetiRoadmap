@@ -89,8 +89,8 @@ when `K` is. -/
 theorem exists_half_smul_sub_eq_vadd_parallelepiped_iff {V : Type*} [AddCommGroup V]
     [Module ℝ V] {ι : Type*} [Fintype ι] {K : Set V} (hK : Convex ℝ K) {v : ι → V}
     (hv : LinearIndependent ℝ v) :
-    (∃ c : V, (1 / 2 : ℝ) • (K - K) = c +ᵥ parallelepiped v) ↔
-      ∃ b : V, K = b +ᵥ parallelepiped v := by
+    (∃ c : V, (1 / 2 : ℝ) • (K - K) = c +ᵥ parallelepiped ℝ v) ↔
+      ∃ b : V, K = b +ᵥ parallelepiped ℝ v := by
   sorry
 
 section Measure

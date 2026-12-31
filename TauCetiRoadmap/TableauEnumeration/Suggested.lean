@@ -1,6 +1,6 @@
 import Mathlib
-import TauCeti.Combinatorics.Young.SkewTableau
-import TauCeti.Combinatorics.Young.StandardTableau.Skew
+import TauCeti.Combinatorics.Young.SkewTableau.Basic
+import TauCeti.Combinatorics.Young.StandardTableau.Skew.Basic
 import TauCeti.Combinatorics.Young.StandardTableau.LatticeWord
 import TauCeti.Combinatorics.Young.StandardTableau.Rows
 import TauCeti.Combinatorics.Young.LittlewoodRichardson.Basic
@@ -30,12 +30,12 @@ Littlewood–Richardson coefficients and the comparison with the Specht characte
 patterns (§3.3).
 
 Not stated, with the object each statement lacks at the pins: §1.3 and the formula for one
-fundamental function in §1.2 need the ring `QSym`; the stable form of §1.2 needs skew Schur functions
-in `Λ_R` and their stable principal specialization; items 2 and 4 of §2.2 need skew Schur
-functions in `Λ_R` (item 2 is stated in its Littlewood–Richardson form); the window lemma, the
+fundamental function in §1.2 need the ring `QSym`; the window lemma, the
 recognition of standardizations and the bijection behind §3.1 need slides and the standardization of
 skew tableaux; the bijection of two-row tableaux with Dyck words is
-SymbolicMethodAndCombinatorialClasses §6.5's. Item 1 of §2.2 for `μ = ∅` in finitely many
+SymbolicMethodAndCombinatorialClasses §6.5's. Not stated either: the stable form of §1.2 and
+items 2 and 4 of §2.2 in `Λ_R` (item 2 is stated in its Littlewood–Richardson form); their skew
+Schur functions are Tau Ceti's `TauCeti.SymmetricFunction.skewSchur`. Item 1 of §2.2 for `μ = ∅` in finitely many
 variables is Tau Ceti's `psumPart_eq_sum_spechtCharValue_smul_schurPoly`.
 
 The declarations of the section `Suppliers` have their home in the roadmaps their docstrings name;

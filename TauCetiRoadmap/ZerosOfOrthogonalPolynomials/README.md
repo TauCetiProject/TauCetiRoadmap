@@ -77,7 +77,7 @@ consumes all five and restates none of their theorems.
   `TauCeti/Analysis/SpecialFunctions/Jacobi/Equilibrium.lean` (2.2, 2.3);
   `TauCeti/Analysis/SpecialFunctions/Jacobi/Zeros.lean` (1.3, 4.5);
   `TauCeti/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Moments.lean` (4.1) and
-  `TauCeti/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Arcsine.lean` (Layer 3, 4.2, 4.3);
+  `TauCeti/Analysis/SpecialFunctions/Trigonometric/Chebyshev/Arcsine/Zeros.lean` (Layer 3, 4.2, 4.3);
   `TauCeti/Analysis/Polynomial/RootMeasure/ThreeTerm.lean` (4.4).
 
 ## Layer 1: nodes, the root-counting measure, the classical instances

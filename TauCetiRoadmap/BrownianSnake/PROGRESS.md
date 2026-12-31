@@ -1,0 +1,12 @@
+# Progress log: BrownianSnake
+
+An append-only record of what landed on the BrownianSnake roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"8d06b9857ab1d66d60bae721457f9d56c5cc841a","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#22943"],"roadmap":"BrownianSnake","to_sha":"58c8fb57844d6e72b242340b412a83c4f991e3bb"}-->
+## BrownianSnake: 2026-12-29 to 2026-12-29 (`8d06b98` to `58c8fb5`)
+
+The first foundations for the stopped-path space of the snake are in place. Moore paths in a metric space now carry the [stopped-path metric](https://taucetiproject.org/docs/TauCeti/Topology/PathSpace/Moore/Metric.html#TauCeti.MoorePath.instMetricSpace): the [difference of the lengths plus the uniform distance on `[0, ∞)`](https://taucetiproject.org/docs/TauCeti/Topology/PathSpace/Moore/Metric.html#TauCeti.MoorePath.dist_eq). This metric is [complete](https://taucetiproject.org/docs/TauCeti/Topology/PathSpace/Moore/Metric.html#TauCeti.MoorePath.instCompleteSpace) when the target is, and Moore paths in a Polish space [form a Polish space](https://taucetiproject.org/docs/TauCeti/Topology/PathSpace/Moore/Metric.html#TauCeti.MoorePath.instPolishSpace) (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/22943). This is more general than the roadmap's real-valued §1.1 target. The key structural fact behind it is the [closed embedding](https://taucetiproject.org/docs/TauCeti/Topology/PathSpace/Moore.html#TauCeti.MoorePath.isClosedEmbedding_length_toContinuousMap) of Moore paths into pairs of a length and a continuous path on `[0, ∞)`, cut out by the condition that the path is stopped at its length. A uniform-topology version uses [bounded continuous functions](https://taucetiproject.org/docs/TauCeti/Topology/PathSpace/Moore/Metric.html#TauCeti.MoorePath.isClosedEmbedding_length_toBoundedContinuousFunction).
+
+The supporting lemmas are about stopping: a path depends only on times up to its length, it has compact range, and lengths and pointwise values are controlled by the distance. What §1.1 still lacks is the criterion that continuous families of stopped paths indexed by `[0,1]` converge exactly when they converge uniformly in the stopped-path distance. Nothing for the codes, the reconstruction of histories or the later probabilistic layers has landed.

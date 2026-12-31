@@ -524,9 +524,9 @@ Fredholm theory, and the pinned Tau Ceti compact-perturbation and binary-product
 For n∈ℕ use the Euclidean operator algebra on ℂ^(n+1), with its operator
 norm and finite identity. Use native `lp (fun n => FiniteOperator n) ∞`
 and `lp.inftyCStarRing` for bounded families. Consume
-[CStarAlgebras C5](../../CStarAlgebras/README.md#c5-c-tensor-products-and-operator-space-tensor-products)'s
+[CStarAlgebras C5](../../CStarAlgebras/README.md#54-direct-sums-products-inductive-limits-and-the-universal-unitary-algebra-c54)'s
 norm-null ideal and quotient and
-[C1](../../CStarAlgebras/README.md#c1-ideals-hereditary-subalgebras-and-multipliers)'s
+[C1](../../CStarAlgebras/README.md#13-gelfand-duality-for-nonunital-commutative-algebras-ideals-and-annihilators-c13)'s
 quotient C*-norm and spectral permanence, with their evaluation/star/unit APIs.
 Prove that the quotient class is invertible iff A_n are eventually invertible
 with uniformly bounded inverse norms. Construct both directions explicitly,
@@ -865,10 +865,10 @@ operators, their symbol comparisons, the determinant index formula and the
 finite-section stability theory. It extends the existing finite-section target
 by its ambient-invertibility and inverse-convergence consequences.
 
-[CStarAlgebras C8](../../CStarAlgebras/README.md#c8-quasidiagonality-and-representation-approximation)
+[CStarAlgebras C8](../../CStarAlgebras/README.md#84-the-toeplitz-extension-c84)
 owns the unilateral-shift algebra and its scalar exact sequence. Its
-[C1](../../CStarAlgebras/README.md#c1-ideals-hereditary-subalgebras-and-multipliers)
-and [C5](../../CStarAlgebras/README.md#c5-c-tensor-products-and-operator-space-tensor-products)
+[C1](../../CStarAlgebras/README.md#13-gelfand-duality-for-nonunital-commutative-algebras-ideals-and-annihilators-c13)
+and [C5](../../CStarAlgebras/README.md#54-direct-sums-products-inductive-limits-and-the-universal-unitary-algebra-c54)
 own quotient C*-algebras, spectral permanence and bounded-product/norm-null
 quotients. [OperatorKTheory K4](../../OperatorKTheory/README.md#k4-fredholm-indices-and-extensions)
 owns the Calkin/Atkinson comparison and index boundary comparison;

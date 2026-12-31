@@ -19,10 +19,11 @@ Stated here:
   every formal loop factors as a polynomial loop times a positive formal loop
   (`formalLoop_eq_polynomial_mul_positive`), the surjectivity half of
   `G(R[t,t⁻¹])/G(R[t]) ≃ G(R((t)))/G(R⟦t⟧)`.
-* F6.2: the cyclic-vector theorem: over a differential field of characteristic zero with
-  nonzero derivation, every finite-dimensional differential module has a vector whose iterates
-  under the connection form a basis (`exists_cyclicVector`, with the Leibniz predicate
-  `IsDifferentialModuleMap`).
+
+Already in Tau Ceti, and therefore not restated:
+
+* F6.2: the cyclic-vector theorem, `TauCeti.exists_cyclicVector`, with the Leibniz predicate
+  `TauCeti.IsDifferentialModuleMap` (`TauCeti/RingTheory/Derivation/CyclicVector.lean`).
 
 Not statable at the pins, and therefore not stated:
 
@@ -46,7 +47,7 @@ namespace TauCetiRoadmap.FormalConnectionsOpers
 
 noncomputable section
 
-universe u v
+universe u
 
 /-! ## Layer 2 (F2): regular formal connections -/
 
@@ -140,33 +141,6 @@ theorem formalLoop_eq_polynomial_mul_positive
   sorry
 
 end PolynomialLoops
-
-/-! ## Layer 6 (F6): cyclic vectors -/
-
-section CyclicVectors
-
-open scoped Differential
-
-/-- A differential module over the differential field `F` (Mathlib's `Differential F`: a field
-with a chosen derivation `f ↦ f′`): an additive map `D : V → V` on an `F`-vector space obeying
-the Leibniz rule `D (f • v) = f′ • v + f • D v`. -/
-def IsDifferentialModuleMap (F : Type u) [Field F] [Differential F] {V : Type v}
-    [AddCommGroup V] [Module F V] (D : V →+ V) : Prop :=
-  ∀ (f : F) (v : V), D (f • v) = f′ • v + f • D v
-
-/-- **Cyclic-vector theorem** (Deligne, *Équations différentielles à points singuliers
-réguliers*, LNM 163, Ch. II, Lemme 1.3; README F6.2): over a differential field of
-characteristic zero whose derivation is not zero, every finite-dimensional differential module
-`(V, D)` has a vector `v` whose iterates `v, D v, …, D^(n-1) v`, `n = dim_F V`, are linearly
-independent, hence a basis. Both hypotheses are needed: `D = 0` on `F²` over a field with the
-zero derivation has no cyclic vector, and `∂ = d/dt` on `𝔽_p(t)` has `∂^p = 0`. -/
-theorem exists_cyclicVector (F : Type u) [Field F] [Differential F] [CharZero F]
-    (hd : (Differential.deriv : Derivation ℤ F F) ≠ 0) {V : Type v} [AddCommGroup V]
-    [Module F V] [FiniteDimensional F V] (D : V →+ V) (hD : IsDifferentialModuleMap F D) :
-    ∃ v : V, LinearIndependent F (fun i : Fin (Module.finrank F V) => (⇑D)^[i] v) := by
-  sorry
-
-end CyclicVectors
 
 end
 

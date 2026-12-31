@@ -2530,6 +2530,9 @@ in the duration `(T − s_x)/n`, gives `P_T(x, ·) ≥ c c'ⁿ ν` for all `x �
 - MarkovDiffusionOperators leaves Markov processes, kernels, the Chapman–Kolmogorov equation,
   Feller semigroups and the martingale problem to this roadmap; the model semigroups of its
   roadmap for a roadmap stay there.
+- StochasticDifferentialEquationsWithJumps identifies the generators of Lipschitz stochastic
+  differential equations with jumps with the Lévy-type operators of §7.1, and the laws of their
+  solutions with solutions of the martingale problem of §6.1.
 
 ## Scope and ownership
 
@@ -2559,24 +2562,20 @@ potential theory of Markov processes and Ray–Knight compactifications; general
 right processes; general random time changes (EK Chapter 6); branching and genetic models (EK
 Chapters 9–10) beyond the examples; random evolutions (EK Chapter 12) and averaging
 (EK, Theorem 1.7.6); strong approximation (EK §7.5, §11.3); stochastic differential equations
-driven by Poisson random measures; optimal control of PDMPs (Davis, Chapters 4–5); PDMPs with
-diffusive motion between jumps.
+driven by Poisson random measures (StochasticDifferentialEquationsWithJumps); optimal control of
+PDMPs (Davis, Chapters 4–5); PDMPs with diffusive motion between jumps.
 
 ### Roadmap for a roadmap
 
-Stochastic differential equations with jumps driven by Poisson random measures (Ikeda–Watanabe,
-Applebaum) need stochastic integrals of predictable integrands against compensated Poisson random
-measures; they would form a roadmap of their own, downstream of StochasticCalculus and of
-LevyItoDecomposition, which treats the deterministic integrands given by the jumps of a Lévy
-process. Optimal stopping and impulse control of PDMPs (Davis, Chapters 4–5) would
-follow Layer 11.
+Optimal stopping and impulse control of PDMPs (Davis, Chapters 4–5) would follow Layer 11.
 
 The functional-analytic study of kinetic processes and of samplers built on PDMPs (randomized
 Hamiltonian Monte Carlo, the zig-zag process, the bouncy particle sampler) would be another
 roadmap, downstream of Layers 9, 11 and 12, which prove convergence in total variation and in
 Wasserstein distance only: hypocoercivity in `L²`, convergence in relative entropy under Poincaré
 and logarithmic Sobolev inequalities and its obstructions, and the splitting schemes that
-discretize these processes, with their bias.
+discretize these processes, with their bias. KineticHypocoercivity treats the first of these,
+hypocoercivity in `L²`, for an abstract kinetic semigroup and the Langevin dynamics, not for PDMPs.
 
 Contributors should not work on these from this roadmap.
 
@@ -2598,7 +2597,7 @@ present at the pin `9a422c5`.
 
 ### From Tau Ceti
 
-At the pin `f98bd9c`: `TauCeti.Semigroups.StronglyContinuousSemigroup`, `ContractionSemigroup`,
+At the pin `9843f4f`: `TauCeti.Semigroups.StronglyContinuousSemigroup`, `ContractionSemigroup`,
 `StronglyContinuousSemigroup.generator` (`TauCeti/Analysis/Semigroups/Generator/Basic.lean`),
 `IsDissipative`, `IsMDissipative` (`Dissipative/Basic.lean`), `hilleYosida_generation_iff`
 (`Generation/HilleYosida/Generation.lean`), `exists_contractionSemigroup_generator_eq_iff`

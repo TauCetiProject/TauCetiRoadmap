@@ -16,7 +16,7 @@ declarations of that roadmap that the statements below mention (`Clause`, `CNF`,
 `Clause.IsHorn` and `pigeonhole`) are copied verbatim in the first section, only to make the
 statements elaborate; their laws belong to that roadmap.
 
-Suppliers used below: `Std.Sat.Literal` and `Std.Sat.Literal.negate`; Mathlib
+Suppliers used below: `Std.Internal.Sat.Literal` and `Std.Internal.Sat.Literal.negate`; Mathlib
 `Relation.ReflTransGen`, `Set.encard`, `Nat.log`, `Nat.ceil`, `Real.sqrt`, `Real.log`,
 `Turing.TM2ComputableInPolyTime`, `Language`, `Polynomial.eval`, `Computability.encodeNat`,
 `SimpleGraph.fromRel` and `SimpleGraph.IsIndepSet`. Suppliers used by the README and not restated
@@ -30,7 +30,7 @@ here: PropositionalSatisfiability 1.1 (`Entails`), 1.3 (`satisfiable_iff_forall_
 `SimpleGraph.IsVertexCover`, `SimpleGraph.isVertexCover_compl` and `Finset.card_powersetCard`.
 -/
 
-open Std.Sat (Literal)
+open Std.Internal.Sat (Literal)
 
 namespace TauCetiRoadmap.SatisfiabilityComplexity
 
