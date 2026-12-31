@@ -1,0 +1,63 @@
+[[section]]
+key = "LocalFieldsRamificationPartII.Layer5"
+from_fp = "61bb20dbfffb"
+to_fp = "b0a3114a8eb8"
+fp_rule = 1
+kind = "editorial"
+note = "Only change to the layer own text is one Dependencies sentence naming what the new 5.7 needs; the layer introduction and Examples are unchanged, nothing is removed, and no hypothesis or conclusion changes."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.5.1"
+from_fp = "5e5ce9e60ef6"
+to_fp = "a954b5b29b99"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 needs (5.1, 5.3, ClassicalAdicEtaleCohomology 5.3, and Mathlib and Tau Ceti declarations on valuations and Gauss valuations); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.5.2"
+from_fp = "1bb381bcbd2b"
+to_fp = "5fa444e9a42a"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 needs (5.1, 5.3, ClassicalAdicEtaleCohomology 5.3, and Mathlib and Tau Ceti declarations on valuations and Gauss valuations); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.5.3"
+from_fp = "958c6f7ef9d1"
+to_fp = "eed801e77a19"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 needs (5.1, 5.3, ClassicalAdicEtaleCohomology 5.3, and Mathlib and Tau Ceti declarations on valuations and Gauss valuations); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.5.4"
+from_fp = "e88b0436a930"
+to_fp = "dfe8db5d5c24"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 needs (5.1, 5.3, ClassicalAdicEtaleCohomology 5.3, and Mathlib and Tau Ceti declarations on valuations and Gauss valuations); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.5.5"
+from_fp = "b2db304b6752"
+to_fp = "a5854ef7fe72"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 needs (5.1, 5.3, ClassicalAdicEtaleCohomology 5.3, and Mathlib and Tau Ceti declarations on valuations and Gauss valuations); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.5.6"
+from_fp = "577883a87ecd"
+to_fp = "d54617dffa52"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 needs (5.1, 5.3, ClassicalAdicEtaleCohomology 5.3, and Mathlib and Tau Ceti declarations on valuations and Gauss valuations); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.kkv16"
+from_fp = "894ba281504e"
+to_fp = "e00778387360"
+fp_rule = 1
+kind = "editorial"
+note = "The reference entry gains two locators of the same source (a definition and a corollary), used by the new 5.7; its other locators are unchanged."

@@ -1,7 +1,7 @@
 module
 
 import Mathlib
-import TauCeti.Algebra.Order.Group.ConvexSubgroup
+import TauCeti.Algebra.Order.Group.ConvexSubgroup.Basic
 import TauCeti.FieldTheory.Frobenius.PBasis
 
 /-!

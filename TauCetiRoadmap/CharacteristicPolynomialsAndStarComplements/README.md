@@ -601,7 +601,7 @@ states it.
 ### From Tau Ceti
 
 - `LinearMap.IsSymmetric.re_inner_apply_self_eq_sum_eigenvalues_mul_sq`
-  (`TauCeti/Analysis/InnerProductSpace/CourantFischer.lean`): the quadratic form of a symmetric
+  (`TauCeti/Analysis/InnerProductSpace/CourantFischer/Basic.lean`): the quadratic form of a symmetric
   operator in its eigenbasis is `∑ λᵢ|xᵢ|²`. Used in 4.2.
 
 ### From GraphSpectra

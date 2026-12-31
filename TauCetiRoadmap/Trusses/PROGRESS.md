@@ -1,0 +1,12 @@
+# Progress log: Trusses
+
+An append-only record of what landed on the Trusses roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"75637a6fb8116df5308aab97666f1654efcab207","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#22720"],"roadmap":"Trusses","to_sha":"14737300615988e4a23e528695ecfb9b40c5c189"}-->
+## Trusses: 2026-12-28 to 2026-12-28 (`75637a6` to `1473730`)
+
+The roadmap's first result has landed: the classification of 1-trusses. Every finite nonempty 1-truss is isomorphic to the coordinate model 𝕋(n, d) fixed by its number of elements and the dimension of its frame-minimum ([`isoCoord`](https://taucetiproject.org/docs/TauCeti/Order/Truss/OneTruss.html#TauCeti.OneTruss.isoCoord)), that isomorphism is the only one ([`uniqueIsoCoord`](https://taucetiproject.org/docs/TauCeti/Order/Truss/OneTruss.html#TauCeti.OneTruss.uniqueIsoCoord)), and two coordinate models are isomorphic only when they are equal ([`nonempty_iso_coord_coord_iff`](https://taucetiproject.org/docs/TauCeti/Order/Truss/OneTruss.html#TauCeti.OneTruss.nonempty_iso_coord_coord_iff)). All of it arrived in a single pull request, https://git.taucetiproject.org/taucetiproject/tauceti/pulls/22720, which also sets up the basic objects: the [1-truss structure](https://taucetiproject.org/docs/TauCeti/Order/Truss/OneTruss.html#TauCeti.OneTruss) itself, with the face order as the carrier's order and the frame order bundled separately, and isomorphisms of 1-trusses with their groupoid laws.
+
+Along the way the pull request proves that dimensions alternate along the frame order ([`val_dim_eq_add_framePos_mod_two`](https://taucetiproject.org/docs/TauCeti/Order/Truss/OneTruss.html#TauCeti.OneTruss.val_dim_eq_add_framePos_mod_two)). It also shows that the face order can be recovered from the frame order and the dimension, and conversely that any linear order with an alternating dimension map defines a 1-truss ([`ofAlternating`](https://taucetiproject.org/docs/TauCeti/Order/Truss/OneTruss.html#TauCeti.OneTruss.ofAlternating)). The rest of §1.1 is still to come: 1-truss maps, singular, regular and balanced maps, the duality †, and the counts of singular against regular elements. Bordisms, and everything that depends on them, have not been started.

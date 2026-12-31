@@ -9,7 +9,7 @@ public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Infini
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Relational.Ergodic
 public import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Correspondence
 public import TauCeti.Probability.DeFinetti.Correspondence
-public import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity
+public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Vertex.Connectivity
 public import TauCeti.Combinatorics.SimpleGraph.ExtensionProperty
 public import TauCeti.Combinatorics.SimpleGraph.RelationalConfiguration
 public import TauCeti.ModelTheory.RelationalConfiguration.ModelsOf

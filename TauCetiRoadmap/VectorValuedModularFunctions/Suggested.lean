@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.NumberTheory.ModularForms.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import TauCeti.NumberTheory.ModularForms.WeakForm
+import TauCeti.NumberTheory.ModularForms.WeakForm.Basic
 import TauCeti.NumberTheory.ModularForms.QExpansion.Laurent
 import TauCeti.NumberTheory.ModularForms.SturmBound
 

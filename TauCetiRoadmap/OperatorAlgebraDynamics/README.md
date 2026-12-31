@@ -3601,6 +3601,15 @@ and the matrix exponential `NormedSpace.exp`.
 
 ## D9. Quantum spin systems and the thermodynamic limit
 
+The sections below develop finite-volume spins, interaction locality,
+local conjugation remainders and isolated-band spectral flow.
+
+*Needs:* D7; TauCetiRoadmap.CStarAlgebras §§2.1–2.2, 5.1–5.2, 5.4;
+Tau Ceti native QuantumSpin local algebras, inclusions, dynamics and Gibbs
+states; Mathlib matrix spectral analysis and operator norms.
+
+### D9.Core Finite-volume spins and the thermodynamic API
+
 Let L be a countable site set and S a finite set of d≥1 single-site basis
 states. Tau Ceti supplies the local matrix algebras
 `A_Λ=⊗_(x∈Λ) M_d(ℂ)`, modelled as `Matrix (Λ→S) (Λ→S) ℂ`, for finite Λ with
@@ -3772,20 +3781,273 @@ the on-site model.
   `H_Φ(Λ)=|Λ|`, so `p(βΦ)=−β`, mean energy `e_Φ=1` and mean entropy
   `s=0`, and `s−βe_Φ=−β=p(βΦ)`.
 
-*Needs:* D7 (KMS states, ground states, bounded perturbations and their
-sign); Tau Ceti's quantum spin systems (`TauCeti.QuantumSpin.Interaction`
-with its local dynamics and finite-volume Gibbs states); Tau Ceti's matrix
-entropy (`Matrix.vonNeumannEntropy`, `Matrix.relativeEntropy`,
-`Matrix.PosSemidef.re_trace_sub_trace_le_relativeEntropy`,
-`Matrix.PosSemidef.relativeEntropy_nonneg`,
-`Matrix.PosSemidef.vonNeumannEntropy_le_partialTraceRight_add_partialTraceLeft`,
-`Matrix.partialTraceRight`, `Matrix.partialTraceLeft`,
-`Matrix.cfc_one_kronecker`); Nielsen–Petz for strong subadditivity;
-CStarAlgebras C5.1–C5.2 and C5.4 (tensor products, inductive limits) and
-C2.1–C2.2 (states); Mathlib `Matrix.trace`, the matrix exponential `NormedSpace.exp`,
-the logarithm of a positive-definite matrix as the Hermitian functional
-calculus `cfc Real.log` of `Matrix.IsHermitian`, `Matrix.PosSemidef` and
-Schur complements; Bratteli–Robinson as cited.
+*Needs:* D7; TauCetiRoadmap.CStarAlgebras §§2.1–2.2, 5.1–5.2, 5.4;
+Mathlib matrix spectral analysis and positive functional calculus;
+Tau Ceti native QuantumSpin interactions, local dynamics, Gibbs states,
+support inclusions and partial traces, and the matrix entropy identities
+named above.
+
+Source: Nielsen–Petz for strong subadditivity and Bratteli–Robinson as
+cited in this section and the References.
+
+### D9.LiebRobinson Finite-volume interaction locality
+
+For a finite metric site set Λ with native local spin algebras, define the
+spatially weighted per-site norm of a chosen supported interaction Φ by
+
+    N_μ(Φ) = sup_(u∈Λ) Σ_(Z∋u) ‖Φ(Z)‖ |Z| exp(μ diam Z),   μ>0.
+
+Assume a volume-independent bound N_μ(Φ)≤a. For self-adjoint Φ, construct
+τ_t(O)=exp(itH_Φ)O exp(−itH_Φ) and prove, for disjoint nonempty supports
+A,B, the finite-volume Lieb–Robinson estimate
+
+    ‖[τ_t(O_A),O_B]‖ ≤ C_LR |A| ‖O_A‖ ‖O_B‖
+      exp(−μ(dist(A,B)−v_LR |t|)).
+
+Prove the explicit safe normalization C_LR=2, v_LR=2a/μ by the
+finite-volume iterated-commutator estimate, retaining the stronger factor
+exp(2a|t|)−1 before weakening it. The constants are independent of volume.
+BHM (7.13) suppresses the prefactor; keep it and disjointness explicit. Establish
+restriction/comparison, time-dependent bounds with sup_t N_μ(Φ_t)≤a,
+and norm-contractive conditional-expectation localization. For periodic
+cubic lattices prove the shell/counting estimates in each fixed dimension.
+
+For the comparison with D9.Core's cardinality norm on ℤ, extend the
+same per-site supremum defining N_μ to all sites, or use the suprema
+over all finite-volume restrictions. For interval-supported Φ let
+a_n(u)=Σ_(Z∋u, |Z|=n+1) ‖Φ(Z)‖. Here diam Z=n, so prove
+
+    M_λ(Φ) = Σ_(n≥0) exp(λn) sup_u a_n(u),
+    N_μ(Φ) = sup_u Σ_(n≥0) (n+1) exp(μn) a_n(u).
+
+For a translation-invariant infinite-volume interaction a_n is constant
+in u. Hence M_λ(Φ)≤N_μ(Φ) for 0<λ≤μ. For an arbitrary interval-supported
+interaction use (n+1)exp(μn)a_n(u)≤N_μ(Φ) at each site to prove
+
+    M_λ(Φ) ≤ C(μ−λ) N_μ(Φ),   0<λ<μ,
+    C(δ) = Σ_(n≥0) exp(−δn)/(n+1) ≤ 1/(1−exp(−δ)).
+
+If all nonzero intervals have diameter at most R, the same proof at
+λ=μ gives the finite factor Σ_(n=0)^R 1/(n+1).
+
+**Check.** Take self-adjoint terms of norms 1 on {0} and exp(−μ)/2 on
+{10,11}, and zero elsewhere. Each nonzero site's weighted sum is 1,
+so N_μ=1, whereas M_λ=1+exp(λ−μ)/2. At λ=μ, put a term of norm
+exp(−μn)/(n+1) on each of finitely many pairwise disjoint intervals of
+length n+1 for 0≤n≤R. Then N_μ=1 and M_μ=Σ_(n=0)^R 1/(n+1), which
+excludes a uniform factor as R grows. The same family over all n≥0
+gives N_μ=1 and M_μ=∞. These norms are realized by the indicated multiples
+of tensor products of the one-site Pauli Z.
+
+The interval comparison uses the relation between cardinality and
+diameter. With the ℓ¹ distance on ℤ², all translates of r×r squares
+with strength exp(−3μr) have finite N_μ but infinite M_λ: the per-site
+contribution at scale r to N_μ is r⁴exp(2μ(r−1)−3μr), whereas
+the weight in M_λ includes exp(λ(r²−1)). On ℤ the pairs {0,n}, n≥1,
+with strength n⁻² have finite M_λ at cardinality two and infinite N_μ
+because of exp(μn).
+
+Define a local decomposition as data O=Σ_(1≤r≤L)Σ_x ι_(A(r,x)) O_(r,x),
+with A(r,x) the specified periodic r-cube; r=L is retained, even though
+different corner labels then describe the same support. The decomposition
+is (J,μ,α)-decaying when ‖O_(r,x)‖ r^α exp(μr)≤J for every r,x.
+Use the actual support labels, and distinguish this per-cube norm from
+N_μ. Prove sums, restriction, collar and per-site conversion estimates
+using volume-independent counting; no consumer input defines this class.
+
+For a (K,μ,α)-decaying generator S with anti-Hermitian terms on
+(ℤ/Lℤ)^D, use the periodic ℓ∞ distance. Sum the labels on each support
+to obtain the interaction representing −iS. Show that
+N_μ≤KΣ_(p≥1)p^(2D−α) using at most p^D p-cube labels through each site.
+This estimate applies to every restriction to terms supported in a
+collar. For a proper cube of side s, bound the number of p-cube labels
+crossing its boundary by 2D s^(D−1)p^D by counting boundary edges.
+A full-volume collar has no crossing terms. For a q-cube B and its
+j-collar C, use the interaction restricted to C to approximate
+exp(tS)O_B exp(−tS) on C. Under α≥2D+2 and bounded K, prove the Duhamel
+error bound c t (q+j)^(D−1)q^D K‖O_B‖exp(−μj) for 0≤t≤1, with c
+uniform in L. D9.SecondOrder uses the same counts for the localized
+remainder and its derivative.
+
+*Needs:* D9.Core; Mathlib C*-operator norms, finite-dimensional exponentials,
+commutators, sums and exponential estimates; Tau Ceti QuantumSpin inclusions,
+disjoint-support commutation and conditional expectations.
+
+Source: BHM v1 Definitions 4.1–4.2, p.18; collar counting and the
+velocity estimate in the proof of Lemma 6.2, pp.31–32; (7.12)–(7.13), p.37.
+Prove the finite-volume iterated-commutator bound directly with N_μ.
+
+### D9.SecondOrder Local commutators and second-order unitary conjugation
+
+On the periodic lattice (ℤ/Lℤ)^D with D≥1 and L≥1, take the supported
+decompositions of D9.LiebRobinson of S and V with respective
+(K,μ,α)- and (J,μ,β)-decay, μ>0. For α,β≥2D, construct a
+(c(D,μ)KJ,μ,0)-decaying decomposition of their commutator:
+
+    [S,V] = Σ_(1≤r≤L) Σ_z ι_(A(r,z)) D_(r,z),
+    ‖D_(r,z)‖ ≤ c(D,μ)KJ exp(−μr),
+    c(D,μ) = 2^(2D+2) ζ(2)/(1−exp(−μ)).
+
+The bound in dimension two has α,β≥4. Assign each intersecting pair
+of labelled input cubes A(p,x), A(q,y), 1≤p,q≤L, to a containing cube
+of side r=min(p+q,L), and use local inclusions to sum its commutator
+there. At r=L use the label of the larger input cube, taking the first
+label at a tie. This retains all full-volume input labels. For r<L
+count the p- and q-cube corners in the chosen output cube, including
+both ends of the allowed corner range. For r=L and fixed p,q and z
+one input corner is fixed, so there are at most L^D remaining pairs.
+Use these counts and the factors p^(−α)q^(−β)exp(−μ(p+q)) to prove the
+bound, summing over p+q≥L at the full-volume scale. Disjoint inputs
+commute. Termwise S†=−S and V†=V give Hermitian output terms.
+
+For D=2 the same bound also holds with α≥2 and β≥4, or with the
+roles of the two exponents exchanged. Use the bound
+2^(2D)p^D q^D on the number of pairs at fixed p,q and output label,
+then sum q^(2−β) when α≥2 and β≥4. When p≥2, choose the output
+cube to contain the second input cube enlarged by one site at each end
+of every cyclic coordinate interval. This collar is used for [S⁽ⁱ⁾,W].
+The TQO consumer verifies the extra commutation and block-diagonality
+conditions for its terms.
+
+**Check.** For Pauli matrices X,Y,Z and the identity I,
+[iX⊗I,Z⊗Z]=2Y⊗Z, while [iX⊗I,I⊗Z]=0. The overlapping case is a
+Hermitian first-order term and attains the factor 2 in the pairwise
+commutator norm estimate.
+
+For the conjugation remainder use an anti-Hermitian S, replacing each
+supported input term S_(p,x) by (S_(p,x)−S_(p,x)†)/2. This preserves its
+support and decay bound and sums to S. Write τ_S^t=Ad exp(tS). Construct
+
+    R_S(O)=τ_S^1(O)−O−[S,O]
+          = ∫₀¹ (1−t) τ_S^t([S,[S,O]]) dt.
+
+For O supported on a q-cube B=A(q,x), let B_j be its j-neighbourhood for
+the periodic ℓ∞ distance, of side min(q+2j,L). Set S_(B_j) equal to the sum
+of the terms whose labelled supports lie in B_j and use it to form the
+supported remainder R_(S_(B_j))(O). For a collar C=B_j, set
+f(t)=τ_(S_C)^t(O)−τ_S^t(O)−t[S_C−S,O]. Use f(0)=f′(0)=0 and the
+inhomogeneous equation for f′ from (6.12) to prove, for 0≤t≤1,
+
+    E_j=c₀(D,μ)(q+j)^(D−1)q^(2D) K² ‖O‖ exp(−μj),
+    ‖f′(t)‖≤t E_j,   ‖f(t)‖≤t² E_j/2.
+
+Assume μ>0, α≥2D+2 and local strength K≤c₁(D,μ), with uniform constants.
+Count the first commutator's overlapping terms and the second
+commutator's boundary-crossing terms using D9.LiebRobinson. The collar
+error at t=1 has power (q+j)q⁴ in dimension two as in Lemma 6.2. Once
+C is full, S_C=S and the error is zero.
+
+Define the initial shell as R_(S_B)(O). Bound it by 2‖S_B‖²‖O‖,
+using ‖S_B‖≤c(D,μ)q^D K. For 1≤j≤⌈(L−q)/2⌉ define the j-th
+shell as R_(S_(B_j))(O)−R_(S_(B_(j−1)))(O). The shells telescope to
+R_S(O) and have norms at most c(D,μ)E_j. Assign the shell to
+(r,z)=(min(q+2j,L), x−j·(1,…,1)) modulo L, including the first full
+collar. For each q and output label there is at most one input label
+and radius j. This uses the corner labels also at r=L, where two
+parities can give q+2j=L or L+1.
+
+Apply the shells to a (J,μ,β)-decaying decomposition of O with
+β≥2D+2. Since q+j≤r, q+j≥r/2 and Σ_(q≥1)q^(2D−β) converges,
+prove that the grouped terms sum to R_S(O) and satisfy
+
+    ‖R_(r,z)‖ ≤ c(D,μ) J K² r^(D−1) exp(−μr/2),   1≤r≤L.
+
+The D=2 bound is (c(μ)JK²,μ/2,−1)-decay under α,β≥6, so the
+polynomial factor is r. Prove that truncating the output at side m
+leaves a remainder of norm at most
+c(D,μ) J K² L^D Σ_(m<r≤L) r^(D−1) exp(−μr/2), also giving the
+finite-volume norm bound at m=0. The fixed-D proof target extends
+BHM's two-dimensional calculation.
+
+**Check.** For Pauli matrices take S=iθZ and O=X. Then
+R_S(X)=(cos(2θ)−1)X+(2θ−sin(2θ))Y. This has a quadratic leading
+term −2θ²X. If B already equals the full volume the initial shell
+is the entire remainder and the collar error vanishes.
+
+*Needs:* D9.LiebRobinson for supported periodic decompositions,
+restrictions, the uniform finite-volume Lieb–Robinson bound and cube
+counting; Mathlib operator commutators and norm bounds, exponentials,
+Bochner integrals and finite/convergent sums.
+
+Source for the commutator: BHM v1 Lemma 4.1 and (4.9)–(4.13), pp.18–19;
+application to [S,V] in (4.23), p.21; Lemma 5.1 and Proposition 5.2,
+pp.23–28, especially (5.20)–(5.21), p.26; Corollary 5.1 and
+(5.41)–(5.44), pp.28–29. The asymmetric bound, labelled full-volume
+count and fixed-dimensional version use the counts specified above.
+Source for the remainder: BHM v1 Lemmas 6.1–6.2 and (6.1)–(6.6),
+pp.29–30; differentiated equation (6.12) and commutator estimates
+(6.15)–(6.16), pp.31–32; collar shells (6.20)–(6.26), p.33, and their
+regrouping (6.27)–(6.29), pp.33–34. The capped corner-label construction
+extends the proper-square counting at the full-volume layer.
+
+### D9.SpectralFlow Exact finite-volume band transport
+
+For a C¹ path H_s of actual finite-dimensional self-adjoint spin operators,
+fix γ>0 and continuous endpoints a(s)<b(s). Assume every eigenvalue of H_s
+lies in I(s)=[a(s),b(s)] or has distance at least γ from I(s), for every
+s∈[0,1]. Construct the corresponding spectral-band projector by functional
+calculus and prove its differentiability with the off-diagonal matrix-
+element formula. No differentiable choice of individual eigenvectors is
+required. Build a purely imaginary odd integrable filter F with physical
+transform F̂(ω)=−1/ω outside the given gap and faster-than-every-power
+tails. Construct it from a real even smooth compact-frequency cutoff χ,
+χ=1 near zero, supp χ⊂(−γ,γ): its inverse Schwartz transform φ has
+integral one, and
+F(t)=i(sign(t)/2−∫₀ᵗφ(u)du), with the corresponding frequency normalization.
+Prove the transform identity by the two half-line integration-by-parts
+formulas, including the jump at zero, and all norm/decay estimates.
+Relate this transform to Mathlib's Fourier convention explicitly.
+
+Construct the Bochner-integral anti-Hermitian generator
+A_s=∫F(t)e^(iH_st)H′_se^(−iH_st)dt and solve U′_s=A_sU_s, U_0=1, by
+norm-convergent Picard/Dyson integrals. Prove uniqueness, unitarity and
+P′=[A_s,P], hence P(s)=U_sP(0)U_s†, and parameter-path composition.
+Equivalently G_s=−iA_s is Hermitian and U′=iG_sU; multiplying by i again
+with the opposite sign changes the transported projector. Establish
+quasi-locality for a family of finite lattices with a uniform polynomial
+ball bound |B(u,r)|≤C(1+r)^D. Choose norm-measurable families of
+interactions Φ_s and Ψ_s representing H_s=H_(Φ_s) and H′_s=H_(Ψ_s),
+respectively, and assume
+N_μ(Φ_s)≤a and N_μ(Ψ_s)≤J uniformly in s and volume. Write A_(s,Z)
+for the filter integral with Ψ_s(Z) in place of H′_s. Form its supported
+approximant E_(Z^r)(A_(s,Z)) by conditional expectation onto the
+r-neighbourhood Z^r and prove
+
+    ‖A_(s,Z) − E_(Z^r)(A_(s,Z))‖ ≤ g(r) |Z| ‖Ψ_s(Z)‖,
+    g(r) = 2‖F‖₁ exp(−μr/2) + 2∫_(|t|>r/(2ν)) |F(t)| dt,
+    ν = max(1,2a/μ).
+
+Prove the estimate by splitting the time integral at r/(2ν), and
+decompose the generator by successive differences of the expectations.
+For nonempty supports A,B, local observables O_A,O_B and every s∈[0,1], prove
+
+    max(‖[U_s O_A U_s†,O_B]‖, ‖[U_s† O_A U_s,O_B]‖)
+      ≤ h(dist(A,B)) |A| ‖O_A‖ ‖O_B‖,
+
+with h depending only on μ,a,J,γ and the uniform ball-growth constants,
+using a fixed cutoff profile scaled by γ. Obtain a bound
+C_k(1+r)^(−k) for every integer k≥1 and take
+h(r)=inf_(k≥1) C_k(1+r)^(−k). For the affine path H₀+sV, the bounds on
+the chosen interactions of H₀ and V imply these hypotheses by
+subadditivity, with a increased by at most the bound on V. This is the
+application of (7.12)–(7.15) to BHM's path. A cubic consumer verifies
+these spatial bounds by counting cubes in its chosen decompositions.
+The exact filter has superpolynomial tails, and the unitary transports the
+band projector.
+
+*Needs:* D9.LiebRobinson; Mathlib finite-dimensional self-adjoint functional
+calculus, Schwartz Fourier transforms, smooth cutoffs, Bochner integrals,
+linear operator ODEs and convergent series.
+
+**Check.** At s=0 for H_s=[[0,s],[s,1]], the low-band projector has
+derivative [[0,−1],[−1,0]]. The filter gives
+A=[[0,1],[−1,0]], so [A,diag(1,0)] is that derivative. The source's
+D=iA together with U′=iDU instead gives its negative; D is Hermitian,
+not anti-Hermitian. This determines the corrected sign convention.
+
+Source: BHM v1 (7.2)–(7.4), p.34; Lemma 7.1 and (7.5)–(7.8), p.35;
+(7.12)–(7.17) and Lemma 7.2, p.37; the proof of (7.21) on p.38 uses
+lattice geometry. The displayed matrix check fixes the generator convention.
 
 ### Examples
 
@@ -3801,6 +4063,8 @@ quantum spin systems and matrix entropy as in the supplier contract; Mathlib mat
 (`Matrix.trace`,
 `Matrix.PosSemidef`, the exponential `NormedSpace.exp` and the logarithm
 of a positive-definite matrix through the Hermitian functional calculus).
+Within D9, D9.LiebRobinson uses D9.Core, and D9.SecondOrder and
+D9.SpectralFlow both use D9.LiebRobinson.
 
 ## Downstream consumers
 
@@ -4521,6 +4785,8 @@ supply the analytic norms or completions here. The C*-module convention is
 the one fixed in Conventions and D1.Modules.
 
 ## References
+
+- Bravyi–Hastings–Michalakis (BHM), [Topological quantum order: stability under local perturbations](https://arxiv.org/abs/1001.0344v1), v1 Definitions 4.1–4.2 (p.18), Lemmas 6.1–6.2 (p.30), and Section 7.1 (pp.34–38), for finite-volume locality and exact spectral flow.
 
 - Dana Williams, *Crossed Products of C*-Algebras*, draft 3.1 (the author's
   page at Dartmouth; page numbers are the printed ones):

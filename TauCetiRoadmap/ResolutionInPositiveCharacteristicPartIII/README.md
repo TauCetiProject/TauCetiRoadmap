@@ -58,7 +58,7 @@ The characteristic enters only in Layers 2 and 4, in 3.2–3.3, and in 5.2 and 5
   - *In the Checks and Examples.* Wherever a Check or an Example takes a p-basis or a Cartier frame, k is perfect of characteristic p unless it says otherwise. On the line this is needed: (t) is a p-basis of k(t) exactly when k is perfect, since [k(t) : k(t)^p] = p·[k : k^p].
   - *Used.*
     - Cartier coefficients exist only in characteristic p (2.1).
-    - A frame has n elements because, over the perfect k, a p-basis of K is a separating transcendence basis (clause (c) of DerivedDeRhamCohomology §0.27).
+    - A frame has n elements because, over the perfect k, a p-basis of K is a separating transcendence basis (clause (c) of DerivedDeRhamCohomology §0.29).
     - Denominators exist because k = k^p (2.2).
     - Shifts are k-linear because k is perfect (3.2).
     - Contraction is tested on an orthogonal p-basis through σ(a^p) = σ(a)^p (3.3).
@@ -69,7 +69,7 @@ The characteristic enters only in Layers 2 and 4, in 3.2–3.3, and in 5.2 and 5
   - *No dimension bound.* No section bounds the dimension. Four inductions are used: the rounds against the symbol height, bounded by n (3.5, 5.4); the rational rank (4.3); the chain length (3.6); and the words in a determinant expansion (5.2).
 - **Three sections of suppliers.** Three general statements this roadmap needs are sections of its suppliers, listed under *Exact supplier contracts* (below):
   - *the graded ring of a valuation and Gauss valuations*, LocalFieldsRamificationPartII §5.7, in its Layer 5;
-  - *p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases*, DerivedDeRhamCohomology §0.27, in its Layer 0;
+  - *p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases*, DerivedDeRhamCohomology §0.29, in its Layer 0;
   - *valuation p-bases of function fields over a perfect field*, DefectOfValuedFields §8.5, in its Layer 8.
 
   The section of DerivedDeRhamCohomology Layer 0 on p-bases of local rings and regularity over a perfect field is a different section, cited by its title.
@@ -430,7 +430,7 @@ Only these clauses of that section are used.
 
 Let K be a field of characteristic p > 0, and x a p-basis of K of length N. Let ∂_1, …, ∂_N be the derivations of K with ∂_i(x_j) = δ_ij (Tau Ceti `TauCeti.IsPBasis.coordDerivation`), and v : K → Γ ∪ {−∞} a log valuation.
 
-- For a p-basis y of length N, J_x(y) = det(∂_j y_i) is nonzero, by the Jacobian criterion of DerivedDeRhamCohomology §0.27.
+- For a p-basis y of length N, J_x(y) = det(∂_j y_i) is nonzero, by the Jacobian criterion of DerivedDeRhamCohomology §0.29.
 - The *log-volume change* is λ_v(x, y) = v(J_x(y)) + Σ_i v(x_i) − Σ_i v(y_i).
 - x has *volume bound* b ∈ Γ when λ_v(x, y) ≤ b for every p-basis y of length N. Then b ≥ 0, since λ_v(x, x) = 0.
 
@@ -448,7 +448,7 @@ Prove:
 - (ii) If x has volume bound b, then v(C_e(f)^p·x^e) ≤ v(f) + N(p − 1)·b for all f and e.
 - (iii) x has volume bound 0 iff x has orthogonal p-monomials for v.
 
-*Needs:* §2.1; ResolutionInPositiveCharacteristicPartV §2.1; DerivedDeRhamCohomology §0.27; Tau Ceti `TauCeti.IsPBasis.coordDerivation`, `TauCeti.IsPBasis.derivationEquiv`; Mathlib `Matrix.det`, `Derivation`.
+*Needs:* §2.1; ResolutionInPositiveCharacteristicPartV §2.1; DerivedDeRhamCohomology §0.29; Tau Ceti `TauCeti.IsPBasis.coordDerivation`, `TauCeti.IsPBasis.derivationEquiv`; Mathlib `Matrix.det`, `Derivation`.
 
 *API.*
 - ∂_i(x^e) = e_i·x^(e − 1_i), and ∂_i vanishes on K^p.
@@ -473,7 +473,7 @@ Route:
 - *Not orthogonal.* For g = −ord_(t−1) and y = (t − 1): J_x(y) = 1 and λ_g(x, y) = 0 + 0 − (−1) = 1 > 0. So (t) has no volume bound 0 for g, in agreement with 2.1's Check.
 - *p-th powers cost nothing.* For y = (t^(p+1)), J_x(y) = t^p and λ_v(x, y) = v(t^p) + v(t) − v(t^(p+1)) = 0 for every v.
 
-*Status:* T1 with DerivedDeRhamCohomology §0.27. (ii) follows the induction on the degree, and the criterion (iii) is due to OAI26lib.
+*Status:* T1 with DerivedDeRhamCohomology §0.29. (ii) follows the induction on the degree, and the criterion (iii) is due to OAI26lib.
 
 ### Examples
 
@@ -481,7 +481,7 @@ On k(t) with v = −ord_t, the frame (t, 1) of k[t] is orthogonal, has volume bo
 
 ### Dependencies
 
-2.1 needs DerivedDeRhamCohomology §0.23, ResolutionInPositiveCharacteristicPartV §2.1 and Tau Ceti's p-bases. 2.2 needs 2.1 and ResolutionInPositiveCharacteristicPartV §2.1. 2.3 needs 1.2, 2.1, 2.2, ResolutionInPositiveCharacteristicPartV §2.1, and DefectOfValuedFields §§8.1 and 8.5. 2.4 needs 2.1, ResolutionInPositiveCharacteristicPartV §2.1 and DerivedDeRhamCohomology §0.27.
+2.1 needs DerivedDeRhamCohomology §0.23, ResolutionInPositiveCharacteristicPartV §2.1 and Tau Ceti's p-bases. 2.2 needs 2.1 and ResolutionInPositiveCharacteristicPartV §2.1. 2.3 needs 1.2, 2.1, 2.2, ResolutionInPositiveCharacteristicPartV §2.1, and DefectOfValuedFields §§8.1 and 8.5. 2.4 needs 2.1, ResolutionInPositiveCharacteristicPartV §2.1 and DerivedDeRhamCohomology §0.29.
 
 ## Layer 3: Formal motions, orbits and symbols
 
@@ -537,14 +537,14 @@ Prove:
 
 (OAI26lib, S/FormalMotion/Rescaling.lean: exists_rescaling, exists_shift_of_denominator, exists_shift, isAlgebraic_of_cutoff; S/CartierFrame/Contraction.lean: shift, isShift.)
 
-*Needs:* §§2.1, 2.2, 3.1; DerivedDeRhamCohomology §0.27.
+*Needs:* §§2.1, 2.2, 3.1; DerivedDeRhamCohomology §0.29.
 
 Route (outline, along OAI26lib):
 
-1. *The lift.* Clause (b) of DerivedDeRhamCohomology §0.27 gives a unique k-algebra map τ : K → K⟦T⟧ with constant term the identity, τ(x_i) = x_i + T and τ(x_l) = x_l for l ≠ i.
+1. *The lift.* Clause (b) of DerivedDeRhamCohomology §0.29 gives a unique k-algebra map τ : K → K⟦T⟧ with constant term the identity, τ(x_i) = x_i + T and τ(x_l) = x_l for l ≠ i.
 2. *Rescaling.* Replacing T by q·T keeps a shift, now by q. In S/FormalMotion/Rescaling.lean, exists_rescaling, taken by statement, gives a scaling q = (b·d²)^p that makes every coefficient map A into A. Here d is a denominator, and b^(p−1) clears the coefficients of τ on the p-monomials in x.
 3. *The two cases.* For x in A one may take b = 1 and q = d^(2p). This case uses neither finite generation nor the fraction field. In general 2.2(i) gives the denominator.
-4. *(iii)* x is a transcendence basis of K over k (clause (c) of DerivedDeRhamCohomology §0.27). So K is algebraic over the k-algebra generated by the x_i, which σ kills in large orders.
+4. *(iii)* x is a transcendence basis of K over k (clause (c) of DerivedDeRhamCohomology §0.29). So K is algebraic over the k-algebra generated by the x_i, which σ kills in large orders.
 
 **Checks.**
 
@@ -703,7 +703,7 @@ On k(t) with m = −ord_t and the Taylor shift at cost c, the orbit valuation is
 
 ### Dependencies
 
-3.1 needs 1.1 and JetSchemesAndArcSpaces §0.2. 3.2 needs 2.1, 2.2, 3.1 and DerivedDeRhamCohomology §0.27. 3.3 needs 2.1, 2.4 and 3.1. 3.4 needs 1.5, 3.1 and ResolutionInPositiveCharacteristicPartV §2.2. 3.5 needs 1.2, 3.1 and LocalFieldsRamificationPartII §5.7. 3.6 needs 1.2 and LocalFieldsRamificationPartII §5.7.
+3.1 needs 1.1 and JetSchemesAndArcSpaces §0.2. 3.2 needs 2.1, 2.2, 3.1 and DerivedDeRhamCohomology §0.29. 3.3 needs 2.1, 2.4 and 3.1. 3.4 needs 1.5, 3.1 and ResolutionInPositiveCharacteristicPartV §2.2. 3.5 needs 1.2, 3.1 and LocalFieldsRamificationPartII §5.7. 3.6 needs 1.2 and LocalFieldsRamificationPartII §5.7.
 
 ## Layer 4: The finite orthogonality test
 
@@ -735,7 +735,7 @@ Prove, for k perfect of characteristic p > 0, A finitely generated with fraction
 
 (OAI26lib, S/CappedMotion/FiniteTests.lean: exists_of_finite_tests; S/CappedMotion/Abhyankar.lean: exists_shift_of_orthogonal.)
 
-*Needs:* §§1.5, 2.1, 2.2, 3.1, 3.2, 3.3; ResolutionInPositiveCharacteristicPartV §2.1; LocalFieldsRamificationPartII §5.7; DerivedDeRhamCohomology §0.27; Mathlib `IsNoetherianRing`, `Algebra.FiniteType.isNoetherianRing`.
+*Needs:* §§1.5, 2.1, 2.2, 3.1, 3.2, 3.3; ResolutionInPositiveCharacteristicPartV §2.1; LocalFieldsRamificationPartII §5.7; DerivedDeRhamCohomology §0.29; Mathlib `IsNoetherianRing`, `Algebra.FiniteType.isNoetherianRing`.
 
 Route:
 
@@ -751,7 +751,7 @@ Route:
    - The cutoff comes from R being Noetherian.
    - The bound on the marks is the same inequality on (σ_j(f)/f)·X^j, f ∈ M.
    - The tests say that t = c satisfies it at v, so cost(v) ≥ c.
-   - σ is algebraic, being polynomial on y, a separating transcendence basis (clause (c) of DerivedDeRhamCohomology §0.27; 3.2(iii)).
+   - σ is algebraic, being polynomial on y, a separating transcendence basis (clause (c) of DerivedDeRhamCohomology §0.29; 3.2(iii)).
 7. *(ii)* 3.2(ii) gives a shift σ of y_i by d ≠ 0. By 3.3(ii) it contracts v at v(y_i) − v(d). Moreover σ_1(y_i) = d, and σ_j(y_l) = 0 for j > 1. Part (i) applies with B = 0 (orthogonality, 2.1(a)) and D = 1, the tests holding by contraction.
 
 **Checks.**
@@ -866,7 +866,7 @@ On k(t) with A = k[t] and v = −ord_t, the shift of t by 1, with the cost funct
 
 ### Dependencies
 
-4.1 needs 1.5, 2.1, 2.2, 3.1–3.3, ResolutionInPositiveCharacteristicPartV §2.1, LocalFieldsRamificationPartII §5.7 and DerivedDeRhamCohomology §0.27. 4.2 needs 1.1, 1.2, 1.4, 3.1 and 4.1. 4.3 needs 1.2, 1.4, 1.5, 3.1, 4.1 and 4.2. 4.4 needs 1.5, 1.6, 2.2–2.4, 3.3, 4.1, 4.3 and ResolutionInPositiveCharacteristicPartV §2.1.
+4.1 needs 1.5, 2.1, 2.2, 3.1–3.3, ResolutionInPositiveCharacteristicPartV §2.1, LocalFieldsRamificationPartII §5.7 and DerivedDeRhamCohomology §0.29. 4.2 needs 1.1, 1.2, 1.4, 3.1 and 4.1. 4.3 needs 1.2, 1.4, 1.5, 3.1, 4.1 and 4.2. 4.4 needs 1.5, 1.6, 2.2–2.4, 3.3, 4.1, 4.3 and ResolutionInPositiveCharacteristicPartV §2.1.
 
 ## Layer 5: Simultaneous refinement
 
@@ -1042,7 +1042,7 @@ This roadmap owns:
 - capped motions, the named statement (AC)_k, the rank induction and the finite orthogonality test (Layer 4);
 - uniform cutoffs, adjusted costs, frames carried back along orbits, extension data and the simultaneous refinement theorem given (AC) (Layer 5).
 
-Log valuations (1.1), log volume (2.4), formal motions (3.1), words and orbit valuations (3.4) and extension data (5.3) have one owner, this roadmap, at the generality stated above: ResolutionInPositiveCharacteristicPartII, a consumer, works with them and cites them from here. Graded rings of valuations with weighted Gauss valuations, Jacobians and lifts along p-bases of fields, and valuation p-bases of function fields are owned, for this roadmap and its consumers alike, by the three supplier sections of the Conventions, LocalFieldsRamificationPartII §5.7, DerivedDeRhamCohomology §0.27 and DefectOfValuedFields §8.5.
+Log valuations (1.1), log volume (2.4), formal motions (3.1), words and orbit valuations (3.4) and extension data (5.3) have one owner, this roadmap, at the generality stated above: ResolutionInPositiveCharacteristicPartII, a consumer, works with them and cites them from here. Graded rings of valuations with weighted Gauss valuations, Jacobians and lifts along p-bases of fields, and valuation p-bases of function fields are owned, for this roadmap and its consumers alike, by the three supplier sections of the Conventions, LocalFieldsRamificationPartII §5.7, DerivedDeRhamCohomology §0.29 and DefectOfValuedFields §8.5.
 
 Elsewhere:
 
@@ -1053,7 +1053,7 @@ Elsewhere:
 - *p-bases of commutative rings with p·1 = 0* belong to the section of DerivedDeRhamCohomology Layer 0 on p-bases of local rings and regularity over a perfect field.
 - *The expansion lemmas* of the library's Cartier frames and the Cartier filtration belong to ResolutionInPositiveCharacteristicPartV (its §3.1 for the filtration). The route of 4.1(i) takes the stable subspace it needs, for a p-basis that need not lie in A, by statement from OAI26lib, and compares it with ResolutionInPositiveCharacteristicPartV §3.1(c).
 - *The finite-test corollaries* of LV/AbhyankarExtension.lean that no step here uses are not treated in this roadmap.
-- *p-bases of fields* belong to DerivedDeRhamCohomology §0.23 and Tau Ceti. *Jacobians, Hasse–Schmidt lifts and transcendence bases* belong to DerivedDeRhamCohomology §0.27 (Exact supplier contracts, below).
+- *p-bases of fields* belong to DerivedDeRhamCohomology §0.23 and Tau Ceti. *Jacobians, Hasse–Schmidt lifts and transcendence bases* belong to DerivedDeRhamCohomology §0.29 (Exact supplier contracts, below).
 - *The graded ring of a valuation and Gauss valuations with a weight* belong to LocalFieldsRamificationPartII §5.7 (Exact supplier contracts, below). *The Gauss valuation of weight 1*, with its value group and its residue field, is ClassicalAdicEtaleCohomology §5.3, which that section cites for t = 1. *The Abhyankar inequality* is LocalFieldsRamificationPartII §5.3.
 - *Function fields without transcendence defect* belong to DefectOfValuedFields §8.1. *Valuation p-bases of function fields* belong to DefectOfValuedFields §8.5 (Exact supplier contracts, below).
 - *Hasse–Schmidt derivations* belong to JetSchemesAndArcSpaces §0.2.
@@ -1082,7 +1082,7 @@ Elsewhere:
 
 - `TauCeti.IsPBasis` and `TauCeti.IsPBasis.fintypeBasis`: p-bases of fields and the basis of K over K^p they give, through which ResolutionInPositiveCharacteristicPartV §2.1 defines the Cartier coefficients (2.1).
 - `TauCeti.IsPBasis.coordDerivation` and `TauCeti.IsPBasis.derivationEquiv`: the derivations dual to a p-basis, and the evaluation isomorphism of derivations (2.4).
-- `TauCeti.isPBasis_iff_linearIndependent_and_span_D`: a family is a p-basis exactly when its differentials form a basis. DerivedDeRhamCohomology §0.27 uses it.
+- `TauCeti.isPBasis_iff_linearIndependent_and_span_D`: a family is a p-basis exactly when its differentials form a basis. DerivedDeRhamCohomology §0.29 uses it.
 
 ### From TauCetiRoadmap.LocalFieldsRamificationPartII
 
@@ -1103,7 +1103,7 @@ Elsewhere:
 ### From TauCetiRoadmap.DerivedDeRhamCohomology
 
 - §0.23: p-bases of fields, and their characterisation by differentials (2.1).
-- §0.27, *p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases*, a section of Layer 0 (André–Quillen criteria and local differential algebra). For a field K of characteristic p with a finite p-basis x and dual derivations ∂_1, …, ∂_N:
+- §0.29, *p-bases of fields: Jacobians, Hasse–Schmidt lifts and transcendence bases*, a section of Layer 0 (André–Quillen criteria and local differential algebra). For a field K of characteristic p with a finite p-basis x and dual derivations ∂_1, …, ∂_N:
   - (a) an N-tuple y is a p-basis exactly when det(∂_j y_i) ≠ 0, with the chain rule for these Jacobians;
   - (b) for a perfect subfield k, every k-algebra map from K to B/I, for a k-algebra B of characteristic p complete and separated for an ideal I, lifts uniquely to K → B with prescribed lifts of the images of the x_i; in particular the shift τ : K → K⟦T⟧, τ(x_i) = x_i + T, τ(x_l) = x_l for l ≠ i, exists and is unique;
   - (c) for k perfect and K/k finitely generated, a finite family is a p-basis exactly when it is a separating transcendence basis, and every p-basis has trdeg(K/k) elements.

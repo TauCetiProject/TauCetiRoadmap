@@ -138,7 +138,7 @@ by `δ_n(dp₁ m) = dp_n m`, for an arbitrary module `M` (README PD.5; Stacks, L
 Remark 23.5.2 for free `M`; Roby 1963, Proposition IV.8, for the descent to a quotient). -/
 theorem existsUnique_dividedPowers_augmentationIdeal :
     ∃! δ : DividedPowers (RingHom.ker (DividedPowerAlgebra.lift (dividedPowersBot R)
-      (0 : M →ₗ[R] R) (fun _ ↦ by simp))),
+      (0 : M →ₗ[R] R) (fun _ ↦ by simp)).toRingHom),
       ∀ (n : ℕ) (m : M), δ.dpow n (DividedPowerAlgebra.dp R 1 m) =
         DividedPowerAlgebra.dp R n m := by
   sorry
@@ -194,7 +194,63 @@ end PD
 
 end TauCetiRoadmap.DerivedDeRhamCohomology
 
-/-- **Jacobian criterion for p-bases** (README 0.27(a)). Let `x` be a finite p-basis of a field `K`
+/-- The map `(c_e) ↦ Σ_e c_e^p · x^e` of a family `x` in a commutative ring, on finitely supported
+families indexed by the exponents `e` of finite support with `e_i < p` for every `i`
+(README 0.27). -/
+def TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.pMonomialSum (p : ℕ) {R : Type*}
+    [CommRing R] {ι : Type*} (x : ι → R) (c : {e : ι →₀ ℕ // ∀ i, e i < p} →₀ R) : R :=
+  c.sum fun e a ↦ a ^ p * e.1.prod fun i n ↦ x i ^ n
+
+/-- A family is *p-independent* when its p-monomial map is injective (README 0.27). -/
+def TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.IsPIndependentFamily (p : ℕ) {R : Type*}
+    [CommRing R] {ι : Type*} (x : ι → R) : Prop :=
+  Function.Injective (TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.pMonomialSum p x)
+
+/-- A family is *p-spanning* when its p-monomial map is surjective (README 0.27). -/
+def TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.IsPSpanningFamily (p : ℕ) {R : Type*}
+    [CommRing R] {ι : Type*} (x : ι → R) : Prop :=
+  Function.Surjective (TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.pMonomialSum p x)
+
+/-- A family is a *p-basis* when its p-monomial map is bijective (README 0.27). -/
+def TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.IsPBasisFamily (p : ℕ) {R : Type*}
+    [CommRing R] {ι : Type*} (x : ι → R) : Prop :=
+  Function.Bijective (TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.pMonomialSum p x)
+
+/-- **A ring with a p-basis is formally smooth over a perfect base** (README 0.27(a)): for a perfect
+ring `k` of characteristic `p` and a `k`-algebra `R` with a p-basis, `R` is formally smooth over
+`k`. -/
+theorem TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.formallySmooth_of_isPBasisFamily
+    (p : ℕ) [Fact p.Prime] (k : Type*) {R : Type*} [CommRing k] [CharP k p] [PerfectRing k p]
+    [CommRing R] [Algebra k R] {ι : Type*} {x : ι → R}
+    (hx : TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.IsPBasisFamily p x) :
+    Algebra.FormallySmooth k R := by
+  sorry
+
+/-- **p-basis members in the maximal ideal are parameters** (README 0.27(b)): in a local ring of
+characteristic `p` with a p-basis, the classes in `𝔪/𝔪²` of the members of the p-basis lying in the
+maximal ideal are linearly independent over the residue field. -/
+theorem TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.linearIndependent_cotangent_of_isPBasisFamily
+    (p : ℕ) [Fact p.Prime] {R : Type*} [CommRing R] [IsLocalRing R] [CharP R p] {ι : Type*}
+    {x : ι → R} (hx : TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.IsPBasisFamily p x) :
+    LinearIndependent (IsLocalRing.ResidueField R)
+      (fun i : {i // x i ∈ IsLocalRing.maximalIdeal R} ↦
+        (IsLocalRing.maximalIdeal R).toCotangent ⟨x i, i.2⟩) := by
+  sorry
+
+/-- **Small p-spanning families of local rings** (README 0.27(c)): for a perfect field `k` of
+characteristic `p` and a local `k`-algebra `R` essentially of finite type, a finite p-spanning
+family with at most `trdeg_k R` members is a p-basis, and `R` is regular. -/
+theorem TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.isPBasisFamily_of_isPSpanningFamily
+    (p : ℕ) [Fact p.Prime] (k : Type*) {R : Type*} [Field k] [CharP k p] [PerfectField k]
+    [CommRing R] [IsLocalRing R] [Algebra k R] [Algebra.EssFiniteType k R] {ι : Type*} [Finite ι]
+    {x : ι → R} (hx : TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.IsPSpanningFamily p x)
+    (hcard : (Nat.card ι : Cardinal) ≤ Algebra.trdeg k R) :
+    TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.IsPBasisFamily p x ∧
+      IsRegularLocalRing R := by
+  sorry
+
+
+/-- **Jacobian criterion for p-bases** (README 0.29(a)). Let `x` be a finite p-basis of a field `K`
 of characteristic `p`, and `D j` derivations of `K` dual to it, `D j (x i) = δ_ij`. An `N`-tuple `y`
 of `K` is a p-basis exactly when `det (D j (y i)) ≠ 0`. -/
 theorem TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.isPBasis_iff_det_ne_zero (p : ℕ)
@@ -206,7 +262,7 @@ theorem TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.isPBasis_iff_det_ne
       (Matrix.of fun i j ↦ D j (y i)).det ≠ 0 := by
   sorry
 
-/-- **Lifts along a p-basis** (README 0.27(b)). Let `k ⊆ K` be a perfect subfield, `x` a finite
+/-- **Lifts along a p-basis** (README 0.29(b)). Let `k ⊆ K` be a perfect subfield, `x` a finite
 p-basis of `K`, and `B` a `k`-algebra (so `p = 0` in `B`), complete and separated for an ideal `I`.
 A `k`-algebra map `φ : K → B/I`, with lifts `b i` of the `φ (x i)`, has a unique `k`-algebra lift
 `ψ : K → B` with `ψ (x i) = b i`. -/
@@ -218,7 +274,7 @@ theorem TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.existsUnique_lift_o
     ∃! ψ : K →ₐ[k] B, (∀ f, Ideal.Quotient.mk I (ψ f) = φ f) ∧ ∀ i, ψ (x i) = b i := by
   sorry
 
-/-- **p-bases are separating transcendence bases** (README 0.27(c)). Let `k ⊆ K` be a perfect subfield
+/-- **p-bases are separating transcendence bases** (README 0.29(c)). Let `k ⊆ K` be a perfect subfield
 with `K/k` finitely generated. A finite family `x` of `K` is a p-basis exactly when it is a
 transcendence basis of `K/k` over which `K` is separable, and then it has `trdeg(K/k)` members. -/
 theorem TauCetiRoadmap.DerivedDeRhamCohomology.DerivedDeRham.isPBasis_iff_isTranscendenceBasis

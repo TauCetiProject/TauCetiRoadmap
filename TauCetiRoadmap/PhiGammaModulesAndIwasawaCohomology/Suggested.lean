@@ -56,7 +56,7 @@ infrastructure rather than acceptance statements.
 namespace TauCetiRoadmap.PhiGammaModulesAndIwasawaCohomology
 
 /-- Witt Frobenius on truncated Witt vectors over a ring of characteristic p. -/
-def truncatedWittFrobenius (p n : ℕ) {R : Type*} [CommRing R] [CharP R p]
+def truncatedWittFrobenius (p n : ℕ) [Fact p.Prime] {R : Type*} [CommRing R] [CharP R p]
     (x : TruncatedWittVector p n R) : TruncatedWittVector p n R :=
   TruncatedWittVector.mk p (fun i => x.coeff i ^ p)
 
