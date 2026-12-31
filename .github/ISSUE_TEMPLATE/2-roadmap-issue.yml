@@ -248,6 +248,7 @@ body:
         - ConnectedLayerFamilies
         - ConstructiveFieldTheoryPhi4
         - ConsumerTheoryDuality
+        - ContinuousRankLatticesAndFiltrations
         - ContinuousTimeMarkovChains
         - ContinuumRandomTrees
         - ControlledPermutationNetworks
@@ -637,6 +638,7 @@ body:
         - HypergeometricMotives
         - HypergeometricTermsAndCreativeTelescoping
         - HypergradientsAndBilevelOptimization
+        - HyperkahlerAndQuaternionKahlerGeometryDictionary
         - HypothesisTestingExponents
         - IgusaVarietiesAndTorsionConcentration
         - IgusaVarietiesAndTorsionConcentrationPartII
@@ -1124,6 +1126,7 @@ body:
         - RepresentationTheory
         - ResidualFinitenessAndSubgroupSeparability
         - ResolutionInPositiveCharacteristic
+        - ResolutionInPositiveCharacteristicPartV
         - ResolutionOfSingularitiesCharacteristicZero
         - RestrictedBoltzmannMachines
         - RestrictedPowerSeries
