@@ -1,51 +1,54 @@
-<!--tauceti-status:v1 {"roadmap":"SpecialFunctionsConfluent","to_sha":"36c3a6a1a733119b5df3dc6028e26d69ecca6a8c","ts":"2026-12-14T11:04:43Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"1.6: W_{κ,±n/2} (13.14.8–9), continuation of W (13.14.12–13), terminating Gauss form of 13.14.6","state":"partial"},{"id":"Layer 2","remaining":"the Laplace integral 13.4.4 and agreement with QuantumFoundations §9.4; 13.4.2–13.4.7, Barnes and loop integrals (2.2–2.3), most of 2.4","state":"partial"},{"id":"Layer 3","remaining":"limits at 0 (3.1), other pairs and Wronskians of 3.2, 13.2.43–44, Whittaker forms (3.4)","state":"partial"},{"id":"Layer 4","remaining":"derivatives 13.3.24–29 for U and 13.15.21–26 for W; continued fractions (4.3)","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"rest of 6.1 (13.6.2, the Whittaker forms besides 13.18.2, the DLMF 6/7/8 rearrangements) and all of 6.2–6.4","state":"partial"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"}],"readme_sha":"00447fa1cbf7f0957040e1ed84e45b7668e9e5a70d10d2ea11b21dbba9eeaa91","roadmap":"SpecialFunctionsConfluent","to_sha":"36c3a6a1a733119b5df3dc6028e26d69ecca6a8c"}-->
+<!--tauceti-status:v1 {"roadmap":"SpecialFunctionsConfluent","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359","ts":"2026-12-29T08:33:28Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"W_{κ,±n/2} (13.14.8–13.14.9) and the terminating Gauss form of 13.14.6","state":"partial"},{"id":"Layer 2","remaining":"13.4.2–13.4.3, 13.4.5–13.4.7, Barnes and loop integrals (2.2–2.3), most of 2.4","state":"partial"},{"id":"Layer 3","remaining":"log cases at Re b = 1 and O-terms in 3.1; pairs 13.2.24–32, 13.14.22–24; 13.2.43–44, 13.14.34–35","state":"partial"},{"id":"Layer 4","remaining":"the continued fractions of 4.3 (13.5.1–13.5.4, 13.17.1–13.17.4)","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"rest of 6.1; Airy and 13.18.8, 13.18.10 in 6.2; 13.11.1–2 and 13.24 in 6.3; 13.6.21, 13.18.11–13, 13.18.17 in 6.4","state":"partial"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"}],"readme_sha":"00447fa1cbf7f0957040e1ed84e45b7668e9e5a70d10d2ea11b21dbba9eeaa91","roadmap":"SpecialFunctionsConfluent","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359"}-->
 # Status: SpecialFunctionsConfluent
 
-This file documents the status of the SpecialFunctionsConfluent roadmap up until `36c3a6a` (2026-12-14T11:04:43Z). There may have been subsequent updates.
+This file documents the status of the SpecialFunctionsConfluent roadmap up until `400c973` (2026-12-29T08:33:28Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Tricomi's `U` and the Whittaker functions are built and tied to `𝐌` by the Wronskian, Kummer's second transformation and the connection formula. Most of Layer 4's identities are in. Layer 1 lacks only some special cases of `W`. Layers 2, 3 and 6 are partial, and nothing has been found for Layers 5 and 7–9.
+**At a glance.** Kummer's `𝐌`, Tricomi's `U` and the Whittaker functions are built. They have their connection formulas, every Wronskian of Layer 3, continuation across the sheets and the Laplace integral of `U`. The contiguity and differentiation formulas of Layer 4 are complete. Layers 1, 2, 3 and 6 each lack named pieces, and the continued fractions of 4.3 have not begun. The index holds nothing for Layers 5 and 7–9.
 
 ### Named results
 
-- **The connection formula** — for all complex `a`, `b`, every `z ≠ 0` and both signs, `𝐌(a, b, z)` is `e^{∓πia} U(a, b, z)/Γ(b − a) + e^{±πi(b−a)} e^z U(b − a, b, e^{±πi} z)/Γ(a)` (DLMF 13.2.41; [`Complex.regularizedHGFun_eq_kummerU_add`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hypergeometric/Kummer/Tricomi/Connection.html#Complex.regularizedHGFun_eq_kummerU_add)).
-- **`𝐌` and `U` form a basis** — for `a ∉ {0, −1, −2, …}` and every `b`, each holomorphic solution of Kummer's equation on a connected open piece of the slit plane is `c₁ 𝐌 + c₂ U`. The proof uses the Wronskian `−z^{−b} e^z/Γ(a)` of DLMF 13.2.34 ([`IsOpen.exists_eq_mul_add_mul_kummerU_of_kummerEquation`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hypergeometric/Kummer/Tricomi/Wronskian.html#IsOpen.exists_eq_mul_add_mul_kummerU_of_kummerEquation)).
-- **Kummer's second transformation** — `U(a, b, z) = z^{1−b} U(a − b + 1, 2 − b, z)` on the principal branch, for all `a`, `b` and `z ≠ 0` (DLMF 13.2.40; [`Complex.kummerU_eq_cpow_mul_kummerU`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hypergeometric/Kummer/Tricomi/Transformation.html#Complex.kummerU_eq_cpow_mul_kummerU)).
-- **Kummer's equation for Tricomi's function** — on the slit plane, `U(a, b, z)` solves `z w″ + (b − z) w′ − a w = 0` for every `a` and `b`, integer `b` included ([`Complex.kummerU_kummer_equation`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hypergeometric/Kummer/Tricomi/Equation.html#Complex.kummerU_kummer_equation)).
-- **Continuation of `U` across the sheets** — DLMF 13.2.12 expresses `U(a, b, e^{w+2πim})` through `𝐌` and `U` on the original sheet. It is proved for `b ∉ ℤ` and, through the limiting coefficient, for integer `b` ([`Complex.kummerULog_add_two_pi_mul_I`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hypergeometric/Kummer/Tricomi/Continuation.html#Complex.kummerULog_add_two_pi_mul_I)).
+- **The connection formula for Kummer's functions**: for all complex `a`, `b`, every `z ≠ 0` and both signs, `𝐌(a, b, z)` is a combination of `U(a, b, z)` and `e^z U(b − a, b, e^{±πi} z)` (DLMF 13.2.41; [`Complex.regularizedHGFun_eq_kummerU_add`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hypergeometric/Kummer/Tricomi/Connection.html#Complex.regularizedHGFun_eq_kummerU_add)).
+- **`𝐌` and `U` form a basis**: for `a ∉ {0, −1, −2, …}` and every `b`, each holomorphic solution of Kummer's equation on a connected open piece of the slit plane is `c₁ 𝐌 + c₂ U` ([`IsOpen.exists_eq_mul_add_mul_kummerU_of_kummerEquation`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hypergeometric/Kummer/Tricomi/Wronskian.html#IsOpen.exists_eq_mul_add_mul_kummerU_of_kummerEquation)).
+- **The Laplace integral of Tricomi's function**: `U(a, b, z) = Γ(a)⁻¹ ∫₀^∞ e^{−zt} t^{a−1} (1 + t)^{b−a−1} dt` for `Re a > 0` and `Re z > 0` (DLMF 13.4.4; [`Complex.kummerU_eq_integral`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hypergeometric/Kummer/Tricomi/LaplaceIntegral.html#Complex.kummerU_eq_integral)).
+- **Buchholz's expansion**: `𝐌(a, b, z) = e^{z/2} ∑ₛ Aₛ (z/2)ˢ 𝐅(b + s, −(b − 2a) z/2)` for all complex `a`, `b`, `z`. The printed Bessel-`J` form also holds where its branches agree (DLMF 13.11.3; [`Complex.hasSum_regularizedHGFun_buchholz`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hypergeometric/Kummer/Buchholz.html#Complex.hasSum_regularizedHGFun_buchholz)).
+- **Whittaker's `W` through `M_{κ,±μ}`**: for `2μ ∉ ℤ`, `W_{κ,μ} = Γ(−2μ)/Γ(½ − μ − κ) M_{κ,μ} + Γ(2μ)/Γ(½ + μ − κ) M_{κ,−μ}` (DLMF 13.14.33; [`Complex.whittakerW_eq_whittakerM_add`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Whittaker/Connection.html#Complex.whittakerW_eq_whittakerM_add)).
 
 ### Notable definitions and infrastructure
 
-- **Tricomi's function on the logarithmic plane** ([`Complex.kummerULog`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hypergeometric/Kummer/Tricomi/Basic.html#Complex.kummerULog)) is entire in `(a, b, w)`. It is the coordinate in which every DLMF formula involving `e^{±πi} z` is stated, the connection formula among them.
-- **Whittaker's `W` on the logarithmic plane** ([`Complex.whittakerWLog`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Whittaker/W.html#Complex.whittakerWLog)) is entire in `(κ, μ, w)`. This gives the continuation formulas 13.14.12–13.14.13 a place to live.
-- **The regularized Whittaker function** ([`Complex.regularizedWhittakerM`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Whittaker/Regularized.html#Complex.regularizedWhittakerM)) is entire in its parameters. This is why the recurrences of 13.15 hold for every `μ`.
+- **Tricomi's function on the logarithmic plane** ([`Complex.kummerULog`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hypergeometric/Kummer/Tricomi/Basic.html#Complex.kummerULog)) is entire in `(a, b, w)`. Every formula involving `e^{±πi} z` is stated in this coordinate, including the new Wronskians of the solutions recessive at infinity.
+- **Whittaker's `W` on the logarithmic plane** ([`Complex.whittakerWLog`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Whittaker/W.html#Complex.whittakerWLog)) is entire in `(κ, μ, w)`, which lets the continuation 13.14.12–13.14.13 hold for every integer `m` with no condition on `μ`.
+- **The operator identity** `(x d/dx x)ⁿ = xⁿ (d/dx)ⁿ xⁿ` (DLMF 13.3.29; [`TauCeti.iterate_smul_deriv_smul_eqOn_pow_smul_iteratedDeriv`](https://taucetiproject.org/docs/TauCeti/Analysis/Calculus/IteratedDeriv/Basic.html#TauCeti.iterate_smul_deriv_smul_eqOn_pow_smul_iteratedDeriv)) reduces the `(z d/dz z)ⁿ` formulas of 13.3 and 13.15 to ordinary iterated derivatives.
 
 ### Roadmap coverage
 
-**Layer 1** is partial. 1.1–1.5 are done, now including the logarithmic-coordinate equation and the conjugation symmetry of `U`. Section 1.6 is missing `W_{κ,±n/2}` (13.14.8–13.14.9), the continuation 13.14.12–13.14.13 of `W` and the terminating Gauss form of 13.14.6. **Layer 4** is partial:
-
-- 4.1 has every contiguous relation it targets for `M` and `U`, together with the derivatives 13.3.15–13.3.23. Still missing are 13.3.24–13.3.29.
-- 4.2 has 13.15.1–13.15.20, but the derivatives 13.15.21–13.15.26 of `W` are missing.
-- 4.3 is untouched.
-
-**Layer 3** is partial. 3.2 has the Wronskians 13.2.34 and 13.2.36 and the `𝐌`, `U` basis, and 3.3 has 13.2.40 and 13.2.41. Still missing are:
-
-- the limits at the origin of 3.1
-- the other pairs and Wronskians of 3.2
-- 13.2.43–13.2.44
-- 3.4, apart from the leading term `M_{κ,μ}(z) ∼ z^{½+μ}`
-
-**Layer 6** is partial. 6.1 has 13.6.3 for `U`, 13.6.4, 13.6.6 and 13.6.8, which include real-argument forms, together with 13.18.2 and `M_{0,1/2}(z) = 2 sinh(z/2)`. Nothing was found for 6.2–6.4. **Layer 2** is partial. It has [Euler's integral](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Hypergeometric/Kummer/EulerIntegral.html#Complex.regularizedHGFun_singleton_eq_integral) 13.4.1 and the Euler-type integral 13.16.1 for `M_{κ,μ}`, but not the Laplace integral 13.4.4 or anything in 2.2–2.3. **Layers 5, 7, 8 and 9** are untouched: a search of the index found none of their formulas.
+- **Layer 4** is done except for the continued fractions of 4.3. The index has general continued-fraction lemmas, but none for 13.5 or 13.17.
+- **Layer 1** is partial. 1.2 now covers the confluence of the equations as well as of the functions. The only gaps are in 1.6: `W_{κ,±n/2}` (13.14.8–13.14.9) and the terminating Gauss form of 13.14.6.
+- **Layer 3** is partial.
+  - Every Wronskian is in: 13.2.33–13.2.38 and 13.14.25–13.14.30.
+  - The connection formulas 13.2.40–13.2.41 and 13.14.31–13.14.33 are in.
+  - At the origin, the index has the limit of `U` for `Re b < 1`, the leading term for `Re b > 1`, and `M_{κ,μ} ∼ z^{½+μ}` and the leading term of `W_{κ,μ}` for `Re μ > 0`.
+  - Still missing:
+    - the logarithmic cases at `Re b = 1`, the cases 13.2.14–13.2.15 and the `O`-term forms of 3.1;
+    - the pairs 13.2.24–13.2.32 and 13.14.22–13.14.24;
+    - 13.2.43–13.2.44 and 13.14.34–13.14.35.
+- **Layer 2** is partial. It has 13.4.1, 13.4.4, 13.16.1 and 13.16.5. Nothing was found for 13.4.2–13.4.3, 13.4.5–13.4.7, Barnes's integrals, the loop integrals or the rest of 2.4.
+- **Layer 6** is partial.
+  - 6.1 has 13.6.3 for `U`, 13.6.4, 13.6.6, 13.6.8 and 13.18.2.
+  - 6.2 has 13.6.9 in all forms, 13.6.10, 10.39.6, 10.39.8 and 13.18.9. Airy's function, 13.18.8, 13.18.10, 10.16.6–10.16.8 and 10.39.7 are missing.
+  - 6.3 has Buchholz's 13.11.3–13.11.4 but not 13.11.1–13.11.2 or 13.24.
+  - 6.4 has 13.6.12–13.6.18, 13.18.14–13.18.16 and the first two forms of 12.7.14. It lacks 13.6.21, 13.18.11–13.18.13, 13.18.17 and the last form of 12.7.14.
+- **Layers 5, 7, 8 and 9** are untouched: the index holds none of their formulas.
 
 ## The frontier
 
-- **The Laplace integral of `U` (2.1)**: prove 13.4.4 for `kummerU` and identify it with the `U` of QuantumFoundations §9.4. It still feeds the integer-`b` series behind 3.1, the relation 13.3.7 and the bounds that 4.3 needs, though 13.2.34 and 13.2.41 were reached without it.
-- **Finishing 1.6**: `W_{κ,±n/2}` (13.14.8–13.14.9), the continuation 13.14.12–13.14.13 on `whittakerWLog`, and the terminating Gauss form of 13.14.6.
-- **The remaining derivatives (4.1–4.2)**: 13.3.24–13.3.29 for `U`, and 13.15.21–13.15.26 for `W`. These should follow from the contiguous relations already in place.
-- **Whittaker functions at the origin and infinity (3.4)**: the symmetry `W_{κ,μ} = W_{κ,−μ}` (13.14.31), the connection 13.14.33 and the regularized Wronskians 13.14.25–13.14.30. These translate the Layer 3 results now available.
-- **Continued fractions (4.3)**: the `U` relations are now in, and the library has a theory of minimal solutions in its Pincherle module. What remains is identifying the minimal solutions, which the README routes through the integral bounds of 2.1.
+- **Finishing 1.6**: `W_{κ,±n/2}` by the logarithmic series and in the polynomial case (13.14.8–13.14.9), and the terminating Gauss form of 13.14.6.
+- **The rest of 3.4 and 3.3**: the connection formulas 13.14.34–13.14.35 and 13.2.43–13.2.44. The Wronskians the README derives them from are now all in place.
+- **The rest of 6.3**: the `I_ν` expansions 13.11.1–13.11.2 and Whittaker's 13.24.1–13.24.3. Buchholz's expansion and the `I_ν` form of 13.6.9 are already in.
+- **Weber and Laguerre in Whittaker form (6.4)**: 13.18.11–13.18.13, 13.18.17, 13.6.21 and the last form of 12.7.14. The Hermite cases they sit beside have landed.
+- **Logarithmic cases at the origin (3.1)**: at `Re b = 1` and integer `b` the README routes these through the logarithmic series 13.2.9, which is not in the index.

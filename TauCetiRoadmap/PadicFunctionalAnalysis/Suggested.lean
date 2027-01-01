@@ -14,6 +14,7 @@ public import TauCeti.Analysis.Normed.Module.Bases.Orthonormal
 public import TauCeti.NumberTheory.Padics.Measure.CompletedGroupAlgebra.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.PowerSeries
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Basic
+public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Units
 
 /-!
 # p-adic functional analysis: target signatures
@@ -201,7 +202,7 @@ constant functions on `ℤ_pˣ`, which are dense. The pinned `TauCeti.measureFun
 case of extended integral measures. -/
 theorem measurePairing_injective :
     Function.Injective fun (μ : AbstractMeasure ℤ_[p]ˣ ℂ_[p] ℂ_[p])
-      (κ : TauCeti.WeightSpace p ℂ_[p]) ↦ κ.weightTest.characterIntegralAlgHom μ := by
+      (κ : TauCeti.WeightSpace p ℂ_[p]) ↦ κ.unitsVal.characterIntegralAlgHom μ := by
   sorry
 
 /-- **The analytic level of a weight** (§5.4; [Col] §I.6, p. 27, for analyticity on the cosets

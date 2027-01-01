@@ -1,0 +1,15 @@
+[[roadmap]]
+roadmap = "ModularCategoryCongruenceAndGalois"
+kind = "editorial"
+fp_rule = 1
+sections = 9
+digest = "c59f67d0f1182c729d3fdfc1e698d4fd6d7f2a22836b71b6ad80878ae7b02855"
+note = "the summary gains a sentence describing the new Layer 6; Layers 0–5 require what they did"
+
+[[roadmap]]
+roadmap = "PivotalSpherical"
+kind = "editorial"
+fp_rule = 1
+sections = 44
+digest = "4041d49620f223185e5735405d9f2da66dc890b3d2fbf6d06302fec4898de122"
+note = "the summary's guide to the layers gains a sentence describing the new Layer 12; Layers 2–11 require what they did"

@@ -442,10 +442,13 @@ existence in the Haar space e^(−x/2)Πₙ on an interval); [LaguerreJacobi][LJ
 
 - **Error 3^(−3m)** (`norm_exp_neg_sub_pade_le`). For x ≥ 0 the denominator `padeDen m (3 * m)` of
   the (m, 3m) approximant is real and positive at −x and |e^(−x) − p(−x)/q(−x)| ≤ 3^(−3m) [B, Ch. V,
-  (5.19), p. 143, proof p. 144, where "(5.18) is immediate" refers to (5.19)]. Route: by §4.1 at
-  z = −x the error times q(−x) is ±∫₀^x [t³(x − t)]^m e^(−t) dt, and
-  t(x + t)³ = 27t³(x − t) + t(x + 7t)(x − 2t)² ≥ 27t³(x − t), while
-  q(−x) = ∫₀^∞ [t(t + x)³]^m e^(−t) dt, with p and q scaled by (m + 4m)! as in §4.1.
+  (5.19), p. 143, proof p. 144, where "(5.18) is immediate" refers to (5.19)]. Route: scale the
+  normalized Padé polynomials by `(4m)!`, since the degrees are `m` and `3m`. For the scaled
+  polynomials p and q, §4.1 at z = −x gives
+  `e^(−x) q(−x) − p(−x) = (−1)^(m+1) ∫₀^x [t³(x − t)]^m e^(−t) dt` and
+  `q(−x) = ∫₀^∞ [t(t + x)³]^m e^(−t) dt`. On `[0, x]`, the identity
+  `t(x + t)³ = 27t³(x − t) + t(x + 7t)(x − 2t)²` bounds the numerator integral by
+  `27^(−m)` times the denominator integral.
 - **Geometric rate** (prose). E_nn(e^(−x)) ≤ 3^(−n) whenever 3 divides n, from R_(m,3m) ⊆ R_nn
   for n = 3m. It is prose: the headline above.
 
@@ -454,7 +457,8 @@ existence in the Haar space e^(−x/2)Πₙ on an interval); [LaguerreJacobi][LJ
 **Checks.**
 
 - m = 1, for 4! times the Padé polynomials (§4.1): p(−x) = 24 − 6x, q(−x) = x³ + 6x² + 18x + 24, sup
-  error 0.023921 ≤ 1/27 = 0.037037.
+  error 0.023921 ≤ 1/27 = 0.037037. At x = 1, the denominator integral is
+  `4! + 3 · 3! + 3 · 2! + 1! = 49 = 4! · (padeDen 1 3).eval (−1)`. Scaling the normalized value by `5!` instead would give `245`.
 - m = 2, 3: sup errors 0.00084062 and 3.0534·10⁻⁵ against 3⁻⁶ = 0.0013717 and 3⁻⁹ = 5.0805·10⁻⁵.
 - The identity t(x + t)³ = 27t³(x − t) + t(x + 7t)(x − 2t)² holds as polynomials (sympy).
 - Negative control: the ratio n = 3m matters; the (1, 1) approximant (2 − x)/(2 + x) has error

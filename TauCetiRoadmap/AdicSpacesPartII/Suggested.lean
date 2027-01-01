@@ -1049,7 +1049,8 @@ example (p : ℕ) [Fact p.Prime] :
     haveI : DiscreteTopology (TrivSqZeroExt (ZMod p) (ℕ →₀ ZMod p)) := ⟨rfl⟩
     ∃ _ : IsHuberRing (TrivSqZeroExt (ZMod p) (ℕ →₀ ZMod p)),
       Huber.IsHuberStandard (TrivSqZeroExt (ZMod p) (ℕ →₀ ZMod p)) ∧
-        ¬ (RingHom.ker (TrivSqZeroExt.fstHom (ZMod p) (ZMod p) (ℕ →₀ ZMod p))).FG := sorry
+        ¬ (RingHom.ker
+          (TrivSqZeroExt.fstHom (ZMod p) (ZMod p) (ℕ →₀ ZMod p)).toRingHom).FG := sorry
 
 /-- The diagonal of a morphism locally of weakly finite type is a locally closed immersion
 (Zavyalov-Q, Lemma B.7.3). -/

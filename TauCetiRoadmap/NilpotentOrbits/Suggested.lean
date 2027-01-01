@@ -175,7 +175,7 @@ intersection of `S` with the nilpotent scheme, not its reduction. -/
 abbrev sliceConeRing (K : Type*) {L : Type*} [Field K] [LieRing L] [LieAlgebra K L] (e f : L) :
     Type _ :=
   SymmetricAlgebra K (Dual K (LinearMap.ker (ad K L f))) ⧸
-    (nilpotentConeIdeal K L).map (restrictAffine K e (LinearMap.ker (ad K L f)))
+    (nilpotentConeIdeal K L).map (restrictAffine K e (LinearMap.ker (ad K L f))).toRingHom
 
 /-- The ideal of the point `e` of `S ∩ 𝒩` (README §6.1): the image in `sliceConeRing` of the
 augmentation ideal of `S((ker ad f)*)`, the polynomial functions vanishing at `v = 0`. When `e` is
@@ -186,7 +186,7 @@ characteristic zero, the common zeros are the `e` with `ad e` nilpotent
 noncomputable def basePointIdeal (K : Type*) {L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     (e f : L) : Ideal (sliceConeRing K e f) :=
   (RingHom.ker (SymmetricAlgebra.algebraMapInv (R := K)
-    (M := Dual K (LinearMap.ker (ad K L f))))).map (Ideal.Quotient.mk _)
+    (M := Dual K (LinearMap.ker (ad K L f)))).toRingHom).map (Ideal.Quotient.mk _)
 
 /-- **The subregular slice surface** (README §6.2). Let `L` be a simple complex Lie algebra and
 `(h, e, f)` a triple, `[e, f] = h`, `[h, e] = 2e`, `[h, f] = -2f`, whose `e` has a centralizer of

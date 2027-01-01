@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.SpecialFunctions.Bessel.Spherical
+public import TauCeti.Analysis.SpecialFunctions.Bessel.Spherical.Basic
 public import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Basic
 
 /-!

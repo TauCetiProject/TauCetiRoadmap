@@ -731,16 +731,21 @@ The following belong to separate roadmaps.
 - The converse half of Glimm–Effros, `¬ IsSmooth E → BorelReducible eZero E` for Borel `E`
   (Harrington–Kechris–Louveau, with its continuous-embedding strengthening), including its
   special cases for orbit equivalence relations of Polish group actions (Glimm, Effros,
-  Becker–Kechris).
+  Becker–Kechris). The dichotomy for Borel `E` on a Polish space is
+  [GlimmEffros](../GlimmEffros/README.md) §§4.1, 5.1.
 - The Gandy–Harrington topology and effective descriptive set theory: recursive presentations,
-  lightface pointclasses, codes for Borel and analytic sets.
+  lightface pointclasses, codes for Borel and analytic sets. See
+  [HigherRecursionTheory](../HigherRecursionTheory/README.md), Layer 1 and §§5.4, 8.1.
 - The coanalytic form of Silver's theorem (whose category proof also needs the Baire property
-  of analytic sets) and Burgess's theorem that an analytic equivalence relation has at most ℵ₁
-  classes or a perfect antichain.
-- Countable Borel equivalence relations.
-- Hyperfiniteness.
-- Polish group actions and orbit equivalence relations in general, including the logic action
-  of `Equiv.Perm ℕ` on spaces of structures.
+  of analytic sets): [HigherRecursionTheory](../HigherRecursionTheory/README.md) §§8.3–8.4.
+- Burgess's theorem that an analytic equivalence relation has at most ℵ₁ classes or a perfect
+  antichain: [InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md) §1.5.
+- Countable Borel equivalence relations and hyperfiniteness:
+  [InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md), Layers 2–3.
+- Polish group actions and orbit equivalence relations in general:
+  [InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md), Layer 4. The logic
+  action of `Equiv.Perm ℕ` on spaces of structures:
+  [CountableStructureSpaces](../CountableStructureSpaces/README.md).
 - Cantor–Bendixson ranks.
 - Infinite games (Banach–Mazur, Choquet), determinacy, uniformization and the projective
   hierarchy.

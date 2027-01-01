@@ -453,10 +453,17 @@ supported too (third Check). GPS20 Definition 2.17 also fixes the form near the 
 choice, not as part of the notion.
 
 **Checks.**
-- For the open book of `S³ ⊂ ℂ²` with binding `{z₂ = 0}` and pages `{arg z₂ = θ}`, the page at
-  `θ = 0` is `{(z₁, t) : |z₁|² + t² = 1, t ≥ 0}`. On it `α = ½(x₁ dy₁ − y₁ dx₁)`, `dα = dx₁ ∧ dy₁`,
-  and the Liouville field is radial in `z₁`, outward at `|z₁| = 1`. So the page is a Liouville
-  hypersurface in `∂∞ℂ²`, a disc.
+- For the open book of `S³ ⊂ ℂ²` with binding `{z₂ = 0}` and pages `{arg z₂ = θ}`, the closed page
+  at `θ = 0` is the hemisphere `P = {(z₁, t) : |z₁|² + t² = 1, t ≥ 0}`, and `z₁` is a chart of its
+  interior only. Take `α = ½ Σ (x_j dy_j − y_j dx_j)`. On the interior `α = ½(x₁ dy₁ − y₁ dx₁)`,
+  `dα = dx₁ ∧ dy₁`, and the Liouville field is `½ r ∂_r` with `r = |z₁|`. So for `0 < ρ < 1` the
+  disc `{|z₁| ≤ ρ} ⊂ P` is a Liouville hypersurface in `∂∞ℂ²` for `α`. The closed page is not one
+  for `α`: with `z₁ = cos φ · e^(iθ₁)` and `t = sin φ`, `dα|_P = −cos φ sin φ dφ ∧ dθ₁` vanishes
+  along `∂P`, where the Reeb field is tangent to `P`. It is one for the contact form `(3 − x₂)α`
+  of the same contact structure: with `s = sin φ`,
+  `d((3 − x₂)α)|_P = ½(3s² − 6s − 1) cos φ dφ ∧ dθ₁`, and `3s² − 6s − 1 ≤ −1` on `[0, 1]`, so the
+  form is nondegenerate on `P` (at the pole it is `2 dx₁ ∧ dy₁`), and its Liouville field is
+  `−3 ∂_φ` on `∂P`, pointing out of `P`.
 - The cotangent codisc bundle of a Legendrian `Λ`, placed in a standard neighbourhood, is a
   Liouville hypersurface with skeleton `Λ` (GPS20 Example 2.15).
 - Orientations, on the open book of the first Check with `α = ½ Σ (x_j dy_j − y_j dx_j)` (`m = 1`).

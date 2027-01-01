@@ -292,7 +292,7 @@ omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 `isLipschitzDomainWith_of_contDiffAt_fderiv_eq_zero`. -/
 theorem IsC2Domain.isLipschitzDomainWith {Ω : Set (Ambient E)} (hΩ : IsC2Domain Ω) {L : ℝ≥0}
     (hL : 0 < L) : Ω.IsLipschitzDomainWith L := by
-  refine TauCeti.isLipschitzDomainWith_of_contDiffAt_fderiv_eq_zero hΩ.1 hL fun x hx ↦ ?_
+  refine TauCeti.isLipschitzDomainWith_of_contDiffAt_fderiv_eq_zero hL fun x hx ↦ ?_
   obtain ⟨e, φ, a, b, hex, ha, hb, hφ0, hφ, hdφ, hgraph⟩ := hΩ.2 x hx
   exact ⟨e, φ, a, b, hex, ha, hb, hφ0, (hφ.of_le (by norm_num)).contDiffAt, hdφ, hgraph⟩
 

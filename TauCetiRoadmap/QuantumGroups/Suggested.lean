@@ -7,7 +7,7 @@ module
 public import Mathlib
 public import TauCeti.Algebra.Category.FiniteHopfModuleCat.Pivotal
 public import TauCeti.Algebra.Category.FiniteHopfModuleCat.Rigid
-public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix
+public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Matrix.Basic
 public import TauCeti.Algebra.Coalgebra.Star
 public import TauCeti.Algebra.Coalgebra.Subcomodule.Basic
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Spherical
