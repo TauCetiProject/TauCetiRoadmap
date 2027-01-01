@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "PresentationsOfMonoidalCategories"
+kind = "editorial"
+fp_rule = 1
+sections = 34
+digest = "b31d19a7ac4942d62a4e86058c534012196087871c5eaa908412cd513cf20136"
+note = "The overview's layer guide names the comparison theorem, the splitting and path bases and the new Layer 7; what the existing sections require is unchanged."

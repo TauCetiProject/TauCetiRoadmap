@@ -412,7 +412,7 @@ the witness lies outside `U`, which adjacency to every vertex of `U` already for
 graph; prove `EP ↔ ∀ d, EP_{≤d}` against it (`hasExtensionProperty_iff`). Give monotonicity in the
 bound, isomorphism and complement transport, restriction of requests, and avoidance of an additional
 prescribed finite set. The supplier's `SimpleGraph.HasExtensionProperty.exists_adj_iff`
-(`Combinatorics/SimpleGraph/ExtensionProperty.lean`) gives one witness outside a listed tuple. Prove
+(`Combinatorics/SimpleGraph/ExtensionProperty/Finite.lean`) gives one witness outside a listed tuple. Prove
 that full extension supplies arbitrarily many distinct witnesses for every request, and conclude
 `HasExtensionProperty.infinite`: the carrier is infinite.
 

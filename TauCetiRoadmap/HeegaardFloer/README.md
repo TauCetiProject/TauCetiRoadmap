@@ -39,8 +39,11 @@ DifferentialGeometry, ComplexKahlerGeometry, AlgebraicTopology,
 GeometricTopology, GeometricCurrents, CharacteristicClasses,
 FuchsianOrbifolds, LieGroups, HopfRinow, RiemannianGeometry, PDE,
 PseudoholomorphicCurveAnalysis,
-SelfAdjointSpectralTheory, DGAInfinity and CombinatorialHeegaardFloer, each
-cited by section where it is used. Nothing is taken from CalibratedGeometry
+SelfAdjointSpectralTheory, DGAInfinity, CombinatorialHeegaardFloer and
+CerfTheory, each cited by section where it is used. CerfTheory owns the
+one-parameter Cerf theorem on closed manifolds, birth–death genericity and
+the family normal form at a birth–death point (its §§2.2 and 2.5); M.5 owns
+the continuation maps and the Morse chain changes at the Cerf events. Nothing is taken from CalibratedGeometry
 or from SmoothBundlesConnections: the integral-chain comparison of M.4 runs
 through GeometricCurrents G3's integral-current homology isomorphism, the
 smooth-family primitive of F2.1 is built from ComplexKahlerGeometry K5a's
@@ -175,6 +178,13 @@ with DifferentialGeometry 8.5's de Rham cohomology, the sign law
 `d*=(−1)^(m(k+1)+1)*d*` and its Sobolev elliptic estimate for the Hodge Laplacian; derive the
 Green-operator Sobolev bound in F2.1 from this estimate on the harmonic complement; Layer 1's Hodge-Laplacian target and F2.1's primitive
 selector use them.
+
+### From TauCetiRoadmap.CerfTheory
+
+§2.2 (the family normal form `c(t)+x₁³+σ(t)x₁+Q_k(x′)` at a birth–death
+point, with its conversion to the halved normalization of M.5) and §2.5 on
+closed manifolds (birth–death genericity for paths fixed in endpoint germs
+with Morse ends, generic approximation and joining), for M.5.
 
 ## How to read the build
 
@@ -627,15 +637,18 @@ These examples use the positive-field construction; compare them with the
 large-constant product realization through the stated M.5 comparison.
 
 Give the birth/death and handle-slide chain changes and their comparison
-with these continuation maps. Own the ordinary one-parameter Cerf theorem
-here. Construct relative transversality for partial spatial jets through
-order3 of smooth families f_t, fixed in endpoint germs, using localized
-polynomial perturbations, finite-dimensional Sard and compact exhaustion
-of jet charts. Prove a residual set has only isolated A₂ degeneracies:
-`d_xf_t=0`, spatial Hessian corank1, and for a kernel vector v≠0,
-`D_x³ f_t(v,v,v)≠0` and `∂_t(d_xf_t)(v)≠0`. Exclude the higher-corank
-and higher-degeneracy strata by their codimensions, and prove the
-parameterized normal form. This produces birth/death folds with
+with these continuation maps. The ordinary one-parameter Cerf theorem is
+consumed from CerfTheory, in its form on closed manifolds (CerfTheory §2.5,
+closed manifolds): for smooth families f_t fixed in endpoint germs with
+Morse ends, birth–death genericity gives, densely, families whose only
+degeneracies are isolated A₂ points: `d_xf_t=0`, spatial Hessian corank1,
+and for a kernel vector v≠0, `D_x³ f_t(v,v,v)≠0` and `∂_t(d_xf_t)(v)≠0`;
+generic approximation and joining give the excellent-ended generic paths.
+CerfTheory §2.2's family normal form `c(t)+x₁³+σ(t)x₁+Q_k(x′)` with
+`σ(t₀)=0`, `σ′(t₀)≠0`, after a reparametrization of t near t₀ making σ
+linear, a positive rescaling of x₁ and of the quadratic coordinates by√2
+and subtraction of c(t) (CerfTheory §Conventions 7), gives the
+birth/death folds with
 local potential `x₁³/3±(t−t₀)x₁−Σ_(j=2)^i x_j²/2+Σ_(j>i)x_j²/2`;
 full function/metric or horizontal-lift variation gives transverse handle
 slides. In that normal form require i≥1; its half-quadratic transverse
@@ -729,7 +742,7 @@ in these applications silently changes its base projection.
 - The small-δ path r=πρ has continuation I but critical-point tracking S, and I(1,0)=(1,0)≠(0,1)=S(1,0).
 - For the product continuation potential with constant f_t, the time eigenvalues are −C and 2C: the endpoint index shifts are 1 and 0, not two equal shifts.
 
-*Needs:* M.2's gluing; M.3's signs; M.4's singular comparison; F0.4's relative slab-potential and fixed-regular-base lift transversality theorems; M.0a's uniform λ-lemma; F0.S's finite-dimensional Sard theorem for the Cerf jet transversality.
+*Needs:* M.2's gluing; M.3's signs; M.4's singular comparison; F0.4's relative slab-potential and fixed-regular-base lift transversality theorems; M.0a's uniform λ-lemma; CerfTheory §2.2 (the family normal form at a birth–death point) and §2.5 (birth–death genericity, generic approximation and joining, on closed manifolds).
 
 ### 1.5a Relative Morse-cobordism application (M.5a)
 
@@ -3523,7 +3536,7 @@ finrank and orthogonal-complement comparisons. Under the real-linear identificat
 
 2. **Forcing and image bounds.** Put R=max_(x∈L)|i(x)| and C=2R; prove R>0 from the positive-dimensional embedding and nonemptiness. Fix |a|>C. Begin with H_base(λ,z,w)=λ Re⟨a,w⟩_ℂ, so ∇_w Re⟨a,w⟩_ℂ=a. Keep H(0,z,w)=0, H(1,z,w)=Re⟨a,w⟩_ℂ and H(λ,z,w)=λ Re⟨a,w⟩_ℂ for |w|≥C, with smooth extensions across the parameter endpoints.
 
-   Specialize [DG5.6.3's planar Green theorem](../DifferentialGeometry/README.md#layer-56-greens-theorem-for-planar-regions-and-curves). Apply it componentwise on discs D_r with r<1, where u is smooth on a neighborhood, and pass to r→1 using C¹ continuity up to the boundary. F1.1's W^(r,p) embedding for r≥2,p>2 and F1.2's bootstrap supply that regularity. This radial-limit adapter uses the open discs and the stated boundary continuity. If u_s+i u_t=a with u(∂D)⊂i(L), the identity on D_r is `πr²a=r∫₀^(2π)e^(iθ)u(re^(iθ))dθ`; hence `πa=∫₀^(2π)e^(iθ)u(e^(iθ))dθ` and |a|≤2R. Thus the λ=1 solution space is empty. Where |u|>C the forcing is constant, so u is harmonic and |u|² is subharmonic. The boundary has |u|≤R<C; use [PDE Lane C.13's weak maximum principle](../PDE/README.md#lane-c-maximum-principles-and-potential-theory) on each positive superlevel component to prove |u|≤C everywhere. The exclusion estimate uses radius R, while the image estimate uses radius C.
+   Specialize [DG5.6.3's planar Green theorem](../DifferentialGeometry/README.md#layer-56-greens-theorem-for-planar-regions-and-curves). Apply it componentwise on discs D_r with r<1, where u is smooth on a neighborhood, and pass to r→1 using C¹ continuity up to the boundary. F1.1's W^(r,p) embedding for r≥2,p>2 and F1.2's bootstrap supply that regularity. This radial-limit adapter uses the open discs and the stated boundary continuity. If u_s+i u_t=a with u(∂D)⊂i(L), the identity on D_r is `πr²a=r∫₀^(2π)e^(iθ)u(re^(iθ))dθ`; hence `πa=∫₀^(2π)e^(iθ)u(e^(iθ))dθ` and |a|≤2R. Thus the λ=1 solution space is empty. Where |u|>C the forcing is constant, so u is harmonic and |u|² is subharmonic. The boundary has |u|≤R<C; use [PDE C13's weak maximum principle](../PDE/README.md#32-maximum-principles-the-hopf-lemmas-and-the-aleksandrovbakelmanpucci-estimate-c13) on each positive superlevel component to prove |u|≤C everywhere. The exclusion estimate uses radius R, while the image estimate uses radius C.
 
 3. **Energy and fixed-disc compactness.** Consume native `SymplecticForm.stdComplexLineEnergyDensity_sub_two_mul_symplecticForm` and the `stdComplexLineEnergy` integral carrier. Instantiate the density identity with the real differential and the forcing equation, and prove the finite-integrability comparison with its real integral; retain signed symplectic area rather than the native integral of its positive part for arbitrary differentials. Derive the square-completion identity `(1/2)∫_D|du|²=∫_D u*ω₀+(1/2)∫_D|∇_w H(λ,z,u)|²`. The same DG5.6.3 radial-limit adapter gives ∫_D u*ω₀=∮_(∂D)u*α. The boundary loop is null-homotopic in L in the constant relative class. Construct the factorization of closed-form periods through singular H₁ from DG8.4's smooth-chain integration and DG8.5's comparison, and apply it to i*α to obtain area0; no smooth extension of a mapping-space homotopy is presumed. The image bound and bounded forcing therefore give uniform energy. Extend F2.3's fixed-domain rescaling construction to these inhomogeneous sections: the bounded forcing tends to zero after interior or boundary rescaling. A derivative blowup produces a nonconstant standard-holomorphic plane or half-plane, with the compact-image and uniform totally-real geometry hypotheses retained. Use F2.3's interior and boundary puncture-removal theorem to obtain a sphere or disc bubble. Spheres in ℂⁿ are constant by exactness/Stokes and the holomorphic energy identity; also give the coordinate maximum-principle proof.
 

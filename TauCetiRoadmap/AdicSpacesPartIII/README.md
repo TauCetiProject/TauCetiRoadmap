@@ -5200,21 +5200,31 @@ countable coproduct of `Spec K`: its map to `Spec K` is locally quasi-finite,
 is not quasi-compact, and has an infinite fibre.
 
 **The finite part over a henselian local base.** (*henselian-quasi-finite-finite-part*)
-Let `A` be a henselian local ring and `f : X → Spec A` separated and locally quasi-finite,
+Let `A` be a henselian local ring and `f : X → Spec A` separated and locally of finite type,
 with finite closed fibre. Construct an open-and-closed decomposition `X = X_fin ⊔ X_miss`
 with `X_fin → Spec A` finite and `X_miss` having empty closed fibre. The finite part is the
 union of the finitely many open-and-closed neighbourhoods `Spec O_{X,x}` of the points
 in that fibre; its closed fibre equals that of `X` (EGA IV₄ 18.5.11(c), pp. 130–131;
-Conrad-MR Appendix A.1, proof of Lemma A.1.4, p. 38).
+Conrad-MR Appendix A.1, proof of Lemma A.1.4, p. 38). Under these hypotheses `f` is quasi-finite
+at every point of the closed fibre, because a scheme locally of finite type over a field with
+finitely many points is finite over that field; quasi-finiteness is needed nowhere else. The
+quasi-finite morphisms of the cited sources are locally of finite type by definition, whereas
+Mathlib's `AlgebraicGeometry.LocallyQuasiFinite` does not include that condition, and with it in
+place of locally of finite type the statement fails (last check).
 *Needs:* Mathlib `HenselianLocalRing`, `AlgebraicGeometry.IsSeparated`,
-`AlgebraicGeometry.LocallyQuasiFinite`, `AlgebraicGeometry.IsFinite`, open-and-closed restrictions.
+`AlgebraicGeometry.LocallyOfFiniteType`, `AlgebraicGeometry.IsFinite`, open-and-closed restrictions.
 
 Checks:
 
 - For a finite `A`-scheme, take `X_fin = X` and `X_miss = ∅`.
 - Over `A = k⟦t⟧`, `Spec A ⊔ Spec A[1/t]` has finite part `Spec A` and missing part `Spec A[1/t]`.
-- An infinite disjoint union of `Spec A` is separated and locally quasi-finite but has infinite
+- An infinite disjoint union of `Spec A` is separated and locally of finite type but has infinite
   closed fibre; no finite part can contain that fibre. This excludes dropping fibre finiteness.
+- Over `A = k⟦t⟧` with fraction field `K`, let `B = A ⊕ K·ε` with `ε² = 0`. Then `Spec B → Spec A`
+  is separated, both of its fibres are finite over the residue fields (so it is locally
+  quasi-finite in Mathlib's sense) and its closed fibre is one point; `Spec B` is connected and
+  `B` is not a finite `A`-module, so no finite part exists. This excludes replacing locally of
+  finite type by Mathlib's locally quasi-finite.
 
 **Finiteness of scheme morphisms descends along fpqc covers.** (*scheme-finite-fpqc-descent*)
 For a scheme morphism `f : X → Y` and a faithfully flat quasi-compact cover `g : Y' → Y`,

@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"MellinBarnesIntegralsMeijerGAndFoxH","to_sha":"27ba1c4f01c2a84d4bc04dd21a7fd3d6e0176c4d","ts":"2026-12-31T04:24:51Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"MeijerGParams and meijerGLog with residue series, loop form, agreement, holomorphy, residue formula, inversion/shift, and Barnes's second lemma","state":"untouched"},{"id":"Layer 4","remaining":"the Euler–Maclaurin form of harmonic sums, isBigO_tsum_comp_nat_mul_sub_eulerMaclaurin","state":"untouched"}],"readme_sha":"7d2854b9fdbb13512c53b39c11e058c3f8edb070ae082bba2b92e8a009f4a87f","roadmap":"MellinBarnesIntegralsMeijerGAndFoxH","to_sha":"27ba1c4f01c2a84d4bc04dd21a7fd3d6e0176c4d"}-->
+# Status: MellinBarnesIntegralsMeijerGAndFoxH
+
+This file documents the status of the MellinBarnesIntegralsMeijerGAndFoxH roadmap up until `27ba1c4` (2026-12-31T04:24:51Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 1 and 2 are done. The Gamma-product kernels have their strip bound, exact vertical size and ray rule, and the Fox `H`-function is defined, independent of the contour and holomorphic, with its Mellin transform and convolution theorem. Nothing has begun on Layer 3, the Meijer `G`-function with Barnes's second lemma, or on Layer 4, harmonic sums.
+
+### Named results
+
+- **Independence of the separating contour** — for separated parameters with `|Im w| < πΔ/2`, the line integral converges absolutely on every pole-free line, and with its residue corrections it gives the same value, the Fox `H`-function ([`foxHLog_eq_foxHContour`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Contour.html#TauCeti.FoxHParams.foxHLog_eq_foxHContour)).
+- **Holomorphy of the Fox `H`-function** — `H` is holomorphic on the logarithmic strip `|Im w| < πΔ/2`, which is the sector `|arg z| < πΔ/2` ([`differentiableOn_foxHLog`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Contour.html#TauCeti.FoxHParams.differentiableOn_foxHLog)).
+- **The Mellin transform of the Fox `H`-function** — between the real parts of the left and the right poles, `x ↦ H(e^{w₀}x)` has the absolutely convergent Mellin transform `e^{−sw₀} K(s)` ([`hasMellin_foxHLog_add_log`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Mellin.html#TauCeti.FoxHParams.hasMellin_foxHLog_add_log)).
+- **The convolution theorem** — the Mellin convolution of two `H`-functions is the `H`-function of the concatenated parameters, at the summed logarithmic argument ([`mellinConv_foxHLog`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Convolution.html#TauCeti.FoxHParams.mellinConv_foxHLog)).
+- **The size of the kernel on a vertical line** — `‖K(σ ± τi)‖` is asymptotic to `C_± τ^{γ(σ)} e^{−πΔτ/2}` with explicit exponent `γ(σ)` ([`tendsto_norm_foxHKernel_vertical`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Vertical.html#TauCeti.FoxHParams.tendsto_norm_foxHKernel_vertical)).
+
+### Notable definitions and infrastructure
+
+- **Parameters and kernel** — [`FoxHParams`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Basic.html#TauCeti.FoxHParams) and [`foxHKernel`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Basic.html#TauCeti.FoxHParams.foxHKernel) set up the four weighted parameter groups and the Gamma-ratio kernel, in the logarithmic variable so that no branch of `log z` enters. The constants `Δ`, `κ`, `ρ`, the pole sets and separation ([`separated_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Basic.html#TauCeti.FoxHParams.separated_iff)) come with them. Concatenation ([`append`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Basic.html#TauCeti.FoxHParams.append)) multiplies kernels and adds `Δ` and `κ`. Its pole sets are unions of point sets, so the order of a pole shared by both sides is not recorded.
+- **The contour integral** — [`foxHContour`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Contour.html#TauCeti.FoxHParams.foxHContour) is a line integral corrected by residues. [`foxHLog`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Contour.html#TauCeti.FoxHParams.foxHLog) evaluates it on a chosen admissible line. Layer 3's agreement theorem and Barnes's second lemma are both to be stated against these objects.
+- **Mellin inversion almost everywhere** — [`mellinInv_mellin_ae_eq`](https://taucetiproject.org/docs/TauCeti/Analysis/MellinTransform/AEInversion.html#MellinConvergent.mellinInv_mellin_ae_eq) recovers a function from a transform that is integrable on a line. Together with convolution against an inverse Mellin transform, it carries the convolution theorem. It is general-purpose Mellin machinery, not specific to `H`.
+
+### Roadmap coverage
+
+Layer 1 is done. §1.1's definitions are in place. §1.2 adds the strip bound [`exists_norm_foxHKernel_le`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Vertical.html#TauCeti.FoxHParams.exists_norm_foxHKernel_le) and the vertical size. §1.3 adds Rule 2, [`integrableOn_foxHIntegrand_ray`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Ray.html#TauCeti.FoxHParams.integrableOn_foxHIntegrand_ray), together with the mirror rule for rays to the right, [`integrableOn_foxHIntegrand_ray_Ici`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/FoxH/Ray.html#TauCeti.FoxHParams.integrableOn_foxHIntegrand_ray_Ici), which the roadmap had left in prose. Layer 2 is done: §§2.1–2.3 are all proved. The Mellin transform landed under the name `hasMellin_foxHLog_add_log` rather than the roadmap's `hasMellin_foxHLog`. Layers 3 and 4 are untouched. A search of the tree finds no `MeijerGParams`, `meijerGLog`, `foxHLoop`, `barnesSecondParams` or Barnes's second lemma. It also finds no Mellin-based Euler–Maclaurin expansion of `Σ f(nx)`. The Euler–Maclaurin results in the tree concern the partial sums of `1/j`, which is a different statement.
+
+## The frontier
+
+- **The Meijer `G`-function and its residue series (§3.1)** — define `MeijerGParams`, `toFoxH`, `domain`, `foxHLoop` and `meijerGLog`. Then prove summability of the left-pole residues and the loop form. The ray integrability from §1.3 is in place. What remains is the residue theorem on truncated loops, plus Stirling on sectors along the vertical segments between poles.
+- **Agreement and holomorphy of `G` (§3.1)** — `meijerGLog_eq_foxHContour` and `differentiableOn_meijerGLog`. The proof closes the §2.1 line to the left or right using §1.3 and its mirror, both of which are now proved.
+- **Barnes's second lemma (§3.5)** — its contour side needs only §2.1, which is done. Barnes's first lemma on separating lines is in the tree ([`integral_Gamma_mul_Gamma_mul_Gamma_mul_Gamma`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Gamma/MellinBarnes/Basic.html#Complex.integral_Gamma_mul_Gamma_mul_Gamma_mul_Gamma)). It also needs Gauss's sum, the termwise evaluation and the analytic continuation in the parameters.
+- **The residue formula, inversion and shift (§§3.2–3.3)** — these wait on `meijerGLog`.
+- **The Euler–Maclaurin form of harmonic sums (§4.1)** — this does not depend on Layers 1–3. The roadmap names its suppliers as existing Tau Ceti modules: the harmonic-sum rule, the line shift, continued transforms and the growth of `ζ`.

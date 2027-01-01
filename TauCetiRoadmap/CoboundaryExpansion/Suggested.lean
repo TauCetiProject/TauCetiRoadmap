@@ -60,16 +60,17 @@ variable (α : Type*) [Fintype α] [DecidableEq α]
 
 /-- The moved-point count of a permutation: the unnormalized Hamming norm. -/
 def movedNorm : GroupNorm (Equiv.Perm α) where
-  toFun σ := (σ.support.card : ℝ)
-  map_one' := by simp [Equiv.Perm.support_one]
+  toFun σ := (σ.supportFinset.card : ℝ)
+  map_one' := by simp [Equiv.Perm.supportFinset_one]
   mul_le' σ τ := by
-    show ((σ * τ).support.card : ℝ) ≤ σ.support.card + τ.support.card
-    have h : (σ * τ).support ⊆ σ.support ∪ τ.support := Equiv.Perm.support_mul_le σ τ
+    show ((σ * τ).supportFinset.card : ℝ) ≤ σ.supportFinset.card + τ.supportFinset.card
+    have h : (σ * τ).supportFinset ⊆ σ.supportFinset ∪ τ.supportFinset :=
+      Equiv.Perm.supportFinset_mul_subset σ τ
     exact_mod_cast (Finset.card_le_card h).trans (Finset.card_union_le _ _)
-  inv' σ := by simp [Equiv.Perm.support_inv]
+  inv' σ := by simp [Equiv.Perm.supportFinset_inv]
   eq_one_of_map_eq_zero' σ h := by
-    have h' : (σ.support.card : ℝ) = 0 := h
-    exact Equiv.Perm.support_eq_empty_iff.mp (Finset.card_eq_zero.mp (by exact_mod_cast h'))
+    have h' : (σ.supportFinset.card : ℝ) = 0 := h
+    exact Equiv.Perm.supportFinset_eq_empty_iff.mp (Finset.card_eq_zero.mp (by exact_mod_cast h'))
 
 end Moved
 

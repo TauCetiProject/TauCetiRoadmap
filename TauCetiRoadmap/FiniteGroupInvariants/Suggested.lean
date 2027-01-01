@@ -252,11 +252,11 @@ def Division : Type u := Quotient (divisionSetoid G)
 noncomputable instance : MulAction (ZMod (Monoid.exponent G))ˣ (ConjClasses G) where
   smul u := Quotient.map' (fun g : G => g ^ (Units.val u).val) fun _ _ h => IsConj.pow _ h
   one_smul C := by
-    induction C using Quotient.inductionOn' with | h g => ?_
+    induction C using Quotient.inductionOn with | h g => ?_
     change Quotient.mk'' (g ^ (1 : ZMod (Monoid.exponent G)).val) = Quotient.mk'' g
     rw [ZMod.val_one_eq_one_mod, ← Monoid.pow_eq_mod_exponent, pow_one]
   mul_smul u v C := by
-    induction C using Quotient.inductionOn' with | h g => ?_
+    induction C using Quotient.inductionOn with | h g => ?_
     change Quotient.mk'' (g ^ (Units.val (u * v)).val) =
       Quotient.mk'' ((g ^ (Units.val v).val) ^ (Units.val u).val)
     rw [Units.val_mul, ZMod.val_mul, ← Monoid.pow_eq_mod_exponent, ← pow_mul, mul_comm]
@@ -672,8 +672,12 @@ def IsConjSubgroup {Γ : Type*} [Group Γ] (H K : Subgroup Γ) : Prop :=
 def FiniteSubgroupClasses (Γ : Type) [Group Γ] : Type :=
   Quotient (⟨fun H K : {H : Subgroup Γ // Finite H} => IsConjSubgroup H.1 K.1,
     ⟨fun H => ⟨1, by ext; simp⟩,
-      fun ⟨g, h⟩ => ⟨g⁻¹, by rw [← h, Subgroup.map_map]; ext; simp [mul_assoc]⟩,
-      fun ⟨g, h⟩ ⟨g', h'⟩ => ⟨g' * g, by rw [← h', ← h, Subgroup.map_map]; ext; simp [mul_assoc]⟩⟩⟩ :
+      by
+        rintro _ _ ⟨g, h⟩
+        exact ⟨g⁻¹, by rw [← h, Subgroup.map_map]; ext; simp [mul_assoc]⟩,
+      by
+        rintro _ _ _ ⟨g, h⟩ ⟨g', h'⟩
+        exact ⟨g' * g, by rw [← h', ← h, Subgroup.map_map]; ext; simp [mul_assoc]⟩⟩⟩ :
     Setoid _)
 
 /-- The `ℤ`-classes in dimension `n` (arithmetic crystal classes) (README 10.3). -/

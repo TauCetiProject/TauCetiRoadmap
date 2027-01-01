@@ -45,8 +45,9 @@ the effect of rounding on these algorithms is outside this roadmap.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry
 a Lean name, each with every conclusion the README attaches to it, and the definitions those
-statements need. It is not an exhaustive acceptance test; the other headlines are targets of the
-same standing, stated in prose.
+statements need. Headlines that the pinned Tau Ceti already proves are checked there by name. It is
+not an exhaustive acceptance test; the other headlines are targets of the same standing, stated in
+prose.
 
 Suggested home: `TauCeti/LinearAlgebra/Matrix/` for Layers 1–2 and
 `TauCeti/LinearAlgebra/Matrix/Eigenvalue/` for Layers 3–6.
@@ -238,6 +239,15 @@ discriminant; the conventions of MatrixFactorizationsAndSparseElimination §1.2.
 - `A = [[1, 0, 1]]` (`1 × 3`): `σ₀ = √2`; `Aᴴ A` has eigenvalues `2, 0, 0`, padded past
   `min m n = 1`, and `A Aᴴ = [2]`; `‖A‖_F² = 2`.
 
+*In Tau Ceti:* all of this section. In `TauCeti/Analysis/Matrix/SingularValues/Decomposition.lean`:
+`Matrix.rectDiagonal`, `Matrix.singularValueDiagonal`, `Matrix.singularValues_rectDiagonal`,
+`Matrix.exists_unitary_conjTranspose_mul_eq_singularValueDiagonal` and
+`Matrix.singularValues_eq_of_conjTranspose_mul_eq_rectDiagonal`. In
+`TauCeti/Analysis/Matrix/Eigenvalues/Gram.lean`: `Matrix.sq_singularValues_eq_eigenvalues₀`. In
+`TauCeti/Analysis/Matrix/SingularValues.lean`: `Matrix.rank_eq_card_support_singularValues`,
+`Matrix.frobenius_norm_sq_eq_sum_sq_singularValues` and
+`Matrix.IsHermitian.singularValues_eq_abs_eigenvalues₀`.
+
 *Needs:* Mathlib `LinearMap.singularValues`, `Matrix.IsHermitian.eigenvalues₀`, the Frobenius
 norm; Tau Ceti's factorization of linear maps through their singular values, orbit
 classification, rank through `toEuclideanLin` and Frobenius seminorm (see
@@ -284,6 +294,10 @@ classification, rank through `toEuclideanLin` and Frobenius seminorm (see
 - A wide matrix, `A = [[1, 1, 0], [0, 1, 1]]` with `σ = (√3, 1)`: deleting column `0` (or `2`)
   leaves singular values `1.618…, 0.618…` (`√((3 ± √5)/2)`), and deleting column `1` leaves
   `1, 1`; both satisfy `σᵢ₊₁(A) ≤ σᵢ(Â) ≤ σᵢ(A)` with `σ₂(A) = 0`.
+
+*In Tau Ceti:* both headlines, in `TauCeti/Analysis/Matrix/SingularValues/Interlacing.lean`:
+`Matrix.singularValues_submatrix_interlace` and `Matrix.singularValues_submatrix_rows_interlace`,
+for an embedding of the retained indices; one deletion is the case of cardinality difference `1`.
 
 *Needs:* 2.1; RandomMatrices §1.2; Tau Ceti `LinearMap.singularValues_adjoint`.
 
@@ -707,7 +721,7 @@ Every result that is not listed in a layer belongs to the
 - `LinearMap.singularValues_adjoint` (`TauCeti/Analysis/InnerProductSpace/SingularValues.lean`)
   and `LinearMap.hermitianDilation`
   (`TauCeti/Analysis/InnerProductSpace/HermitianDilation/Basic.lean`).
-- `Submodule.projectionGap` (`TauCeti/Analysis/InnerProductSpace/Projection/Gap.lean`), the gap
+- `Submodule.projectionGap` (`TauCeti/Analysis/InnerProductSpace/Projection/Gap/Basic.lean`), the gap
   in which §3.3 measures convergence.
 
 ### From MatrixFactorizationsAndSparseElimination

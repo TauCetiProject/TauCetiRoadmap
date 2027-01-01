@@ -1,0 +1,15 @@
+[[roadmap]]
+roadmap = "SkorokhodSpace"
+kind = "editorial"
+fp_rule = 1
+sections = 41
+digest = "f7220dffbbc23c4dac5cf2fb59cd0036ece1e100b5c54dcc5b1de74f9c20e5b6"
+note = "The overview, conventions and dependency lists describe new sections 2.8–2.10 and 3.5. Existing targets are unchanged."
+
+[[section]]
+key = "StochasticCalculus.10.2"
+from_fp = "4d5022b2bbba"
+to_fp = "f3b4a3d0d178"
+fp_rule = 1
+kind = "strengthened"
+note = "The weak SDE equivalence now explicitly covers locally bounded Borel coefficients, including time-dependent tests from every starting time."

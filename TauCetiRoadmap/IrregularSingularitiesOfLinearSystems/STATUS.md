@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"IrregularSingularitiesOfLinearSystems","to_sha":"f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b","ts":"2026-12-25T16:43:08Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.4 formal fundamental solution (formalExponential), §1.5 convergent det T, and the parameters target of §1.2","state":"partial"},{"id":"Layer 2","remaining":"§2.1 open-arc and B-coefficient flatness criteria; §§2.3–2.8 (local existence, gluing, main existence, uniqueness, Gevrey order)","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"65ea6aaa508150f36cb6cd9d01e007830f6b68648afc9743f50b8e0e7c756108","roadmap":"IrregularSingularitiesOfLinearSystems","to_sha":"f4d86a5ada6bf2f8ccef9ea25041e6aafa12a58b"}-->
+# Status: IrregularSingularitiesOfLinearSystems
+
+This file documents the status of the IrregularSingularitiesOfLinearSystems roadmap up until `f4d86a5` (2026-12-25T16:43:08Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The core of the formal theory is done: block splitting, the formal normal form and the Laurent classification (§§1.1–1.3) are proved. The formal fundamental solution and the convergent determinant (§§1.4–1.5) are not. Layer 2 is partial: its foundations (sectorial expansions, flatness, anti-Stokes directions and generic arcs, §§2.1–2.2) are in place, while sectorial solutions themselves (§§2.3–2.8) have not begun. Nothing has landed for Layers 3–5.
+
+### Named results
+
+- **Formal block splitting** — over any commutative ring, at Poincaré rank `r ≥ 1`, a system whose leading term is block diagonal with pairwise coprime block characteristic polynomials has exactly one gauge with constant term `1` and block-off-diagonal higher terms to a block-diagonal system. At rank zero it fails ([`existsUnique_formalBlockSplitting`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Complex/IrregularSingularity/BlockSplitting.html#TauCeti.existsUnique_formalBlockSplitting), [`not_exists_formalBlockSplitting_rank_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Complex/IrregularSingularity/BlockSplitting.html#TauCeti.not_exists_formalBlockSplitting_rank_zero)).
+- **The formal normal form** — if the leading term is diagonal and the differences of its entries are units, then there is exactly one gauge with constant term `1` to a diagonal normal form of degree at most `r`. It is proved over any commutative `ℚ`-algebra rather than only over `ℂ`-algebras, and a variant covers a diagonalizable leading term `P D P⁻¹` ([`existsUnique_formalNormalForm`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Complex/IrregularSingularity/NormalForm.html#TauCeti.existsUnique_formalNormalForm), [`existsUnique_formalNormalForm_of_conj`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Complex/IrregularSingularity/NormalForm.html#TauCeti.existsUnique_formalNormalForm_of_conj)).
+- **The formal meromorphic classification** — two diagonal normal forms of degree at most `r` are related by an invertible gauge over Laurent series exactly when, up to a permutation, they differ by integer multiples of `X^r`. It is proved over any commutative ring without zero divisors. It compares normal forms that are given directly. The formal normal form now supplies such a form for any system with distinct leading eigenvalues, though no theorem yet combines the two ([`formallyEquivalent_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Complex/IrregularSingularity/LaurentClassification.html#TauCeti.formallyEquivalent_iff)).
+- **Flat exponentials** — for `r > 0`, `exp(a z^(−r)) z^μ` is `O(|z|^N)` for every `N` on a closed arc exactly when `Re(a e^(−irφ)) < 0` at every direction of the arc ([`isFlat_cexp_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Asymptotics/Expansion/Sectorial.html#TauCeti.isFlat_cexp_iff)).
+- **Local uniform genericity** — suppose the leading eigenvalues are continuous in a parameter and eigenvalues that coincide at `u₀` keep coinciding near it. Then generic arcs stay uniformly generic on a neighbourhood of `u₀`. A colliding example shows that the hypothesis is needed ([`exists_mem_nhds_isUniformlyGenericArc`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Complex/IrregularSingularity/GenericArc.html#TauCeti.exists_mem_nhds_isUniformlyGenericArc)).
+
+### Notable definitions and infrastructure
+
+- **The formal gauge predicate** `X^(r+1) T′ = A T − T B` over `R⟦X⟧` ([`IsFormalGauge`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Complex/IrregularSingularity/BlockSplitting.html#TauCeti.IsFormalGauge)). It is closed under composition and inversion, and it is unfolded coefficient by coefficient into the homological equation.
+- **The blockwise Sylvester theorem** ([`Matrix.existsUnique_mul_sub_mul_eq_of_isCoprime_toBlock`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Charpoly/Sylvester.html#Matrix.existsUnique_mul_sub_mul_eq_of_isCoprime_toBlock)). It solves the off-diagonal part of the homological equation at each order over an arbitrary commutative ring, which is what makes the splitting recursion run.
+- **Sectorial expansions uniform in a parameter** ([`HasSectorialExpansion`](https://taucetiproject.org/docs/TauCeti/Analysis/Asymptotics/Expansion/Sectorial.html#TauCeti.HasSectorialExpansion)). They are measured along the germ of closed subsectors at `0` in the logarithmic coordinate ([`logSubsectorFilter`](https://taucetiproject.org/docs/TauCeti/Analysis/Asymptotics/Expansion/Sectorial.html#TauCeti.logSubsectorFilter)) and reduce to Tau Ceti's asymptotic expansions at a single parameter.
+
+### Roadmap coverage
+
+Layer 1 is partial. §§1.1, 1.2 and 1.3 are done, including the diagonalizable-leading-term target of §1.2 and the isotropy target of §1.3. A search finds no formal fundamental solution or `formalExponential` (§1.4), no `IsConvergent` predicate or determinant theorem (§1.5), and no holomorphic-in-parameter statement for the normal form (the parameters target of §1.2). Layer 2 is partial. §2.2 is done, and §2.1 is done except its two prose targets: the open-arc flatness criterion for a general exponent polynomial, and flatness with coefficients in `B`. §§2.3–2.8 are untouched: the index has no `IsNormalFormFamily`, no sectorial solution, and no gluing, existence or uniqueness theorem. Layers 3, 4 and 5 are untouched: searches for Stokes matrices, monodromy factorization, Stokes data, Malgrange–Sibuya and summability of the normal-form gauge find nothing for this roadmap.
+
+## The frontier
+
+- **The convergent determinant (§1.5)** — this needs Liouville's formula `X^(r+1) (det T)′ = (tr A − tr B) det T` for a formal gauge, an `IsConvergent` predicate on power series and the convergence theorem.
+- **The formal fundamental solution (§1.4)** — this needs `formalExponential` in the logarithmic coordinate and the statement that `T z^L exp Q` solves the system. The normal form it needs (§1.2) has now landed.
+- **Open-arc flatness (§2.1 prose targets)** — the criterion for `exp(q) z^μ` with `q` a polynomial in `1/z` on open arcs, and its version with coefficients in `B`. §§2.4–2.6 use them.
+- **Local existence (§2.3)** — this needs `taylorSeries`, `IsNormalFormFamily`, `IsSectorialSolution`, the Wasow-style contraction argument, Borel–Ritt and Ritt's theorem with values in a Banach space (AsymptoticExpansions §§1.5–1.6), and the parameters target of §1.2.
+- **Gluing and the main existence theorem (§§2.4–2.5)** — these follow §2.3.

@@ -3689,8 +3689,9 @@ wrong; each is a test of the layers cited.
   with its Satake normalization (§§6.2–6.6).
 - **FunctionFieldArithmeticPartII**: the conventions of §0.1, the completed adelic divisor
   lattices of §2.1, the equal-characteristic local Artin and norm-quotient comparisons of
-  §§4.1–4.2 and 4.5, and the ray characters, rigidified Picard objects and finite covers of
-  §§4.5–4.10.
+  §§4.1–4.2 and 4.5, the ray characters, rigidified Picard objects and finite covers of
+  §§4.5–4.10, and the quadratic character `η_{E/F}` of §4.11, which its §10.14 takes at the
+  function field of a double cover.
 - **ExoticMonoidalStructuresAndAbstractAutomorphicity**: §§0.1–0.3 and 2.1–2.3, the ray
   geometry of §§4.8–4.10, degree-sensitive Chebotarev (§5.8) and the adelic points and
   automorphic function modules of §§6.1–6.4. Its §8.5 uses the generation of `SL₂(𝔸)` (§6.8)

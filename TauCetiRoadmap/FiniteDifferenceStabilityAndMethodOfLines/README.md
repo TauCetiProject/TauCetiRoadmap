@@ -276,8 +276,16 @@ value theorem; for the maximum principle only finite sums over the grid.
 
 ### 2.1 Three definitions
 
-`pseudospectrum T ε` is the set of `z` with a unit vector `v` such that `‖z v − T v‖ < ε`
-[TE, (2.6), p. 16].
+`pseudospectrum T ε` is the standard `ε`-pseudospectrum of an operator: for `ε > 0` the spectrum
+of `T`, together with the set of `z` with a unit vector `v` such that `‖z v − T v‖ < ε`; for
+`ε ≤ 0` it is empty. For `ε > 0` on a Banach space this is the set `‖(z − T)⁻¹‖ > ε⁻¹` with the
+resolvent norm read as infinite on the spectrum [BöS, (1)], which is the resolvent description
+below. On a finite-dimensional space, the only setting in which this roadmap uses the
+pseudospectrum, every spectral point is an eigenvalue, and a unit eigenvector has residual `0`, so
+`pseudospectrum T ε` is the residual set `{z | ∃ v, ‖v‖ = 1 ∧ ‖z v − T v‖ < ε}` alone, for every
+`ε` [TE, (2.6), p. 16]. The definition names the spectrum because in infinite dimension the residual
+set can miss spectral points: for the unilateral right shift `S` on `ℓ²`, `0` is in the spectrum
+but `‖S v‖ = 1` for every unit `v`, so `0` is in no residual set with `ε ≤ 1`.
 
 - **Perturbations** (`mem_pseudospectrum_iff_exists_mem_spectrum_add`): `z` is in the
   `ε`-pseudospectrum exactly when it is in the spectrum of `T + Δ` for some `Δ` with `‖Δ‖ < ε`
@@ -305,7 +313,8 @@ value theorem; for the maximum principle only finite sums over the grid.
   is not (`σ₁ = 0.110`) (computed).
 - Negative control (the spectrum disjunct): without it, the resolvent form would exclude every
   eigenvalue, since `Ring.inverse` is `0` there.
-- The zero space: no vector has norm `1`, so the pseudospectrum is empty, and so is the spectrum.
+- The zero space: no vector has norm `1` and the spectrum is empty, so the pseudospectrum is
+  empty.
 
 ### 2.2 Neighbourhoods of the spectrum
 
@@ -533,7 +542,7 @@ matrix `A + Aᴴ` are Mathlib's `Matrix.IsHermitian.eigenvalues₀` (the family'
 
 - **Powers of a normal matrix** (`nnnorm_pow_eq_spectralRadius_pow`): for normal `B` of order
   `n + 1`, `‖Bᵏ‖₂ = ρ(B)ᵏ` [Is, Theorem 16.7, p. 368, proof]. Route: `Bᵏ` is normal, Mathlib's
-  `IsStarNormal.spectralRadius_eq_nnnorm`, and the spectral mapping theorem for powers.
+  `IsStarNormal.spectralRadius_eq_nnNorm`, and the spectral mapping theorem for powers.
 - **Von Neumann's condition is sufficient** (`norm_pow_le_exp_of_spectralRadius_le`): if `B` is
   normal and `ρ(B) ≤ 1 + Kτ` with `K, τ ≥ 0`, then `‖Bᵏ‖₂ ≤ e^{KT}` whenever `kτ ≤ T`
   [GKO, Theorem 4.2.7 and Corollary 4.2.1, p. 135; Is, Theorem 16.7, p. 368, with `e^{νΔt}`].
@@ -543,7 +552,7 @@ matrix `A + Aᴴ` are Mathlib's `Matrix.IsHermitian.eigenvalues₀` (the family'
   (`CFC.complex_exp_eq_normedSpace_exp`), and `norm_cfc_le` bounds its norm by
   `max |e^{tλ}| = e^{t max Re λ}` over the spectrum.
 
-*Needs:* Mathlib `IsStarNormal.spectralRadius_eq_nnnorm`, `norm_cfc_le`,
+*Needs:* Mathlib `IsStarNormal.spectralRadius_eq_nnNorm`, `norm_cfc_le`,
 `CFC.complex_exp_eq_normedSpace_exp`, `spectrum.map_polynomial_aeval`.
 
 **Checks.**
@@ -563,15 +572,16 @@ matrix `A + Aᴴ` are Mathlib's `Matrix.IsHermitian.eigenvalues₀` (the family'
   every square-summable `v` there is exactly one square-summable `w` with `b w = a v`, and the
   square-summable solutions of `b u^{k+1} = a u^k` satisfy `‖u^k‖² ≤ K ‖u^0‖²` for one `K` and
   all `k` exactly when `|ρ_a| ≤ |ρ_b|` everywhere [Is, Theorem 16.11, p. 375]. Route: the Fourier
-  series isometry `ℓ²(ℤ) ≅ L²(0, 2π)` (Mathlib's `fourierBasis`), under which `stencilApply a`
-  becomes multiplication by `ρ_a(−θ)` up to the sign convention; `1/ρ_b` is continuous, so `b` is
-  invertible on `ℓ²`; the step operator is multiplication by `ρ_a/ρ_b`, whose operator norm is
-  its sup, and whose powers are unbounded where `|ρ_a/ρ_b| > 1` on a set of positive measure.
+  series isometry `ℓ²(ℤ) ≅ L²(0, 2π)` (Mathlib's `AddCircle.fourierBasis`), under which
+  `stencilApply a` becomes multiplication by `ρ_a(−θ)` up to the sign convention; `1/ρ_b` is
+  continuous, so `b` is invertible on `ℓ²`; the step operator is multiplication by `ρ_a/ρ_b`,
+  whose operator norm is its sup, and whose powers are unbounded where `|ρ_a/ρ_b| > 1` on a set
+  of positive measure.
   The periodic form, uniform in the number of grid points, is
   LaxEquivalenceAndFiniteDifferenceSchemes §2.3.
 
-*Needs:* Mathlib `Memℓp`, `fourierBasis`, `Finsupp.sum`; LaxEquivalenceAndFiniteDifferenceSchemes
-§2.1 (`stencilSymbol`, copied).
+*Needs:* Mathlib `Memℓp`, `AddCircle.fourierBasis`, `Finsupp.sum`;
+LaxEquivalenceAndFiniteDifferenceSchemes §2.1 (`stencilSymbol`, copied).
 
 **Checks.**
 - Upwind `a = (1 − ν)δ₀ + νδ₋₁`, `b = δ₀`: `|ρ_a|² = 1 − 4ν(1 − ν) sin²(θ/2)`, at most `1` exactly
@@ -602,9 +612,12 @@ The two cases stay separate: `1/(2 − 4θ)` at `θ = 1/2` is the junk value `0`
 `IsStarNormal`.
 
 **Checks.**
-- `θ = 0` (explicit Euler): the condition is `dτ/h² ≤ 1/2`; for `m = 9` the largest power norms
-  at the threshold are `0.951` (`θ = 0`), `0.975` (`θ = 1/4`), `0.990` (`θ = 2/5`), and at `1.05`
-  times the threshold `12651`, `112`, `6.6` (computed, powers up to `200`).
+- For explicit Euler the sufficient step condition is `dτ/h² ≤ 1/2`. Let `m = 9`, write `μ = dτ/h²`,
+  and consider `1 ≤ k ≤ 200`. At `μ = 1/(2 − 4θ)` the largest values of `‖R^k‖` are about `0.951057`,
+  `0.975225`, and `0.990016` for `θ = 0`, `1/4`, and `2/5`, respectively. At `μ = 1.05/(2 − 4θ)`
+  they are about `13266.1`, `115.102`, and `6.67422`. The step eigenvalues are
+  `r(−4μ sin²(jπ/20))` for `j = 1, …, 9`, so the largest positive-power norm is the maximum of
+  their absolute values at `k = 1` when this maximum is at most `1`, and its `200`th power otherwise.
 - `θ = 1/2, 3/4, 1` with `τ = 100`: every power has norm at most `1` (computed).
 - Negative control: `θ < 0` is excluded since `1 − θτA` can be singular; for `θ = −1`, `m = 1`,
   `d = h = 1`, `τ = 1/2`, `1 − θτA = 1 + (1/2)(−2) = 0`.
@@ -888,13 +901,13 @@ Left to other roadmaps or outside the family:
 - `Matrix.toEuclideanCLM`, `Matrix.l2_opNorm_toEuclideanCLM`, `Matrix.toLpLin`,
   `Matrix.kronecker`, `Matrix.IsIrreducible`, `Matrix.PosDef`, the scoped
   `Matrix.Norms.L2Operator`.
-- `spectrum`, `spectrum.isCompact`, `spectralRadius`, `IsStarNormal.spectralRadius_eq_nnnorm`,
+- `spectrum`, `spectrum.isCompact`, `spectralRadius`, `IsStarNormal.spectralRadius_eq_nnNorm`,
   `Ring.inverse`, `Module.End.maxGenEigenspace`, `Module.End.eigenspace`.
 - `LinearMap.singularValues`, `LinearMap.singularValues_antitone`,
   `Matrix.IsHermitian.eigenvalues₀`, `Matrix.isHermitian_add_transpose_self`.
 - `norm_cfc_le`, `CFC.complex_exp_eq_normedSpace_exp`, `exists_dual_vector`,
   `Module.End.hasEigenvalue_iff_mem_spectrum`.
-- `NormedSpace.exp`, `Memℓp`, `fourierBasis`, `taylor_mean_remainder_lagrange`,
+- `NormedSpace.exp`, `Memℓp`, `AddCircle.fourierBasis`, `taylor_mean_remainder_lagrange`,
   `Complex.norm_le_of_forall_mem_frontier_norm_le`, `connectedComponentIn`.
 - `Filter.limsup`, `Filter.liminf`, `IsLocalMaxOn`, `IsLocalMinOn`, `ContDiff`, `ContDiffBump`,
   `TendstoUniformlyOn`, `ConvexOn.map_sum_le`.
@@ -979,6 +992,8 @@ specification.
 - [BS] G. Barles and P. E. Souganidis, *Convergence of approximation schemes for fully nonlinear
   second order equations*, Asymptotic Analysis 4 (1991), 271–283,
   [doi:10.3233/ASY-1991-4305](https://doi.org/10.3233/ASY-1991-4305).
+- [BöS] S. Bögli and P. Siegl, *Remarks on the convergence of pseudospectra*,
+  [arXiv:1408.3431](https://arxiv.org/abs/1408.3431).
 - [GKO] B. Gustafsson, H.-O. Kreiss and J. Oliger, *Time-Dependent Problems and Difference
   Methods*, 2nd ed., Wiley, 2013.
 - [GST] S. Gottlieb, C.-W. Shu and E. Tadmor, *Strong stability-preserving high-order time

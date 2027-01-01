@@ -1,2 +1,3 @@
 topic = "math.NT"
 id = "IntegralLatticesDiscriminantForms"
+core = true

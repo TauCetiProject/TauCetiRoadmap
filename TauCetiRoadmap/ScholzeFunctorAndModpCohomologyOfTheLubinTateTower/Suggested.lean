@@ -100,7 +100,7 @@ noncomputable def coindEvalOne
     { toFun := fun f => (f : C(H, X)) 1
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl
-      cont := (continuous_eval_const 1).comp continuous_subtype_val
+      cont := (continuous_eval_const 1).comp continuous_subtypeVal
       isIntertwining' := fun j => by
         ext f
         change (f : C(H, X)) (1 * φ j) = X.ρ j ((f : C(H, X)) 1)
@@ -127,8 +127,8 @@ theorem continuousCohomology_coind_iso
     (s : Quotient (QuotientGroup.rightRel J) → H) (hs : Continuous s)
     (hsec : Function.RightInverse s (Quotient.mk (QuotientGroup.rightRel J)))
     (i : ℕ) :
-    IsIso (ContinuousCohomology.map (⟨J.subtype, continuous_subtype_val⟩ : J →ₜ* H)
-      (coindEvalOne ⟨J.subtype, continuous_subtype_val⟩ X) i) := by
+    IsIso (ContinuousCohomology.map (⟨J.subtype, continuous_subtypeVal⟩ : J →ₜ* H)
+      (coindEvalOne ⟨J.subtype, continuous_subtypeVal⟩ X) i) := by
   sorry
 
 /-- For an odd prime p, continuous degree-two cohomology of SL₂(ℚ_p)
