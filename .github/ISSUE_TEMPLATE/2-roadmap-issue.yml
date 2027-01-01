@@ -21,6 +21,7 @@ body:
         - AbelianSurfacesModularity
         - AbelianVarietiesOverFiniteFields
         - AbhyankarLemma
+        - AbsoluteRetractsAndExtensors
         - AdaptiveTimeSteppingForODEs
         - AdditivePolynomialsAndWoundUnipotentGroups
         - AdelicAlgebraicGroups
@@ -138,6 +139,7 @@ body:
         - BilinearComplexityAndBorderRank
         - BinomialToBlackScholes
         - BirmanHildenTheory
+        - BlochLandauAndSchottky
         - BochnerSpaces
         - BooleanCircuitsAndBitArithmetic
         - BooleanFunctionAnalysis
@@ -174,6 +176,7 @@ body:
         - CapacityAndFinePotentialTheory
         - CartesianDoubleCategories
         - CategoricalOperatorAlgebras
+        - CellLikeMapsAndNearHomeomorphisms
         - CerfTheory
         - CertifiedFourierApproximation
         - CertifiedModularFunctionComputation
@@ -607,13 +610,17 @@ body:
         - HigherLocalClassFieldTheoryFesenko
         - HigherLocalClassFieldTheoryFoundations
         - HigherLocalClassFieldTheoryKato
+        - HigherLocalFieldRamification
         - HigherRecursionTheory
         - HigherTeichmullerTheoryDictionary
+        - HilbertCubeAndZSets
+        - HilbertCubeManifolds
         - HilbertModularForms
         - HilbertModularSurfaces
         - HilbertModularVarietiesAndShimuraCurves
         - HilbertModularVarietiesAndShimuraCurvesPartII
         - HilbertModules
+        - HilbertSpaceManifolds
         - HilbertTransformAndLittlewoodPaleyTheory
         - HilbertTransformOnTheLine
         - HittingAndCoverTimes
@@ -757,6 +764,7 @@ body:
         - LinesOnSurfacesInThreeSpace
         - LocalAnabelianGeometry
         - LocalAnabelianGeometryPartII
+        - LocalAnabelianGeometryPartIII
         - LocalExplicitReciprocity
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
@@ -883,6 +891,7 @@ body:
         - NeronModelsAndSemistableAbelianVarieties
         - NeronModelsAndSemistableAbelianVarietiesPartII
         - NeukirchUchida
+        - NeukirchUchidaWithRestrictedRamification
         - Neuromanifolds
         - NevanlinnaPickInterpolation
         - NewtonAndQuasiNewtonMethods
