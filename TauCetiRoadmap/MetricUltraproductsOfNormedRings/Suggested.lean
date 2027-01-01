@@ -112,13 +112,13 @@ noncomputable def nullIdeal (B : ι → Type*) [∀ i, NonUnitalNormedRing (B i)
     (fun {a} ha ↦ by simpa using ha)
     (fun {a b} hb ↦ squeeze_zero (fun _ ↦ norm_nonneg _)
       (fun i ↦ (show ‖(a * b) i‖ ≤ ‖a i‖ * ‖b i‖ by
-        simpa [lp.infty_coeFn_mul] using norm_mul_le (a i) (b i)).trans
+        simpa [FunLike.coe_mul] using norm_mul_le (a i) (b i)).trans
         (mul_le_mul_of_nonneg_right (lp.norm_apply_le_norm ENNReal.top_ne_zero a i)
           (norm_nonneg _)))
       (by simpa using hb.const_mul ‖a‖))
     (fun {a b} ha ↦ squeeze_zero (fun _ ↦ norm_nonneg _)
       (fun i ↦ (show ‖(a * b) i‖ ≤ ‖a i‖ * ‖b i‖ by
-        simpa [lp.infty_coeFn_mul] using norm_mul_le (a i) (b i)).trans
+        simpa [FunLike.coe_mul] using norm_mul_le (a i) (b i)).trans
         (mul_le_mul_of_nonneg_left (lp.norm_apply_le_norm ENNReal.top_ne_zero b i)
           (norm_nonneg _)))
       (by simpa using ha.mul_const ‖b‖))
@@ -142,11 +142,16 @@ rings and factors with `‖1‖ > 1` are allowed. With it the reduced product
 Ceti's `TwoSidedIdeal.Quotient.ring`). -/
 noncomputable abbrev inftyRingOfMemℓp (B : ι → Type*) [∀ i, NormedRing (B i)]
     (h1 : Memℓp (1 : ∀ i, B i) ∞) : Ring (lp B ∞) :=
-  inferInstanceAs <| Ring
-    ({ lp B ∞ with
-        carrier := {f | Memℓp f ∞}
-        one_mem' := h1
-        mul_mem' := Memℓp.infty_mul } : Subring (PreLp B))
+  letI : One (lp B ∞) := ⟨⟨1, h1⟩⟩
+  letI : Pow (lp B ∞) ℕ := ⟨fun f n ↦ ⟨⇑f ^ n, by
+    induction n with
+    | zero => simpa using h1
+    | succ n ih => simpa [pow_succ] using ih.infty_mul f.memℓp⟩⟩
+  letI : NatCast (lp B ∞) := ⟨fun n ↦ ⟨n, by simpa using h1.nsmul n⟩⟩
+  letI : IntCast (lp B ∞) := ⟨fun z ↦ ⟨z, by simpa using h1.zsmul z⟩⟩
+  DFunLike.coe_injective.ring (fun (f : lp B ∞) ↦ (f : ∀ i, B i)) rfl rfl (fun _ _ ↦ rfl)
+    (fun _ _ ↦ rfl) (fun _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
+    (fun _ _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl)
 
 /-- When `‖1‖ = 1` at every index, `inftyRingOfMemℓp` is Mathlib's ring structure on `lp B ∞`. -/
 example {B : ι → Type*} [∀ i, NormedRing (B i)] [∀ i, NormOneClass (B i)] :

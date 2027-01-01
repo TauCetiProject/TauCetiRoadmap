@@ -1600,8 +1600,9 @@ It leaves to named roadmaps, by section:
   `SeparationQuotient` (a normed group, and a normed ring for a seminormed ring), `lp` (which
   requires `NormedAddCommGroup` factors and, for its unital ring structure, factors with
   `‖1‖ = 1`; it serves the comparison of §1.6 and the formal statements), `Memℓp`,
-  `Memℓp.infty_mul`, `PreLp` and `Subring` (from which `inftyRingOfMemℓp` builds the unital ring
-  structure of `lp B ∞` for identities of bounded norm), `lp.inftyRing` and `one_memℓp_infty`
+  `Memℓp.infty_mul`, `Memℓp.nsmul`, `Memℓp.zsmul` and `Function.Injective.ring` (from which
+  `inftyRingOfMemℓp` builds the unital ring structure of `lp B ∞` for identities of bounded norm,
+  along the coercion to families), `lp.inftyRing` and `one_memℓp_infty`
   (the case `‖1‖ = 1`), `TwoSidedIdeal`,
   `LinearIsometryEquiv`, `NormedAddGroupHom`,
   `NormedAddGroupHom.opNorm_le_bound` (for a nonnegative bound), `LinearMap`,
