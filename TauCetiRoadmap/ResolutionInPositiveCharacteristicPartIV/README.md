@@ -1216,7 +1216,7 @@ through `i`; this is MetricUltraproductsOfNormedRings §6.4(a). (c) lift the coe
 and pass the inequality at each `f_m` to the limit, a closed condition on polynomial norms
 (MetricUltraproductsOfNormedRings §6.4(b)). (d) MetricUltraproductsOfNormedRings §6.5(d).
 
-Lean: `IsMetricUltrapower`, in the equivalent form above (Mathlib `lpInftySubring`).
+Lean: `IsMetricUltrapower`, in the equivalent form above (Mathlib's `lp` with exponent `∞`).
 
 *Needs:* 3.1; MetricUltraproductsOfNormedRings §§2.4, 3.1, 3.6, 6.4 and 6.5.
 
@@ -1865,8 +1865,8 @@ It leaves to named owners:
   nontrivially normed field is closed),
   `Matrix.det`, `Matrix.adjugate`, `Matrix.cramer`, `Derivation`.
 - *Residue fields and bounded sequences.* `IsLocalRing.ResidueField` and `IsLocalRing.residue` (the
-  residue field of the local ring of the closed unit ball), `lpInftySubring` (the ring of bounded
-  sequences, for the form of metric ultrapowers in the Lean file), `IsAlgClosed`.
+  residue field of the local ring of the closed unit ball), `lp` with exponent `∞` (the ring of
+  bounded sequences, for the form of metric ultrapowers in the Lean file), `IsAlgClosed`.
 - *Filters and fields.* `Filter.hyperfilter`, `CountableInterFilter`, `AddSubgroup`,
   `AlgebraicClosure`, `spectralNorm.normedField` (the spectral norm on an algebraic extension of a
   complete nontrivially normed ultrametric field), `isNonarchimedean_spectralNorm`,

@@ -327,11 +327,9 @@ def IsPotentArc {E Ω : Type*} [NormedField E] [NormedField Ω] [Algebra E Ω] (
 ring map `j : E → Ω` is one when some surjective ring map `g` from the bounded sequences of `E`
 onto `Ω` has `‖g(a)‖ = lim_U ‖a_m‖` and sends the constant sequences to `j`. -/
 def IsMetricUltrapower {E Ω : Type*} [NormedField E] [NormedField Ω] (j : E →+* Ω) : Prop :=
-  ∃ g : lpInftySubring (fun _ : ℕ ↦ E) →+* Ω, Function.Surjective g ∧
-    (∀ a : lpInftySubring (fun _ : ℕ ↦ E),
-      Tendsto (fun m ↦ ‖(a : PreLp (fun _ : ℕ ↦ E)) m‖) (hyperfilter ℕ) (𝓝 ‖g a‖)) ∧
-    ∀ (x : E) (a : lpInftySubring (fun _ : ℕ ↦ E)),
-      (∀ m, (a : PreLp (fun _ : ℕ ↦ E)) m = x) → g a = j x
+  ∃ g : lp (fun _ : ℕ ↦ E) ⊤ →+* Ω, Function.Surjective g ∧
+    (∀ a : lp (fun _ : ℕ ↦ E) ⊤, Tendsto (fun m ↦ ‖a m‖) (hyperfilter ℕ) (𝓝 ‖g a‖)) ∧
+    ∀ (x : E) (a : lp (fun _ : ℕ ↦ E) ⊤), (∀ m, a m = x) → g a = j x
 
 /-- A diagonal datum on a normed field `Z` (§6.3). -/
 structure DiagonalDatum (Z : Type*) [NormedField Z] where
