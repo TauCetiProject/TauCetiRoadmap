@@ -1,0 +1,7 @@
+[[section]]
+key = "SpecialFunctionsLame.1.1"
+from_fp = "007aee303fb2"
+to_fp = "6bb802eeb70c"
+fp_rule = 1
+kind = "editorial"
+note = "The statement on singular points is restricted to nu(nu + 1) different from 0, where it is true; the two excluded cases are named, and nothing more is required."

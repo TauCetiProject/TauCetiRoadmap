@@ -186,8 +186,9 @@ Prove:
 - **the Hill normalization** (`lameHillPotential_spec`): `Q̃(x) = (2K/π)² Q(2Kx/π)` is continuous
   and `π`-periodic, and `w` solves Lamé's equation with eigenvalue `h` if and only if `x ↦ w(2Kx/π)`
   solves Hill's equation for `Q̃` with `λ = (2K/π)² h`;
-- in the complex `z`-plane the equation has regular singular points at `2pK + (2q + 1)iK′`,
-  `p, q ∈ ℤ`, with exponents `−ν` and `ν + 1`, and no other singular points (DLMF §29.2(i)).
+- in the complex `z`-plane, for `ν(ν + 1) ≠ 0`, the equation has regular singular points at
+  `2pK + (2q + 1)iK′`, `p, q ∈ ℤ`, with exponents `−ν` and `ν + 1`, and no other singular points
+  (DLMF §29.2(i)). For `ν = 0` and `ν = −1` it is `w″ + h w = 0`, which has no singular points.
 
 The sanity check `lamePotential_zero_modulus` records `Q = 0` at `k = 0`. Periodicity is Tau
 Ceti's `jacobiSn_antiperiodic` (antiperiod `2K`), `jacobiSn_neg`, and `sn(K − x) = sn(K + x)`,
