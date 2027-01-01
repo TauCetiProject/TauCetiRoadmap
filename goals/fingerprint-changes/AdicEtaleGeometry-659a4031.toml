@@ -480,8 +480,8 @@ note = "The comparison's right side is SchemeAndStackFoundations' abbreviation u
 
 [[section]]
 key = "AdicEtaleGeometry.A3.2"
-from_fp = "a7d851043709"
-to_fp = "4a7234695b78"
+from_fp = "461bda769213"
+to_fp = "3f377bfa40d4"
 fp_rule = 1
 kind = "editorial"
 note = "Lean statements changed only by imports and open lines and elaborate to the same constants as on main; the opening guide's corrected account of which names Suggested.lean restates and which are Tau Ceti's changes no requirement."
