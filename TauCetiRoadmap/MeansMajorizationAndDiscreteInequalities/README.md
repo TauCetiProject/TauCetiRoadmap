@@ -733,8 +733,12 @@ Schur-concavity is `SchurConvexOn s (−φ)`.
   assume continuous derivatives.
 - **Symmetric convex functions** (prose target): a symmetric function convex on a
   permutation-invariant convex set is Schur-convex there. Marshall–Olkin–Arnold, 3.C.2, p. 97.
-- **Separable functions** (prose target): `x ↦ ∑ g (x i)` is Schur-convex on `Iⁿ` exactly when
-  `g` is convex on `I`; this is 4.3 in this vocabulary. Marshall–Olkin–Arnold, 3.C.1, p. 92.
+- **Separable functions** (prose target): let `I ⊆ ℝ` be order-connected. If `g` is convex on `I`,
+  then `x ↦ ∑ g (x i)` is Schur-convex on `Iⁿ`; this is 4.3 in this vocabulary
+  (Marshall–Olkin–Arnold, 3.C.1, p. 92). Conversely, if `n ≥ 2`, `g` is continuous on `I` and
+  `x ↦ ∑ g (x i)` is Schur-convex on `Iⁿ`, then `g` is convex on `I`. Continuity is needed for the
+  converse: a discontinuous additive `g : ℝ → ℝ` is not convex, while `∑ g (x i) = g (∑ x i)` takes
+  equal values at `x ≺ y`.
 
 **Proof route.** Symmetry is necessary since `x ≺ x ∘ σ ≺ x`. For the criterion, a T-transform
 moves along a segment `x + t (e_j − e_i)` with `x i ≥ x j`, and the derivative of `φ` along it

@@ -1,0 +1,7 @@
+[[section]]
+key = "MeansMajorizationAndDiscreteInequalities.5.1"
+from_fp = "aac6af7151cd"
+to_fp = "92ce494edf04"
+fp_rule = 1
+kind = "editorial"
+note = "The converse for separable sums gains the hypotheses it needs (g continuous, n at least 2); the direct half and the other targets are unchanged, and nothing more is required."
