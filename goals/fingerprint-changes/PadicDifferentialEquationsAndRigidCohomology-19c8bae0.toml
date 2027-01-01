@@ -1,0 +1,23 @@
+[[section]]
+key = "PadicDifferentialEquationsAndRigidCohomology.RD.6.5"
+from_fp = "41ff023ae490"
+to_fp = "d7b6bb2f1589"
+fp_rule = 1
+kind = "strengthened"
+note = "With the decomposition asked only at the eigenvalues, additivity (c) is false: multiplication by t on the overconvergent series, with evaluation at 1, gives 0 = 0 + 1. Nuclearity now asks for it at every monic irreducible h with h(0) nonzero."
+
+[[section]]
+key = "PadicDifferentialEquationsAndRigidCohomology.RD.6.16"
+from_fp = "25a4d73ece94"
+to_fp = "52bc7488302b"
+fp_rule = 1
+kind = "editorial"
+note = "Step 3 describes the definition of nuclear operators as RD.6.5 now states it; the statement is unchanged."
+
+[[section]]
+key = "PadicDifferentialEquationsAndRigidCohomology.RD.6.16.3"
+from_fp = "24b6e878622f"
+to_fp = "f296396675e8"
+fp_rule = 1
+kind = "editorial"
+note = "This step describes the definition of nuclear operators as RD.6.5 now states it; the claim is unchanged."
