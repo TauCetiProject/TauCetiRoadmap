@@ -3,13 +3,17 @@ module
 import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import TauCeti.Analysis.BoundedVariation.Perimeter
 import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 import TauCeti.Analysis.OperatorIdeal.Family.TraceClass.Trace
+import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Fourier.HilbertBasis
+import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Basic
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 import TauCeti.MeasureTheory.Function.Lp.Curry
 import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
 import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
 import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Kernel.Unitary
+import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Hermite.MatrixElement
 import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Lp
 
 /-!
@@ -20,6 +24,9 @@ theorems against the pinned APIs. The STFT is expressed using the polarized repr
 The Banach space S₀ with its own norm has no bundled carrier here. We express completeness
 by closedness of the coefficient range in L¹, and membership by integrability. The bundled
 S₀ synthesis and product maps of §§5.3–5.4 require that normed carrier.
+The Hermite comparison uses the pinned matrix elements. The pin predates the completed
+Segal–Bargmann equivalence, so the one-dimensional signatures use the actual STFT,
+the entire representative and the Gaussian weight.
 -/
 
 open MeasureTheory InnerProductSpace TauCeti TauCeti.OperatorIdealFamily
@@ -244,6 +251,144 @@ theorem weyl_trace (a : K) :
     Integrable V → Integrable (⇑a) ∧ ∃ T : ((traceClass ℂ).operatorGauge H H).Carrier,
       IsWeyl a T.toContinuousLinearMap ∧ ‖T‖ ≤ (∫ z, ‖V z‖) ∧
       traceClassTraceCLM ℂ H T = ∫ z, a z := sorry
+
+/-! ## Layer 6: Range and phase retrieval -/
+
+/-- The column at `w` represents evaluation at `w` in the inherited range norm. -/
+def stftKernel (g : H) (z w : E × E) : ℂ :=
+  inner ℂ (shift z g) (shift w g) / (‖g‖ ^ 2 : ℝ)
+
+/-- §6.1. The concrete integral determines the orthogonal projection, including its range. -/
+theorem stft_projection (g : H) (hg : g ≠ 0) :
+    ∃ P : K →L[ℂ] K, P.adjoint = P ∧ P.comp P = P ∧
+      (∀ F : K, P F = F ↔ ∃ f : H, ⇑F =ᵐ[volume] stft g f) ∧
+      ∀ F : K, (∀ z, Integrable (fun w => stftKernel g z w * F w)) ∧
+        ⇑(P F) =ᵐ[volume] fun z => ∫ w, stftKernel g z w * F w := sorry
+
+/-- §6.2. The mixed product has an ordinary integral transform at every point. -/
+theorem symplecticFourier_mul_stft_conj_stft (f h g k : H) (z : E × E) :
+    (∫ w, stft g f w * conj (stft k h w) * (Real.fourierChar (-sigma z w) : ℂ)) =
+      ambiguity f h z * conj (ambiguity g k z) := sorry
+
+/-- §6.3. Equality of centered self-coefficients detects the phase orbit, including zero. -/
+theorem ambiguity_self_eq_iff (f h : H) :
+    ambiguity f f = ambiguity h h ↔ ∃ c : ℂ, ‖c‖ = 1 ∧ h = c • f := sorry
+
+/-- §6.3. Only ambiguity values on the nonzero set of the window are observed. -/
+theorem norm_stft_eq_ae_iff (g f h : H) :
+    (∀ᵐ z ∂volume, ‖stft g f z‖ = ‖stft g h z‖) ↔
+      Set.EqOn (ambiguity f f) (ambiguity h h) {z | ambiguity g g z ≠ 0} := sorry
+
+/-- §6.3. Density of the nonzero set suffices for recovery. -/
+theorem phaseRetrieval_of_dense (g f h : H) (hg : Dense {z | ambiguity g g z ≠ 0})
+    (he : ∀ᵐ z ∂volume, ‖stft g f z‖ = ‖stft g h z‖) :
+    ∃ c : ℂ, ‖c‖ = 1 ∧ h = c • f := sorry
+
+/-! ## Layers 7 and 8: The one-dimensional normalization and exact spectra -/
+
+local notation "H₁" => Lp ℂ 2 (volume : Measure ℝ)
+local notation "γ₁" => SchwartzMap.toLp (unitGaussian (E := ℝ)) 2 volume
+
+/-- §7.1. The entire representative in the complex coordinate scaled by √π. -/
+def gaussianBargmann (f : H₁) (ζ : ℂ) : ℂ :=
+  let x := ζ.re / Real.sqrt Real.pi
+  let ω := -ζ.im / Real.sqrt Real.pi
+  Complex.exp (Real.pi * Complex.I * x * ω + (‖ζ‖ : ℂ) ^ 2 / 2) * stft γ₁ f (x, ω)
+
+/-- Holomorphicity and the Fock norm in the concrete STFT coordinates. -/
+theorem gaussianBargmann_isometry (f : H₁) :
+    Differentiable ℂ (gaussianBargmann f) ∧
+    (∫ ζ : ℂ, ‖gaussianBargmann f ζ‖ ^ 2 * Real.exp (-‖ζ‖ ^ 2) / Real.pi) = ‖f‖ ^ 2 := sorry
+
+/-- §7.2. The first matrix index is the signal and the second the window. -/
+theorem stft_twoPiHermiteFunctionLp (m n : ℕ) (x ω : ℝ) :
+    stft (twoPiHermiteFunctionLp ℂ n) (twoPiHermiteFunctionLp ℂ m) (x, ω) =
+      hermiteMatrixElement m n (-Real.sqrt (2 * Real.pi) * x)
+        (-Real.sqrt (2 * Real.pi) * ω) 0 := sorry
+
+/-- §7.3. Matrix elements of compression in the holomorphic model. -/
+theorem gaussian_toeplitz {a : ℂ → ℂ} (ha : MemLp a ∞) {T : H₁ →L[ℂ] H₁}
+    (hT : IsLocalization γ₁ γ₁
+      (fun z => a (Real.sqrt Real.pi * ((z.1 : ℂ) - Complex.I * z.2))) T) (k f : H₁) :
+    inner ℂ k (T f) = ∫ ζ : ℂ, a ζ * gaussianBargmann f ζ * conj (gaussianBargmann k ζ) *
+      (Real.exp (-‖ζ‖ ^ 2) / Real.pi : ℝ) := sorry
+
+/-- §8.1. Eigenvalue in the block of degree `n` in positive dimension `d`. -/
+def radialEigenvalue (d n : ℕ) (a : ℝ → ℂ) : ℂ :=
+  (∫ t in Set.Ioi (0 : ℝ), a t * (Real.exp (-t) : ℂ) * (t : ℂ) ^ (n + d - 1)) /
+    (Nat.factorial (n + d - 1) : ℂ)
+
+/-- §8.1. In one dimension each block has one Hermite vector. -/
+theorem radial_hermite {a : ℝ → ℂ} (ha : Measurable a)
+    (hb : ∃ C : ℝ, ∀ t ≥ 0, ‖a t‖ ≤ C) {T : H₁ →L[ℂ] H₁}
+    (hT : IsLocalization γ₁ γ₁ (fun z => a (Real.pi * (z.1 ^ 2 + z.2 ^ 2))) T) (n : ℕ) :
+    T (twoPiHermiteFunctionLp ℂ n) =
+      radialEigenvalue 1 n a • twoPiHermiteFunctionLp ℂ n := sorry
+
+/-- §8.2. The disk uses the Euclidean phase norm, even though the STFT takes a pair. -/
+theorem disk_hermite (R : ℝ) (hR : 0 ≤ R) {T : H₁ →L[ℂ] H₁}
+    (hT : IsLocalization γ₁ γ₁
+      ({z : ℝ × ℝ | ‖WithLp.toLp 2 z‖ < R}.indicator fun _ => 1) T) (n : ℕ) :
+    T (twoPiHermiteFunctionLp ℂ n) =
+      (regularizedGamma (n + 1 : ℕ) (Real.pi * R ^ 2) : ℂ) • twoPiHermiteFunctionLp ℂ n := sorry
+
+/-- §8.4. Regular openness rules out invisible slits. -/
+theorem eq_disk_of_hermite_eigenvector {Ω : Set (ℝ × ℝ)} (hne : Ω.Nonempty)
+    (hb : Bornology.IsBounded Ω) (ho : Ω = interior (closure Ω))
+    (hc : IsConnected (closure Ω)ᶜ) {T : H₁ →L[ℂ] H₁}
+    (hT : IsLocalization γ₁ γ₁ (Ω.indicator fun _ => 1) T)
+    (n : ℕ) (c : ℂ) (he : T (twoPiHermiteFunctionLp ℂ n) = c • twoPiHermiteFunctionLp ℂ n) :
+    ∃ R : ℝ, 0 < R ∧ Ω = {z | ‖WithLp.toLp 2 z‖ < R} := sorry
+
+/-! ## Layer 9: Concentration -/
+
+/-- Leakage from a phase region, as in §4.6. -/
+def leakage (g : H) (Ω : Set (E × E)) : ℝ :=
+  ∫ z in Ω, ∫ w in Ωᶜ, ‖stft g g (w - z)‖ ^ 2
+
+/-- §9.1. The count uses individual basis indices, with multiplicity. -/
+theorem abs_ncard_sub_volume_le {ι : Type*} {r : ι → ℝ} {v : ℝ}
+    (hr : ∀ i, r i ∈ Set.Icc (0 : ℝ) 1) (hs : HasSum r v)
+    {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
+    {i | t < r i}.Finite ∧ |({i | t < r i}.ncard : ℝ) - v| ≤
+      (∑' i, r i * (1 - r i)) / min t (1 - t) := sorry
+
+/-- §9.2. No boundary assumption enters the normalized defect limit. -/
+theorem tendsto_leakage_div (g : H) (Ω : Set (E × E))
+    (ho : MeasurableSet Ω) (hf : volume Ω ≠ ∞) :
+    Filter.Tendsto (fun R : ℝ =>
+      leakage g ((fun z => R • z) '' Ω) / R ^ (2 * Module.finrank ℝ E))
+      Filter.atTop (nhds 0) := sorry
+
+/-- §9.3. Both lengths and BV variation use the Hilbert product. -/
+theorem two_mul_leakage_le (g : H) (Ω : Set (E × E))
+    (ho : MeasurableSet Ω) (hf : volume Ω ≠ ∞)
+    (hp : perimeter volume ⊤ ((WithLp.ofLp : WithLp 2 (E × E) → E × E) ⁻¹' Ω) ≠ ∞)
+    (hi : Integrable (fun u => ‖WithLp.toLp 2 u‖ * ‖stft g g u‖ ^ 2)) :
+    2 * leakage g Ω ≤
+      (perimeter volume ⊤ ((WithLp.ofLp : WithLp 2 (E × E) → E × E) ⁻¹' Ω)).toReal *
+        ∫ u, ‖WithLp.toLp 2 u‖ * ‖stft g g u‖ ^ 2 := sorry
+
+/-- §9.4. A partial choice from a tied block is allowed. -/
+def accumulated {ι : Type*} (g : H) (b : HilbertBasis ι ℂ H) (J : Finset ι) (z : E × E) : ℝ :=
+  ∑ j ∈ J, ‖stft g (b j) z‖ ^ 2
+
+/-- The L¹ error for every maximal selection includes a rounding term. -/
+theorem accumulated_error {ι : Type*} (g : H) (hg : ‖g‖ = 1) (Ω : Set (E × E))
+    (ho : MeasurableSet Ω) (hf : volume Ω ≠ ∞) {T : H →L[ℂ] H}
+    (hT : IsLocalization g g (Ω.indicator fun _ => 1) T)
+    (b : HilbertBasis ι ℂ H) (r : ι → ℝ) (he : ∀ j, T (b j) = (r j : ℂ) • b j)
+    (J : Finset ι) (hJ : J.card = ⌈(volume Ω).toReal⌉₊)
+    (hmax : ∀ i ∈ J, ∀ j ∉ J, r j ≤ r i) :
+    let err := ∫ z, |accumulated g b J z - Ω.indicator (fun _ => (1 : ℝ)) z|
+    err = (J.card : ℝ) + (volume Ω).toReal - 2 * ∑ i ∈ J, r i ∧
+      leakage g Ω ≤ err ∧ err ≤ (J.card : ℝ) - (volume Ω).toReal + 2 * leakage g Ω := sorry
+
+/-- §9.5. The first moment is necessary and sufficient for surface-order defect on balls. -/
+theorem integrable_iff_leakage_ball_le (g : H) (hg : ‖g‖ = 1) (hd : 0 < Module.finrank ℝ E) :
+    Integrable (fun u => ‖WithLp.toLp 2 u‖ * ‖stft g g u‖ ^ 2) ↔
+      ∃ C : ℝ, ∀ R : ℝ, 1 ≤ R →
+        leakage g {z | ‖WithLp.toLp 2 z‖ < R} ≤ C * R ^ (2 * Module.finrank ℝ E - 1) := sorry
 
 end
 end TauCetiRoadmap.TimeFrequencyAnalysis
