@@ -368,7 +368,11 @@ Both files are generated from the roadmaps' READMEs:
   nothing, and `check_sections.py` lists it as `SLUG`; one several units define
   resolves to none of them and holds its item, as an id that does not resolve),
   links to its own sections and layers whose text starts with the id, with a
-  sign or not (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`; either end of a
+  sign or not, whatever follows it (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`,
+  `[§4.2(i)](#42-title)`), or with a list of ids, each of which it names
+  (`[§§1.1 and 1.2](#11-title)`); a link to a heading without an id names the
+  section that heading is in, whose id or whose layer's the text starts with
+  (`[§1.1, a lemma](#a-lemma)`, `[Layer 1/a-lemma](#a-lemma)`; either end of a
   range may be such a link, `[§1.1](#11-title)–[§1.3](#13-title)`, with spaces
   around the dash or not, `§1.1 – [§1.3](#13-title)`, and a list
   goes on after one as after an id with its sign, `[§1.1](#11-title) or 1.3`,

@@ -635,8 +635,9 @@ substitution; Alpha §1.2 for the topology.
 
     def test_links_to_own_sections(self) -> None:
         # a link to a heading of the README whose text starts with the id is a need, wherever an id with its sign
-        # would be one and past any name before it; under a cue or in an aside it is none, nor is one to another
-        # file, to a heading that is no section, or whose text is no id; a disagreement of text and anchor holds
+        # would be one and past any name before it, whatever follows the id in the text; under a cue or in an aside it
+        # is none, nor is one to another file or whose text is no id; a disagreement of text and anchor holds. A
+        # heading that is no section stands for the section it is in, which the text may also name by its layer
         cases = [
             ("[§1.1](#11-first-gl₂)", ["1.1"], None),
             ("[1.1](#11-first-gl), [1.2 The *second*, with `code`](#12-second)", ["1.1", "1.2"], None),
@@ -655,7 +656,18 @@ substitution; Alpha §1.2 for the topology.
             ("[§1.2](#12-second) consumes it; 1.1 (compare [§1.3](#13-second))", ["1.1"], None),
             ("[1.1](#11-first-gl₂), whose [§1.2 Uses not used by](#12-second) and 1.3", ["1.1", "1.2", "1.3"], None),
             ("[§1.1](../Beta/README.md#11-base); [1.2](https://example.org/#12-second)", [], None),
-            ("[§1.2](#conventions); [Second](#12-second); [2 lemmas](#12-second); ![1.1](#11-first-gl₂)", [], None),
+            ("[Second](#12-second); [2 lemmas](#12-second); [2 lemmas](#key-lemma); ![1.1](#11-first-gl₂)", [], None),
+            ("[§1.1(i)](#11-first-gl₂) only; [§1.2](#12-second)", ["1.1", "1.2"], None),
+            ("[§1.1's bound](#11-first-gl₂), [§1.2’s](#12-second) and [1.3/slug](#13-second)", ["1.1", "1.2", "1.3"], None),
+            ("[§1.1-bound](#11-first-gl₂); [(§1.2)](#12-second); [layer 2](#layer-2-two)", ["1.1", "1.2", "2.1", "2.2"],
+             None),
+            ("[§1.1_a](#11-first-gl₂)", [], "unresolved reference Alpha §1.1_a"),
+            ("[§2.1, the key lemma](#key-lemma)", ["2.1"], None),
+            ("[Layer 2/key-lemma](#key-lemma), [§2.2](#second-facts)", ["2.1", "2.2"], None),
+            ("[Layer 2](#key-lemma)", ["2.1", "2.2"], None),
+            ("[§2.2](#key-lemma); 1.1", ["1.1"], "unresolved reference Alpha §2.2"),
+            ("[Layer 1, the key lemma](#key-lemma)", [], "unresolved reference Alpha Layer 1"),
+            ("[§1.2](#conventions)", [], "unresolved reference Alpha §1.2"),
             ("`[§1.1](#11-first-gl₂)`", [], None),
             ("[§1.1](#11-first-gl₂) or [§1.2](#12-second)", [], "route choice Alpha §1.1 or Alpha §1.2"),
             ("[§1.3](#12-second); 1.1", ["1.1"], "unresolved reference Alpha §1.3"),
@@ -664,8 +676,8 @@ substitution; Alpha §1.2 for the topology.
         ]
         rest = ("## Conventions\n\nText.\n\n## Layer 1: One\n\n### 1.1 First, `GL₂`\n\n*Needs:* none.\n\n"
                 "### 1.2 Second\n\n*Needs:* none.\n\n### 1.3 Second\n\n*Needs:* none.\n\n1. A.\n2. B.\n\n"
-                "## Layer 2: Two\n\n### 2.1 Third\n\n*Needs:* none.\n\n### 2.2 Fourth\n\n*Needs:* none.\n\n"
-                "## Layer 3: Three\n\n")
+                "## Layer 2: Two\n\n### 2.1 Third\n\n*Needs:* none.\n\n#### Key lemma\n\nText.\n\n"
+                "### 2.2 Fourth\n\n*Needs:* none.\n\n#### Second facts\n\nText.\n\n## Layer 3: Three\n\n")
         uses = "".join(f"### 3.{i} Consumer\n\n*Needs:* {line}\n\n" for i, (line, *_r) in enumerate(cases, 1))
         root = self.tree("own-links", {"Alpha": "# Roadmap: alpha\n\n" + rest + uses,
                                        "Beta": "# Roadmap: beta\n\n### 1.1 Base\n"}, goals={"G": goal(("Alpha", None))})
@@ -676,8 +688,11 @@ substitution; Alpha §1.2 for the topology.
                 self.assertEqual((item["needs"], item["clauses"].get("held")),
                                  (["Beta.1.1" if n == "Beta" else f"Alpha.{n}" for n in needs], held))
         g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "G.toml")
-        self.assertIn("the link's anchor names §1.2 (line 13), its text a unit at line 17",
-                      gg.diagnostics_text(g.tree, [g]))
+        diagnostics = gg.diagnostics_text(g.tree, [g])
+        for reason in ("the link's anchor names §1.2 (line 13), its text a unit at line 17",
+                       "the link's anchor names the heading at line 30, in §2.1, its text a unit at line 34",
+                       "the link's anchor names the heading at line 3, in no section, its text a unit at line 13"):
+            self.assertIn(reason, diagnostics)
 
     def test_ranges_with_linked_ends(self) -> None:
         # a range is its ends and the ids between them, whether an end is an id or a link and whether the two are in
@@ -793,6 +808,21 @@ substitution; Alpha §1.2 for the topology.
             # after an id with its sign the list is read as any other
             (f"{a}, Layers 2 (2.1) and 3", "§1.1, Layers 2 (2.1) and 3", ["1.1", "2.1", "3.1"], None),
             (f"{a}, Layers 2, 3.1 and 4", "§1.1, Layers 2, 3.1 and 4", ["1.1", "2.1", "3.1", "4.1"], None),
+            # a list inside one link is read whole, the anchor being that of any of its sections; what its text says
+            # past the list is not
+            ("[§§1.1 and 1.2](#11-first)", "§§1.1 and 1.2", ["1.1", "1.2"], None),
+            ("[§1.1(i), §1.2's and 1.3–1.5 only](#12-second)", "§1.1(i), §1.2 and 1.3–1.5 only",
+             ["1.1", "1.2", "1.3", "1.4", "1.5"], None),
+            ("[Layers 2 and 3](#layer-2-two)", "Layers 2 and 3", ["2.1", "3.1"], None),
+            ("Mathlib groups, [Layers 2,3,4](#layer-2-two); 1.1", "Layers 2,3,4; 1.1", ["1.1", "2.1", "3.1", "4.1"], None),
+            ("([§§1.1, 1.2 and 1.3](#11-first))", "(§§1.1, 1.2 and 1.3)", ["1.1", "1.2", "1.3"], None),
+            ("[§1.1 or §1.3](#11-first)", "§1.1 or §1.3", [], choice),
+            ("[§1.1](#11-first) or [1.3](#13-third)", "[§§1.1 or 1.3](#11-first)", [], choice),
+            ("[`§1.1` or `§1.3`](#11-first)", "[§1.1's or **§1.3**](#11-first)", [], choice),
+            ("[Layers 2 (§2.1) and 3](#layer-2-two)", "Layers 2 (§2.1) and 3", ["2.1", "3.1"], None),
+            ("no [§§1.1 and 1.2](#11-first) input; 1.3", "no §§1.1 and 1.2 input; 1.3", ["1.3"], None),
+            ("[§§1.1 and 1.9](#11-first)", "§§1.1 and 1.9", ["1.1"], "unresolved reference Alpha §1.9"),
+            ("[§1.1, 2-adic and 3 lemmas](#11-first)", "[1.1 The bound of §1.3 and 1.4](#11-first)", ["1.1"], None),
         ]
         rest = "## Layer 1: One\n\n" + "".join(f"### 1.{i} {t}\n\n*Needs:* none.\n\n" for i, t in enumerate(
             ("First", "Second", "Third", "Fourth", "Fifth"), 1))
@@ -863,6 +893,8 @@ substitution; Alpha §1.2 for the topology.
             (f"{one}: {base}; {other}. {three} uses {other}.", (["1.1", "1.2"], [], ["1.2"]), None),
             (f"{one}–{three} use {base}. {one}–2.2 use {other}.", (["1.1", "1.2"], ["1.1", "1.2"], ["1.1"]), None),
             (f"§§2.1, {two} and 2.3 use {base}–{other}.", every, None),
+            (f"[§§2.1 and 2.3](#21-first) use {base}; [§2.2(i)](#22-second) uses {other}.",
+             (["1.1"], ["1.2"], ["1.1"]), None),
             ("[2.1 First, as in §2.3](#21-first) uses §1.1.", (["1.1"], [], []), None),
             (f"{base} is used in {two}.", ([], ["1.1"], []), None),
             (f"The bound in {two} is standard; the principle uses {other}.", ([], ["1.2"], []), None),

@@ -1211,12 +1211,13 @@ class Unit:
 
 # why a slug that several units of its README define resolves to none of them: a tuple, as an unresolved id's why is
 AmbiguousSlug = collections.namedtuple("AmbiguousSlug", "roadmap slug units")
-# why a link to a section of its README names none: its text names the unit `text`, its anchor the unit `anchor`
-LinkMismatch = collections.namedtuple("LinkMismatch", "roadmap text anchor")
-# a link to a section of its README: its offsets; the ids it names as (kind, id, offset), the first at the link's
-# start, a second when they are the ends of a range; why the first names none (`LinkMismatch`); and `run`, the list of
-# section ids its text starts with, after a sign, empty when the link names none
-Link = collections.namedtuple("Link", "start end ids why run")
+# why a link to a section of its README names none: its text names the unit `text`, its anchor the heading at `line`,
+# which is another unit or is not in `text`
+LinkMismatch = collections.namedtuple("LinkMismatch", "roadmap text line")
+# a link to a section of its README, or, of one whose text starts with a list (`[§§1.1 and 1.2](#…)`), the part that
+# names one of the list: its offsets; the kind of the section and its id; why it names none (`LinkMismatch`); and
+# whether the text says `Layer`
+Link = collections.namedtuple("Link", "start end kind id why layer")
 
 
 class Ref:
@@ -1262,6 +1263,17 @@ class Roadmap:
         lines = self.readme.lines
         return [(no, len(lines[no - 1]) - len(lines[no - 1].lstrip("#")))
                 for no, kind, _l, _r in self.readme.rows if kind == "heading"]
+
+    def at_heading(self, u: Unit, line: int) -> bool:
+        """Whether a link to the heading at `line` may name the unit `u`: `u` is that heading's unit or in its text,
+        or the heading is no unit and is in the text of `u`."""
+        unit = self.units().get(line)
+        if unit is not None:
+            return unit.line <= u.line <= unit.end
+        heads = self.heading_rows()
+        level = dict(heads)[line]
+        end = next((no - 1 for no, lvl in heads if no > line and lvl <= level), len(self.readme.lines))
+        return u.line <= line <= u.end or line <= u.line <= end
 
     def units(self) -> dict[int, Unit]:
         """The structural units, by line, with their spans, nesting and the owner of each line.
@@ -1954,12 +1966,12 @@ def clause_ids(part: str, names: set[str], after_of: re.Pattern | None = None, t
     sentence opener only an id after a sign (`§`, `Section`, `Layer`) is read, since a bare id there
     is as often the subject of the sentence as a need. The ids right before `of Name` (`§3.4 of Name`, `§§3.4 and 3.5 of Name`), Name a roadmap's name
     by `of_name` (`after_of`), are not its own; before `of` and any other word (`§3.4 of Theorem 3`)
-    they are. A link to a section (`\x03`; `links`, by its offset: the kind of its last id, that id, and whether its
+    they are. A link to a section (`\x03`; `links`, by its offset: the kind of its id, that id, and whether its
     text says `Layer`) is read as an id with its sign, wherever it stands: the list that goes on from it is read to its
     end, also past a sentence opener, a name or a stop before the link, and is not `tentative`; then the reading is
     what it was before the link. In that list an id without a sign must go on from the one before (`goes_on`: `1.3`
     after `[§1.1](#…)`, not the number of `2-adic` or `3 lemmas`), up to an id with its sign, after which the list is
-    read as any other, or, past a name or a stop, up to the end. The link's own ids and the ranges it begins or ends
+    read as any other, or, past a name or a stop, up to the end. The link's own id and the ranges it begins or ends
     are left to `linked_ids`; after a link and a dash an id without a sign is read only as the end of a range
     (`range_end`)."""
     out = []
@@ -2105,24 +2117,22 @@ def linked_ids(prepared: str, base: int, start: int, stop: int, ids: list, links
     itself (`foreign`), nor, with a space before the dash, when a name locates it (`tentative`) and the README has no
     such id (`defined`: `Peterson, §5.2 – [§1.3](#…)`). An end of such a range is not `tentative`."""
     ids, ends = list(ids), {at: at + len(i) for _k, i, _r, at in ids}
-    begins = {at: link.start for link in links for _k, _i, at in link.ids}
     for link in links:
-        (k0, first, _a), (k1, last, _b) = link.ids[0], link.ids[-1]
-        for kind, m in ((k0, range_start(prepared, start - base, link.start - base, first, own)),
-                        (k1, range_end(prepared, link.end - base, stop - base, last, own))):
+        for m in (range_start(prepared, start - base, link.start - base, link.id, own),
+                  range_end(prepared, link.end - base, stop - base, link.id, own)):
             if m and (at := base + m.start("id")) not in ends and not foreign(at, base + m.end("id")) and not (
                     m.group("space") and at in tentative and not defined(m.group("id"), m.group("layer") is not None)):
-                ids.append(("layer" if m.group("layer") else "section" if m.group("sign") else kind, m.group("id"),
-                            None, at))
+                ids.append(("layer" if m.group("layer") else "section" if m.group("sign") else link.kind,
+                            m.group("id"), None, at))
                 ends[at] = base + m.end("id")
-        for n, (kind, ident, at) in enumerate(link.ids):
-            ids.append((kind, ident, link.ids[0][1] if n else None, at))
-            ends[at] = link.end
+        ids.append((link.kind, link.id, None, link.start))
+        ends[link.start] = link.end
+    begins = {link.start for link in links}
     ids.sort(key=lambda x: x[3])
     for n in range(1, len(ids)):
         (_k, first, _r, p), (kind, ident, start, q) = ids[n - 1], ids[n]
         if start is None and (p in begins or q in begins) \
-                and RANGE_GAP.fullmatch(prepared, ends[p] - base, begins.get(q, q) - base):
+                and RANGE_GAP.fullmatch(prepared, ends[p] - base, q - base):
             ids[n] = (kind, ident, first, q)
             tentative -= {p, q}
     return ids, ends
@@ -2148,10 +2158,10 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
     seg = words = text[a:b]
     for link in links:
         s, e = link.start - a, link.end - a
-        seg = seg[:s] + "§0" + "\x02" * (e - s - 2) + seg[e:]
+        seg = seg[:s] + ("§0" + "\x02" * (e - s - 2) if e - s > 1 else "0") + seg[e:]
         words = words[:s] + " " * (e - s) + words[e:]
     prepared, words = _prepared(seg, names), _cue_text(words)
-    links = [link for link in links if prepared[link.start - a] == "§"]
+    links = [link for link in links if prepared[link.start - a] in "§0"]
     for link in links:
         s, e = link.start - a, link.end - a
         prepared = prepared[:s] + "\x03" + " " * (e - s - 1) + prepared[e:]
@@ -2176,8 +2186,7 @@ def statement_clauses(text: str, a: int, b: int, names: set[str], cites: list[tu
     for start, end, sentence in pieces:
         past: set[int] = set()
         inside = [link for link in links if a + start <= link.start < a + end]
-        lasts = {link.start - a - start: (*link.ids[-1][:2], LINK_LAYER.match(text, link.start) is not None)
-                 for link in inside}
+        lasts = {link.start - a - start: (link.kind, link.id, link.layer) for link in inside}
         ids = [(k, i, r, a + start + off)
                for k, i, r, off in clause_ids(prepared[start:end], names, after_of, past, own, lasts)]
         past = {a + start + off for off in past}
@@ -2257,10 +2266,14 @@ def slug_definitions(rm: Roadmap) -> dict[str, set]:
 
 # a link to an anchor of the README itself (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`), over a line break
 OWN_LINK = re.compile(r"(?<!!)\[((?:[^\[\]\n]|\n(?![ \t]*\n))*)\]\(#([^()\s]*(?:\([^()\s]*\)[^()\s]*)*)\)")
-# the id, or the range, that a link's text starts with
-LINK_LEAD = re.compile(r"[\s*`]*(?P<sign>§§?\s?|Sections?\s+|(?P<layer>Layers?\s+))?(?P<id>" + HYPH + "|" + TOK
-                       + r")(?:\s*[–-]\s*§?\s?(?P<last>(?=[A-Za-z.]*\d)" + TOK + r"))?(?=$|[\s,;:)*`—–]|\.(?!\w))")
-LINK_LAYER = re.compile(r"\[[\s*`]*[Ll]ayers?\s")
+# the id that a link's text starts with, whatever follows it (`[§4.2(i)](#…)`, `[VS2/slug](#…)`), as in a clause
+LINK_LEAD = re.compile(r"[\s_\"“'‘]*(?P<sign>§§?\s?|Sections?\s+|(?P<layer>[Ll]ayers?\s+))?(?P<id>" + HYPH + "|"
+                       + SIGNED_TOK + ")")
+# past that id, the rest of a list of ids; the sign before an id of it, and what belongs to an id after it
+LINK_RUN = re.compile(r"(?:(?:\s*(?:[,;/&–-]|\b(?:and|or)\b))+\s*(?:§§?\s?|Sections?\s+|[Ll]ayers?\s+)?(?=[\w.-]*\d)(?:"
+                      + HYPH + "|" + SIGNED_TOK + "))*")
+LINK_SIGN = re.compile(r"[*`]*(?:§§?\s?|\bSections?\s+|\b[Ll]ayers?\s+)?[*`]*$")
+LINK_SUFFIX = re.compile(r"[*`]*(?:['’]s\b)?[*`]*")
 
 
 def anchor_key(anchor: str) -> str:
@@ -2281,6 +2294,32 @@ def heading_anchors(rd: Readme) -> dict[str, set[int]]:
             out[f"{key}-{seen[key]}" if seen[key] else key].add(no)
             seen[key] += 1
     return out
+
+
+def link_ids(text: str, names: set[str], after_of: re.Pattern | None,
+             own: re.Pattern | None) -> tuple[re.Match | None, list[tuple[str, str, int, int]]]:
+    """The ids the text of a link to a section starts with, as (kind, id, start, end), and the match of the first
+    (`LINK_LEAD`): that id and those of the list that goes on from it (`[§§1.1 and 1.2](#…)`, `[§1.1–§1.3](#…)`),
+    read as a list that goes on from a link is (`clause_ids`). The offsets are in the text, an id with its sign, its
+    code font or emphasis and an `'s`. What the text says after the list (`[1.2 The bound of 3.4](#…)`) names no
+    section."""
+    label = re.sub(r"[*`]|['’]s\b", _blank, text)
+    label = ID_PAREN.sub(lambda m: ("," if label[:m.start()].strip() else " ") + m.group(1) + " ", label)
+    lead = LINK_LEAD.match(label)
+    if not lead or not has_digit(lead.group("id")):
+        return None, []
+    kind, end = "layer" if lead.group("layer") else "section", lead.end()
+    out = [(kind, lead.group("id"), lead.start(), LINK_SUFFIX.match(text, end).end())]
+    rest = _prepared(label[end:], names)
+    stop = LINK_RUN.match(rest).end()
+    if stop:
+        links = {0: (kind, lead.group("id"), kind == "layer")}
+        for k, ident, _range, at in clause_ids("\x03" + rest, names, after_of, None, own, links):
+            if at <= stop:
+                at += end - 1
+                out.append((k, ident, LINK_SIGN.search(text, out[-1][3], at).start(),
+                            LINK_SUFFIX.match(text, at + len(ident)).end()))
+    return lead, out
 
 
 OWN_LABEL = r"\d+[a-z]?(?:\.[0-9A-Za-z]+)*"     # after a letter prefix
@@ -2319,9 +2358,12 @@ class Tree:
             lines = sorted(u.line for u in ref.why.units)
             return f"{len(lines)} units of the README define it (lines {', '.join(map(str, lines))})"
         if isinstance(ref.why, LinkMismatch):
-            text, anchor = ref.why.text, ref.why.anchor
-            return (f"the link's anchor names {label_of(*anchor.own)} (line {anchor.line}), its text " + (
-                f"a unit at line {text.line}" if text else "an id the README does not define"))
+            rm, text, line = ref.why
+            anchor, holder = rm.units().get(line), rm.owner[line]
+            return (f"the link's anchor names {label_of(*anchor.own)} (line {line}), its text " if anchor else
+                    f"the link's anchor names the heading at line {line}, in "
+                    f"{label_of(*holder.own) if holder else 'no section'}, its text ") + (
+                f"a unit at line {text.line}" if text else "an id the README does not define")
         rm, ident, layer = ref.why
         if isinstance(rm, str):
             return "no roadmap has that name"
@@ -2466,17 +2508,18 @@ class Tree:
         rm.statements = {}
         for source, no, a, b in spans:
             clauses = statement_clauses(text, a, b, self.names | unknown, cite_pos, after_of, own,
-                                        self.own_links(rm, text, a, b, sorted(ends)), rd.find_definition)
+                                        self.own_links(rm, text, a, b, sorted(ends), self.names | unknown,
+                                                       after_of, own), rd.find_definition)
             rm.statements[(source, a)] = clauses
             for clause in clauses:
-                linked = {at: link for link in clause.links for _k, _i, at in link.ids}
+                linked = {link.start: link for link in clause.links}
                 lo = why = None
                 here: list[Ref] = []
                 for kind, ident, start, at in clause.ids:
                     first, amiss, link = lo, why, linked.get(at)      # the id before, which a range starts at
                     before, here = here, []                            # and its references
                     lo, hi = (link.start, link.end) if link else (at, at + len(ident))
-                    why = link.why if link and at == link.start else None
+                    why = link.why if link else None
                     items = []
                     if start is not None:
                         # the anchor of an end that names no unit (`LinkMismatch`) leaves open where the range runs
@@ -2513,38 +2556,47 @@ class Tree:
         rm.refs = out
         return out
 
-    def own_links(self, rm: Roadmap, text: str, a: int, b: int, cited: list[int]) -> list[Link]:
+    def own_links(self, rm: Roadmap, text: str, a: int, b: int, cited: list[int], names: set[str],
+                  after_of: re.Pattern | None, own: re.Pattern | None) -> list[Link]:
         """The links of `text[a:b]` to sections of the README itself, in order. The anchor decides which section
         it is, when one heading of the README has it; else the id the text starts with. A text whose id is defined
         outside that heading's section, or that signs an id the README does not define, disagrees with the anchor
-        and names neither (`LinkMismatch`). A text that starts with a range names its two ends, read as the ends
-        of a range of ids are. A link to a heading that is no unit is none of these, nor is one whose text names no
-        section, or, its anchor unknown, another roadmap's (a citation begins in it, `cited`)."""
+        and names neither (`LinkMismatch`). Where the heading is no unit, the two agree when it is in the text of the
+        unit the id names, or that unit in the heading's: the link then names that unit, or, when its text goes on
+        past the id, the innermost one that holds the heading (`[VS2/slug](#heading-in-vs21)`: `VS2.1`). A text that
+        starts with a list or a range of ids names each, in a part of the link of its own (`link_ids`), and agrees
+        with the anchor when one of them does. A link whose text starts with no id is none of these, nor is one whose
+        text starts with another roadmap's, its anchor no unit's (a citation begins in it, `cited`)."""
         out = []
         for m in OWN_LINK.finditer(text, a, b):
+            lead, ids = link_ids(m.group(1), names, after_of, own)
+            if not ids:
+                continue
             if rm.anchors is None:
                 rm.anchors = heading_anchors(rm.readme)
             lines = rm.anchors.get(anchor_key(m.group(2)), ())
-            anchor = rm.units().get(min(lines)) if len(lines) == 1 else None
-            lead = LINK_LEAD.match(m.group(1))
+            line = min(lines) if len(lines) == 1 else None
+            anchor = rm.units().get(line)
             i = bisect.bisect_left(cited, m.start())
-            if anchor is None and (len(lines) == 1 or i < len(cited) and cited[i] < m.end()):
+            if anchor is None and i < len(cited) and cited[i] < m.end():
                 continue
-            if not lead or not has_digit(lead.group("id")):
-                continue
-            kind, ident = "layer" if lead.group("layer") else "section", lead.group("id")
-            found = self.resolve(rm, kind, ident)
-            within = found and anchor and anchor.line <= found[0].line <= anchor.end
-            if not within and not lead.group("sign") and not (_bare_ok(ident) and (found or "." in ident)):
+            found = [self.resolve(rm, kind, ident) for kind, ident, _s, _e in ids]
+            ident, first = ids[0][1], found[0]
+            more = re.search(r"\w", m.group(1)[ids[-1][3]:]) is not None       # the text goes on past its ids
+            agree = line is not None and any(r and rm.at_heading(r[0], line) for r in found)
+            if anchor is None and more and ident.isdigit() and not lead.group("sign"):
+                agree = False                         # `[2 lemmas](#a-heading-in-layer-2)`
+            if not agree and not lead.group("sign") and not (_bare_ok(ident) and (first or "." in ident)):
                 continue                              # `[2 lemmas](#41-…)`, `[KLZ17](#klz17)`: no section
-            if found:
-                kind = found[1]                       # `Layers [1](#layer-1-…)`: a layer
-            why = LinkMismatch(rm, found and found[0], anchor) if anchor and not within else None
-            ids = [(kind, ident, m.start())]
-            if lead.group("last"):
-                ids.append((kind, lead.group("last"), m.start(1) + lead.start("last")))
-            run = None if why or kind == "layer" else SECTION_RUN.match("§" + m.group(1)[lead.start("id"):])
-            out.append(Link(m.start(), m.end(), ids, why, run.group(0) if run else ""))
+            why = None if agree or line is None else LinkMismatch(rm, first and first[0], line)
+            holder = rm.owner[line] if agree and anchor is None and more and len(ids) == 1 else None
+            if holder and first[0].line < holder.line <= line:
+                found = [(holder, holder.own[0])]
+                ids = [(*holder.own, *ids[0][2:])]
+            for n, ((kind, ident, s, e), r) in enumerate(zip(ids, found)):
+                out.append(Link(m.start(1) + s if n else m.start(), m.start(1) + e if n + 1 < len(ids) else m.end(),
+                                r[1] if r else kind, ident,            # `Layers [1](#layer-1-…)`: a layer
+                                None if n else why, lead.group("layer") is not None or kind == "layer"))
         return out
 
     @staticmethod
@@ -3227,8 +3279,9 @@ class Goal:
             if clause.links and (SAYS_MORE.search(GAP_ASIDE.sub(" ", text[clause.links[0].end - a:]))
                                  or any(id(r) not in ids for r in refs_in(rm, a, b))):
                 for link in clause.links:
-                    if link.run:                     # the ids it names, for its text
-                        text = put(link, link.run.ljust(link.end - link.start))
+                    if not link.why and link.kind == "section":      # its id for its text, with a sign where one fits
+                        size = link.end - link.start
+                        text = put(link, ("§" + link.id)[-size:].ljust(size))
             runs = [(s - a, e - a) for s, e in rm.cite_runs if s < b and e > a]
             for m in SECTION_RUN.finditer(text):
                 toks = [t for t in re.finditer(r"(" + SECTION_ID + r")(\s*[–-]\s*)?", m.group(0))
