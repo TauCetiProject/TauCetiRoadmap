@@ -129,7 +129,7 @@ note = "The roadmap's own definitions of compatibility, lift and complete lift a
 [[section]]
 key = "FreeGroupsAndLimitGroups.11.4"
 from_fp = "e47709eb4a89"
-to_fp = "7694d7b9e3ee"
+to_fp = "4613daa1691c"
 fp_rule = 1
 kind = "strengthened"
 note = "Gains the route through the basic tower and names what the proof must supply: nondegeneracy of the tower, injectivity of the map from the coordinate group, and discrimination by every subset unbounded in every coordinate, which does not follow from the tower argument."
@@ -137,7 +137,7 @@ note = "Gains the route through the basic tower and names what the proof must su
 [[section]]
 key = "FreeGroupsAndLimitGroups.IFTLemmas42657.27.3"
 from_fp = "d87d78fcde0d"
-to_fp = "c08f30d18600"
+to_fp = "fd62d0771a8d"
 fp_rule = 1
 kind = "strengthened"
 note = "This proof step gains the route through the basic tower: library lemmas give the retraction step and the evaluation identity, and nondegeneracy of the tower and injectivity of the map from the coordinate group are left to the proof."
