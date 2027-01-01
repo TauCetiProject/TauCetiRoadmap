@@ -1,0 +1,7 @@
+[[section]]
+key = "ArithmeticGaloisRepresentations.4.4"
+from_fp = "ddce02f5eb55"
+to_fp = "7dfe581457aa"
+fp_rule = 1
+kind = "editorial"
+note = "Makes finiteness explicit in the projective-order clause of the finite-group classification and records the counterexample without it. The Lean target over a finite field and the section's finite-group proof obligation are unchanged."
