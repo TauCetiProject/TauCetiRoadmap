@@ -395,7 +395,7 @@ to `W_ℝ` of `z ↦ z^p z̄^{−p}`. It has trivial central character. For `p_1
   `π_λ` is isomorphic to `π_λ`.
 
 *Needs:* AutomorphicLFunctionsAndLocalFactors §§AL.R.1–AL.R.2; ArithmeticLocallySymmetricSpaces
-§§ALS.F.6–ALS.F.7; AutomorphicSpectralTheory §§0.48–0.49; §1.5.
+§§ALS.F.5, ALS.F.7; AutomorphicSpectralTheory §§0.48–0.49; §1.5.
 
 **Checks.**
 
@@ -1087,9 +1087,17 @@ For dominant `μ`, define `ε(μ) = ±1` by `A^W = ε(μ)A` on `π_μ`. Here `A^
 (§1.4), and `A` is the intertwiner for which `TO_{δ₀}(h_μ) = dim V_μ` (§2.6). Then `ε(μ) = 1` for
 every `μ` [CC09, Prop. 4.8(ii), §4.17].
 
-Fix a totally real cubic field `F′` and a prime `ℓ` with a place `w′` of `F′` of degree one over it;
-such `ℓ` exist by Chebotarev. Let `F` be a real quadratic field in which `ℓ` splits, with real
-places `∞, ∞′`, and `w` a place of `F` above `ℓ`. Then `F_w = F′_{w′} = ℚ_ℓ`, and the twisted
+Fix a totally real cubic field `F′ = ℚ(α)`, with `α` integral of minimal polynomial `g ∈ ℤ[x]`, and
+a prime `ℓ` not dividing the discriminant of `g` such that `g` has a root modulo `ℓ`. Such `ℓ`
+exist, since `g` has a root modulo infinitely many primes: if `p_1, …, p_k` were all of them, then
+with `a = g(0) ≠ 0` and `P = p_1⋯p_k`, `g(aPt) = a·h(t)` with `h(t) ≡ 1` modulo `P` and
+`|h(t)| > 1` for large `t`, so `h(t)` has a prime factor outside the list. Modulo `ℓ`, `g` is
+separable, so the root is simple, and `ℓ` does not divide the index of `ℤ[α]` in `𝒪_{F′}`. By
+Dedekind–Kummer the root gives a place `w′` of `F′` above `ℓ` with ramification index and residue
+degree `1`. Let `F` be a real quadratic field in which `ℓ` splits, for instance `ℚ(√(1 + 4ℓm))`
+with `m = 1` for odd `ℓ` and `m = 2` for `ℓ = 2`: then `1 + 4ℓm` is not a square, and
+`x² − x − ℓm ≡ x(x − 1)` modulo `ℓ` has discriminant prime to `ℓ`. Let `∞, ∞′` be the real places of
+`F`, and `w` a place of `F` above `ℓ`. Then `F_w = F′_{w′} = ℚ_ℓ`, and the twisted
 Euler–Poincaré functions at `w` and `w′` are taken to be the same function `f_w` on
 `GL_{2n}(ℚ_ℓ)`. Apply §5.3 over `F` with `h_μ ⊗ h_{μ′}` at `∞, ∞′`, `μ ≠ 0` (the first
 assumption of §5.3), `f_w` at `w`, and the spherical unit elsewhere. The spectral side is
@@ -1106,7 +1114,8 @@ only. Cuspidality at two places does not by itself remove non-semisimple ellipti
 `GL_{2n} ⋊ θ` (§5.2). The auxiliary place `w` supplies the hypothesis of §5.2(b) and excludes the
 residual spectrum (§5.3); its constant `c` is the same for `F` and `F′`, and cancels.
 
-*Needs:* §5.3; §0.1; §§2.6, 1.4; §3.3.
+*Needs:* §5.3; §0.1; §§2.6, 1.4; §3.3; Mathlib `NumberField.Ideal.inertiaDeg_span_sub_intCast`,
+`NumberField.Ideal.ramificationIdx_primesOverSpanEquivMonicFactorsMod_symm_apply`.
 
 **Checks.**
 
@@ -1212,11 +1221,12 @@ by prime divisors of cyclotomic values. Hence `ν(σ) = 0`.
 
 (i) follows from (ii). `H = Gal(M̄/L)` is normal and meets `I_M` trivially, so `I_M H ≅ I_M × H`.
 
-For (iii), the kernels of the irreducible representations of a finite group intersect trivially
-(regular representation).
+For (iii), the kernels of the irreducible representations of a finite group `G` intersect
+trivially: the Wedderburn isomorphism `ℂ[G] ≃ ∏ᵢ Matₙᵢ(ℂ)` embeds `G` in the units of the product,
+and each factor `ℂ[G] → Matₙᵢ(ℂ)` is surjective, so it is an irreducible representation.
 
 *Needs:* Tau Ceti `TauCeti.tameInertia`, `TauCeti.tameQuotientEquiv`; ClassFieldTheory §9.1;
-CharacterTheory Layer 1; Mathlib `IsGalois`, `IntermediateField.fixingSubgroup`.
+CharacterTheory §2.1; Mathlib `IsGalois`, `IntermediateField.fixingSubgroup`.
 
 **Checks.**
 
@@ -1452,7 +1462,7 @@ It does not own:
 - LieHighestWeight §6.2: the rational Weyl character identity.
 - ClassicalGroups §5.1 and Layer 3A: the Weyl dimension formula and the
   rational highest-weight classification of `SO_{2n+1}`.
-- CharacterTheory Layer 1: characters of finite groups.
+- CharacterTheory §2.1: the Wedderburn decomposition of `ℂ[G]`.
 
 ### From ClassFieldTheory, ArithmeticGaloisDuality and the rest
 
@@ -1462,8 +1472,9 @@ It does not own:
 - ArithmeticGaloisDuality §§R02.4.2–R02.4.3: Poitou–Tate duality, used for the tori of §5.4.
 - ArithmeticGaloisRepresentations §2.1: decomposition and inertia groups of `G_ℚ`.
 - AdelicAlgebraicGroups §4.1: weak approximation.
-- ArithmeticLocallySymmetricSpaces §§ALS.F.6–ALS.F.7: `(𝔤, K)`-cohomology with algebraic
-  coefficients.
+- ArithmeticLocallySymmetricSpaces §ALS.F.5: relative Lie algebra cohomology `H^*(𝔤, K; W)`.
+- ArithmeticLocallySymmetricSpaces §ALS.F.7: the algebraic representations `V_λ` and
+  cohomological representations at infinity.
 - Tau Ceti: `TauCeti.RestrictedRamification.maxUnramifiedOutside`,
   `TauCeti.GaloisRep.decompositionGroup`, `TauCeti.GaloisRep.inertiaGroup`, `TauCeti.tameInertia`,
   `TauCeti.tameQuotientEquiv`.
@@ -1485,14 +1496,14 @@ It does not own:
 - [A1] J. Arthur, *The invariant trace formula I. Local theory*, J. Amer. Math. Soc. **1** (1988),
   323–383. Cited after [CC09]: p. 330.
 - [A2] J. Arthur, *The invariant trace formula II. Global theory*, J. Amer. Math. Soc. **1** (1988),
-  501–554. Cited: Thms. 3.3, 4.4, §6, §7 (Thm. 7.1, Cors. 7.2–7.5), pp. 508, 528, 541.
+  501–554. Cited: Thms. 3.3, 4.4, §6, §7 (Thm. 7.1, Cors. 7.2–7.5), pp. 528, 541.
 - [A3] J. Arthur, *The local behaviour of weighted orbital integrals*, Duke Math. J. **56** (1988),
   223–293. Cited after [CC09]: Lemma 2.1.
 - [AC] J. Arthur and L. Clozel, *Simple algebras, base change, and the advanced theory of the trace
   formula*, Ann. of Math. Stud. **120** (1989). Cited after [CC09]: Ch. I.5.
 - [BLS] A. Borel, J.-P. Labesse and J. Schwermer, *On the cuspidal cohomology of S-arithmetic
   subgroups of reductive groups over number fields*, Compos. Math. **102** (1996). Cited after
-  [CC09]: Prop. 8.2(2), Prop. 8.4.
+  [CC09]: Prop. 8.2(2).
 - [Bou] A. Bouaziz, *Sur les caractères des groupes de Lie réductifs non connexes*, J. Funct.
   Anal. **70** (1987). Cited after [CC09]: Prop. 6.1.2.
 - [BW] A. Borel and N. Wallach, *Continuous cohomology, discrete subgroups, and representations of
@@ -1501,7 +1512,7 @@ It does not own:
 - [BZ77] I. N. Bernstein and A. V. Zelevinsky, *Induced representations of reductive p-adic groups.
   I*, Ann. Sci. ÉNS **10** (1977), 441–472. Cited: Thm. 4.2.
 - [Clo1] L. Clozel, *Théorème d'Atiyah–Bott pour les variétés p-adiques et caractères des groupes
-  réductifs*, Mém. Soc. Math. France **15** (1984). Cited after [CC09]: Thm. 1, Prop. 6.
+  réductifs*, Mém. Soc. Math. France **15** (1984). Cited after [CC09]: Prop. 6.
 - [HC66] Harish-Chandra, *Discrete series for semisimple Lie groups II. Explicit determination of
   the characters*, Acta Math. **116** (1966), 1–111. Cited after [Harris 2012, §3]: pp. 33–34.
 - [Harris 2012] B. Harris, *Fourier transforms of nilpotent coadjoint orbits for GL(n, ℝ)*,
@@ -1511,13 +1522,13 @@ It does not own:
 - [HL] G. Henniart and B. Lemaire, *La transformée de Fourier pour les espaces tordus sur un groupe
   réductif p-adique*, Astérisque **386** (2017); read as arXiv:1309.2500v1. Cited: §1.4, §3.1.
 - [K1] R. Kottwitz, *Tamagawa numbers*, Ann. of Math. **127** (1988), 629–646. Cited after [CC09]:
-  §2, Thm. 2.2, p. 636.
+  Thm. 2.2, p. 636.
 - [KR] R. Kottwitz and J. Rogawski, *The distributions in the invariant trace formula are supported
   on characters*, Canad. J. Math. **52** (2000). Cited after [CC09].
 - [KS] R. Kottwitz and D. Shelstad, *Foundations of twisted endoscopy*, Astérisque **255** (1999).
   Cited after [CC09]: Ch. 7, (7.4.3), p. 106.
 - [La1] J.-P. Labesse, *Cohomologie, stabilisation et changement de base*, Astérisque **257**
-  (1999). Cited after [CC09]: §2.7, §3.8, Lemmas 3.1.1, 3.1.4, Cor. 3.1.5, App. A (Thm. A.1.1).
+  (1999). Cited after [CC09]: Lemma 3.1.1, Cor. 3.1.5, App. A (Thm. A.1.1).
 - [Ro] J. Rogawski, *Trace Paley–Wiener theorem in the twisted case*, Trans. Amer. Math. Soc.
   **309** (1988), 215–229. Cited after [CC09] and [HL, §1.4], neither of which gives a locator.
 - [S1] J.-P. Serre, *Cohomologie des groupes discrets*, in *Prospects in Mathematics*, Ann. of Math.
