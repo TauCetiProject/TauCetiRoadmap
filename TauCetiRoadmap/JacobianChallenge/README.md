@@ -1238,6 +1238,44 @@ points, then F.1 over `K`. The genus does not change under base change (Tau Ceti
   `𝒪(O − P)` and send `O`, respectively `P`, to the unit; a definition ignoring `x₀` could not
   satisfy both.
 
+### F.4 Pullback of Jacobians and coherence under field extension
+
+Fix a field `k`. Take the full subcategory of `Over (Spec k)` on the standing curves, with all
+`k`-morphisms and no chosen points. For `u : X → Y`, construct the homomorphism
+`Jac(u) : Jac Y → Jac X` whose action on every test scheme `T` is pullback along
+`u_T : X_T → Y_T` under the representations of D.8. On line bundles the pullback respects
+the quotient by bundles from `T`. On each fibre it preserves degree zero: a constant map
+pulls back a line bundle from a point, and a nonconstant map multiplies the degree by its
+degree as a finite map of curves. Pass to the fppf sheaves, prove compatibility with tensor
+product and pullback in `T`, and use representability. Prove the identity and composition laws
+and bundle the result as a contravariant functor to `Grp (Over (Spec k))`. For a curve
+isomorphism `e : X ≅ Y`, write `J(e) : Jac X ≅ Jac Y` for the isomorphism obtained by
+applying the functor to the opposite of `e⁻¹`.
+
+Write `b_{k,K}(X) : (Jac X)_K ≅ Jac(X_K)` for the group isomorphism of D.8. For the identity
+extension let `i_Z : Z_k ≅ Z` be the canonical identity comparison, on curves and on group
+schemes. Prove `b_{k,k}(X) = J(i_X⁻¹) ∘ i_{Jac X}`. For a tower `k → K → L`, let
+`c_Z : Z_L ≅ (Z_K)_L` compare direct and successive base change, with the group comparison
+induced by the same pullback isomorphism. Prove the equality of group isomorphisms
+
+`J(c_X) ∘ b_{k,L}(X) = b_{K,L}(X_K) ∘ (b_{k,K}(X))_L ∘ c_{Jac X}`.
+
+Compare the induced maps on degree-zero classes using the identity and composition
+isomorphisms for the pullback of line bundles, then use the uniqueness in D.8.
+
+*Needs:* A.1, A.3, D.1, D.5, D.8; Tau Ceti `relativePicardDegreeZeroRepresentedPullback`,
+`jacobianBaseChangeIso`; Mathlib `Functor.mapIso`, `Functor.mapGrpNatIso`,
+`Functor.mapGrpIdIso`, `Functor.mapGrpCompIso`.
+
+**Checks.**
+- For an isomorphism `e`, the map of `J(e)` on a class is pullback by `e⁻¹`, and its inverse
+  acts by pullback by `e`. These are inverse also on sections over nonreduced test schemes.
+- For a constant map factoring through a rational point, the induced homomorphism is zero:
+  the pulled-back bundles on `X_T` come from `T`.
+- Taking either leg of the tower to be the identity gives the single-extension comparison
+  after the identity transports. For a pointed curve the comparison used here is the one
+  carrying the pulled-back Abel–Jacobi morphism to that of the extended curve in F.3.
+
 ### Examples
 
 `ℙ¹_k` (zero Jacobian, constant Abel–Jacobi map); an elliptic curve (`a` an isomorphism,
@@ -1302,7 +1340,8 @@ smoothness, properness and projectivity, and the Jacobian over any field with it
 square, projectivity of abelian varieties, the dual abelian variety with its Poincaré bundle and
 duality API, polarizations and theta, the Picard pullback along the Abel map and autoduality, and
 multiplication by `n` (Layer E); the Abel–Jacobi morphism, its Albanese property, the genus-one and
-closed-immersion theorems and the base change of the Abel–Jacobi morphism (Layer F).
+closed-immersion theorems, the base change of the Abel–Jacobi morphism, pullback on Jacobians
+and coherence of the comparison under field extension (Layer F).
 
 **Left to other roadmaps.**
 
@@ -1595,6 +1634,8 @@ Cohen–Macaulay scheme over a field) and §4.13 (Bertini's theorem over an infi
   Remark 2.11 with sequence (2.11.4), Exercise 4.4, Theorem 4.8, Lemma 4.9, Theorem 5.11,
   Proposition 5.19, Remark 5.24 and Exercise 6.21, the exercises with their answers in
   Appendix A; locators above use the preprint numbering and pages.
+- [Jacobian Challenge](https://github.com/frenzymath/Jacobian-Challenge/blob/c4254cce15b3e284a0a3ae1d73936f2ee195d272/Challenge.lean),
+  `Jacobian.functor`, `Jacobian.baseChangeIso_id` and `Jacobian.baseChangeIso_comp` for F.4.
 - OpenAI, *The Tate conjecture for divisors in positive characteristic*, December 19, 2026
   edition, OpenAI Math Release preprint, not peer reviewed: the proof of Proposition 13.2, p. 62,
   for the closed immersion of E.8.

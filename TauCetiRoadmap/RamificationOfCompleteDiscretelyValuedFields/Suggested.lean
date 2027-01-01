@@ -268,16 +268,26 @@ theorem subgroupOf_upperRamificationGroup (G : Type*) [Group G] [Finite G] (S : 
 
 /-- **§4a.2, the open-subgroup identity.** Let `O` be a valuation subring of `AlgebraicClosure K`
 whose trace `A = O ∩ K` is a complete discrete valuation ring with perfect residue field, and let
-`L ⊆ AlgebraicClosure K` lie in a finite Galois `M/K` inside `AlgebraicClosure K`, so that `L/K`
-is finite separable. The absolute Galois group `G_L = Field.absoluteGaloisGroup L` acts on
-`AlgebraicClosure L`. An embedding of `AlgebraicClosure K` in `AlgebraicClosure L` over `L` (the
-algebra and the two scalar-tower instances) is onto, since its target is algebraic over its
-algebraically closed source; so Mathlib's `Field.absoluteGaloisGroup.mapOfAlgebra K L`, restriction
-along it, is injective with image the open subgroup of `G_K` fixing `L`. Let `O'` be the valuation
-subring of `AlgebraicClosure L` lying over `O`, its image. Then for `u ≥ -1` the preimage of `G_K^u`
-in `G_L` is `G_L^v`, the absolute filtration of `L` relative to `O'`, at
-`v = ψ_(L/K)(u) = φ_(M/L)(ψ_(M/K)(u))`, where `Gal(M/L)` is the fixing subgroup of `L` in
-`Gal(M/K)`; that is, `G_K^u ∩ G_L = G_L^(ψ_(L/K)(u))`. The route is the finite-level identity
+`L` be a field with a `K`-embedding in `AlgebraicClosure K` (the algebra of `AlgebraicClosure K`
+over `L` and its tower over `K`) whose image lies in a finite Galois `M/K` inside
+`AlgebraicClosure K`, so that `L/K` is finite separable; a subfield `L ⊆ AlgebraicClosure K` with
+its inclusion is the case in view. The absolute Galois group `G_L = Field.absoluteGaloisGroup L`
+acts on `AlgebraicClosure L`. An embedding of `AlgebraicClosure K` in `AlgebraicClosure L` over `L`
+(the algebra and the two scalar-tower instances into `AlgebraicClosure L`) is onto, since its
+target is algebraic over its algebraically closed source; so Mathlib's
+`Field.absoluteGaloisGroup.mapOfAlgebra K L`, restriction along it, is injective with image the
+open subgroup of `G_K` fixing the image of `L` (Tau Ceti's
+`TauCeti.injective_absoluteGaloisGroup_mapOfAlgebra` and
+`TauCeti.range_absoluteGaloisGroup_mapOfAlgebra_eq_fixingSubgroup`). Here `L` is a type of its own
+and not a term of `IntermediateField K (AlgebraicClosure K)`: for such a term, instance resolution
+reads the tower over `L` against the composite of the inclusion with the embedding, for which it
+holds automatically, and not against the canonical algebra of `AlgebraicClosure L` over `L` that
+`Field.absoluteGaloisGroup L` is built on, so it would not say that the embedding is over `L`.
+Let `O'` be the valuation subring of `AlgebraicClosure L` lying over `O`, its image. Then for
+`u ≥ -1` the preimage of `G_K^u` in `G_L` is `G_L^v`, the absolute filtration of `L` relative to
+`O'`, at `v = ψ_(L/K)(u) = φ_(M/L)(ψ_(M/K)(u))`, where `Gal(M/L)` is the fixing subgroup of the
+image of `L` in `Gal(M/K)`; that is, `G_K^u ∩ G_L = G_L^(ψ_(L/K)(u))`. The route is the
+finite-level identity
 `subgroupOf_upperRamificationGroup` at every finite Galois `M′ ⊇ M`, tower transitivity (§3a.2),
 which makes `φ_(M′/L) ∘ ψ_(M′/K)` independent of `M′`, and the finite projections of §4a.1 over `K`
 and over `L`, the images of the fields `M′` being cofinal among the finite Galois extensions of `L`
@@ -292,13 +302,15 @@ theorem comap_mapOfAlgebra_absoluteUpperRamificationGroup (K : Type*) [Field K]
     [IsAdicComplete (IsLocalRing.maximalIdeal (O.comap (algebraMap K (AlgebraicClosure K))))
       (O.comap (algebraMap K (AlgebraicClosure K)))]
     [PerfectField (IsLocalRing.ResidueField (O.comap (algebraMap K (AlgebraicClosure K))))]
-    (L : IntermediateField K (AlgebraicClosure K))
+    (L : Type*) [Field L] [Algebra K L] [Algebra L (AlgebraicClosure K)]
+    [IsScalarTower K L (AlgebraicClosure K)]
     [Algebra (AlgebraicClosure K) (AlgebraicClosure L)]
     [IsScalarTower K (AlgebraicClosure K) (AlgebraicClosure L)]
     [IsScalarTower L (AlgebraicClosure K) (AlgebraicClosure L)]
     (O' : ValuationSubring (AlgebraicClosure L))
     (hO' : O'.comap (algebraMap (AlgebraicClosure K) (AlgebraicClosure L)) = O)
-    (M : FiniteGaloisIntermediateField K (AlgebraicClosure K)) (hLM : L ≤ M.toIntermediateField)
+    (M : FiniteGaloisIntermediateField K (AlgebraicClosure K))
+    (hLM : (IsScalarTower.toAlgHom K L (AlgebraicClosure K)).fieldRange ≤ M.toIntermediateField)
     (u : ℝ) (hu : -1 ≤ u) :
     (absoluteUpperRamificationGroup K O u).comap
         (Field.absoluteGaloisGroup.mapOfAlgebra K L).toMonoidHom =

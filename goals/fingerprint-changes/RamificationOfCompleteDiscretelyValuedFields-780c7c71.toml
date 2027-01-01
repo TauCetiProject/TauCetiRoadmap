@@ -1,0 +1,7 @@
+[[section]]
+key = "RamificationOfCompleteDiscretelyValuedFields.4a.2"
+from_fp = "d3d4fbb6c1e6"
+to_fp = "35acb8e22f67"
+fp_rule = 1
+kind = "strengthened"
+note = "The Lean pin of the open-subgroup statement took the intermediate field as a term, and for a term the scalar tower binder over it holds automatically, so the pin did not say that the embedding of the algebraic closures is over that field, as the section's text does. The pin now takes the field with its own embedding, for which the binder is the stated condition. The signature to be proved is a different one, so the section is open for its corrected pin; the section's text is unchanged."

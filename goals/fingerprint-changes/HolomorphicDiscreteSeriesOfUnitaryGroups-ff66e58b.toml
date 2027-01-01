@@ -1,0 +1,7 @@
+[[section]]
+key = "HolomorphicDiscreteSeriesOfUnitaryGroups.5.4"
+from_fp = "b47d1f9a57b0"
+to_fp = "c9161407fdc7"
+fp_rule = 1
+kind = "strengthened"
+note = "Item (a) stated the decay bound for every integer exponent up to the gap, which fails for negative exponents at the identity, where the coefficient function is 1 and the bound is a negative power of 2; the exponent now ranges over the natural numbers up to the gap. The statement was false as written, so the section is open for its corrected text."

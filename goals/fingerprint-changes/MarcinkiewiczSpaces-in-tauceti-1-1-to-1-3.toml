@@ -1,0 +1,23 @@
+[[section]]
+key = "MarcinkiewiczSpaces.1.1"
+from_fp = "dea65016aa68"
+to_fp = "d791b4cb92d2"
+fp_rule = 1
+kind = "editorial"
+note = "Name the declarations on Tau Ceti main (38ecd6e1) that prove the indicated parts of 1.1, and state what is not covered. The mathematical statements are unchanged."
+
+[[section]]
+key = "MarcinkiewiczSpaces.1.2"
+from_fp = "ebe4ebe55885"
+to_fp = "f6d8979a4636"
+fp_rule = 1
+kind = "editorial"
+note = "Name the declarations on Tau Ceti main (38ecd6e1) that prove the indicated parts of 1.2, and state what is not covered. The mathematical statements are unchanged."
+
+[[section]]
+key = "MarcinkiewiczSpaces.1.3"
+from_fp = "2e30c4677914"
+to_fp = "c083fec1a2dd"
+fp_rule = 1
+kind = "editorial"
+note = "Name the declarations on Tau Ceti main (38ecd6e1) that prove the indicated parts of 1.3, and state what is not covered. The mathematical statements are unchanged."
