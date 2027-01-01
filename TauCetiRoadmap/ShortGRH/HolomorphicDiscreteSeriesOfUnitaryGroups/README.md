@@ -1389,8 +1389,8 @@ with (c) and (d).
 
 Prove that:
 
-(a) if `l` has gap `h` and `n ≥ 1`, then `|c_λ(g)| ≤ 1` and `|c_λ(g)| ≤ (2/‖g‖)^c` for every integer `c ≤ h` and
-`g ∈ G`;
+(a) if `l` has gap `h` and `n ≥ 1`, then `|c_λ(g)| ≤ 1` and `|c_λ(g)| ≤ (2/‖g‖)^c` for every natural number `c ≤ h`
+and `g ∈ G`;
 
 (b) if `l` has gap `h`, then `c_λ` is `K`-highest of weight `Λ` in `U(𝔤)c_λ`: `R_{E_aa}c_λ = Λ_ac_λ`, and
 `R_{E_ab}c_λ = 0` when `ε_a = ε_b` and `l_b < l_a`.
