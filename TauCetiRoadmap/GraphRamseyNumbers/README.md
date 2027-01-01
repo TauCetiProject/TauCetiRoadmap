@@ -9,13 +9,15 @@ Ramsey numbers of the RamseyNumbers roadmap, which this roadmap extends and does
 
 The headline theorems are these.
 
-- *General lower bounds.* `R(G, H) ≥ (χ(G) − 1)(c(H) − 1) + 1`, with `c(H)` the order of a largest
-  component of `H` (Chvátal and Harary), and `R(G, H) ≥ (χ(G) − 1)(|H| − 1) + s(G)` for connected
-  `H`, with `s(G)` the chromatic surplus (Burr).
-- *Trees.* `R(T, Kₘ) = (n − 1)(m − 1) + 1` for every tree `T` on `n` vertices (Chvátal).
+- *General lower bounds.* `R(G, H) ≥ (χ(G) − 1)(c(H) − 1) + 1` for nonempty `G` and `H`, with
+  `c(H)` the order of a largest component of `H` (Chvátal and Harary), and
+  `R(G, H) ≥ (χ(G) − 1)(|H| − 1) + s(G)` for connected `H` with `|H| ≥ s(G)`, where `s(G)` is the
+  chromatic surplus (Burr).
+- *Trees.* `R(T, Kₘ) = (n − 1)(m − 1) + 1` for every tree `T` on `n` vertices and `m ≥ 1`
+  (Chvátal).
 - *Stars, matchings and disjoint triangles.* The exact multicolour numbers of stars (Burr and
-  Roberts) and of matchings (Cockayne and Lorimer), and `R(mK₃, nK₃) = 3n + 2m` (Burr, Erdős and
-  Spencer).
+  Roberts) and of matchings (Cockayne and Lorimer), and `R(mK₃, nK₃) = 3n + 2m` for
+  `1 ≤ m ≤ n` and `n ≥ 2` (Burr, Erdős and Spencer).
 - *Goodman's theorem.* Every two-colouring of `Kₙ` has at least `n(n − 1)(n − 5)/24`
   monochromatic triangles, and Schwenk's closed form gives the exact minimum for every `n`.
 - *Books.* `R(Bₙ, Bₙ) ≤ 4n + 2`, with equality when `4n + 1` is a prime power (Rousseau and
@@ -43,8 +45,10 @@ Layer 5; Layer 8 uses Layer 1 and the path characterisation 7.0.
   need not be induced.
 - **The numbers.** For a family `H : (k : K) → SimpleGraph (W k)`, one target per colour, the vertex
   types `W k` may differ and lie in one universe. `GraphRamseyProp H n` and `graphRamseyNumber H`
-  are defined in 0.1. The number is an infimum in `ℕ`, so it is `0` exactly when some target has no
-  vertices, and `2` for an empty type of colours, as for `TauCeti.ramseyNumber`.
+  are defined in 0.1. The number is an infimum in `ℕ`. For finitely many colours and finite targets
+  it is `0` exactly when some target has no vertices. When no `n` has the property, which can happen
+  for infinite targets or infinitely many colours, it is `0` as well. It is `2` for an empty type of
+  colours, as for `TauCeti.ramseyNumber`.
 - **Two colours.** `graphRamseyNumber₂ G H` is `graphRamseyNumber (pairFamily G H)`, the family on
   `Fin 2` with colour `0` asking for `G` and colour `1` for `H`, the colour order of
   `ramseyNumber ![s, t]`. Two-colour results are stated with `graphRamseyNumber₂`; results for any
@@ -86,13 +90,17 @@ the infimum in `ℕ` of the `n` with `GraphRamseyProp H n`. This is the generali
 `R(G₁, …, G_k)` of Radziszowski's survey (DS1 §1); the definition here makes sense for every
 family, including targets without vertices or edges, and every type of colours.
 
+Record that the property is monotone in the targets: if `H k ⊑ H' k` for every `k`, then
+`GraphRamseyProp H' n` implies `GraphRamseyProp H n`, for every `n`. This is transitivity of `⊑` and
+needs no finiteness.
+
 **Checks.**
 - With one colour, `R(H) = |H|` for every finite `H`: the only colouring of `Kₙ` puts every edge in
   that colour, and `H ⊑ Kₙ` exactly when `|H| ≤ n` (Mathlib's `isContained_top_iff`).
 - If some target has no vertices, `R(H) = 0`.
 
 *Needs:* Mathlib `SimpleGraph.TopEdgeLabeling`, `SimpleGraph.EdgeLabeling.labelGraph`,
-`SimpleGraph.IsContained`.
+`SimpleGraph.IsContained`, `SimpleGraph.IsContained.trans`.
 
 ### 0.2 Existence, and use on any vertex set
 
@@ -101,14 +109,15 @@ Prove `graphRamseyProp_iff_graphRamseyNumber_le`: for finitely many colours and 
 closed, by restricting a colouring along `Fin n ↪ Fin (n + 1)` (Mathlib's
 `SimpleGraph.TopEdgeLabeling.pullback`, Tau Ceti's
 `SimpleGraph.TopEdgeLabeling.labelGraph_pullback`), and it holds at
-`TauCeti.ramseyNumber (fun k ↦ Nat.card (W k))` by 0.3 and 0.4, since `H k ⊑ K_{|H k|}`.
+`TauCeti.ramseyNumber (fun k ↦ Nat.card (W k))` by 0.3 and the monotonicity of the property in 0.1,
+since `H k ⊑ K_{|H k|}`.
 
 Prove `GraphRamseyProp.exists_isContained`: if `GraphRamseyProp H n` holds, then every colouring of
 the complete graph on any finite type with at least `n` elements has a colour `k` and a copy of
 `H k` in colour `k`. This is how the property is applied inside a neighbourhood or another vertex
 subset, which every inductive argument below does.
 
-*Needs:* 0.3, 0.4; Tau Ceti `TauCeti.ramseyProp_iff_ramseyNumber_le`.
+*Needs:* 0.1, 0.3; Tau Ceti `TauCeti.ramseyProp_iff_ramseyNumber_le`.
 
 ### 0.3 Complete targets
 
@@ -123,12 +132,15 @@ properties agree for every `n`, because `K_j ⊑ G` exactly when `G` has a `j`-c
 
 ### 0.4 Monotonicity and relabelling
 
-Prove `graphRamseyNumber_mono`: if `H k ⊑ H' k` for every `k` and the targets `H' k` are finite,
-then `R(H) ≤ R(H')`. Prove `graphRamseyNumber_comp_equiv`: relabelling the colours by a bijection
-does not change the number. Monotonicity gives invariance under isomorphisms of the targets, and
-with 0.3 the bound `R(H) ≤ R(|H k|)ₖ` by the Ramsey number of the targets' orders.
+Prove `graphRamseyNumber_mono`: for finitely many colours, if `H k ⊑ H' k` for every `k` and the
+targets `H' k` are finite, then `R(H) ≤ R(H')`. This is the monotonicity of the property in 0.1,
+with 0.2 to know that some `n` has the property for `H'`; without the finiteness hypotheses `R(H')`
+can be `0` because no `n` has it, and the inequality can fail. Prove `graphRamseyNumber_comp_equiv`:
+relabelling the colours by a bijection does not change the number. Monotonicity gives invariance
+under isomorphisms of the targets, and with 0.3 the bound `R(H) ≤ R(|H k|)ₖ` by the Ramsey number of
+the targets' orders.
 
-*Needs:* Mathlib `SimpleGraph.IsContained.trans`; Tau Ceti `TauCeti.ramseyNumber_comp_equiv` as
+*Needs:* 0.1, 0.2, 0.3; Tau Ceti `TauCeti.ramseyNumber_comp_equiv` as
 the model for relabelling.
 
 ### 0.5 The two-colour number
@@ -182,13 +194,14 @@ vertices against `Kₘ`, `R(Kₘ, T) ≥ (m − 1)(n − 1) + 1`.
 
 ### 1.2 Burr's bound and the chromatic surplus
 
-Define `chromaticSurplus G`, the least size of a colour class over all proper colourings of `G`
-with `χ(G)` colours (DS1 §5.15, [Bu2]). Prove
-`chromaticNumber_sub_one_mul_add_chromaticSurplus_le`: for connected `H` with `|H| ≥ s(G)`,
-`R(G, H) ≥ (χ(G) − 1)(|H| − 1) + s(G)`. The colouring: `χ(G) − 1` sets of `|H| − 1` vertices and
-one set of `s(G) − 1` vertices, colour `1` inside each set and colour `0` between sets. A copy of
-`G` in colour `0` would properly colour `G` with `χ(G)` colours and a class smaller than `s(G)`.
-`H` is called `G`-good when equality holds; 2.2 shows that every tree is `Kₘ`-good.
+Define `chromaticSurplus G`, the least size of a colour class over all proper colourings of `G` with
+`χ(G)` colours (DS1 §5.15, [Bu2]). Prove `chromaticNumber_sub_one_mul_add_chromaticSurplus_le`: for
+connected `H` with `|H| ≥ s(G)`, `R(G, H) ≥ (χ(G) − 1)(|H| − 1) + s(G)`. The colouring: `χ(G) − 1`
+sets of `|H| − 1` vertices and one set of `s(G) − 1` vertices, colour `1` inside each set and colour
+`0` between sets. A copy of `G` in colour `0` would properly colour `G` with `χ(G)` colours and a
+class smaller than `s(G)`. DS1 states the bound without the two hypotheses on `H`. The second is
+needed: `R(K_{3,3}, K₁) = 1`, while `χ(K_{3,3}) = 2` and `s(K_{3,3}) = 3` would give `3`. `H` is
+called `G`-good when equality holds; 2.2 shows that every tree is `Kₘ`-good.
 
 *Needs:* 1.0; Mathlib `SimpleGraph.Coloring.colorClass`.
 
@@ -217,7 +230,7 @@ neighbours in colour `1`, and 0.2 applied to that neighbourhood gives `T` in col
 **Checks.** `R(Pₙ, Kₘ) = (n − 1)(m − 1) + 1`; `R(K_{1,a}, Kₘ) = a(m − 1) + 1` (DS1 §5.5);
 `R(P₃, K₃) = 5`.
 
-*Needs:* 0.2, 1.1, 2.1.
+*Needs:* 0.2, 0.5, 1.1, 2.1.
 
 ## Layer 3: stars
 
@@ -320,8 +333,8 @@ have different colours, and `d(v)(n − 1 − d(v))` counts the pairs of differe
 ### 5.2 Goodman's bound
 
 Prove `goodman_bound`: `n(n − 1)(n − 5) ≤ 24 · monoTriangleCount G`, in `ℤ` (Goodman 1959). It
-follows from 5.1 and `d(n − 1 − d) ≤ ((n − 1)/2)²`, and is an equality exactly when `n` is odd and
-every degree is `(n − 1)/2`.
+follows from 5.1 and `d(n − 1 − d) ≤ ((n − 1)/2)²`, and for `n ≥ 1` it is an equality exactly when
+`n` is odd and every degree is `(n − 1)/2`.
 
 *Needs:* 5.1.
 
@@ -393,8 +406,10 @@ Prove `pathGraph_succ_isContained_iff`: `P_{k+1} ⊑ G` exactly when `G` has a p
 ### 7.1 The two-path bound
 
 Prove `graphRamseyNumber₂_pathGraph_le`: `R(Pₘ, Pₙ) ≤ m + n − 2` for `m, n ≥ 2`. Route
-(Gerencsér and Gyárfás, footnote on p. 168): fix a vertex `p`; among pairs of a path of colour `0`
-and a path of colour `1` that share only `p`, one of maximal total length covers every vertex.
+(Gerencsér and Gyárfás, footnote on p. 169): among all vertices `p` and all pairs of a path of
+colour `0` and a path of colour `1` that share only `p`, one of maximal total length covers every
+vertex. The maximum must range over `p` too: if every edge at `p` has colour `0` and every other
+edge colour `1`, the pairs at that `p` cover at most three vertices.
 
 *Needs:* 0.5, 7.0.
 
@@ -402,12 +417,13 @@ and a path of colour `1` that share only `p`, one of maximal total length covers
 
 Prove `graphRamseyNumber₂_pathGraph`: `R(Pₘ, Pₙ) = n + ⌊m/2⌋ − 1` for `2 ≤ m ≤ n` (Gerencsér and
 Gyárfás, Theorem 1, p. 168, there in edge counts; DS1 §5.1(a)). Upper bound, following the paper:
-induction on the longer path; take a longest path of colour `0`, and use conditions (i)–(iii) of
-the paper (p. 168) on the remaining vertices to extend it or to build a path of colour `1`. Lower
-bound: two disjoint cliques in colour `1`, on `n − 1` and on `⌊m/2⌋ − 1` vertices, with every
-edge between them in colour `0`. Every component of colour `1` has fewer than `n` vertices, and
-colour `0` is bipartite with a side of `⌊m/2⌋ − 1` vertices, so its paths have at most
-`2⌊m/2⌋ − 1 < m` vertices.
+induction on `n`, the longer path, which leaves the case where a longest path of colour `1` has
+`n − 1` vertices (for `m = n`, after exchanging the colours if necessary); conditions (i)–(iii) of
+the paper (p. 168), on how the remaining vertices are joined to that path, then build a copy of `Pₘ`
+in colour `0`. Lower bound: two disjoint cliques in colour `1`, on `n − 1` and on `⌊m/2⌋ − 1`
+vertices, with every edge between them in colour `0`. Every component of colour `1` has fewer than
+`n` vertices, and colour `0` is bipartite with a side of `⌊m/2⌋ − 1` vertices, so its paths have at
+most `2⌊m/2⌋ − 1 < m` vertices.
 
 **Checks.** `R(P₂, Pₙ) = n`; `R(P₃, P₃) = 3`; `R(P₄, P₄) = 5`.
 
@@ -439,7 +455,8 @@ Károlyi and Rosta, through Mathlib's `cycleGraph_isContained_iff` and 7.0.
 Prove `graphRamseyNumber₂_cycleGraph_of_even_of_even`. Lower bound: two disjoint cliques in colour
 `1`, on `n − 1` and on `m/2 − 1` vertices, with every edge between them in colour `0`. Every
 component of colour `1` has fewer than `n` vertices, and colour `0` is bipartite with a side of
-`m/2 − 1` vertices, so its cycles have at most `m − 2` vertices.
+`m/2 − 1` vertices, so its cycles have at most `m − 2` vertices. Upper bound: the proof of Károlyi
+and Rosta, as in 8.1.
 
 *Needs:* 0.5, 7.0.
 
@@ -448,7 +465,7 @@ component of colour `1` has fewer than `n` vertices, and colour `0` is bipartite
 Prove `graphRamseyNumber₂_cycleGraph_of_even_of_odd`. The colouring of 8.2 gives
 `n − 1 + m/2 − 1 < R`, since its argument does not use the parity of `n`. The bound `2m − 1` is
 1.1 applied to the odd cycle `Cₙ` against `Cₘ`, through symmetry (0.5):
-`R(Cₙ, Cₘ) ≥ (χ(Cₙ) − 1)(m − 1) + 1`.
+`R(Cₙ, Cₘ) ≥ (χ(Cₙ) − 1)(m − 1) + 1`. Upper bound: the proof of Károlyi and Rosta, as in 8.1.
 
 **Checks.** `R(C₃, C₃) = 6` (with 0.3 and Tau Ceti's `R(3, 3) = 6`); `R(C₄, C₄) = 6`;
 `R(C₃, Cₙ) = 2n − 1` for `n ≥ 4`; `R(C₄, Cₙ) = n + 1` for `n ≥ 6`; `R(C₆, C₆) = 8`
@@ -577,7 +594,9 @@ the Lean Pool definitions of Ramsey numbers are not imported.
   Bondy and P. Erdős, I and II*, Journal of Combinatorial Theory, Series B 15 (1973), 94–120,
   doi:10.1016/0095-8956(73)90035-X; G. Károlyi and V. Rosta, *Generalized and geometric Ramsey
   numbers for cycles*, Theoretical Computer Science 263 (2001), 87–98,
-  doi:10.1016/S0304-3975(00)00233-4. All three are in Elsevier's open archive.
+  doi:10.1016/S0304-3975(00)00233-4. All three are in Elsevier's open archive. The proof of Károlyi
+  and Rosta is the intended route for every row of the table in Layer 8, on the authority of DS1
+  §4.1.1(c), which credits it with the whole table; it has not been read for this roadmap.
 - The papers of Chvátal and Harary (1972), Harary (1972), Burr and Roberts (1973), Burr, Erdős and
   Spencer (1975), Burr (1981), Goodman (1959) and Schwenk (1972), and the papers on cycles and
   books above, are named as DS1 attributes the results; their statements here are DS1's, and no

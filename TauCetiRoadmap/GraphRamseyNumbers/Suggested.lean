@@ -5,8 +5,9 @@ import TauCeti.Combinatorics.Ramsey.Basic
 # Graph Ramsey numbers: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
-definitions they need; every definition has a real body. The README's Checks (small values such
+headline theorems and the interface lemmas they are stated through against the pinned Mathlib and
+Tau Ceti, each with `sorry`, together with the definitions they need; every definition has a real
+body. The README's Checks (small values such
 as `R(C₄, C₄) = 6` and the Goodman minimum counts) are not restated.
 
 A colouring of the edges of the complete graph on `Fin n` with colours in `K` is Mathlib's
@@ -106,12 +107,14 @@ theorem graphRamseyNumber₂_comm {V W : Type u} [Finite V] [Finite W] (G : Simp
     graphRamseyNumber₂ G H = graphRamseyNumber₂ H G := by
   sorry
 
-/-- 0.6 Against a single edge: `R(G, K₂) = |G|` for every finite `G`. -/
+/-- 0.6 Against a single edge: `R(G, K₂) = |G|` for every finite `G`. A boundary value, kept as a
+sanity check on the definition. -/
 theorem graphRamseyNumber₂_top_two {V : Type u} [Finite V] (G : SimpleGraph V) :
     graphRamseyNumber₂ G (⊤ : SimpleGraph (ULift.{u} (Fin 2))) = Nat.card V := by
   sorry
 
-/-- 0.6 Against an edgeless graph: `R(K̄ₘ, H) = m` whenever `H` has an edge. -/
+/-- 0.6 Against an edgeless graph: `R(K̄ₘ, H) = m` whenever `H` has an edge. A boundary value, kept
+as a sanity check on the definition. -/
 theorem graphRamseyNumber₂_bot_left {W : Type u} [Finite W] (m : ℕ) (H : SimpleGraph W)
     (hH : H ≠ ⊥) :
     graphRamseyNumber₂ (⊥ : SimpleGraph (ULift.{u} (Fin m))) H = m := by
