@@ -324,7 +324,7 @@ end ParameterEllipticity
 #check @TauCeti.isFredholm_iff_finite_ker_coker
 #check @ContinuousLinearMap.index_add_of_isCompactOperator
 #check @Continuous.index_eq_of_preconnectedSpace
-#check @LinearPMap.resolventSet
+#check @LinearPMap.continuousResolventSet
 #check @LinearPMap.resolvent
 #check @LinearPMap.HasCompactResolvent
 #check @TauCeti.HolderSpace

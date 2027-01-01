@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.Analysis.Convex.Sequence.Rationality
-import TauCeti.Analysis.Polynomial.Irreducible
+import TauCeti.Analysis.Polynomial.Irreducible.Complex
 import TauCeti.NumberTheory.NewtonPolygon.Slopes
 
 /-!
@@ -252,7 +252,8 @@ theorem card_outer_roots_brauer {n : ℕ} (hn : 0 < n) {c : ℕ → ℤ}
   sorry
 
 /-- **Brauer's criterion** (Prasolov, Theorem 2.2.6, p. 57, there for `n ≥ 2`): derived from
-the root location by `Polynomial.Monic.irreducible_of_card_outer_roots_eq_one`. -/
+the root location by
+`Polynomial.Monic.irreducible_of_card_filter_complex_roots_one_le_norm_eq_one`. -/
 theorem irreducible_of_brauer {n : ℕ} (hn : 0 < n) {c : ℕ → ℤ}
     (hc : AntitoneOn c (Set.Icc 1 n)) (hcn : 1 ≤ c n) :
     Irreducible (X ^ n - ∑ i ∈ Finset.Icc 1 n, C (c i) * X ^ (n - i) : ℤ[X]) := by
@@ -274,7 +275,7 @@ theorem irreducible_of_brauer {n : ℕ} (hn : 0 < n) {c : ℕ → ℤ}
       · rfl
     · intro h
       exact absurd (Finset.mem_Icc.mpr ⟨hn, le_rfl⟩) h
-  exact hmonic.irreducible_of_card_outer_roots_eq_one (by rw [h0]; omega)
+  exact hmonic.irreducible_of_card_filter_complex_roots_one_le_norm_eq_one (by rw [h0]; omega)
     (card_outer_roots_brauer hn hc hcn)
 
 /-! ## Layer 3: small values -/

@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.RingTheory.PowerSeries.Binomial
+import TauCeti.RingTheory.PowerSeries.Binomial.Basic
 
 /-!
 # Euler and Nörlund polynomials: suggested statements

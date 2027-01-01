@@ -1221,10 +1221,18 @@ basepoint in each component of the complement of the `α`-curves and of the `β`
 
 A diagram is nice when every region without a basepoint is a bigon or a square (Tau Ceti
 `TauCeti.HeegaardRegionSystem.IsNice`; Ozsváth–Stipsicz–Szabó, arXiv:0912.0830, Definition 3.1).
-Prove that on a nice diagram the domains counted by the hat differential
-`TauCeti.HeegaardRegionSystem.hatDifferential` are exactly the empty bigons and the empty rectangles
-(Propositions 6.9 and 6.10); Tau Ceti proves the consequence that on a nice weakly admissible
-diagram a nonzero coefficient joins generators differing in one or two coordinates
+The boundary of a region is followed after a choice of signs of the crossings compatible with the
+region labels, on a surface the geometric signs. In the rest of this layer a nice diagram is one
+with such signs for which, in addition, the boundary of every region without a basepoint is a single
+closed walk. This holds on every nice diagram on a surface, where these regions are discs. It is a
+hypothesis here because `IsNice` takes the Euler characteristics of the regions as given, so that by
+itself it does not exclude a square region that is an annulus with two corners on each boundary
+circle. (Tau Ceti states the condition as `TauCeti.HeegaardRegionSystem.IsConnectedCrossingSign`, at
+a later revision than the one pinned here.) Prove that on a nice diagram the domains counted by the
+hat differential `TauCeti.HeegaardRegionSystem.hatDifferential` are exactly the empty bigons and the
+empty rectangles (Propositions 6.9 and 6.10). Tau Ceti proves the consequence that on a
+weakly admissible diagram satisfying `IsNice` a nonzero coefficient joins generators differing in
+one or two coordinates
 (`TauCeti.HeegaardRegionSystem.IsNice.hammingDist_eq_one_or_eq_two_of_hatCoefficient_ne_zero`).
 Prove that the hat differential of a nice diagram squares to zero (Theorem 6.11); no admissibility
 hypothesis is needed, since by the identification above its coefficients count the finitely many

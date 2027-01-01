@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.GroupTheory.Coxeter.Bruhat
+import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 
 /-! # Combinatorial Kazhdan–Lusztig polynomials: target signatures
 

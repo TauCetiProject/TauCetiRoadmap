@@ -126,8 +126,9 @@ Section anchors that other roadmaps link to resolve as follows:
   `#the-smoothing-and-triangulation-comparison`, the section *The smoothing-and-triangulation
   comparison*: its item 1 (smooth triangulations, smooth implies PL) → Layer 11.3; its
   item 2 (PL implies Top) → Layer 1.6, through `TauCeti.PLGroupoid_le_continuousGroupoid`;
-  its item 3 (the Kirby–Siebenmann obstruction and the TOP/PL comparison) lies outside this
-  roadmap and outside GeometricTopology, Part II (Scope and ownership, below).
+  its item 3 (the Kirby–Siebenmann obstruction and the TOP/PL comparison) → Layer 11.6 for the
+  stable tangent classifier, `BPL → BTOP` and the class `ks`; the classification of PL structures
+  lies outside this roadmap and outside GeometricTopology, Part II (Scope and ownership, below).
 
 ## Conventions
 
@@ -713,6 +714,85 @@ along a PL homeomorphism of boundaries with PL collars produces a PL manifold, p
 `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`; Mathlib `HasGroupoid`,
 `ContinuousLinearEquiv`, finite-dimensional compactness.
 
+### 1.6a PL collars and marked control
+
+Let `K` be a finite combinatorial `n`-manifold on a vertex type `ι`, `n ≥ 1`, and give `|K|` the
+PL structure of §11.3 on `𝓡∂ n`: the chart at a vertex has the open star of that vertex as its
+source and is given, with its inverse, by maps that are PL in the coordinates of `ι → ℝ`; any two
+atlases of such charts are PL compatible, so this names one structure. Its boundary `∂|K|` is the
+realization of the boundary subcomplex (§11.3), a PL `(n − 1)`-manifold
+(`TauCeti.hasGroupoid_PLGroupoid_boundary`). Give `[0, 1]` Mathlib's charts
+(`instIccChartedSpace`) and prove that they form a PL atlas on `𝓡∂ 1`, their transition
+`t ↦ 1 − t` being affine, so that `∂|K| × [0, 1]` is a PL manifold
+(`TauCeti.hasGroupoid_PLGroupoid_prod`). Prove that the boundary has a PL collar: a PL embedding
+`c : ∂|K| × [0, 1] → |K|` with `c (x, 0) = x` whose image is a neighbourhood of `∂|K|`,
+constructed in the second derived subdivision as the simplicial neighbourhood of the boundary
+(Rourke–Sanderson, Chapter 2, Corollary 2.26, and Chapter 3, Corollary 3.17). The section
+constructs collars only for these realizations, as simplicial neighbourhoods; it states no collar
+theorem for other PL manifolds and none for smooth manifolds.
+
+For a subcomplex `L` that is a combinatorial `k`-manifold, `k ≤ n`, whose realization is a neat PL
+submanifold, meaning `|L| ∩ ∂|K| = ∂|L|` and the link pair in `(|K|, |L|)` of every point of
+`∂|L|` is the standard half pair, prove that there is such a collar with
+`c⁻¹ (|L|) = ∂|L| × [0, 1]`. For `1 ≤ k ≤ n` the standard half pair is, up to PL homeomorphism,
+the pair of links of `0` in `(Hⁿ, Hᵏ)`, where `Hⁿ = {x ∈ ℝⁿ : xₙ ≥ 0}` and `Hᵏ` is its
+intersection with the span of the last `k` coordinate vectors: a PL `(n − 1)`-ball `D` and a PL
+`(k − 1)`-ball `E ⊆ D` with `E ∩ ∂D = ∂E`. Route: at a point of `∂|L|` the cone on the link pair
+is a neighbourhood of the point in `(|K|, |L|)`, PL homeomorphic to a neighbourhood of `0` in
+`(Hⁿ, Hᵏ)`, where the vertical collar `h (x, t) = x + t eₙ` of `∂Hⁿ` has
+`h⁻¹ (Hᵏ) = ∂Hᵏ × [0, ∞)`; a point of `∂|K|` off the closed set `|L|` has a local collar missing
+`|L|`; and finitely many such local collars are assembled into one by the scheme of the proof of
+the pinned `TauCeti.IsLocallyCollared.isCollared`: attach the external collar `∂|K| × (−∞, 0]`,
+choose a PL partition of unity `φᵢ` subordinate to the domains of the local collars, and push
+along the lines of the `i`-th local collar by `aᵢ = φᵢ/4`. The pinned theorem supplies the scheme
+and not the maps: its push by a depth function `a` is `s ↦ a(x) + (1 − 2a(x)) s` at depths
+`0 ≤ s ≤ 1/2`, which need not be PL for a nonconstant depth function (for `a(x) = x/4` on
+`[0, 1]` it is `x/4 + s − xs/2`, affine on no open set). Here the push translates by `aᵢ(x)` at depths `s ≤ 0`
+and is the identity at depths `s ≥ 1/2`. In between, take a triangulation of a compact
+neighbourhood of the support of `φᵢ` in the domain of the `i`-th local collar on whose simplices
+`φᵢ` is affine, and one order of all its vertices; on each prism `σ × [0, 1/2]`, subdivided into
+simplices in that order as in Hatcher, *Algebraic Topology*, proof of Theorem 2.10, p. 112, the
+push is the simplicial map with `(v, 0) ↦ (v, aᵢ(v))` and `(v, 1/2) ↦ (v, 1/2)`. Since
+`aᵢ < 1/2`, the images of the simplices subdivide `{(x, s) : x ∈ σ, aᵢ(x) ≤ s ≤ 1/2}`, and the
+maps of two prisms agree on their common faces. Every push is then a PL homeomorphism that
+commutes with the projection of its chart to `∂|K|`, so it keeps `|L|` together with its external
+collar `∂|L| × (−∞, 0]` invariant.
+
+*Seam data for the gluing of §1.6.* The gluing target of §1.6 takes the PL collars as data and is
+not restated here. For it, with compact PL manifolds `M₁`, `M₂` of the same dimension, a PL
+homeomorphism `φ : B₁ → B₂` between unions of boundary components and supplied PL collars of `B₁`
+and `B₂`, also prove that the atlas of `M₁ ∪_φ M₂` restricts on the open subsets `M₁ ∖ B₁` and
+`M₂ ∖ B₂` to the given atlases and that the two inclusions are PL embeddings meeting in the image
+of `B₁`, the seam being read through the signed cylinder `B₁ × (−1, 1)` of the two collars
+(`TauCeti.IsCollar.glueHomeomorph`).
+
+*Needs:* §§1.6, 11.1, 11.1a and 11.3; Tau Ceti `TauCeti.hasGroupoid_PLGroupoid_boundary`,
+`TauCeti.isPLMap_subtypeVal_boundary`, `TauCeti.hasGroupoid_PLGroupoid_prod`,
+`TauCeti.IsLocallyCollared.isCollared`, `TauCeti.IsCollar.glueHomeomorph`; Mathlib
+`instIccChartedSpace`.
+
+**Checks.**
+
+- *Second, not first, derived.* Triangulate `[0, 1]²` by the two triangles on either side of the
+  diagonal from `(0, 0)` to `(1, 1)`. In the first derived subdivision every triangle has a vertex
+  of `K`, and all four lie on the boundary, so the simplicial neighbourhood of the boundary is the
+  whole square, a disc and not a collar. Take the barycentric first derived subdivision; in the
+  second, with the derived points of the simplices that meet the boundary without lying in it
+  placed on `∂[ε, 1 − ε]²` for small `ε > 0`, the collar is the closed annulus between the two
+  squares. With barycentres in the second as well, its inner frontier passes through
+  `(1/4, 1/4)` and `(7/12, 1/6)`, at distances `1/4` and `1/6` from the boundary, so it is no
+  square `∂[a, 1 − a]²`.
+- *Neatness is needed.* In `[−1, 1]²`, triangulated with the polygonal arc `L` from `(−1/2, 0)`
+  through `(0, −1)` to `(1/2, 0)` as a subcomplex, `|L|` meets the boundary at `(0, −1)`, which is
+  not an endpoint of the arc. No collar has `c⁻¹ (|L|) = ∂|L| × [0, 1]`, since
+  `c ((0, −1), 0) = (0, −1)` lies in `|L|`.
+- *The half pair is not a face pair.* For `n = 2` and `k = 1` the standard half pair is an arc
+  `D` with an interior point `E`, so `E ∩ ∂D = ∅ = ∂E`; an edge with one of its vertices, the
+  link pair at the end of an arc running along the boundary, has `E ∩ ∂D = E ≠ ∂E`.
+- *Seam data.* Gluing two copies of `[0, 1]` along `{1}` with the identity, with the collar
+  `t ↦ 1 − t` of `{1}` in each copy, gives `[0, 2]` with its standard PL structure, each inclusion
+  a PL embedding onto `[0, 1]` or `[1, 2]`, the two meeting in `{1}`.
+
 ### 1.7 Compact smooth surfaces
 
 Consume Layer 11.2.1 for the uniqueness up to isotopy of smooth structures on surfaces, the
@@ -875,6 +955,24 @@ simplicial complexes; Tau Ceti's Sard theorem (`ContMDiff.isMeagre_image_critica
 for item 3; native projectivization, Euclidean spaces, matrices and stereographic projection.
 The model and separation results serve later knot and JSJ applications without consuming their
 classifications.
+
+### 1.7.1a The surface disc test
+
+Prove that a finite simplicial complex whose realization is a connected compact PL `2`-manifold
+with nonempty boundary and Euler characteristic `1` is PL homeomorphic to the `2`-simplex, so
+that its boundary is one circle: by the classification of compact surfaces of §1.7, through the
+smoothing and the Hauptvermutung of §11.2.1, the surface is presented with `p` handles, `q`
+crosscaps and `r ≥ 1` boundary circles, and `χ = 2 − 2p − q − r = 1` (§1.7.1, item 2) forces
+`p = q = 0` and `r = 1`: it is the disc. Contractibility of the realization is not used, and for
+triangulated `2`-complexes that are not manifolds it does not suffice (the dunce hat of §11.5).
+
+*Needs:* §§1.7, 1.7.1, 11.2.1, 11.3.
+
+**Checks.**
+
+- The Möbius band has connected boundary and Euler characteristic `0`, and the annulus has
+  Euler characteristic `0` and two boundary circles; neither satisfies the hypotheses.
+- The cone on a triangulated circle is a disc with Euler characteristic `1`.
 
 ### 1.7.2 Mapping class groups of compact surfaces and Dehn twists
 
@@ -1138,6 +1236,167 @@ composition with open embeddings and products, prove:
   (`TauCeti.brownBicollaring 0`, through `LocallyFlat/Finite.lean`), so the sphere case has no
   connectedness hypothesis on the sphere.
 
+### 2.1a PL link pairs and PL local flatness
+
+For a finite triangulated pair `(K, L)`, `L` a subcomplex of `K`, and a point `x ∈ |L|`, the *link
+pair* at `x` is `(Lk_K′ v, Lk_L′ v)` for a subdivision `(K′, L′)` of the pair that has `x` as a
+vertex `v`. Prove its invariance: two triangulations of the same polyhedral pair give PL
+homeomorphic link pairs at `x`, and a PL homeomorphism of pairs defined near `x` carries the link
+pair at `x` to the link pair at its image (Rourke–Sanderson, Chapter 2, Lemma 2.19 and Corollary
+2.21, by common subdivision and comparison of small simplicial neighbourhoods). The pin has the
+step for one complex and one stellar move: the link of a vertex is stellar equivalent, hence PL
+homeomorphic, to the link of the corresponding vertex of the stellar subdivision (the vertex
+itself, or the new vertex when the starred face is that vertex); the pair form and arbitrary
+subdivisions are proved here.
+
+For `0 ≤ n ≤ m`, call `|L| ⊆ |K|` *PL locally flat* at `x` if some neighbourhood `U` of `x` in
+`|K|` has a PL homeomorphism onto a neighbourhood of `0` in `ℝ^m` that takes `x` to `0` and
+`U ∩ |L|` onto the part of the image in `ℝ^n × {0}`. For `1 ≤ n ≤ m`, call it *neatly PL locally
+flat* at `x` if the same holds with the half-space pair
+`(ℝ^(m−1) × [0, ∞), ℝ^(n−1) × {0} × [0, ∞))` in place of `(ℝ^m, ℝ^n × {0})`; near `x`, `|K|` is
+then a PL manifold with boundary and `|L|` meets that boundary exactly in its own boundary.
+Prove: `|L|` is PL locally flat at `x` iff the link pair at `x` is PL homeomorphic to the standard
+sphere pair `(∂Δ^m, ∂τ)` for an `n`-face `τ` of `Δ^m`; and `|L|` is neatly PL locally flat at `x`
+iff the link pair at `x` is PL homeomorphic to the standard ball pair `(c ∗ ∂Δ^(m−1), c ∗ ∂τ)`,
+the cone from a new vertex `c` on the standard sphere pair for an `(n−1)`-face `τ` of `Δ^(m−1)`,
+which is the link pair of `0` in the half-space pair. Its small ball meets the boundary of the
+large one only in its own boundary; for `n = 1`, `∂τ` is empty and the small ball is the cone
+point `c`, an interior point. Both directions pass through the closed star pair at `x`, the cone
+on the link pair, and the invariance above. PL local flatness or neat PL local flatness at every
+point of `|L|` implies that the inclusion `|L| → |K|` is topologically locally flat (§2.1), with
+the half-space tangential model of the neat variant of §2.1 when some point is neat. PL local
+flatness at every point is the local unknottedness of the PL bullets of §2.1, whose criterion by
+codimension is the "if" direction of the first equivalence followed by this implication. The
+topological converse is not a target.
+
+*Needs:* §§1.6, 2.1, 11.1, 11.1a; Tau Ceti `PreAbstractSimplicialComplex.link`,
+`PreAbstractSimplicialComplex.PLHomeomorphic`,
+`PreAbstractSimplicialComplex.exists_singleton_mem_stellarSubdivision_stellarEquivalent_link`,
+`PreAbstractSimplicialComplex.StellarEquivalent.plHomeomorphic`, `TauCeti.IsLocallyFlat`.
+
+**Checks.**
+
+- A straight edge through the interior of a triangulated `2`-disc: the link pair at an interior
+  point of the edge is a circle with two points, the standard pair.
+- The cone on a polygonal trefoil in `∂Δ⁴`: the link pair at the cone point is the trefoil pair
+  `(S³, K)`, which is not standard, its complement having non-abelian fundamental group.
+- *A neat edge and an edge in the boundary.* Subdivide the triangle `p q r`, with `p = (−1, 0)`,
+  `q = (0, 1)` and `r = (1, 0)`, at the midpoint `x = (0, 0)` of `p r` into the triangles `x p q`
+  and `x q r`, and take `L` the edge `x q`. The link pair at `x` is the arc `p q r` with its
+  interior point `q`, the standard ball pair for `m = 2`, `n = 1`, and `L` is neatly PL locally
+  flat at `x`. For the triangle `abc` and its edge `L = ab`, the link pair at `a` is
+  `([b, c], {b})`, an arc with an endpoint, which is not standard: removing the point disconnects
+  the arc only in the first case.
+  Neither form of local flatness holds at `a`, since every point of `ab` is a boundary point of
+  the triangle while the image of `ab` in either model contains interior points.
+
+### 2.1b Links at PL locally flat points of order complexes
+
+This section proves the vertex form of §2.1a in the realizations `|Δ P|` of order complexes of
+finite posets (§11.1b), without the invariance of links under subdivision. Charts are read in the
+ambient barycentric coordinates `(P → ℝ)`, as `PLHomeomorphic` reads them, and the models live in
+`Fin r → ℝ` with the sup norm, so the discs are cubes. A *PL chart* of `S ⊆ |Δ P|` onto
+`Z ⊆ ℝ^r` is a homeomorphism `S ≃ₜ Z` both of whose directions agree with ambient maps that are
+`TauCeti.IsPLOn` on the coordinate images. A pair `(X, A)` of subsets of `|Δ P|` is *PL locally
+flat in dimensions `(r, s)`* at `p`, `s ≤ r`, when for some open `U ∋ p` a PL chart of `X ∩ U`
+onto the open cube `(−1, 1)^r` sends `p` to `0` and `A ∩ U` exactly onto `ℝ^s × {0}`; it is a
+*standard `(r, s)` sphere pair* when a PL chart of `X` onto `∂[−1, 1]^r` carries `A` onto
+`∂[−1, 1]^r ∩ (ℝ^s × {0})`; a *PL `(r − 1)`-sphere* is a set with a PL chart onto `∂[−1, 1]^r`,
+the case `s = r` of a standard pair marked by all of itself. For `z ∈ P`, the *open star* of the
+vertex `z` is the set of points with positive weight at `z`; it is the open cone on the join of
+the *lower link* `|Δ (Iio z)|` and the *upper link* `|Δ (Ioi z)|`, and it contains the dual cell
+of `z`. Prove:
+
+- *Locality and invariance.* A flat chart shrinks into every open neighbourhood of `p`, by
+  restricting to a small cube and rescaling, so PL local flatness is a local property; and every
+  notion above is invariant under a homeomorphism `|Δ P| ≃ₜ |Δ Q|`, PL in both directions on the
+  sets involved, that carries the marked sets (§11.1b).
+- *Charts from cones.* If `Λ` is PL on `|Δ S|` for a set `S` of vertices and `(y, t) ↦ t • Λ y` is
+  a bijection of `|Δ S| × (0, ∞)` onto `ℝ^r ∖ {0}`, then `|Δ S|` is a PL `(r − 1)`-sphere, and a
+  marked set that is the preimage of `ℝ^s × {0}` under `Λ` makes it a standard `(r, s)` sphere
+  pair, by a pseudo-radial projection: subdivide so that `Λ`, its norm and its distance from
+  `ℝ^s × {0}` are affine on each simplex, and extend `u ↦ Λ u / ‖Λ u‖` linearly from the
+  vertices. In particular, if a continuous linear map `a : (P → ℝ) → ℝ^d` is injective on the
+  closed dual cell of `z` and sends the vertex `z` into the interior of its image, the upper link
+  of `z` is a PL `(d − 1)`-sphere.
+- *Standard links give flat charts.* If the upper link of `z` is a PL `(d − 1)`-sphere, the lower
+  link with the cells of a set `K ∋ z` is a standard `(r, s)` sphere pair, `K` is upward closed
+  below `z`, and on the open star `X` agrees with `|Δ P|` and `A` with the cells of `K`, then
+  coning the two link charts gives a PL chart of the open star onto the open set
+  `{(v, u) | ‖v‖ + ‖u‖ < 1}` of `ℝ^d × ℝ^r`, and `(X, A)` is PL locally flat in dimensions
+  `(d + r, d + s)` at every point of the dual cell of `z`.
+- *Links at flat vertices are standard.* If `(X, A)` is PL locally flat in dimensions `(r, s)` at
+  the vertex `z` and `X` agrees on the open star with the realization of the full subcomplex on a
+  set `M ∋ z`, then the link of `z` in `M`, marked by its points `y` with `(1 − t) z + t y ∈ A`
+  for all sufficiently small `t > 0`, is a standard `(r, s)` sphere pair. A PL map is affine on
+  the segments from a point near that point (the conical germ: Rourke–Sanderson, *Introduction to
+  Piecewise-Linear Topology*, Chapter 1, *Polyhedra and P.L. Maps*, where a PL map is defined by
+  this property on a star), so near `z` the chart is the cone on a map of the link that meets
+  every ray once and takes exactly the marked points into `ℝ^s × {0}`, and the charts from cones
+  apply. So a point with a PL chart onto the standard model has the link of the model: the PL
+  invariance of links, at vertices, needs no common subdivision.
+- *Links in standard sphere pairs.* A standard `(r, s)` sphere pair is PL locally flat in
+  dimensions `(r − 1, s − 1)` at every point of its marked set, and then `s ≥ 1`: near a point `q`
+  of the cube boundary, the boundary is `q` plus the cone `max_{i ∈ I} qᵢ wᵢ = 0` over the
+  coordinates `I` where `|qᵢ| = 1`. With `e_I = Σ_{i ∈ I} qᵢ eᵢ`, `m(w) = max_{i ∈ I} qᵢ wᵢ` and
+  `ℓ(w)` the mean of the `qᵢ wᵢ` over `I`, the piecewise linear shear `w ↦ w + (m(w) − ℓ(w)) e_I`
+  along `e_I`, with PL inverse `w ↦ w − (m(w) − ℓ(w)) e_I`, carries this cone onto the hyperplane
+  `ℓ = 0`, and a linear isomorphism carries that onto a coordinate hyperplane; both keep
+  `ℝ^s × {0}`, since `I ⊆ {1, …, s}` when `q` is marked. So the link of a marked vertex of a
+  standard `(r, s)` sphere pair is a standard `(r − 1, s − 1)` sphere pair.
+- *Desuspension.* Let every element of `Lo` lie below every element of `Up`, so that
+  `|Δ (Lo ∪ Up)|` is the join of `|Δ Lo|` and `|Δ Up|`. If `|Δ Up|` is a PL `(d − 1)`-sphere and
+  the join, marked by the join of `|Δ (K ∩ Lo)|` with `|Δ Up|`, is a standard `(r, s)` sphere pair,
+  then `d ≤ s` and `(|Δ Lo|, |Δ (K ∩ Lo)|)` is a standard `(r − d, s − d)` sphere pair, by
+  induction on `d` through the links of a maximal element of `Up`. With the links at flat
+  vertices: under the hypotheses of the flat charts on `X`, `K` and `A`, if the upper link of `z`
+  is a PL `(d − 1)`-sphere and `(X, A)` is PL locally flat in dimensions `(r, s)` at `z`, then
+  `d ≤ s` and the lower link pair of `z`, the lower link with the cells of `K`, is a standard
+  `(r − d, s − d)` sphere pair, the converse of the flat charts above.
+- *Flatness along the dual cell.* Under the hypotheses of the flat charts, without the lower link,
+  PL local flatness at one point of the dual cell of `z` is PL local flatness at the vertex `z`:
+  read the open star as the pairs `(v, u)` with `‖v‖ + Σ u < 1`, the dual cell being `u = 0`, and
+  move a point `(v₀, 0)` to `(0, 0)` by a PL push map of each fibre, the open ball of radius
+  `1 − Σ u`, onto itself, keeping `u` and so the marks.
+- *Star transport.* Two open stars whose lower links are the same poset and whose upper links are
+  PL spheres of one dimension are PL homeomorphic, carrying dual cell to dual cell and the cells
+  of sets upward closed below the vertices that agree on the lower link; so PL local flatness
+  along one dual cell is PL local flatness along the other. Likewise the realizations of two order
+  embeddings of one poset are linearly homeomorphic, so being a standard sphere pair depends only
+  on the poset.
+
+For a finite simplicial complex `K` with a subcomplex `L`, order the faces of `K` by reverse
+inclusion: then `|Δ P|` is the barycentric subdivision of `K`, the dual cell of a face `σ` is its
+open simplex (§11.1b), the upper link of `σ` is the barycentric subdivision of `∂σ`, a PL
+`(dim σ − 1)`-sphere, and the lower link pair of `σ` is the derived link pair `(Lk_K σ, Lk_L σ)`.
+So `|L|` is PL locally flat in `|K|` in dimensions `(m, n)` at a point of the open simplex of
+`σ ∈ L` iff `dim σ ≤ n` and `(Lk_K σ, Lk_L σ)` is a standard `(m − dim σ, n − dim σ)` sphere
+pair, and then at every point of that open simplex: the first equivalence of §2.1a at the points
+of `σ`, with the link pair of the simplex in place of that of a vertex of a subdivision
+(Rourke–Sanderson, Chapter 2, *Complexes*, for simplicial links and stars, and Chapter 4, *Pairs
+of Polyhedra and Isotopies*, for ball and sphere pairs; J. Hudson, *Piecewise Linear Topology*,
+W. A. Benjamin (1969)).
+
+*Needs:* §§1.6 and 11.1b; Tau Ceti `TauCeti.IsPLOn`, `TauCeti.IsPLWithinAt`,
+`TauCeti.IsPLOn.coneMap`, `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`,
+`AbstractSimplicialComplex.orderComplex`, `PreAbstractSimplicialComplex.PLHomeomorphic`.
+
+**Checks.**
+- *The barycentre of an edge.* For the faces of an edge `e = ab` ordered by reverse inclusion,
+  `|Δ P|` is `e` subdivided at its barycentre, the vertex `e`. Its upper link is the two points
+  `a` and `b`, a PL `0`-sphere (`d = 1`), and its lower link is empty, the empty standard `(0, 0)`
+  sphere pair `∂[−1, 1]⁰ = ∅`; so `e` is PL locally flat in itself in dimensions `(1, 1)` along
+  its open simplex, and desuspension returns `d = 1 ≤ s = 1` (by evaluation).
+- *An edge through a disc.* In the barycentric subdivision of the cone from `0` on the square
+  `1 2 3 4`, the edge `1 0 3` at the centre `0`: the link pair is a circle with two antipodal
+  points, the standard `(2, 1)` sphere pair, and the edge is PL locally flat in dimensions
+  `(2, 1)` at `0`, as in §2.1's PL criterion.
+- *A boundary vertex.* For the triangle `abc` and its edge `ab`, the link pair of the vertex `a`
+  is `([b, c], {b})`, an arc, which is no sphere pair, so `ab` is PL locally flat at `a` in no
+  dimensions (§2.1a).
+- *A trefoil cone.* The cone on a polygonal trefoil `K ⊂ ∂Δ⁴` has the trefoil pair `(S³, K)` as
+  link pair at the cone point, which is not standard, so the cone is not PL locally flat there.
+
 ### 2.2 The generalized Schoenflies theorem
 
 Prove Brown's theorem: for `n ≥ 1` and a bicollared embedding of `Sⁿ⁻¹` in `Sⁿ`, each of the
@@ -1236,7 +1495,8 @@ trefoil as the PL negative control and the cone on the unknot as its positive co
 Tau Ceti's locally flat embeddings, bicollars, Brown bicollaring and annulus statement;
 Layer 11.2 for the three-dimensional case of the annulus theorem; Tau Ceti's Schoenflies
 theorem on `S²` for comparison in dimension two.
-Also Layer 1.1 for the boundary manifold and Layer 1.6 for PL maps; Tau Ceti's smooth, neat and
+Also Layer 1.1 for the boundary manifold, Layer 1.6 for PL maps, Layers 11.1 and 11.1a for the
+link pairs of §2.1a and Layer 11.1b for the order complexes of §2.1b; Tau Ceti's smooth, neat and
 polygonal local flatness, two-sided bicollaring, collar theorem and `TauCeti.filledHull`;
 Mathlib's `Topology.IsEmbedding` API; Tau Ceti's van Kampen theorem for the trefoil group. The
 high-dimensional route of the annulus theorem, Kirby's stable homeomorphism theorem and
@@ -6023,6 +6283,12 @@ conjugacy class is finite, nonempty and connected under conjugation by simple el
 that conjugacy of braids is decided by it (Elrifai–Morton, op. cit.). Strand
 deletion, Milnor invariants and the Brunnian families are 4.12.1's, independent of these.
 
+The positive braid monoid, its embedding, `Δ_n`, the centre, the normal form and the super summit
+sets are the type `A` instances of GarsideTheory §§6.1–6.3 and GarsideTheory §§3.2 and 3.3, which
+prove them for every Artin group of spherical type; GarsideTheory §6.3 supplies the dictionary
+between positive permutation braids with their starting and finishing sets and simple elements
+with their left and right descents. They are obtained from there and are not proved a second time.
+
 *Braid words modulo moves.* The pinned `TauCeti.BraidWord.WordEquiv`, generated by Artin steps
 and free cancellation, is a congruence for concatenation (`TauCeti.BraidWord.WordEquiv.append`).
 Package the quotient of `TauCeti.BraidWord n` by it as a group, the inverse of a word being its
@@ -6052,7 +6318,8 @@ injective by `TauCeti.BraidWord.toBraid_eq_iff_wordEquiv` (Birman, Chapter 1) an
 
 *Needs:* Tau Ceti `TauCeti.BraidGroup`, `TauCeti.BraidGroup.sigma`, `TauCeti.BraidGroup.permHom`,
 `TauCeti.BraidWord`, `TauCeti.BraidWord.WordEquiv`, `TauCeti.BraidWord.toBraid`; Layer 4.2
-(closures).
+(closures); GarsideTheory §3.2; GarsideTheory §3.3; GarsideTheory §6.1; GarsideTheory §6.2;
+GarsideTheory §6.3.
 
 ### 4.12.1 Pure-strand deletion, Milnor invariants and complete Brunnian families
 
@@ -6335,10 +6602,11 @@ every convention of this layer.
 
 Layer 1 (surfaces, tubes, connected sums), Layer 2.2 (Schoenflies), Layer 3.3 (isotopy
 extension), Layer 5.1 (the exterior); Tau Ceti's knot-theory carriers; Mathlib's quandles and
-braid words; TypeAHeckeAlgebras H1, H2; TemperleyLieb Layers 2–6 (Layers 4–5 for 4.5.1, 4.5.3
+braid words; TypeAHeckeAlgebras Layers 1 and 2; TemperleyLieb Layers 2–6 (Layers 4–5 for 4.5.1, 4.5.3
 and 4.5.6, Layers 2–4 and 6 for 4.8.1); Subfactors §§3.1–3.3 (for 4.5.6); ReductiveGroups §11A
-(strand systems and the native braid group, for Layer 4.2.8). The signature statements about torus
-knots and unknotting numbers are Layer 6.2's and the surgery-theoretic unknotting-number theorems
+(strand systems and the native braid group, for Layer 4.2.8); GarsideTheory §§3.2, 3.3 and 6.1–6.3
+(normal forms, super summit sets, centres and the type `A` dictionary, for 4.12). The signature
+statements about torus knots and unknotting numbers are Layer 6.2's and the surgery-theoretic unknotting-number theorems
 are Layer 5.4's; both consume this layer.
 Mathlib's `PresentedMonoid`, `LaurentPolynomial` and matrices and the native presentations, moves,
 polynomials and knot-group declarations of the supplier contracts enter through 4.1–4.6; Layer 1.5's
@@ -8342,14 +8610,21 @@ of infinite fundamental group (orientable of genus at least one, or non-orientab
 fibre is bicollared and incompressible (`TauCeti.IsIncompressible`), `π₁` of the infinite cyclic
 cover injecting, and the manifold is irreducible, its universal cover being `ℝ³`, by the
 argument of the irreducibility bullet of 7.3; so the fibering theorem implies the Haken one.
-Prove that a space that fibers over the circle has `π₁` surjecting onto `ℤ`, so that a closed
-manifold with finite fundamental group is not virtually fibered.
+Prove that a space with a mapping-torus presentation whose fibre is path-connected has `π₁`
+surjecting onto `ℤ` (the hypothesis on the fibre is needed: `ℝ` is the mapping torus of the
+shift on the discrete space `ℤ` and is simply connected), so that a closed connected manifold
+with finite fundamental group is not virtually fibered. For the corollary, the fibre of a
+mapping-torus presentation of a compact connected manifold is compact and locally path-connected
+(its product with an open interval is open in the manifold), hence has finitely many components,
+each path-connected, which the monodromy permutes transitively; the manifold is the mapping
+torus of a power of the monodromy on one of them.
 
 - Agol's statements: `∀ M` closed hyperbolic, `IsVirtuallyFibered M`
   (`TauCeti.VirtualFiberingConjecture`); `VirtualHakenConjecture`; and for aspherical `M`,
   `IsVirtuallyHaken M`.
-- `FibersOverCircle M → ∃ x, Function.Surjective (π₁(M, x) → ℤ)`; `IsVirtuallyFibered M` implies
-  `π₁(M)` infinite.
+- For `p : MappingTorusPresentation M` with `PathConnectedSpace p.Fiber`: `∃ x` and a surjective
+  group homomorphism `π₁(M, x) →* ℤ`; for a compact connected manifold `M`,
+  `IsVirtuallyFibered M` implies `π₁(M)` infinite.
 
 **Checks.**
 - *Weeks homology.* The `(5, 1), (5, 2)` filling of the Whitehead link exterior has
@@ -8393,9 +8668,9 @@ manifold with finite fundamental group is not virtually fibered.
   identity of `Σ₂`), so it is virtually fibered through the identity cover
   (`TauCeti.FibersOverCircle.isVirtuallyFibered`); it is not hyperbolic (its `π₁` contains `ℤ²`),
   so the theorem's hypothesis is not necessary for its conclusion.
-- *Finite fundamental group.* `S³` is not virtually fibered: every connected finite cover of `S³`
-  is `S³`, whose `π₁` is trivial and does not surject onto `ℤ`; the lens space `L(5, 1)` likewise
-  has finite `π₁`.
+- *Finite fundamental group.* `S³` is not virtually fibered, by the corollary of 7.4, `S³` being
+  a closed connected manifold with finite `π₁` (every connected finite cover of `S³` is `S³`); the
+  lens space `L(5, 1)` likewise has finite `π₁`.
 - *"Virtually" is not removable.* A closed hyperbolic manifold with `b₁ > 0` need not fiber itself:
   there are closed hyperbolic manifolds with `b₁ = 1` that do not fiber.
 - *Cusped fibering.* Agol's Theorem 9.2 is stated for closed hyperbolic manifolds; the
@@ -8965,7 +9240,11 @@ compact-exterior formulation, with the meridian and longitude orientation laws i
 *Needs:* 4.1, 4.3.4, 4.4, 4.9, 4.11; 5.1–5.2 and 5.4 (the cyclic surgery theorem as stated);
 6.2; 8.1 (the Gordon–Luecke filling theorem as stated, for the knot-equivalence consequence only),
 8.2–8.5 and 8.5.1 (the relative JSJ theorem as stated) and 11.2, with 8.3.1's relative Haken and
-peripheral realization. Neither geometrization nor closed hyperbolization is a premise.
+peripheral realization.
+
+The section itself takes neither geometrization nor closed hyperbolization as a premise; the cyclic
+surgery theorem of 5.4 that it uses is proved in the GeometricTopologyPartII roadmap (its §9.1)
+from geometrization as 8.6 states it.
 
 ### 8.6 Geometrization and the Poincaré conjecture
 
@@ -10022,7 +10301,9 @@ The simplicial carriers, triangulability and the triangulation and Zeeman conjec
 Ceti's at the pin (*Simplicial complexes* under *From Tau Ceti*). This layer joins them to Layer
 1's PL manifolds, proves the two-dimensional, three-dimensional and smooth triangulation
 theorems, compares the topological, PL and smooth categories in dimensions two and three, and
-states Manolescu's theorem and Zeeman's conjecture.
+states Manolescu's theorem and Zeeman's conjecture. Layer 11.6 states, for FourManifolds, the
+stable tangent classifier and, under Kirby and Siebenmann's theorem `TOP/PL ≃ K(ℤ/2, 3)` as a
+hypothesis, the Kirby–Siebenmann class of topological manifolds.
 
 ### 11.1 The realization and its CW structure
 
@@ -10214,6 +10495,100 @@ the coordinates of the other vertices.
 - The complete graph `K₅` and the complete bipartite graph `K₃,₃` (dimension `1`) embed in `ℝ³` by
   the moment curve.
 
+### 11.1b Order complexes of finite posets
+
+For a partial order `P`, the pin has the order complex `AbstractSimplicialComplex.orderComplex P`,
+whose faces are the finite nonempty chains of `P`, and for a monotone map `f : P →o Q` the
+simplicial map `AbstractSimplicialComplex.orderComplexMap f`. Write `|Δ P|` for the realization of
+the order complex. This section builds the cell structure of `|Δ P|` indexed by `P` and the
+piecewise-linear comparisons of these realizations that respect it.
+
+*Dual cells.* The support of a point `x ∈ |Δ P|` is a finite nonempty chain, so it has a least
+element, the *least vertex* of `x`. The *dual cell* of `p ∈ P` is the set of points whose least
+vertex is `p`, the union of the open simplices of the chains with least element `p`. Prove that the
+dual cells partition `|Δ P|` and that the dual cell of `p` contains the vertex `p`, so that a set
+`A ⊆ P` is recovered from the union of the dual cells of its elements. For an upper set `A`, prove
+that this union is the realization of the full subcomplex on `A`, the points whose support lies in
+`A`, hence closed, and compact when `P` is finite; for a lower set `A` it is open. Prove that the
+closure of the dual cell of `p` is the realization of the full subcomplex on `Ici p`. For the face
+poset of a simplicial complex ordered by inclusion, `|Δ P|` is the barycentric subdivision and the
+dual cell of a face `σ` is its dual cell in the classical sense, the union of the open simplices of
+the barycentric subdivision whose least face is `σ` (Rourke–Sanderson, *Introduction to
+Piecewise-Linear Topology*, Chapter 2, derived subdivisions); ordered by reverse inclusion, it is
+the open simplex of `σ`.
+
+*Monotone maps.* For `f : P →o Q`, the realization of `orderComplexMap f` pushes barycentric weights
+forward along `f`, adding the weights of vertices with one image. Prove that it sends the least
+vertex of `x` to `f` of the least vertex, so it carries the dual cell of `p` into that of `f p`
+and the dual cells of `f⁻¹ A` into those of `A`. For finite `P` and `Q` it is the restriction of a
+continuous linear map `(P → ℝ) → (Q → ℝ)`, hence PL in ambient barycentric coordinates
+(`TauCeti.IsPLOn`, as in the pinned `PreAbstractSimplicialComplex.PLHomeomorphic`); an order
+isomorphism realizes to a homeomorphism that is PL in both directions and carries cells along it.
+
+*PL comparisons.* For finite posets `P` and `Q`, call a homeomorphism `H : |Δ P| ≃ₜ |Δ Q|`
+*bi-PL* when `H` and `H.symm` agree on the realizations with ambient maps that are PL on the
+coordinate images, the relation of `PLHomeomorphic`, and say that `H` *carries cells along*
+`f : P → Q` when the least vertex of `H x` is `f` of the least vertex of `x`. Prove that both
+notions are closed under identity, inverse (for a bijective `f`, along `f⁻¹`) and composition,
+and that for finite posets a homeomorphism whose forward map is PL is bi-PL, by the pinned inverse
+criterion for maps affine on the simplices of a finite cover.
+
+*Common subdivisions.* Let `B` and `C` be finite posets and `H : |Δ B| ≃ₜ |Δ C|` a bi-PL
+homeomorphism carrying cells along `f : B → C`. Prove that there are a finite poset `R`, a monotone
+`r : R →o B`, a bi-PL homeomorphism `A : |Δ R| ≃ₜ |Δ B|` carrying cells along `r`, and continuous
+linear maps `a : (R → ℝ) → (B → ℝ)` and `d : (R → ℝ) → (C → ℝ)` with `A` the restriction of `a` and
+`H ∘ A` the restriction of `d`; then `H ∘ A` carries cells along `f ∘ r`. Construct `R` from a
+finite subdivision `J` of the coordinate complex of `Δ B` on whose simplices `H` is affine
+(`TauCeti.IsPLOn.exists_isSubdivision_eqOn`): `R` is the face poset of `J` ordered by reverse
+inclusion, `|Δ R|` is the realization of the barycentric subdivision of `J`
+(`AbstractSimplicialComplex.barycentricSubdivisionRealizationHomeomorph`), and `r` sends a face to
+the least vertex of the carrier of its barycentre. This replaces a PL comparison by two maps linear
+in barycentric coordinates, the base case of the invariance of realizations of truss bundles under
+coarsening (Y. Wei, *Framed combinatorial constructions of embedded manifolds*, transfer thesis,
+Lemma 3.10).
+
+*Linear embeddings with one image.* For finite posets `P` and `Q`, a finite-dimensional real normed
+space `V` and continuous linear maps `φ : (P → ℝ) → V` and `ψ : (Q → ℝ) → V`, injective on the
+coordinates of `|Δ P|` and of `|Δ Q|` and with the same image there, prove that `ψ⁻¹ ∘ φ` is a
+bi-PL homeomorphism `|Δ P| ≃ₜ |Δ Q|`: `ψ` is a closed embedding of the compact realization, and
+the inverse of an injective PL map of a compact polyhedron is PL. It carries cells along `f` when
+any two points with one image have least vertices related by `f`. The statement holds for any two
+precomplexes with finitely many faces on finite vertex types, as `PLHomeomorphic`; it is the
+comparison step of the PL lift through a closed `1`-truss layer (Wei, *loc. cit.*).
+
+**Checks.**
+- *An edge.* For `P = {0 < 1}`, `|Δ P|` is an edge; the dual cell of `1` is the vertex `1` and that
+  of `0` is the edge without the vertex `1`, whose closure is the whole edge, the full subcomplex
+  on `Ici 0 = P`. The lower set `{0}` has open cells and the upper set `{1}` closed ones.
+- *A triangle.* For the face poset of a triangle `t` ordered by inclusion, the dual cell of `t` is
+  its barycentre, the dual cell of an edge `e` is the segment from the barycentre of `e` to that of
+  `t` without its endpoint at `t`, and the dual cell of a vertex `v` is its open star in the
+  barycentric subdivision, the quadrilateral with vertices `v`, the barycentres of the two edges at
+  `v` and that of `t`, without its two sides through the barycentre of `t`; ordered by reverse
+  inclusion, the dual cell of `t` is the open triangle.
+- *Monotonicity is needed.* For `P = {0 < 1}` and the two-element antichain `{a, b}`, the map
+  `0 ↦ a`, `1 ↦ b` sends the chain `{0, 1}` to `{a, b}`, which is not a chain, so it induces no
+  map of order complexes. Collapsing `P` to a point is monotone and sends both dual cells into the
+  one dual cell of the point.
+- *Bi-PL without carrying cells.* For `P = Q = {0 < 1}`, `ψ` the identity of `ℝ²` and `φ` the swap
+  of coordinates, the images agree and `ψ⁻¹ ∘ φ` is the flip of the edge. It is bi-PL but carries
+  cells along no map `f`: the vertices force `f 0 = 1` and `f 1 = 0`, the midpoint `f 0 = 0`.
+- *A non-linear comparison.* The PL homeomorphism `H` of the edge `|Δ {0 < 1}|` that fixes its
+  vertices and sends the midpoint to the point of weight `1/3` on `0` carries cells along the
+  identity but is not linear in barycentric coordinates. Subdividing at the midpoint `m`, `R` has
+  five elements, the vertices `0`, `m`, `1` and the edges `[0, m]`, `[m, 1]` of the subdivided edge,
+  each edge below its vertices, and `r` sends the vertex `1` to `1` and every other element to `0`.
+
+*Needs:* §1.6, §11.1; Tau Ceti `AbstractSimplicialComplex.orderComplex`,
+`AbstractSimplicialComplex.orderComplexMap`,
+`PreAbstractSimplicialComplex.SimplicialMap.realizationMap`,
+`PreAbstractSimplicialComplex.PLHomeomorphic`, `TauCeti.IsPLOn`,
+`TauCeti.IsPLOn.exists_isSubdivision_eqOn`,
+`AbstractSimplicialComplex.barycentricSubdivisionRealizationHomeomorph`,
+`TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`,
+`AbstractSimplicialComplex.isClosedEmbedding_restrictInclusion_realizationMap`; Mathlib
+`IsChain`, `IsUpperSet`, `IsLowerSet`, `closure`, `ContinuousLinearMap`.
+
 ### 11.2 Triangulations and PL structures in dimension three
 
 Prove Moise's theorems: every topological `3`-manifold is triangulable, `TauCeti.IsTriangulable`,
@@ -10264,8 +10639,9 @@ The theorems of this section carry the dimension bound `n ≤ 3`, and nothing is
 four-manifolds: in dimension four the existence statement of the PL form fails (the Check on the
 `E₈` manifold below). In dimension at least five the existence and the number of PL structures on
 a closed topological manifold are governed by the Kirby–Siebenmann obstruction, whose carriers (the
-stable tangent microbundle, `BTOP`, `BPL`) and theory lie outside this roadmap and outside
-GeometricTopology, Part II; they are no input of this layer.
+stable tangent microbundle, `BTOP`, `BPL`, the class `ks`) are stated in Layer 11.6; its
+classification of PL structures lies outside this roadmap and outside GeometricTopology, Part II.
+Neither is an input of this section.
 
 **Checks.**
 - *Dimension four is excluded.* `ℝ⁴` has uncountably many smooth structures and the `E₈` manifold
@@ -10297,7 +10673,7 @@ GeometricTopology, Part II; they are no input of this layer.
 - *The five-torus.* `T⁵` carries PL structures that are not PL homeomorphic (Kirby–Siebenmann,
   *Foundational Essays*, Essay V), so a uniqueness statement in all dimensions would be false: the
   dimension bound of the PL form is not removable, and the dimension-five phenomenon belongs to
-  the Kirby–Siebenmann obstruction theory, which lies outside this roadmap and outside
+  the Kirby–Siebenmann classification of PL structures, which lies outside this roadmap and outside
   GeometricTopology, Part II.
 - *Spheres.* `|∂Δⁿ⁺¹| ≃ₜ Sⁿ` natively
   (`AbstractSimplicialComplex.realizationStandardSuccSimplexBoundaryHomeomorphSphere`), so `Sⁿ` is
@@ -10452,13 +10828,13 @@ manifold.
   `5`-manifold triangulable without PL structure, and closed PL manifolds without smooth
   structure exist from dimension `8` on (Manolescu, *Lectures on the triangulation conjecture*,
   arXiv 1607.08163, §2, the diagram at its end). That `E8 × S¹` is triangulable is the
-  Galewski–Stern–Matumoto criterion, part of the TOP/PL comparison, which lies outside this
+  Galewski–Stern–Matumoto criterion, part of the TOP/PL comparison of structures, which lies outside this
   roadmap and outside GeometricTopology, Part II.
 - Recognizing a combinatorial sphere is undecidable in dimension at least five (Novikov).
 - Triangulable, combinatorially triangulable (PL) and smoothable are distinct predicates with
   implications only in one direction (this subsection gives smooth to PL, Layer 1.6 gives PL to
   topological). The Hauptvermutung fails for topological manifolds (Kirby–Siebenmann,
-  *Foundational Essays*, Essay IV, part of the TOP/PL comparison, which lies outside this roadmap
+  *Foundational Essays*, Essay IV, part of the TOP/PL comparison of structures, which lies outside this roadmap
   and outside GeometricTopology, Part II); a
   triangulation of a manifold need not be combinatorial (the double suspension of a homology
   sphere, Edwards and Cannon, as recorded in Kirby–Siebenmann; Check below); and the undecidability
@@ -10616,6 +10992,124 @@ For the additions: Tau Ceti `CollapsesTo`, the collapses of `Collapse/Cone.lean`
 `Collapse/Cylinder/Basic.lean`, `collapsible_orderedCylinder_top`; Mathlib `ContractibleSpace`;
 Layer 11.1 (glued homotopies and ordered cylinders).
 
+### 11.6 Topological microbundles, the stable tangent classifier and the Kirby–Siebenmann class
+
+This section belongs with the theory of topological manifolds, TopologicalManifolds Layers 1, 2
+and 5. It is stated here for FourManifolds, which uses it in its §§3.5, 3.6, 3.8 and 4.2; no
+other section of this roadmap needs it. Its proofs take the classification of principal bundles
+from GeneralizedCohomology §2.9, and CW approximation and obstruction theory from
+AlgebraicTopology §§4.10 and 8.9. Kirby and Siebenmann's theorem that `TOP/PL` is an
+Eilenberg–MacLane space `K(ℤ/2, 3)`, called (KS) below, is not proved in this roadmap
+(TopologicalManifolds proves it in its Layer 5): the class `ks` and every statement about it are
+made under (KS) as a hypothesis, which their consumers carry. Manifolds are Hausdorff and second
+countable, possibly with boundary. FNOP and Rudyak are the survey and the book so labelled under
+References.
+
+An `n`-dimensional **microbundle** over a space `B` is a pair of maps `i : B → E`, `p : E → B` with
+`p ∘ i = id` that is trivial near `i(B)`: each `b ∈ B` has open neighbourhoods `U` of `b` and `V` of
+`i(b)` and a homeomorphism `V ≃ U × ℝⁿ` carrying `i` to `u ↦ (u, 0)` and `p` to the projection. Two
+microbundles over `B` are equivalent when neighbourhoods of the images of `B` are homeomorphic
+compatibly with the inclusions and the projections (FNOP, Definition 6.15). The **tangent
+microbundle** of an `n`-manifold `M` without boundary is `M → M × M → M`, the diagonal followed by
+the first projection (FNOP, Definition 6.18). For `M` with boundary it is defined as the restriction
+of the tangent microbundle of `M ∪ (∂M × [0, 1))`, glued along `∂M = ∂M × 0`.
+
+`TOP(n)` is the group of homeomorphisms of `ℝⁿ` fixing `0`, with Tau Ceti's topology on
+homeomorphisms (`TauCeti.instTopologicalSpaceHomeomorph`), the compact-open topology of the map and
+its inverse, induced by `h ↦ (h, h⁻¹)`, which makes it a topological group
+(`TauCeti.instIsTopologicalGroupHomeomorph`). It is stabilized by `h ↦ h × id_ℝ` (FNOP, Definition
+6.3, which uses the compact-open topology of maps alone; the two topologies agree exactly when
+inversion is continuous for the latter). A topological `ℝⁿ`-bundle is a fibre bundle with fibre
+`ℝⁿ`, structure group `TOP(n)` and zero section. Prove Kister's theorem: an `n`-dimensional
+microbundle `(i, p)` over a topological manifold `B` has an open neighbourhood `F` of `i(B)` on
+which `p` is a topological `ℝⁿ`-bundle, with zero section `i` and underlying microbundle `(i, p)`.
+Two topological `ℝⁿ`-bundles over `B` with equivalent underlying microbundles are isomorphic (FNOP,
+Theorem 6.17).
+
+Let `BTOP(n)` be Milnor's classifying space `TauCeti.MilnorClassifyingSpace` of `TOP(n)`, with its
+principal bundle `TauCeti.MilnorBundleFiber`, let `BTOP(n) → BTOP(n + 1)` be the map
+`ContinuousMonoidHom.milnorClassifyingSpaceMap` of the stabilization, and let `BTOP` be the mapping
+telescope of these maps. Pulling back the associated `ℝⁿ`-bundle identifies `[B, BTOP(n)]` with the
+isomorphism classes of topological `ℝⁿ`-bundles over a paracompact Hausdorff space `B`, over which
+every bundle is numerable: this is GeneralizedCohomology §2.9's classification of numerable
+principal bundles, for the group `TOP(n)`, carried along the passage from a principal
+`TOP(n)`-bundle to its associated `ℝⁿ`-bundle (FNOP, Proposition 6.2 and its proof, for numerable
+bundles). The **tangent classifier** `τ_M : M → BTOP(n)`
+of an `n`-manifold `M` classifies Kister's bundle in its tangent microbundle; `τ_M` and its
+stabilization `M → BTOP` are unique up to homotopy (FNOP, Definition 6.18). Prove that `τ_M` is
+natural for open embeddings, and that a homeomorphism `f : M → N` satisfies `τ_N ∘ f ≃ τ_M`.
+
+A PL `ℝⁿ`-bundle is a topological `ℝⁿ`-bundle whose base and total space are polyhedra (Layer
+11.1), whose projection and zero section are PL, and which is PL trivial over each simplex (FNOP,
+Definition 6.9). `BPL(n)` is the classifying space of the realization of the simplicial group whose
+`k`-simplices are the PL automorphisms of the bundle `ℝⁿ × Δᵏ → Δᵏ` fixing the zero section. It
+classifies PL `ℝⁿ`-bundles (FNOP, Definition 6.11 and Proposition 6.13). The
+classifying map of its universal bundle, regarded as a topological bundle, is `BPL(n) → BTOP(n)`.
+These maps are compatible with stabilization, and `TOP/PL` is the homotopy fibre of their colimit
+`BPL → BTOP` (Rudyak, §2, diagram (2.6) and fibration (2.7)): the fibre `TauCeti.MappingPathFiber`
+of the endpoint map of its mapping-path replacement `TauCeti.MappingPathSpace`, which is a Hurewicz
+fibration (`TauCeti.MappingPathSpace.isHurewiczFibration_endpoint`) and so a Serre fibration
+(`TauCeti.IsHurewiczFibration.mem_serreFibrations`). Write `α` for this replacement, a fibration
+over `BTOP` whose total space deformation retracts onto `BPL`.
+(KS) is the statement that `TOP/PL` is a `K(ℤ/2, 3)` (Rudyak, Corollary 8.8), and the rest of this
+paragraph assumes it. The fibre of `α` is then path-connected and simply connected with
+`π₃ = ℤ/2`, on which `π₁(BTOP)` acts trivially since `ℤ/2` has no other automorphism, so the
+obstruction theory of AlgebraicTopology §8.9 applies to lifts through `α` of maps from CW
+complexes, and its only nonzero obstruction and difference groups are those with coefficients in
+`π₃`. The **universal Kirby–Siebenmann class** `ks ∈ H⁴(BTOP; ℤ/2)`, in singular cohomology
+(`TopCat.singularCohomology`), is the first obstruction to lifting a CW approximation of `BTOP`
+through `α`, carried to `BTOP` along the approximation, on which singular cohomology is an
+isomorphism (AlgebraicTopology §4.10); Rudyak, (20.1), obtains it as the characteristic class of
+`α`. For a CW complex `X`, a map `f : X → BTOP` lifts through `α` exactly when `f*ks = 0`, and the
+lifts up to vertical homotopy then form a torsor under `H³(X; ℤ/2)`, by the extension and
+difference criteria of AlgebraicTopology §8.9 over `X` and over `X × [0, 1]` relative to
+`X × {0, 1}` (Rudyak, §20, its opening paragraph). The **Kirby–Siebenmann class** of a topological
+manifold `M` is `ks(M) = τ_M*ks ∈ H⁴(M; ℤ/2)` for the stable `τ_M`
+(Rudyak, (20.2)). It vanishes when `M` has a PL structure, since the PL tangent bundle then lifts
+`τ_M` to `BPL` (Rudyak, §4 and Theorem 20.1).
+
+A **normal microbundle** of a submanifold `S ⊆ N` is a microbundle `S → E → S` with `E` a
+neighbourhood of `S` in `N` and `S → E` the inclusion; only a locally flat submanifold has one
+(FNOP, Definition 6.19). Prove that every topological `n`-manifold `M` has a proper locally flat
+embedding (`TauCeti.IsLocallyFlat`, neat in the sense of Layer 2.1) into some `ℝᵐ`, or into the
+half-space `ℝᵐ⁻¹ × [0, ∞)`, meeting its boundary exactly in `∂M`, when `∂M ≠ ∅`. For closed `M`
+the map `x ↦ (λᵢ(x) φᵢ(x), λᵢ(x))ᵢ` of a finite atlas `φᵢ` and a subordinate partition of unity
+`λᵢ` is one, being a graph over `φⱼ` where `λⱼ > 0`. For `m ≥ 2n + 5` the image has a normal
+microbundle, unique up to isotopy (Stern's theorem; FNOP, Theorem 6.20). Prove that a normal
+microbundle `ν` of `M ⊆ ℝᵐ` satisfies `τ_M ⊕ ν ≅ τ_ℝᵐ|_M`, which is trivial. Hence normal
+microbundles `ν`, `ν'` of embeddings into `ℝᵐ` and `ℝᵐ'` satisfy `ν ⊕ εᵐ' ≅ ν' ⊕ εᵐ`, and the
+**stable normal bundle** `ν_M : M → BTOP`, the stable inverse of `τ_M`, is unique up to homotopy
+(FNOP, Definition 6.22, for closed `M`).
+
+**Checks.**
+- *Euclidean space.* For `M = ℝⁿ` the map `(x, y) ↦ (x, y − x)` trivializes the whole tangent
+  microbundle `ℝⁿ × ℝⁿ`, so `τ_ℝⁿ` is null-homotopic and `ks(ℝⁿ) = 0`.
+- *Spheres.* `Sⁿ ⊆ ℝⁿ⁺¹` has the trivial line bundle as normal microbundle, through
+  `(x, t) ↦ (1 + t)x`, so the stable `τ_Sⁿ` and `ν_Sⁿ` are trivial. The unstable `τ_S²` is not, its
+  Euler number being `2`. Also `ks(Sⁿ) = 0`, since `H⁴(Sⁿ; ℤ/2) = 0` for `n ≠ 4` and `S⁴` is PL.
+- *Orientation.* A homeomorphism of `ℝ` fixing `0` is monotone and is joined to `±id` by straight
+  lines, so `O(1) → TOP(1)` is a homotopy equivalence and `BTOP(1) ≃ ℝP^∞`, which classifies the
+  open Möbius band as the nontrivial `ℝ`-bundle over `S¹`. With orientation-preserving
+  homeomorphisms only, `BTOP(1)` would be contractible and that bundle could not be classified.
+- *`E₈`.* Freedman's closed simply connected `4`-manifold with the even form `E₈` is spin, and
+  `ks = σ/8 = 1 mod 2` (FNOP, Theorem 9.2(4)). So its stable tangent microbundle has no PL
+  reduction, which agrees with its having no PL structure (Layer 11.2). A class `ks = 0` would
+  satisfy every vanishing statement above and is excluded by this case.
+- *With boundary.* For a compact connected `4`-manifold `M` with `∂M ≠ ∅`, Lefschetz duality with
+  `ℤ/2` coefficients gives `H⁴(M; ℤ/2) ≅ H₀(M, ∂M; ℤ/2) = 0` (Hatcher, *Algebraic Topology*,
+  Theorem 3.43), so `ks(M) = 0`. The Kirby–Siebenmann invariant of FNOP, §9.2, lies in
+  `H⁴(M, ∂M; ℤ/2) = ℤ/2` instead, and on the `E₈` manifold minus an open ball it is `1`: gluing
+  the ball back gives the `E₈` manifold, and the ball has invariant `0` (FNOP, Theorem 9.2(1), (4)
+  and (5)). So `ks(M)` is not that relative invariant.
+
+*Needs:* Tau Ceti `TauCeti.instTopologicalSpaceHomeomorph`,
+`TauCeti.instIsTopologicalGroupHomeomorph`, `TauCeti.MilnorClassifyingSpace`,
+`TauCeti.MilnorBundleFiber`, `ContinuousMonoidHom.milnorClassifyingSpaceMap`,
+`TauCeti.MappingPathSpace`, `TauCeti.MappingPathSpace.isHurewiczFibration_endpoint`,
+`TauCeti.MappingPathFiber`, `TauCeti.IsHurewiczFibration.mem_serreFibrations`,
+`TopCat.singularCohomology`, `TauCeti.IsLocallyFlat`; Mathlib `FiberBundle`, `SimplicialObject`;
+§§1.6, 2.1 and 11.1; GeneralizedCohomology §2.9; AlgebraicTopology §§4.10 and 8.9.
+
 ### Examples
 
 The boundary of the simplex as a combinatorial sphere; the seven-vertex torus and the six-vertex
@@ -10636,9 +11130,11 @@ for Layer 11.2.1; Mathlib CW complexes.
 Also Mathlib's simplicial-set realization and compactly generated spaces; the native realization,
 product, cellular-chain, finite-CW-type and connected-manifold declarations of the supplier
 contracts; Layer 1.6 (the PL groupoid and its forgetful
-map) for the PL form of Moise's theorem. The
-Kirby–Siebenmann obstruction theory lies outside this roadmap and outside GeometricTopology,
-Part II, and is no input of this layer.
+map) for the PL form of Moise's theorem. Layer 11.6 needs Layers 1.6, 2.1 and 11.1,
+GeneralizedCohomology §2.9, AlgebraicTopology §§4.10 and 8.9 and the pinned homeomorphism groups,
+Milnor classifier, mapping-path fibrations and singular cohomology, and no other section of this
+layer needs it. The Kirby–Siebenmann classification of PL structures lies outside this
+roadmap and outside GeometricTopology, Part II, and is no input of this layer.
 
 ## Downstream consumers
 
@@ -10647,7 +11143,9 @@ Part II, and is no input of this layer.
   constructions; the CW structure of a realization and its transport along homeomorphisms, which
   it also uses, are Tau Ceti's at the pin.
   It also uses Layer 11.1's polyhedra and, through the smooth triangulations of Layer 11.3, that
-  compact smooth manifolds have finite CW type. Nothing of AlgebraicTopology is consumed here.
+  compact smooth manifolds have finite CW type. In the other direction, Layer 11.6 consumes
+  AlgebraicTopology §§4.10 and 8.9 (CW approximation and relative obstruction theory); no section
+  of this roadmap needs Layer 11.6.
 - **ClassifyingSpaces** consumes Layer 11.1's polyhedra, their weak topology and the cellular
   chains of countable joins.
 - **CharacteristicClasses**, **GeneralizedCohomology**, **TopologicalKTheory**,
@@ -10691,7 +11189,9 @@ Part II, and is no input of this layer.
   determinant–Arf criterion, with 4.5.3's signed congruence `Δ_K(−1) ≡ 1 − 4·Arf(K) mod 8`),
   and Layer 6.2.1's vanishing of the knot Arf invariant on smoothly and topologically slice
   knots (item 5); it owns the four-dimensional theorems this roadmap states (the
-  dimension-four annulus theorem and Freedman's theorem).
+  dimension-four annulus theorem and Freedman's theorem). Its §§3.5, 3.6, 3.8 and 4.2 use Layer
+  11.6's stable tangent microbundle, Kirby–Siebenmann class and stable normal bundle; the class is
+  stated there under Kirby and Siebenmann's theorem `TOP/PL ≃ K(ℤ/2, 3)` as a hypothesis.
 - **TemperleyLiebOperatorAlgebras** consumes Layer 4.5.3's finite algebraic
   Clifford map, scalar trace, radical quotient, coordinate inclusions and braid phases, and
   Layer 4's Jones polynomial of braid closures; its §1.7 adds the analytic adjoint, the
@@ -10714,6 +11214,9 @@ Part II, and is no input of this layer.
 - **DehnSurgeryIntersectionGraphs** consumes Layers 1.5, 1.7.2, 2.1, 3.3, 4.11, 5.1–5.4, 8.1–8.4,
   11.2 and 11.2.1, and proves the Gordon–Luecke filling theorem that 5.3 and 8.1 state and
   Property P (5.3), as *Scope and ownership* records.
+- **SurgeryTheory** consumes Layers 1.3, 1.5, 1.6, 2.1, 3.3, 3.4 and 11.3. Its §1.2 states the
+  existence of PL collars on the boundary of a PL manifold, of which Layer 1.6a is the case of
+  the realization of a finite combinatorial manifold.
 - **GeometricTopology, Part II** consumes the foundational layers needed by each of its
   developments and owns the developments listed under *Scope and ownership*.
 - **InverseGaloisAndArithmeticFundamentalGroupsPartII** consumes Layer 3.12's weak
@@ -10739,6 +11242,12 @@ This roadmap owns the following, by layer.
   pinned forgetful map from PL to topological manifolds with the smooth-to-PL passage of Layer
   11.3, and, with Layer 11.3, the comparison of the pinned PL groupoid with the PL structures of
   combinatorial manifolds.
+- **Layer 1.6a.** PL collars of the boundary of a finite combinatorial manifold, as simplicial
+  neighbourhoods, their marked form for a neat PL submanifold, and the restriction and inclusion
+  statements for the gluing of Layer 1.6 with supplied PL collars. Regular neighbourhoods, the
+  uniqueness of PL collars and their existence on PL manifolds other than these realizations are
+  stated by SurgeryTheory §1.2; SurgeryTheory consumes this roadmap, which needs none of its
+  sections.
 - **Layer 2.** The structural theory of locally flat embeddings beyond what Tau Ceti has at
   the pins (composition and codimension-one collaring), Brown's generalized Schoenflies
   theorem, and the statement of the annulus theorem in every dimension.
@@ -10785,9 +11294,9 @@ This roadmap owns the following, by layer.
   nonexchange families with the five-strand cubic/Burau comparison (Layer 4.5.7); the genus,
   crossing, unknotting, bridge
   and braid-index minima, prime decomposition of knots and of non-split links, rational tangles
-  and two-bridge knots, torus knots and satellites, the Garside structure of braid groups, the
-  Morton–Franks–Williams bound, Kondo's realization theorem and exponential bounds on the
-  number of knot types.
+  and two-bridge knots, torus knots and satellites, the statements of the Garside structure of
+  braid groups (Layer 4.12), the Morton–Franks–Williams bound, Kondo's realization theorem and
+  exponential bounds on the number of knot types.
   It also owns the comparison of the pinned Gauss-code and PD-code presentations (Layer 4.2), the
   Seifert matrix of a diagram (Layer 4.4) and the agreement of the pinned Alexander, Jones and
   HOMFLY routes (Layers 4.4–4.6).
@@ -10964,7 +11473,12 @@ This roadmap leaves the following to other roadmaps.
   its own) and **TeichmullerGeometry** (Layer 3.1) take them from Layer 1.7.2 and compare
   homeomorphism with diffeomorphism classes through Layer 11.2.1. MordellLawrenceVenkatesh's
   positive twist turns left, which is `T_c⁻¹` in Layer 1.7.2's convention (a Check there).
-  **TypeAHeckeAlgebras** owns the Hecke algebras and the Ocneanu trace. **TemperleyLieb** owns the
+  **TypeAHeckeAlgebras** owns the Hecke algebras and the Ocneanu trace. **GarsideTheory** owns the
+  Garside structure of the Artin groups of spherical type, with their normal forms, centres and
+  super summit sets; Layer 4.12 takes the positive braid monoid with its embedding, `Δ_n`, the
+  centre, the normal form and the super summit sets of the braid groups from
+  GarsideTheory §§3.2, 3.3 and 6.1–6.3 and states them for `TauCeti.BraidGroup n`.
+  **TemperleyLieb** owns the
   Temperley–Lieb diagram category and linear category, the Temperley–Lieb algebras over a
   commutative ring, their diagram basis, the uniqueness of the Markov trace, the cellular
   semisimplicity theory and the Jones–Wenzl projections with their recursion and traces;
@@ -11040,19 +11554,18 @@ This roadmap leaves the following to other roadmaps.
 - **The Kirby–Siebenmann theorem** lies outside this roadmap and outside GeometricTopology, Part II:
   a closed topological manifold `M` of dimension at least five has a PL structure exactly when its
   class `ks(M) ∈ H⁴(M; ℤ/2)` vanishes, the PL structures up to concordance then forming a torsor
-  under `H³(M; ℤ/2)` (Kirby–Siebenmann, *Foundational Essays*, Essays IV and V). Its statement
-  needs the stable tangent microbundle of a topological manifold, the classifying spaces `BTOP`
-  and `BPL` and the obstruction to lifting the classifying map, which exist neither at the pins
-  nor in any roadmap this one cites. This roadmap states the comparison of structures that needs
+  under `H³(M; ℤ/2)` (Kirby–Siebenmann, *Foundational Essays*, Essays IV and V). Its carriers, the
+  stable tangent microbundle, `BTOP`, `BPL`, the class `ks` and its lifting criterion, and the stable
+  normal bundle are stated in Layer 11.6, the class `ks` and its lifting criterion under Kirby and
+  Siebenmann's theorem `TOP/PL ≃ K(ℤ/2, 3)` as a hypothesis, which this roadmap does not prove. That
+  section is what FourManifolds asks of this roadmap
+  for the stable tangent microbundle; it belongs with TopologicalManifolds, and no other section of
+  this roadmap needs it. The passage from lifts of the tangent classifier to PL structures is not
+  stated here. This roadmap states the comparison of structures that needs
   no obstruction class (Layers 1.6, 11.2 and 11.3: dimension at most three, through Moise's
   theorem); Part II does not take up the torus trick, topological microbundles, the
   Kirby–Siebenmann obstruction, the TOP/PL comparison or the smoothing of PL discs in smooth
-  `4`-manifolds. So neither supplies what FourManifolds asks of this roadmap for a topological
-  `n`-manifold: its tangent microbundle as an `ℝⁿ`-bundle with structure group `TOP(n)` and its
-  stable classifying map to `BTOP`, the map `BPL → BTOP` with the Kirby–Siebenmann class as the
-  obstruction to a stable PL reduction, and a proper locally flat embedding in some Euclidean
-  space with a stable normal microbundle, unique up to stable isomorphism. TopologicalManifolds,
-  which consumes this roadmap, owns them (its §§1.2, 1.3, 1.5, 2.2 and 5.2).
+  `4`-manifolds.
 - **Heegaard diagrams and surfaces.** Heegaard diagrams of closed `3`-manifolds (the attaching
   circles of complete disc systems on both sides), their handleslide, isotopy and stabilization
   moves and the connectivity of disc systems under slides are HeegaardFloer's (its §6.1) and
@@ -11098,7 +11611,8 @@ This roadmap leaves the following to other roadmaps.
   Also `Pregroupoid.groupoid`, `ModelWithCorners.IsBoundaryPoint`, the quadrant model
   `modelWithCornersEuclideanQuadrant`, `Manifold.IsSmoothEmbedding I J n f` with
   `Manifold.IsImmersion` in its chart normal form, `Matrix.orthogonalGroup (Fin n) ℝ` and
-  `LieGroup`; Mathlib's `analyticGroupoid` is not at the pin and is not used.
+  `LieGroup`; Mathlib's `analyticGroupoid` is not at the pin and is not used. For Layer 1.6a,
+  the two charts `instIccChartedSpace` of an interval `[a, b]` over `𝓡∂ 1`.
 - Riemannian geometry: `RiemannianBundle`, `IsRiemannianManifold`, `riemannianEDist`,
   `EMetricSpace.ofRiemannianMetric`, `MetricSpace.ofRiemannianMetric`, path length
   (`Mathlib/Geometry/Manifold/Riemannian/`).
@@ -11155,7 +11669,9 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   `TauCeti.IsProductCollarChart.diffeomorphProd` (`Boundary/Collar/Local.lean`,
   `Boundary/Collar/Diffeomorph.lean`); the collar predicates are in `Boundary/Collar/Global.lean`,
   and Brown's collaring theorem `TauCeti.IsLocallyCollared.isCollared` for a compact domain is in
-  `Boundary/Collar/Brown.lean`.
+  `Boundary/Collar/Brown.lean`. The signed cylinder of a seam, `TauCeti.IsCollar.glueHomeomorph`,
+  a homeomorphism from `S × (−1, 1)` onto an open neighbourhood of the seam in the pushout of two
+  collared attaching maps of `S`, is in `Boundary/Collar/Pushout.lean`.
 - **Gluing of atlases** (`Geometry/Manifold/Gluing.lean`): `TauCeti.chartedSpaceOfIsOpenEmbedding`
   builds a charted space and `IsManifold` instance from an open cover by manifolds with smooth
   transition maps.
@@ -11269,7 +11785,25 @@ Layer 5.1 adds the smooth structure of the pinned link exterior.
   comparison `TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact` on `ι → ℝ`
   (`Topology/PL/Compact.lean`)
   and the inverse criterion `TauCeti.isPiecewiseAffineOn_inverse_of_finite_simplex_cover`
-  (`Topology/PL/Inverse.lean`).
+  (`Topology/PL/Inverse.lean`); the PL structure on the boundary of a PL manifold over
+  `𝓡∂ (n + 1)`, `TauCeti.hasGroupoid_PLGroupoid_boundary`, and the PL inclusion of the boundary,
+  `TauCeti.isPLMap_subtypeVal_boundary` (`PLGroupoid/Boundary.lean`).
+- **Homeomorphism groups, Milnor's classifier and cohomology**, for Layer 11.6: the topology
+  `TauCeti.instTopologicalSpaceHomeomorph` on `X ≃ₜ Y`, the compact-open topology of the map and
+  its inverse (induced by `f ↦ (f, f⁻¹)` into `C(X, Y) × C(Y, X)`), a group topology on `X ≃ₜ X`
+  for locally compact `X` (`TauCeti.instIsTopologicalGroupHomeomorph`,
+  `Topology/Homeomorph/CompactOpen.lean`);
+  Milnor's `TauCeti.MilnorClassifyingSpace G` of a topological group, its numerable principal
+  bundle `TauCeti.MilnorBundleFiber G` with contractible total space, and the induced maps
+  `ContinuousMonoidHom.milnorClassifyingSpaceMap` (`Topology/FiberBundle/Principal/MilnorJoin/`);
+  the mapping-path replacement `TauCeti.MappingPathSpace` of a map, whose endpoint map is a
+  Hurewicz fibration (`TauCeti.MappingPathSpace.isHurewiczFibration_endpoint`), with fibre
+  `TauCeti.MappingPathFiber` (`Topology/Homotopy/MappingPath/`), and
+  `TauCeti.IsHurewiczFibration.mem_serreFibrations`
+  (`Topology/Homotopy/HurewiczFibration/Basic.lean`);
+  singular cohomology `TopCat.singularCohomology` (`AlgebraicTopology/Cohomology/Basic.lean`).
+  The pin does not have the classification of bundles by maps into the classifier, which
+  GeneralizedCohomology §2.9 states (*From TauCetiRoadmap.GeneralizedCohomology*, below).
 - **Locally flat embeddings** (`Geometry/Manifold/LocallyFlat/`): `TauCeti.IsSliceChart`,
   `TauCeti.IsSliceEmbedding`, `TauCeti.IsLocallyFlat F F' f` (slice charts with model `F × F'`)
   with restriction, composition with open embeddings and homeomorphisms on either side, and
@@ -11828,6 +12362,25 @@ positive half-twist. Layer 4.2.8 consumes it for smooth geometric braids, owning
 carrier, the smooth comparison, the calibration of that half-twist against the pinned closure
 and the reading of a braid word off a generic projection.
 
+### From TauCetiRoadmap.GarsideTheory
+
+§3.2: in the group of fractions of a Garside monoid with more than one element, so that `Δ ≠ 1`,
+every element is uniquely `Δ^p x₁ ⋯ x_r` with `p ∈ ℤ`, the `x_i` simple, different from `1` and
+`Δ`, and each consecutive pair left weighted, with `inf = p` and `sup = p + r`. §3.3: in such a
+group the super summit set of a conjugacy class is nonempty and finite, any two of its elements
+are joined by conjugations by simple elements inside it, and two elements are conjugate exactly
+when their super summit sets agree. §6.1: for a Coxeter matrix of spherical type the Artin monoid
+is a Garside monoid with Garside element `Δ`, it injects into the Artin group, which is its group
+of fractions, and `Δ²` is central. §6.2: for a Coxeter matrix of spherical type with connected
+Coxeter graph the centre of the Artin group is infinite cyclic, generated by `Δ` when conjugation
+by `Δ` fixes every generator and by `Δ²` otherwise. §6.3: the type `A` dictionary for
+`TauCeti.BraidGroup n`: the positive braid monoid and its embedding, the positive permutation
+braids as the simple elements, the starting and finishing sets as the left and right descents, so
+that a pair `(s, s')` is left weighted exactly when `S(s') ⊆ F(s)`, `Δ_n` as the image of the
+longest permutation, and the centre generated by `Δ_n²` for `n ≥ 3`. Layer 4.12 consumes them for
+`TauCeti.BraidGroup n`, with `n ≥ 2` for the normal form and `n ≥ 3` for the centre; nothing is
+assumed of them beyond these statements.
+
 ### From TauCetiRoadmap.SuccessiveMinima
 
 Layer 1: the successive minima `λ_i(L, K)` of a discrete full lattice `L` in a finite-dimensional
@@ -11836,6 +12389,26 @@ characterization by independent lattice vectors, and target 1.5 `exists_successi
 (a real basis of lattice vectors `b_i` with gauge `λ_i`, every lattice vector of gauge `< λ_i`
 lying in the span of the earlier `b_j`). Layer 7.3.1 consumes them for `E = ℂ` and `K` the closed
 unit disc, where the gauge is the norm.
+
+### From TauCetiRoadmap.GeneralizedCohomology
+
+§2.9: for every topological group `G`, isomorphism classes of numerable principal `G`-bundles over
+a space `B` correspond to homotopy classes of maps from `B` to the join classifier, naturally in
+`B` and in `G`. Layer 11.6 consumes it for `G = TOP(n)`, with the classifier taken to be the
+strong-coordinate Milnor join that the pin has as `TauCeti.MilnorClassifyingSpace`, and over
+paracompact Hausdorff bases, on which every bundle is numerable.
+
+### From TauCetiRoadmap.AlgebraicTopology
+
+§4.10: every path-connected space has a CW approximation, and a weak homotopy equivalence induces
+isomorphisms in singular cohomology. §8.9: for a Serre fibration whose fibres are path-connected
+and `n`-simple and a relative CW complex, the obstruction cocycle of a partial lift on the
+relative `n`-skeleton, with coefficients in the local system of the fibres' `π_n`, vanishes
+exactly when the lift extends over the `(n + 1)`-skeleton; difference cochains of two lifts that
+agree on the `(n − 1)`-skeleton, their realization, and the two extension criteria; and, for an
+`(n − 1)`-connected fibre, the independence of the first obstruction class from the choices.
+Layer 11.6 consumes them for `n = 3` and its fibration `α` with fibre `TOP/PL`, under its hypothesis
+(KS), to define `ks` and prove its lifting criterion.
 
 ## References
 
@@ -11883,10 +12456,15 @@ unit disc, where the gauge is the norm.
   809–824. E. Moise, *Geometric Topology in Dimensions 2 and 3*, Springer GTM 47 (1977),
   Theorems 35.3 and 36.2. R. H. Bing, *An alternative proof that 3-manifolds can be
   triangulated*, Ann. of Math. 69 (1959), 37–65.
+  J. Hudson, *Piecewise Linear Topology*, University of Chicago lecture notes, W. A. Benjamin,
+  New York–Amsterdam (1969), and Rourke–Sanderson, Chapter 4 (pairs of polyhedra and isotopies),
+  for the ball and sphere pairs of Layer 2.1b.
   Rourke–Sanderson also: Chapters 1–2 (polyhedra, PL maps, products) and Chapter 3 (links,
   combinatorial manifolds, collapse). Hatcher, *Algebraic Topology*, also: Section 2.2 and Theorem
   2.35 (cellular chains), Corollary 3.45 (Alexander duality, from the relative form Theorem 3.44),
-  Proposition 3.29 (a connected noncompact `n`-manifold has `Hᵢ = 0` for `i ≥ n`, for Layer 8.6).
+  Proposition 3.29 (a connected noncompact `n`-manifold has `Hᵢ = 0` for `i ≥ n`, for Layer 8.6),
+  and the proof of Theorem 2.10, p. 112 (the subdivision of a prism `Δⁿ × [0, 1]` into `n + 1`
+  simplices, for Layer 1.6a).
 - J. Matoušek, *Using the Borsuk–Ulam Theorem*, Universitext, Springer (2003; corrected printing
   2008), Section 1.6 (geometric realization of a `d`-dimensional complex in `ℝ^(2d+1)` by the
   moment curve, for Layer 11.1a).
@@ -12107,6 +12685,12 @@ unit disc, where the gauge is the norm.
   Stud. 88 (1977), Essays IV and V. I. Volodin, V. Kuznetsov, A. Fomenko, *The problem of
   discriminating algorithmically the standard three-dimensional sphere*, Russian Math. Surveys
   29:5 (1974), 71–172.
+- (FNOP) S. Friedl, M. Nagel, P. Orson, M. Powell, *A survey of the foundations of four-manifold
+  theory in the topological category*, arXiv 1910.07372v3: Proposition 6.2, Definitions 6.3, 6.9,
+  6.11, 6.15, 6.18, 6.19 and 6.22, Proposition 6.13, Theorems 6.17, 6.20 and 9.2 (Layer 11.6).
+  (Rudyak) Yu. B. Rudyak, *Piecewise linear structures on topological manifolds*, arXiv
+  math/0105047v2: §2 (diagram (2.6), fibration (2.7)), §4, Corollary 8.8, §20 ((20.1), (20.2),
+  Theorem 20.1) (Layer 11.6).
 - M. Brittenham, S. Hermiller, *Unknotting number is not additive under connected sum*,
   arXiv 2506.24088, Theorem 1.2, §2 and Corollary 2.2. P. Feller, *Gordian adjacency for
   torus knots*, Algebr. Geom. Topol. 14 (2014), 769–793, arXiv 1301.5248, Theorems 2–3.

@@ -16,8 +16,8 @@ The roadmap is README.md; this file is not the roadmap. It states the roadmap's 
 theorems against the pinned APIs. Projection-valued measures are Tau Ceti's
 `TauCeti.ProjValMeasure`, with diagonal measures `diag` and polarized complex measures
 `polarizedComplexMeasure`; resolvents, resolvent sets and spectra are Tau Ceti's
-`LinearPMap.resolvent`, `LinearPMap.resolventSet` and `LinearPMap.spectrum`, in the convention
-`R(z) = (zI − A)⁻¹`, and the shift `x ↦ z x − A x` on `dom A` is Tau Ceti's
+`LinearPMap.resolvent`, `LinearPMap.continuousResolventSet` and `LinearPMap.spectrum`, in the
+convention `R(z) = (zI − A)⁻¹`, and the shift `x ↦ z x − A x` on `dom A` is Tau Ceti's
 `LinearPMap.smulSub z A`; relative bounds are Tau Ceti's `LinearPMap.IsRelativelyBounded`, with
 `‖V x‖ ≤ a ‖x‖ + b ‖A x‖`; the Stone group of a self-adjoint `A` is the unitary
 `TauCeti.Semigroups.StronglyContinuousGroup` with complex generator `i • A`, that is
@@ -128,7 +128,7 @@ theorem commute_resolvent_iff_commute_stoneGroup {H : Type*}
     (A B : H →ₗ.[ℂ] H) (U V : TauCeti.Semigroups.StronglyContinuousGroup H)
     (hU : U.IsUnitary) (hV : V.IsUnitary)
     (hUA : U.complexGenerator hU = Complex.I • A) (hVB : V.complexGenerator hV = Complex.I • B)
-    (z w : ℂ) (hz : z ∈ A.resolventSet) (hw : w ∈ B.resolventSet) :
+    (z w : ℂ) (hz : z ∈ A.continuousResolventSet) (hw : w ∈ B.continuousResolventSet) :
     Commute (A.resolvent z) (B.resolvent w) ↔ ∀ s t : ℝ, Commute (U s) (V t) := by
   sorry
 
@@ -222,9 +222,10 @@ theorem resolventSet_alternatives_of_isClosed_symmetric
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (S : H →ₗ.[ℂ] H) (hdense : Dense (S.domain : Set H)) (hclosed : S.IsClosed)
     (hsym : S.IsFormalAdjoint S) :
-    (S.resolventSet = ∅ ∨ S.resolventSet = {z : ℂ | z.im < 0} ∨
-      S.resolventSet = {z : ℂ | 0 < z.im} ∨ {z : ℂ | z.im ≠ 0} ⊆ S.resolventSet) ∧
-    (IsSelfAdjoint S ↔ {z : ℂ | z.im ≠ 0} ⊆ S.resolventSet) := by
+    (S.continuousResolventSet = ∅ ∨ S.continuousResolventSet = {z : ℂ | z.im < 0} ∨
+      S.continuousResolventSet = {z : ℂ | 0 < z.im} ∨
+      {z : ℂ | z.im ≠ 0} ⊆ S.continuousResolventSet) ∧
+    (IsSelfAdjoint S ↔ {z : ℂ | z.im ≠ 0} ⊆ S.continuousResolventSet) := by
   sorry
 
 /-- Friedrichs extension with its extremal property (README §4.7, UO-D06): a densely defined
@@ -377,7 +378,7 @@ which does not affect compactness of the difference. -/
 theorem essentialSpectrum_eq_of_isCompactOperator_resolvent_sub {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (A B : H →ₗ.[ℂ] H) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) (z : ℂ)
-    (hzA : z ∈ A.resolventSet) (hzB : z ∈ B.resolventSet)
+    (hzA : z ∈ A.continuousResolventSet) (hzB : z ∈ B.continuousResolventSet)
     (hK : IsCompactOperator (A.resolvent z - B.resolvent z)) :
     essentialSpectrum A = essentialSpectrum B := by
   sorry
@@ -481,7 +482,8 @@ theorem existsUnique_tensorSum {H K : Type*}
       S = (S.domRestrict (Submodule.span ℂ {x | ∃ (a : A.domain) (b : B.domain),
         x = (((a : H) ⊗ₜ[ℂ] (b : K) : H ⊗[ℂ] K) : UniformSpace.Completion (H ⊗[ℂ] K))})).closure ∧
       IsSelfAdjoint S ∧
-      S.resolventSetᶜ = closure (A.resolventSetᶜ + B.resolventSetᶜ) := by
+      S.continuousResolventSetᶜ =
+        closure (A.continuousResolventSetᶜ + B.continuousResolventSetᶜ) := by
   sorry
 
 /-- Closed tensor product (README §6.2–§6.3, UO-F02–UO-F03): for self-adjoint `A` and `B`, the
@@ -500,7 +502,8 @@ theorem existsUnique_tensorProd {H K : Type*}
       P = (P.domRestrict (Submodule.span ℂ {x | ∃ (a : A.domain) (b : B.domain),
         x = (((a : H) ⊗ₜ[ℂ] (b : K) : H ⊗[ℂ] K) : UniformSpace.Completion (H ⊗[ℂ] K))})).closure ∧
       IsSelfAdjoint P ∧
-      P.resolventSetᶜ = closure (A.resolventSetᶜ * B.resolventSetᶜ) := by
+      P.continuousResolventSetᶜ =
+        closure (A.continuousResolventSetᶜ * B.continuousResolventSetᶜ) := by
   sorry
 
 /-- Stone group of a tensor sum (README §6.3, UO-F03): let `S` be the closed tensor sum of

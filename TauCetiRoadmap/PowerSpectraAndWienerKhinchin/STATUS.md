@@ -1,0 +1,39 @@
+<!--tauceti-status:v1 {"roadmap":"PowerSpectraAndWienerKhinchin","to_sha":"58c8fb57844d6e72b242340b412a83c4f991e3bb","ts":"2026-12-29T02:57:00Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"spectral measure of a filtered family, the mean-square differentiability criterion, the derivative process","state":"untouched"},{"id":"Layer 4","remaining":"the mean-square sampling theorem; the sinc Fourier-series limit and bound it needs appear to exist in Analysis/Fourier/RealFrequencySeries","state":"untouched"}],"readme_sha":"428d4f2b4f5871b00e315439b72c540e2ca02bd65cf11d404546a1f09865acac","roadmap":"PowerSpectraAndWienerKhinchin","to_sha":"58c8fb57844d6e72b242340b412a83c4f991e3bb"}-->
+# Status: PowerSpectraAndWienerKhinchin
+
+This file documents the status of the PowerSpectraAndWienerKhinchin roadmap up until `58c8fb5` (2026-12-29T02:57:00Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layers 1 and 2 are done: the spectral measure and spectral isometry, the periodogram, the Wiener–Khinchin theorem in its weak and pointwise forms, and atoms. Layer 3 (filters and mean-square derivatives) and Layer 4 (the sampling theorem for processes) have not begun.
+
+### Named results
+
+- **Representation of the autocovariance** — for a stationary family continuous at `0`, a finite measure `μ` satisfies `C(τ) = ∫ exp(2πiτξ) dμ(ξ)` exactly when it is the spectral measure (item 1.0). ([`IsInnerStationary.autocov_eq_integral_iff_eq_spectralMeasure`](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/SpectralMeasure.html#TauCeti.IsInnerStationary.autocov_eq_integral_iff_eq_spectralMeasure))
+- **The spectral isometry** — for `E` complete, a linear isometry from `L²(μ)` onto the closed span of the family that sends `ξ ↦ exp(2πitξ)` to `X t` (item 1.1). ([`IsInnerStationary.spectralIsometry`](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/SpectralMeasure.html#TauCeti.IsInnerStationary.spectralIsometry))
+- **The Wiener–Khinchin theorem, weak form** — the measures with the periodograms as densities converge weakly to the spectral measure as the observation time grows, with no hypothesis beyond mean-square continuity (item 2.1). ([`IsInnerStationary.tendsto_withDensity_periodogram`](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/WienerKhinchin.html#TauCeti.IsInnerStationary.tendsto_withDensity_periodogram))
+- **The Wiener–Khinchin theorem for integrable autocovariances** — the spectral measure then has the real, nonnegative density `𝓕C` ([`spectralMeasure_eq_withDensity_fourier`](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/WienerKhinchin.html#TauCeti.IsInnerStationary.spectralMeasure_eq_withDensity_fourier)), and the periodogram converges to it at every frequency (item 2.2). ([`IsInnerStationary.tendsto_periodogram`](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/WienerKhinchin.html#TauCeti.IsInnerStationary.tendsto_periodogram))
+- **Atoms from time averages** — the averages `T⁻¹ ∫₀ᵀ exp(−2πiνt) X t dt` converge in norm to the spectral image of the indicator of `{ν}`, whose squared norm is the atom `μ{ν}`. The averages of the modulated autocovariance [converge to `μ{ν}` itself](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/Atoms.html#TauCeti.IsInnerStationary.tendsto_average_exp_mul_autocov) (item 2.3). ([`IsInnerStationary.tendsto_average_exp_smul`](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/Atoms.html#TauCeti.IsInnerStationary.tendsto_average_exp_smul))
+
+### Notable definitions and infrastructure
+
+- **The spectral measure** — the Bochner measure of the time-reversed autocovariance, with the tone `exp(2πiνt) z` putting its atom at `+ν`. Every later statement is about this measure. ([`TauCeti.spectralMeasure`](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/SpectralMeasure.html#TauCeti.spectralMeasure))
+- **The periodogram and its Fejér formula** — the periodogram is an average of translates of the Fejér kernel against the spectral measure ([`periodogram_eq_integral_squaredSinc`](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/Periodogram.html#TauCeti.IsInnerStationary.periodogram_eq_integral_squaredSinc)). In the lag variable it is the Fourier transform of `C` times a triangle ([`periodogram_eq_fourier`](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/Periodogram.html#TauCeti.IsInnerStationary.periodogram_eq_fourier)). The first gives the weak form and the second the pointwise form. ([`TauCeti.periodogram`](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/Periodogram.html#TauCeti.periodogram))
+- **Spectral lines of unitary groups** — for an orbit `t ↦ U t v`, the spectral image of the indicator of `{ν}` is the projection of `v` onto the eigenspace. This connects the roadmap's atoms to ClassicalErgodicTheory's group picture. ([`IsUnitary.spectralIsometry_orbit_indicatorConstLp_singleton`](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/UnitaryGroup.html#TauCeti.Semigroups.StronglyContinuousGroup.IsUnitary.spectralIsometry_orbit_indicatorConstLp_singleton))
+
+### Roadmap coverage
+
+**Layers 1 and 2 are done.** Items 1.0, 1.1 and 2.0–2.3 are proved, and so are the examples: the tone, the random-phase cosine with its two half-mass lines, plane waves in `L²(μ)`, orbits of unitary groups, and the Lorentzian spectrum. The roadmap's counterexamples are proved too. Orthonormal noise shows that mean-square continuity is needed for the representation, the density formula and the atom formula. The unclosed span of plane waves shows that completeness is needed for the isometry and for weak convergence ([`not_forall_tendsto_integral_mul_periodogram`](https://taucetiproject.org/docs/TauCeti/Probability/StationaryProcess/WienerKhinchin.html#TauCeti.IsInnerStationary.not_forall_tendsto_integral_mul_periodogram)). As the README intends, Wiener's theorem on the atoms is not restated.
+
+**Layers 3 and 4 are untouched.** A search of the tree index finds no theorem on filtered families, no differentiability criterion, no derivative process and no sampling theorem for stationary families.
+
+## The frontier
+
+- **Linear filters (3.1)** — prove that filtering by an integrable `h` gives a stationary, continuous family with spectral measure `|𝓕h|² μ`, along with the cross-covariance formula. It needs only Layer 1, and the Fubini-through-`integral_inner` computations of the periodogram work are a template.
+- **Mean-square differentiability (3.2)** — for `E` complete, `X` is differentiable exactly when `∫ ξ² dμ < ∞`. This needs Fatou for one direction and a Cauchy argument for the other, the same pattern the atom averages already use.
+- **The derivative process (3.3)** — the derivative is stationary with spectral measure `(2πξ)² μ`, without completeness. It reuses the Fatou half of 3.2.
+- **The sampling theorem for band-limited processes (4.1)** — still open as a statement about processes. The analytic input may already be there: the partial sums of `∑ sinc(π(a − n)) e^{inx}` [converge to `e^{iax}` for `|x| < π`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RealFrequencySeries.html#TauCeti.tendsto_sum_sinc_mul_cexp), with a [uniform bound](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/RealFrequencySeries.html#TauCeti.exists_norm_sum_sinc_mul_cexp_le). That looks like the pointwise limit and domination the README's route derives from the sawtooth series, which would leave only dominated convergence against `μ`.

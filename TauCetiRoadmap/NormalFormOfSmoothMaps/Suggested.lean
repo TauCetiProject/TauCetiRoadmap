@@ -34,14 +34,11 @@ namespace TauCetiRoadmap.NormalFormOfSmoothMaps
 
 /-! ## Layer 1: generalized inverses -/
 
-/-- 1.1 A continuous linear map `T` has a *generalized inverse* if there is a continuous linear
+/- 1.1 A continuous linear map `T` has a *generalized inverse* if there is a continuous linear
 `S` with `T ∘ S ∘ T = T`. For maps between Banach spaces this says exactly that the kernel and
 the range of `T` are closed and topologically complemented (1.2). Diez–Rudolph call such
 operators *regular*, and operator theory also says *relatively regular*. -/
-def _root_.ContinuousLinearMap.HasGeneralizedInverse {R : Type*} [Semiring R] {E F : Type*}
-    [TopologicalSpace E] [AddCommMonoid E] [Module R E]
-    [TopologicalSpace F] [AddCommMonoid F] [Module R F] (T : E →L[R] F) : Prop :=
-  ∃ S : F →L[R] E, T ∘L S ∘L T = T
+#check @ContinuousLinearMap.HasGeneralizedInverse
 
 section Linear
 
@@ -50,24 +47,20 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {T : E →L[𝕜] F}
 
-/-- 1.1 A generalized inverse can be chosen reflexive: `S T S = S` as well. -/
-theorem _root_.ContinuousLinearMap.HasGeneralizedInverse.exists_reflexive
-    (hT : T.HasGeneralizedInverse) : ∃ S : F →L[𝕜] E, T ∘L S ∘L T = T ∧ S ∘L T ∘L S = S := sorry
+/- 1.1 A generalized inverse can be chosen reflexive: `S T S = S` as well. -/
+#check @ContinuousLinearMap.HasGeneralizedInverse.exists_reflexive
 
 /-- 1.1 The zero map has a generalized inverse. -/
 theorem hasGeneralizedInverse_zero : (0 : E →L[𝕜] F).HasGeneralizedInverse := ⟨0, by simp⟩
 
-/-- 1.1 A continuous left inverse is a generalized inverse. -/
-theorem _root_.ContinuousLinearMap.HasLeftInverse.hasGeneralizedInverse
-    (h : T.HasLeftInverse) : T.HasGeneralizedInverse := sorry
+/- 1.1 A continuous left inverse is a generalized inverse. -/
+#check @ContinuousLinearMap.HasLeftInverse.hasGeneralizedInverse
 
-/-- 1.1 A continuous right inverse is a generalized inverse. -/
-theorem _root_.ContinuousLinearMap.HasRightInverse.hasGeneralizedInverse
-    (h : T.HasRightInverse) : T.HasGeneralizedInverse := sorry
+/- 1.1 A continuous right inverse is a generalized inverse. -/
+#check @ContinuousLinearMap.HasRightInverse.hasGeneralizedInverse
 
-/-- 1.1 An isomorphism has a generalized inverse, its inverse. -/
-theorem _root_.ContinuousLinearMap.IsInvertible.hasGeneralizedInverse
-    (h : T.IsInvertible) : T.HasGeneralizedInverse := sorry
+/- 1.1 An isomorphism has a generalized inverse, its inverse. -/
+#check @ContinuousLinearMap.IsInvertible.hasGeneralizedInverse
 
 /-- 1.1 Composing on the left with an equivalence does not change whether a generalized inverse
 exists. -/
@@ -79,10 +72,8 @@ exists. -/
 theorem hasGeneralizedInverse_comp_equiv_iff (e : G ≃L[𝕜] E) :
     (T ∘L (e : G →L[𝕜] E)).HasGeneralizedInverse ↔ T.HasGeneralizedInverse := sorry
 
-/-- 1.1 Generalized inverses of the factors give one of the product map. -/
-theorem _root_.ContinuousLinearMap.HasGeneralizedInverse.prodMap {G' : Type*}
-    [NormedAddCommGroup G'] [NormedSpace 𝕜 G'] {T' : G →L[𝕜] G'} (hT : T.HasGeneralizedInverse)
-    (hT' : T'.HasGeneralizedInverse) : (T.prodMap T').HasGeneralizedInverse := sorry
+/- 1.1 Generalized inverses of the factors give one of the product map. -/
+#check @ContinuousLinearMap.HasGeneralizedInverse.prodMap
 
 /-- 1.2 A generalized inverse exists exactly for strict maps with complemented kernel and
 range. -/
@@ -163,19 +154,15 @@ theorem eq_generalizedInverse_of_reflexive {S : F →L[𝕜] E} (h₁ : T ∘L S
     S = generalizedInverse ⟨S, h₁⟩ (isTopCompl_of_reflexive h₁ h₂).1
       (isTopCompl_of_reflexive h₁ h₂).2 := sorry
 
-/-- 1.4 Mathlib's quasi-inverse of a Fredholm package is a generalized inverse. -/
-theorem _root_.ContinuousLinearMap.FredholmPackage.comp_quasiInverse_comp
-    (pkg : ContinuousLinearMap.FredholmPackage T) : T ∘L pkg.quasiInverse ∘L T = T := sorry
+/- 1.4 Mathlib's quasi-inverse of a Fredholm package is a generalized inverse. -/
+#check @ContinuousLinearMap.FredholmPackage.comp_quasiInverse_comp
 
-/-- 1.4 An operator with a Fredholm package has a generalized inverse, over any field. -/
-theorem _root_.ContinuousLinearMap.FredholmPackage.hasGeneralizedInverse
-    (pkg : ContinuousLinearMap.FredholmPackage T) : T.HasGeneralizedInverse :=
-  ⟨pkg.quasiInverse, pkg.comp_quasiInverse_comp⟩
+/- 1.4 An operator with a Fredholm package has a generalized inverse, over any field. -/
+#check @ContinuousLinearMap.FredholmPackage.hasGeneralizedInverse
 
-/-- 1.4 Fredholm operators have a generalized inverse. `CompleteSpace 𝕜` is the hypothesis of
+/- 1.4 Fredholm operators have a generalized inverse. `CompleteSpace 𝕜` is the hypothesis of
 Mathlib's `IsFredholm.closedComplemented_range`. -/
-theorem _root_.ContinuousLinearMap.IsFredholm.hasGeneralizedInverse [CompleteSpace 𝕜]
-    (hT : T.IsFredholm) : T.HasGeneralizedInverse := sorry
+#check @ContinuousLinearMap.IsFredholm.hasGeneralizedInverse
 
 end Linear
 
@@ -185,10 +172,10 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- 1.4 Operators of finite rank have a generalized inverse: Tau Ceti's
-`ContinuousLinearMap.exists_comp_comp_eq_self`. -/
+`ContinuousLinearMap.hasGeneralizedInverse_of_finiteDimensional_range`. -/
 theorem hasGeneralizedInverse_of_finiteDimensional_range (T : E →L[𝕜] F)
     [FiniteDimensional 𝕜 T.range] : T.HasGeneralizedInverse :=
-  T.exists_comp_comp_eq_self
+  ContinuousLinearMap.hasGeneralizedInverse_of_finiteDimensional_range T
 
 /-- 1.4 Operators with finite-dimensional source have a generalized inverse. -/
 theorem hasGeneralizedInverse_of_finiteDimensional_domain [FiniteDimensional 𝕜 E]
@@ -405,16 +392,23 @@ theorem contDiffOn_lyapunovSchmidtChart_symm {f : E → F} {a : E} {n : ℕ∞ω
     ContDiffOn 𝕜 n (lyapunovSchmidtChart hf hT hC hQ).symm
       (lyapunovSchmidtChart hf hT hC hQ).target := sorry
 
-/-- 2.4 Tau Ceti's Fredholm normal-form coordinates are the Lyapunov–Schmidt map for the
+/- 2.4 Tau Ceti's Fredholm normal-form coordinates are the Lyapunov–Schmidt map for the
 package's complements, followed by the affine isomorphism `y ↦ (pr_range (f a + T y), pr_ker y)`
 onto `decCodom.X₁ × decDom.X₀`. -/
-theorem _root_.ContinuousLinearMap.FredholmPackage.normalFormMap_eq
-    (pkg : ContinuousLinearMap.FredholmPackage T) (hC : T.ker.IsTopCompl pkg.decDom.X₁)
-    (hQ : pkg.decCodom.X₀.IsTopCompl T.range) (f : E → F) (a x : E) :
+#check @ContinuousLinearMap.FredholmPackage.normalFormMap_eq
+
+omit [CompleteSpace E] in
+/-- 2.4 The same statement at a point, for the `lyapunovSchmidtMap` of 2.2. -/
+theorem normalFormMap_apply_eq (pkg : ContinuousLinearMap.FredholmPackage T)
+    (hC : T.ker.IsTopCompl pkg.decDom.X₁) (hQ : pkg.decCodom.X₀.IsTopCompl T.range) (f : E → F)
+    (a x : E) :
     pkg.normalFormMap f a x =
       (pkg.decCodom.proj (f a + T (lyapunovSchmidtMap f a pkg.hasGeneralizedInverse hC hQ x)),
         pkg.decDom.X₀.projectionOntoL pkg.decDom.X₁ pkg.decDom.isTopCompl.symm
-          (lyapunovSchmidtMap f a pkg.hasGeneralizedInverse hC hQ x)) := sorry
+          (lyapunovSchmidtMap f a pkg.hasGeneralizedInverse hC hQ x)) := by
+  rw [pkg.normalFormMap_eq, map_add]
+  exact Prod.ext (congrArg (pkg.decCodom.proj (f a) + ·) (pkg.normalFormEquivL_fst _))
+    ((zero_add _).trans (pkg.normalFormEquivL_snd _))
 
 end OneSided
 
@@ -767,19 +761,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {X Y : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X]
   [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [CompleteSpace Y]
 
-omit [CompleteSpace X] [CompleteSpace Y] in
-/-- 5.2 The kernel of the transverse component of `T` relative to `Z` is the preimage of `Z`. -/
-theorem _root_.ContinuousLinearMap.ker_projectionOntoL_comp (T : X →L[𝕜] Y)
-    {W Z : Submodule 𝕜 Y} (h : W.IsTopCompl Z) :
-    (W.projectionOntoL Z h ∘L T).ker = Z.comap (T : X →ₗ[𝕜] Y) := by
-  ext x; simp
+/- 5.2 The kernel of the transverse component of `T` relative to `Z` is the preimage of `Z`. -/
+#check @ContinuousLinearMap.ker_projectionOntoL_comp
 
-/-- 5.2 Linear transversality: the transverse component of `T` relative to `Z` is a split
+/- 5.2 Linear transversality: the transverse component of `T` relative to `Z` is a split
 surjection exactly when `T.range + Z` is everything and `T⁻¹ Z` is complemented. -/
-theorem _root_.ContinuousLinearMap.hasRightInverse_projectionOntoL_comp_iff (T : X →L[𝕜] Y)
-    {W Z : Submodule 𝕜 Y} (h : W.IsTopCompl Z) :
-    (W.projectionOntoL Z h ∘L T).HasRightInverse ↔
-      T.range ⊔ Z = ⊤ ∧ (Z.comap (T : X →ₗ[𝕜] Y)).ClosedComplemented := sorry
+#check @ContinuousLinearMap.hasRightInverse_projectionOntoL_comp_iff
 
 end Transversality
 

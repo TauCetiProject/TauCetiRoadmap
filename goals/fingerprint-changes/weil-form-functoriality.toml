@@ -1,0 +1,13 @@
+[[section]]
+key = "ModularityAndLanglandsExtensions.5.2"
+from_fp = "c68728c9ffd8"
+to_fp = "18d19cd9a574"
+fp_rule = 1
+kind = "strengthened"
+
+[[section]]
+key = "ModularityAndLanglandsExtensions.5.6"
+from_fp = "c8b95e9dd772"
+to_fp = "7b3199520fc2"
+fp_rule = 1
+kind = "strengthened"
