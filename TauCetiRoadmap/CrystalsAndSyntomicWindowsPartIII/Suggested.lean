@@ -180,7 +180,7 @@ every surjective `K`-algebra map `q : T → P` whose kernel lies in `pT`, the ma
 `G(q) : G(T) → G(P)` is onto. -/
 def IsArcLiftable {K : Type u} [CommRing K] (G : Over (Spec (CommRingCat.of K))) (p : ℕ) : Prop :=
   ∀ (T P : Type u) [CommRing T] [Algebra K T] [CommRing P] [Algebra K P] (q : T →ₐ[K] P),
-    IsWeaklyComplete p T → Function.Surjective q → RingHom.ker q ≤ Ideal.span {(p : T)} →
+    IsWeaklyComplete p T → Function.Surjective q → RingHom.ker (q : T →+* P) ≤ Ideal.span {(p : T)} →
       Function.Surjective (Points.map (G := G) q)
 
 /-- **4.4 (a).** `v ∈ R^I` is a weak logarithm at `p` of `x ∈ G(R)` if `p` divides every `vᵢ` and,
