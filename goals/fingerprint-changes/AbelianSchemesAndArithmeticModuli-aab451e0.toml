@@ -141,3 +141,11 @@ to_fp = "b1b8f3ee348b"
 fp_rule = 1
 kind = "editorial"
 note = "Only the layer dependency summary gains references explicitly scoped to the new, separately tracked A4.15; the existing layer introduction and requirements are unchanged."
+
+[[section]]
+key = "GaussManinAndKatzPCurvature.2.4"
+from_fp = "ae1656722cf9"
+to_fp = "f491d3b70eb8"
+fp_rule = 1
+kind = "editorial"
+note = "The statements, checks and needs of this section are unchanged. The new section 2.5 is added after it at the end of the layer, so the horizontal rule that closes the layer now follows 2.5 and no longer belongs to this section's text."
