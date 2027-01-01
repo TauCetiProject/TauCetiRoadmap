@@ -25,7 +25,8 @@ energies and equilibria of spheres, the potentials of uniform balls and their en
 Newton's theorem, the polyharmonic case `s = d − 2n`, and radial Coulomb equilibria with a field
 that is infinite beyond a radius (§1.5); quadratic growth (§1.6); the tails, boundary layer,
 gradient and entropy bounds, the case `d = 2` and the expansion of the thermal approximation (§1.7);
-equicoercivity (§2.1); the law of large numbers and the propagation of chaos (§2.2); the exact laws
+equicoercivity (§2.1); the law of large numbers, the propagation of chaos and the bridge to the
+Ginibre ensemble, whose proof uses RandomMatrices §5.4's eigenvalue density (§2.2); the exact laws
 for general homogeneous `V` and `W` and the Gaussian factorization of the centre of mass, stated
 here for the gas and through the Gaussian factor (§2.3); and the density of the ordered gas, the
 optimality for quadratic confinement and the concentration inequalities (§2.4). The others lack a
@@ -33,8 +34,7 @@ carrier at the pinned revisions: superharmonicity and the maximum principle off 
 need CapacityAndFinePotentialTheory's `IsSuperharmonicOn`; the fractional Laplacian of the kernel
 (§1.4) and the fractional obstacle problem (§1.6) need a fractional Laplacian `(−Δ)^σ` acting on
 Schwartz functions, which Mathlib's `fourierMultiplierCLM` does not give since `|2πξ|^{2σ}` is not
-smooth at `0`; the whole-space obstacle problem (§1.6) needs the local Sobolev space `H¹_loc`; and
-the bridge to the Ginibre ensemble (§2.2) needs RandomMatrices §5.4's eigenvalue density.
+smooth at `0`; and the whole-space obstacle problem (§1.6) needs the local Sobolev space `H¹_loc`.
 
 The conventions of the README are used throughout, on a finite-dimensional real inner product space
 `E` of dimension `d = finrank ℝ E` with an additive Haar measure `volume` (Lebesgue measure up to a
