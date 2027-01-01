@@ -15,9 +15,9 @@ The headline theorems are these.
 
 - *Symplectic leaves.* Let `S` be a locally closed subcartesian Poisson differential space whose
   Hamiltonian derivations are vector fields. Then `S` is the disjoint union of its leaves; each
-  leaf is a connected manifold whose manifold structure is the one induced from `S`, its tangent
-  space at `y` is `π♯(T*_y S)`, it carries a unique symplectic form for which its inclusion is
-  Poisson, and every connected integral manifold of `π♯(T*S)` that carries its induced structure
+  leaf is a connected immersed submanifold of `S`, in a topology that may be finer than the
+  subspace topology, its tangent space at `y` is `π♯(T*_y S)`, it carries a unique symplectic form
+  for which its inclusion is Poisson, and every connected immersed integral manifold of `π♯(T*S)`
   is an open subset of a leaf. (Śniatycki, Theorem 3.4.5, for the orbits.)
 - *Invariant theory.* For a compact Lie group `K` acting linearly on `V`, the invariant
   polynomials are finitely generated (Hilbert); a Hilbert map `σ : V → ℝᵏ` embeds `V/K` as a
@@ -32,9 +32,10 @@ The headline theorems are these.
   are locally constant.
 
 The roadmap builds on [SymplecticGeometry/HamiltonianReduction](../SymplecticGeometry/HamiltonianReduction/README.md),
-whose §R3.2 constructs the orbit-type pieces of singular reduced spaces with their descended
-forms; this roadmap adds the function algebra, the bracket and the leaves, and does not rebuild
-the pieces. It builds on
+whose §R3.2 constructs the strata of singular reduced spaces with their descended forms, their
+frontier condition and their Poisson compatibility; this roadmap builds the Sikorski function
+algebra and its bracket, compares them with those strata and identifies the leaves, and does not
+rebuild the strata. It builds on
 [LieGroupoidsPoisson](../LieGroupoidsPoisson/README.md), whose §G4.5 gives the leaves of a smooth
 Poisson manifold, with which the leaves here agree. It uses
 [SmoothBundlesConnections](../SmoothBundlesConnections/README.md) §B1.4 for slices of proper
@@ -238,19 +239,25 @@ interval with `d/dt f(c(t)) = (Xf)(c(t))` for all `f ∈ C∞(S)`. Prove:
 
 For a family `𝓕` of vector fields on a subcartesian space define its orbits, the equivalence
 classes of points joined by piecewise integral curves of members of `𝓕` (Śniatycki, Definition
-3.4.1, p. 45), and local completeness (Definition 3.4.3, p. 46). Prove:
+3.4.1, p. 45), and local completeness (Definition 3.4.3, p. 46). Call a subset `N ⊆ S` with a
+connected manifold structure an *immersed submanifold* of `S` if its smooth functions are exactly
+the functions on `N` that agree, near each point of `N` in the manifold topology, with the
+restriction of a function in `C∞(S)`; that topology may be finer than the subspace topology, and
+`T_y N` is a subspace of `T_y S` through the inclusion, which is injective on tangent spaces
+because the structure is locally induced. For a manifold `S` these are the connected injectively
+immersed submanifolds. Prove:
 
 - every family extends to a locally complete family with the same orbits (Śniatycki,
   Proposition 3.4.4, p. 46);
-- every orbit is a manifold, and its manifold differential structure is the one induced from
-  `S` (Śniatycki, Theorem 3.4.5, pp. 46–51);
+- every orbit is an immersed submanifold of `S` (Śniatycki, Theorem 3.4.5, pp. 46–51, whose
+  proof notes on p. 50 that the orbit topology may be finer than the subspace topology);
 - the orbits of a locally complete family are integral manifolds of the distribution it spans
   (Śniatycki, Corollary 3.4.8, p. 51);
-- *maximality*: if `𝓕` is locally complete and `N ⊆ S` is a connected subset carrying a manifold
-  structure equal to its induced differential structure, with `T_y N` equal to the span of
-  `{X(y) : X ∈ 𝓕}` for all `y ∈ N`, then `N` is an open subset of an orbit. (The members of `𝓕`
-  are tangent to `N`, their integral curves in `N` are integral curves in `S` by uniqueness, and
-  composites of their flows cover a neighbourhood in `N`.)
+- *maximality*: if `𝓕` is locally complete and `N` is an immersed submanifold of `S` with `T_y N`
+  equal to the span of `{X(y) : X ∈ 𝓕}` for all `y ∈ N`, then `N` is an open subset of an orbit,
+  in the orbit's topology. (Since the structure of `N` is locally induced, the members of `𝓕`
+  restrict near each point to vector fields on `N`, their integral curves in `N` are integral
+  curves in `S` by uniqueness, and composites of their flows cover a neighbourhood in `N`.)
 - the regular points (Śniatycki, Definition 3.3.11, p. 41), where `dim T_y S` is locally
   constant, form an open dense subset (Theorem 3.3.14, p. 42).
 
@@ -259,6 +266,9 @@ classes of points joined by piecewise integral curves of members of `𝓕` (Śni
 **Checks.**
 - On `[0, ∞)` every vector field vanishes at `0`, and the orbits of all vector fields are `{0}`
   and `(0, ∞)`.
+- On the torus `ℝ²/ℤ²` the orbit of the single field `∂₁ + √2 ∂₂` is a dense injectively immersed
+  line, with the topology of `ℝ`. With the subspace structure instead, a smooth function vanishing
+  on it vanishes on the torus, so its Zariski tangent spaces would be two-dimensional.
 - On the cross `{xy = 0}` every vector field vanishes at the origin; the orbits of all vector
   fields are the origin and the four open half-axes, and the regular points are the cross
   without the origin.
@@ -296,7 +306,8 @@ Hamiltonian derivation of `f` is the derivation of Tau Ceti's Hamiltonian vector
 
 *Needs:* §1.3; Mathlib `LieRing`, `LieAlgebra`, `Derivation`; Tau Ceti
 `TauCeti.SmoothTwoForm.poissonBracket`, `TauCeti.SmoothTwoForm.hamiltonianVectorField`,
-`TauCeti.SmoothTwoForm.poissonBracket_jacobi`, `TauCeti.SmoothTwoForm.poissonBracket_eq_mvfderiv`.
+`TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_jacobi`,
+`TauCeti.SmoothTwoForm.poissonBracket_eq_mvfderiv`.
 
 **Checks.**
 - `ℝ²` with `{x, y} = 1`: `X_y(x) = {x, y} = 1` and `X_y(y) = 0`, so `X_y = ∂_x`, and
@@ -349,14 +360,13 @@ completeness follows with bump functions (§1.2).
 Under the hypotheses of §2.3, define the *leaves* of `S` as the orbits (§1.5) of the family of
 Hamiltonian vector fields. Prove:
 
-1. the leaves partition `S`; each leaf `L` is a connected manifold whose manifold differential
-   structure is the one induced from `S`, with `T_y L = π♯(T*_y S)`; in particular `rank π` is
-   constant along `L` and equals `dim L`;
+1. the leaves partition `S`; each leaf `L` is an immersed submanifold of `S` (§1.5) with
+   `T_y L = π♯(T*_y S)`; in particular `rank π` is constant along `L` and equals `dim L`;
 2. `L` carries a unique symplectic form `ω_L` with `ω_L(π♯α, π♯β) = π(α, β)`, closed by the Jacobi
    identity, and the inclusion of `(L, ω_L)` is a Poisson map;
-3. every connected subset `N ⊆ S` that is a manifold with its induced structure and satisfies
-   `T_y N = π♯(T*_y S)` for all `y ∈ N` is an open subset of a leaf (§1.5), so the leaf through
-   `x` is the maximal integral manifold of `π♯(T*S)` through `x`;
+3. every immersed submanifold `N` of `S` with `T_y N = π♯(T*_y S)` for all `y ∈ N` is an open
+   subset of a leaf, in the leaf's topology (§1.5), so the leaf through `x` is the maximal
+   connected immersed integral manifold of `π♯(T*S)` through `x`;
 4. leaves are invariant under every Hamiltonian flow, and Casimirs are constant on leaves.
 
 *Needs:* §1.5, §2.3.
@@ -365,23 +375,25 @@ Hamiltonian vector fields. Prove:
 - The closed half-plane `H = {u ≥ 0}` with `{v, u} = u`: `X_f = u ∂_u f ∂_v − u ∂_v f ∂_u` vanishes
   on `{u = 0}` and its flow keeps `u > 0`, so the hypotheses hold; the leaves are the open
   half-plane and the single points `(0, v)`.
+- On `ℝ³/ℤ³` the constant bivector `π = (∂₁ + √2 ∂₂) ∧ ∂₃` has rank 2 everywhere; its leaves are
+  dense immersed cylinders, two-dimensional in their own topology.
 - so(3)*: the leaves are the spheres `|x| = r > 0` and the origin; on the sphere of radius `r`,
   `ω_L` is `1/r` times the area form oriented by the outward normal, since at `(0, 0, r)` one has
   `X_{x₁} = −r∂₂`, `X_{x₂} = r∂₁` and `ω_L(X_{x₁}, X_{x₂}) = {x₁, x₂} = r`.
 
 ### 2.5 Poisson manifolds
 
-For a Poisson manifold `(P, π)` in the sense of LieGroupoidsPoisson §G4.1, prove that `C∞(P)`
-with `{f, g} = π(df, dg)` is a locally closed subcartesian Poisson differential space whose
-Hamiltonian derivations are vector fields, that its Zariski spaces are the tangent and cotangent
-spaces of `P`, and that its leaves with their forms are the symplectic leaves of
+For a Poisson manifold `(P, π)` in the sense of LieGroupoidsPoisson §G4.1, prove that `C∞(P)` with
+`{f, g} = π(df, dg)` is a locally closed subcartesian Poisson differential space whose Hamiltonian
+derivations are vector fields, that its Zariski spaces are the tangent and cotangent spaces of `P`,
+and that its leaves, as immersed submanifolds with their forms, are the symplectic leaves of
 LieGroupoidsPoisson §G4.5. For a symplectic manifold the leaves are the connected components.
 
 *Needs:* §2.4; LieGroupoidsPoisson §G4.1, §G4.5.
 
 **Checks.**
-- For `𝔤*` with the Lie–Poisson structure the leaves are the coadjoint orbits
-  (LieGroupoidsPoisson §G4.6A).
+- For `𝔤*` with the Lie–Poisson structure the leaves are the coadjoint orbits of the identity
+  component `G⁰` of any Lie group `G` with Lie algebra `𝔤` (LieGroupoidsPoisson §G4.6B).
 
 ### Examples
 
@@ -449,9 +461,12 @@ For `K`, `V` and `σ` as in §3.2, prove:
 
 1. *Borel's lemma*: every formal power series in `k` variables is the Taylor series at `0` of a
    function in `C∞(ℝᵏ)`.
-2. *Formal Schwarz*: the Taylor series at `0` of every `f ∈ C∞(V)^K` is `Φ ∘ σ` for a formal power
-   series `Φ`, because each homogeneous part is an invariant polynomial (§3.1) and each `σᵢ` has
-   positive degree; with (1) there is `F₀ ∈ C∞(ℝᵏ)` such that `f − F₀ ∘ σ` is flat at `0`.
+2. *Formal Schwarz*: let `σ'` be the members of `σ` of positive degree; they still generate
+   `ℝ[V]^K`, since the others are constants. The Taylor series at `0` of every `f ∈ C∞(V)^K` is
+   `Φ ∘ σ'` for a formal power series `Φ` in the coordinates of `σ'`, because each homogeneous
+   part is an invariant polynomial (§3.1) and each member of `σ'` vanishes at `0`; with (1) there
+   is `F₀ ∈ C∞(ℝᵏ)`, independent of the coordinates of the constant members, such that
+   `f − F₀ ∘ σ` is flat at `0`.
 3. *Density*: smooth functions on `V` are limits, uniformly with all derivatives on compact sets,
    of polynomials; averaging over `K` shows that `σ*C∞(ℝᵏ) ⊇ ℝ[V]^K` is dense in `C∞(V)^K` for the
    topology of uniform convergence of all derivatives on compact sets (Field, Remark 6.6.3,
@@ -462,7 +477,7 @@ For `K`, `V` and `σ` as in §3.2, prove:
 
 **Checks.**
 - `ℤ₂` on `ℝ`: the Taylor series of an even smooth function has only even powers, and is a
-  formal power series in `x²`.
+  formal power series in `x²`; for the Hilbert basis `(1, x²)`, `σ' = (x²)`.
 
 ### 3.4 Schwarz's theorem
 
@@ -470,16 +485,32 @@ For `K`, `V` and a Hilbert map `σ` as in §3.2, prove that every `K`-invariant 
 `V`, or on a `K`-invariant open subset `U ⊆ V`, is `F ∘ σ` for some smooth `F` on `ℝᵏ`, respectively
 on an open neighbourhood of `σ(U)` (Schwarz 1975; statement as in Field, Theorem 6.6.1, p. 217,
 and Pflaum, Theorem 4.4.3, p. 163). By §3.3 it is equivalent to show that `σ*C∞(ℝᵏ)` is closed
-in `C∞(V)` (Field, Remark 6.6.3, pp. 217–218). Route: Schwarz's proof, by induction on `dim V`.
-Away from the origin the slice at `v` reduces the claim to the stabilizer `K_v` acting on the
-normal space, of smaller dimension; at the origin, §3.3(2) reduces it to flat functions; and the
-local solutions are glued with partitions of unity on `ℝᵏ`, using properness of `σ`.
+in `C∞(V)` (Field, Remark 6.6.3, pp. 217–218). Route, by induction on `d(K, V) = dim V − dim V^K`
+for a `K`-invariant inner product:
+
+- the statement does not depend on the Hilbert basis, since any two are polynomial in each other;
+  for `V = V^K ⊕ W` with `W = (V^K)^⊥`, the coordinates of `V^K` together with a Hilbert basis
+  `σ_W` of `W` form one; if `d = 0` the action is trivial and the coordinates are among them;
+- near a point `x = p + w` with `p ∈ V^K` and `0 ≠ w ∈ W`: the stabilizer `K_x = K_w` fixes `w`,
+  and `w` and `V^K` lie in the normal space `N_x` of the orbit `K·x`, so
+  `d(K_x, N_x) ≤ dim V − dim V^K − 1`. This holds also when `K·x` is zero-dimensional, where
+  `N_x = V`. The slice theorem (SmoothBundlesConnections §B1.4) and the inductive hypothesis write
+  `f` near `K·x` as a smooth function of a Hilbert map of `(K_x, N_x)`, which Schwarz then
+  re-expresses near `x` as a smooth function of `σ`;
+- near `V^K`: it suffices to treat `W`, where `W^K = 0`, with smooth dependence on parameters in
+  `V^K`. That follows from the parameter-free case, because `σ_W*` is then a continuous linear
+  surjection of Fréchet spaces and stays surjective after the completed tensor product with the
+  nuclear space `C∞(V^K)`. For `W` the only fixed point is `0`, where §3.3(2) reduces `f` to a
+  function flat at `0`, which Schwarz treats using the previous step on `W ∖ {0}`;
+- the local solutions are glued with partitions of unity on `ℝᵏ`, using properness of `σ`.
 
 *Needs:* §1.2, §3.2, §3.3; SmoothBundlesConnections §B1.4.
 
 **Checks.**
 - `ℤ₂` on `ℝ`: every even smooth function is `F(x²)` with `F` smooth (Whitney's theorem).
-- `SO(n)` on `ℝⁿ`: every rotation-invariant smooth function is `F(|x|²)` with `F` smooth on `ℝ`.
+- `O(n)` on `ℝⁿ` for `n ≥ 1`, or `SO(n)` for `n ≥ 2`: every invariant smooth function is `F(|x|²)`
+  with `F` smooth on `ℝ`. For `SO(1)`, which is trivial, `f(x) = x` is invariant but not of this
+  form.
 - The structure on `ℂ ≅ ℝ²` generated by a single real invariant is not the orbit-space
   structure for `ℤ₂`: the `ℤ₂`-invariant `xy` is not a smooth function of `x² + y²`, so a Hilbert
   basis cannot be shortened to `|z|²`.
@@ -503,7 +534,7 @@ Let `G` act properly on `M` (Conventions 6), with orbit map `ρ : M → M/G` ont
 `MulAction.orbitRel.Quotient`.
 
 **Checks.**
-- `SO(n)` acting on `ℝⁿ`, `n ≥ 1` (for `n = 1`, `O(1) = ℤ₂`): `ℝⁿ/G` is diffeomorphic to
+- `O(n)` acting on `ℝⁿ` for `n ≥ 1`, or `SO(n)` for `n ≥ 2`: `ℝⁿ/G` is diffeomorphic to
   `[0, ∞) ⊂ ℝ` through `|x|²`.
 - `SO(2)` acting on `S²` by rotation about an axis: `S²/SO(2)` is diffeomorphic to `[−1, 1] ⊂ ℝ`
   through the height function.
@@ -555,7 +586,7 @@ Prove:
 
 ### Examples
 
-- The cone `ℂ/ℤ₂`, the half-line `ℝⁿ/SO(n)` and `S²/SO(2)` (Checks of §§3.4–3.6) are the standard
+- The cone `ℂ/ℤ₂`, the half-line `ℝⁿ/O(n)` and `S²/SO(2)` (Checks of §§3.4–3.6) are the standard
   tests: each is computed through a Hilbert map and compared with the stratification.
 
 ### Dependencies
@@ -594,22 +625,24 @@ Prove that `I_Z^G` is a Poisson ideal of `C∞(M)^G`: for invariant `F` the Hami
 
 *Needs:* §2.2, §4.1; Tau Ceti `TauCeti.SmoothTwoForm.hamiltonianVectorField`.
 
-### 4.3 The pieces are Poisson submanifolds
+### 4.3 Comparison with the strata of HamiltonianReduction
 
-Take the orbit-type pieces `(M₀)_(H) = (Z ∩ M_(H))/G` of HamiltonianReduction §R3.2 at `O = {0}`,
-with their descended symplectic forms `ω_(H)` and the pullback identity `π_(H)* ω_(H) = ι* ω` on
-`Z_(H) = Z ∩ M_(H)` (Sjamaar–Lerman, Theorem 2.1, p. 381). Prove:
+HamiltonianReduction §R3.2 owns the orbit-type pieces `(M₀)_(H) = (Z ∩ M_(H))/G` at `O = {0}`,
+their descended symplectic forms `ω_(H)` with the pullback identity `π_(H)* ω_(H) = ι* ω` on
+`Z_(H) = Z ∩ M_(H)` (Sjamaar–Lerman, Theorem 2.1, p. 381), and their Poisson compatibility. This
+section compares them with the differential space `M₀` of §4.1 and the bracket of §4.2. Prove:
 
 1. restriction maps `C∞(M₀)` into the smooth functions of each piece;
-2. for invariant `F`, `X_F` is tangent to `Z_(H)` and `π_(H)`-related to the Hamiltonian vector
-   field of `f|_(M₀)_(H)` for `ω_(H)`, so restriction is a Poisson map,
-   `{f, g}₀|_(M₀)_(H) = {f|, g|}_{ω_(H)}` (Sjamaar–Lerman, Proposition 3.1 and its proof, p. 388);
+2. restriction is a Poisson map, `{f, g}₀|_(M₀)_(H) = {f|, g|}_{ω_(H)}`: this is §R3.2's Poisson
+   compatibility read through (1) for the algebra of §§4.1–4.2, where for an invariant lift `F`,
+   `X_F` is tangent to `Z_(H)` and `π_(H)`-related to the Hamiltonian vector field of
+   `f|_(M₀)_(H)` for `ω_(H)` (Sjamaar–Lerman, Proposition 3.1 and its proof, p. 388);
 3. every smooth function on a piece agrees near a given point with the restriction of an element
    of `C∞(M₀)`: extend its pullback from the embedded submanifold `Z_(H)` in a tube
    `G ×_H B`, average over the compact `H`, and cut off (Sjamaar–Lerman, p. 387); hence the
    Hamiltonian vector fields of `C∞(M₀)` span the tangent spaces of the pieces.
 
-*Needs:* §4.2; HamiltonianReduction §R3.2; SmoothBundlesConnections §B1.4; Tau Ceti
+*Needs:* §4.1, §4.2; HamiltonianReduction §R3.2; SmoothBundlesConnections §B1.4; Tau Ceti
 `TauCeti.haarAverage`.
 
 ### 4.4 The leaves are the strata
@@ -623,8 +656,10 @@ Prove:
    `(M₀)_(H)`, and the leaf form is `ω_(H)` (Sjamaar–Lerman, Lemma 3.2 and Proposition 3.3, p. 390;
    Śniatycki, Theorem 6.3.4, pp. 120–122);
 3. consequently each piece, with its induced differential structure, is the manifold of
-   HamiltonianReduction §R3.2, and the decomposition into pieces is determined by the Poisson
-   algebra `C∞(M₀)`.
+   HamiltonianReduction §R3.2, and the decomposition into strata is determined by the Poisson
+   algebra `C∞(M₀)`. The grouping of strata into pieces is not: `ℤ₂` acting on three points,
+   fixing one, and the trivial `ℤ₂` action on two points both have reduced algebra `ℝ × ℝ` with
+   zero bracket, but two pieces and one piece respectively.
 
 *Needs:* §2.4, §4.3.
 
@@ -638,10 +673,16 @@ Prove:
 
 - for proper `G`, the Casimirs of `C∞(M₀)` are locally constant (Arms–Cushman–Gotay, Theorem 2,
   p. 41, using that `Z` is locally path connected, Corollary 2, p. 41);
-- for compact `G` and proper `μ`, `M₀` has a unique open piece, and it is connected and dense
-  (Sjamaar–Lerman, Theorem 5.9, p. 403); without properness of `μ`, every connected component of
-  `M₀` contains a unique open stratum, and it is dense in that component (Sjamaar–Lerman,
-  Remark 5.10, pp. 404–405, and Corollary 5.11, p. 405).
+- for compact `G`, every connected component of `M₀` contains a unique open stratum, and it is
+  connected and dense in that component (Sjamaar–Lerman, Remark 5.10, pp. 404–405, under their
+  standing assumption, p. 375, that `M` is connected). For disconnected `M` this follows from the
+  connected case: if `G_i ⊆ G` is the stabilizer of a connected component `M_i` of `M`, then
+  `(Z ∩ G·M_i)/G = (Z ∩ M_i)/G_i`, a reduced space of `M_i`;
+- for compact `G`, connected `M`, proper `μ` and `Z ≠ ∅`, the reduced space `M₀` is connected, and
+  it has a unique open piece, which is connected and dense (Sjamaar–Lerman, Theorem 5.9, p. 403,
+  with the connectedness of `M₀` from Kirwan's theorem, Remark 5.8, p. 403); for disconnected `M`
+  or empty `Z` the conclusion fails, as for the trivial group on two points or for `μ = 1` on a
+  point with trivial `S¹` action, and the componentwise statement above is what remains.
 
 *Needs:* §4.4; HamiltonianReduction §R3.1, §R3.2.
 
@@ -656,18 +697,17 @@ manifold whose manifold structure is the one induced from `M₀`, with the brack
 to the bracket of a symplectic form. Prove that `x` is a smooth point exactly when the stratum
 through `x` is a neighbourhood of `x`.
 
-Route. If the stratum contains a neighbourhood of `x`, so does the leaf `L` through `x`, a
-connected component of the stratum by §4.4; an open neighbourhood `U ⊆ L` of `x` is a manifold
-with the induced structure by Śniatycki, Theorem 3.4.5 (pp. 46–51), and its bracket is that of
-`ω_L` by §2.4(2). Conversely, let `U` be as above. Every `f ∈ C∞(U)` agrees
-near each point with a function in `C∞(M₀)` (bump functions, §1.2), so the integral curves of
-`X_f` in `U` are piecewise integral curves of Hamiltonian vector fields of `M₀`. Hence the leaf of
-`M₀` through `x` contains the connected component of `x` in `U`, which is the leaf of `U` through
-`x` (§2.5), and by §4.4 it lies in the stratum through `x`. In particular a point at which
-`dim T*_x M₀` exceeds the dimension of its stratum is not smooth, since at a smooth point both
-equal `dim U`.
+Route. If the stratum contains a neighbourhood of `x`, some open neighbourhood `U` of `x` in `M₀`
+lies in it; by §4.4(3), `U` with its induced structure is an open subset of the manifold of its
+piece, and by §§4.3(2) and 4.4(2) its bracket is that of the leaf form `ω_(H)`. Conversely, let `U`
+be as above. Every `f ∈ C∞(U)` agrees near each point with a function in `C∞(M₀)` (bump functions,
+§1.2), so the integral curves of `X_f` in `U` are piecewise integral curves of Hamiltonian vector
+fields of `M₀`. Hence the leaf of `M₀` through `x` contains the connected component of `x` in `U`,
+which is the leaf of `U` through `x` (§2.5), and by §4.4 it lies in the stratum through `x`. In
+particular a point at which `dim T*_x M₀` exceeds the dimension of its stratum is not smooth, since
+at a smooth point both equal `dim U`.
 
-*Needs:* §1.2, §2.4, §2.5, §4.4.
+*Needs:* §1.2, §2.4, §2.5, §4.3, §4.4.
 
 **Checks.**
 - At the vertex of the cone (weights `(1, −1)`) the stratum is a point, so the vertex is not a
@@ -721,11 +761,12 @@ structure of the orbit space of a proper action and its orbit-type stratificatio
 reduced Poisson algebra of a singular symplectic quotient and the identification of its leaves
 (Layer 4).
 
-- **HamiltonianReduction.** §R3.2 constructs the orbit-type pieces of `μ⁻¹(O)/G`, their descended
-  forms, their frontier condition and their stratified charts, and §R3.1 the local normal form;
-  this roadmap consumes them at `O = {0}` and does not rebuild them. §R3.2 also asks for the
-  Poisson compatibility of the pieces; the Poisson algebra in which that statement is made is
-  §§4.1–4.2 here, and §4.3(2) proves it from §R3.2's pullback identity alone. Reduced spaces at a
+- **HamiltonianReduction.** §R3.2 owns singular reduction: the orbit-type pieces and strata of
+  `μ⁻¹(O)/G`, their descended forms, their frontier condition and Poisson compatibility and their
+  stratified charts; §R3.1 owns the local normal form. This roadmap consumes them at `O = {0}`
+  and does not rebuild them. What it adds is the Sikorski differential space `C∞(M)^G / I_Z^G`
+  with its subcartesian structure and bracket (§§4.1–4.2), built from the invariant theory of
+  Layer 3, and §4.3 compares it with §R3.2's strata, citing their compatibility. Reduced spaces at a
   nonzero locally closed coadjoint orbit `O` are reduced spaces at zero of `M × O⁻` by
   §R3.0b's shifting, and the statements of Layer 4 apply to them in that form.
 - **LieGroupoidsPoisson** owns Poisson bivectors, the Schouten bracket, linear Poisson structures
@@ -760,7 +801,8 @@ reduced Poisson algebra of a singular symplectic quotient and the identification
 - Hadamard's lemma: `hadamardFactor`, `ContDiff.sub_eq_hadamardFactor_apply`,
   `ContDiff.contDiff_hadamardFactor`.
 - Symplectic geometry: `TauCeti.SmoothTwoForm`, `TauCeti.SmoothTwoForm.poissonBracket`,
-  `TauCeti.SmoothTwoForm.poissonBracket_eq_mvfderiv`, `TauCeti.SmoothTwoForm.poissonBracket_jacobi`,
+  `TauCeti.SmoothTwoForm.poissonBracket_eq_mvfderiv`,
+  `TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_jacobi`,
   `TauCeti.SmoothTwoForm.hamiltonianVectorField`, `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`.
 - Averaging: `TauCeti.haarProb`, `TauCeti.haarAverage`, `ContRepresentation.haarAverageMap`,
   `ContRepresentation.isProj_haarAverageMap`.
@@ -774,14 +816,15 @@ reduced Poisson algebra of a singular symplectic quotient and the identification
 
 - §R3.1: the local normal form of a proper Hamiltonian action near an orbit in the zero level.
 - §R3.2: at `O = {0}`, the orbit-type pieces `(Z ∩ M_(H))/G` as manifolds, the submanifolds
-  `Z ∩ M_(H)` of `M`, the descended forms `ω_(H)` with `π_(H)* ω_(H) = ι* ω`, local finiteness and
-  the frontier condition of the pieces.
+  `Z ∩ M_(H)` of `M`, the descended forms `ω_(H)` with `π_(H)* ω_(H) = ι* ω`, local finiteness,
+  the frontier condition and the Poisson compatibility of the pieces.
 
 ### From LieGroupoidsPoisson
 
 - §G4.1: Poisson bivectors on manifolds, the bracket `{f, g} = π(df, dg)` and its sign conventions.
 - §G4.5: the symplectic leaves of a Poisson manifold with their forms.
-- §G4.6A: the positive Lie–Poisson structure, cited by a Check only.
+- §G4.6A: the positive Lie–Poisson structure (Conventions).
+- §G4.6B: the leaves of `𝔤*` are the coadjoint orbits of `G⁰`, cited by a Check only.
 
 ### From SmoothBundlesConnections
 
