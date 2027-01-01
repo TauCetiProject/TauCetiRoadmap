@@ -547,10 +547,13 @@ mixed characteristic and dimension `≥ 1`, its height-one prime `𝔭 = √(pV)
 *Proof route.* On `V` and `V♭` the `p`- and `p♭`-adic topologies are the valuation topologies;
 Q6.5 gives completeness of `V_𝔮` and `(V♭)_{𝔮♭}`. Q5.3 identifies `V/p` with `V♭/p♭` compatibly with
 localization, so `(V♭)_{𝔮♭}` is a complete perfect valuation ring whose untilt (Q6.1) is `V_𝔮`; Q6.4
-identifies valuation rings. A rank-one `p`-complete integral perfectoid valuation ring is the ring of
-integers of the perfectoid field `V_𝔭[1/p]` (PerfectoidSpaces P1.25).
+identifies valuation rings. A rank-one `p`-complete integral perfectoid valuation ring of mixed
+characteristic is the ring of integers of the perfectoid field `V_𝔭[1/p]` by the converse of
+PerfectoidSpaces P1.25: `V_𝔭` is bounded in `V_𝔭[1/p]`, and a unit multiple of `p` has a `p`-th
+root `ϖ ∈ V_𝔭` (PerfectoidQuotients §0.2), which is a non-zero non-unit because `p` is, hence a
+pseudo-uniformizer of `V_𝔭[1/p]` with `ϖ^p | p` in `V_𝔭`.
 
-*Needs:* Q6.5, Q6.4, Q6.1, Q5.3; PerfectoidSpaces P1.25.
+*Needs:* Q6.5, Q6.4, Q6.1, Q5.3; PerfectoidQuotients §0.2; PerfectoidSpaces §P1.25.
 
 **Checks.**
 
@@ -1904,7 +1907,8 @@ At the Tau Ceti revision pinned by the repository's `lake-manifest.json`.
   integral perfectoid (no admissible `π`); the `p`-adic completion of `ℤ_p[p^{1/p^∞}]` is, with
   `π = p^{1/p}`; a perfect `𝔽_p`-algebra is, with `π = 0`.
 - P1.25: `isPerfectoidTateRing_iff_integral` (a complete Tate ring is perfectoid iff its ring of
-  integral elements is bounded and integral perfectoid); used for rank-one valuation rings in Q6.6.
+  integral elements is bounded and integral perfectoid and contains a pseudo-uniformizer `ϖ` of the
+  ring with `ϖ^p | p` there); used for rank-one valuation rings in Q6.6.
 - P3.7: `isAlgClosed_tilt` and `isAlgClosed_of_tilt` (a perfectoid field is algebraically closed iff
   its tilt is; Scholze Theorem 3.7 (ii) and Proposition 3.8).
 - P4.15.2: δ-rings, distinguished elements, prisms, perfection of a prism by Frobenius colimit and
