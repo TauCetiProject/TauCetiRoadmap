@@ -276,10 +276,12 @@ acts on `AlgebraicClosure L`. An embedding of `AlgebraicClosure K` in `Algebraic
 (the algebra and the two scalar-tower instances into `AlgebraicClosure L`) is onto, since its
 target is algebraic over its algebraically closed source; so Mathlib's
 `Field.absoluteGaloisGroup.mapOfAlgebra K L`, restriction along it, is injective with image the
-open subgroup of `G_K` fixing the image of `L`. Here `L` is a type of its own and not a term of
-`IntermediateField K (AlgebraicClosure K)`: for such a term, instance resolution reads the tower
-over `L` against the composite of the inclusion with the embedding, for which it holds
-automatically, and not against the canonical algebra of `AlgebraicClosure L` over `L` that
+open subgroup of `G_K` fixing the image of `L` (Tau Ceti's
+`TauCeti.injective_absoluteGaloisGroup_mapOfAlgebra` and
+`TauCeti.range_absoluteGaloisGroup_mapOfAlgebra_eq_fixingSubgroup`). Here `L` is a type of its own
+and not a term of `IntermediateField K (AlgebraicClosure K)`: for such a term, instance resolution
+reads the tower over `L` against the composite of the inclusion with the embedding, for which it
+holds automatically, and not against the canonical algebra of `AlgebraicClosure L` over `L` that
 `Field.absoluteGaloisGroup L` is built on, so it would not say that the embedding is over `L`.
 Let `O'` be the valuation subring of `AlgebraicClosure L` lying over `O`, its image. Then for
 `u ≥ -1` the preimage of `G_K^u` in `G_L` is `G_L^v`, the absolute filtration of `L` relative to
