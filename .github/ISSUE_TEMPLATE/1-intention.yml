@@ -753,6 +753,7 @@ body:
         - LevyItoDecomposition
         - LevyProcesses
         - LevyProcessesConditionedToStayPositive
+        - LevyScaleFunctions
         - LiCoefficientsArithmeticFormula
         - LieGroupoidsPoisson
         - LieGroupsPartII
