@@ -1,0 +1,7 @@
+[[section]]
+key = "SpatialLinearPredictionAndLikelihood.2.5"
+from_fp = "128441aea4b8"
+to_fp = "1dc762c4ba29"
+fp_rule = 1
+kind = "strengthened"
+note = "Correct the zero-trend contrast example. The predictor theorem keeps the same hypotheses."

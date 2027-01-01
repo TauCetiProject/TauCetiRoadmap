@@ -1333,13 +1333,15 @@ second carrier.
 special classes of sentences or theories (for example ω-stable theories); the uncountable models of
 counterexamples and their spectra; the topological Vaught conjecture for general Polish group
 actions; the bound "at most ℵ₁ classes or a perfect set of inequivalent points" for arbitrary
-analytic equivalence relations. Also outside this roadmap and the three sibling roadmaps it builds
-on: admissible sets, Barwise compactness and Nadel's bound; Scott processes; `Lκλ` for `κ > ω₁`
-beyond `L∞ω`; many-sorted logic; transfer of Karp theory, back-and-forth analysis and Scott ranks
-across the graph translation of function and constant symbols; effective Scott analysis; the
-general Harrington–Kechris–Louveau dichotomy and the Gandy–Harrington topology; the coanalytic form
-of Silver's theorem; Ehrenfeucht–Mostowski models, Hanf numbers, small models and complete
-sentences.
+analytic equivalence relations (Burgess's theorem,
+[InvariantDescriptiveSetTheory](../InvariantDescriptiveSetTheory/README.md) §1.5). Also outside this
+roadmap and the three sibling roadmaps it builds on: admissible sets, Barwise compactness and
+Nadel's bound; Scott processes; `Lκλ` for `κ > ω₁` beyond `L∞ω`; many-sorted logic; transfer of Karp
+theory, back-and-forth analysis and Scott ranks across the graph translation of function and
+constant symbols; effective Scott analysis; the general Harrington–Kechris–Louveau dichotomy
+([GlimmEffros](../GlimmEffros/README.md)); the Gandy–Harrington topology and the coanalytic form of
+Silver's theorem ([HigherRecursionTheory](../HigherRecursionTheory/README.md) §§8.1–8.4);
+Ehrenfeucht–Mostowski models, Hanf numbers, small models and complete sentences.
 
 ## Exact supplier contracts
 

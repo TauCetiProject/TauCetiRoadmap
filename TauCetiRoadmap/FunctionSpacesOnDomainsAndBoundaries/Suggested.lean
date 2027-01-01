@@ -7,7 +7,7 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Frontier
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.GlobalExtension
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.RellichKondrachov
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.PartitionOfUnity
-public import TauCeti.Analysis.Sobolev.LipschitzDomain.SurfaceMeasure
+public import TauCeti.Analysis.Sobolev.LipschitzDomain.SurfaceMeasure.Basic
 public import TauCeti.Analysis.Sobolev.Trace.Epigraph.Basic
 public import TauCeti.Analysis.Sobolev.Trace.Epigraph.Extension
 public import TauCeti.Analysis.Sobolev.Trace.Extension

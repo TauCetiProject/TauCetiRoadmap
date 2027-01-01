@@ -1,52 +1,41 @@
-<!--tauceti-status:v1 {"roadmap":"FastAndNonequispacedFourierTransforms","to_sha":"b1f62893dc0edf54f08fcd82ee0a71ad9ed3fd70","ts":"2026-12-16T08:48:43Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"trigonometric interpolation (§5.2) and the periodic Sobolev truncation and interpolation errors (§5.3)","state":"partial"},{"id":"Layer 6","remaining":"the centred B-spline (§6.1), the B-spline window's coefficients, error bound and locality (§6.3), and the adjoint bound (§6.4)","state":"partial"},{"id":"Layer 7","state":"done"}],"readme_sha":"83e862462707a0796725c82a52120f8610d5df33f31c0eeb36b2ea3e6ebbc935","roadmap":"FastAndNonequispacedFourierTransforms","to_sha":"b1f62893dc0edf54f08fcd82ee0a71ad9ed3fd70"}-->
+<!--tauceti-status:v1 {"roadmap":"FastAndNonequispacedFourierTransforms","to_sha":"fedcf53fffc4d0a598a06ef65d394cff01247109","ts":"2026-12-31T11:10:29Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","remaining":"bundled Suggested.lean forms of §6.1 and §6.3 exist only as separate lemmas under other names","state":"done"},{"id":"Layer 7","state":"done"}],"readme_sha":"83e862462707a0796725c82a52120f8610d5df33f31c0eeb36b2ea3e6ebbc935","roadmap":"FastAndNonequispacedFourierTransforms","to_sha":"fedcf53fffc4d0a598a06ef65d394cff01247109"}-->
 # Status: FastAndNonequispacedFourierTransforms
 
-This file documents the status of the FastAndNonequispacedFourierTransforms roadmap up until `b1f6289` (2026-12-16T08:48:43Z). There may have been subsequent updates.
+This file documents the status of the FastAndNonequispacedFourierTransforms roadmap up until `fedcf53` (2026-12-31T11:10:29Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The algebraic side is done apart from operation counts. That covers the Fourier matrix, every index-map reduction, the radix-2 factorizations, and Prony's method with its Hankel and pencil theory. The analytic side is partial: aliasing and the general-window error of the nonequispaced transform are in, but interpolation, the Sobolev error, the B-spline window and the adjoint are not. Nothing has landed for the cost model of Layer 4.
+**At a glance.** Every layer's mathematics is now proved. The algebraic side has been done for some time: the Fourier matrix, the four index-map reductions, the radix-2 factorizations with their exact cost, and Prony's method. The analytic side now has all its targets too, with the Sobolev error of truncation and interpolation (§5.3) and the adjoint nonequispaced transform (§6.4). What remains is bookkeeping: three bundled `Suggested.lean` statements of Layer 6 exist only as separate lemmas under other names.
 
 ### Named results
 
-- **The radix-2 factorizations** — the Fourier matrix of length 2ᵗ is R T₁ B₁ ⋯ Tₜ Bₜ (Sande–Tukey), and also its transpose Bₜ Tₜ ⋯ B₁ T₁ R (Cooley–Tukey). Here R is the bit-reversal permutation, Bₙ the butterflies and Tₙ the twiddle diagonals ([`dftMatrix_eq_prod_sandeTukeyFactors_and_cooleyTukeyFactors`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZMod/RadixTwo.html#TauCeti.dftMatrix_eq_prod_sandeTukeyFactors_and_cooleyTukeyFactors)).
-- **The index-map reductions** — four reductions are proved:
-  - the Cooley–Tukey splitting of a composite length with twiddle factors ([`dftMatrix_submatrix_cooleyTukey`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZMod/CooleyTukey.html#TauCeti.dftMatrix_submatrix_cooleyTukey));
-  - the Good–Thomas splitting F(N₁N₂) = F(N₁) ⊗ F(N₂) for coprime factors, without twiddle factors ([`dftMatrix_submatrix_goodThomas`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZMod/GoodThomas.html#TauCeti.dftMatrix_submatrix_goodThomas));
-  - Rader's reduction of a prime length to a cyclic convolution ([`Units.dft_rader`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZMod/Rader.html#Units.dft_rader));
-  - Bluestein's reduction of any length N to a convolution of any length M with 2N ≤ M + 2 ([`dft_eq_chirp_mul_addRingConvolution`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZMod/Bluestein.html#TauCeti.dft_eq_chirp_mul_addRingConvolution)).
-- **The aliasing formula** — take f continuous with absolutely summable coefficients. The trapezoidal value of its k-th coefficient is the sum of the aliases c(k + lN), and its error is bounded by the other aliases ([`hasSum_sampleDFT_and_norm_sub_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Aliasing.html#TauCeti.hasSum_sampleDFT_and_norm_sub_le)).
-- **The error of the window method** — take a periodic window with summable coefficients that do not vanish on the band, and n' ≥ 1 grid points. The window approximation of a trigonometric polynomial then errs by at most Σₖ |f̂ₖ| Σ_{r≠0} |c(w, k + rn')| / |cₖ(w)| ([`norm_sub_nfftApprox_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/WindowMethod.html#TauCeti.norm_sub_nfftApprox_le)).
-- **Prony's method** — for distinct nodes and nonzero weights, the Hankel matrix of the samples is invertible and yields the Prony polynomial ∏(X − zⱼ) ([`prony`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Prony.html#TauCeti.prony)). With as many columns as nodes, the eigenvalues of the sample pencil are exactly the nodes ([`exists_pronyHankel_eigenvector_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Prony/Pencil.html#TauCeti.exists_pronyHankel_eigenvector_iff)).
+- **The radix-2 factorizations and their cost** — the Fourier matrix of length 2ᵗ is R T₁ B₁ ⋯ Tₜ Bₜ (Sande–Tukey) and also its transpose (Cooley–Tukey) ([`dftMatrix_eq_prod_sandeTukeyFactors_and_cooleyTukeyFactors`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZMod/RadixTwo.html#TauCeti.dftMatrix_eq_prod_sandeTukeyFactors_and_cooleyTukeyFactors)). For t ≥ 2 both use exactly (3/2)Nt − 5N + 8 real multiplications and (7/2)Nt − 5N + 8 real additions ([`factorizationCost_sandeTukey_and_cooleyTukey`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZMod/Cost.html#TauCeti.factorizationCost_sandeTukey_and_cooleyTukey)).
+- **The truncation and interpolation error** — for 1 ≤ m, l ≤ m and continuous u, ‖u − P(N)u‖ₗ + ‖u − I(N)u‖ₗ ≤ C Nˡ⁻ᵐ |u|ₘ in the periodic Sobolev norms ([`fourierSobolevNorm_trunc_add_interp_le`](https://taucetiproject.org/docs/TauCeti/NumericalAnalysis/Spectral/TrigInterpolation/SobolevError.html#TauCeti.fourierSobolevNorm_trunc_add_interp_le)).
+- **The error bound of the B-spline window** — the nonequispaced approximation with the window M₂ₘ(n'x/2π) misses a trigonometric polynomial on the band by at most 4(n/(n' − n))²ᵐ ‖f̂‖₁, assuming only n < n' ([`norm_sub_nfftApprox_bsplineWindow_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/WindowMethod/BSpline.html#TauCeti.norm_sub_nfftApprox_bsplineWindow_le)). The adjoint sums h(k) = Σⱼ fⱼ exp(ikxⱼ) obey the same bound with Σⱼ |fⱼ| for |k| ≤ n ([`norm_sub_nfftAdjointApprox_bsplineWindow_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/WindowMethod/BSpline.html#TauCeti.norm_sub_nfftAdjointApprox_bsplineWindow_le)).
+- **The index-map reductions** — the Cooley–Tukey splitting with twiddle factors ([`dftMatrix_submatrix_cooleyTukey`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZMod/CooleyTukey.html#TauCeti.dftMatrix_submatrix_cooleyTukey)) is proved. So are the Good–Thomas splitting for coprime factors, Rader's reduction of a prime length and Bluestein's reduction of any length to a convolution.
+- **Prony's method** — for distinct nodes and nonzero weights, the Hankel matrix of the samples is invertible and yields the Prony polynomial ∏(X − zⱼ) ([`prony`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Prony.html#TauCeti.prony)). The eigenvalues of the square pencil are exactly the nodes.
 
 ### Notable definitions and infrastructure
 
-- **The radix-2 factor lists** — the Sande–Tukey and Cooley–Tukey algorithms are explicit lists of sparse matrices ([`sandeTukeyFactors`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/ZMod/RadixTwo.html#TauCeti.sandeTukeyFactors)). A cost function on factor lists can therefore be evaluated on them directly, as Layer 4 requires.
-- **The window approximation** — the grid coefficients and the sum of grid translates of the window ([`nfftApprox`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/WindowMethod.html#TauCeti.nfftApprox)), on the frequency band −n ≤ k < n ([`band`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/BandTrigPoly.html#TauCeti.band)). The B-spline estimates of §6.3 and the band of §5.2 will use these.
-- **Fourier series on an interval** — a continuous function with absolutely summable coefficients equals its Fourier series at every point ([`hasSum_fourier_smul_fourierCoeffOn`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/FourierCoeffOn.html#TauCeti.hasSum_fourier_smul_fourierCoeffOn)). It now also has a form for periodic functions on all of ℝ. Both aliasing results rest on it.
+- **The arithmetic cost model** — the cost of a factor list is the sum of the costs of its sparse matrix-vector products ([`factorizationCost`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/CostModel.html#List.factorizationCost)). Any factorization stated as a factor list can be counted with it.
+- **Periodization** — the sum of the translates f(x + rT) ([`periodize`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/Periodization.html#TauCeti.periodize)). Its Fourier coefficients are T⁻¹ 𝓕f(k/T), which turns estimates for windows on the line into estimates on the circle.
+- **The adjoint window method** — the approximation of the transposed nonequispaced sums ([`nfftAdjointApprox`](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/WindowMethod/Adjoint.html#TauCeti.nfftAdjointApprox)). It is proved to be [the transpose of the forward window method](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/WindowMethod/Adjoint.html#TauCeti.sum_mul_nfftApprox_eq_sum_mul_nfftAdjointApprox), and it has its own aliasing bound for a general window.
 
 ### Roadmap coverage
 
-- **Done:** Layers 1, 2, 3 and 7.
-  - Layer 2 has all four reductions.
-  - Layer 3 has bit reversal (§3.1) and both radix-2 factorizations (§3.2). The bit-reversal matrix is the permutation matrix of `bitReversalPerm` rather than a separate `bitReversalMatrix`.
-- **Partial:**
-  - Layer 5 has aliasing and the band-limited case (§5.1), but neither trigonometric interpolation (§5.2) nor the Sobolev error (§5.3).
-  - Layer 6 has the general-window error (§6.2), but not the centred B-spline (§6.1), the B-spline window (§6.3) or the adjoint (§6.4). The B-splines on general knots already in Tau Ceti are the different object the README excludes.
-- **Untouched:** Layer 4.
+All seven layers are done in content.
+- Layers 1–4 and 7 were already complete. The one divergence is that the bit-reversal matrix appears as the permutation matrix of `bitReversalPerm` rather than as a separate `bitReversalMatrix`.
+- Layer 5 is now complete: aliasing, interpolation on the band, the Sobolev norms and their comparison with `TauCeti.CircleSobolev`, and the truncation and interpolation error.
+- Layer 6 is complete with the adjoint.
+  - The B-spline bounds for both the transform and its adjoint hold under n < n', which is weaker than the roadmap's 2n ≤ n'.
+  - The roadmap's bundled §6.1 and §6.3 statements are proved only as separate lemmas, for example [nonnegativity](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/BSpline/Centered.html#TauCeti.centeredBSpline_nonneg) and the [Fourier transform](https://taucetiproject.org/docs/TauCeti/Analysis/Spline/BSpline/Centered.html#TauCeti.fourier_centeredBSpline) of the B-spline, and [locality](https://taucetiproject.org/docs/TauCeti/Analysis/Fourier/WindowMethod/BSpline.html#TauCeti.card_filter_periodize_bsplineWindow_ne_zero_le).
 
 ## The frontier
 
-- **The cost of the radix-2 FFT (Layer 4)** — define the cost model (`constMulCost`, `mulVecCost`, `factorizationCost`) and prove the exact counts (3/2)Nt − 5N + 8 multiplications and (7/2)Nt − 5N + 8 additions for t ≥ 2. The factor lists it counts are now in place.
-- **Trigonometric interpolation (§5.2)** — existence and uniqueness of the interpolant on the band −N ≤ k < N at the 2N nodes πj/N. The band and its trigonometric polynomials already exist.
-- **The centred B-spline and its window (§§6.1, 6.3)** — this needs:
-  - the B-spline Mₙ₊₁ as an iterated convolution, with Fourier transform sinc(ω/2)ⁿ⁺¹; this in turn needs the Fourier integral of a convolution on ℝ;
-  - the coefficients of the periodized window;
-  - the bound 4(n/(n' − n))²ᵐ ‖f̂‖₁ from §6.2;
-  - locality, with at most 2m + 1 nonzero terms.
-- **Truncation and interpolation error (§5.3)** — the periodic Sobolev norms, their comparison with `TauCeti.CircleSobolev`, and the rate Nˡ⁻ᵐ. This follows §5.2.
-- **The adjoint transform (§6.4)** — the same error bound for the transposed sums. It follows the B-spline estimate.
+- **The bundled `Suggested.lean` forms for Layer 6** — `centredBSpline_nonneg_support_fourier`, `periodicCoeff_periodize_bsplineWindow` and `card_bsplineWindow_ne_zero_le` are not in the tree under those names, though each conjunct is proved. What remains is to assemble them, which is bookkeeping and not mathematics.
+- **`bitReversalMatrix` as a named definition** — the radix-2 factorizations use the permutation matrix of `bitReversalPerm`. If the roadmap's exact statement matters, the remaining step is a definitional alias.
+- **Beyond the roadmap** — the README's own limits point further: the ESPRIT reduction for the rectangular pencil, where L + M < N, and the operation count O(n' log n' + mJ) of the nonequispaced transform, which the roadmap keeps in prose.

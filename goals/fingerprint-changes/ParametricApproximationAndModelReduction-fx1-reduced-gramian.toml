@@ -1,0 +1,7 @@
+[[section]]
+key = "ParametricApproximationAndModelReduction.5.2"
+from_fp = "13dfa50595dc"
+to_fp = "a7e36b9d288e"
+fp_rule = 1
+kind = "strengthened"
+note = "The headline distinguishes Lyapunov solutions from infinite-horizon Gramians and the new check exhibits a stable full model whose tied truncation has zero Gramians."

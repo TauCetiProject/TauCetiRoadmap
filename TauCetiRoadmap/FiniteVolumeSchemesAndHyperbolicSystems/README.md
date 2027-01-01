@@ -522,12 +522,15 @@ with `k = v(s', x')` and `φ(s, x) = θ_{ε₀}(s − s') θ_ε(x − x')`. The 
   `ε = ε₀ = √Δx`.
 
 **Checks.**
-- `f = 0` (heat equation, `u(T) = u₀`), `u₀` the indicator of `[0, 1]`, `T = 1`: the error is
-  `2 · 2√δ/√π`, that is `0.2257`, `0.0714`, `0.0226` for `δ = 10⁻², 10⁻³, 10⁻⁴`, below the
-  bounds `0.8`, `0.253`, `0.08`.
-- Negative control (the exponent): in the same example the error divided by `√δ` is `2.257` for
-  all three `δ`, while the error divided by `δ` is `22.6`, `71.4`, `225.7`; no bound of order `δ`
-  holds.
+- `f = 0`, `u₀ = 1_[0,1]`, `T = 1`: the entropy solution is `u₀` and the viscous solution is
+  `Γ_δ ⋆ u₀`. For each fixed `x`, the sign of `u₀(x − y) − u₀(x)` is independent of `y`.
+  The `L¹` error is therefore `2∫_ℝ min(|y|, 1) Γ_δ(y) dy`, since translation by `y` changes
+  the indicator on a set of length `2 min(|y|, 1)`. It is strictly less than `4√(δ/π)` for every
+  `δ > 0`. Its values for `δ = 10⁻², 10⁻³, 10⁻⁴` round to `0.2257`, `0.0714`, `0.0226`, below
+  the stated bounds `0.8`, `0.253`, `0.08`.
+- Negative control (the exponent): after scaling `y = √δ z`, the error divided by `√δ` tends to
+  `2∫_ℝ |z| Γ_1(z) dz = 4/√π`, by monotone convergence as `δ ↓ 0`. Thus there is no bound of
+  order `δ`.
 - Upwind for `f(u) = u`, `μ = 1/2`, `u₀` the indicator of `[0, 1]`: the `L¹` error at `T = 1`
   divided by `√Δx` is `1.140`, `1.126`, `1.128`, `1.128` for `Δx = 0.08, 0.02, 0.005, 0.00125`
   (computed), so the exponent `1/2` is attained.

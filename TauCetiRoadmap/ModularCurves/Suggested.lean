@@ -8,7 +8,7 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Degree
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Basic
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Relative.Basic
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Affine
-public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel
+public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.KilledByRank
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Isogeny
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Torsion.Etale.Locus
@@ -24,17 +24,17 @@ public import TauCeti.RingTheory.StrictHenselization.Etale
 public import TauCeti.RingTheory.StrictHenselization.Lift
 public import TauCeti.RingTheory.StrictHenselization.Map
 public import TauCeti.RingTheory.Etale.IndEtale
-public import TauCeti.CategoryTheory.EffectiveEpi.Descent
+public import TauCeti.CategoryTheory.EffectiveEpi.Descent.Basic
 public import TauCeti.AlgebraicGeometry.Descent.Affine
 public import TauCeti.AlgebraicGeometry.Descent.AffineMorphism
-public import TauCeti.AlgebraicGeometry.Descent.FiniteLocallyFree
+public import TauCeti.AlgebraicGeometry.Descent.Finite.LocallyFree
 public import TauCeti.AlgebraicGeometry.Descent.MorphismProperty
 public import TauCeti.AlgebraicGeometry.Descent.Proj
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Galois.Basic
 public import TauCeti.AlgebraicGeometry.FiniteEtale.EtaleLocallySplit
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Relative
-public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf
-public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Fppf
+public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf.Basic
+public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Fppf.Basic
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.Constant
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.BaseChange
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.Rank
@@ -52,14 +52,16 @@ public import TauCeti.AlgebraicGeometry.ModularCurve.NaiveLevel
 public import TauCeti.AlgebraicGeometry.ModularCurve.FullLevel
 public import TauCeti.AlgebraicGeometry.ModularCurve.Gamma.Full
 public import TauCeti.AlgebraicGeometry.ModularCurve.Gamma.One
-public import TauCeti.AlgebraicGeometry.ModularCurve.Gamma.Zero
+public import TauCeti.AlgebraicGeometry.ModularCurve.Gamma.Zero.Basic
 public import TauCeti.AlgebraicGeometry.ModularCurve.Comparison
+public import TauCeti.AlgebraicGeometry.ModularCurve.YOne.BaseChange
 public import TauCeti.AlgebraicGeometry.ModularCurve.YOne.Basic
-public import TauCeti.AlgebraicGeometry.ModularCurve.Rigidifier.LevelThree
+public import TauCeti.AlgebraicGeometry.ModularCurve.YOne.Smooth
+public import TauCeti.AlgebraicGeometry.ModularCurve.Rigidifier.LevelThree.Basic
 public import TauCeti.AlgebraicGeometry.ModularCurve.Rigidifier.Double
 public import TauCeti.AlgebraicGeometry.ModularCurve.Rigidifier.FreeAction
 public import TauCeti.AlgebraicGeometry.ModularCurve.Simultaneous.Basic
-public import TauCeti.AlgebraicGeometry.ModularCurve.LegendreLine
+public import TauCeti.AlgebraicGeometry.ModularCurve.Legendre.Line
 public import TauCeti.AlgebraicGeometry.ModularCurve.LevelThreeLine
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.UniversalProperty
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Free
@@ -330,7 +332,7 @@ attribute [local instance] CategoryTheory.Over.cartesianMonoidalCategory
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.isRigid_gammaNaive
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.isRigid_gammaOneNaive
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.of_hom
-#check @TauCeti.AlgebraicGeometry.ModuliProblem.eq_one_of_gammaNaiveAction_hom_app_eq_self
+#check @TauCeti.AlgebraicGeometry.ModuliProblem.actsFreely_gammaNaiveAction
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneNaiveRelRepData
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.hasProperty_etale_gammaOneNaiveRelRepData
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.hasProperty_isFinite_gammaOneNaiveRelRepData
@@ -357,7 +359,7 @@ attribute [local instance] CategoryTheory.Over.cartesianMonoidalCategory
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneRepresentableBy
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.gammaNaiveToGamma
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.gammaIsoGammaNaive
-#check @TauCeti.AlgebraicGeometry.ModuliProblem.eq_one_of_gammaAction_hom_app_eq_self
+#check @TauCeti.AlgebraicGeometry.ModuliProblem.actsFreely_gammaAction
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.isRigid_gamma
 #check @TauCeti.AlgebraicGeometry.ModuliProblem.hasProperty_etale_gammaRelRepData
 #check @TauCeti.AlgebraicGeometry.EllObj.universalTate
@@ -1094,14 +1096,15 @@ theorem firstMainTheorem_gammaOne (N : ℕ) [NeZero N] :
 
 /-- Source-coordinate version of KM 7.6.1 for `[Γ(pⁿ)]` (README Layer 8.9).
 A finite group H acts on the pinned `ModuliProblem.gamma` through an injective φ and the
-ordinary precomposition action `ModuliProblem.gammaAction`. Its image is contained in the
+ordinary precomposition action `ψ ↦ ψ ∘ g` on `[Γ(pⁿ)]`-structures `ψ : (ℤ/pⁿℤ)² →* E(S)`,
+obtained from the library's `ModuliProblem.gammaAction` by the adjugate transpose
+(an involution in size two). The image of φ is contained in the
 semi-Borel `{[[1,b],[0,d]]}` fixing the first source basis vector, or is a product subgroup
 of the diagonal Cartan. Every specified Katz–Mazur quotient is finite flat of constant
 positive rank and regular of dimension two; its projection is finite flat of degree |H|.
 The column-frame target in the README uses precomposition by ρ(g)=adj(g)ᵗ and retains
 its second generator. The README's source-coordinate dictionary transports this regularity
-statement to that action. This compiled prototype uses the pinned
-first-vector action and projection. -/
+statement to that action, which is the library's `ModuliProblem.gammaAction`. -/
 theorem regular_quotient_gamma_primePow (p : ℕ) [Fact p.Prime] (n : ℕ) [NeZero (p ^ n)]
     {P' : ModuliProblem (Spec intRing.{u})} {H : Type u} [Group H] [Finite H]
     (φ : H →* (GL (Fin 2) (ZMod (p ^ n)))ᵐᵒᵖ) (_hφ : Function.Injective φ)
@@ -1111,7 +1114,8 @@ theorem regular_quotient_gamma_primePow (p : ℕ) [Fact p.Prime] (n : ℕ) [NeZe
           (φ h).unop 1 1 = (φ h₂).unop 1 1))
     (Q : KatzMazurQuotientData (ModuliProblem.gamma (Spec intRing.{u}) (p ^ n)) P' H)
     (_hrel : Q.relRep = ModuliProblem.gammaRelRepData (Spec intRing.{u}) (p ^ n))
-    (_hact : Q.act = (ModuliProblem.gammaAction (Spec intRing.{u}) (p ^ n)).comp φ) :
+    (_hact : Q.act = (ModuliProblem.gammaAction (Spec intRing.{u}) (p ^ n)).comp
+      ((MonoidHom.op Matrix.GeneralLinearGroup.adjugateTranspose).comp φ)) :
     Q.relRep'.HasProperty @IsFinite ∧ Q.relRep'.HasProperty @Flat ∧
       Q.relRep'.HasProperty @LocallyOfFinitePresentation ∧
         (∃ m : ℕ, 0 < m ∧ ∀ X, (Q.relRep'.rep X).hom.finrank = fun _ ↦ m) ∧

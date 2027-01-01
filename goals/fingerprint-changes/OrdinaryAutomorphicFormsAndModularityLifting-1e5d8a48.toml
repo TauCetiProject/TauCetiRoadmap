@@ -1,0 +1,31 @@
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.1.2"
+from_fp = "092a61863db1"
+to_fp = "34740c0b3f0d"
+fp_rule = 1
+kind = "strengthened"
+note = "T₀(p) is now the sum of f(x g_i⁻¹) over right cosets U_a g_i (the action of PadicFamilies §5.2), not of f(x g_i) over left cosets, and g = (1 0; 0 p_p) replaces ϖ_p, so e is the projector of another operator. The claim that e kills I^D ⊗ R is unchanged."
+
+[[section]]
+key = "OrdinaryAutomorphicFormsAndModularityLifting.1.5"
+from_fp = "91a8178eb304"
+to_fp = "119b3eb89c5c"
+fp_rule = 1
+kind = "strengthened"
+note = "The trace from U_b to U_a was asked to commute with every t and t⁺, hence with e, resting on U_b normal in U_a, which is false. It now commutes with t⁺ (so with e⁺), T(ℓ), S(ℓ), G(U_b), not with T₀(p) or e; the proof is by cosets with g = (1 0; 0 p_p) and no normality."
+
+[[section]]
+key = "PadicFamilies.5.2"
+from_fp = "7b1e678d3cb6"
+to_fp = "7329b74333aa"
+fp_rule = 1
+kind = "strengthened"
+note = "The section asked for the ordinary projector to commute with both pullback and trace between levels, which fails for the trace. It now states the action of a double coset, asks for the projector to commute with pullback, and asks for the trace to commute with the projector of the adjoint operator."
+
+[[section]]
+key = "PadicFamilies.5.5"
+from_fp = "2c60b0f28410"
+to_fp = "2dfb6029b22d"
+fp_rule = 1
+kind = "strengthened"
+note = "The adjoint pair of towers was formed along pullbacks and traces; pullback need not keep the image of e⁺, and the traces scale the image of e by p^{d(b−a)}, so that limit is zero. It is now formed along the maps twisted by (0 1; p^a 0). The first pair and both dualities are unchanged."

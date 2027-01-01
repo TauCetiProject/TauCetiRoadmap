@@ -1,0 +1,39 @@
+[[section]]
+key = "VectorBundlesAndIsocrystals.Layer0"
+from_fp = "7be390d711ac"
+to_fp = "e82e171c6089"
+fp_rule = 1
+kind = "editorial"
+note = "Use the current section fragment for the same absolute prismatic package."
+
+[[section]]
+key = "VectorBundlesAndIsocrystals.Layer2"
+from_fp = "10707016f57e"
+to_fp = "c33a568daf14"
+fp_rule = 1
+kind = "editorial"
+note = "Use the current section fragment for the same absolute prismatic package."
+
+[[section]]
+key = "VectorBundlesAndIsocrystals.Layer3"
+from_fp = "e1373a754380"
+to_fp = "953878bb2d3f"
+fp_rule = 1
+kind = "editorial"
+note = "Use the current section fragment for the same absolute prismatic package."
+
+[[section]]
+key = "VectorBundlesAndIsocrystals.Layer4"
+from_fp = "8d29b6f8bf07"
+to_fp = "c9c789d940ec"
+fp_rule = 1
+kind = "editorial"
+note = "Use the current section fragment for the same absolute prismatic package."
+
+[[section]]
+key = "VectorBundlesAndIsocrystals.GAGA"
+from_fp = "e1343f6dc17d"
+to_fp = "42fef498f23b"
+fp_rule = 1
+kind = "editorial"
+note = "Use the current section fragment for the same absolute prismatic package."

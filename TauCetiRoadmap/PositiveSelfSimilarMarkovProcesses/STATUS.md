@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"PositiveSelfSimilarMarkovProcesses","to_sha":"6eb5ff9da9da0e6c1b2f2798046e081b773cecc8","ts":"2026-12-29T08:54:21Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the separation theorem regular_ae: absorbed self-similar families have regular paths almost surely","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"5b6692ea40c2fce6e17ea57cb2e693a3e31804ec937eed6c814783e42012b0b7","roadmap":"PositiveSelfSimilarMarkovProcesses","to_sha":"6eb5ff9da9da0e6c1b2f2798046e081b773cecc8"}-->
+# Status: PositiveSelfSimilarMarkovProcesses
+
+This file documents the status of the PositiveSelfSimilarMarkovProcesses roadmap up until `6eb5ff9` (2026-12-29T08:54:21Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1 is done except for one theorem. The pathwise lifetime, absorbed strong Markov families with their kernels, and the scaling map and self-similarity are all in place. The separation theorem `regular_ae` of §1.2 is still missing. Nothing from the power clock, the time-change theorem, the Lévy construction, its inversion or the applications (Layers 2–6) has landed.
+
+### Named results
+
+- **The strong Markov identity for functions** — for an absorbed family, the strong Markov identity at a stopping time extends from events to nonnegative functions that depend jointly on the stopped past and on the path seen from the stopping time. This is the monotone-class form that later restart arguments use: [`IsAbsorbed.setLIntegral_comp_shift`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Absorbed.html#TauCeti.Cadlag.IsAbsorbed.setLIntegral_comp_shift).
+- **The Chapman–Kolmogorov equation** — the coordinate transition kernel of an absorbed family at time s + t is the kernel at time s followed by the kernel at time t: [`IsAbsorbed.transition_add`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Absorbed.html#TauCeti.Cadlag.IsAbsorbed.transition_add).
+- **The lifetime is a stopping time** — the lifetime, the supremum of the first entrance times below `1/(n+1)`, is a stopping time for the right-continuous hull of the canonical filtration: [`Cadlag.isStoppingTime_life`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Lifetime.html#TauCeti.Cadlag.isStoppingTime_life).
+- **Scaling multiplies the lifetime by c^a** — the self-similar scaling by a nonzero factor c multiplies the lifetime of a path by c^a: [`Cadlag.life_scale`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Scaling.html#TauCeti.Cadlag.life_scale).
+- **Characterisation of regular paths by separation from zero** — a path is regular exactly when some time ζ has the path vanishing from ζ onwards and bounded below by a positive constant on each compact interval before ζ. Any such ζ is the lifetime: [`Cadlag.regular_iff_exists_apply_eq_zero_and_separated`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Lifetime.html#TauCeti.Cadlag.regular_iff_exists_apply_eq_zero_and_separated).
+
+### Notable definitions and infrastructure
+
+- **Absorbed families.** [`Cadlag.IsAbsorbed`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Absorbed.html#TauCeti.Cadlag.IsAbsorbed) is a measurable family of laws of real càdlàg paths that start at the given point, stay nonnegative, remain at zero once they reach it, and satisfy the [strong Markov property](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Absorbed.html#TauCeti.Cadlag.IsStrongMarkov). It is also available as a [Markov kernel](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Absorbed.html#TauCeti.Cadlag.IsAbsorbed.kernel). This is the object that the time-change theorem of Layer 3 and Lamperti's correspondence in Layer 5 are stated about.
+- **Scaling and self-similarity.** The [scaling map](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Scaling.html#TauCeti.Cadlag.scale) `t ↦ c·w(t c^(−a))` is jointly measurable in power, factor and path, and composes and inverts in the factor. [`Cadlag.IsSelfSimilar`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Scaling.html#TauCeti.Cadlag.IsSelfSimilar) is the README's `Scales`. Together with `IsAbsorbed`, these give the hypotheses of the separation theorem and of the correspondence.
+- **The canonical filtration.** [`Cadlag.canonicalFiltration`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Filtration.html#TauCeti.Cadlag.canonicalFiltration) is the filtration whose right-continuous hull serves every starting law. Values at stopping times are [measurable for the stopped σ-algebra](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Filtration.html#TauCeti.Cadlag.measurable_apply_toNNReal).
+
+### Roadmap coverage
+
+Layer 1 is partial. §1.1 is done: entrance times and lifetime as stopping times, the shift identity [η(θ_s w) = η(w) − s](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Lifetime.html#TauCeti.Cadlag.life_shift), absorbed families with the strong Markov identity and its extension to functions, the Markov kernel, the transition kernels with joint measurability, the identity at time zero, Chapman–Kolmogorov, and the concentration of the law from zero on the zero path. In §1.2, the scaling map, its algebra, its lifetime identity and self-similarity are done. The tree index has no separation theorem `regular_ae`. Layers 2–6 are untouched. The index has the generic inverse-clock lemmas for right-continuous monotone functions from StochasticCalculus, but none of this roadmap's power clock, path transform `F_b`, lifted stopping times, killing law, perpetual-integral criterion, forward representation, log-increment law, correspondence, occupation formula or convergence result.
+
+## The frontier
+
+- **The separation theorem (`regular_ae`).** Show that an absorbed self-similar family, for any real power, has regular paths almost surely from each start. Every ingredient the README's argument uses is now present: the entrance stopping times and the entrance bound, the strong Markov identity at those times, scaling of laws from 1, and the separation characterisation of regularity.
+- **The power clock and its inverse (§2.1).** Define C_b, L_b and the strict inverse U_b. Prove `inverse_spec`, `inverse_clock`, `inverse_regular` and the substitution formula on regular paths. This depends only on the pathwise lifetime API and the StochasticCalculus inverse-clock results, not on `regular_ae`.
+- **Borel path maps (§2.2).** Prove joint measurability of the clocks, inverses and R_b. Build F_b through `Cadlag.ofFun` with `change_measurable`, and prove `raw_cadlag_iff` and the terminal left limit. This needs §2.1.
+- **Independent killing (§4.1).** The killing law, the geometric family `x exp(ξ_s) 1{s<e}` and `geometric_family` need only Layer 1's absorbed and scaling API together with the Lévy-process and exponential-distribution inputs. They could proceed in parallel with Layer 2.
+- **Composition, scaling and restart of the clock (§2.3), then lifting stopping times (§3.1).** These are the pathwise and filtration steps that lead to the time-change theorem `change_absorbed`. They wait on §§2.1–2.2.

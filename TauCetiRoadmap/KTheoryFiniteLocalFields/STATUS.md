@@ -1,50 +1,56 @@
-<!--tauceti-status:v1 {"roadmap":"KTheoryFiniteLocalFields","to_sha":"a1cd4412025a85f6b77e5ab9b98e126f199a10c2","ts":"2026-12-14T21:30:42Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"KU0(BG) tower of 0.1 (finite I_G/I_G^s, compact C_G, lim1 for BGL_n); Adams operations, Eilenberg-Moore, height-one realization, Burnside transfer (0.2-0.5)","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","remaining":"dlog isomorphism onto nu(n) and Izhboldin; motivic complexes; tame coordinate formula; divisibility of U(E), Merkurjev, uncountability, Moore","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"Eisenstein presentation in 5.2, log de Rham-Witt complex and all of 5.1, 5.3 onward","state":"partial"},{"id":"Layer 6","remaining":"the K-theory completion exact sequence of 6.2 and all of 6.3 onward","state":"partial"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"7f99965742a351428be5799979bf616a17feed86a8ffa386fab3f240e7bed24d","roadmap":"KTheoryFiniteLocalFields","to_sha":"a1cd4412025a85f6b77e5ab9b98e126f199a10c2"}-->
+<!--tauceti-status:v1 {"roadmap":"KTheoryFiniteLocalFields","to_sha":"fedcf53fffc4d0a598a06ef65d394cff01247109","ts":"2026-12-31T11:10:29Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"KU0(BG) = Z + C_G and the stable BGL conclusion of 0.1; Adams operations, Eilenberg-Moore, height-one realization (0.2-0.4); Burnside module of 0.5","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","remaining":"Merkurjev's U(E)[p]=0 in mixed characteristic; Izhboldin for general fields; motivic complexes and general Merkurjev-Suslin (3.0a); tame kernel vs Quillen K2(O)","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"log de Rham-Witt complex of 5.2a, FdV identity of 5.3, rest of 5.4, the module hW of 5.5; 5.1 and 5.6 onward","state":"partial"},{"id":"Layer 6","remaining":"completion exact sequence of 6.2; dyadic case of 6.3; mixed-characteristic p-part of 6.10 and the Chern-map transfer; 6.4 onward","state":"partial"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"7f99965742a351428be5799979bf616a17feed86a8ffa386fab3f240e7bed24d","roadmap":"KTheoryFiniteLocalFields","to_sha":"fedcf53fffc4d0a598a06ef65d394cff01247109"}-->
 # Status: KTheoryFiniteLocalFields
 
-This file documents the status of the KTheoryFiniteLocalFields roadmap up until `a1cd441` (2026-12-14T21:30:42Z). There may have been subsequent updates.
+This file documents the status of the KTheoryFiniteLocalFields roadmap up until `fedcf53` (2026-12-31T11:10:29Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The abelian-group algebra of §0.0 is now complete, including the rank-t coordinates and completion lattice for torsion-free modules over the integers localized at p. In Layer 3 the norm-residue side of Moore's theorem is in place: the exact, split sequence 0 → U(E) → K₂(E) → μ(E) → 0. So is the differential side of Izhboldin's theorem, up to the comparison isomorphism. Neither headline theorem is proved yet. Layers 5 and 6 each have one finished algebraic piece. Layers 1, 2, 4 and 7 have not begun.
+**At a glance.** Moore's theorem on K₂ of a local field is proved in equal characteristic. In mixed characteristic only Merkurjev's theorem that the norm-residue kernel has no p-torsion is missing. Layers 0, 3, 5 and 6 are partial, and Layers 1, 2, 4 and 7 have not begun.
 
 ### Named results
 
-- **Classification of divisible abelian groups**: a divisible abelian group is a direct sum of copies of ℚ and of ℚ_p/ℤ_p, and the multiplicities are intrinsic: they are given by the torsion-free quotient and the p-torsion ([`Module.Basis.exists_addEquiv_rat_padicQuotientSum`](https://taucetiproject.org/docs/TauCeti/GroupTheory/Divisible/Padic.html#Module.Basis.exists_addEquiv_rat_padicQuotientSum)).
-- **Completion of a rank-t module**: if T is p-torsion-free over the integers localized at p and T/pT has dimension t, then T^∧ ≅ ℤₚᵗ in coordinates given by lifts of a residue basis ([`Module.Basis.adicCompletionEquivPiPadicInt`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Padics/PadicInt/CompletionAtPrime.html#Module.Basis.adicCompletionEquivPiPadicInt)). The kernel of completion is exactly Div(T) ([`maxDivisible_eq_ker_adicCompletionOf`](https://taucetiproject.org/docs/TauCeti/GroupTheory/Divisible/AdicCompletion.html#TauCeti.AddCommGroup.maxDivisible_eq_ker_adicCompletionOf)).
-- **The split norm-residue sequence**: for a local field E, the norm-residue map K₂(E) → μ(E) is onto. Its kernel U(E) gives an [exact sequence](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/NormResidueSymbol/SymbolGroup.html#TauCeti.SymbolGroup.exact_subtype_normResidueHom), and η ↦ {η, x} is a section for a well-chosen x ([`exists_normResidueHom_comp_eq_id`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/NormResidueSymbol/SymbolGroup.html#TauCeti.SymbolGroup.exists_normResidueHom_comp_eq_id); TauCeti#53341).
-- **Differential symbols are logarithmic**: in characteristic p, every dlog{u₁,…,uₙ} is a closed form whose class is fixed by the inverse Cartier operator. So the differential symbol maps Kₙᴹ into ν(n) in every degree ([`dlog_mem_logarithmicForms`](https://taucetiproject.org/docs/TauCeti/RingTheory/MilnorK/DifferentialSymbol.html#TauCeti.MilnorK.dlog_mem_logarithmicForms)).
-- **Dwork's criterion**: when the ring has a Frobenius lift, a sequence is the ghost sequence of a Witt vector of finite length exactly when the expected congruences hold ([`TruncatedWittVector.exists_ghostComponent_eq_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/WittVector/Dwork.html#TruncatedWittVector.exists_ghostComponent_eq_iff)).
+- **Moore's theorem in characteristic p** — for a local field K of characteristic p, K₂(K) is the [direct sum](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/NormResidueSymbol/Moore.html#TauCeti.SymbolGroup.isCompl_normResidueKernel_torsion_of_charP) of the uncountable, uniquely divisible kernel U(K) and its torsion, and the norm-residue map [identifies that torsion with μ(K)](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/NormResidueSymbol/Moore.html#TauCeti.SymbolGroup.bijective_normResidueHom_comp_subtype_torsion_of_charP).
+- **U(K) is the divisible part of K₂(K)** — for every local field, U(K) is the [maximal divisible subgroup](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/NormResidueSymbol/MaxDivisible.html#TauCeti.SymbolGroup.maxDivisible_eq_normResidueKernel) and equals wK₂(K). Hence K₂(K) ≅ Div ⊕ μ(K) [with the norm-residue map as second coordinate](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/NormResidueSymbol/MaxDivisible.html#TauCeti.SymbolGroup.exists_addEquiv_maxDivisible_prod_rootsOfUnity).
+- **Tate's local isomorphism** — for a local field K and n invertible in K, the Galois symbol [K₂(K)/n → H²(G_K, μₙ^⊗2) is bijective](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/NormResidueSymbol/GaloisSymbol.html#TauCeti.galoisSymbolMod_two_bijective_of_isNonarchimedeanLocalField). It is the local input §3.4 needs.
+- **The Bloch–Kato–Gabber theorem for p-rank at most one** — if [k : kᵖ] ≤ p, the differential symbol gives an [isomorphism Kₙᴹ(k)/p ≅ ν(n)](https://taucetiproject.org/docs/TauCeti/FieldTheory/MilnorK/DifferentialSymbol/Bijective.html#TauCeti.MilnorK.bijective_dlogModP_of_rank_le). Its [surjective half](https://taucetiproject.org/docs/TauCeti/FieldTheory/MilnorK/DifferentialSymbol/Surjective.html#TauCeti.MilnorK.surjective_dlogModP) holds for every field of characteristic p.
+- **Merkurjev–Suslin when K₂/p = 0** — if every finite extension of F has p-power degree and K₂(F) is p-divisible, the Galois symbol on K₂(F)/p is [bijective](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/GaloisSymbol/PSpecial.html#TauCeti.galoisSymbolMod_two_bijective_of_surjective_nsmul).
 
 ### Notable definitions and infrastructure
 
-- The [norm-residue map](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/NormResidueSymbol/SymbolGroup.html#TauCeti.SymbolGroup.normResidueHom) descends the Hilbert symbol along the Matsumoto presentation. Its [kernel U(E)](https://taucetiproject.org/docs/TauCeti/NumberTheory/LocalField/NormResidueSymbol/SymbolGroup.html#TauCeti.SymbolGroup.normResidueKernel) contains wK₂(E). Moore's theorem identifies this kernel with Div(K₂(E)).
-- The [inverse Cartier operator](https://taucetiproject.org/docs/TauCeti/RingTheory/Kaehler/DeRham/InverseCartier.html#TauCeti.KaehlerDeRham.inverseCartier) is characterized uniquely. Together with the [logarithmic forms](https://taucetiproject.org/docs/TauCeti/RingTheory/Kaehler/DeRham/InverseCartier.html#TauCeti.KaehlerDeRham.logarithmicForms) ν(n), it supplies the target of the comparison in Izhboldin's theorem.
-- The [maximal divisible subgroup](https://taucetiproject.org/docs/TauCeti/GroupTheory/Divisible/MaxDivisible.html#TauCeti.AddCommGroup.maxDivisible) comes with the stabilization criterion that Moore's theorem needs: if wA = (wk)A for every k ≠ 0, then wA = Div(A) ([`range_nsmul_eq_maxDivisible`](https://taucetiproject.org/docs/TauCeti/GroupTheory/Divisible/MaxDivisible.html#TauCeti.AddCommGroup.range_nsmul_eq_maxDivisible)).
+- [Serre's map](https://taucetiproject.org/docs/TauCeti/RingTheory/MilnorK/Residue.html#Valuation.serreMap) and its rigidity give unique divisibility away from p without Layer 2's Quillen K-theory.
+- The [completed representation ring](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/RepresentationRing/Completion/Basic.html#TauCeti.completedRepRing) splits as ℤ × C_G with C_G compact, and its towers have vanishing lim¹: the algebraic half of §0.1.
+- The [modified Verschiebung](https://taucetiproject.org/docs/TauCeti/RingTheory/WittVector/ModP/ModifiedVerschiebung.html#TauCeti.TruncatedWittVector.modifiedVerschiebung) gives Wₙ(A)/p its basis of size ne. With the [twisted derivation F^m d](https://taucetiproject.org/docs/TauCeti/RingTheory/WittVector/GhostDerivation.html#Derivation.ghostDeriv), it supplies Layer 5's basic operators.
 
 ### Roadmap coverage
 
-**Layer 0 is partial.** §0.0 is done. §0.1 has only [vanishing lim¹ for compact towers](https://taucetiproject.org/docs/TauCeti/Algebra/Category/ModuleCat/Tower/Compact.html#TauCeti.ModuleTower.subsingleton_limOne_of_compactSpace), and §§0.2–0.5 are untouched.
+**Layer 0 is partial.** §0.0 is done. §0.1 has the representation-ring side but not KU⁰(BG) ≅ ℤ ⊕ C_G or the stable BGL conclusion. §0.5 has only the [graph-coset classification](https://taucetiproject.org/docs/TauCeti/GroupTheory/GroupAction/RightFreeBiset.html#TauCeti.exists_equiv_quotient_partialGraph_iff) of right-free bisets; the Burnside module A(G,H) was not found. §§0.2–0.4 are untouched.
 
 **Layer 3 is partial.**
-- §3.0 has the inverse Cartier operator, ν(n) and dlog into ν(n). It lacks the isomorphism Kₙᴹ(F)/p ≅ ν_F(n), the length-ν extension and Izhboldin's theorem.
-- §3.0a's cycle complexes have not begun.
-- §§3.1 and 3.3 are done, except for the comparison with the tame kernel K₂(O).
-- §3.2's coordinate formula and all of §§3.4–3.5 are open.
+- §3.0 has the differential symbol, Bloch–Kato–Gabber for p-rank at most one, and surjectivity in general. Injectivity passes to rational function fields, but Izhboldin's theorem for general fields and the logarithmic Witt extension are missing.
+- §3.0a has only the cubical cycle complex in degree zero; the motivic comparison has not begun.
+- §§3.1–3.3 are done, except the comparison of the tame kernel with Quillen K₂(O).
+- §3.4 is done away from p and in characteristic p. In mixed characteristic it has p-divisibility of U(E) but not U(E)[p] = 0.
+- §3.5 is done in characteristic p. In mixed characteristic it has U = Div = wK₂ and a splitting along the norm-residue map, but not the canonical torsion identification.
 
-**Layer 5 is partial.** Only §5.2's Witt-vector congruences are in.
+**Layer 5 is partial.**
+- §5.2 is done, including the Eisenstein presentation over W(k).
+- §5.3 is done, except the identity FdVπ(a) = θ_K([π])ᵖda.
+- §5.4 has the residue sequence, the relative module over W(k) as cyclic on dlog π, and the tame criterion. It lacks the absolute module, unique divisibility of ωⁱ for i ≥ 2, and the base-change criterion.
+- §5.5 has the twisted derivation but not the module hWₙω.
+- §§5.1, 5.2a and 5.6 onward are untouched.
 
-**Layer 6 is partial.** Only the Tate-module algebra of §6.2 is in.
+**Layer 6 is partial.** §6.2 has only its Tate-module algebra. §6.3 is done for odd primes, with [w_i(F) = (q^|i| − 1) times its p-primary part](https://taucetiproject.org/docs/TauCeti/NumberTheory/Cyclotomic/WInvariant/LocalField.html#TauCeti.wInvariant_eq_mul_natCard_primary_ringChar), but the dyadic case is missing. §6.10 has uncountability and unique divisibility in characteristic p, and divisibility with prime-to-p uniqueness in mixed characteristic. It lacks the Chern-map transfer. §6.4 onward is untouched.
 
 **Layers 1, 2, 4 and 7 are untouched.**
 
 ## The frontier
 
-- **Izhboldin's theorem (§3.0)**: what remains is bijectivity of Kₙᴹ(F)/p → ν_F(n), then the logarithmic Witt extension, then the norm-obstruction induction for Kₙᴹ(F)[p] = 0. Suggested.lean's `milnor_no_p_torsion` lives on its own tensor-power carrier, so the Milnor ring that has landed must also be identified with that carrier.
-- **Divisibility of U(E) (§3.4)**: U(E) is not yet shown to be uniquely divisible. Away from p this needs Layer 2's prime-to-p splitting, which is untouched. In characteristic p it needs Izhboldin and Bloch–Gabber–Kato, and in mixed characteristic it needs Merkurjev–Suslin and Merkurjev's U(E)[p] = 0.
-- **Moore's theorem (§3.5)**: after §3.4, what remains is uncountability of U(E) and the assembly K₂(E) = U(E) ⊕ μ(E) = Div ⊕ torsion. The Div side of the assembly is ready from §0.0.
-- **Ramification data and log de Rham–Witt (§§5.2–5.2a)**: what remains of §5.2 is the Eisenstein presentation A ≃ W(k)[X]/(φ_K), followed by the universal absolute logarithmic de Rham–Witt complex.
-- **The KU⁰(BG) tower (§0.1)**: the compact lim¹ lemma is ready. What remains is finiteness of I_G/I_G^s, compactness of C_G, KU⁰(BG) ≅ ℤ ⊕ C_G and lim¹ KU⁰(BGLₙ(𝔽_q)) = 0.
+- **Moore's theorem in mixed characteristic (§§3.4–3.5)**: only Merkurjev's U(E)[p] = 0 remains. The canonical splitting, the torsion isomorphism and the p-part of §6.10 would follow as in characteristic p.
+- **Izhboldin's theorem (§3.0)**: injectivity of Kₙᴹ(F)/p → ν(n) for arbitrary p-rank, the length-ν log Witt extension, and Kₙᴹ(F)[p] = 0.
+- **Merkurjev–Suslin in general (§3.0a)**: only the case K₂/p = 0 is proved. The roadmap's route needs the motivic complexes and the norm-residue comparison.
+- **The logarithmic de Rham–Witt complex (§5.2a)**: the universal absolute log Witt complex and its filtration. It also unlocks the §5.3 identity and hWₙω of §5.5.
+- **KU⁰ of classifying spaces (§0.1)**: transport the completed-representation-ring results through the supplied completion theorem to KU⁰(BG) ≅ ℤ ⊕ C_G, then apply the telescope Milnor sequence to GLₙ(𝔽q).
