@@ -19,7 +19,7 @@ The headline theorems are these.
   subspace topology, its tangent space at `y` is `π♯(T*_y S)`, it carries a unique symplectic form
   for which its inclusion is Poisson, and every connected immersed integral manifold of `π♯(T*S)`
   is an open subset of a leaf. (Śniatycki, Theorem 3.4.5, for the orbits.)
-- *Invariant theory.* For a compact Lie group `K` acting linearly on `V`, the invariant
+- *Invariant theory.* For a compact group `K` acting linearly on `V`, the invariant
   polynomials are finitely generated (Hilbert); a Hilbert map `σ : V → ℝᵏ` embeds `V/K` as a
   closed semialgebraic set; and every smooth invariant function is `F ∘ σ` with `F` smooth
   (Schwarz). Consequently the orbit space of a proper action is a locally closed subcartesian
@@ -33,14 +33,20 @@ The headline theorems are these.
 
 The roadmap builds on [SymplecticGeometry/HamiltonianReduction](../SymplecticGeometry/HamiltonianReduction/README.md),
 whose §R3.2 constructs the strata of singular reduced spaces with their descended forms, their
-frontier condition and their Poisson compatibility; this roadmap builds the Sikorski function
-algebra and its bracket, compares them with those strata and identifies the leaves, and does not
-rebuild the strata. It builds on
-[LieGroupoidsPoisson](../LieGroupoidsPoisson/README.md), whose §G4.5 gives the leaves of a smooth
-Poisson manifold, with which the leaves here agree. It uses
-[SmoothBundlesConnections](../SmoothBundlesConnections/README.md) §B1.4 for slices of proper
-actions and [Orbifolds](../Orbifolds/README.md) §§1.4, 2.6 to compare quotients with finite stabilizers. Tau Ceti's Tarski–Seidenberg theorem over `ℝ` and
-its Haar averaging supply the semialgebraic and invariant-theoretic inputs.
+frontier condition and their Poisson compatibility. Tau Ceti already has the reduced Poisson
+algebra `C∞(M)^G / I_Z` of a singular reduced space, as a Poisson bracket on an algebra of
+functions on `μ⁻¹(O)/G`, together with its restriction to the strata. This roadmap makes the
+reduced space a Sikorski differential space, proves that its smooth functions and bracket are that
+algebra, and identifies the leaves; it rebuilds neither the strata nor the reduced algebra. It
+builds on [LieGroupoidsPoisson](../LieGroupoidsPoisson/README.md), whose §G4.5 gives the leaves of
+a smooth Poisson manifold, with which the leaves here agree. It uses
+[SmoothBundlesConnections](../SmoothBundlesConnections/README.md) §B1.4 and Tau Ceti's slice
+theorem for slices of proper actions; [Orbifolds](../Orbifolds/README.md) §3.1 for the orbit-type
+stratification of compact group actions and §§1.4, 2.6 to compare quotients with finite
+stabilizers; and [NoncommutativeGeometry](../NoncommutativeGeometry/README.md) §N1.Tensor and
+[SpectralManifolds](../SpectralManifolds/README.md) §3.6 for the completed tensor products in the
+proof of Schwarz's theorem. Tau Ceti's Tarski–Seidenberg theorem over `ℝ`, its Haar averaging, its
+Borel lemma and its algebraic Poisson brackets supply further inputs.
 
 Layer 1 builds differential spaces: constructions, subcartesian spaces, bump functions and
 extension, Zariski tangent spaces, integral curves, vector fields and their orbits. Layer 2 builds
@@ -85,7 +91,8 @@ symplectic reduction as a Poisson differential space, with leaves equal to strat
 5. **Signs.** Tau Ceti's conventions are used throughout: on a symplectic manifold
    `ι_{X_f} ω = df` and `{f, g} = ω(X_f, X_g) = df(X_g)`, so `X_g = {·, g}`
    (`TauCeti.SmoothTwoForm.poissonBracket`, `TauCeti.SmoothTwoForm.hamiltonianVectorField`). On
-   a Poisson differential space the *Hamiltonian derivation* of `f` is `X_f = {·, f}`; the
+   a Poisson differential space, with bracket `P : TauCeti.PoissonBracket ℝ C∞(S)` and
+   `{f, g} = P f g` (§2.1), the *Hamiltonian derivation* of `f` is `X_f = {·, f} = −P f`; the
    bivector at `x` is `π_x(df_x, dg_x) = {f, g}(x)`, and `π♯ : T*_x S → T_x S` is defined by
    `β(π♯ α) = π_x(α, β)`, so `π♯ df_x = −X_f(x)`. A leaf form satisfies
    `ω_L(π♯α, π♯β) = π(α, β)`, equivalently `ω_L(X_f, X_g) = {f, g}`. These agree with
@@ -128,8 +135,12 @@ Define `TauCeti.SikorskiSpace` (Conventions 1) and its smooth maps, and build th
   is the product topology and the projections are smooth (Śniatycki, Proposition 2.1.9, p. 19).
 - *Quotients.* For a surjection `ρ : S → R`, the functions `f` with `f ∘ ρ ∈ C∞(S)` form a
   differential structure on `R` for its own initial topology, which is coarser than the quotient
-  topology and equals it under the criterion of Śniatycki, Proposition 2.1.11, p. 20 (Theorem
-  2.1.10, p. 20).
+  topology (Śniatycki, Theorem 2.1.10, p. 20). The two topologies agree exactly when, for every
+  quotient-open `U ⊆ R` and every `y ∈ U`, some `f` with `f ∘ ρ ∈ C∞(S)` has `f(y) = 1` and
+  vanishes off `U`. The condition suffices by Śniatycki, Proposition 2.1.11, p. 20. It is
+  necessary: if the topologies agree, a neighbourhood `⋂ᵢ fᵢ⁻¹(Iᵢ) ⊆ U` of `y` with `fᵢ` in the
+  structure gives `f = G ∘ (f₁, …, fₙ)` for a bump `G` on `ℝⁿ` supported in `∏ᵢ Iᵢ` with
+  `G((fᵢ(y))ᵢ) = 1`.
 - *Manifolds.* A finite-dimensional Hausdorff smooth manifold (Mathlib `IsManifold`) with its
   `ContMDiff` real functions is a differential space, and a map between two such manifolds is
   smooth in the sense of Conventions 1 exactly when it is `ContMDiff` of class `∞`. The space
@@ -147,6 +158,10 @@ Define `TauCeti.SikorskiSpace` (Conventions 1) and its smooth maps, and build th
   is not `G(x³)` near `0` for any smooth `G`.
 - On a manifold the generated structure of the coordinate functions of one chart, restricted to
   the chart domain, is the manifold structure there.
+- Collapse the rationals of `ℝ` to one point and keep the irrationals apart. A function on the
+  quotient with smooth pullback is constant on the dense set `ℚ`, hence constant, so the initial
+  topology is indiscrete; the complement of the class of an irrational is quotient-open, so the
+  criterion fails and the two topologies differ.
 
 ### 1.2 Subcartesian spaces, bump functions and extension
 
@@ -288,30 +303,33 @@ Tau Ceti's Hadamard factor.
 
 ### 2.1 Poisson structures and Hamiltonian derivations
 
-A *Poisson structure* on a differential space `S` is an `ℝ`-bilinear bracket on `C∞(S)` that is
-alternating, satisfies the Jacobi identity and is a derivation in each argument. Install it as
-Mathlib `LieRing` and `LieAlgebra ℝ` instances on `C∞(S)` together with the derivation
-`{·, f} : Derivation ℝ C∞(S) C∞(S)`, the same pattern that LieGroupoidsPoisson §G4.1 uses for
-smooth functions on a manifold; no separate Poisson-algebra class is introduced. Define:
+A *Poisson structure* on a differential space `S` is a Poisson bracket on the algebra `C∞(S)`:
+a term `P : TauCeti.PoissonBracket ℝ C∞(S)`, an alternating biderivation satisfying the Jacobi
+identity, with `{f, g} = P f g`. Tau Ceti's `PoissonBracket` is a term rather than a class, so one
+space may carry several brackets and local Lie algebra instances can be built from it. Its
+derivation `P f` is `{f, ·}`. Define:
 
-- the Hamiltonian derivation `X_f = {·, f}` (Conventions 5) and the map `f ↦ X_f`, which is a
-  Lie algebra antihomomorphism, `X_{{f, g}} = −[X_f, X_g]`;
+- the Hamiltonian derivation `X_f = {·, f} = −P f` (Conventions 5) and the map `f ↦ X_f`, which
+  is a Lie algebra antihomomorphism: `TauCeti.PoissonBracket.map_apply`, `P {f, g} = ⁅P f, P g⁆`,
+  reads `X_{{f, g}} = −[X_f, X_g]`;
 - the bivector `π_x` on `T*_x S`, well defined because `{𝔪_x², C∞(S)} ⊆ 𝔪_x`, and
   `π♯ : T*_x S → T_x S`; the rank of `π` at `x`;
-- Poisson maps (smooth maps pulling brackets back to brackets) and Casimirs (`{f, ·} = 0`);
+- Poisson maps, the smooth `φ : S → R` whose pullback `C∞(R) → C∞(S)` is a
+  `TauCeti.PoissonBracket.IsPoissonHom`, and Casimirs, the `f` with `P f = 0`;
 - locality: `{f, g}` near `x` depends only on `f` and `g` near `x`, for subcartesian `S`.
 
 A symplectic manifold with Tau Ceti's bracket is a Poisson differential space, and its
 Hamiltonian derivation of `f` is the derivation of Tau Ceti's Hamiltonian vector field.
 
-*Needs:* §1.3; Mathlib `LieRing`, `LieAlgebra`, `Derivation`; Tau Ceti
+*Needs:* §1.3; Mathlib `Derivation`; Tau Ceti `TauCeti.PoissonBracket`,
+`TauCeti.PoissonBracket.map_apply`, `TauCeti.PoissonBracket.IsPoissonHom`,
 `TauCeti.SmoothTwoForm.poissonBracket`, `TauCeti.SmoothTwoForm.hamiltonianVectorField`,
 `TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_jacobi`,
 `TauCeti.SmoothTwoForm.poissonBracket_eq_mvfderiv`.
 
 **Checks.**
 - `ℝ²` with `{x, y} = 1`: `X_y(x) = {x, y} = 1` and `X_y(y) = 0`, so `X_y = ∂_x`, and
-  `X_x = −∂_y`.
+  `X_x = −∂_y`; in Tau Ceti's convention `P x y = 1` while `X_x(y) = −1`.
 - On so(3)* ≅ ℝ³ with the positive Lie–Poisson bracket `{x₁, x₂} = x₃` (cyclically),
   `|x|²` is a Casimir and `π` has rank 2 off the origin and rank 0 at it.
 
@@ -321,14 +339,17 @@ Prove:
 
 - if `S` is a locally closed subcartesian Poisson differential space, `C ⊆ S` is closed and the
   ideal `N(C)` of functions vanishing on `C` is a Poisson ideal, then `C` carries a unique Poisson
-  structure making the inclusion a Poisson map, `{f|_C, g|_C} = {f, g}|_C` (well defined by
-  §1.2's extension from closed sets);
+  structure making the inclusion a Poisson map, `{f|_C, g|_C} = {f, g}|_C`: it is
+  `TauCeti.PoissonBracket.quotient` by `N(C)`, transported along `C∞(C) = C∞(S)/N(C)` (§1.2's
+  extension from closed sets) with `TauCeti.PoissonBracket.congr`;
 - if a group acts on a Poisson differential space by Poisson diffeomorphisms, the quotient
   structure of §1.1 on the orbit space consists of the invariant smooth functions, which are
   closed under the bracket, and the orbit space is a Poisson differential space with Poisson
-  projection (Arms–Cushman–Gotay, equation (2), p. 35).
+  projection, its bracket being `TauCeti.PoissonBracket.restrict` to the invariant subalgebra
+  (Arms–Cushman–Gotay, equation (2), p. 35).
 
-*Needs:* §1.2, §2.1.
+*Needs:* §1.2, §2.1; Tau Ceti `TauCeti.PoissonBracket.quotient`,
+`TauCeti.PoissonBracket.restrict`, `TauCeti.PoissonBracket.congr`.
 
 **Checks.**
 - In `ℝ²` with `{x, y} = 1` the line `{x = 0}` is not a Poisson subspace: `{x, y} = 1` does not
@@ -402,8 +423,8 @@ LieGroupoidsPoisson §G4.5. For a symplectic manifold the leaves are the connect
 
 ### Dependencies
 
-Layer 1; LieGroupoidsPoisson §G4.1, §G4.5 for §2.5 only; Tau Ceti's symplectic Poisson bracket
-for §2.1.
+Layer 1; LieGroupoidsPoisson §G4.1, §G4.5 for §2.5 only; Tau Ceti's algebraic Poisson brackets
+and its symplectic Poisson bracket for §§2.1–2.2.
 
 ## Layer 3: Orbit spaces of proper actions
 
@@ -414,18 +435,26 @@ space `V`. Prove that the algebra `ℝ[V]^K` of invariant polynomials is finitel
 homogeneous elements (Pflaum, Theorem 4.4.2 and its proof, pp. 162–163). Route: the Haar average
 on each finite-dimensional space of homogeneous polynomials of degree `d` is a projection onto
 the invariants (Tau Ceti `ContRepresentation.haarAverageMap`), and the resulting Reynolds
-operator `R : ℝ[V] → ℝ[V]^K` is `ℝ[V]^K`-linear; the ideal of `ℝ[V]` generated by the invariants of
-positive degree is generated by finitely many homogeneous invariants `p₁, …, p_k` (Hilbert's
-basis theorem); applying `R` to `p = Σ rⱼ pⱼ` writes every homogeneous invariant `p` as
-`Σ R(rⱼ) pⱼ` with `deg R(rⱼ) < deg p`, and induction on the degree finishes.
+operator `R : ℝ[V] → ℝ[V]^K` preserves degrees and is `ℝ[V]^K`-linear. The ideal of `ℝ[V]`
+generated by the *homogeneous* invariants of positive degree is generated by finitely many of them,
+`p₁, …, p_k` (Hilbert's basis theorem). A homogeneous invariant `p` of degree `d > 0` lies in this
+ideal, `p = Σ rⱼ pⱼ`; replacing each `rⱼ` by its homogeneous component of degree `d − deg pⱼ`, and
+by `0` when `deg pⱼ > d`, keeps the identity, and applying `R` gives `p = Σ R(rⱼ) pⱼ` with each
+`R(rⱼ)` a homogeneous invariant of degree `d − deg pⱼ < d`. Induction on the degree finishes;
+constants are treated separately. Homogeneity matters: for `ℤ₂` acting on `ℝ` by `−1`, `x²` and
+`1 + x²` are invariants of positive degree whose difference is `1`, so the ideal they generate is
+all of `ℝ[x]` and no relation `p = Σ rⱼ pⱼ` lowers degrees.
 
 *Needs:* Mathlib `MvPolynomial.isNoetherianRing`, `MvPolynomial.IsHomogeneous`,
-`Algebra.adjoin`; Tau Ceti `ContRepresentation.haarAverageMap`,
+`MvPolynomial.homogeneousComponent`, `Algebra.adjoin`; Tau Ceti `ContRepresentation.haarAverageMap`,
 `ContRepresentation.isProj_haarAverageMap`, `TauCeti.haarProb`.
 
 **Checks.**
 - `ℤ₂` acting on `ℝ²` by `−1`: `x², xy, y²` is a minimal Hilbert basis, with the single relation
   `(x²)(y²) = (xy)²`.
+- For finite `K` the theorem is Noether's, at the pin as
+  `Representation.exists_finset_adjoin_eq_symmetricAlgebraInvariants` for the symmetric algebra,
+  applied to the contragredient representation on `V*`; the route above must agree with it.
 - The circle acting on `ℂ²` with weights `(1, −1)`: `|z₁|², |z₂|², Re(z₁z₂), Im(z₁z₂)`, with the
   relation `Re(z₁z₂)² + Im(z₁z₂)² = |z₁|²|z₂|²`.
 - The circle acting on `T*ℝ³ = ℝ³ × ℝ³` by simultaneous rotation about the third axis:
@@ -460,20 +489,29 @@ Tau Ceti `TauCeti.IsSemialgebraic`, `TauCeti.IsSemialgebraic.image_eval`,
 For `K`, `V` and `σ` as in §3.2, prove:
 
 1. *Borel's lemma*: every formal power series in `k` variables is the Taylor series at `0` of a
-   function in `C∞(ℝᵏ)`.
+   function in `C∞(ℝᵏ)`. Route, by induction on `k`, starting from the constants for `k = 0`:
+   write the series as `Σₘ tᵐ Φₘ(x)` with `t` the last coordinate and `Φₘ` a series in
+   `x ∈ ℝᵏ⁻¹`, realize each `m! Φₘ` by a smooth `aₘ` on `ℝᵏ⁻¹` by induction, and apply Tau Ceti's
+   Borel lemma with parameters, `TauCeti.exists_contMDiff_iteratedDeriv_fst_eq`, with parameter
+   manifold `ℝᵏ⁻¹` and support bound `1`, to obtain `f` with `∂ₜᵐ f(0, x) = aₘ(x)` for all `m` and
+   `x`; differentiating in `x` gives all mixed derivatives at `0`. The Taylor-series API describes
+   the derivatives of given functions and does not replace this step: the series `Σ m! tᵐ` has
+   radius of convergence `0`.
 2. *Formal Schwarz*: let `σ'` be the members of `σ` of positive degree; they still generate
    `ℝ[V]^K`, since the others are constants. The Taylor series at `0` of every `f ∈ C∞(V)^K` is
    `Φ ∘ σ'` for a formal power series `Φ` in the coordinates of `σ'`, because each homogeneous
-   part is an invariant polynomial (§3.1) and each member of `σ'` vanishes at `0`; with (1) there
-   is `F₀ ∈ C∞(ℝᵏ)`, independent of the coordinates of the constant members, such that
-   `f − F₀ ∘ σ` is flat at `0`.
+   part is an invariant polynomial (§3.1) and each member of `σ'` vanishes at `0` (Michor,
+   Corollary 2.10, p. 10); with (1) there is `F₀ ∈ C∞(ℝᵏ)`, independent of the coordinates of the
+   constant members, such that `f − F₀ ∘ σ` is flat at `0`.
 3. *Density*: smooth functions on `V` are limits, uniformly with all derivatives on compact sets,
    of polynomials; averaging over `K` shows that `σ*C∞(ℝᵏ) ⊇ ℝ[V]^K` is dense in `C∞(V)^K` for the
    topology of uniform convergence of all derivatives on compact sets (Field, Remark 6.6.3,
-   p. 217).
+   p. 217; Michor, 3.7(3), p. 16). This is the topology `ContMDiffMap.weakWhitneyTopology` of
+   Tau Ceti, which is complete.
 
 *Needs:* §3.1, §3.2; Mathlib `ContDiff`, `iteratedFDeriv`, `HasFTaylorSeriesUpToOn`; Tau Ceti
-`ContRepresentation.haarAverageMap`.
+`ContRepresentation.haarAverageMap`, `TauCeti.exists_contMDiff_iteratedDeriv_fst_eq`,
+`ContMDiffMap.weakWhitneyTopology`, `ContMDiffMap.completeSpace_weakWhitney`.
 
 **Checks.**
 - `ℤ₂` on `ℝ`: the Taylor series of an even smooth function has only even powers, and is a
@@ -484,30 +522,92 @@ For `K`, `V` and `σ` as in §3.2, prove:
 For `K`, `V` and a Hilbert map `σ` as in §3.2, prove that every `K`-invariant smooth function on
 `V`, or on a `K`-invariant open subset `U ⊆ V`, is `F ∘ σ` for some smooth `F` on `ℝᵏ`, respectively
 on an open neighbourhood of `σ(U)` (Schwarz 1975; statement as in Field, Theorem 6.6.1, p. 217,
-and Pflaum, Theorem 4.4.3, p. 163). By §3.3 it is equivalent to show that `σ*C∞(ℝᵏ)` is closed
-in `C∞(V)` (Field, Remark 6.6.3, pp. 217–218). Route, by induction on `d(K, V) = dim V − dim V^K`
-for a `K`-invariant inner product:
+and Pflaum, Theorem 4.4.3, p. 163). The proof is Schwarz's as presented in Michor, *Isometric
+actions of Lie groups and invariants*, Chapter 3, pp. 11–33, after Poénaru; every step below is a
+target here, with the locator of its statement and proof there.
 
-- the statement does not depend on the Hilbert basis, since any two are polynomial in each other;
-  for `V = V^K ⊕ W` with `W = (V^K)^⊥`, the coordinates of `V^K` together with a Hilbert basis
-  `σ_W` of `W` form one; if `d = 0` the action is trivial and the coordinates are among them;
-- near a point `x = p + w` with `p ∈ V^K` and `0 ≠ w ∈ W`: the stabilizer `K_x = K_w` fixes `w`,
-  and `w` and `V^K` lie in the normal space `N_x` of the orbit `K·x`, so
-  `d(K_x, N_x) ≤ dim V − dim V^K − 1`. This holds also when `K·x` is zero-dimensional, where
-  `N_x = V`. The slice theorem (SmoothBundlesConnections §B1.4) and the inductive hypothesis write
-  `f` near `K·x` as a smooth function of a Hilbert map of `(K_x, N_x)`, which Schwarz then
-  re-expresses near `x` as a smooth function of `σ`;
-- near `V^K`: it suffices to treat `W`, where `W^K = 0`, with smooth dependence on parameters in
-  `V^K`. That follows from the parameter-free case, because `σ_W*` is then a continuous linear
-  surjection of Fréchet spaces and stays surjective after the completed tensor product with the
-  nuclear space `C∞(V^K)`. For `W` the only fixed point is `0`, where §3.3(2) reduces `f` to a
-  function flat at `0`, which Schwarz treats using the previous step on `W ∖ {0}`;
-- the local solutions are glued with partitions of unity on `ℝᵏ`, using properness of `σ`.
+*Reduction to a compact Lie group.* The group `K` is any compact group acting continuously through
+`ρ : K → GL(V)`. Its image `ρ(K)` is compact, hence closed in `GL(V)`, hence an embedded Lie
+subgroup (Cartan's theorem, Tau Ceti `TauCeti.Lie.isEmbeddedLieSubgroup_of_isClosed`), acting
+smoothly by matrices. The orbits, invariant polynomials, smooth invariants and fixed vectors of `K`
+and of `ρ(K)` coincide, so it suffices to treat a compact Lie group `K ⊆ O(V)` for a `K`-invariant
+inner product, and the conclusion holds for the original `K`. The reduction is needed because the
+slice theorem concerns Lie groups: the product of countably many copies of `ℤ/2`, acting on `ℝ`
+through its first factor, is compact, totally disconnected and not discrete, so it is not a Lie
+group.
 
-*Needs:* §1.2, §3.2, §3.3; SmoothBundlesConnections §B1.4.
+Route:
+
+1. *Reductions.* By §3.3(3), `σ*C∞(ℝᵏ)` is dense in `C∞(V)^K`, so the claim is that it is closed
+   (Michor, 3.7(3), p. 16). The statement does not depend on the Hilbert basis, since any two are
+   polynomial in each other, and the generators may be taken homogeneous of positive degree
+   (3.7(4), p. 16). By §3.3(2) and Borel's lemma it suffices to show that every invariant function
+   flat at `0` is `F ∘ σ` with `F` flat at `0` (Lemma 3.11, pp. 17–18).
+2. *Fixed vectors as parameters* (Lemma 3.10, p. 17). Write `V = E ⊕ W` with `E = V^K` and
+   `W = E^⊥`, whose only fixed vector is `0`; the coordinates of `E` with a Hilbert basis `σ_W` of
+   `W` form a Hilbert basis of `V`. If `σ_W*` maps `C∞(ℝᵐ)` onto `C∞(W)^K`, then `(id_E, σ_W)*`
+   maps `C∞(E × ℝᵐ)` onto `C∞(E × W)^K`. This is the step that needs joint smoothness in the
+   parameters: solving for each `u ∈ E` separately gives no regularity in `u`. For the reflection
+   `(u, w) ↦ (u, −w)` of `ℝ × ℝ`, with `σ_W = w²`, the zero function is `F_u ∘ σ_W` for
+   `F_u(t) = 1_{u > 0} exp(−1/t²)` when `t < 0` and `F_u(t) = 0` when `t ≥ 0`, smooth in `t` for
+   each `u` and discontinuous in `u`. It uses three functional-analytic inputs, all
+   targets here, with `C∞(X)` the Fréchet space of the topology of §3.3(3):
+   (a) for open `X ⊆ ℝᵃ` and `Y ⊆ ℝᵇ`, `C∞(X) ⊗̂_π C∞(Y) ≅ C∞(X × Y)` canonically (Trèves,
+   Theorem 51.6, (51.4)), and the same with the closed subspace `C∞(ℝ; 0)` of functions flat at
+   `0` as the first factor and the functions flat along `0 × Y` as the result;
+   (b) the completed projective tensor product of two continuous linear surjections of Fréchet
+   spaces is surjective (Trèves, Proposition 43.9, with the open mapping theorem);
+   (c) the Haar average `f ↦ ∫_K f ∘ g dg` is a continuous projection of `C∞(Y)` onto `C∞(Y)^K`,
+   and `id ⊗̂` of it projects `C∞(X) ⊗̂_π C∞(Y)` onto `C∞(X) ⊗̂_π C∞(Y)^K`, which (a) identifies
+   with `C∞(X × Y)^K`.
+   The completed tensor product, its `map` of continuous linear maps and its Fréchet completeness
+   are NoncommutativeGeometry §N1.Tensor's, and nuclearity of the spaces `C∞(X)`, with which the
+   projective and injective tensor products agree, is stated through SpectralManifolds §3.6's
+   nuclear Fréchet interface. SpectralManifolds §10.6 proves (a) only for the compact manifolds of
+   geometric triples, so (a) for open subsets of Euclidean spaces is proved here.
+3. *Polar coordinates* (3.12–3.14, pp. 18–24). With `φ(t, θ) = tθ` on `ℝ × S^{n−1}`, invariant
+   functions on `V` flat at `0` correspond to functions on `ℝ × S^{n−1}` flat along `0 × S^{n−1}`
+   and invariant under `K` and under `(t, θ) ↦ (−t, −θ)` (3.12–3.13). With `dᵢ = deg σᵢ`,
+   `B(t, y) = (t², (t^{dᵢ} yᵢ)ᵢ)` and `A(t, y) = (−t, ((−1)^{dᵢ} yᵢ)ᵢ)`, every `A`-invariant
+   function on `ℝ × ℝᵏ` flat along `0 × ℝᵏ` agrees on `ℝ × σ(S^{n−1})` with `H ∘ B` for some `H`
+   flat at `0` (Lemma 3.14). Its proof uses Whitney's extension theorem for Whitney jets of
+   infinite order on a compact set, the equivalence on a 1-regular compact set of the Whitney jet
+   norms with the sup norms of the derivatives (3.4–3.5, pp. 13–15, after Tougeron), and the
+   multivariate Faà di Bruno formula (3.6, pp. 15–16; Mathlib `HasFTaylorSeriesUpToOn.comp`).
+   Whitney's extension theorem is not at the pins and is a target here.
+4. *Induction on the group* (3.15–3.21, pp. 25–32). Order compact Lie groups by dimension and then
+   by number of components, and assume the theorem for all smaller groups and all their
+   representations, and that `V^K = 0`. *Key lemma* (3.15, p. 25): `σ*C∞(ℝᵏ ∖ {0})` is
+   `C∞(V ∖ {0})^K`. At `p ≠ 0` the stabilizer `K_p` is a proper closed subgroup, hence smaller.
+   Take a linear slice at `p` (SmoothBundlesConnections §B1.4; Tau Ceti
+   `TauCeti.exists_isLinearSlice_of_finiteDimensional`); by induction, `f` is `α ∘ τ` on it for a
+   *minimal* homogeneous Hilbert basis `τ` of the slice representation (pp. 27–28).
+   *Re-expression* (Lemma 3.20, pp. 30–31): the germs at `p` of the components of `τ` are smooth
+   functions of the germs of the restriction `ν` of `σ` to the slice. Write `ν − ν(p) = A(τ)` with
+   `A` polynomial; Glaeser's lemma (3.19, p. 29: the image of `C∞(ℝᵏ)` under the Taylor map at a
+   point composed with `ν*` is closed, by duality in the reflexive Fréchet space `C∞`), together
+   with the density of `ν*C∞(ℝᵏ)` in the `K_p`-invariant functions on a compact slice, writes each
+   `τᵢ` formally as a power series `Lᵢ + O(2)` in `ν − ν(p)`; minimality of `τ`, in the form of
+   Lemma 3.18 (p. 28: a homogeneous generating system is minimal exactly when it is a basis of
+   `ℝ[V]₊^K / (ℝ[V]₊^K)²`), gives `DL(0) ∘ DA(0) = id`, so `A` is an immersion at `0`, and the
+   inverse function theorem (Mathlib `HasStrictFDerivAt.toOpenPartialHomeomorph`) gives it a
+   smooth local left inverse, which expresses `τ` through `ν`. The local solutions are glued by a
+   partition of unity on `σ(V) ∖ {0}`, using that `σ` is proper and separates orbits (p. 28).
+   Corollary 3.16 (pp. 25–26, with (a)–(c) for the factor `C∞(ℝ; 0)`), the polar coordinates of
+   step 3, and Lemma 3.21 (p. 32) then show that every invariant function flat at `0` is `F ∘ σ`
+   with `F` flat at `0`, which by steps 1–2 proves the theorem for `K` (p. 32).
+
+*Needs:* §1.2, §3.2, §3.3; SmoothBundlesConnections §B1.4; NoncommutativeGeometry §N1.Tensor;
+SpectralManifolds §3.6; Mathlib `HasStrictFDerivAt.toOpenPartialHomeomorph`,
+`HasFTaylorSeriesUpToOn.comp`; Tau Ceti `TauCeti.Lie.isEmbeddedLieSubgroup_of_isClosed`,
+`TauCeti.exists_isLinearSlice_of_finiteDimensional`, `ContMDiffMap.weakWhitneyTopology`,
+`ContRepresentation.haarAverageMap`.
 
 **Checks.**
-- `ℤ₂` on `ℝ`: every even smooth function is `F(x²)` with `F` smooth (Whitney's theorem).
+- `ℤ₂` on `ℝ`: every even smooth function is `F(x²)` with `F` smooth (Whitney's theorem), at the
+  pin with parameters as `ContDiff.exists_contDiff_apply_sq_eq`.
+- The torus `(S¹)ⁿ` acting on `ℂⁿ` coordinatewise: every invariant smooth function is a smooth
+  function of `(|z₁|², …, |zₙ|²)`, at the pin as `ContDiff.exists_contDiff_apply_norm_sq_eq`.
 - `O(n)` on `ℝⁿ` for `n ≥ 1`, or `SO(n)` for `n ≥ 2`: every invariant smooth function is `F(|x|²)`
   with `F` smooth on `ℝ`. For `SO(1)`, which is trivial, `f(x) = x` is invariant but not of this
   form.
@@ -530,8 +630,15 @@ Let `G` act properly on `M` (Conventions 6), with orbit map `ρ : M → M/G` ont
 3. every point of `M/G` has a neighbourhood diffeomorphic to a semialgebraic subset of some `ℝᵏ`;
 4. `C∞(M/G)` separates points and admits partitions of unity (§1.2).
 
+Items (1)–(3), with `M/G` Hausdorff and second countable, are the headline
+`exists_sikorskiSpace_orbitRel_quotient` of `Suggested.lean`, stated with a chart predicate that
+compares germs of smooth functions on both sides; a topological embedding onto a semialgebraic set
+does not suffice.
+
 *Needs:* §1.1, §1.2, §3.2, §3.4; SmoothBundlesConnections §B1.4; Mathlib `ProperSMul`,
-`MulAction.orbitRel.Quotient`.
+`MulAction.orbitRel.Quotient`; Tau Ceti `TauCeti.exists_isLinearSlice_of_finiteDimensional`,
+`TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_of_eventually`,
+`TauCeti.IsSemialgebraic`.
 
 **Checks.**
 - `O(n)` acting on `ℝⁿ` for `n ≥ 1`, or `SO(n)` for `n ≥ 2`: `ℝⁿ/G` is diffeomorphic to
@@ -546,18 +653,28 @@ Let `G` act properly on `M` (Conventions 6), with orbit map `ρ : M → M/G` ont
 
 ### 3.6 The orbit-type stratification
 
-Prove for a proper action:
+For a compact Lie group acting smoothly on a manifold without boundary, Orbifolds §3.1 proves that
+the orbit-type strata of the orbit space are smooth manifolds forming a locally finite
+stratification with the frontier condition, for arbitrary stabilizers; that is consumed here, not
+rebuilt. Prove for a proper action:
 
 - `M_H` and `M_(H)` are embedded submanifolds, `M_(H)/G` is a manifold and a differential subspace
   of `M/G` whose induced structure is its manifold structure, and the decomposition of `M/G` into
   the connected components of the `M_(H)/G` is a locally finite stratification satisfying the
   frontier condition, locally trivial (Śniatycki, Theorem 4.3.5, p. 74, and Proposition 4.3.7,
-  p. 77; Sjamaar–Lerman, Examples 1.2 and 1.4, pp. 378–379);
+  p. 77; Sjamaar–Lerman, Examples 1.2 and 1.4, pp. 378–379). The stratification statements are
+  deduced from the compact case: near `ρ(x)` the tube `G ×_H B`, with `H = G_x` compact acting
+  on the slice, identifies `M/G` with `B/H`, and the orbit types of `M/G` with the `G`-conjugacy
+  classes of the stabilizers in `B`, each a finite union of `H`-orbit types, to which Orbifolds
+  §3.1 applies; only finitely many orbit types meet each compact set (Tau Ceti
+  `ProperSMul.exists_finite_forall_exists_stabilizer_smul_mem_of_isCompact`). What is proved here
+  is this passage to proper actions, the induced differential structures and local triviality;
 - for connected `G`, the strata are the orbits of the family of all vector fields on `M/G`, and the
   orbit-type stratification is the minimal one (Śniatycki, Theorem 4.3.9, p. 79, and Theorem
   4.3.10, p. 80).
 
-*Needs:* §1.5, §3.5; SmoothBundlesConnections §B1.4.
+*Needs:* §1.5, §3.5; Orbifolds §3.1; SmoothBundlesConnections §B1.4; Tau Ceti
+`ProperSMul.exists_finite_forall_exists_stabilizer_smul_mem_of_isCompact`.
 
 **Checks.**
 - `SO(2)` on `S²`: the strata of `[−1, 1]` are the two endpoints and `(−1, 1)`, and every vector
@@ -592,8 +709,9 @@ Prove:
 ### Dependencies
 
 Layers 1–2 (§1.2 for gluing and partitions of unity, §1.5 for §3.6); SmoothBundlesConnections
-§B1.4 for slices; Orbifolds §§1.4, 2.6 for §3.7; Tau Ceti's semialgebraic projection theorem and
-Haar averaging.
+§B1.4 and Tau Ceti's slice theorem for slices; NoncommutativeGeometry §N1.Tensor and
+SpectralManifolds §3.6 for §3.4; Orbifolds §3.1 for §3.6 and §§1.4, 2.6 for §3.7; Tau Ceti's
+semialgebraic projection theorem, Haar averaging, Borel lemma and closed-subgroup theorem.
 
 ## Layer 4: Singular symplectic reduction as Poisson reduction
 
@@ -604,45 +722,90 @@ orbit map and `M₀ = Z/G`.
 
 ### 4.1 The reduced differential space
 
-Prove that `ρ(Z)` is closed in `M/G` and `Z/G → ρ(Z)` is a homeomorphism, and give `M₀` the
-differential-subspace structure of `ρ(Z) ⊆ M/G`. Prove that
-`C∞(M₀) = {f : f ∘ ρ|_Z = F|_Z for some F ∈ C∞(M)^G} ≅ C∞(M)^G / I_Z^G`, where `I_Z^G` is the ideal
-of invariant functions vanishing on `Z` (Arms–Cushman–Gotay, (3)–(5), p. 35, and Appendix, p. 49;
-Sjamaar–Lerman, Example 1.11, p. 380), and that `M₀` is a locally closed subcartesian space
-(§§1.2, 3.5). The orbit space `M/G` with the bracket of invariant functions is a Poisson
-differential space (§2.2, quotients).
+Tau Ceti already has the reduced algebra at every value `c`, with no properness assumption:
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.reducedSmoothFunctions`, the functions on `Z/G`
+induced by smooth invariant functions on `M`,
+where `Z/G` is Mathlib's `MulAction.orbitRel.Quotient` of the invariant subset
+`orbitPreimageSubMulAction` with its quotient topology; its members are continuous
+(`continuous_of_mem_reducedSmoothFunctions`), and `levelVanishingLieIdealQuotientEquiv` identifies
+it with `C∞(M)^G / I_Z^G`, where `I_Z^G` is the ideal of invariant functions vanishing on `Z`
+(Arms–Cushman–Gotay, (3)–(5), p. 35; Sjamaar–Lerman, Example 1.11, p. 380). This section makes
+`M₀` a differential space and proves that its smooth functions are that algebra at `c = 0`.
 
-*Needs:* §1.2, §2.2, §3.5; Tau Ceti `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`,
-`TauCeti.SmoothTwoForm.poissonBracket`.
+Prove that `ρ(Z)` is closed in `M/G` and that `Z/G → ρ(Z)` is a homeomorphism, and give `M₀` the
+differential-subspace structure of `ρ(Z) ⊆ M/G` (§1.1). Prove that a function on `Z/G` is smooth
+for this structure exactly when it lies in `reducedSmoothFunctions 0`, and that the identification
+respects products. One direction is the definition of the subspace structure. For the other, a
+function that near each point is induced by a smooth invariant function is induced by a single
+one, glued with an invariant partition of unity on `M/G` (§§1.2, 3.5; Arms–Cushman–Gotay,
+Appendix, p. 49). Conclude that `M₀` is a locally closed subcartesian space (§§1.2, 3.5). The
+orbit space `M/G` with the bracket of invariant functions is a Poisson differential space (§2.2,
+quotients).
+
+*Needs:* §1.2, §2.2, §3.5; Tau Ceti
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.reducedSmoothFunctions`,
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mem_reducedSmoothFunctions_iff`,
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.continuous_of_mem_reducedSmoothFunctions`,
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelVanishingLieIdealQuotientEquiv`.
 
 ### 4.2 The reduced Poisson bracket
 
-Prove that `I_Z^G` is a Poisson ideal of `C∞(M)^G`: for invariant `F` the Hamiltonian vector field
-`X_F` preserves `μ` (Noether), hence is tangent to `Z`, so `{H, F} = dH(X_F)` vanishes on `Z` when
-`H` does (Arms–Cushman–Gotay, Theorem 1, p. 35; Śniatycki, Lemma 6.6.2, p. 132). Conclude that
-`M₀` is a Poisson subspace of `M/G` (§2.2), with `{f, g}₀ ∘ ρ = {F, G}|_Z` for invariant lifts
-`F, G`.
+Tau Ceti already has the bracket. For `M` without boundary and `G` preserving `ω`, the invariant
+functions vanishing on `Z` form a Lie ideal of the invariant Poisson Lie algebra
+(`TauCeti.SmoothTwoForm.IsMomentMap.levelVanishingLieIdeal`), because the bracket of an invariant
+function with a function vanishing on `Z` vanishes on `Z` by Noether's theorem
+(`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero_of_smul_invariant_of_eqOn_zero`, for any
+set of values; Arms–Cushman–Gotay, Theorem 1, p. 35; Śniatycki, Lemma 6.6.2, p. 132). The reduced
+bracket `{f, g}₀ ∘ ρ = {F, G}|_Z`, for any invariant lifts `F, G`, is
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.reducedPoissonBracket` (`reducedPoissonBracket_mk`), a
+Poisson bracket on the reduced algebra
+(`reducedSmoothFunctionsPoissonBracket`, a `TauCeti.PoissonBracket`), and
+`levelVanishingLieIdealQuotientEquiv_lie` identifies it with the bracket of `C∞(M)^G / I_Z^G`.
 
-*Needs:* §2.2, §4.1; Tau Ceti `TauCeti.SmoothTwoForm.hamiltonianVectorField`.
+Prove, through §4.1's identification, that `M₀` with this bracket is a Poisson differential space
+and a Poisson subspace of `M/G` (§2.2): the ideal of functions on `M/G` vanishing on `ρ(Z)` is a
+Poisson ideal, the inclusion `ρ(Z) → M/G` is a Poisson map, and the bracket is local (§2.1).
+
+*Needs:* §2.2, §4.1; Tau Ceti `TauCeti.SmoothTwoForm.IsMomentMap.levelVanishingLieIdeal`,
+`TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero_of_smul_invariant_of_eqOn_zero`,
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.reducedPoissonBracket_mk`,
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.reducedSmoothFunctionsPoissonBracket`,
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.levelVanishingLieIdealQuotientEquiv_lie`.
 
 ### 4.3 Comparison with the strata of HamiltonianReduction
 
 HamiltonianReduction §R3.2 owns the orbit-type pieces `(M₀)_(H) = (Z ∩ M_(H))/G` at `O = {0}`,
 their descended symplectic forms `ω_(H)` with the pullback identity `π_(H)* ω_(H) = ι* ω` on
-`Z_(H) = Z ∩ M_(H)` (Sjamaar–Lerman, Theorem 2.1, p. 381), and their Poisson compatibility. This
-section compares them with the differential space `M₀` of §4.1 and the bracket of §4.2. Prove:
+`Z_(H) = Z ∩ M_(H)` (Sjamaar–Lerman, Theorem 2.1, p. 381), and their Poisson compatibility. Tau
+Ceti already proves that compatibility for the reduced algebra, on the manifold models `P/W` of
+the pieces with stratum maps `j = TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitTypeStratumMap`:
+`F ∘ j` is smooth for `F` in
+`reducedSmoothFunctions` (`contMDiff_comp_orbitTypeStratumMap`), and
+`{F₁, F₂}₀ ∘ j = {F₁ ∘ j, F₂ ∘ j}_η` for every nondegenerate two-form `η` on `P/W` whose pullback
+to `P` is the restriction of `ω`, when the tangent spaces of `P` are `ker dμ ∩ (TM)^K`
+(`reducedPoissonBracket_comp_orbitTypeStratumMap`; Sjamaar–Lerman, Proposition 3.1 and its proof,
+p. 388). For σ-compact `G` and `M` they are assembled in
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isStratifiedSymplecticSpace_orbitType`: with the
+orbit-type decomposition, the reduced algebra and the reduced bracket, the reduced space is a
+stratified symplectic space in the sense of `TauCeti.IsStratifiedSymplecticSpace`, which leaves out
+paracompactness and the condition on links. This section reads these through §4.1 for the
+differential space `M₀`. Prove:
 
-1. restriction maps `C∞(M₀)` into the smooth functions of each piece;
-2. restriction is a Poisson map, `{f, g}₀|_(M₀)_(H) = {f|, g|}_{ω_(H)}`: this is §R3.2's Poisson
-   compatibility read through (1) for the algebra of §§4.1–4.2, where for an invariant lift `F`,
-   `X_F` is tangent to `Z_(H)` and `π_(H)`-related to the Hamiltonian vector field of
-   `f|_(M₀)_(H)` for `ω_(H)` (Sjamaar–Lerman, Proposition 3.1 and its proof, p. 388);
+1. restriction maps `C∞(M₀)` into the smooth functions of each piece, by §4.1 and
+   `contMDiff_comp_orbitTypeStratumMap`;
+2. restriction is a Poisson map, `{f, g}₀|_(M₀)_(H) = {f|, g|}_{ω_(H)}`, by §4.1 and
+   `reducedPoissonBracket_comp_orbitTypeStratumMap`, whose two hypotheses are supplied by §R3.2:
+   the tangent spaces `ker dμ ∩ (TM)^K` of the pieces and the pullback identity for `ω_(H)`;
 3. every smooth function on a piece agrees near a given point with the restriction of an element
    of `C∞(M₀)`: extend its pullback from the embedded submanifold `Z_(H)` in a tube
    `G ×_H B`, average over the compact `H`, and cut off (Sjamaar–Lerman, p. 387); hence the
    Hamiltonian vector fields of `C∞(M₀)` span the tangent spaces of the pieces.
 
 *Needs:* §4.1, §4.2; HamiltonianReduction §R3.2; SmoothBundlesConnections §B1.4; Tau Ceti
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitTypeStratumMap`,
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.contMDiff_comp_orbitTypeStratumMap`,
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.reducedPoissonBracket_comp_orbitTypeStratumMap`,
+`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isStratifiedSymplecticSpace_orbitType`,
 `TauCeti.haarAverage`.
 
 ### 4.4 The leaves are the strata
@@ -672,19 +835,31 @@ Prove:
 Prove:
 
 - for proper `G`, the Casimirs of `C∞(M₀)` are locally constant (Arms–Cushman–Gotay, Theorem 2,
-  p. 41, using that `Z` is locally path connected, Corollary 2, p. 41);
+  p. 41, using that `Z` is locally path connected, Corollary 2, p. 41). This needs no flow and no
+  stratum carrier, and is stated in `Suggested.lean` for the pinned reduced algebra and bracket
+  (`isLocallyConstant_of_reducedSmoothFunctionsPoissonBracket_eq_zero`); the bracket is taken on
+  the subalgebra `reducedSmoothFunctions 0`, since off it the unbundled `reducedPoissonBracket` is
+  `0`;
 - for compact `G`, every connected component of `M₀` contains a unique open stratum, and it is
   connected and dense in that component (Sjamaar–Lerman, Remark 5.10, pp. 404–405, under their
   standing assumption, p. 375, that `M` is connected). For disconnected `M` this follows from the
   connected case: if `G_i ⊆ G` is the stabilizer of a connected component `M_i` of `M`, then
   `(Z ∩ G·M_i)/G = (Z ∩ M_i)/G_i`, a reduced space of `M_i`;
 - for compact `G`, connected `M`, proper `μ` and `Z ≠ ∅`, the reduced space `M₀` is connected, and
-  it has a unique open piece, which is connected and dense (Sjamaar–Lerman, Theorem 5.9, p. 403,
-  with the connectedness of `M₀` from Kirwan's theorem, Remark 5.8, p. 403); for disconnected `M`
-  or empty `Z` the conclusion fails, as for the trivial group on two points or for `μ = 1` on a
-  point with trivial `S¹` action, and the componentwise statement above is what remains.
+  it has a unique open piece, which is connected and dense (Sjamaar–Lerman, Theorem 5.9, p. 403).
+  Connectedness of `M₀` is Kirwan's theorem (Sjamaar–Lerman, Remark 5.8, p. 403), at the pin for
+  compact connected groups as
+  `TauCeti.IsRootPlaneDecomposition.isPreconnected_preimage_coe_chamberMap_singleton`. Apply it to
+  the identity component `G⁰`, which has the same Lie algebra and momentum map: its chamber map is
+  proper, since the `G⁰`-saturation of a compact subset of the closed chamber is compact and `μ` is
+  proper, and its fibre over `0` is `Z`; then `Z/G` is a continuous image of the connected `Z`.
+  Without the hypotheses the conclusion can fail: for the trivial group on two points, or for
+  `μ = 1` on a point with trivial `S¹` action, where `Z` is empty. It need not fail for
+  disconnected `M`: for `ℤ/2` exchanging two points with `μ = 0`, the reduced space is a point. The
+  componentwise statement above holds in general.
 
-*Needs:* §4.4; HamiltonianReduction §R3.1, §R3.2.
+*Needs:* §4.4; HamiltonianReduction §R3.1, §R3.2; Tau Ceti
+`TauCeti.IsRootPlaneDecomposition.isPreconnected_preimage_coe_chamberMap_singleton`.
 
 **Checks.**
 - In the spherical pendulum at zero angular momentum (Worked examples) the open stratum is the
@@ -754,27 +929,37 @@ The brackets below use Conventions 5 with `ω = Σ dqᵢ ∧ dpᵢ`, so `{qᵢ, 
 
 ## Scope and ownership
 
-This roadmap owns Sikorski differential spaces and their subcartesian theory (Layer 1, following
-Śniatycki, Chapters 2–4), Poisson differential spaces with their leaves (Layer 2), Hilbert's
-finiteness theorem for compact groups, Hilbert maps and Schwarz's theorem, the differential
-structure of the orbit space of a proper action and its orbit-type stratification (Layer 3), the
-reduced Poisson algebra of a singular symplectic quotient and the identification of its leaves
-(Layer 4).
+This roadmap owns Sikorski differential spaces and their subcartesian theory (Layer 1; see
+Śniatycki, Chapters 2–4, for background), Poisson differential spaces with their leaves (Layer 2),
+Hilbert's finiteness theorem for compact groups, Hilbert maps and Schwarz's theorem, the
+differential structure of the orbit space of a proper action and the passage of its orbit-type
+stratification from compact to proper actions (Layer 3), and the singular symplectic quotient as a
+differential space, with its identification with the pinned reduced Poisson algebra and of its
+leaves (Layer 4).
 
 - **HamiltonianReduction.** §R3.2 owns singular reduction: the orbit-type pieces and strata of
   `μ⁻¹(O)/G`, their descended forms, their frontier condition and Poisson compatibility and their
   stratified charts; §R3.1 owns the local normal form. This roadmap consumes them at `O = {0}`
-  and does not rebuild them. What it adds is the Sikorski differential space `C∞(M)^G / I_Z^G`
-  with its subcartesian structure and bracket (§§4.1–4.2), built from the invariant theory of
-  Layer 3, and §4.3 compares it with §R3.2's strata, citing their compatibility. Reduced spaces at a
+  and does not rebuild them. Tau Ceti already has the reduced Poisson algebra `C∞(M)^G / I_Z^G`
+  with its bracket and its restriction to the strata, which this roadmap does not rebuild either.
+  What it adds is the Sikorski differential space `M₀` with its subcartesian structure, built from
+  the invariant theory of Layer 3, the proof that its smooth functions and bracket are the pinned
+  ones (§§4.1–4.2), §4.3's reading of §R3.2's strata through it, and the leaves (§4.4). Reduced
+  spaces at a
   nonzero locally closed coadjoint orbit `O` are reduced spaces at zero of `M × O⁻` by
   §R3.0b's shifting, and the statements of Layer 4 apply to them in that form.
 - **LieGroupoidsPoisson** owns Poisson bivectors, the Schouten bracket, linear Poisson structures
   and the leaves of smooth Poisson manifolds (§§G4.1–G4.6); §2.5 only compares.
 - **FormalConnectionsOpers §7.1** defines algebraic Poisson brackets on `k`-algebras with their
-  cotangent Lie–Rinehart algebroids; this roadmap uses neither.
-- **Orbifolds** owns presentations and the coarse diffeology of quotients with finite
-  stabilizers; §3.7 compares. Mathlib owns diffeology.
+  cotangent Lie–Rinehart algebroids; this roadmap uses neither, and takes its algebraic brackets
+  from Tau Ceti's `TauCeti.PoissonBracket`.
+- **Orbifolds** owns presentations, the coarse diffeology of quotients with finite stabilizers,
+  and the orbit-type stratification of the orbit space of a compact Lie group action (§3.1);
+  §3.6 passes from it to proper actions and §3.7 compares. Mathlib owns diffeology.
+- **NoncommutativeGeometry §N1.Tensor** owns completed projective tensor products and
+  **SpectralManifolds §3.6** nuclear Fréchet spaces. §3.4 proves the identification
+  `C∞(X) ⊗̂_π C∞(Y) ≅ C∞(X × Y)` for open subsets of Euclidean spaces, which SpectralManifolds
+  §10.6 gives only for the manifolds of geometric triples.
 - Not targets here: `C∞`-rings and `C∞`-schemes beyond the remark that `C∞(S)` is a `C∞`-ring,
   derived differential geometry, Whitney stratifications and the conical structure of reduced
   spaces (Sjamaar–Lerman, §6), Mather's continuous linear splitting of `σ*`, the symplectic
@@ -790,9 +975,10 @@ reduced Poisson algebra of a singular symplectic quotient and the identification
   `SmoothPartitionOfUnity`, `IsMIntegralCurve`, `IsPicardLindelof`, `ODE_solution_unique`.
 - Topology: `IsLocallyClosed`, `TopologicalSpace.induced`, `TopologicalSpace.coinduced`,
   `ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints`.
+- Calculus, further: `HasStrictFDerivAt.toOpenPartialHomeomorph`, `HasFTaylorSeriesUpToOn.comp`.
 - Algebra: `Subalgebra`, `Derivation`, `Ideal.Cotangent`, `Module.Dual`, `Module.finrank`,
-  `LieRing`, `LieAlgebra`, `MvPolynomial.isNoetherianRing`, `MvPolynomial.IsHomogeneous`,
-  `Algebra.adjoin`.
+  `MvPolynomial.isNoetherianRing`, `MvPolynomial.IsHomogeneous`,
+  `MvPolynomial.homogeneousComponent`, `Algebra.adjoin`.
 - Actions and diffeology: `ProperSMul`, `MulAction.orbitRel.Quotient`, `DiffeologicalSpace`,
   `Diffeology.DSmooth`.
 
@@ -800,6 +986,28 @@ reduced Poisson algebra of a singular symplectic quotient and the identification
 
 - Hadamard's lemma: `hadamardFactor`, `ContDiff.sub_eq_hadamardFactor_apply`,
   `ContDiff.contDiff_hadamardFactor`.
+- Algebraic Poisson brackets: `TauCeti.PoissonBracket`, `TauCeti.PoissonBracket.map_apply`,
+  `TauCeti.PoissonBracket.IsPoissonHom`, `TauCeti.PoissonBracket.quotient`,
+  `TauCeti.PoissonBracket.restrict`, `TauCeti.PoissonBracket.congr`.
+- Singular reduction, in namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`:
+  `reducedSmoothFunctions`, `mem_reducedSmoothFunctions_iff`,
+  `continuous_of_mem_reducedSmoothFunctions`, `reducedPoissonBracket`, `reducedPoissonBracket_mk`,
+  `reducedSmoothFunctionsPoissonBracket`, `levelVanishingLieIdealQuotientEquiv`,
+  `levelVanishingLieIdealQuotientEquiv_lie`, `orbitTypeStratumMap`,
+  `contMDiff_comp_orbitTypeStratumMap`, `reducedPoissonBracket_comp_orbitTypeStratumMap`,
+  `isStratifiedSymplecticSpace_orbitType`; and `TauCeti.IsStratifiedSymplecticSpace`,
+  `TauCeti.SmoothTwoForm.IsMomentMap.levelVanishingLieIdeal`,
+  `TauCeti.SmoothTwoForm.IsMomentMap.poissonBracket_eq_zero_of_smul_invariant_of_eqOn_zero`.
+- Kirwan's theorem:
+  `TauCeti.IsRootPlaneDecomposition.isPreconnected_preimage_coe_chamberMap_singleton`.
+- Proper actions and Lie groups: `TauCeti.exists_isLinearSlice_of_finiteDimensional`,
+  `TauCeti.BalancedProduct.exists_partialDiffeomorph_smul_of_eventually`,
+  `ProperSMul.exists_finite_forall_exists_stabilizer_smul_mem_of_isCompact`,
+  `TauCeti.Lie.isEmbeddedLieSubgroup_of_isClosed`.
+- Smooth functions: `TauCeti.exists_contMDiff_iteratedDeriv_fst_eq`,
+  `ContMDiffMap.weakWhitneyTopology`, `ContMDiffMap.completeSpace_weakWhitney`, and for Checks
+  `ContDiff.exists_contDiff_apply_sq_eq`, `ContDiff.exists_contDiff_apply_norm_sq_eq`,
+  `Representation.exists_finset_adjoin_eq_symmetricAlgebraInvariants`.
 - Symplectic geometry: `TauCeti.SmoothTwoForm`, `TauCeti.SmoothTwoForm.poissonBracket`,
   `TauCeti.SmoothTwoForm.poissonBracket_eq_mvfderiv`,
   `TauCeti.SmoothTwoForm.IsNondegenerate.poissonBracket_jacobi`,
@@ -835,6 +1043,19 @@ reduced Poisson algebra of a singular symplectic quotient and the identification
 
 - §1.4: the étale presentation of `M/G` for a proper action with finite stabilizers.
 - §2.6: the coarse diffeology of a presentation.
+- §3.1: for a compact Lie group acting smoothly on a manifold without boundary, the orbit-type
+  strata of the orbit space are smooth manifolds forming a locally finite stratification with the
+  frontier condition, with arbitrary stabilizers.
+
+### From NoncommutativeGeometry
+
+- §N1.Tensor: the completed projective tensor product of Hausdorff locally convex spaces over
+  `ℝ`, its `map` of continuous linear maps and its Fréchet completeness for Fréchet factors.
+
+### From SpectralManifolds
+
+- §3.6: the nuclear Fréchet interface over `ℝ`, and the agreement of the projective and
+  injective tensor products for nuclear factors.
 
 ## References
 
@@ -851,4 +1072,10 @@ reduced Poisson algebra of a singular symplectic quotient and the identification
 - G. W. Schwarz, *Smooth functions invariant under the action of a compact Lie group*, Topology
   14 (1975), 63–68.
 - J. N. Mather, *Differentiable invariants*, Topology 16 (1977), 145–155.
+- P. W. Michor, *Isometric actions of Lie groups and invariants*, lecture notes, University of
+  Vienna, 1997, draft of 2005, https://www.mat.univie.ac.at/~michor/tgbook.pdf. Chapter 3
+  (pp. 11–33): Schwarz's theorem, after V. Poénaru, *Singularités C∞ en présence de symétrie*,
+  Lecture Notes in Math. 510, Springer, 1976.
+- F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Academic Press, 1967.
+  Proposition 43.9 and Theorem 51.6.
 - R. Sikorski, *Wstęp do geometrii różniczkowej*, PWN, Warsaw, 1972.
