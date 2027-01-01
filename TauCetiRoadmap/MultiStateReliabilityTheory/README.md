@@ -2,7 +2,9 @@
 
 **Summary.** Develop a common mathematical semantics for static reliability diagrams, finite multistate monotone systems, and interval availability. Fault trees denote measurable system-failure events, reliability block diagrams denote measurable system-success events, and event-tree paths denote measurable consequence events. Their conjunction, disjunction, and complement operations are the corresponding intersection, union, and complement operations on measurable sets. Correct cut-set families characterize the failure assignments of positive fault trees, and each cut set denotes the measurable event obtained by intersecting its basic failure events. A monotone structure function determines system performance from finitely many ordered component states. Minimal successful and maximal unsuccessful configurations describe its threshold events.
 
-This development builds on Mathlib's finite probability and measure theory and the [Ageing classes and coherent systems](../AgeingClassesAndCoherentSystems/README.md) roadmap, which supplies binary working-set reliability and its polynomial. The layers develop measurable events, finite multistate structures, static diagram semantics and cut-set certification, interval probability bounds, and specialization to the existing binary theory.
+For independent component processes, minimal paths and cuts bound the probability that performance stays at or above a specified threshold throughout an interval and the probability that it stays below it. The bounds apply on nonempty countable time sets and on closed real intervals with right-continuous paths. The two probabilities need not sum to one because a path can cross the threshold.
+
+This development builds on Mathlib's finite probability and measure theory and the [Ageing classes and coherent systems](../AgeingClassesAndCoherentSystems/README.md) roadmap, which supplies binary working-set reliability and its polynomial. The layers develop measurable events, finite multistate structures, static diagram semantics and cut-set certification, interval probability bounds, and specialization to the binary theory of coherent systems.
 
 ## Conventions
 
@@ -13,14 +15,7 @@ This development builds on Mathlib's finite probability and measure theory and t
 - Interval bounds concern nonempty countable time sets or closed real intervals $[a,b]$ with $a\le b$ and pathwise right-continuous component processes. On an empty time set both universal events are the whole sample space, so their probabilities sum to two.
 - **Needs** lists mathematical prerequisites, not a mandatory linear implementation order. The README is definitive; `Suggested.lean` gives suggested interfaces, not an exhaustive checklist.
 
-Dependency graph:
-
-```text
-Mathlib finite probability ── 1 ── 2 ── 3
-                                  │     │
-Tau Ceti binary reliability ──────┘     ├── 4
-                                        └── 5
-```
+The reliability function of AgeingClassesAndCoherentSystems §1.1 supplies the binary comparison in Layers 2, 3 and 5. Layer 4 uses the binary bounds from that roadmap and Harris's inequality from [Importance sampling and variance reduction](../ImportanceSamplingAndVarianceReduction/README.md) §4.1.
 
 ## Layer 1: measurable probability events
 
@@ -28,17 +23,23 @@ Tau Ceti binary reliability ──────┘     ├── 4
 
 **Definitions.** `ReliabilityModel` packages a probability measure and a measurable success event. Failure is its complement.
 
-**Results.** Prove measurability of failure, bounds in `[0, 1]`, the complement identity, empty/full probabilities, monotonicity under event inclusion, and invariance under almost-everywhere equality. These are a small reliability-facing API over Mathlib's measure theory, not replacement definitions of probability.
-
 **Assumptions.** A probability measure and measurable events where required.
 
 *Needs:* Mathlib `MeasureTheory.Measure`, `IsProbabilityMeasure`, `MeasurableSet`, `Measure.real`, and measurable-set algebra.
 
+**Checks.** Complementing the success event gives measurable failure. The empty and full events have probabilities zero and one. Success and failure probabilities sum to one.
+
 ### 1.2 Laws and independence
 
-**Definitions.** Measurable observations are ordinary functions with measurability proofs. Their laws are `Measure.map`.
+**Definitions.** Measurable observations are ordinary functions with measurability proofs. Their laws are pushforwards under `Measure.map`. Pulling a measurable acceptable set back along an observation gives the success event of a `ReliabilityModel` on the original probability space.
 
-**Results.** Prove agreement between event probabilities and pushforward laws. For finite mutually independent families, prove intersection product and union-complement product formulas, and preservation of independence under measurable transformations.
+**Results.** For a finite family of mutually independent measurable events $E_i$, prove the union formula
+
+$$
+P\left(\bigcup_i E_i\right) = 1 - \prod_i (1 - P(E_i)).
+$$
+
+Use Mathlib's pushforward identity, intersection product and preservation of independence under measurable maps.
 
 **Assumptions.** Mutual independence is required for factorization; pairwise independence is insufficient.
 
@@ -54,19 +55,21 @@ Tau Ceti binary reliability ──────┘     ├── 4
 - strong coherence, coherence, and weak coherence by [N07, Definition 2, p. 4], each including $\min_i x_i\le\varphi(x)\le\max_i x_i$. For each component $i$ and level $1\le j\le M$, strong coherence requires a fixed configuration of the other components such that every replacement $k\in S_i$ with $k\ge j$ gives output at least $j$ and every replacement $\ell\in S_i$ with $\ell<j$ gives output below $j$. Coherence instead requires $\varphi(k_i,x)>\varphi(\ell_i,x)$ for all such replacements at one fixed configuration. Weak coherence requires, for each component, one configuration with $\varphi(M_i,x)>\varphi(0_i,x)$;
 - the multistate series and parallel structures as componentwise minimum and maximum, as in [N07, p. 4].
 
-**Results.** Prove success-event measurability, threshold-event antitonicity in the required level, monotonicity under componentwise state improvement, and the implication chain from strong coherence to coherence to weak coherence. Prove that series and parallel structures are strongly coherent: fix the other components at $M$ for series and at $0$ for parallel. Prove that on the binary scale all three coherence conditions agree with the imported binary notion on a nonempty component set.
+**Results.** Prove that strong coherence implies coherence and that coherence implies weak coherence. Prove that series and parallel structures are strongly coherent: fix the other components at $M$ for series and at $0$ for parallel. Prove that on the binary scale all three coherence conditions agree with the binary notion on a nonempty component set.
 
-**Assumptions.** The coherence predicates use the common finite scale and component state subsets of [N07, pp. 3–4]. The general measurable adapter may remain heterogeneous. Relevance hypotheses must quantify the unchanged states of the other components exactly; they are not replaced by a generic nonconstancy condition.
+**Assumptions.** The coherence predicates use the common finite scale and component state subsets of [N07, pp. 3–4]. The general measurable adapter allows different component state types. Relevance hypotheses must quantify the unchanged states of the other components exactly; they are not replaced by a generic nonconstancy condition.
 
 The definitions and series/parallel examples are [N07, Definitions 1–2, pp. 3–4], surveying the published mathematical theory initiated in [BW] and [EPS].
 
 *Needs:* Layer 1; Mathlib finite orders, dependent products, `Monotone`, and discrete measurable spaces; AgeingClassesAndCoherentSystems §1.1.
 
+**Checks.** Measurable joint observations give measurable success events. Raising the required level shrinks the threshold event. For a monotone system, improving the components preserves success.
+
 ### 2.2 Threshold decompositions and minimal vectors
 
 **Definitions.** For a level `j`, a minimal path vector is a component-state vector `x` with system performance at least `j`, while every strictly smaller vector has performance below `j`. A minimal cut vector is defined dually. These are [N07, Definition 4, p. 5]. A binary-type strongly coherent system carries, for every nonbottom level `j`, a binary coherent structure whose success exactly characterizes the threshold event at level `j`, as in [N07, Definition 3, pp. 4–5].
 
-**Results.** In a finite state space, prove existence of a minimal path vector below every successful vector and a minimal cut vector above every unsuccessful vector. Express each threshold-success set as the upward closure of its minimal path vectors and its complement as the downward closure of its minimal cut vectors. Prove that minimal path vectors and minimal cut vectors are antichains. For binary-type systems, prove agreement between the multistate threshold event and the imported binary reliability event at every level.
+**Results.** In a finite state space, prove existence of a minimal path vector below every successful vector and a minimal cut vector above every unsuccessful vector. Express each threshold-success set as the upward closure of its minimal path vectors and its complement as the downward closure of its minimal cut vectors. Prove that minimal path vectors and minimal cut vectors are antichains. For binary-type systems, prove agreement between the multistate threshold event and the binary reliability event at every level.
 
 **Assumptions.** Finiteness is needed for existence; the upward/downward-closure representations also require monotonicity. System levels form a linear order. The binary-type decomposition is a separate hypothesis; an arbitrary multistate monotone system is not silently thresholded componentwise.
 
@@ -81,7 +84,7 @@ P(\varphi(X) \ge j)
 = \sum_{x:\,\varphi(x)\ge j} P(X=x).
 $$
 
-Under mutual independence of the component observations, identify each configuration probability with the product of the component point probabilities. Without independence, retain the finite sum of joint configuration probabilities. For binary-type systems at each nonbottom level, recover the imported reliability polynomial when the component threshold events are mutually independent.
+Under mutual independence of the component observations, identify each configuration probability with the product of the component point probabilities. Without independence, retain the finite sum of joint configuration probabilities. For binary-type systems at each nonbottom level, recover the reliability polynomial of AgeingClassesAndCoherentSystems §1.1 when the component threshold events are mutually independent.
 
 **Assumptions.** Measurable singletons and a finite component index. Mutual independence is used only for the product factorization.
 
@@ -140,7 +143,7 @@ $$
 
 [H65] is the early fault-tree source for top-event decomposition into Boolean AND/OR combinations; its notation includes expressions of the form $F=A\cdot B+C$. [BES61], [EP63], and [R01] supply the mathematical system, path, cut, and minimal-cut formulations used to state the formal results.
 
-Define positive fault trees as the complement-free fragment. Define series and parallel reliability block diagrams as their own finite syntax with component, series, and parallel constructors. A series RBD denotes intersection of component-success events and a parallel RBD denotes their union. Its fault-tree adapter is the failure dual: a series RBD becomes a disjunction of child-failure events, a parallel RBD becomes a conjunction of child-failure events, and RBD success is the complement of the resulting fault-tree failure event. Prove this complement law and agreement with Tau Ceti's binary coherent-system reliability.
+Define positive fault trees as the complement-free fragment. Define series and parallel reliability block diagrams as their own finite syntax with component, series, parallel and voting constructors. A series RBD denotes intersection of component-success events and a parallel RBD denotes their union. Its fault-tree adapter is the failure dual: a series RBD becomes a disjunction of child-failure events, a parallel RBD becomes a conjunction of child-failure events, and RBD success is the complement of the resulting fault-tree failure event. Prove this complement law and agreement with the reliability function of AgeingClassesAndCoherentSystems §1.1.
 
 **Reliability-block-diagram equations.** Let $W_i\in\mathcal F$ be the working event of component $i$. The success event denoted by an RBD is
 
@@ -197,6 +200,16 @@ When $|S|=n$ and every $p_i=p$, this becomes
 
 $$
 \sum_{r=k}^{n}\binom nr p^r(1-p)^{n-r}.
+$$
+
+The voting gate succeeds exactly when some $k$-element subset of $S$ works. Its dual requires a failure in every such subset. Check that zero votes always suffice and that more votes than labels never suffice.
+
+**Nested diagrams.** Define support as the set of distinct labels in a diagram, taking unions at series and parallel gates and the entire voting set at a voting gate. Prove that mutually independent measurable working events give mutually independent child successes when the child supports are pairwise disjoint. For mutually independent child successes, apply the series and parallel laws to their probabilities. In particular, for pairwise disjoint groups $G$ of independent components, prove the following formulas in order for a series of parallel groups and a parallel arrangement of series groups.
+
+$$
+\prod_{g\in G}\left(1-\prod_{i\in g}(1-p_i)\right),
+\qquad
+1-\prod_{g\in G}\left(1-\prod_{i\in g}p_i\right).
 $$
 
 [VA64, §4.1.1, pp. 19–20] gives the early series/parallel RBD interpretation, and its appendix derives propositional system-success expressions. [BES61] and [EP63] provide the corresponding coherent-system path and cut mathematics.
@@ -272,7 +285,9 @@ Thus event-tree multiplication uses conditional branch probabilities given the r
 
 **Assumptions.** A branch selected on a path is an event, not an unconditional numeric probability. The outgoing alternatives at a binary branch are $B$ and $B^{\mathsf c}$ and partition the current prefix event. Terminal path events must form a pairwise-disjoint partition of the initiating event before the finite-additivity formulas apply. Product formulas use conditional probabilities given the preceding prefix event; unconditional products require additional independence hypotheses. Paths that reach the same consequence remain distinct until their events are combined into the consequence event.
 
-*Needs:* Layer 1; Mathlib conditional probability, finite intersections, pairwise disjointness, and finite additivity. [N71, §§2.1–2.2 and §4] is the early cause/consequence construction, [W1400, Appendix I] is the early large-system event-tree methodology, and [P98, pp. 169–183] supplies the outcome-space, cylinder-set, partition, reduction, and probability-space specification.
+[N71, §§2.1–2.2 and §4] is the early cause/consequence construction, [W1400, Appendix I] is the early large-system event-tree methodology, and [P98, pp. 169–183] supplies the outcome-space, cylinder-set, partition, reduction, and probability-space specification.
+
+*Needs:* Layer 1; Mathlib conditional probability, finite intersections, pairwise disjointness, and finite additivity.
 
 ### 3.3 Generic cut-set semantics
 
@@ -290,7 +305,17 @@ $$
 E(T)=\bigcup_{C\in\mathcal C}\bigcap_{i\in C}E_i.
 $$
 
-Prove that every sound cut event is a measurable subset of the system-failure event. From any correct family derive the union bound for top-event probability and the exact finite sum under pairwise-disjoint cut events. Use the cut-set representation to define and analyze single-event vulnerabilities, component relevance, redundant basic events, minimum cut cardinality, and comparison of positive fault trees by failure implication. Connect minimal cuts to the binary coherent-system cut convention and to threshold events of multistate systems without introducing a second incompatible cut-vector theory.
+Prove that every sound cut event is a measurable subset of the system-failure event. From any correct family derive the union bound for top-event probability and the exact finite sum under pairwise-disjoint cut events. Connect minimal cuts to the binary coherent-system cut convention and to threshold events of multistate systems without introducing a second incompatible cut-vector theory.
+
+A cut enumerator certifies its returned family by soundness and completeness. Prove their equivalence to the displayed failure identity. Only results using minimality require the additional minimality certificate.
+
+**Structural consequences.** For finite label sets and monotone failure predicates, prove the following.
+
+- A single-event vulnerability is a label whose singleton is a cut. Test it by failing just that label, even if the empty set already forces failure.
+- A label is relevant if adding it to some nonfailing assignment causes failure. Prove this is equivalent to membership in some minimal cut.
+- A redundant label belongs to no minimal cut. Prove that toggling it preserves the failure predicate on every assignment.
+- The minimum cut cardinality is the least size of a cut when a cut exists. Prove that minimizing over minimal cuts gives the same value. It is zero for constant failure and undefined for a system that never fails.
+- One positive tree implies another when every failed assignment of the first fails the second. Prove this holds exactly when each minimal cut of the first contains a minimal cut of the second.
 
 **Assumptions.** Cut sets contain basic-event labels; their measurable events are interpretations of those labels. Minimal means inclusion-minimal, not minimum cardinality. The set-of-failures formulation applies to monotone failure predicates and hence to positive fault trees. Complemented trees retain event semantics but require a separate signed-literal or partial-assignment theory rather than being silently treated as monotone.
 
@@ -298,21 +323,11 @@ Prove that every sound cut event is a measurable subset of the system-failure ev
 
 [Q52] and [MC56] supply Boolean minimization background, while [R01] specifies minimal-cut mathematics.
 
-### 3.4 Algorithm-independent cut-set certification
-
-**Definitions.** A cut-set enumerator is certified by proving that its output is a correct cut-set family for the input failure predicate. A minimal-cut enumerator additionally proves that its output is a minimal correct family. These propositions are the interface between executable enumeration procedures and the mathematical analysis of §3.3.
-
-**Results.** Prove that the single correctness contract is equivalent to separate soundness and completeness obligations. Prove that a minimal correct family is an antichain. Any structural-recursion, decision-diagram, satisfiability, or other enumeration procedure can then establish the same family-level contract, after which the top-event decomposition, probability bounds, exact disjoint sum, and structural analyses of §3.3 apply without procedure-specific proofs.
-
-**Assumptions.** Certification concerns the returned family rather than the internal representation or traversal order of an enumerator. An implementation may return a redundant correct family; analyses requiring minimality must additionally establish the minimal-family contract.
-
-*Needs:* §3.3; Mathlib finite-set computation and propositional interfaces for certified programs.
-
 ## Layer 4: availability in a fixed time interval
 
 ### 4.1 Performance processes and interval events
 
-**Definitions.** A component performance process and the induced system performance process follow [N07, Definition 5, pp. 5–6]. Define component-process independence on a time set by independence of every finite collection of time samples, following [N07, Definition 6, p. 6]. Define interval availability and unavailability to level `j` by [N07, Definition 7, p. 6].
+**Definitions.** A component performance process and the induced system performance process follow [N07, Definition 5, pp. 5–6]. For any finite list of times in the time set, form one vector of sampled values per component. Require mutual independence of those vectors across components, allowing dependence between times within one vector [N07, Definition 6, p. 6] [NGR12, Definition 7, p. 1077]. Define interval availability and unavailability to level `j` by [N07, Definition 7, p. 6].
 
 **Results.** Prove fixed-time measurability of the induced system state. For countable time sets, prove measurability of interval availability and unavailability by countable intersections. On a nonempty time set, prove that the two interval events are disjoint and hence their probabilities sum to at most one; for a singleton time set, prove that they are complementary and the sum is one, as observed immediately after [N07, Definition 7, p. 6]. Prove antitonicity under enlargement of the time set and antitonicity of availability as the required performance level increases. From finite-dimensional component-process independence, prove mutual independence of component interval events on countable time sets, using decreasing finite intersections and continuity of probability. The countable set may be a subtype of an uncountable time domain.
 
@@ -320,9 +335,11 @@ Prove that every sound cut event is a measurable subset of the system-failure ev
 
 *Needs:* §§1.1–1.2 and §2.1; Mathlib countable intersections, continuity of measures, and indexed independence.
 
+**Check.** Take two independent fair bits. At the first time use them as the two component states and at the second time swap them. Require state one for success. The components are independent at each time, yet both uninterrupted success events are the same event of probability $1/4$. Their intersection has probability $1/4$, whereas the product of their probabilities is $1/16$.
+
 ### 4.2 Real intervals and right-continuous finite-state paths
 
-**Results.** For a finite discrete state space and paths right-continuous at every time, prove that success throughout a closed real interval is determined by the terminal value and rational sample times before the terminal point:
+**Results.** Prove that a structure function on a finite product of finite discrete component spaces preserves pathwise right continuity. Apply this to the induced system process as well as testing each component process. For a finite discrete state space and paths right-continuous at every time, prove that success throughout a closed real interval is determined by the terminal value and rational sample times before the terminal point:
 
 $$
 \{\omega \mid \forall s \in [a,b],\ j \le Y(s,\omega)\}
@@ -337,7 +354,7 @@ Derive measurability from this countable representation. State and prove the dua
 
 This is a supporting measurability and independence lemma for the events in [N07, Definition 7, p. 6]. The rational representation is specified here explicitly; it is not a theorem asserted in that source.
 
-*Needs:* §4.1; Mathlib `ContinuousWithinAt`, density and countability of the rationals, and measurable countable intersections.
+*Needs:* §2.1, §4.1; Mathlib finite products of discrete spaces, `ContinuousWithinAt`, density and countability of the rationals, and measurable countable intersections.
 
 ### 4.3 Path/cut-vector bounds
 
@@ -364,23 +381,23 @@ $$
 \bar B_j(I)\le g_j(I)\le\inf_{t\in I}(1-B_j(\{t\}))\le 1-B_j(I).
 $$
 
-Prove the four elementary lower bounds first. For the product-of-probabilistic-sums bounds, define each component's minimum and maximum performance over $I$, prove these extrema are measurable using the countable representations, and transfer process independence to them. Establish the required positive-association inequality for increasing (and for decreasing) events of independent finite ordered random variables by induction on the component count, or reuse an existing Mathlib theorem with that exact contract. This concerns independent component extrema and does not assume temporal association of a component process. Specialize to a singleton time and the binary scale, checking agreement with the existing binary bounds.
+Prove the four elementary lower bounds first. For the product-of-probabilistic-sums bounds, define each component's minimum and maximum performance over $I$, prove these extrema are measurable using the countable representations, and transfer process independence to them. For each family of extrema, factor the joint probabilities of threshold events by §4.1 and recover point probabilities by finite differences. This identifies the joint law on the finite product. Apply Harris's inequality from ImportanceSamplingAndVarianceReduction §4.1. Embed the finite extrema in the reals and identify their joint law with the product of their marginal laws. For each cut, use the increasing event that some component minimum exceeds its cut coordinate. For each path, use the decreasing event that some component maximum falls below its path coordinate. Their indicators are bounded and square-integrable. Negate both indicators in the decreasing case. Iterate the two-event inequality by intersecting the preceding events, which preserves the direction of monotonicity. This concerns independent component extrema and does not assume temporal association of a component process. Specialize to a singleton time and the binary scale, checking agreement with the existing binary bounds.
 
 **Assumptions.** A multistate monotone structure on the common scale, a nonempty countable time set or closed real interval with pathwise right-continuous components, and the process-independence hypothesis of §4.1. Independence at each fixed time is insufficient. Finite-dimensional independence reaches interval events through §§4.1–4.2. These regularity assumptions make the probabilistic events explicit in Lean.
 
-The published sources are [FN] and [N93]; [N07, Theorem 1, pp. 6–7] gives the precise combined statement and explicitly credits [N93] for removal of the temporal-association assumption.
+[NGR12, §3, Theorems 2–3, pp. 1084–1085, equations (6)–(9)] gives the two pairs of bounds at each level under component-process independence. The omitted coordinates in its support products contribute neutral factors by the endpoint conventions above. Combine the bounds by monotonicity in the level, taking higher levels for availability and lower positive levels for unavailability. [N07, Theorem 1, pp. 6–7] states the combined chains and credits [N93] for dispensing with temporal association.
 
-*Needs:* §1.2, §2.2, and §§4.1–4.2; AgeingClassesAndCoherentSystems §1.3; Mathlib finite probability, finite extrema, and real infima.
+*Needs:* §1.2, §2.2, and §§4.1–4.2; AgeingClassesAndCoherentSystems §1.3; ImportanceSamplingAndVarianceReduction §4.1; Mathlib finite probability, finite extrema, and real infima.
 
 ## Layer 5: interoperability and checks
 
-**Results.** Apply a multistate structure function to a joint component process and prove agreement between fixed-time system reliability and §2.3. Prove that a structure function on finite discrete component spaces preserves pathwise right continuity. Connect every binary-type threshold structure to the binary coherent-system reliability supplied by [AgeingClassesAndCoherentSystems](../AgeingClassesAndCoherentSystems/README.md). Provide series and parallel examples at multiple performance levels and verify the singleton-time specialization of the interval theory.
+**Results.** Apply a multistate structure function to a joint component process and prove agreement between fixed-time system reliability and §2.3. Connect every binary-type threshold structure to the binary coherent-system reliability supplied by [AgeingClassesAndCoherentSystems](../AgeingClassesAndCoherentSystems/README.md). Provide series and parallel examples at multiple performance levels and verify the singleton-time specialization of the interval theory.
 
-*Needs:* Layers 2–4; AgeingClassesAndCoherentSystems §1.1.
+*Needs:* §§2.1–2.3, §§4.1–4.3; AgeingClassesAndCoherentSystems §1.1.
 
 **Checks.**
 
-- The two-state specialization agrees with the imported reliability polynomial.
+- The two-state specialization agrees with the reliability polynomial of AgeingClassesAndCoherentSystems §1.1.
 - A two-state component and a three-state component combine through a capacity threshold without discarding the degraded state.
 - Interval availability and interval unavailability can sum to less than one when a path crosses the threshold during the interval.
 - On a singleton time set, the two probabilities sum to one.
@@ -390,22 +407,25 @@ The published sources are [FN] and [N93]; [N07, Theorem 1, pp. 6–7] gives the 
 
 This roadmap owns finite multistate monotone and coherent structure functions, their threshold/minimal-vector theory, fixed-time finite-state probability formulas, static fault-tree and reliability-block-diagram event semantics, finite event-tree path semantics, generic cut-set correctness for positive trees, and the fixed-interval availability and unavailability results of [N07]. Generic measure theory and binary coherent-system foundations retain their existing owners.
 
-Engineering standards, dynamic fault-tree gates, repairable and standby RBD semantics, queueing theory, maintenance optimization, and the construction of CTMC or Skorokhod process models are outside this roadmap. Static diagram semantics must remain interoperable with the multistate threshold and existing binary coherent-system theories rather than creating competing abstractions.
+Engineering standards, dynamic fault-tree gates, repairable and standby RBD semantics, queueing theory, maintenance optimization, and the construction of CTMC or Skorokhod process models are outside this roadmap. Static diagram semantics must remain interoperable with the multistate threshold and binary coherent-system theory of AgeingClassesAndCoherentSystems §1.1 rather than creating competing abstractions.
 
 ## Exact supplier contracts
 
 | Supplier | Contract used here |
 | --- | --- |
-| Mathlib measure theory | `Measure.real`, `Measure.map`, measurable preimages, countable intersections, finite sums/products, and indexed independence. |
+| Mathlib measure theory | Use `measureReal_nonneg`, `measureReal_le_one`, `measureReal_add_measureReal_compl`, `measureReal_mono`, `measureReal_congr` and `map_measureReal_apply` for event probabilities and laws. Use `iIndepSet_iff_meas_biInter` for intersection products and `iIndepFun.comp` for measurable transformations. |
+| [ImportanceSamplingAndVarianceReduction](../ImportanceSamplingAndVarianceReduction/README.md) | §4.1 supplies Harris's inequality for square-integrable increasing functions under a finite product of real probability measures. §4.3 here applies it to independent component extrema. |
 | Mathlib finite combinatorics | `Finset`, strict subset, finite antichains, list recursion, and finite pairwise-disjoint unions. |
 | [AgeingClassesAndCoherentSystems](../AgeingClassesAndCoherentSystems/README.md) | §1.1 supplies binary coherence, working sets, minimal paths and cuts, and the reliability polynomial. §1.3 supplies the Esary–Proschan bounds for the binary specialization. |
 | [H65], [VA64], [N71], and [W1400] | Historical constructions of fault trees, RBDs, cause/consequence diagrams, and event trees; they do not replace the mathematical specifications below. |
 | [BES61], [EP63], [R01], and [P98] | Coherent-system, minimal-cut, and event-tree mathematical specifications used for formal targets. |
-| [N07] | Definitions 1–7 on pp. 3–6 and Theorem 1 on pp. 6–7 are the specification locators in the accessible manuscript. |
+| [NGR12] | §1, Definitions 4–7 and pp. 1076–1078 give minimal vectors, processes, independence and interval probabilities. §3, Theorems 2–3 give the per-level bounds. |
+| [N07] | Definitions 1–7, pp. 3–6 and Theorem 1, pp. 6–7 use the pagination of the Oslo report. |
 
 ## References
 
-- **[N07]** Bent Natvig, “Multistate Reliability Theory,” *Encyclopedia of Statistics in Quality and Reliability*, Wiley (2007; online 2008), [doi:10.1002/9780470061572.eqr120](https://doi.org/10.1002/9780470061572.eqr120). [Accessible manuscript: University of Oslo Statistical Research Report 1 (2007)](https://webdoc.sub.gwdg.de/ebook/serien/e/uio_statistical_rr/01-07.pdf). All page locators here refer to the manuscript: Definitions 1–7, pp. 3–6; Theorem 1, pp. 6–7. This published survey supplies mathematical statements, beyond terminology.
+- **[NGR12]** Bent Natvig, Jørund Inge Gåsemyr and Trond Reitan, [“Bayesian Assessment of Availabilities and Unavailabilities of Multistate Monotone Systems”](https://doi.org/10.1007/s11009-011-9221-3), *Methodology and Computing in Applied Probability* 14 (2012), 1075–1095. [Open-access publisher PDF, Theorems 2–3](https://link.springer.com/content/pdf/10.1007/s11009-011-9221-3.pdf#page=10). The interval bounds are used here independently of the Bayesian moment analysis.
+- **[N07]** Bent Natvig, “Multistate Reliability Theory,” *Encyclopedia of Statistics in Quality and Reliability*, Wiley (2007; online 2008), [doi:10.1002/9780470061572.eqr120](https://doi.org/10.1002/9780470061572.eqr120). University of Oslo Statistical Research Report 1 (2007). All page locators here refer to the manuscript: Definitions 1–7, pp. 3–6; Theorem 1, pp. 6–7. This published survey supplies mathematical statements, beyond terminology.
 - **[BW]** Richard E. Barlow and Alexander S. Wu, “Coherent systems with multi-state components,” *Mathematics of Operations Research* 3 (1978), no. 4, 275–281. [doi:10.1287/moor.3.4.275](https://doi.org/10.1287/moor.3.4.275).
 - **[EPS]** Emad El-Neweihi, Frank Proschan, and Jayaram Sethuraman, “Multistate coherent systems,” *Journal of Applied Probability* 15 (1978), no. 4, 675–688. [doi:10.2307/3213425](https://doi.org/10.2307/3213425).
 - **[FN]** Espen Funnemark and Bent Natvig, “Bounds for the availabilities in a fixed time interval for multistate monotone systems,” *Advances in Applied Probability* 17 (1985), 638–665. [doi:10.2307/1427124](https://doi.org/10.2307/1427124). Original interval-bound theory, summarized in [N07].
