@@ -433,7 +433,8 @@ The API:
   submultiplicative norm on it.
 
 *Needs:* §§1.2 and 1.5; Mathlib `NonUnitalNormedRing`, `NormedRing`, `limsup_mul_le`, `lp`,
-`Memℓp`, `Memℓp.infty_mul`, `Subring`, `TwoSidedIdeal`; Tau Ceti
+`Memℓp`, `Memℓp.infty_mul`, `Memℓp.nsmul`, `Memℓp.zsmul`, `Function.Injective.ring`,
+`TwoSidedIdeal`; Tau Ceti
 `TwoSidedIdeal.Quotient.nonUnitalNormedRing`, `TwoSidedIdeal.Quotient.normedRing`,
 `TwoSidedIdeal.Quotient.ring`, `lp.isClosed_setOf_tendsto_norm`.
 
@@ -1545,9 +1546,8 @@ It leaves to named roadmaps, by section:
   the product modulo the families whose valuations tend to infinity along it, is
   RationalTwoTorsionTwoConverse §2.6, which states that it is a discrete valuation ring; it is the
   metric ultraproduct of the rings `O_j` normed by `c^(v_j)` for one `0 < c < 1` (§§1.2, 3.1).
-  Ultraproducts of continuous rank lattices and of measured systems are
-  ContinuousRankLatticesAndFiltrations §§11.4–11.5, and rescaled ultralimits of Hadamard spaces
-  ContinuousRankLatticesAndFiltrationsPartII §6.2: they are other objects.
+  Rescaled ultralimits of Hadamard spaces are ContinuousRankLatticesAndFiltrationsPartII §6.2:
+  they are other objects.
 - *Spherical completeness* is Tau Ceti's class `TauCeti.SphericallyCompleteSpace` with the theorems
   it proves; §5.4 adds the centre-nested condition and its comparisons. Spherically complete fields
   are the hypothesis of PadicFunctionalAnalysis §1.3 (orthogonal bases of finite-dimensional
