@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "NeronModelsAndSemistableAbelianVarieties"
+kind = "editorial"
+fp_rule = 1
+sections = 10
+digest = "ed9e1465bd722b9784727f6b5b79ed4740321164328bef262e8f8bf1e09f922f"
+note = "Only change from main for Layer 2 and its existing sections: the layer's Dependencies gain a line saying that the new 2.11 uses SchemeAndStackFoundations 3.8. The text and Lean statements of the existing sections are unchanged, and the line adds no requirement to them."
