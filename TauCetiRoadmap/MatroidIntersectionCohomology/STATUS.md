@@ -1,35 +1,53 @@
-<!--tauceti-status:v1 {"roadmap":"MatroidIntersectionCohomology","to_sha":"5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2","ts":"2026-12-23T00:09:56Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.1 top-degree map, vanishing above rank, C/(y)≅A(M), H with injective map into C; all of §1.2 minor/Gysin maps and §1.3 deletion decomposition and Hodge package","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"}],"readme_sha":"6c4d1ccb4c61b8d372387374b7c17bb590917f37d0a52833e31980af15f5de7f","roadmap":"MatroidIntersectionCohomology","to_sha":"5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2"}-->
+<!--tauceti-status:v1 {"roadmap":"MatroidIntersectionCohomology","to_sha":"fedcf53fffc4d0a598a06ef65d394cff01247109","ts":"2026-12-31T11:10:29Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"top-degree map and C^k=0 for k\u003ed; injectivity of H→C; restriction pullback, ordinary Gysin pair, degree adjunction; all of §1.3","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"}],"readme_sha":"6c4d1ccb4c61b8d372387374b7c17bb590917f37d0a52833e31980af15f5de7f","roadmap":"MatroidIntersectionCohomology","to_sha":"fedcf53fffc4d0a598a06ef65d394cff01247109"}-->
 # Status: MatroidIntersectionCohomology
 
-This file documents the status of the MatroidIntersectionCohomology roadmap up until `5bfb6b7` (2026-12-23T00:09:56Z). There may have been subsequent updates.
+This file documents the status of the MatroidIntersectionCohomology roadmap up until `fedcf53` (2026-12-31T11:10:29Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Only the opening of Layer 1 exists: the augmented Chow ring of a matroid, its grading and the monomial calculus of §1.1. The degree map, the Möbius algebra embedding, every minor and Gysin map, the deletion decomposition and all of Layers 2 and 3 have not begun.
+**At a glance.** Layer 1 is partial, and all of the new work is there. §1.1 now has the augmented Chow ring, its monomial calculus, the graded Möbius algebra H and the comparison C/(y) ≅ A(M). §1.2 has its contraction pair but not the restriction maps. Nothing has landed for the top-degree map, for §1.3, or for Layers 2 and 3.
 
 ### Named results
 
-- **Basis independence of the flat monomials** — for a flat F, the product of the classes `y_e` over a basis of F is the same for [every finite basis](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing.yFlat_eq_prod), so the monomial y_F is well defined. It lies in degree rk F, and products over dependent sets [vanish](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing.prod_y_eq_zero_of_not_indep).
-- **The Möbius algebra product rule inside C(M)** — y_F y_G = y_(F∨G) when the ranks of F and G add up to the rank of F∨G ([`yFlat_mul_yFlat_eq_yFlat_sup_of_eRk_add_eq`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing.yFlat_mul_yFlat_eq_yFlat_sup_of_eRk_add_eq)), and the product is [zero otherwise](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing.yFlat_mul_yFlat_eq_zero_of_eRk_add_ne). This is the multiplication H must have, but it is proved only for elements of C. H itself is not yet a separate algebra.
+- **C(M) modulo the y-classes is the ordinary Chow ring** — for a matroid with finitely many flats, [`quotientSpanYAlgEquiv`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/QuotientY.html#Matroid.AugmentedChowRing.quotientSpanYAlgEquiv) identifies C(M)/(y_e) with A(M). The comparison map sends x_∅ to −β, and its [kernel](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/QuotientY.html#Matroid.AugmentedChowRing.ker_toChowRing) is exactly the ideal of the y_e.
+- **Contraction pushforward and pullback** — for each flat F, the surjective graded [pullback C(M) → C(M/F)](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Contraction.html#Matroid.AugmentedChowRing.contractPullback) and a pushforward of degree rk F satisfy the [projection formula](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Contraction.html#Matroid.AugmentedChowRing.contractPushforward_contractPullback_mul) and ψφ = y_F. The reverse composite [vanishes unless F is the flat of loops](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Contraction.html#Matroid.AugmentedChowRing.contractPullback_contractPushforward_eq_zero_of_ne_bot), and at the flat of loops both maps are isomorphisms.
+- **The augmentation of the Möbius algebra** — the irrelevant ideal of H [is nilpotent](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/GradedMoebiusAlgebra.html#Matroid.GradedMoebiusAlgebra.isNilpotent_irrelevant), and H modulo that ideal [is the coefficient ring](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/GradedMoebiusAlgebra.html#Matroid.GradedMoebiusAlgebra.quotientIrrelevantAlgEquiv).
+- **Basis independence of the flat monomials** — the product of the y_e over a basis of F [does not depend on the basis](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing.yFlat_eq_prod), and y_F y_G = y_(F∨G) [when the ranks add](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing.yFlat_mul_yFlat_eq_yFlat_sup_of_eRk_add_eq) and is zero otherwise.
 
 ### Notable definitions and infrastructure
 
-- **The augmented Chow ring** [`Matroid.AugmentedChowRing`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing) is the actual quotient of the polynomial ring in `x_F` (proper flats, empty included) and `y_e` by the three families of relations in the README. It works over any commutative coefficient ring and has a [degree grading](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.augmentedChowGrading) induced from total degree, which is what the roadmap requires in place of an abstract algebra with matching dimensions.
-- **Its universal property** [`AugmentedChowRing.lift`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing.lift), together with the extension principle that algebra maps out of C(M) are [determined by the `x_F`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing.algHom_ext), is the tool for building the pullbacks of §1.2 and the deletion map θ_i of §1.3.
-- **Flat-lattice rank lemmas**: the ranks of two flats add up to the rank of their join [exactly when bases are disjoint with independent union](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/Flat/Lattice.html#Matroid.Flat.eRk_add_eRk_eq_eRk_sup_iff). This feeds the Möbius product rule.
+- **The augmented Chow ring** [`Matroid.AugmentedChowRing`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing) is the actual graded quotient presented in §1.1. Its [universal property](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.AugmentedChowRing.lift) is how the contraction pullback and the map to A(M) were built, and the remaining minor maps can be built the same way.
+- **The graded Möbius algebra** [`Matroid.GradedMoebiusAlgebra`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/GradedMoebiusAlgebra.html#Matroid.GradedMoebiusAlgebra) is a free module on the flats, graded by rank, with the Möbius product. It comes with a [graded algebra map into C(M)](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Augmented.html#Matroid.GradedMoebiusAlgebra.toAugmentedChowRing). This is the H whose action Layer 2 needs.
+- **The ordinary Chow ring** [`Matroid.ChowRing`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/ChowRing/Basic.html#Matroid.ChowRing), with its classes α and β, is in the tree. An earlier report called §1.1's comparison with A(M) blocked on this supplier, but it is now available.
 
 ### Roadmap coverage
 
-Layer 1 is partial. §1.1 has the presentation, grading, generator degrees, y_e² = 0, the vanishing of dependent products, basis-independent y_F and the Möbius product formula. It does not yet have the normalised top-degree map C^d(M) → Q or its isomorphism property, vanishing of C^k for k > d, the identification C/(y_i) ≅ A(M), the empty-ground-set endpoint, or H as a graded algebra with an injective map into C and nilpotent augmentation ideal. §§1.2 and 1.3 are untouched. Layers 2 and 3 are untouched: the tree index holds no intersection cohomology modules, no Z-polynomial and no graded filtration. The supplier side has the Kazhdan–Lusztig conditions and their [uniqueness](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/KazhdanLusztig/Uniqueness.html#TauCeti.isKL_unique), which Layer 3 will consume.
+**Layer 1 is partial.**
+
+- **§1.1** has the presentation, the grading, the monomial calculus, H with its nilpotent augmentation ideal and H/m = R, the map H → C, and C/(y) ≅ A(M). It still lacks:
+  - injectivity of H → C;
+  - the normalised top-degree map C^d(M) → Q and its isomorphism property;
+  - vanishing of C^k for k > d;
+  - the statement that A(M) has top degree d − 1;
+  - the empty-ground-set endpoint.
+- **§1.2** has the all-flats contraction pair, with the projection formula and both composites. It still lacks:
+  - degree adjunction;
+  - injectivity of the pushforward;
+  - the restriction pullback C(M) → A(M/F) ⊗ C(M|F) with its ψ_F;
+  - the ordinary pair φOrd/ψOrd;
+  - the BHMPW Lemma 2.16–2.18 compatibilities.
+- **§1.3** is untouched. The tree index holds no deletion map θ_i and no augmented Hodge package.
+
+**Layers 2 and 3 are untouched.** Searches of the tree index find no IH modules, no Z-polynomial and no m-adic filtration. On the supplier side, the Kazhdan–Lusztig polynomial and its [uniqueness](https://taucetiproject.org/docs/TauCeti/Combinatorics/Matroid/KazhdanLusztig/Uniqueness.html#TauCeti.isKL_unique) are there.
 
 ## The frontier
 
-- **Top degree and vanishing above rank** — construct the degree map C^d(M) → Q normalised on maximal augmented-cone monomials, and prove that it is an isomorphism and that C^k = 0 for k > d. The current monomial lemmas (incomparable x_F x_G = 0, y_e x_F = 0 for e ∉ F, y_F annihilating x_G unless F ≤ G) are the inputs a reduction to cone monomials needs.
-- **The graded Möbius algebra H and its embedding** — define H on the flat basis, using the product rule already proved in C, and prove the injective graded map H → C, including y_E in top degree. Then prove that the positive-degree ideal is nilpotent with H/m = Q.
-- **C/(y_i) ≅ A(M)** — this needs the ordinary Chow ring from MatroidZetaFunctions §2.2. A search of the tree index found no ordinary matroid Chow ring, so this step is blocked on that supplier.
-- **Minor pullbacks and Gysin maps (§1.2)** — the pullback C(M) → A(M/F) ⊗ C(M|F), the contraction maps C(M) → C(M/F), and their pushforwards. The universal property makes the pullbacks routine to define, but the ordinary factor again depends on A(M).
-- **Deletion decomposition and augmented Hodge theory (§1.3)** — θ_i, the semismall decomposition, and augmented PD/HL/HR. These gate the whole of Layer 2.
+- **Top degree and vanishing above rank**: construct deg: C^d(M) → Q, normalised on maximal augmented-cone monomials. Then prove it is an isomorphism and that C^k = 0 for k > d. Degree adjunction for the contraction pair, and every later Poincaré duality statement, wait on this.
+- **Injectivity of H → C**: the map exists and is graded, but injectivity is not proved. It includes y_E in top degree, so it probably needs the degree map above.
+- **Restriction pullback and the ordinary Gysin pair (§1.2)**: C(M) → A(M/F) ⊗ C(M|F) and its degree-one pushforward, then φOrd_F/ψOrd_F on A(M). The ordinary Chow ring is now available, so the obstacle is the specialised star pullback of MatroidHodgeTheory §1.3. The tree index shows no such pullback.
+- **Deletion decomposition and augmented Hodge theory (§1.3)**: θ_i, the semismall decomposition, then augmented PD, HL and HR. These gate Layer 2.
+- **Canonical IH modules (§2.1)**: these need the Gysin images and pairings from §1.2, so they are not yet reachable.
