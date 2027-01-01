@@ -2,6 +2,8 @@
 
 **Summary.** This roadmap builds standard and proper standard modules, finite highest weight categories, quasihereditary algebras and rings, and standardly and prestandardly stratified algebras. Finite preorders retain several simple modules in one stratum. For a quasihereditary Artin algebra the essential order is the least adapted order presenting its highest weight structure. For a prestandardly stratified Artin algebra, nonzero maps and first extensions between standards generate the least preorder presenting the same standards. Its strata are the strongly connected components of the Hom graph, equivalently of the Ext¹ graph of proper costandards. To retain a prescribed partition, adjoin its ties before taking the closure.
 
+For an Artin algebra, every partial order on the simple labels is adapted exactly when each block has one simple module up to isomorphism. The same criterion works for all preorders. Requiring every partial order to give a quasihereditary structure characterizes semisimplicity.
+
 The Auslander–Reiten correspondence from **TiltingTheory** gives the construction and characterization of characteristic tilting modules. Its specialization, together with Auslander–Smalø's theorem, supplies the almost split sequences in categories of filtered modules. For quasihereditary Artin algebras the development reaches Ringel duality, its filtered equivalence, double duality up to Morita equivalence, and the bounded derived equivalence. The stratified extensions distinguish tilting from cotilting and include the criteria for proper stratification of the Ringel dual and the two-step construction. Filtration dimensions, finitistic-dimension bounds, tensor products and strongly quasihereditary structures are additional finite targets. The derived-category viewpoint also includes homological recollements, the resulting bounded derived recollements along heredity chains, and the characterization of standard objects through strictly full exceptional sequences. Semiprimary rings provide the setting for projective covers, standards from covers and heredity chains. Neither a field nor algebraic closedness is a global assumption.
 
 This roadmap builds on **ArtinAlgebras** for finite-length, duality and relative Auslander–Reiten theory, **TiltingTheory** for general approximations, resolving subcategories and classical tilting, **QuiverRepresentations** for the field examples, **GrothendieckEulerForms** for exact categories and Grothendieck groups, and **ModularSchurWeyl** for the Schur algebra models and their Weyl modules. Layers 0–1 construct modules, filtrations and stratifications; Layer 2 establishes quasiheredity; Layer 3 constructs characteristic tiltings and standardization; Layer 4 identifies intrinsic orders; Layer 5 proves Ringel duality; Layer 6 develops dimension bounds and strong quasiheredity; Layer 7 treats idempotents and derived comparisons. Layer 8 recognizes hereditary algebras and rings of global dimension at most two, gives a projective-Verma-flag criterion for blocks of BGG category `𝒪` with a rank-one calculation, and proves that classical Schur algebras over every field are split quasihereditary for dominance order, with Weyl standards and dual Weyl costandards.
@@ -52,6 +54,7 @@ The following table records the ambient hypotheses of each construction or resul
 | Preservation and leastness on a fixed partition into strata | Prestandardly stratified Artin algebra; finite-length Hom calculations, with endomorphism-ring length factors retained; S4.4 |
 | Recovery of the essential relation (S4.5–S4.8) | Prestandard stratification with labeled covers and injective hulls over a ring. The standards test has no length hypothesis. The reversed test assumes finite length of both families |
 | Canonical strata (S4.9) | A prestandard presentation with labeled projective covers and finite kernel flags. The description by Hom needs no hulls or length bound. The Ext¹ test on proper costandards uses injective hulls and finite length of both families |
+| Discrete least preorder (S4.10) | Labeled projective covers for the support test. Artin algebras for the composition factors, simple extensions, blocks, Morita equivalence and semisimplicity criteria |
 | Split highest weight specialization | Scalar maps `𝕜 → End(L(i))` are isomorphisms; no algebraic closure is needed |
 | Extension of scalars | Separate flatness, separability of the semisimple quotient, and splitness; attach the needed hypotheses to each preservation theorem |
 | Hereditary characterization by all adapted orders | Artin algebra; the underlying idempotent-chain characterization is over semiprimary rings |
@@ -315,6 +318,44 @@ Thus the strongly connected components of `M` give the finest possible strata, a
 
 **Check.** The tie `b ∼ b′` of S4.8 splits. For a forced tie take the quiver `a → b → c → a` with an isolated vertex `d`. Over a field, take its path algebra modulo all paths of length two. Start with one stratum. Then `Δ = P` and `C = L`. Off-diagonal Hom arrows between standards reverse the cycle. Every composite of two such arrows vanishes. Ext¹ between standards vanishes, while Ext¹ between proper costandards follows the cycle. The least presentation has two incomparable strata `{a,b,c}` and `{d}`.
 
+### S4.10 When every order is adapted
+
+Fix labeled projective covers over a ring as in S4.9. Write `d` for equality on `I` and `u` for the preorder in which all labels are equivalent. Use `IsAdapted` for preorders. In S0.5's test take an essential epimorphism onto `L(i)` and an essential monomorphism from `L(j)`. Detect a simple subquotient `L(k)` by a nonzero map from `P(k)`. Prove the following equivalences without assuming a stratification.
+
+    Every partial order on I is adapted
+    ⇔ every preorder on I is adapted
+    ⇔ d is adapted
+    ⇔ P(i) is supported on {i} for each i
+    ⇔ the least preorder presenting the standards of u is d.
+
+**Deduction.** Every preorder contains `d`, so apply monotonicity of adaptedness. At `d` there are no strictly higher labels, hence the pseudostandard is `P(i)`. The comparison in S0.5 is invertible exactly when `Hom(P(j), P(i)) = 0` for all `j ≠ i` (`isAdapted_bot_iff_supportedOn`, compare [RR, Lemma 2.10, (2) and (4)] for partial orders over a field). At `u` all standard kernels vanish, so this is a prestandard presentation with `Δ = P`. Its least preorder in S4.9 is generated by the nonzero maps between projectives alone. It equals `d` exactly under the same vanishing condition (`forall_isAdapted_iff_minimalPreorder_eq`). Then every preorder has zero standard kernels and presents this family.
+
+**Artin algebras.** For an Artin algebra `A` over `R`, prove that each of the following is also equivalent to the conditions above.
+
+- Every composition factor of `P(i)` is isomorphic to `L(i)`, for every `i`.
+- `Ext¹_A(L(i), L(j)) = 0` for all distinct `i, j`.
+- Each block of `A` has exactly one simple class. Equivalently, each primitive idempotent of the center acts as the identity on exactly one `L(i)`.
+- `A` is Morita equivalent over `R` to a finite product of local Artin `R`-algebras, allowing the empty product for the zero ring.
+
+For the first test use S0.2. For the second, the proper costandards at `u` are the simples. By S4.7 and S4.9 the least preorder is generated by the reversed Ext¹ arrows between simples, since all off-diagonal Hom groups between simples vanish. Test equality of the whole relation with `d`. Singleton strongly connected components alone allow arrows between different components.
+
+For the block test, group the indecomposable summands of the left regular module by their isomorphism types `P(i)`. Vanishing of maps between different groups makes their projections central in `End_A(A) ≅ Aᵐᵒᵖ`. Each projection is primitive in the center since its factor is a matrix ring over the local ring `End_A(P(i))`. The corresponding block has only the simple quotient class `L(i)`. Conversely the central idempotents split every module, so an indecomposable projective and all its factors lie in the block of its head.
+
+For the Morita equivalence, take one copy of each `P(i)`. The resulting progenerator has opposite endomorphism algebra `∏ᵢ End_A(P(i))ᵐᵒᵖ`. Conversely each local factor has one simple class, extensions across factors split, and Morita equivalences preserve simple classes and extensions.
+
+**Semisimplicity.** Prove the following equivalences for the same Artin algebra.
+
+    A is semisimple
+    ⇔ every partial order on I makes A quasihereditary
+    ⇔ d makes A quasihereditary
+    ⇔ some partial order makes A quasihereditary and every preorder is adapted.
+
+In the semisimple case `P(i) ≅ L(i)` for every label, so the kernel flags are empty and Schur's lemma gives division endomorphism rings. Quasiheredity for `d` implies adaptedness for `d` by S2.2. Under universal adaptedness the standards for any quasihereditary presentation are `P(i)`, with only `L(i)` as a composition factor. By [FKR, Proposition 2.13] its multiplicity is one. Equivalently, if the cover were longer, composing its head projection with an embedding of the head into the socle would contradict the division endomorphism condition. Thus every simple is projective and every composition series of the regular module splits. Compare S8.3, where restricting the universal quantifier to adapted partial orders characterizes heredity.
+
+*Needs:* §S0.2, §S0.5, §S1.2, §S2.2, §S4.7, §S4.9, ArtinAlgebras §§0.1, 0.4, 2.3 and 7.1, Mathlib discrete partial order and Morita equivalence, Tau Ceti adapted preorders, projective support and primitive idempotents.
+
+**Checks.** For `𝕜[ε]/(ε²) × 𝕜` both projective covers have singleton support, yet the first has length two and gives a nonsplit self-extension. Every preorder is adapted and no partial order gives quasiheredity. Compare the one-label example in [RR, Example 3.12]. For the one-arrow algebra of S0.5, the least presentation of `P` has a strict comparison and singleton strata. Both linear orders are adapted and the discrete order fails the test.
+
 ## Layer 5: Ringel duality and tensor products
 
 **S5.1 — Duality.** Set `B = End_A(T)^op`. Prove `B` is quasihereditary on the opposite order; construct the exact equivalence `Hom_A(T, −) : 𝓕_A(∇) ≃ 𝓕_B(Δ)`, its inverse and its effect on distinguished objects. Prove double Ringel duality up to Morita equivalence and compatibility with equivalent orders. Apply TiltingTheory T3 to the characteristic tilting module and prove that the resulting bounded derived equivalence restricts to this filtered equivalence. This derived statement is confined to the finite setting. [KK, §3; AHLU, Theorem 2.6, for the filtered comparison in the totally ordered field case.]
@@ -488,14 +529,17 @@ Use `TauCeti/CategoryTheory/Exact/{ExactStructure,Abelian,ExtensionClosed,FullSu
 
 For S2.1 use `TauCeti/LinearAlgebra/TensorProduct/Balanced/Basic.lean` and the native idempotent-corner modules, taking central coefficient ring `ℤ` for a general ring. Construct the multiplication map and its bimodule compatibility here; invertibility is a hypothesis of the recursive criterion, not an automatic property of an idempotent ideal.
 
-S4.5–S4.9 use the following interfaces, with paths relative to `TauCeti/RepresentationTheory/StratifiedAlgebras/` where indicated.
+S4.5–S4.10 use the following interfaces, with paths relative to `TauCeti/RepresentationTheory/StratifiedAlgebras/` where indicated.
 
 - In `TauCeti/Algebra/Module/ProjectiveCover/`, use `LabelledCovers.lean` for the covers and finiteness of the labels, `Support.lean` for `supportedOn_iff_forall_simple_subquotient` and `supportedOn_iff_jordanHolderMultiplicity`, and `Ext.lean` for `exists_simple_ext_ne_zero_of_supportedOn` with finite-length source. Mathlib supplies `Relation.Map` and `Relation.ReflTransGen` in `Logic/Relation.lean`, `IsFiniteLength` in `RingTheory/FiniteLength.lean` and the contravariant sequences in `Algebra/Homology/DerivedCategory/Ext/ExactSequences.lean`.
 - In StratifiedAlgebras use `Standard/Basic.lean` and `ProperCostandard/Basic.lean` for `standardQuotient` and `properCostandard`. Use `Prestandard/Basic.lean` for `IsPrestandardlyStratified` and `hasFiniteFlag_P`, and `Standard/ProjectiveFlag.lean` for `hasFiniteFlag_P_iff`. The off-diagonal Hom lemmas in `ProperCostandard/Standard/Hom.lean` and `Costandard/Standard/Hom.lean` use a preorder and a partial order respectively. Use `Prestandard/Orthogonality.lean` for `ext_standardQuotient_properCostandard_eq_zero` in every positive degree. Compare `AdaptedOrder/Essential.lean` via `HasDivisionStandardEnds.properCostandardIsoCostandard` in `ProperCostandard/Standard/Comparison.lean` when the modules themselves must agree.
 - For flag restriction and image flags use `hasFiniteFlag.induction_on` and `hasFiniteFlag_of_epi` in `TauCeti/CategoryTheory/Filtration/FiniteFlag/Closure.lean`. For transport and extension use `extAddEquivOfIso` and `exists_f_comp_eq_of_ext_eq_zero` in `TauCeti/Algebra/Homology/Ext/Basic.lean`.
 - For S4.9, use `hasFiniteFlag_standardObjects_eq_iff` in `Standard/Comparison.lean` and `eq_and_exists_iso_of_epi_standardQuotient` in `Standard/ProjectiveFlag.lean`. Compare with `IsAdapted.isLeast_minimalPreorder` in `AdaptedOrder/Minimal.lean`. The kernel flags give finite generation via `IsPrestandardlyStratified.finite_standardKernel`, hence coatomic submodule lattices. Use `Prestandard/Criterion.lean` to transport prestandard stratification along the standard isomorphisms to that adapted preorder. For the inherited structure and its equivalences use `ExactStructure.fullSubcategory` and `ExactEquiv` in `TauCeti/CategoryTheory/Exact/ExtensionClosed.lean` and `Equivalence.lean`, with `isExtensionClosed_hasFiniteFlag` from the flag API.
+- For S4.10 take `⊥ : PartialOrder I` from `Mathlib/Order/DiscreteOrder.lean`. Use `IsAdapted.mono` and `isAdapted_iff_isIso_pseudostandardComparison` from `AdaptedOrder/Criterion.lean` for preorders. Transport quasiheredity by `IsQuasihereditary.of_isAdapted_of_nonempty_iso_standardQuotient` in `Quasihereditary/Essential.lean`. Apply `TauCeti.IsPrimitiveIdempotent` and `TauCeti.exists_completeOrthogonalIdempotents_isPrimitiveIdempotent` from `TauCeti/RingTheory/Idempotents/Primitive/{Basic,Decomposition}.lean` in `Subalgebra.center R A`.
 
 ### From ArtinAlgebras
+
+S4.10 uses [ArtinAlgebras](../ArtinAlgebras/README.md) §§0.1 and 0.4 for local endomorphism rings and Krull–Schmidt decomposition, §2.3 for finite injective hulls and §7.1 for Morita equivalence via a projective generator.
 
 [ArtinAlgebras](../ArtinAlgebras/README.md), Layers 0–2, supplies Krull–Schmidt decomposition, radical/indecomposable endomorphism results, projective covers and Artin duality. Layers 3–4 supply exact-category Ext and relative Auslander–Reiten machinery. Layer 7 supplies Morita theory and homological dimensions; §7.2 supplies the arbitrary-ring global dimension and semiprimary comparisons used in S8.3–S8.4, and §7.5 constructs Auslander algebras and proves their dimension bounds. The general approximation and tilting supplier is TiltingTheory; this roadmap verifies its hypotheses for the stratified subcategories.
 

@@ -1,7 +1,0 @@
-[[roadmap]]
-roadmap = "StratifiedAlgebras"
-kind = "editorial"
-fp_rule = 1
-sections = 76
-digest = "ff20afa7c761ec979986ed7f7fbe2671e8c79e311622f5fc018eb8f07a97fcd5"
-note = "The shared summary and assumptions table describe the new sections. The MSX and CK entries add source locators. Existing obligations are unchanged. All new targets are in S4.5–S4.9."

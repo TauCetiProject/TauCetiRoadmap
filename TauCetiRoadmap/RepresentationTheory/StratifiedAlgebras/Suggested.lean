@@ -7,8 +7,10 @@ import TauCeti.RepresentationTheory.StratifiedAlgebras.AdaptedOrder.Essential
 import TauCeti.RepresentationTheory.StratifiedAlgebras.AdaptedOrder.Minimal
 import TauCeti.RepresentationTheory.StratifiedAlgebras.Prestandard.Criterion
 import TauCeti.RepresentationTheory.StratifiedAlgebras.ProperCostandard.Standard.Comparison
+import TauCeti.RepresentationTheory.StratifiedAlgebras.Quasihereditary.Essential
 import TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Comparison
 import TauCeti.RingTheory.GlobalDimension
+import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 /-!
 # Stratified algebras and finite highest weight categories
@@ -20,10 +22,12 @@ characterization by all total orders (S8.3), and existence of an order in global
 at most two (S8.4). The trace and relation lemmas are proved checks of the definitions.
 
 BGG reciprocity (S2.3) also needs costandards and their composition and flag multiplicities.
-The `EssentialOrders` namespace prototypes S4.5–S4.9 with Tau Ceti's labeled covers and
+The `EssentialOrders` namespace prototypes S4.5–S4.10 with Tau Ceti's labeled covers and
 modules. The generation formulas use admitted lower-set and comparison results. S4.9
 checks leastness against the existing adapted preorder and proposes the homological
 description and its invariance under exact equivalences. S4.4 retains the given strata.
+S4.10 tests when the least presentation of the projective covers is discrete and
+distinguishes universal adaptedness from quasiheredity for every partial order.
 Ringel duality (S5.1–S5.2) needs the characteristic tilting
 module and the Hom equivalences on the specified filtered categories. The two-step
 construction (S5.3) also needs the inverse filtered equivalence to transport the Ringel
@@ -551,5 +555,124 @@ theorem exactEquiv_relabels {B : Type u'} [Ring B] {J : Type w'} [Preorder J]
   sorry
 
 end CanonicalStrata
+
+section Discrete
+
+variable (D : LabelledCovers.{u, v} A I)
+
+/-- S4.10. Equality is the least reflexive relation on the labels. -/
+theorem forall_isAdapted_iff_bot :
+    (∀ s : Preorder I, letI := s; IsAdapted D) ↔
+      (letI : PartialOrder I := ⊥; IsAdapted D) := by
+  refine ⟨fun h ↦ h (⊥ : PartialOrder I).toPreorder, fun h s ↦ ?_⟩
+  exact IsAdapted.mono (r := (⊥ : PartialOrder I).toPreorder) h s
+    (fun i j (e : i = j) ↦ e ▸ s.le_refl i)
+
+/-- Quantifying over partial orders already tests all preorders, including those with ties. -/
+theorem forall_partialOrder_isAdapted_iff :
+    (∀ s : PartialOrder I, letI := s; IsAdapted D) ↔
+      ∀ s : Preorder I, letI := s; IsAdapted D :=
+  ⟨fun h ↦ (forall_isAdapted_iff_bot D).mpr (h ⊥), fun h s ↦ h s.toPreorder⟩
+
+/-- At the discrete order the support test applies to the whole projective cover. -/
+theorem isAdapted_bot_iff_supportedOn :
+    (letI : PartialOrder I := ⊥; IsAdapted D) ↔ ∀ i, D.supportedOn {i} (D.P i) := by
+  let _ : PartialOrder I := ⊥
+  constructor
+  · intro h i
+    have hs := h.supportedOn_of_maximal (i := i) (𝟙 (D.P i))
+      (fun _ _ hik ↦ hik.ne (eq_of_le hik.le))
+    exact (standardKernel_le_ker_iff_supportedOn D i (𝟙 (D.P i))).mp
+      ((standardKernel_le_ker_iff_supportedOn_range D i (𝟙 (D.P i))).mpr hs)
+  · intro h
+    refine isAdapted_iff_supportedOn_of_maximal.mpr fun i M f _ ↦ ?_
+    rw [← standardKernel_le_ker_iff_supportedOn_range, standardKernel_le_ker_iff]
+    intro j hji g
+    rw [(D.supportedOn_iff {i} (D.P i)).mp (h i) j hji g, Limits.zero_comp]
+
+/-- For the presentation with all labels tied, test the entire least relation for equality. -/
+theorem forall_isAdapted_iff_minimalPreorder_eq [r : Preorder I] (hr : ∀ i j : I, i ≤ j) :
+    (∀ s : Preorder I, letI := s; IsAdapted D) ↔ (minimalPreorder D).le = Eq := by
+  have ha : IsAdapted D := fun i j hij ↦ absurd (hr i j) hij
+  have iso (i : I) : standardQuotient D.P i ≅ D.P i := by
+    refine standardQuotientIsoOfKerEq D.P i (𝟙 _) (le_antisymm ?_ ?_)
+    · simp
+    · exact (standardKernel_le_ker_iff D.P i _).mpr fun j hj ↦ absurd (hr j i) hj
+  rw [forall_isAdapted_iff_bot, isAdapted_bot_iff_supportedOn]
+  have hle := minimalPreorder_le_iff_forall D (⊥ : PartialOrder I).toPreorder
+  constructor
+  · intro h
+    refine le_antisymm (hle.mpr ⟨fun i ↦ (D.supportedOn {i}).prop_of_iso
+      (iso i).symm (h i), ?_⟩) (fun i j (e : i = j) ↦ e ▸ (minimalPreorder D).le_refl i)
+    exact fun i j f hf ↦ absurd (hr j i) (not_le_of_gt (ha.higherKernelHeads i j f hf))
+  · intro h i
+    exact (D.supportedOn {i}).prop_of_iso (iso i) ((hle.mp h.le).1 i)
+
+/-- If equality is adapted, every partial order gives the same standards as equality. -/
+theorem isQuasihereditary_iff_bot_of_isAdapted_bot
+    (h : letI : PartialOrder I := ⊥; IsAdapted D) (s : PartialOrder I) :
+    (letI := s; IsQuasihereditary D) ↔ (letI : PartialOrder I := ⊥; IsQuasihereditary D) := by
+  let d : PartialOrder I := ⊥
+  have hle : d.le ≤ s.le := fun i j (e : i = j) ↦ e ▸ s.le_refl i
+  have hlt : d.lt ≤ s.lt := fun i j hij ↦ absurd (eq_of_le hij.le) hij.ne
+  let e := IsAdapted.standardQuotientPreorderRefinementIso (r := d.toPreorder) h
+    s.toPreorder hle hlt
+  exact ⟨fun hs ↦ IsQuasihereditary.of_isAdapted_of_nonempty_iso_standardQuotient
+      (r := s) hs d h (fun i ↦ ⟨e i⟩),
+    fun hd ↦ IsQuasihereditary.of_isAdapted_of_nonempty_iso_standardQuotient
+      (r := d) hd s ((forall_isAdapted_iff_bot D).mpr h s.toPreorder) (fun i ↦ ⟨(e i).symm⟩)⟩
+
+end Discrete
+
+section ArtinTests
+
+variable (R : Type u) [CommRing R] [art : IsArtinianRing R] [alg : Algebra R A]
+  [fin : Module.Finite R A] (D : LabelledCovers.{u, u} A I)
+
+include art alg fin
+
+/-- S4.10. Self-extensions are allowed in the simple extension test. -/
+theorem forall_isAdapted_iff_ext [HasExt.{t} (ModuleCat.{u} A)] :
+    (∀ s : Preorder I, letI := s; IsAdapted D) ↔
+      ∀ i j, i ≠ j → Subsingleton (Ext.{t} (D.L i) (D.L j) 1) := by
+  sorry
+
+/-- A block idempotent acts as the identity on precisely one simple class. -/
+theorem forall_isAdapted_iff_blocks :
+    (∀ s : Preorder I, letI := s; IsAdapted D) ↔
+      ∀ e : Subalgebra.center R A, IsPrimitiveIdempotent e →
+        ∃! i, ∀ x : D.L i, (e : A) • x = x := by
+  sorry
+
+/-- The product may be empty. Each factor is a local Artin algebra over the same base. -/
+theorem forall_isAdapted_iff_morita :
+    (∀ s : Preorder I, letI := s; IsAdapted D) ↔
+      ∃ (n : ℕ) (B : Fin n → Type u) (_ : ∀ i, Ring (B i)) (_ : ∀ i, Algebra R (B i)),
+        (∀ i, IsLocalRing (B i)) ∧ (∀ i, Module.Finite R (B i)) ∧
+        IsMoritaEquivalent R A (∀ i, B i) := by
+  sorry
+
+/-- S4.10. For quasiheredity it suffices to test the discrete partial order. -/
+theorem isSemisimpleRing_iff_isQuasihereditary_bot :
+    IsSemisimpleRing A ↔ (letI : PartialOrder I := ⊥; IsQuasihereditary D) := by
+  sorry
+
+/-- The universal quantifier ranges over all partial orders, including nonadapted ones. -/
+theorem isSemisimpleRing_iff_forall_isQuasihereditary :
+    IsSemisimpleRing A ↔ ∀ s : PartialOrder I, letI := s; IsQuasihereditary D := by
+  rw [isSemisimpleRing_iff_isQuasihereditary_bot R D]
+  exact ⟨fun hd s ↦ (isQuasihereditary_iff_bot_of_isAdapted_bot D
+    (IsQuasihereditary.isAdapted (r := ⊥) hd) s).mpr hd, fun h ↦ h ⊥⟩
+
+/-- On an algebra admitting one quasihereditary order, universal adaptedness suffices. -/
+theorem isSemisimpleRing_iff_forall_isAdapted
+    (h : ∃ s : PartialOrder I, letI := s; IsQuasihereditary D) :
+    IsSemisimpleRing A ↔ ∀ s : Preorder I, letI := s; IsAdapted D := by
+  obtain ⟨s, hs⟩ := h
+  rw [isSemisimpleRing_iff_isQuasihereditary_bot R D, forall_isAdapted_iff_bot]
+  exact ⟨IsQuasihereditary.isAdapted (r := ⊥),
+    fun hd ↦ (isQuasihereditary_iff_bot_of_isAdapted_bot D hd s).mp hs⟩
+
+end ArtinTests
 
 end TauCetiRoadmap.RepresentationTheory.EssentialOrders
