@@ -1873,9 +1873,9 @@ It leaves to named owners:
   the p-rank in finite and algebraic extensions (clause (f)) are stated for rings and fields in
   *p-bases of rings*, the section ResolutionInPositiveCharacteristicPartII adds at the end of
   DerivedDeRhamCohomology Layer 0, cited by its title; this roadmap uses them for fields only.
-  p-bases of rings, with the formal smoothness over a perfect ring of a ring with a p-basis, are the
-  section *p-bases of local rings and regularity over a perfect field* that
-  ResolutionInPositiveCharacteristicPartV places at the end of the same layer. The normed lifts
+  p-bases of rings, with the formal smoothness over a perfect ring of a ring with a p-basis, are
+  DerivedDeRhamCohomology §0.27 (*p-bases of local rings and regularity over a perfect field*),
+  which ResolutionInPositiveCharacteristicPartV places at the end of the same layer. The normed lifts
   along a p-basis of small distortion are ResolutionInPositiveCharacteristicPartIV §3.5, used beside
   clause (d) in 4.2, 4.3 and 9.2; step 1 of the route of 5.4 writes out the case of clause (f) that
   5.4 needs.
