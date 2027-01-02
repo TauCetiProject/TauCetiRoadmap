@@ -20,7 +20,8 @@ hyperbolic elements into the closed chamber (§2.4), for the Lie algebra of a Li
 `Ad(lieExp Z) = e^{ad Z}` and, for connected groups, `Ad(G) = Int(𝔤₀)`; the restricted root pairing
 of a Cartan involution (§1.2); the real rank of a real semisimple Lie algebra, its independence of
 choices and the compactness criterion (§1.3), and its group form (§2.1); the restricted Weyl group
-of a connected group as the Weyl group of the restricted root system (§2.3); Cartan's fixed-point
+of a connected group as the Weyl group of the restricted root system (§2.3); the unique Jordan
+decomposition into commuting elliptic, hyperbolic and unipotent factors (§2.6); Cartan's fixed-point
 theorem on a Hadamard manifold (§5.4); and, for connected groups with semisimple Lie algebra and
 finite centre, the Bruhat decomposition as a Tits system (§3.3), the dynamical description of
 parabolic subgroups (§4.4), the existence and conjugacy of maximal compact subgroups, and the
@@ -37,7 +38,9 @@ Headline theorems of the README that are not statable at the pins, and what each
 * the Cartan involutions of a real form of a complex reductive group (§2.5): the pins have no
   antiholomorphic automorphisms of a complex Lie group;
 * the geometry of the symmetric space `G ⧸ K` (§5.2, §5.3, §5.5, §5.6), complex hyperbolic space
-  included (§5.7): the pins have no smooth structure on `G ⧸ K`.
+  included (§5.7): the pins have no smooth structure on `G ⧸ K`;
+* the Jordan projection as asymptotic displacement (§5.9): the pins have no `KAK` decomposition
+  with its chamber-valued middle factor, hence no vector-valued distance (§5.5).
 -/
 
 @[expose] public section
@@ -202,6 +205,24 @@ theorem existsUnique_ad_mem_closedChamber [ConnectedSpace G]
     (hX : ⨆ c : ℝ, Module.End.eigenspace (ad ℝ (LeftInvariantDerivation I G) X) c = ⊤) :
     ∃! Y : 𝔞, (∀ μ ∈ restrictedRoots 𝔞, 0 < μ H₀ → 0 ≤ μ Y) ∧
       ∃ g : G, TauCeti.Lie.Ad (I := I) g X = Y := sorry
+
+/-- **§2.6.** Every element of a real Lie group with semisimple Lie algebra has a
+unique product decomposition into three pairwise commuting factors: an elliptic element
+(its complexified adjoint is diagonalizable with eigenvalues of modulus one), the exponential
+of an element whose adjoint is diagonalizable over `ℝ`, and the exponential of an element with
+nilpotent adjoint. Neither connectedness nor a finite centre is needed (Kostant,
+Proposition 2.1). -/
+theorem existsUnique_jordanDecomposition
+    [IsSemisimple ℝ (LeftInvariantDerivation I G)] (g : G) :
+    ∃! p : G × G × G,
+      g = p.1 * p.2.1 * p.2.2 ∧
+      Commute p.1 p.2.1 ∧ Commute p.1 p.2.2 ∧ Commute p.2.1 p.2.2 ∧
+      (let f := (TauCeti.Lie.Ad (I := I) p.1).toLinearMap.baseChange ℂ
+       (⨆ z : ℂ, Module.End.eigenspace f z) = ⊤ ∧
+         ∀ z : ℂ, Module.End.HasEigenvalue f z → ‖z‖ = 1) ∧
+      (∃ X : LeftInvariantDerivation I G,
+        (⨆ c : ℝ, Module.End.eigenspace (ad ℝ _ X) c) = ⊤ ∧ lieExp X = p.2.1) ∧
+      (∃ N : LeftInvariantDerivation I G, IsNilpotent (ad ℝ _ N) ∧ lieExp N = p.2.2) := sorry
 
 /-! ## Layer 3: the Bruhat decomposition -/
 
