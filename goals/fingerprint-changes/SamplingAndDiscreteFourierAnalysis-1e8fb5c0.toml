@@ -1,0 +1,63 @@
+[[section]]
+key = "SamplingAndDiscreteFourierAnalysis.1.1"
+from_fp = "f3d532e57242"
+to_fp = "af65854e3b8a"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the layer Dependencies gains a line listing the Mathlib results the new section 1.3 needs; no statement, hypothesis or conclusion of this unit changes."
+
+[[section]]
+key = "SamplingAndDiscreteFourierAnalysis.1.2"
+from_fp = "1b07c65da2af"
+to_fp = "4fc0c35e74f0"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the layer Dependencies gains a line listing the Mathlib results the new section 1.3 needs; no statement, hypothesis or conclusion of this unit changes."
+
+[[section]]
+key = "SamplingAndDiscreteFourierAnalysis.2.1"
+from_fp = "80ceb0a767ad"
+to_fp = "0638413c576a"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the layer Dependencies gains a line saying the new section 2.5 needs 1.3 and some Mathlib results; no statement, hypothesis or conclusion of this unit changes."
+
+[[section]]
+key = "SamplingAndDiscreteFourierAnalysis.2.2"
+from_fp = "37fff2768895"
+to_fp = "d5265924b05f"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the layer Dependencies gains a line saying the new section 2.5 needs 1.3 and some Mathlib results; no statement, hypothesis or conclusion of this unit changes."
+
+[[section]]
+key = "SamplingAndDiscreteFourierAnalysis.2.3"
+from_fp = "23dafb51e2a4"
+to_fp = "e98eb7540bea"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the layer Dependencies gains a line saying the new section 2.5 needs 1.3 and some Mathlib results; no statement, hypothesis or conclusion of this unit changes."
+
+[[section]]
+key = "SamplingAndDiscreteFourierAnalysis.2.4"
+from_fp = "8deaace9b321"
+to_fp = "0217a892070e"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the layer Dependencies gains a line saying the new section 2.5 needs 1.3 and some Mathlib results; no statement, hypothesis or conclusion of this unit changes."
+
+[[section]]
+key = "SamplingAndDiscreteFourierAnalysis.Layer1"
+from_fp = "98419aca6aa6"
+to_fp = "ea29eadd7416"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the layer Dependencies gains a line listing the Mathlib results the new section 1.3 needs; no statement, hypothesis or conclusion of this unit changes."
+
+[[section]]
+key = "SamplingAndDiscreteFourierAnalysis.Layer2"
+from_fp = "a03b102f7eed"
+to_fp = "273848a4511a"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the layer Dependencies gains a line saying the new section 2.5 needs 1.3 and some Mathlib results; no statement, hypothesis or conclusion of this unit changes."
