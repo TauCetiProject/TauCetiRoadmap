@@ -1004,6 +1004,55 @@ Layers 0–1 provide these form carriers and the fixed-coefficient calculus with
 global trivialization on the value bundles. The Riemannian curvature construction remains in
 Geometric Topology.
 
+- **1.6 Whitney's extension theorem** [Burgos, Thm. 3.1, p. 72; Malgrange, Ch. I; Tougeron,
+  pp. 68–78]. Let `U ⊆ ℝⁿ` be open, `A ⊆ U` relatively closed and `E` a finite-dimensional real
+  vector space. A jet on `A` is a family `F = (F_α)_{α ∈ ℕⁿ}` of continuous maps `A → E`, and the
+  jet of a smooth `f : U → E` is the family `(∂^α f|_A)` of restricted partial derivatives. `F` is
+  a Whitney jet when, for every compact `K ⊆ A`, every `m` and every `|α| ≤ m`, the remainder
+  `F_α(y) − Σ_{|β| ≤ m − |α|} F_{α+β}(x) (y − x)^β / β!` is `o(‖y − x‖^{m − |α|})` as
+  `‖y − x‖ → 0`, uniformly for `x, y ∈ K`. By Taylor's theorem the jet of a smooth map is a
+  Whitney jet. Prove the converse: every Whitney jet on `A` is the jet of a smooth map `U → E`.
+  `Suggested.lean` states it as `exists_contDiffOn_iteratedFDeriv_eq_of_isWhitneyJet` for a
+  finite-dimensional real space in place of `ℝⁿ`, with the jet written as symmetric multilinear
+  maps `F k x` (`IsWhitneyJet`), whose multi-index entries are `F_α(x) = F k x (e_{i₁}, …, e_{i_k})`
+  for `α = e_{i₁} + ⋯ + e_{i_k}`; the Taylor terms insert `y − x` with `applyFirst`. Route:
+  1. Reduce to `E = ℝ` through the coordinates of a basis.
+  2. Reduce to compact `A` and `U = ℝⁿ`. Take a locally finite partition of unity `(χᵢ)` on `U`
+     with compact supports and `ψᵢ` smooth with compact support in `U`, equal to `1` near
+     `supp χᵢ`, the supports of the `ψᵢ` locally finite in `U`. The product `χᵢ F` (Leibniz rule
+     on jets) is a Whitney jet on the compact `Aᵢ = A ∩ supp ψᵢ`; if `gᵢ` extends it, `ψᵢ gᵢ` has
+     jet `χᵢ F` on all of `A`, and `Σ ψᵢ gᵢ` extends `F`.
+  3. The compact case is Whitney's construction on a decomposition of `ℝⁿ ∖ A` into cubes, with
+     the Taylor polynomials of the jet at nearest points of `A` [Michor, 3.4, pp. 13–14, stating
+     it after Tougeron, pp. 68–78].
+
+  *Relative Borel extension* [Burgos, Thm. 3.3, p. 73, for the hyperplane `z₁ = 0` of `ℂᵈ`]. For
+  the coordinate subspace `Y = U ∩ (ℝᵏ × {0})` with tangential coordinates `y` and normal
+  coordinates `t`, and smooth `F_β : Y → E` for `β ∈ ℕ^{n−k}`, there is a smooth `f : U → E` with
+  `∂_t^β f = β! F_β` on `Y`: the jet `F_{(γ, β)} = β! ∂_y^γ F_β` is a Whitney jet on the
+  relatively closed `Y`, since `y − x` is tangential for `x, y ∈ Y` and the remainders are those
+  of Taylor's theorem in `y`. One normal coordinate with `U = ℝ × Y` is Tau Ceti's
+  `TauCeti.exists_contMDiff_iteratedDeriv_fst_eq`. Complex values are treated through real and
+  imaginary parts.
+
+  Checks:
+  - At `A = {0} ⊆ ℝ` every jet is a Whitney jet, so the coefficients `F_k = (k!)²` are the
+    derivatives at `0` of a smooth function, although `Σ (k!)² xᵏ / k!` has radius of
+    convergence `0` (Borel's lemma).
+  - On `A = U = ℝ`, the jet `F_0(x) = x`, `F_k = 0` for `k ≥ 1`, has order-`1` remainder `y − x` at
+    `α = 0`, which is not `o(|y − x|)`; it is the jet of no smooth function, so the remainder
+    condition cannot be dropped.
+  - Extensions are not unique: on `A = {0} ⊆ ℝ`, `0` and `exp(−1/x²)`, extended by `0`, have the
+    same jet.
+  - Uniformity is needed only on compact subsets of `A`: on `U = (0, ∞)` the jet of `sin(1/x)` on
+    the relatively closed `A = (0, 1]` is a Whitney jet, and its extension `sin(1/x)` is smooth on
+    `U`, yet no function continuous on `[0, ∞)` restricts to it on `A`.
+  - Along `x = 0` in `ℝ²`, the normal derivatives `∂ₓᵐ f(0, y) = (m!)² sin y` have a smooth
+    extension by the relative Borel extension; at `m = 2`, `y = π/2` the value is `4`.
+
+  *Needs:* Mathlib `ContDiffOn`, `iteratedFDeriv`, `ContinuousMultilinearMap.curryLeft`,
+  `SmoothPartitionOfUnity`; Tau Ceti `TauCeti.exists_contMDiff_iteratedDeriv_fst_eq`.
+
 ### Layer 2: orientations and the orientation double cover
 
 *[Lee, Ch. 15]. Independent of layers 0–1 except in 2.2.*
@@ -3242,6 +3291,15 @@ constructions they share with it and their single owners.
   Texts in Mathematics 82, Springer, 1982 (Ch. I: §2 Mayer–Vietoris, §5 Poincaré duality).
 - [Milnor] John W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of
   Virginia, 1965 (§5, the degree).
+- [Burgos] José Ignacio Burgos, *A C∞ logarithmic Dolbeault complex*, Compositio Mathematica 92
+  (1994), 61–86 (§3, Whitney functions, pp. 71–74).
+- [Malgrange] Bernard Malgrange, *Ideals of Differentiable Functions*, Oxford University Press,
+  1966 (Ch. I, Whitney's extension theorem).
+- [Michor] Peter W. Michor, *Topics in Differential Geometry*, draft of 21 March 2005,
+  https://www.mat.univie.ac.at/~michor/tgbook.pdf (3.4, Whitney's extension theorem for compact
+  sets).
+- [Tougeron] Jean-Claude Tougeron, *Idéaux de fonctions différentiables*, Ergebnisse der
+  Mathematik und ihrer Grenzgebiete 71, Springer, 1972.
 - Freek Wiedijk, *Formalizing 100 Theorems*, theorem 21 (Green's theorem), with the HOL Light
   statement `GREEN_THEOREM_CURL`.
 - Mohammad Abdulaziz and Lawrence C. Paulson, *An Isabelle/HOL Formalisation of Green's

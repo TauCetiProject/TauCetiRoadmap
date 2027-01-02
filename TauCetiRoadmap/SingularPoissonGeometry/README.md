@@ -46,7 +46,8 @@ stratification of compact group actions and §§1.4, 2.6 to compare quotients wi
 stabilizers; and [NoncommutativeGeometry](../NoncommutativeGeometry/README.md) §N1.Tensor,
 [SpectralManifolds](../SpectralManifolds/README.md) §§3.2, 3.6 and
 [LocallyConvexDuality](../LocallyConvexDuality/README.md) §5.2 for the completed tensor products
-in the proof of Schwarz's theorem. Tau Ceti's Tarski–Seidenberg theorem over `ℝ`, its Haar
+in the proof of Schwarz's theorem, and [DifferentialGeometry](../DifferentialGeometry/README.md)
+§1.6 for Whitney's extension theorem. Tau Ceti's Tarski–Seidenberg theorem over `ℝ`, its Haar
 averaging, its Borel lemma and its algebraic Poisson brackets supply further inputs.
 
 Layer 1 builds differential spaces: constructions, subcartesian spaces, bump functions and
@@ -555,17 +556,18 @@ For `K`, `V` and `σ` as in §3.2, prove:
    topology of uniform convergence of all derivatives on compact sets (Field, Remark 6.6.3,
    p. 217; Michor, 3.7(3), p. 16). This is the topology `ContMDiffMap.weakWhitneyTopology` of
    Tau Ceti, which is complete.
-4. *Whitney's extension theorem for compact sets*: for compact `A ⊆ ℝⁿ`, every Whitney jet of
-   infinite order on `A` is the family of restrictions to `A` of the partial derivatives of a
-   function in `C∞(ℝⁿ)` (Michor, 3.4, pp. 13–14, after Tougeron, pp. 68–78). A Whitney jet is a
-   family `(F_α)` of continuous functions on `A`, indexed by multi-indices, such that for all `m`
-   and all `|α| ≤ m` the remainders `F_α(y) − Σ_{|β| ≤ m − |α|} F_{α+β}(x) (y − x)^β / β!` are
+4. *Whitney jets on compact sets*: for compact `A ⊆ ℝⁿ`, every Whitney jet of infinite order on
+   `A` is the family of restrictions to `A` of the partial derivatives of a function in `C∞(ℝⁿ)`
+   (Michor, 3.4, pp. 13–14, after Tougeron, pp. 68–78). A Whitney jet is a family `(F_α)` of
+   continuous functions on `A`, indexed by multi-indices, such that for all `m` and all
+   `|α| ≤ m` the remainders `F_α(y) − Σ_{|β| ≤ m − |α|} F_{α+β}(x) (y − x)^β / β!` are
    `o(|y − x|^{m − |α|})` as `|y − x| → 0`, uniformly for `x, y ∈ A`. For `A = {0}` this is (1).
-   Whitney's extension theorem is not at the pins; this compact, scalar-valued case is what §3.4
-   uses, and the version on relatively closed subsets of open sets with values in vector spaces is
-   not a target here.
+   This is the case `U = ℝⁿ`, `E = ℝ`, `A` compact of Whitney's extension theorem,
+   DifferentialGeometry §1.6: for compact `A`, uniformity on the compact subsets of `A` is
+   uniformity on `A`. Nothing is proved here beyond that specialization.
 
-*Needs:* §3.1, §3.2; Mathlib `ContDiff`, `iteratedFDeriv`, `HasFTaylorSeriesUpToOn`; Tau Ceti
+*Needs:* §3.1, §3.2; DifferentialGeometry §1.6; Mathlib `ContDiff`, `iteratedFDeriv`,
+`HasFTaylorSeriesUpToOn`; Tau Ceti
 `ContRepresentation.haarAverageMap`, `TauCeti.exists_contMDiff_iteratedDeriv_fst_eq`,
 `ContMDiffMap.weakWhitneyTopology`, `ContMDiffMap.completeSpace_weakWhitney`.
 
@@ -648,7 +650,8 @@ Route:
    infinite order on a compact set, the equivalence on a 1-regular compact set of the Whitney jet
    norms with the sup norms of the derivatives (3.4–3.5, pp. 13–15, after Tougeron), and the
    multivariate Faà di Bruno formula (3.6, pp. 15–16; Mathlib `HasFTaylorSeriesUpToOn.comp`).
-   Whitney's extension theorem is §3.3(4). Two steps of the source's proof need repair. In the
+   Whitney's extension theorem is DifferentialGeometry §1.6, in the compact scalar case of
+   §3.3(4). Two steps of the source's proof need repair. In the
    proof that `L = B([−1, 1] × Δ)` is 1-regular (p. 22), the rescaled coordinates `s^{−dᵢ/2} y'ᵢ`
    are undefined when `t' = 0`; there `y' = 0`, and the segment from `(t, y')` to `(t', y')` lies
    on the axis `ℝ × {0}`, which meets `L` in `[0, 1] × {0}`. The final `H` of p. 24, defined
@@ -707,8 +710,8 @@ Route:
    (p. 32) then show that every invariant function flat at `0` is `F ∘ σ`
    with `F` flat at `0`, which by steps 1–2 proves the theorem for `K` (p. 32).
 
-*Needs:* §1.2, §3.2, §3.3; SmoothBundlesConnections §B1.4; NoncommutativeGeometry §N1.Tensor;
-SpectralManifolds §3.2, §3.6; LocallyConvexDuality §5.2; Mathlib
+*Needs:* §1.2, §3.2, §3.3; DifferentialGeometry §1.6; SmoothBundlesConnections §B1.4;
+NoncommutativeGeometry §N1.Tensor; SpectralManifolds §3.2, §3.6; LocallyConvexDuality §5.2; Mathlib
 `HasStrictFDerivAt.toOpenPartialHomeomorph`, `HasFTaylorSeriesUpToOn.comp`,
 `LinearMap.exists_extend`; Tau Ceti `TauCeti.Lie.isEmbeddedLieSubgroup_of_isClosed`,
 `TauCeti.exists_isLinearSlice_of_finiteDimensional`, `ContMDiffMap.weakWhitneyTopology`,
@@ -826,7 +829,8 @@ Prove:
 
 Layers 1–2 (§1.2 for gluing and partitions of unity, §1.5 for §3.6); SmoothBundlesConnections
 §B1.4 and Tau Ceti's slice theorem for slices; NoncommutativeGeometry §N1.Tensor,
-SpectralManifolds §§3.2, 3.6 and LocallyConvexDuality §5.2 for §3.4; Orbifolds §3.1 for §3.6
+SpectralManifolds §§3.2, 3.6 and LocallyConvexDuality §5.2 for §3.4; DifferentialGeometry §1.6
+for §§3.3–3.4; Orbifolds §3.1 for §3.6
 and §§1.4, 2.6 for §3.7; Tau Ceti's semialgebraic projection theorem, Haar averaging, Borel lemma
 and closed-subgroup theorem.
 
@@ -1109,8 +1113,8 @@ leaves (Layer 4).
 - **NoncommutativeGeometry §N1.Tensor** owns completed projective tensor products,
   **SpectralManifolds §3.6** nuclear Fréchet spaces and §3.2 the open mapping theorem, and
   **LocallyConvexDuality §5.2** the agreement of the projective and injective tensor products
-  with a nuclear factor. §3.3(4) proves Whitney's extension theorem only for compact subsets of
-  `ℝⁿ` and scalar values. §3.4 proves the nuclearity of `C∞(X)` and the identification
+  with a nuclear factor. **DifferentialGeometry §1.6** owns Whitney's extension theorem; §3.3(4)
+  uses its compact, scalar-valued case. §3.4 proves the nuclearity of `C∞(X)` and the identification
   `C∞(X) ⊗̂_π C∞(Y) ≅ C∞(X × Y)` for open subsets of Euclidean spaces, which SpectralManifolds
   §10.6 gives only for the manifolds of geometric triples.
 - Not targets here: `C∞`-rings and `C∞`-schemes beyond the remark that `C∞(S)` is a `C∞`-ring,
@@ -1210,6 +1214,12 @@ leaves (Layer 4).
 - §3.2: the open mapping theorem for F-spaces, in particular for Fréchet spaces over `ℝ`.
 - §3.6: the nuclear Fréchet interface over `ℝ`, independence of the seminorm family, and the
   closed-subspace criterion for nuclearity.
+
+### From DifferentialGeometry
+
+- §1.6: Whitney's extension theorem: for `U ⊆ ℝⁿ` open, `A ⊆ U` relatively closed and `E` a
+  finite-dimensional real vector space, every `E`-valued Whitney jet of infinite order on `A`,
+  with remainders uniform on compact subsets of `A`, is the jet of a smooth map `U → E`.
 
 ### From LocallyConvexDuality
 
