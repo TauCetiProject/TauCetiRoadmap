@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "TimeFrequencyAnalysis"
+kind = "editorial"
+fp_rule = 1
+sections = 48
+digest = "36fc91bf4e20ceaa7b72c95d7b9f893cc6beafbb2dc28c97e9db7723ff640d88"
+note = "The overview previews Layers 10–13. Earlier interfaces now cite the pinned APIs and express the existing threshold counts on the concentration operator. §§1.4, 2.1–2.3, 3.2, 3.3, 4.1, 4.3–4.6 and 5.1 name the library declarations behind their statements. The mathematical requirements of Layers 1–9 are unchanged."

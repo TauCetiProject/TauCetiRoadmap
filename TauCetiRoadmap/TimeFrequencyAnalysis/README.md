@@ -22,11 +22,19 @@ spectral counts on dilates of a measurable finite-volume region recover its volu
 Finite perimeter and a finite first moment of the window spectrogram give boundary-order
 error estimates.
 
+How much of the continuous transform can we recover from samples? A lattice
+of shifts of a single window allows stable reconstruction only if its fundamental
+cell has volume at most one. On the integer lattice in positive dimension,
+a box indicator generates an orthonormal basis. A Gaussian cannot give a
+frame on that same lattice.
+Mixed norms of the transform measure time and frequency decay separately and
+allow the same sampling question for distributions.
+
 SpecialFunctionsAffineHeisenbergGroups supplies Hermite matrix elements and Fock coordinates.
 GeometricMeasureTheory supplies the finite-perimeter framework.
 MetaplecticAutomorphicForms supplies the polarized Schrödinger representation for the shifts.
 SchattenClassesAndSchurMultipliers supplies the Hilbert–Schmidt kernel correspondence.
-HeisenbergImprimitivity can use continuous orthogonality in its Euclidean specialization.
+HeisenbergImprimitivity supplies the lattice geometry and Schwartz fundamental identity.
 
 Layer 1 develops the continuous transform and reconstruction. Layer 2 relates ambiguity and
 Wigner distributions by symplectic Fourier transform. Layer 3 identifies Weyl symbols with
@@ -35,6 +43,11 @@ it to Weyl quantization. Layer 5 develops Feichtinger’s algebra and applies it
 Layer 6 characterizes the image and recovers phase. Layer 7 identifies the Gaussian and
 Hermite models used for the spectra in Layer 8. Layer 9 starts directly from Layer 4
 for eigenvalue counts and recovery of regions by accumulated spectrograms.
+Layer 10 extends analysis to distributions and builds modulation spaces.
+Layer 11 develops frame operators. Layer 12 characterizes dual windows,
+proves density bounds and recovers modulation spaces from lattice coefficients.
+Layer 13 uses Fourier series to analyze critical sampling and proves the
+Balian–Low obstruction on the line.
 
 ## Conventions
 
@@ -55,9 +68,8 @@ A constant `C_d` depends only on the dimension and may vary between estimates.
 
 [Tau Ceti’s Euclidean STFT](https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/Analysis/Fourier/STFT)
 implements this layer in `TauCeti.TimeFrequencyAnalysis`. The implementation references
-below use that namespace. The roadmap pin predates the STFT module, so
-[Suggested.lean](Suggested.lean) states the coefficient identities directly on the
-polarized representation.
+below use that namespace. [Suggested.lean](Suggested.lean) uses the pinned
+shifts, STFT, phase-space transforms and Gaussian.
 
 ### 1.1 Euclidean time-frequency shifts
 
@@ -136,10 +148,9 @@ Use the Hilbert adjoint of `analysis g` throughout. For every `F ∈ K` and `k �
     ⟨k, A_g* F⟩_H = ∫ conj(V_g k(z)) F(z) dz.
 
 This gives a weak formulation of the formal adjoint in Abreu–Gröchenig–Romero, §2.3. The scalar
-integrand is integrable by Cauchy–Schwarz. Deduce
+integrand is integrable by Cauchy–Schwarz (`MeasureTheory.L2.integrable_inner`). Deduce
 `A_h* A_g f = ⟨g, h⟩_H f`. Division by a nonzero window pairing reconstructs the signal. With the same nonzero window, the
-reconstruction factor is `‖g‖₂⁻²`. In `exists_analysis_reconstruction` a single family
-realizes the almost-everywhere formula of §1.3, Moyal, weak synthesis and reconstruction.
+reconstruction factor is `‖g‖₂⁻²`.
 
 Implementation. `TauCeti.TimeFrequencyAnalysis.inner_adjoint_analysis`,
 `TauCeti.TimeFrequencyAnalysis.adjoint_analysis_analysis` and
@@ -170,20 +181,22 @@ continuity and sesquilinearity (linear in `f`). Prove `A(g,f)(z) = conj(A(f,g)(�
 Since the same phase cancels in the pairing, §1.3 gives membership in `K` (`memLp_ambiguity`) and
 `⟨A(k,h), A(f,g)⟩ = ⟨k,f⟩ ⟨g,h⟩`. See Faulhuber, Definition 3.2, p. 25.
 
+Implementation. `TauCeti.TimeFrequencyAnalysis.ambiguity_eq_stft` and
+`TauCeti.TimeFrequencyAnalysis.ambiguity_eq_fourier` give the two formulas.
+
 *Needs:* §§1.1–1.3; Mathlib translation invariance of volume; Tau Ceti `LinearMap.schroedingerLp`, `LinearMap.coeFn_schroedingerLp` and `LinearMap.schroedingerLp_eq_polarizedSchroedingerLp`.
 
 Checks. `A(f,f)(0) = ‖f‖₂²`. The indicator example in §1.2 gives `A(f,g)(1, ¼) = 2√2/π`.
 
 ### 2.2 Cross-Wigner distribution and Schwartz regularity
 
-Use the pullback by negation on `H` for `parity`, written `Pg(t) = g(−t)`. For `f,g ∈ H` define
+Use `TauCeti.negLpₗᵢ ℂ` for the reflection on `H`, written `Pg(t) = g(−t)`. For `f,g ∈ H` define
 the cross-Wigner distribution `wigner` and prove the change of variables in Faulhuber, Definition
 3.5 and Lemma 3.6, p. 31.
 
     W(f,g)(q,p) = ∫ f(q + t/2) conj(g(q − t/2)) e(−t·p) dt
                 = 2^d e(2q·p) V_(Pg) f(2q,2p).
 
-The two STFT identities in §§2.1–2.2 form `midpoint_stft`.
 For each `q` prove absolute integrability and independence of representatives. Prove
 continuity, sesquilinearity, the bound `2^d ‖f‖₂ ‖g‖₂`, membership in `K` (`memLp_wigner`),
 `W(g,f) = conj(W(f,g))` and simultaneous covariance
@@ -197,7 +210,10 @@ are Schwartz on phase space. Start with `SchwartzMap.prodSMul` applied to `f` an
 `(q,t) ↦ (q+t/2,q−t/2)`, respectively. Apply `SchwartzMap.partialFourierSndCLE`
 and identify the results pointwise with the three coefficients.
 
-*Needs:* §§1.1–1.3, §2.1; Mathlib `Measure.measurePreserving_neg`, `SchwartzMap.compCLMOfContinuousLinearEquiv` and linear change of variables; Tau Ceti `Lp.compMeasurePreservingₗᵢEquiv`, `SchwartzMap.prodSMul` and `SchwartzMap.partialFourierSndCLE`.
+Implementation. `TauCeti.TimeFrequencyAnalysis.wigner_eq_fourier` and
+`TauCeti.TimeFrequencyAnalysis.wigner_eq_stft` give the two formulas.
+
+*Needs:* §§1.1–1.3, §2.1; Mathlib `Measure.measurePreserving_neg`, `SchwartzMap.compCLMOfContinuousLinearEquiv` and linear change of variables; Tau Ceti `TauCeti.negLpₗᵢ`, `Lp.compMeasurePreservingₗᵢEquiv`, `SchwartzMap.prodSMul` and `SchwartzMap.partialFourierSndCLE`.
 
 Checks. For even `g`, `W(g,g)(0,0) = 2^d ‖g‖₂²`. For odd `g` the sign reverses.
 
@@ -221,10 +237,13 @@ form with the opposite sign and the arguments reversed in the integral.
 
 Prove `Fσ W(f,g) = A(f,g)` and its inverse pointwise for Schwartz inputs by partial
 Fourier inversion. Extend by density to identities in `K` for arbitrary `f,g ∈ H`,
-using the dilation formula of §2.2 for L² continuity (`symplecticFourier_wigner`).
+using the dilation formula of §2.2 for L² continuity (`symplecticFourier_wignerL2`).
 Deduce mixed orthogonality (`inner_wignerL2`).
 
     ⟨W(k,h), W(f,g)⟩_K = ⟨k,f⟩_H ⟨g,h⟩_H.
+
+Implementation. `TauCeti.TimeFrequencyAnalysis.symplecticFourier_wignerL2` and
+`TauCeti.TimeFrequencyAnalysis.inner_wignerL2`.
 
 *Needs:* §§2.1–2.2; Mathlib `Lp.fourierTransformₗᵢ`, Fourier inversion and `SchwartzMap.denseRange_toLpCLM`; Tau Ceti `Lp.compMeasurePreservingₗᵢEquiv`, `Integrable.coeFn_fourier_toLp`, `TauCeti.fourier_comp_sub_const`, `ContinuousLinearEquiv.fourier_comp` and `SchwartzMap.fourier_eq_partialFourierFst_partialFourierSnd`.
 
@@ -258,11 +277,16 @@ Luef–Skrettingland, §2.6.1, p. 7, with the inner-product arguments reversed.
 ### 3.2 Rank-one operators and translations
 
 Write `R(u,v) f = ⟨v,f⟩ u` for Mathlib’s `InnerProductSpace.rankOne ℂ u v`.
-Use mixed Wigner orthogonality to prove `Op(W(u,v)) = R(u,v)` for all `u,v ∈ H`
-(`weyl_wignerL2`). For `a ∈ K` use the weak pairing and Wigner covariance to prove
+Use mixed Wigner orthogonality to prove `Op(W(u,v)) = R(u,v)` for all `u,v ∈ H`.
+For `a ∈ K` use the weak pairing and Wigner covariance to prove
 `Op(T_z a) = π(z) Op(a) π(z)*` and deduce
 `Op(T_z W(u,v)) = R(π(z)u, π(z)v)`. See Luef–Skrettingland, Lemma 3.2, p. 9,
 for the translation rule with an L¹ symbol.
+
+Implementation. `TauCeti.TimeFrequencyAnalysis.weyl_wignerL2`,
+`TauCeti.TimeFrequencyAnalysis.weyl_translateLp` and
+`TauCeti.TimeFrequencyAnalysis.weyl_translateLp_wignerL2`. The library translation
+precomposes with addition, so `T_z` has parameter `−z`.
 
 *Needs:* §1.1, §§2.2–2.3, §3.1; Mathlib `InnerProductSpace.rankOne_apply` and translation invariance of volume.
 
@@ -271,7 +295,7 @@ Checks. For unit `u`, `Op(W(u,iu)) u = −iu`. Interchanging the windows gives `
 ### 3.3 Hilbert–Schmidt Plancherel theorem
 
 Use `Lp.curryEquiv` to view `K` as `L²(E,H)`. Apply the inverse L² Fourier
-isometry to each value via `LinearIsometryEquiv.compLpₗᵢ`, then uncurry (`inverseFourierSnd`).
+isometry to each value via `LinearIsometryEquiv.compLpₗᵢ`, then uncurry (`Lp.partialFourierInvSnd`).
 Identify this isometry with the inverse partial Fourier integral on Schwartz symbols
 using the almost-everywhere slice formulas and `Integrable.coeFn_fourierInv_toLp`.
 
@@ -280,14 +304,24 @@ preserve product volume. Pullback along the first map after the partial inverse
 transform gives an isometric equivalence onto the L² kernels. Check it gives `K_a`
 of §3.1 for every Schwartz symbol.
 
-Compose with `TauCeti.kernelUnitary` to get a unitary `K ≃ S²(H)` (`weyl_plancherel`). Prove its underlying
+Compose with `TauCeti.kernelUnitary` to get a unitary `K ≃ S²(H)`. Prove its underlying
 operator is exactly `Op(a)` by §3.1, uniqueness of kernel operators and Schwartz density.
 In particular every Hilbert–Schmidt operator has a unique L² symbol and
 `‖Op(a)‖_S² = ‖a‖₂`. Compare Luef–Skrettingland,
 §2.6.2, pp. 7–8, where the integrated representation uses the symplectic Fourier transform
 of the Weyl symbol.
 
-*Needs:* §3.1; Mathlib `Lp.fourierTransformₗᵢ`, change of variables and Schwartz density; Tau Ceti `Lp.curryEquiv`, `LinearIsometryEquiv.compLpₗᵢ`, `Integrable.coeFn_fourierInv_toLp`, `Lp.compMeasurePreservingₗᵢEquiv` and `TauCeti.kernelUnitary`.
+Implementation. In `TauCeti.TimeFrequencyAnalysis`,
+`partialFourierInvSnd_phaseEuclidean_symm_toLp` identifies the partial inverse transform
+on Schwartz symbols. The isometric equivalence onto the L² kernels is `weylKernel`, with
+formula `coeFn_weylKernel`. By `coeFn_weylKernel_phaseEuclidean_symm_toLp` and
+`weylKernelSchwartz_apply` it gives `K_a` on Schwartz symbols. The unitary onto `S²(H)` is
+`weylUnitary`. Its operator and kernel are given by `toContinuousLinearMap_weylUnitary` and
+`kernel_weylUnitary`, and `existsUnique_isWeyl` gives the unique symbol. The two volume
+statements are `TauCeti.MeasureTheory.measurePreserving_midpointDifferenceEquiv` and
+`TauCeti.MeasureTheory.measurePreserving_midpointDifferenceEquiv_symm`.
+
+*Needs:* §3.1; Mathlib `Lp.fourierTransformₗᵢ`, change of variables and Schwartz density; Tau Ceti `Lp.partialFourierInvSnd`, `Lp.curryEquiv`, `LinearIsometryEquiv.compLpₗᵢ`, `Integrable.coeFn_fourierInv_toLp`, `Lp.compMeasurePreservingₗᵢEquiv` and `TauCeti.kernelUnitary`.
 
 Checks. The kernel attached to `W(u,v)` is `u(s) conj(v(t))` almost everywhere.
 
@@ -303,11 +337,18 @@ multiplication almost everywhere, its adjoint multiplies by `conj m`, and
     ⟨k, L_m^{g,h} f⟩ = ∫ m(z) V_g f(z) conj(V_h k(z)) dz,
     ‖L_m^{g,h}‖ ≤ ‖m‖∞ ‖g‖₂ ‖h‖₂.
 
-The predicate `IsLocalization` on `g,h,m,T` asserts the weak identity with operator `T`. The theorem
-`localization` gives this identity and the bound for the compression. Prove
+The predicate `IsLocalization` on `g,h,m,T` asserts the weak identity with operator `T`. Prove
 integrability, linearity in `m,h`, conjugate-linearity in `g`, the adjoint
 `L_(conj m)^{h,g}`, and positivity for `g = h` and real nonnegative masks almost
 everywhere. See Luef–Skrettingland, §2.7, p. 8, and Abreu–Gröchenig–Romero, (2.14)–(2.15).
+
+Implementation. In `TauCeti.TimeFrequencyAnalysis`, the compression is `localization`.
+The identity and the bound are `isLocalization_localization` and `norm_localization_le`, with
+integrability in `integrable_mul_stft_mul_conj_stft_of_memLp_top`. Linearity is given by
+`localization_add_mask`, `localization_smul_mask`, `localization_add_right` and
+`localization_smul_right`, and conjugate-linearity by `localization_add_left` and
+`localization_smul_left`. The adjoint is `adjoint_localization` and positivity is
+`IsLocalization.isPositive`.
 
 *Needs:* §§1.3–1.4; Mathlib adjoints and Hölder inequality; Tau Ceti `Lp.multiplicationOperator_ae`, `Lp.adjoint_multiplicationOperator` and `Lp.norm_multiplicationOperator`.
 
@@ -332,7 +373,7 @@ Checks. With `h = ig` the symbol is `i (m ∗ W(g,g))`.
 ### 4.3 Integrable masks, the rank-one integral and trace
 
 For `m ∈ L¹(Z, ℂ)` and `g,h ∈ H` construct a bounded linear map of the mask into
-`S¹(H)` by the trace-norm Bochner integral in `localization_trace`.
+`S¹(H)` by the trace-norm Bochner integral.
 
     L_m^{g,h} = ∫ m(z) R(π(z)h, π(z)g) dz,
     ‖L_m^{g,h}‖_S¹ ≤ ‖m‖₁ ‖g‖₂ ‖h‖₂,
@@ -347,6 +388,14 @@ formula of §4.1 using the pointwise bound on each STFT, and agreement in bounde
 operators for a common representative in `L¹ ∩ L∞`. See Luef–Skrettingland,
 Theorem 5.1 and Proposition 5.2, pp. 16–17, and Abreu–Gröchenig–Romero, (2.16).
 
+Implementation. In `TauCeti.TimeFrequencyAnalysis`, the map of the mask is `localizationL1`.
+Its integral formula for any representative is `localizationL1_eq_integral`. The orbit is
+`localizationAtom`, with `toContinuousLinearMap_localizationAtom`, `norm_localizationAtom`,
+`continuous_localizationAtom` and `integrable_smul_localizationAtom`. The bound and the trace
+are `norm_localizationL1_le` and `trace_localizationL1`. The weak formula is
+`isLocalization_localizationL1`, and `localizationL1_eq_localization` gives the agreement
+with §4.1.
+
 *Needs:* §§1.1–1.2, §4.1; Mathlib `InnerProductSpace.rankOne` and `ContinuousLinearMap.integral_comp_comm`; Tau Ceti trace-class carrier, `ContinuousLinearMap.nuclearENorm_rankOne`, `ContinuousLinearMap.trace_rankOne` and `TauCeti.traceClassTraceCLM`.
 
 Checks. If `∫ m = 1` and `h = ig` the trace is `i ‖g‖₂²`. A zero window kills the operator.
@@ -355,7 +404,7 @@ Checks. If `∫ m = 1` and `h = ig` the trace is `i ‖g‖₂²`. A zero window
 
 For a unit vector `u ∈ H` and bounded `T` define `B_u T(z) = ⟨π(z)u, T π(z)u⟩`.
 Prove continuity, linearity in `T`, the uniform bound `‖T‖` and positivity for positive
-operators. For each mask class of §§4.1 and 4.3 prove the pointwise formula `berezin_localization`.
+operators. For each mask class of §§4.1 and 4.3 prove the pointwise formula.
 
     B_u L_m^{g,h} = m ∗ κ,
     κ(v) = V_g u(−v) conj(V_h u(−v)).
@@ -364,6 +413,12 @@ Use the pointwise bound of §1.2 for `κ ∈ L∞` and §1.3 for `κ ∈ L¹` an
 `∫ κ = ⟨g,h⟩`. Establish absolute convergence at every point for either mask
 class. The reflection follows from covariance of both factors at the same phase point. See Luef–Skrettingland,
 Theorem 5.1, p. 16, for the reflected rank-one operator.
+
+Implementation. In `TauCeti.TimeFrequencyAnalysis`, `berezin` is the transform as a bounded
+linear map in `T` into bounded continuous functions, with `berezin_apply`, `norm_berezin_le`
+and `berezin_nonneg`. The kernel `κ` is `berezinKernel`, with `memLp_top_berezinKernel`,
+`integrable_berezinKernel` and `integral_berezinKernel`. Absolute convergence is
+`convolutionExistsAt_berezinKernel` and the pointwise formula is `berezin_localization`.
 
 *Needs:* §§1.1–1.3, §4.1, §4.3; Mathlib convolution and Cauchy–Schwarz.
 
@@ -389,13 +444,23 @@ Compare Abreu–Gröchenig–Romero, §2.5 and (3.1)–(3.2), pp. 16–18.
 The spectral argument uses only measurability and finite volume, so no perimeter or
 interior assumption from their ensemble construction enters.
 
+Implementation. In `TauCeti.TimeFrequencyAnalysis`, the operator is `concentration`. Its
+compression and weak formulas are `concentration_eq_compression` and
+`isLocalization_concentration`. The order bounds are `concentration_nonneg` and
+`concentration_le_one`. Use `concentration_mem_traceClass`, `isCompactOperator_concentration`
+and `trace_concentration_of_norm_eq_one` for the trace class, compactness and trace, and
+`inner_concentration` for the quadratic form. The eigenbasis is
+`exists_hilbertBasis_concentration_apply_eq_smul`, with eigenvalues in
+`concentration_eigenvalue_mem_Icc`, `hasSum_concentration_eigenvalues` and
+`eq_setIntegral_of_concentration_eq_smul`.
+
 *Needs:* §1.3, §4.1, §4.3; Mathlib indicator integrals; Tau Ceti `Lp.multiplicationOperator_linftyIndicator`, `ContinuousLinearMap.isCompactOperator_of_nuclearENorm_ne_top`, `ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector` and `ContinuousLinearMap.hasSum_inner_apply_trace`.
 
 Checks. A null region gives the zero operator. Every eigenvalue is at most `min(1, |Ω|)`.
 
 ### 4.6 Trace defect and the transition eigenvalues
 
-In `concentration_defect` use the operator and eigenbasis of §4.5 for both the trace
+Use the operator and eigenbasis of §4.5 for both the trace
 identity and the count. Under the hypotheses of §4.5 use the ideal inequality to make left composition by
 `T` a bounded map on the trace class. Apply it to §4.3 and use
 `InnerProductSpace.comp_rankOne` and `ContinuousLinearMap.trace_rankOne` to prove
@@ -414,6 +479,10 @@ summable family. Its terms tend to zero along the cofinite filter, so only finit
 many indices qualify. Compare Abreu–Gröchenig–Romero, *On accumulated
 spectrograms*, Lemma 2.1, (21)–(22), p. 9, for the two traces on compact sets.
 Here the L¹ construction applies to the whole finite-volume class.
+
+Implementation. `TauCeti.TimeFrequencyAnalysis.trace_concentration_sq` gives `tr(T²)`.
+`TauCeti.TimeFrequencyAnalysis.concentration_defect` gives the formulas for `D` and the count
+on any eigenbasis.
 
 *Needs:* §§4.3–4.5; Mathlib `InnerProductSpace.comp_rankOne`, `Summable.tendsto_cofinite_zero` and integration on complements; Tau Ceti `TauCeti.OperatorIdealFamily.gauge_comp_left_le` and the diagonal trace formula.
 
@@ -436,11 +505,14 @@ with its own norm and continuous injective linear map into `H`.
 
 Prove the norm axioms, `‖f‖₂ ≤ ‖f‖₀`, completeness and the inclusion of every Schwartz
 function. For the estimate use `‖V_γ f‖₂² ≤ ‖V_γ f‖∞ ‖V_γ f‖₁`. The norm identifies `S₀` isometrically
-with its coefficient range in L¹. To prove this range closed (`closed_stft_range`), take
+with its coefficient range in L¹. To prove this range closed, take
 the limit in `H` and identify the L¹ coefficient limit by pointwise convergence and
 an almost-everywhere convergent subsequence. Use the L² formulation in
 Abreu–Gröchenig–Romero, (5.1), p. 22. Compare Faulhuber, Theorem 8.17 and Definition
 8.18, pp. 112–114, at `p = q = 1`.
+
+Implementation. `TauCeti.TimeFrequencyAnalysis.FeichtingerAlgebra.range_toL1` and
+`TauCeti.TimeFrequencyAnalysis.FeichtingerAlgebra.isClosed_range_toL1` give the closed range.
 
 *Needs:* §§1.2–1.3, §2.2; Mathlib `SchwartzMap.toLp_fourier_eq` and L¹ convergence; Tau Ceti `SchwartzMap.gaussian`, `TauCeti.norm_toLp_gaussian_sq` and `SchwartzMap.fourier_gaussian_pi`.
 
@@ -993,6 +1065,463 @@ p. 6 and (5.2), p. 11 for the bounds on balls.
 Checks. For a Gaussian the rescaled accumulated error has order `1/R`.
 For the interval window of §9.3 no uniform bound of that order holds.
 
+## Layer 10: Distributional analysis and modulation spaces
+
+### 10.1 Analysis and synthesis on tempered distributions
+
+For a tempered distribution `F` use `⟨u,F⟩ = F(conj u)` on Schwartz tests. Define
+`π(z)` on Schwartz space by the formula of §1.1 (`shiftSchwartz`) and on distributions by testing
+against its adjoint. Prove joint continuity of the Schwartz action and bound every
+Schwartz seminorm of `π(z)g` by a finite sum of seminorms of `g` times a polynomial
+in `|z|`. For `g ∈ 𝒮(E)` put `V_g F(z) = ⟨π(z)g,F⟩` (`stftDistribution`). Prove continuity
+in `z`, polynomial growth, agreement with §1.2 under `Lp.toTemperedDistribution`
+(`stftDistribution_toTemperedDistribution`) and the covariance formula of §1.2.
+
+Prove joint continuity of Schwartz analysis into `𝒮(Z)` and of synthesis
+`(h,a) ↦ ∫ a(z) π(z)h dz` into `𝒮(E)`. Define the integral pointwise. Differentiate
+under the integral, bound each seminorm and identify the L² image. Use
+truncation and finite sums converging in every Schwartz seminorm to justify
+applying an arbitrary tempered distribution under the integral. Extend synthesis to phase-space distributions by
+`⟨u,V_h* D⟩ = ⟨V_h u,D⟩`. For `g,h,u ∈ 𝒮(E)` prove (`integral_stftDistribution`)
+
+    ∫ V_g F(z) conj(V_h u(z)) dz = ⟨g,h⟩_H ⟨u,F⟩.
+
+Prove absolute convergence, first reconstruct Schwartz tests by §1.4 and then
+transpose. For nonzero `g`, deduce injectivity and characterize Schwartz inputs
+by rapid decay of the coefficient, using the synthesis seminorm estimates.
+Compare Faulhuber, Theorems 8.8 and 8.10, pp. 106–108.
+
+*Needs:* §§1.1–1.4, §2.2; Mathlib `TemperedDistribution`, `Lp.toTemperedDistribution`; Tau Ceti `SchwartzMap.conjCLM`, `LinearMap.schroedingerSchwartz_apply`, `centeredShift_toLp` and `stftSchwartz_apply`.
+
+Checks. `V_g δ₀(x,ω) = conj(g(−x))`. Taking `h = ig` multiplies the integral by `i`.
+
+### 10.2 Weighted mixed norms
+
+For `s ≥ 0` put `v_s(z) = (1 + |z|)^s` in the Euclidean phase-space norm (`polyWeight`).
+Take a positive measurable weight `m` with `m(z+w) ≤ C m(z) v_s(w)` everywhere (`Moderate`).
+Prove submultiplicativity of `v_s`, moderation of `1/m` and upper and lower
+bounds by multiples of `v_s` and `1/v_s` respectively. Include `m = 1` and
+`m(z) = (1 + |z|)^r` for `|r| ≤ s`.
+
+For `1 ≤ p,q ≤ ∞` construct the Banach space `L_m^{p,q}` of jointly measurable
+scalar functions modulo product-a.e. equality with finite norm (`mixedENorm`)
+
+    ‖a‖_{p,q,m} = ‖ω ↦ ‖x ↦ m(x,ω) a(x,ω)‖_p‖_q.
+
+Use essential suprema at infinity. Use Tau Ceti's measurability of the section
+norms, including the inner endpoint. Prove agreement with the ordinary
+weighted product norm when `p = q`. Prove completeness by
+summing absolutely summable series and identify the unweighted space with
+`L^q(E; L^p(E))` for finite `p`. For `p = ∞` work with scalar representatives
+throughout. Prove mixed Hölder with conjugate exponents and reciprocal weight,
+translation bounds by `C v_s`, and the convolution estimate
+
+    ‖b ∗ a‖_{p,q,m} ≤ C ‖b v_s‖₁ ‖a‖_{p,q,m}.
+
+More generally, bound the `L_m^{r,t}` norm of the convolution by
+`C ‖b‖_{u,w,v_s} ‖a‖_{p,q,m}` whenever
+`1 + 1/r = 1/p + 1/u` and `1 + 1/t = 1/q + 1/w`, with all indices in
+`[1,∞]`. Apply scalar Young first in position and then in frequency.
+Include a.e. absolute convergence and the corresponding sequence estimates
+for counting measure on a product of two lattices. For finite `p,q` prove
+density of bounded compactly supported functions by truncation.
+Compare the discrete one-exponent estimate in Gröchenig, *Weight functions*, Lemma 5.1, p. 9.
+
+*Needs:* Mathlib `eLpNorm`, product measures, Tonelli, Hölder and Minkowski inequalities, `Lp` and `lp`; Tau Ceti `MeasureTheory.AEStronglyMeasurable.eLpNorm_prod_left`, `TauCeti.eLpNorm_prod_eq_eLpNorm_eLpNorm_left`, `Lp.curryEquiv`, `TauCeti.lintegral_Lp_lintegral_le` and `ContinuousLinearMap.norm_convolutionLpL_apply_apply_le`.
+
+### 10.3 The Gaussian projection and window independence
+
+With `γ` the unit Gaussian of §5.1, define `M_m^{p,q}` as the tempered distributions
+with `V_γ F ∈ L_m^{p,q}` (`MemModulation`), normed by `‖V_γ F‖_{p,q,m}`. For Schwartz `g,h`
+show that synthesis `V_h*` sends the mixed space continuously into distributions
+and that `V_g V_h*` has kernel
+
+    K(z,w) = ⟨π(z)g,π(w)h⟩,      |K(z,w)| = |V_g h(z−w)|.
+
+Use the convolution bound of §10.2. Prove that `V_γ V_γ*` is a bounded projection
+onto the Gaussian image, hence that each modulation space is complete. Give
+two-sided norm comparisons with every nonzero Schwartz window by reconstructing
+once with each window (`memModulation_iff`, `stftDistribution_window_bounds`). Prove by
+synthesis that the members of `M_1^{1,1}` and `M_1^{2,2}` are exactly the distributions of
+`S₀` and `H` (`memModulation_one_one`, `memModulation_two_two`). Prove that both
+identifications are isometric.
+
+Prove the continuous inclusions `𝒮 ⊂ M_m^{p,q} ⊂ 𝒮′` and density of `𝒮` when
+both exponents are finite. For the latter synthesize truncations of the coefficient.
+Prove `M_m^{p,q} ⊂ M_n^{r,t}` continuously for moderate `n ≤ C′ m`, `p ≤ r`,
+`q ≤ t`, by mixed Young estimates against the rapidly decreasing projection
+kernel. Bound shifts by `C v_s` and identify the Fourier transform on the diagonal
+`p = q` as an isometry to the space with weight `(x,ω) ↦ m(−ω,x)`.
+See Faulhuber, Propositions 8.15–8.16 and Theorem 8.17, pp. 110–113,
+and Cordero–Nicola, Theorem 2.4 and Corollary 2.5, pp. 5–6.
+
+*Needs:* §§5.1–5.2, §§10.1–10.2; Mathlib Fourier transform on tempered distributions.
+
+Checks. In positive dimension with unit weight the Dirac mass belongs exactly when `q = ∞`.
+At `p = q = 2`, `m = 1`, compare the kernel with §6.1 for `g = γ`.
+
+### 10.4 Duality
+
+For conjugate indices `p′,q′` use the continuous pairing
+
+    ⟨G,F⟩ = ∫ conj(V_γ G(z)) V_γ F(z) dz.
+
+Prove absolute convergence (`modulation_pairing_integrable`). Show that the pairing
+extends distributional testing and separates points. For finite `p,q`
+identify the continuous linear dual of `M_m^{p,q}` conjugate-linearly with
+`M_{1/m}^{p′,q′}`, with equivalent norms. Include `p = 1` or `q = 1`. Extend a
+functional to the mixed space and represent it there. For the scalar representation,
+remove the weight, evaluate on measurable subsets of bounded boxes, prove countable
+additivity by dominated convergence and take Radon–Nikodym derivatives. Recover the
+mixed dual norm on increasing finite grids by finite-dimensional Hölder duality
+and passage to the limit. Apply the transposed Gaussian projection and prove
+uniqueness by testing on Schwartz functions. At infinite exponents retain the
+pairing without asserting that it exhausts the Banach dual. Compare Cordero–Nicola, Theorem 2.6, p. 6.
+
+*Needs:* §§10.2–10.3; Mathlib scalar Radon–Nikodym and Hahn–Banach.
+
+### 10.5 Weighted windows and sampling
+
+Put `W_s = M_{v_s}^{1,1}` and `W_s′ = M_{1/v_s}^{∞,∞}`. Prove that `W_s ⊂ S₀`,
+shifts act norm-continuously on `W_s`, and every space in §10.3 with order `s`
+embeds into `W_s′`. For `g ∈ W_s`, `F ∈ W_s′` define the continuous coefficient
+`V_g F(z)` by the pairing of §10.4 (`weightedStft`). For `g,h ∈ W_s` and any bounded closed
+parallelepiped `D ⊂ Z` with nonempty interior, prove
+
+    ∫ sup_{u ∈ D} |V_g h(z+u)| v_s(z) dz ≤ C_{D,s} ‖g‖_{W_s} ‖h‖_{W_s}.
+
+Reconstruct both windows with `γ` and take local suprema on the middle
+Gaussian kernel. Deduce summable weighted samples on any full lattice by
+integrating over translated cells. Extend the testing and reconstruction
+identities to these windows by continuity. For each nonzero `g ∈ W_s` and
+`F ∈ W_s′`, prove that `V_g F ∈ L_m^{p,q}` is equivalent to membership in
+`M_m^{p,q}` (`memModulation_iff_weightedStft`), with equivalent norms. Use the two
+cross kernels with `γ`.
+See Gröchenig, *Weight functions*, Theorem 5.2, p. 10.
+
+*Needs:* §§10.1–10.4; Mathlib `ZSpan.isAddFundamentalDomain`.
+
+### 10.6 Complex interpolation
+
+For a fixed moderate `m`, `0 < θ < 1`, `1 ≤ p₀,p₁,q₀,q₁ < ∞`, prove
+
+    [M_m^{p₀,q₀}, M_m^{p₁,q₁}]_θ = M_m^{p,q}
+    1/p = (1−θ)/p₀ + θ/p₁,      1/q = (1−θ)/q₀ + θ/q₁
+
+with equivalent norms in the common distribution space. Remove the common
+weight on the coefficient side, apply Bochner interpolation twice, reversing
+the strip when needed, and transport by Gaussian analysis and synthesis.
+
+*Needs:* §§10.2–10.3; NoncommutativeIntegration §§2.2–2.3; OperatorsOnBochnerSpaces §3.2.
+
+## Layer 11: Frame operators on a lattice
+
+### 11.1 Analysis, dual families and Riesz sequences
+
+For a countable family `u_i` in a complex Hilbert space `V` and `0 < A ≤ B`,
+define the Bessel condition (`HasBesselBound`) by summability and the upper inequality
+below. A frame (`HasFrameBounds`) satisfies both inequalities for every `f`.
+
+    A ‖f‖² ≤ Σ_i |⟨u_i,f⟩|² ≤ B ‖f‖².
+
+Prove equivalence of the Bessel bound with bounded analysis `C_u f = (⟨u_i,f⟩)_i` into ℓ² of
+norm at most `√B` and with the upper synthesis bound on finite families,
+
+    A Σ_i |a_i|² ≤ ‖Σ_i a_i u_i‖² ≤ B Σ_i |a_i|².
+
+Both synthesis bounds define a Riesz sequence (`HasRieszBounds`). Prove that synthesis then
+identifies ℓ² topologically with the closed span, giving a Riesz basis when
+the span is dense. In the Bessel case prove `‖C_u‖ ≤ √B`, unconditional norm convergence
+of synthesis `D_u a = Σ_i a_i u_i` on ℓ² and `D_u = C_u*` (`exists_frameAnalysis`). Compare with
+Tau Ceti's finite maps.
+
+For a frame, prove `A I ≤ S = D_u C_u ≤ B I`, bounded invertibility, the
+reciprocal bounds `1/B,1/A` for the canonical dual `S⁻¹ u_i`, and the Parseval
+identity for `S^(−1/2) u_i`. For Bessel families characterize duality (`Reconstructs`) by
+`D_v C_u = I`, equivalently `D_u C_v = I`. Prove that duality implies frame
+bounds. For Bessel bounds `B_u,B_v` take `1/B_v` and `max(B_u,1/B_v)`
+for `u`, and likewise for `v`.
+Prove that `C_u S⁻¹ D_u` projects orthogonally onto the analysis range and
+`C_u S⁻¹ f` gives the least ℓ² norm among representations of `f`.
+For Riesz sequences give the corresponding dual in the closed span and the
+lower bound supplied by any biorthogonal Bessel family. Compare Faulhuber,
+Theorem 6.10, Proposition 6.13, Corollary 6.14 and Lemma 6.16, pp. 65–68.
+
+*Needs:* Mathlib `lp`, `ContinuousLinearMap.adjoint`, orthogonal projections and continuous functional calculus; Tau Ceti `analysisMapCLM`, `synthesisMap`, `frameOperator`.
+
+### 11.2 Gabor systems and the adjoint lattice
+
+For a full lattice `Λ ⊂ Z` with covolume `c`, define the Gabor family
+`(π(λ)g)_{λ ∈ Λ}` for `g ∈ H` (`gabor`). Use counting measure on both lattices.
+Identify (`adjointPoints`)
+
+    Λ° = {μ | e(σ(λ,μ)) = 1 for all λ ∈ Λ}
+
+with the shifts commuting with every lattice shift, where
+`σ((x,ω),(y,η)) = ω·y − x·η`. Transport the lattice data and prove
+`(Λ°)° = Λ` and `covol(Λ°) = 1/c`. For full lattices `L_x, L_ω ⊂ E` prove that
+`L_x × L_ω` is a full lattice in `Z` with covolume `covol(L_x) covol(L_ω)`. Use the coordinate change
+`(x,ω) ↦ (−x, t ↦ e(t·ω))` to the action of HeisenbergImprimitivity.
+Check the pullback on shifts, cocycle `e(−x·η)`, commutator and volume,
+including the passage from the Hilbert product to product volume.
+
+*Needs:* §1.1, §2.3; HilbertModules/HeisenbergImprimitivity §§1.1–1.3; Mathlib `IsZLattice`, `ZLattice.covolume` and `WithLp.volume_preserving_toLp`.
+
+Checks. In orthonormal coordinates `aℤ^d × bℤ^d`, `a,b > 0`, has covolume
+`(ab)^d` and adjoint `b⁻¹ℤ^d × a⁻¹ℤ^d`.
+
+### 11.3 Canonical duals and Bessel windows
+
+Write `C_g` for lattice analysis. For Bessel windows `g,h` prove that
+
+    S_{h,g} f = C_h* C_g f = Σ_{λ ∈ Λ} V_g f(λ) π(λ)h
+
+commutes with each lattice shift by reindexing and cancelling the two phases.
+Prove `S_{h,g}* = S_{g,h}`. When `g` generates a frame prove the canonical
+dual and canonical Parseval families are generated by `S_{g,g}⁻¹ g` and
+`S_{g,g}^(−1/2) g`. Obtain unconditional reconstruction in both window orders
+(`exists_canonicalDual`).
+
+Independently, for `g ∈ S₀` prove the Bessel bound `C_Λ ‖g‖₀²` for `g ≠ 0`
+and boundedness of `g ↦ C_g` as a conjugate-linear map. Bound the Gram
+form on finitely supported coefficients by
+
+    Σ_{λ ∈ Λ} |V_g g(λ)| Σ_{ν ∈ Λ} |a_ν| |a_{ν+λ}| ≤ ‖a‖₂² Σ_{λ ∈ Λ} |V_g g(λ)|.
+
+Use Cauchy–Schwarz on each inner sum. For the outer sum
+reconstruct both windows as in §5.3 and bound the lattice sum of the resulting
+translated Gaussian uniformly as in §5.5. Include the zero operator for `g = 0`.
+
+*Needs:* §§1.1–1.2, §§5.3–5.5, §§11.1–11.2; Mathlib continuous functional calculus and Cauchy–Schwarz.
+
+### 11.4 Painless expansions on rectangular lattices
+
+In the coordinates of §11.2 let `g` be essentially bounded and supported
+up to a null set in a box of side `1/b` parallel to the axes. Prove the
+Bessel property and identify the frame operator as multiplication by
+
+    P(t) = b^(−d) Σ_{k ∈ ℤ^d} |g(t−ak)|².
+
+For each translate apply the Fourier basis on the supporting box and sum
+using bounded overlap. Deduce the exact frame criterion `ess inf P > 0` and
+the dual and tight windows `g/P` and `g/√P` in that case. For `ab < 1`
+construct a smooth compactly supported Parseval window by normalizing a bump
+positive on a closed cube of side `a` inside the box. For `ab = 1` check
+that `b^(d/2)` times the box indicator gives an orthonormal basis.
+Compare [Lemvig–Nielsen, §1.1](https://arxiv.org/pdf/1902.04537v1#page=2)
+for the one-dimensional construction. The multiplier above uses counting
+measure and the unnormalized integral on a box of volume `b^(−d)`.
+
+*Needs:* §§11.1–11.3; Mathlib smooth bump functions, change of variables and `UnitAddTorus.mFourierBasis`.
+
+## Layer 12: Adjoint lattices, density and coefficient spaces
+
+### 12.1 The fundamental identity and Janssen representation
+
+For Schwartz `f,g,h` transport the Euclidean fundamental identity of
+HeisenbergImprimitivity with `η = g`, `ξ = f`, `ζ = h`. Reindex `μ ↦ −μ`
+in its sum of `⟨g,π(μ)h⟩ π(μ)* f` and cancel the scalar phases to obtain
+
+    Σ_{λ ∈ Λ} V_g f(λ) π(λ)h = (1/c) Σ_{μ ∈ Λ°} V_g h(μ) π(μ)f.
+
+For `g,h ∈ S₀` prove that the right side represents `S_{h,g}` by an
+absolutely convergent series in operator norm (`janssen`). Use §10.5 at `s = 0` for
+the coefficient sum and §11.3 for continuity in the windows. Pass by density
+to all `f ∈ H` with unconditional convergence in `H` on the left.
+For `f ∈ S₀` prove absolute convergence of both sides in `S₀`.
+Include the four-vector scalar identity obtained by testing against `u ∈ H`.
+Compare Faulhuber, Theorem 9.15, p. 127, and Jakobsen–Lemvig, Theorem 6.2, p. 17.
+
+*Needs:* §5.3, §10.5, §§11.2–11.3; HilbertModules/HeisenbergImprimitivity §§2.3–2.4.
+
+### 12.2 Wexler–Raz for Bessel windows
+
+For any two Bessel windows `g,h ∈ H` prove (`wexlerRaz`) that `S_{h,g} = I` exactly when
+
+    V_g h(μ) = c 1_{μ=0}    for every μ ∈ Λ°.
+
+Equivalently the adjoint families scaled by `1/√c` are biorthogonal.
+For `f,u ∈ H` periodize `V_g f · conj(V_h u)` over `Λ`. By Cauchy–Schwarz
+the sum converges absolutely at every `z`. Prove it equals the continuous
+function `⟨u,π(z) S_{h,g} π(z)* f⟩`. Identify the characters of the quotient
+as `z ↦ e(σ(z,μ))`. For probability Haar on the quotient the coefficient at
+`μ` equals `V_g h(μ) ⟨u,π(μ)f⟩ / c` by unfolding and applying §6.2 at `−μ`.
+Deduce both directions by uniqueness and continuity. This route needs no
+operator series for rough windows. See Jakobsen–Lemvig, Theorem 6.1, p. 16.
+
+*Needs:* §6.2, §§11.1–11.3; HilbertModules/HeisenbergImprimitivity §1.2; Mathlib integration on fundamental domains and Fourier uniqueness on a torus.
+
+Checks. `⟨g,h⟩ = c` for dual windows. A Parseval window has squared norm `c`.
+
+### 12.3 Duality and density
+
+For `g ∈ H` prove that a Bessel bound `B` on `Λ` is equivalent to the bound
+`cB` on `Λ°`. For one direction test the adjoint analysis on `f ∈ S₀`.
+Apply §12.1 on `Λ°` with window `f` and signal `g`, reversing shifts in absolute
+values. To estimate the result, take the Gram matrices `G_g,G_f` of the two
+families on a finite lattice box `J` in basis coordinates. Prove
+
+    tr(G_g G_f) / #J ≤ B tr(G_f) / #J = B ‖f‖²,
+    lim tr(G_g G_f) / #J = Σ_{λ ∈ Λ} ⟨g,π(λ)g⟩ V_f f(λ)
+                         = (1/c) Σ_{μ ∈ Λ°} |V_g f(μ)|².
+
+Expand by differences. The two cocycles cancel and the overlap fractions of
+growing boxes with each fixed translate tend to one. Use absolute summability
+from §10.5, then density and finite partial sums. Interchange the lattices
+for the converse.
+
+Deduce that frame bounds `A,B` on `Λ` are equivalent to Riesz sequence
+bounds `cA,cB` on `Λ°` (`gabor_duality`). Apply §12.2 to the canonical dual and transfer both
+upper bounds. Conversely take the canonical biorthogonal dual in the closed
+span, prove by shift invariance that it is generated by a single window, and
+reverse the argument. Derive `c ≤ 1` for frames (`covolume_le_one_of_frame`) from the
+squared norm of the canonical Parseval window and `c ≥ 1` for Riesz sequences by duality.
+Prove that a frame at `c = 1` is a Riesz basis and that every Gabor Riesz
+basis has `c = 1`. Compare Jakobsen–Lemvig, Theorems 5.1, 5.6–5.7 and
+6.4–6.5, pp. 13, 15 and 19–20. Their adjoint measure gives mass `1/c` per point.
+
+*Needs:* §10.5, §§11.1–11.3, §§12.1–12.2; Mathlib finite matrix trace and dominated convergence for series.
+
+### 12.4 Reconstruction in distribution and modulation spaces
+
+For dual Schwartz windows `g,h` on any full lattice prove reconstruction of
+Schwartz functions in every Schwartz seminorm using rapid decay and §10.1.
+Transpose the reversed expansion. For `F ∈ 𝒮′` and Schwartz `u` prove
+(`hasSum_distribution_gabor`)
+
+    ⟨u,F⟩ = Σ_{λ ∈ Λ} V_g F(λ) conj(V_h u(λ))
+
+with absolute convergence. For dual windows `g,h ∈ W_s` and a product lattice
+`Λ = L_x × L_ω` prove bounded analysis `M_m^{p,q} → ℓ_m^{p,q}(Λ)` with the
+position index inside, and bounded synthesis in the reverse direction. Here
+`ℓ_m^{p,q}(Λ)` uses counting measure on `L_x` and `L_ω` (`sampleENorm`).
+For `p = q` allow any full lattice with the single weighted sequence norm.
+Control coefficient samples by local suprema of `V_g γ` and cell integrals
+of `|V_γ F|`, and control synthesis by the reverse estimate with `V_γ h`.
+Use §10.2 and §10.5 to sum the estimates.
+
+Prove reconstruction, equivalence of signal and coefficient norms
+(`sampleENorm_bounds`, `eLpNorm_sample_bounds`), and the bounded projection
+onto the coefficient range. For finite `p,q` require unconditional norm
+convergence (`tendsto_mixedENorm_remainder`). For the other cases define
+synthesis by testing against `W_s`, prove absolute scalar convergence and
+weak-star convergence in `W_s′` (`hasSum_weightedStft`), and obtain the identity
+by transposing reconstruction on `W_s`. These results assume a dual pair in the
+specified window class. The Bessel bounds of both windows follow from `W_s ⊂ S₀`
+and §11.3.
+See Gröchenig, *Weight functions*, Theorem 6.11, p. 17, for canonical duals, and
+Cordero–Nicola, Theorem 2.7, pp. 6–7, for unit weight and `Λ = αℤ^(2d)`.
+
+*Needs:* §§10.1–10.5, §§11.1–11.4.
+
+Checks. On ℝ take the tent `g(t) = (1 − |t|)₊` and `Λ = ℤ × ½ℤ`. The multiplier of
+§11.4 is `P(t) = 2((1−t)² + t²)` on `[0,1]`, so `g` and `g/P` are dual windows. Their
+Gaussian coefficients are bounded by multiples of `exp(−c|x|²) (1+|ω|)⁻²` for some `c > 0`.
+Both lie in `W_s` for `0 ≤ s < 1` and neither is Schwartz.
+
+## Layer 13: The Zak transform and Balian–Low on the integer lattice
+
+Work in orthonormal coordinates on `ℝ^d` with `d ≥ 1`. The Zak transform `𝒵` uses
+integer shifts and Fourier series. The moment obstruction in §13.4 starts directly
+from an orthonormal basis.
+
+### 13.1 A unitary on a fundamental cell
+
+Write `D = (0,1]^d` (`unitCell`) with restricted volume (`cellMeasure`). Construct the unique unitary
+`𝒵 : H → L²(D × D)` whose slices satisfy, for almost every `x ∈ D` and all `k ∈ ℤ^d`
+(`IsZak`, `existsUnique_zak`),
+
+    𝒵f(x, ·) ∈ L²(D),    ∫_D 𝒵f(x,ω) e(−k·ω) dω = f(x−k).
+
+Transfer the torus basis along the measurable equivalence with `D`. Identify
+the restricted volumes on the closed and half-open cubes using
+`Measure.pi_Ioc_ae_eq_pi_Icc`. Tile by `D−k` and use Parseval in the second
+variable. Prove that
+`Σ_k f(x−k) e(k·ω)` converges unconditionally in cell L² and in slice L² for
+almost every `x`. In the reverse direction prove measurability and square
+integrability of the function assembled from the slice coefficients of any cell
+input. Extend the transform to a locally L² representative by the first law below.
+Prove the following identities almost everywhere for `m,n ∈ ℤ^d`. The second is `zak_shift`.
+
+    𝒵f(x+m,ω+n) = e(m·ω) 𝒵f(x,ω),
+    𝒵(π(m,n) f)(x,ω) = e(n·x−m·ω) 𝒵f(x,ω),
+    𝒵f(x,ω) = e(x·ω) 𝒵(f̂)(ω,−x).
+
+For the last law compute the `k`-th Fourier coefficient in `x` of
+`e(−x·ω) 𝒵f(x,ω)` as `f̂(ω+k)` first on Schwartz inputs, then use L² continuity.
+Compare Faulhuber, Definition 9.1, Lemma 9.2, Proposition 9.4 and Theorem 9.5,
+pp. 119–122, with the series reindexed by `k ↦ −k`.
+
+*Needs:* §1.1; Mathlib `UnitAddTorus.mFourierBasis`, `UnitAddTorus.hasSum_mFourier_series_L2`, Fubini and Plancherel; Tau Ceti `TauCeti.UnitAddTorus.measurePreserving_coe_measurableEquivPiIoc`.
+
+### 13.2 Exact bounds and duals at critical density
+
+For `g ∈ H` characterize the system `π(m,n) g` on `ℤ^d × ℤ^d` (`intPoint`, `integerGabor`). A positive `B`
+is a Bessel bound exactly when `|𝒵g|² ≤ B` almost everywhere. For necessity,
+test analysis on inverse images of indicator functions on the cell. For such
+inputs the coefficients are the Fourier coefficients of `conj(𝒵g) 𝒵f` even
+before boundedness is known. For two Bessel windows prove
+
+    𝒵(Σ_{m,n} V_g f(m,n) π(m,n) h) = conj(𝒵g) 𝒵h 𝒵f.
+
+Thus duality is equivalent to `conj(𝒵g) 𝒵h = 1` almost everywhere. For `0 < A ≤ B`
+show that the frame bounds `A,B`, the Riesz sequence bounds `A,B` and
+`A ≤ |𝒵g|² ≤ B` almost everywhere are equivalent (`frame_iff_zak`). For the synthesis test use
+trigonometric polynomials and density. In this case the system is a Riesz basis,
+the optimal bounds are the essential extrema of `|𝒵g|²` and the unique dual
+window has transform `1 / conj(𝒵g)`. Prove the orthonormal basis criterion
+`|𝒵g| = 1` almost everywhere. See Faulhuber, Theorem 9.6 and Corollary 9.7,
+pp. 122–123.
+
+*Needs:* §§11.1–11.2, §13.1.
+
+Checks. The indicator of `D` has constant transform `1` on the cell and therefore
+generates an orthonormal basis (`exists_hilbertBasis_unitCell`). Its quasiperiodic
+extension jumps across integer translates of the boundary.
+
+### 13.3 The obstruction for continuous Zak transforms
+
+Prove that a continuous function on phase space with the first law of §13.1
+has a zero in `[0,1]^(2d)` (`zak_hasZero`). If it never vanishes, restrict to one position and
+the matching frequency coordinate. Lift its phase to a continuous real function
+in cycles. The position increment over one unit minus the frequency is a constant
+integer, as is the frequency increment. Taking the two differences in opposite
+orders gives a contradiction.
+
+For continuous `f` with `N(f) < ∞` as in §5.5 prove locally uniform absolute
+convergence of the Zak series. For any frame in §13.2, neither `g` nor `ĝ`
+admits such a representative. Indeed the Fourier law passes continuity between
+the two transforms and the almost-everywhere lower bound holds everywhere for
+a continuous representative. Deduce the exclusion of `S₀`, including the Gaussian
+(`not_hasFrameBounds_feichtinger`).
+See Faulhuber, Theorem 9.9 and Lemma 9.10, pp. 125–126.
+
+*Needs:* §5.5, §§13.1–13.2; Mathlib `Circle.isCoveringMap_exp` and `IsCoveringMap.existsUnique_continuousMap_lifts`.
+
+### 13.4 Balian–Low for an orthonormal basis on the line
+
+If `π(m,n) g`, `m,n ∈ ℤ`, is an orthonormal basis of `L²(ℝ)`, prove (`balianLow`) that
+`t ↦ t g(t)` and `ξ ↦ ξ ĝ(ξ)` cannot both belong to L². See Faulhuber,
+Theorem 9.8, pp. 123–124.
+
+In this section set `Xg(t) = t g(t)` and `Pg = 𝓕⁻¹(Xĝ)` on their respective L² domains.
+Prove symmetry, invariance of each domain under shifts, and the laws
+`X π(m,n) = π(m,n) (X+m)` and `P π(m,n) = π(m,n) (P+n)` there. For every
+`g` in the intersection prove the weak commutator identity
+
+    ⟪Xg,Pg⟫ − ⟪Pg,Xg⟫ = i ‖g‖² / (2π).
+
+Use the strong derivatives of `T_s g` and `M_s g` at zero, respectively
+`−2πi Pg` and `2πi Xg`, by Plancherel and the L² derivative of
+modulations applied to `g` and `ĝ`. Compute
+`⟪g,(T_s M_s − M_s T_s) g⟫ / s²` both by the shift law and by moving one
+difference quotient in each product to the first slot. This only requires first
+derivatives. For an orthonormal Gabor basis expand the left side by Parseval.
+Symmetry and orthogonality kill the extra scalar terms in the shift laws.
+Reindex by `(m,n) ↦ (−m,−n)` to get zero, contradicting `‖g‖ = 1`.
+
+*Needs:* §1.1; Mathlib `HilbertBasis` and Plancherel; Tau Ceti `Lp.hasFDerivAt_fderivModulation_of_ae_eq_fourierChar_inner_smul`.
+
 ## Worked examples
 
 For the indicators in §1.2, conjugate-linearity in the shifted window changes
@@ -1041,9 +1570,18 @@ dynamics. Here §§7.1–7.4 identify concrete coefficient spaces and their comp
 §8.3 uses only the triangular symplectic action needed for ellipses.
 [SemiclassicalAnalysis](../SemiclassicalAnalysis/README.md) treats semiclassical
 symbols and energy-level counts. Layer 9 counts the eigenvalues of fixed-window
-compressions under spatial and frequency dilation. The scope here is continuous Euclidean analysis, localization with a pair of windows and the
-modulation space `M¹ = S₀`. General modulation spaces, lattice frame theory, mixed-state
-localization and general operator convolutions are outside this roadmap.
+compressions under spatial and frequency dilation.
+
+Here the discrete theory concerns Euclidean scalar windows. HeisenbergImprimitivity
+retains the twisted algebras, module equivalences and smooth finite multiwindow
+Parseval frames. Sections 11.2 and 12.1 compare conventions and extend its
+Schwartz identity to `S₀`. Mixed-state localization and operator convolutions
+belong to [QuantumHarmonicAnalysis](../QuantumHarmonicAnalysis/README.md).
+
+For countable families coordinate the Riesz bounds with the
+[ExponentialRieszBasesAndKadec proposal](https://github.com/TauCetiProject/TauCetiRoadmap/pull/3378).
+Section 11.1 needs estimates on a sequence in its closed span even when the
+family is incomplete. Exponential bases and perturbation results stay there.
 
 ## Exact supplier contracts
 
@@ -1069,7 +1607,10 @@ the additional factor `e(−x·ω/2)`. Use `LinearMap.schroedingerLp_eq_polarize
 for the comparison and `LinearMap.schroedingerSchwartz_apply` for the action on
 Schwartz inputs. The Layer 1 implementation in `TauCeti.TimeFrequencyAnalysis`
 exports `shift`, `stft` and `analysis` through `TauCeti.Analysis.Fourier.STFT.Moyal`.
-The pinned signatures only require the Schrödinger action for these coefficients.
+For §10.1 use `centeredShift_toLp` at the same coordinates and
+multiply by `e(x·ω/2)` to recover `π`. Use `stftSchwartz_apply` for the
+pointwise identification on Schwartz inputs. For §10.3 use the Gaussian and
+`FeichtingerAlgebra.toL2` in `TauCeti.Analysis.Fourier.STFT.Feichtinger`.
 
 ### From Tau Ceti’s L¹/L² Fourier theory
 
@@ -1118,7 +1659,11 @@ Fock model belongs to [ThetaKernelsForUnitaryDualPairs](../RiemannHypothesisForD
 `inner_schroedingerRep_schroedingerEquiv_symm` on the dense image to all inputs
 by `denseRange_bargmannL2` and continuity of evaluation. For §7.2 use
 `TauCeti.twoPiHermiteFunctionLp` with the Fourier normalization in cycles.
-For §7.4 use `HilbertBasis.stft` for two Hermite bases.
+The Fock declarations for §7.1 are in `TauCeti.Analysis.HeisenbergModel.Fock`,
+including the `SegalBargmann` and `Schroedinger` modules. For §7.4 use
+[`HilbertBasis.stft`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/Fourier/STFT/HilbertBasis.lean)
+on the two Hermite bases. The first index is the window, so `HilbertBasis.stft_apply` gives
+`A_{h_n} h_m` at `(n,m)`.
 
 ### From volume, probability and complex analysis
 
@@ -1130,12 +1675,37 @@ For §§8.1–8.2 identify the shape-rate convention before applying
 For §8.4 use the Cauchy transform in `TauCeti.Analysis.Complex.Pompeiu.Pointwise`
 on the zero extension of `z ρ(z)`, multiplying by `−π` to obtain `F`.
 
+### From interpolation, frames and lattice analysis
+
+For §10.2 use `TauCeti.MeasureTheory.Function.Lp.Iterated` for section norms
+and `Lp.curryEquiv` for the finite equal-exponent case. Apply
+`TauCeti.lintegral_Lp_lintegral_le` at finite exponents and use the
+a.e. bound on sections at infinity. [BochnerSpaces](../BochnerSpaces/README.md)
+§§4.1–4.2 treat the general integral inequality and Fubini. The scalar
+weighted mixed norms and the comparison for unequal exponents belong here.
+
+For §10.6 use [NoncommutativeIntegration](../NoncommutativeIntegration/README.md)
+§§2.2–2.3 for compatible couples and the complex interpolation functor, then
+[OperatorsOnBochnerSpaces](../OperatorsOnBochnerSpaces/README.md) §3.2 for
+the Bochner-space isometry on simple functions. The common projection and
+its transport back to distributions belong here.
+
+For finite index sets in §11.1 transport `lp` to `EuclideanSpace` by matching
+coordinates. Use `TauCeti.analysisMapCLM` from `TauCeti.Analysis.InnerProductSpace.Frame.Bounded`
+and `TauCeti.synthesisMap`, `TauCeti.frameOperator` from `Frame.Basic`.
+The countable construction must recover these maps under that identification.
+
+Use HeisenbergImprimitivity §§1.1–1.3 and 2.3–2.4 for the annihilator,
+reciprocal covolume and the Schwartz vector identity in Euclidean coordinates.
+For §13.1 use `TauCeti.Analysis.Fourier.Torus.UnitCube` for the measure
+comparison and Mathlib's torus basis for the Fourier coefficients.
+
 ## References
 
 - Karlheinz Gröchenig, [*Foundations of Time-Frequency Analysis*, Chapter 3](https://doi.org/10.1007/978-1-4612-0003-1_4), 2001, pp. 37–58. Fourier convention and continuous STFT, orthogonality (Theorem 3.2.1), and inversion.
 - Luís Daniel Abreu, Karlheinz Gröchenig, and José Luis Romero, [*Harmonic analysis in phase space and finite Weyl–Heisenberg ensembles*](https://arxiv.org/pdf/1704.03042v3). Coefficients, shift composition, orthogonality, localization, the Weyl correspondence and the trace-class estimate.
 - Luís Daniel Abreu, Karlheinz Gröchenig and José Luis Romero, [*On accumulated spectrograms*](https://arxiv.org/pdf/1404.7713v2), §2, Proposition 1.1, Theorem 1.3 and Lemmas 3.2–3.3. Projection, traces and spectral estimates for compact regions.
-- Markus Faulhuber, [*Time-Frequency Analysis*, lecture notes](https://arxiv.org/pdf/2204.01596v1), Chapters 3, 7 and 8. Ambiguity, Wigner, symplectic Fourier transform, Feichtinger’s algebra and Wiener amalgams.
+- Markus Faulhuber, [*Time-Frequency Analysis*, lecture notes](https://arxiv.org/pdf/2204.01596v1), Chapters 3 and 6–9. Ambiguity, Wigner, symplectic Fourier transform, Feichtinger’s algebra and Wiener amalgams.
 - Franz Luef and Eirik Skrettingland, [*Convolutions for localization operators*](https://arxiv.org/pdf/1705.03253v2), §§2–3 and 5–6. Weyl quantization, mixed windows and Berezin transforms.
 - Mads S. Jakobsen, [*On a (no longer) new Segal algebra*](https://arxiv.org/pdf/1608.04566v2), §§4–5. Equivalent norms, embeddings, operations and invariances of Feichtinger’s algebra.
 - David Bartusel, [*Injectivity conditions for STFT phase retrieval on ℤ, ℤ_d and ℝᵈ*](https://arxiv.org/pdf/2206.06729v1), §2.2.
@@ -1145,3 +1715,6 @@ on the zero extension of `z ρ(z)`, multiplying by `−π` to obtain `F`.
 - Luís Daniel Abreu and Monika Dörfler, [*An inverse problem for localization operators*](https://arxiv.org/pdf/1202.5841v2), §§2–3.
 - Luís Daniel Abreu, João Pereira and José Luis Romero, [*Sharp rates of convergence for accumulated spectrograms*](https://arxiv.org/pdf/1704.02266), §§1, 4–5.
 - Luis Acuña Valverde, [*On the heat content for the Poisson kernel over the unit ball in the euclidean space*](https://doi.org/10.1112/blms.12384), Bull. Lond. Math. Soc. 52 (2020), 1093–1104. [Preprint, §2](https://arxiv.org/pdf/1706.09477v4#page=3).
+- Karlheinz Gröchenig, [*Weight functions in time-frequency analysis*](https://arxiv.org/pdf/math/0611174v1), §§5–6. Moderate weights and Gabor expansions.
+- Elena Cordero and Fabio Nicola, [*Kernel theorems for modulation spaces*](https://arxiv.org/pdf/1702.03201v1), §2. Mixed norms, duality and coefficient maps.
+- Mads Sielemann Jakobsen and Jakob Lemvig, [*Density and duality theorems for regular Gabor frames*](https://arxiv.org/pdf/1504.05347v1), §§5–6. Wexler–Raz, Bessel duality and frame density.

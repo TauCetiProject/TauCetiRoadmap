@@ -1,18 +1,21 @@
 module
 
+import Mathlib.Algebra.Module.ZLattice.Covolume
+import Mathlib.Analysis.Distribution.TemperedDistribution
 import Mathlib.Analysis.Fourier.LpSpace
+import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Analysis.BoundedVariation.Perimeter
 import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
+import TauCeti.Analysis.Fourier.STFT.Concentration
+import TauCeti.Analysis.Fourier.STFT.Duality
+import TauCeti.Analysis.Fourier.STFT.Feichtinger
+import TauCeti.Analysis.Fourier.STFT.SchroedingerSchwartz
+import TauCeti.Analysis.Fourier.STFT.Weyl.Basic
 import TauCeti.Analysis.OperatorIdeal.Family.TraceClass.Trace
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Fourier.HilbertBasis
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Basic
-import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
-import TauCeti.MeasureTheory.Function.Lp.Curry
-import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
-import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
-import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Kernel.Unitary
 import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Hermite.MatrixElement
 import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Lp
 
@@ -20,16 +23,22 @@ import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Lp
 # Euclidean time-frequency analysis: target signatures
 
 README.md is the roadmap and the definitive specification. This file illustrates the headline
-theorems against the pinned APIs. The STFT is expressed using the polarized representation.
-The Banach space S₀ with its own norm has no bundled carrier here. We express completeness
-by closedness of the coefficient range in L¹, and membership by integrability. The bundled
-S₀ synthesis and product maps of §§5.3–5.4 require that normed carrier.
-The Hermite comparison uses the pinned matrix elements. The pin predates the completed
-Segal–Bargmann equivalence, so the one-dimensional signatures use the actual STFT,
-the entire representative and the Gaussian weight.
+theorems against the pinned APIs. The coefficient, phase-space transforms, weak operator
+predicates and Gaussian use Tau Ceti directly. The headline theorems of Layers 1–3 and of
+§§4.1 and 4.3–4.6 are in the pinned library under the names given in README.md, so the
+signatures start with §4.2. Membership in S₀ can be read either on
+`FeichtingerAlgebra` or by integrability of the Gaussian coefficient. The one-dimensional
+Fock comparison uses the STFT, the entire representative and the Gaussian weight.
+
+Modulation spaces appear through the membership predicate `MemModulation` and the mixed norm of
+the Gaussian coefficient. The Banach space M_m^{p,q} has no bundled carrier here. Completeness,
+density, duality and interpolation in §§10.3, 10.4 and 10.6 need that carrier, as do the analysis
+and synthesis operators of §12.4 and the bounded projection onto the coefficient range. The norm
+comparisons, scalar reconstruction and finite-exponent convergence of §12.4 are stated below on
+coefficients.
 -/
 
-open MeasureTheory InnerProductSpace TauCeti TauCeti.OperatorIdealFamily
+open MeasureTheory TauCeti TauCeti.OperatorIdealFamily
 open scoped ENNReal ComplexConjugate
 
 namespace TauCetiRoadmap.TimeFrequencyAnalysis
@@ -42,144 +51,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local notation "H" => Lp ℂ 2 (volume : Measure E)
 local notation "K" => Lp ℂ 2 (volume : Measure (E × E))
 
-local notation "χ" => Circle.coeHom.compAddChar Real.fourierChar
+open TauCeti.TimeFrequencyAnalysis (shift stft ambiguity wigner wignerL2 sigma
+  phaseEuclidean IsWeyl IsLocalization concentration unitGaussian)
 attribute [local instance] TauCeti.trivialMulDistribMulAction
 
-/-! ## Layer 1: The Euclidean L² STFT -/
-
-/-- Modulation after translation, in the coordinates of the polarized representation. -/
-def shift (z : E × E) : H →ₗᵢ[ℂ] H where
-  toLinearMap := (innerₗ E).polarizedSchroedingerLp χ ℂ volume 2
-    (fun s ↦ (Circle.norm_coe (Real.fourierChar s) : ‖χ s‖ = 1))
-    (fun ω ↦ (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
-      (continuous_id.inner (continuous_const (y := ω))))).aestronglyMeasurable)
-    ⟨1, Multiplicative.ofAdd (-z.1, z.2)⟩
-  norm_map' := LinearMap.norm_polarizedSchroedingerLp_apply (B := innerₗ E) (ψ := χ) _ _ _
-
-/-- The first argument is the analysis window. -/
-def stft (g f : H) (z : E × E) : ℂ := inner ℂ (shift z g) f
-
-/-- Translating and modulating the signal introduces a phase in the coefficient. -/
-theorem stft_shift (g f : H) (z w : E × E) :
-    stft g (shift z f) w =
-      (Real.fourierChar (-inner ℝ z.1 (w - z).2) : ℂ) * stft g f (w - z) := sorry
-
-/-- The continuous coefficient is square integrable for product volume. -/
-theorem memLp_stft (g f : H) : MemLp (stft g f) 2 := sorry
-
-/-- Mixed-window Moyal with the conjugated coefficient on the left. -/
-theorem integral_inner_stft (h k g f : H) :
-    (∫ z, conj (stft h k z) * stft g f z) = inner ℂ k f * inner ℂ g h := sorry
-
-/-- The pointwise analysis formula fixes the operator in both Moyal and reconstruction. -/
-theorem exists_analysis_reconstruction :
-    ∃ A : H → H →L[ℂ] K,
-      (∀ g f, ⇑(A g f) =ᵐ[volume] stft g f) ∧
-      (∀ h k g f, inner ℂ (A h k) (A g f) = inner ℂ k f * inner ℂ g h) ∧
-      (∀ g k F, inner ℂ k ((A g).adjoint F) = ∫ z, conj (stft g k z) * F z) ∧
-      (∀ g h f, (A h).adjoint (A g f) = inner ℂ g h • f) := sorry
-
-/-! ## Layer 2: Ambiguity, Wigner and symplectic Fourier transforms -/
-
-/-- §2.1. The centered coefficient, with the signal first. -/
-def ambiguity (f g : H) (z : E × E) : ℂ :=
-  ∫ t : E, f (t + (2 : ℝ)⁻¹ • z.1) * conj (g (t - (2 : ℝ)⁻¹ • z.1)) *
-    (Real.fourierChar (-inner ℝ t z.2) : ℂ)
-
-/-- §2.2. Reflection acts on classes by the volume-preserving change of variables. -/
-def parity : H ≃ₗᵢ[ℂ] H :=
-  Lp.compMeasurePreservingₗᵢEquiv ℂ (Measure.measurePreserving_neg volume)
-    (Measure.measurePreserving_neg volume) (Filter.Eventually.of_forall neg_neg)
-
-/-- §2.2. Fix the Fourier sign before passing to L² classes. -/
-def wigner (f g : H) (z : E × E) : ℂ :=
-  ∫ t : E, f (z.1 + (2 : ℝ)⁻¹ • t) * conj (g (z.1 - (2 : ℝ)⁻¹ • t)) *
-    (Real.fourierChar (-inner ℝ t z.2) : ℂ)
-
-/-- The two midpoint integrals in terms of the same pointwise STFT. -/
-theorem midpoint_stft (f g : H) (x ω : E) :
-    ambiguity f g (x, ω) = (Real.fourierChar (inner ℝ x ω / 2) : ℂ) * stft g f (x, ω) ∧
-    wigner f g (x, ω) = (2 : ℂ) ^ Module.finrank ℝ E *
-      (Real.fourierChar (2 * inner ℝ x ω) : ℂ) * stft (parity g) f (x + x, ω + ω) := sorry
-
-/-- The ambiguity function defines an L² class. -/
-theorem memLp_ambiguity (f g : H) : MemLp (ambiguity f g) 2 := sorry
-
-/-- The Wigner distribution defines an L² class. -/
-theorem memLp_wigner (f g : H) : MemLp (wigner f g) 2 := sorry
-
-/-- Bundle the midpoint integral for the weak Weyl pairing. -/
-def wignerL2 (f g : H) : K := (memLp_wigner f g).toLp _
-
-/-- §2.3. The argument order in the symplectic character. -/
-def sigma (z w : E × E) : ℝ := inner ℝ z.2 w.1 - inner ℝ z.1 w.2
-
-/-- Use the Euclidean product only for those operations that require an inner product. -/
-def phaseEuclidean : K ≃ₗᵢ[ℂ] Lp ℂ 2 (volume : Measure (WithLp 2 (E × E))) :=
-  Lp.compMeasurePreservingₗᵢEquiv ℂ (WithLp.volume_preserving_ofLp E E)
-    (WithLp.volume_preserving_toLp E E) (Filter.Eventually.of_forall fun _ => rfl)
-
-/-- §2.3. Pull back the ordinary transform along (x, ω) ↦ (ω, −x). -/
-def symplecticFourier : K ≃ₗᵢ[ℂ] K :=
-  let neg := Measure.measurePreserving_neg (volume : Measure E)
-  let keep := MeasurePreserving.id (volume : Measure E)
-  let rotate : K ≃ₗᵢ[ℂ] K := Lp.compMeasurePreservingₗᵢEquiv ℂ
-    ((keep.prod neg).comp Measure.measurePreserving_swap)
-    (Measure.measurePreserving_swap.comp (keep.prod neg))
-    (Filter.Eventually.of_forall fun z => by rcases z with ⟨x, y⟩; simp [Prod.map])
-  phaseEuclidean.trans ((Lp.fourierTransformₗᵢ (WithLp 2 (E × E)) ℂ).trans
-    (phaseEuclidean.symm.trans rotate))
-
-/-- The unitary agrees with the integral on the common domain. -/
-theorem coeFn_symplecticFourier (a : K) (ha : Integrable (⇑a)) :
-    ⇑(symplecticFourier a) =ᵐ[volume] fun z =>
-      ∫ w, a w * (Real.fourierChar (-sigma z w) : ℂ) := sorry
-
-/-- Symplectic Fourier duality for arbitrary L² inputs. -/
-theorem symplecticFourier_wigner (f g : H) :
-    symplecticFourier (wignerL2 f g) = (memLp_ambiguity f g).toLp _ := sorry
-
-/-- Mixed Wigner orthogonality in signal and window order. -/
-theorem inner_wignerL2 (k h f g : H) :
-    inner ℂ (wignerL2 k h) (wignerL2 f g) = inner ℂ k f * inner ℂ g h := sorry
-
-/-! ## Layer 3: Weyl quantization -/
-
-/-- The weak pairing determines the operator without a choice of kernel. -/
-def IsWeyl (a : K) (T : H →L[ℂ] H) : Prop :=
-  ∀ k f, inner ℂ k (T f) = inner ℂ (wignerL2 k f) a
-
-/-- Existence and uniqueness at the bounded-operator level. -/
-theorem exists_weyl (a : K) : ∃! T : H →L[ℂ] H, IsWeyl a T := sorry
-
-/-- Wigner symbols quantize to rank-one operators. -/
-theorem weyl_wignerL2 (u v : H) : IsWeyl (wignerL2 u v) (rankOne ℂ u v) := sorry
-
-/-- §3.3. Inverse Fourier transform in the second variable on product L². -/
-def inverseFourierSnd : K ≃ₗᵢ[ℂ] K :=
-  let curry := Lp.curryEquiv ℂ ℂ (volume : Measure E) (volume : Measure E)
-    (p := 2) ENNReal.ofNat_ne_top
-  curry.trans (((Lp.fourierTransformₗᵢ E ℂ).symm.compLpₗᵢ 2 volume).trans curry.symm)
-
-/-- The unitary with the weak Weyl pairing has the prescribed midpoint kernel. -/
-theorem weyl_plancherel :
-    ∃ U : K ≃ₗᵢ[ℂ] SchattenClass ℂ 2 H H, ∀ a : K,
-      IsWeyl a (U a).toContinuousLinearMap ∧
-      ⇑((kernelUnitary ℂ volume volume).symm (U a)) =ᵐ[volume] fun z =>
-        inverseFourierSnd a ((2 : ℝ)⁻¹ • (z.1 + z.2), z.1 - z.2) := sorry
-
 /-! ## Layer 4: Localization and concentration -/
-
-/-- The common weak formula for the two mask classes. -/
-def IsLocalization (g h : H) (m : E × E → ℂ) (T : H →L[ℂ] H) : Prop :=
-  ∀ k f, inner ℂ k (T f) = ∫ z, m z * stft g f z * conj (stft h k z)
-
-/-- Analysis and synthesis with a bounded mask realize the weak formula. -/
-theorem localization {A : H → H →L[ℂ] K}
-    (hA : ∀ g f, ⇑(A g f) =ᵐ[volume] stft g f)
-    (g h : H) (m : Lp ℂ ∞ (volume : Measure (E × E))) :
-    let T := (A h).adjoint ∘L Lp.multiplicationOperator m ∘L A g
-    IsLocalization g h m T ∧ ‖T‖ ≤ ‖m‖ * ‖g‖ * ‖h‖ := sorry
 
 /-- The mixed-window symbol uses the synthesis window first. -/
 theorem localization_weyl (g h : SchwartzMap E ℂ) (m : SchwartzMap (WithLp 2 (E × E)) ℂ) :
@@ -188,49 +64,7 @@ theorem localization_weyl (g h : SchwartzMap E ℂ) (m : SchwartzMap (WithLp 2 (
       IsWeyl a T ∧ ⇑a =ᵐ[volume] fun z =>
         ∫ w : E × E, m (WithLp.toLp 2 w) * wigner (h.toLp 2 volume) (g.toLp 2 volume) (z - w) := sorry
 
-/-- Trace class and trace for a complex integrable mask. -/
-theorem localization_trace (g h : H) (m : Lp ℂ 1 (volume : Measure (E × E))) :
-    ∃ R : E × E → ((traceClass ℂ).operatorGauge H H).Carrier,
-      (∀ z, (R z).toContinuousLinearMap = rankOne ℂ (shift z h) (shift z g)) ∧
-      Integrable (fun z => m z • R z) ∧
-      let T := ∫ z, m z • R z
-      IsLocalization g h m T.toContinuousLinearMap ∧ ‖T‖ ≤ ‖m‖ * ‖g‖ * ‖h‖ ∧
-      traceClassTraceCLM ℂ H T = inner ℂ g h * ∫ z, m z := sorry
-
-/-- Berezin convolution with the reflected mixed kernel at both endpoints. -/
-theorem berezin_localization {g h : H} {m : E × E → ℂ} {T : H →L[ℂ] H}
-    (hm : Integrable m ∨ MemLp m ∞) (hT : IsLocalization g h m T)
-    (u : H) (hu : ‖u‖ = 1) (z : E × E) :
-    inner ℂ (shift z u) (T (shift z u)) =
-      ∫ w, m w * (stft g u (w - z) * conj (stft h u (w - z))) := sorry
-
-/-- The defect, leakage and inclusive eigenvalue count use the same operator and basis. -/
-theorem concentration_defect (g : H) (hg : ‖g‖ = 1) (Ω : Set (E × E))
-    (hΩ : MeasurableSet Ω) (hfin : volume Ω ≠ ∞) :
-    ∃ T : H →L[ℂ] H, IsLocalization g g (Ω.indicator fun _ => 1) T ∧
-      T ∈ ((traceClass ℂ).operatorGauge H H).finiteSubmodule ∧
-      T.trace = (volume Ω).toReal ∧
-      ∃ (ι : Set H) (b : HilbertBasis ι ℂ H) (r : ι → ℝ),
-        (∀ i, T (b i) = (r i : ℂ) • b i ∧ r i ∈ Set.Icc (0 : ℝ) 1) ∧
-        HasSum r (volume Ω).toReal ∧
-        let D := (T - T.comp T).trace.re
-        HasSum (fun i => r i * (1 - r i)) D ∧
-        D = (∫ z in Ω, ∫ w in Ωᶜ, ‖stft g g (w - z)‖ ^ 2) ∧
-        ∀ δ : ℝ, 0 < δ → δ ≤ 1 / 2 →
-          {i | r i ∈ Set.Icc δ (1 - δ)}.Finite ∧
-          ({i | r i ∈ Set.Icc δ (1 - δ)}.ncard : ℝ) ≤ D / (δ * (1 - δ)) := sorry
-
 /-! ## Layer 5: Feichtinger’s algebra -/
-
-/-- §5.1. Normalize the bundled Schwartz Gaussian before passing to L². -/
-def unitGaussian : SchwartzMap E ℂ :=
-  (((2 : ℝ) ^ ((Module.finrank ℝ E : ℝ) / 4) : ℝ) : ℂ) •
-    SchwartzMap.gaussian (b := Real.pi) (by simpa using Real.pi_pos)
-
-/-- The Gaussian coefficient image is complete in the L¹ norm. -/
-theorem closed_stft_range :
-    IsClosed {F : Lp ℂ 1 (volume : Measure (E × E)) |
-      ∃ f : H, ⇑F =ᵐ[volume] stft ((unitGaussian (E := E)).toLp 2 volume) f} := sorry
 
 /-- Nonzero inputs and a nonzero reference window with integrable self-coefficient. -/
 theorem integrable_stft_iff (f g γ : H)
@@ -346,12 +180,15 @@ theorem eq_disk_of_hermite_eigenvector {Ω : Set (ℝ × ℝ)} (hne : Ω.Nonempt
 def leakage (g : H) (Ω : Set (E × E)) : ℝ :=
   ∫ z in Ω, ∫ w in Ωᶜ, ‖stft g g (w - z)‖ ^ 2
 
-/-- §9.1. The count uses individual basis indices, with multiplicity. -/
-theorem abs_ncard_sub_volume_le {ι : Type*} {r : ι → ℝ} {v : ℝ}
-    (hr : ∀ i, r i ∈ Set.Icc (0 : ℝ) 1) (hs : HasSum r v)
+/-- §9.1. Both threshold conventions count the eigenvalues of the actual concentration
+operator, with multiplicity. -/
+theorem abs_ncard_sub_volume_le {ι : Type*} (g : H) (hg : ‖g‖ = 1)
+    (Ω : Set (E × E)) (ho : MeasurableSet Ω) (hf : volume Ω ≠ ∞)
+    (b : HilbertBasis ι ℂ H) (r : ι → ℝ)
+    (he : ∀ i, concentration g ho (b i) = (r i : ℂ) • b i)
     {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
-    {i | t < r i}.Finite ∧ |({i | t < r i}.ncard : ℝ) - v| ≤
-      (∑' i, r i * (1 - r i)) / min t (1 - t) := sorry
+    ∀ s ∈ ({ {i | t < r i}, {i | t ≤ r i} } : Set (Set ι)), s.Finite ∧
+      |(s.ncard : ℝ) - (volume Ω).toReal| ≤ leakage g Ω / min t (1 - t) := sorry
 
 /-- §9.2. No boundary assumption enters the normalized defect limit. -/
 theorem tendsto_leakage_div (g : H) (Ω : Set (E × E))
@@ -389,6 +226,315 @@ theorem integrable_iff_leakage_ball_le (g : H) (hg : ‖g‖ = 1) (hd : 0 < Modu
     Integrable (fun u => ‖WithLp.toLp 2 u‖ * ‖stft g g u‖ ^ 2) ↔
       ∃ C : ℝ, ∀ R : ℝ, 1 ≤ R →
         leakage g {z | ‖WithLp.toLp 2 z‖ < R} ≤ C * R ^ (2 * Module.finrank ℝ E - 1) := sorry
+
+/-! ## Layer 10: Distributional analysis and modulation spaces -/
+
+open scoped SchwartzMap
+
+/-- §10.1. Remove the centering phase from the Schwartz model. -/
+def shiftSchwartz (z : E × E) (g : 𝓢(E, ℂ)) : 𝓢(E, ℂ) :=
+  (Real.fourierChar (inner ℝ z.1 z.2 / 2) : ℂ) •
+    (innerₗ E).schroedingerSchwartz (Circle.coeHom.compAddChar Real.fourierChar) ℂ
+      (continuous_subtypeVal.comp Real.continuous_fourierChar)
+      (fun s ↦ Circle.norm_coe (Real.fourierChar s))
+      (fun _ ↦ continuous_id.inner continuous_const)
+      ⟨1, Multiplicative.ofAdd (-z.1, z.2)⟩ g
+
+/-- The test is conjugated because Mathlib distributions act linearly on tests. -/
+def stftDistribution (g : 𝓢(E, ℂ)) (F : 𝓢'(E, ℂ)) (z : E × E) : ℂ :=
+  F (SchwartzMap.conjCLM (shiftSchwartz z g))
+
+/-- §10.1. On square-integrable signals the distributional coefficient is the STFT. -/
+theorem stftDistribution_toTemperedDistribution (g : 𝓢(E, ℂ)) (f : H) :
+    stftDistribution g (Lp.toTemperedDistribution f) = stft (g.toLp 2 volume) f := sorry
+
+/-- §10.1. The testing identity also fixes the order of the two windows. -/
+theorem integral_stftDistribution (g h u : 𝓢(E, ℂ)) (F : 𝓢'(E, ℂ)) :
+    let P := fun z ↦ stftDistribution g F z * conj (stft (h.toLp 2 volume) (u.toLp 2 volume) z)
+    Integrable P ∧ (∫ z, P z) =
+      inner ℂ (g.toLp 2 volume) (h.toLp 2 volume) * F (SchwartzMap.conjCLM u) := sorry
+
+/-- §10.2. The inner exponent always measures position. -/
+def mixedENorm (p q : ℝ≥0∞) (m : E × E → ℝ) (a : E × E → ℂ) : ℝ≥0∞ :=
+  eLpNorm (fun ω ↦ eLpNorm (fun x ↦ m (x, ω) • a (x, ω)) p volume) q volume
+
+/-- §10.2. The weight v_s in the Euclidean phase-space norm. -/
+def polyWeight (s : ℝ) (z : E × E) : ℝ := (1 + ‖WithLp.toLp 2 z‖) ^ s
+
+/-- Polynomial moderation at a specified order, with no symmetry requirement on m. -/
+def Moderate (s : ℝ) (m : E × E → ℝ) : Prop :=
+  0 ≤ s ∧ Measurable m ∧ (∀ z, 0 < m z) ∧ ∃ C : ℝ, 0 < C ∧
+    ∀ z w, m (z + w) ≤ C * polyWeight s w * m z
+
+/-- §10.3. Membership uses the normalized Gaussian. -/
+def MemModulation (p q : ℝ≥0∞) (m : E × E → ℝ) (F : 𝓢'(E, ℂ)) : Prop :=
+  mixedENorm p q m (stftDistribution (unitGaussian E) F) < ∞
+
+/-- §10.3. Every nonzero Schwartz window gives the same membership condition. -/
+theorem memModulation_iff {s : ℝ} {m : E × E → ℝ} (hm : Moderate s m)
+    {p q : ℝ≥0∞} (hp : 1 ≤ p) (hq : 1 ≤ q)
+    {g : 𝓢(E, ℂ)} (hg : g ≠ 0) (F : 𝓢'(E, ℂ)) :
+    MemModulation p q m F ↔ mixedENorm p q m (stftDistribution g F) < ∞ := sorry
+
+/-- §10.3. Every nonzero Schwartz window gives a norm equivalent to the Gaussian one, with a
+constant independent of the distribution. -/
+theorem stftDistribution_window_bounds {s : ℝ} {m : E × E → ℝ} (hm : Moderate s m)
+    {p q : ℝ≥0∞} (hp : 1 ≤ p) (hq : 1 ≤ q) {g : 𝓢(E, ℂ)} (hg : g ≠ 0) :
+    ∃ C : ℝ≥0∞, 0 < C ∧ C < ∞ ∧ ∀ F : 𝓢'(E, ℂ),
+      let N := fun h ↦ mixedENorm p q m (stftDistribution h F)
+      N g ≤ C * N (unitGaussian E) ∧ N (unitGaussian E) ≤ C * N g := sorry
+
+/-- The endpoint identification uses the pinned carrier of Feichtinger's algebra. -/
+theorem memModulation_one_one (F : 𝓢'(E, ℂ)) :
+    MemModulation 1 1 1 F ↔
+      ∃ f : TauCeti.TimeFrequencyAnalysis.FeichtingerAlgebra E,
+        Lp.toTemperedDistribution f.toL2 = F := sorry
+
+/-- §10.3. At p = q = 2 with unit weight the members are the L² signals. -/
+theorem memModulation_two_two (F : 𝓢'(E, ℂ)) :
+    MemModulation 2 2 1 F ↔ ∃ f : H, Lp.toTemperedDistribution f = F := sorry
+
+/-- §10.4. The pairing of `M_m^{p,q}` with `M_{1/m}^{p′,q′}` converges absolutely. The
+conjugated factor is the dual element. -/
+theorem modulation_pairing_integrable {s : ℝ} {m : E × E → ℝ} (hm : Moderate s m)
+    {p q p' q' : ℝ≥0∞} [p.HolderConjugate p'] [q.HolderConjugate q']
+    {F G : 𝓢'(E, ℂ)} (hF : MemModulation p q m F) (hG : MemModulation p' q' m⁻¹ G) :
+    Integrable (fun z ↦ conj (stftDistribution (unitGaussian E) G z) *
+      stftDistribution (unitGaussian E) F z) := sorry
+
+/-- §10.5. Weighted analysis via the Gaussian pairing on the common dual. -/
+def weightedStft (g : H) (F : 𝓢'(E, ℂ)) (z : E × E) : ℂ :=
+  ∫ w, conj (stft (unitGaussian E |>.toLp 2 volume) (shift z g) w) *
+    stftDistribution (unitGaussian E) F w
+
+/-- §10.5. Windows in W_s test membership for every distribution in W_s′. -/
+theorem memModulation_iff_weightedStft {s : ℝ} {m : E × E → ℝ} (hm : Moderate s m)
+    {p q : ℝ≥0∞} (hp : 1 ≤ p) (hq : 1 ≤ q)
+    {g : H} (hg : g ≠ 0) (hgs : MemModulation 1 1 (polyWeight s) (Lp.toTemperedDistribution g))
+    {F : 𝓢'(E, ℂ)} (hF : MemModulation ∞ ∞ (polyWeight s)⁻¹ F) :
+    MemModulation p q m F ↔ mixedENorm p q m (weightedStft g F) < ∞ := sorry
+
+/-! ## Layer 11: Frame operators on a lattice -/
+
+section Families
+
+variable {ι V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+
+/-- The separate summability requirement excludes the zero value of a divergent tsum. -/
+def HasBesselBound (u : ι → V) (B : ℝ) : Prop :=
+  0 < B ∧ ∀ f, Summable (fun i ↦ ‖inner ℂ (u i) f‖ ^ 2) ∧
+    ∑' i, ‖inner ℂ (u i) f‖ ^ 2 ≤ B * ‖f‖ ^ 2
+
+/-- §11.1. The lower bound is positive and the upper bound is a Bessel bound. -/
+def HasFrameBounds (u : ι → V) (A B : ℝ) : Prop :=
+  0 < A ∧ A ≤ B ∧ HasBesselBound u B ∧
+    ∀ f, A * ‖f‖ ^ 2 ≤ ∑' i, ‖inner ℂ (u i) f‖ ^ 2
+
+/-- §11.1. Two-sided synthesis bounds on finitely supported coefficients. -/
+def HasRieszBounds (u : ι → V) (A B : ℝ) : Prop :=
+  0 < A ∧ A ≤ B ∧ ∀ (s : Finset ι) (c : ι → ℂ),
+    ‖∑ i ∈ s, c i • u i‖ ^ 2 ∈
+      Set.Icc (A * ∑ i ∈ s, ‖c i‖ ^ 2) (B * ∑ i ∈ s, ‖c i‖ ^ 2)
+
+/-- Analysis by u followed by synthesis with v. -/
+def Reconstructs (u v : ι → V) : Prop :=
+  ∀ f, HasSum (fun i ↦ inner ℂ (u i) f • v i) f
+
+/-- §11.1. A Bessel family has bounded analysis of norm at most `√B`, and the adjoint of
+analysis is unconditionally convergent synthesis. -/
+theorem exists_frameAnalysis [CompleteSpace V] {u : ι → V} {B : ℝ} (h : HasBesselBound u B) :
+    ∃ C : V →L[ℂ] lp (fun _ : ι ↦ ℂ) 2, (∀ f i, C f i = inner ℂ (u i) f) ∧ ‖C‖ ≤ √B ∧
+      ∀ c, HasSum (fun i ↦ c i • u i) (C.adjoint c) := sorry
+
+end Families
+
+variable (Λ : Submodule ℤ (E × E))
+
+/-- Each time-frequency shift is indexed by the lattice subtype. -/
+def gabor (g : H) (l : Λ) : H := shift l.val g
+
+/-- The commutation condition uses the alternating form in cycles. -/
+def adjointPoints (Λ : Submodule ℤ (E × E)) : Set (E × E) :=
+  {w | ∀ z ∈ Λ, Real.fourierChar (sigma z w) = 1}
+
+variable [DiscreteTopology Λ] [IsZLattice ℝ Λ]
+
+/-- §11.3. The frame operator `S` of a Gabor frame is invertible, and `S⁻¹ g` generates a dual
+family that reconstructs in both window orders. -/
+theorem exists_canonicalDual {g : H} {A B : ℝ} (h : HasFrameBounds (gabor Λ g) A B) :
+    ∃ S : H ≃L[ℂ] H, (∀ f, HasSum (fun l : Λ ↦ stft g f l.val • shift l.val g) (S f)) ∧
+      Reconstructs (gabor Λ g) (gabor Λ (S.symm g)) ∧
+      Reconstructs (gabor Λ (S.symm g)) (gabor Λ g) := sorry
+
+/-! ## Layer 12: Adjoint lattices, density and coefficient spaces -/
+
+/-- §12.1. Both sums give the same operator, in vector norm on the left and
+operator norm on the right. -/
+theorem janssen (g h : TauCeti.TimeFrequencyAnalysis.FeichtingerAlgebra E) :
+    ∃ S : H →L[ℂ] H,
+      (∀ f, HasSum (fun l : Λ ↦ stft g.toL2 f l.val • shift l.val h.toL2) (S f)) ∧
+      Summable (fun w : adjointPoints Λ ↦ ‖stft g.toL2 h.toL2 w.val‖) ∧
+      HasSum (fun w : adjointPoints Λ ↦
+        (((ZLattice.covolume Λ : ℂ)⁻¹ * stft g.toL2 h.toL2 w.val) •
+          (shift w.val).toContinuousLinearMap)) S := sorry
+
+/-- §12.2. The Wexler–Raz test applies to arbitrary Bessel windows. -/
+theorem wexlerRaz {g h : H} {B D : ℝ} (hg : HasBesselBound (gabor Λ g) B)
+    (hh : HasBesselBound (gabor Λ h) D) :
+    Reconstructs (gabor Λ g) (gabor Λ h) ↔
+      ∀ w ∈ adjointPoints Λ, stft g h w =
+        ({(0 : E × E)} : Set (E × E)).indicator (fun _ ↦ (ZLattice.covolume Λ : ℂ)) w := sorry
+
+/-- §12.3. With `c` the covolume, `g` has frame bounds `A,B` on `Λ` exactly when its shifts over
+the adjoint lattice have Riesz bounds `cA,cB`. Both coefficient spaces have counting measure. -/
+theorem gabor_duality (g : H) (A B : ℝ) :
+    HasFrameBounds (gabor Λ g) A B ↔
+      HasRieszBounds (fun w : adjointPoints Λ ↦ shift w.val g)
+        (ZLattice.covolume Λ * A) (ZLattice.covolume Λ * B) := sorry
+
+/-- §12.3. A Gabor frame needs at least one lattice point per unit volume. -/
+theorem covolume_le_one_of_frame {g : H} {A B : ℝ}
+    (hg : HasFrameBounds (gabor Λ g) A B) : ZLattice.covolume Λ ≤ 1 := sorry
+
+/-- §12.4. Test a dual expansion on every Schwartz function. This part works on
+arbitrary lattices and includes the infinite exponents. -/
+theorem hasSum_distribution_gabor (g h : 𝓢(E, ℂ)) {B D : ℝ}
+    (hg : HasBesselBound (gabor Λ (g.toLp 2 volume)) B)
+    (hh : HasBesselBound (gabor Λ (h.toLp 2 volume)) D)
+    (hd : Reconstructs (gabor Λ (g.toLp 2 volume)) (gabor Λ (h.toLp 2 volume)))
+    (F : 𝓢'(E, ℂ)) (u : 𝓢(E, ℂ)) :
+    HasSum (fun l : Λ ↦ stftDistribution g F l.val *
+      conj (stft (h.toLp 2 volume) (u.toLp 2 volume) l.val)) (F (SchwartzMap.conjCLM u)) := sorry
+
+/-- §12.4. The weighted norm of samples on `X × Y` uses counting measure on both lattices,
+with the position index inside as in `mixedENorm`. -/
+def sampleENorm (X Y : Submodule ℤ E) (p q : ℝ≥0∞) (m : E × E → ℝ) (a : E × E → ℂ) : ℝ≥0∞ :=
+  eLpNorm (fun y : Y ↦ eLpNorm (fun x : X ↦ m (x.val, y.val) • a (x.val, y.val)) p .count) q .count
+
+/-- §12.4. Sampling bounds for dual windows in W_s on a product lattice, including the infinite
+exponents. The windows lie in S₀, so §11.3 supplies their Bessel bounds. -/
+theorem sampleENorm_bounds (X Y : Submodule ℤ E) [DiscreteTopology X] [IsZLattice ℝ X]
+    [DiscreteTopology Y] [IsZLattice ℝ Y] {s : ℝ} {m : E × E → ℝ} (hm : Moderate s m)
+    {p q : ℝ≥0∞} (hp : 1 ≤ p) (hq : 1 ≤ q) {g h : H}
+    (hg : MemModulation 1 1 (polyWeight s) (Lp.toTemperedDistribution g))
+    (hh : MemModulation 1 1 (polyWeight s) (Lp.toTemperedDistribution h))
+    (hd : Reconstructs (gabor (X.prod Y) g) (gabor (X.prod Y) h)) :
+    ∃ C : ℝ≥0∞, 0 < C ∧ C < ∞ ∧ ∀ F : 𝓢'(E, ℂ), MemModulation p q m F →
+      let N := mixedENorm p q m (stftDistribution (unitGaussian E) F)
+      let R := sampleENorm X Y p q m (weightedStft g F)
+      R ≤ C * N ∧ N ≤ C * R := sorry
+
+/-- §12.4. At equal exponents a single weighted count works on every full lattice. -/
+theorem eLpNorm_sample_bounds {s : ℝ} {m : E × E → ℝ} (hm : Moderate s m)
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {g h : H}
+    (hg : MemModulation 1 1 (polyWeight s) (Lp.toTemperedDistribution g))
+    (hh : MemModulation 1 1 (polyWeight s) (Lp.toTemperedDistribution h))
+    (hd : Reconstructs (gabor Λ g) (gabor Λ h)) :
+    ∃ C : ℝ≥0∞, 0 < C ∧ C < ∞ ∧ ∀ F : 𝓢'(E, ℂ), MemModulation p p m F →
+      let N := mixedENorm p p m (stftDistribution (unitGaussian E) F)
+      let R := eLpNorm (fun l : Λ ↦ m l.val • weightedStft g F l.val) p .count
+      R ≤ C * N ∧ N ≤ C * R := sorry
+
+/-- §12.4. Scalar reconstruction on all of W_s′, tested against W_s. At zero `weightedStft u F`
+is the pairing of §10.4, which equals `F (SchwartzMap.conjCLM u)` for Schwartz `u` by
+`integral_stftDistribution`. -/
+theorem hasSum_weightedStft {s : ℝ} (hs : 0 ≤ s) {g h u : H}
+    (hg : MemModulation 1 1 (polyWeight s) (Lp.toTemperedDistribution g))
+    (hh : MemModulation 1 1 (polyWeight s) (Lp.toTemperedDistribution h))
+    (hu : MemModulation 1 1 (polyWeight s) (Lp.toTemperedDistribution u))
+    (hd : Reconstructs (gabor Λ g) (gabor Λ h))
+    {F : 𝓢'(E, ℂ)} (hF : MemModulation ∞ ∞ (polyWeight s)⁻¹ F) :
+    HasSum (fun l : Λ ↦ weightedStft g F l.val * conj (stft h u l.val))
+      (weightedStft u F 0) := sorry
+
+/-- §12.4. Unconditional norm convergence at finite exponents, read on the Gaussian coefficient
+of the remainder. Unequal exponents use a product lattice. -/
+theorem tendsto_mixedENorm_remainder {s : ℝ} {m : E × E → ℝ} (hm : Moderate s m)
+    {p q : ℝ≥0∞} (hp : p ∈ Set.Ico 1 ∞) (hq : q ∈ Set.Ico 1 ∞)
+    (hΛ : p = q ∨ ∃ X Y : Submodule ℤ E, Λ = X.prod Y) {g h : H}
+    (hg : MemModulation 1 1 (polyWeight s) (Lp.toTemperedDistribution g))
+    (hh : MemModulation 1 1 (polyWeight s) (Lp.toTemperedDistribution h))
+    (hd : Reconstructs (gabor Λ g) (gabor Λ h))
+    {F : 𝓢'(E, ℂ)} (hF : MemModulation p q m F) :
+    Filter.Tendsto (fun J : Finset Λ ↦ mixedENorm p q m fun z ↦
+      stftDistribution (unitGaussian E) F z - ∑ l ∈ J, weightedStft g F l.val *
+        stft (unitGaussian E |>.toLp 2 volume) (shift l.val h) z) Filter.atTop (nhds 0) := sorry
+
+/-! ## Layer 13: The Zak transform and Balian–Low on the integer lattice -/
+
+section Zak
+
+variable {d : ℕ}
+
+local notation "E₀" => EuclideanSpace ℝ (Fin d)
+local notation "H₀" => Lp ℂ 2 (volume : Measure E₀)
+local notation "I₀" => Fin d → ℤ
+
+/-- The point of ℤ^d with the given integer coordinates. -/
+def intPoint (k : I₀) : E₀ := WithLp.toLp 2 fun i ↦ (k i : ℝ)
+
+/-- §13.2. The Gabor system on ℤ^d × ℤ^d, indexed by position and frequency. -/
+def integerGabor (g : H₀) (n : I₀ × I₀) : H₀ := shift (intPoint n.1, intPoint n.2) g
+
+variable (d) in
+/-- §13.1. The half-open unit cube D. -/
+def unitCell : Set E₀ := {x | ∀ i, x i ∈ Set.Ioc (0 : ℝ) 1}
+
+variable (d) in
+/-- §13.1. Volume restricted to D. -/
+def cellMeasure : Measure E₀ := volume.restrict (unitCell d)
+
+local notation "Cell" => Lp ℂ 2 (Measure.prod (cellMeasure d) (cellMeasure d))
+
+/-- §13.1. The fibre Fourier coefficients uniquely determine the unitary. -/
+def IsZak (Z : H₀ ≃ₗᵢ[ℂ] Cell) : Prop :=
+  ∀ f, ∀ᵐ x ∂cellMeasure d, MemLp (fun ω ↦ Z f (x, ω)) 2 (cellMeasure d) ∧ ∀ k : I₀,
+    (∫ ω, Z f (x, ω) * (Real.fourierChar (-inner ℝ (intPoint k) ω) : ℂ) ∂cellMeasure d) =
+      f (x - intPoint k)
+
+/-- §13.1. The Zak transform exists and is unique. -/
+theorem existsUnique_zak : ∃! Z : H₀ ≃ₗᵢ[ℂ] Cell, IsZak Z := sorry
+
+/-- §13.1. The time index contributes the negative frequency character. -/
+theorem zak_shift {Z : H₀ ≃ₗᵢ[ℂ] Cell} (hZ : IsZak Z) (f : H₀) (n : I₀ × I₀) :
+    ∀ᵐ z ∂Measure.prod (cellMeasure d) (cellMeasure d), Z (integerGabor f n) z =
+      (Real.fourierChar (inner ℝ (intPoint n.2) z.1 - inner ℝ (intPoint n.1) z.2) : ℂ) *
+        Z f z := sorry
+
+/-- §13.2. At critical density frame bounds, Riesz bounds and essential bounds of the squared
+Zak modulus are equivalent with the same constants. -/
+theorem frame_iff_zak {Z : H₀ ≃ₗᵢ[ℂ] Cell} (hZ : IsZak Z) (g : H₀)
+    {A B : ℝ} (hA : 0 < A) (hAB : A ≤ B) :
+    [HasFrameBounds (integerGabor g) A B, HasRieszBounds (integerGabor g) A B,
+      ∀ᵐ z ∂Measure.prod (cellMeasure d) (cellMeasure d), ‖Z g z‖ ^ 2 ∈ Set.Icc A B].TFAE := sorry
+
+/-- §13.2. The indicator of the unit cube generates an orthonormal basis. -/
+theorem exists_hilbertBasis_unitCell (g : H₀)
+    (hg : ⇑g =ᵐ[volume] (unitCell d).indicator fun _ ↦ 1) :
+    ∃ b : HilbertBasis (I₀ × I₀) ℂ H₀, ∀ n, b n = integerGabor g n := sorry
+
+/-- §13.3. The first law of §13.1 forces a zero of a continuous function in positive
+dimension. -/
+theorem zak_hasZero [NeZero d] {F : E₀ × E₀ → ℂ} (hc : Continuous F)
+    (hx : ∀ x ω k, F (x + intPoint k, ω) =
+      (Real.fourierChar (inner ℝ (intPoint k) ω) : ℂ) * F (x, ω))
+    (hw : ∀ x ω k, F (x, ω + intPoint k) = F (x, ω)) :
+    ∃ z : E₀ × E₀, (∀ i, z.1 i ∈ Set.Icc (0 : ℝ) 1 ∧ z.2 i ∈ Set.Icc (0 : ℝ) 1) ∧
+      F z = 0 := sorry
+
+/-- §13.3. No window in S₀ generates a frame on ℤ^d × ℤ^d in positive dimension. The Gaussian
+is the case `g = FeichtingerAlgebra.unitGaussian E₀`. -/
+theorem not_hasFrameBounds_feichtinger [NeZero d]
+    (g : TauCeti.TimeFrequencyAnalysis.FeichtingerAlgebra E₀) (A B : ℝ) :
+    ¬ HasFrameBounds (integerGabor g.toL2) A B := sorry
+
+end Zak
+
+/-- §13.4. On the line, the critical orthonormal case in terms of the two second moments. -/
+theorem balianLow (g : H₁) (b : HilbertBasis (ℤ × ℤ) ℂ H₁)
+    (hb : ∀ n, b n = shift ((n.1 : ℝ), (n.2 : ℝ)) g) :
+    ¬ (MemLp (fun t ↦ t • g t) 2 volume ∧
+      MemLp (fun ξ ↦ ξ • (Lp.fourierTransformₗᵢ ℝ ℂ g) ξ) 2 volume) := sorry
 
 end
 end TauCetiRoadmap.TimeFrequencyAnalysis
