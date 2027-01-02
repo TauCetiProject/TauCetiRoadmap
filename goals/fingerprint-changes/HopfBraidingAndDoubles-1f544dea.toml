@@ -1,0 +1,22 @@
+# Compared with upstream main db419a78e.
+# HopfBraidingAndDoubles: only the opening summary changed (it now names the
+# finite-group sections 3.3-3.8 and their group-theory supplier). The text of
+# every existing layer and section is unchanged, so what each must prove is
+# unchanged. The new sections 3.3-3.8 need no entry.
+[[roadmap]]
+roadmap = "HopfBraidingAndDoubles"
+kind = "editorial"
+fp_rule = 1
+sections = 13
+digest = "8de8870a040c5ce8569f308bf0c32fa66d64ea44d8c0bd4936d8e32c39905c93"
+
+# QuasiHopfAlgebrasAndTwists 4.4: the class-number order bound it applies is
+# now cited from FiniteGroupConjugacyAndCentralizers 0.1, its single owner,
+# instead of being re-derived inline. The bound, the finite family and every
+# other statement of the section are unchanged.
+[[section]]
+key = "QuasiHopfAlgebrasAndTwists.4.4"
+from_fp = "4514cbddf277"
+to_fp = "13f9df4a41de"
+fp_rule = 1
+kind = "editorial"

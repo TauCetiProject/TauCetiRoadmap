@@ -542,17 +542,13 @@ transport under cochain change, including the parameter inversion.
 
 Let r_α be the complete projective-simple rank. Since b_1=1, the
 identity centralizer contributes k(G) simples and every other centralizer
-at least 1, giving `r_α≥2k(G)−1`. For R≥1 and r_α≤R put `Q=⌊(R+1)/2⌋`. Prove the order bound
-`|G|≤Q^(2^(Q−1))` here from Mathlib's
-`sum_conjClasses_card_eq_card` and k(G)≤Q. Order the centralizer
-orders d₁≤⋯≤d_k=|G|. The class equation and orbit–centralizer identity give Σ_i 1/d_i=1.
-After the first j−1 terms the remaining positive rational is at least
-1/(d₁⋯d_(j−1)); since the remaining k−j+1 terms are at most
-(k−j+1)/d_j, obtain d_j≤(k−j+1)d₁⋯d_(j−1).
-Induction gives d_j≤k^(2^(j−1)), including k=1, hence the bound.
-At α=1 this is the bound for the ordinary double D(kG) of
-HopfBraidingAndDoubles §§3.1–3.2. The bound is proved here, for every α,
-by the independent class-equation argument for the complete projective-simple family.
+at least 1, giving `r_α≥2k(G)−1`. For R≥1 and r_α≤R put `Q=⌊(R+1)/2⌋`, so
+that k(G)≤Q, and obtain the order bound `|G|≤Q^(2^(Q−1))` from the
+class-number order bound of FiniteGroupConjugacyAndCentralizers §0.1 at
+K=Q. At α=1 this bounds the groups of the ordinary double D(kG) of
+HopfBraidingAndDoubles §§3.1–3.2 and implies the bound `R^(2^(R−1))` of
+HopfBraidingAndDoubles §3.7. The bound holds for every α, since it uses
+only k(G)≤Q for the complete projective-simple family.
 
 For every integer R≥1, prove that every pair consisting of a finite
 G and a class in H³(G,U(1)) with r_α≤R is isomorphic and cohomologous
@@ -578,13 +574,13 @@ source citation does not supply those proofs. This route is a theoretical
 finite-domain theorem, not a practical exhaustive-runtime claim.
 
 *Needs:* §4.3's complete projective-simple family; CohomologyOfGroups
-§6.1; Tau Ceti positive-degree cohomology annihilation and Mathlib
-`sum_conjClasses_card_eq_card`; finite group structures and root-of-unity
+§6.1; FiniteGroupConjugacyAndCentralizers §0.1; Tau Ceti positive-degree
+cohomology annihilation; finite group structures and root-of-unity
 cochains on Fin n.
 
 **Dependency order:** generic cocycles/projective algebras →
 complete double simples and phase-preserving characters → same finite
-carrier/matrices/category comparison; §4.4's class-equation bound plus cochain coverage and exact rank filter
+carrier/matrices/category comparison; §4.4's class-number order bound plus cochain coverage and exact rank filter
 → finite representatives → equivalence quotients and exact matrix
 comparisons. Generic group cohomology, projective representations,
 ordinary Hopf R/ribbon and modular-category constructions use their
@@ -650,8 +646,13 @@ antipode determinant descent are proved here.
 Sections 1.1 and 2.2 supply the ordinary R-matrix/representation and
 ribbon dictionaries; the quasi structure here specializes to those
 conventions. Sections 1.2 and 3.1–3.2 supply the ordinary `D(kG)`
-comparison of §4.2. Section 4.4 proves the finite-family class bound by its own class-equation
-argument, uniformly in the cocycle parameter.
+comparison of §4.2.
+
+### From FiniteGroupConjugacyAndCentralizers
+
+Section 0.1 supplies the class-number order bound `k(G)≤K ⇒
+|G|≤K^(2^(K−1))`, which §4.4 applies at K=Q, uniformly in the cocycle
+parameter.
 
 ### From InductionRestriction
 
