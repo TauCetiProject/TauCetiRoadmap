@@ -204,8 +204,8 @@ proof of `M ≅[L] N`.
 - The finite order-preserving partial maps from `ℚ` to `ℝ` form a back-and-forth family, so
   `(ℚ, <) ≅ (ℝ, <)` elementarily, though they are not isomorphic.
 - `ℤ` and `ℤ ⊕ₗ ℤ` are elementarily equivalent as orders but not potentially isomorphic (Tau Ceti
-  `elementarilyEquivalent_int_sumLex_int` and `not_potentialIso_int_sumLex_int`), so no
-  back-and-forth family links them: the converse of 1.2 fails.
+  `TauCeti.elementarilyEquivalent_int_sumLex_int` and `TauCeti.not_potentialIso_int_sumLex_int`),
+  so no back-and-forth family links them: the converse of 1.2 fails.
 
 ### Dependencies
 
@@ -227,18 +227,17 @@ Mathlib `PartialEquiv`, `PartialEquiv.toEquiv`, `PartialEquiv.toEmbeddingOfEqTop
 
 ### 2.2 The Mathlib criteria
 
-Built here with the names and statements of the Mathlib series (these are its names, and only
-the second is prototyped in `Suggested.lean`):
+Built here with the statements of the Mathlib series (the names in code font are the series'
+own, and only the second is prototyped in `Suggested.lean`):
 
-- `hasQuantifierElimination_iff_finite_isQFEquivalent`: finitely many free variables suffice;
+- the finite-variable criterion: finitely many free variables suffice;
 - `hasQuantifierElimination_iff_ex_isQFEquivalent_of_isQF`: elimination of one existential
   quantifier from quantifier-free formulas suffices (Tent–Ziegler Lem. 3.2.4);
-- `isQFEquivalent_iff_realize_iff_of_embeddings`: `φ` is equivalent to a quantifier-free formula
-  if and only if its truth is preserved between models embedding a common structure;
-- `hasQuantifierElimination_of_exists_realize_of_embeddings`: the witness-transfer criterion
-  (Tent–Ziegler Thm. 3.2.5);
+- the embedding test: `φ` is equivalent to a quantifier-free formula if and only if its truth is
+  preserved between models embedding a common structure;
+- the witness-transfer criterion (Tent–Ziegler Thm. 3.2.5);
 - `IsElementaryExtensionPair` and its finitely generated and `< κ`-generated forms, with
-  `hasQuantifierElimination_of_isElementaryExtensionPair` and its two variants.
+  the criterion that derives quantifier elimination from the first, and two variants of it.
 
 ### 2.3 The saturated extension test
 
@@ -365,6 +364,51 @@ both mean ultimately periodic.
 - `Multiplicative ℝ` and `Multiplicative ℚ` are elementarily equivalent as ordered groups (3.2),
   and neither is a `ℤ`-group.
 
+### 3.5 Countable ordered groups in saturated divisible groups
+
+Let `D` be a nontrivial divisible ordered abelian group that is `ℵ₁`-saturated as an
+`orderedGroup`-structure (0.1, 3.1). By 0.4 the ultrapower of the ordered group `ℝ` along a
+nonprincipal ultrafilter on `ℕ` is one; as an ordered group, Mathlib's `Hyperreal` is the ultrapower
+along `hyperfilter ℕ`. Written additively, prove:
+
+- (i) for countable subsets `L` and `U` of `D` with every element of `L` below every element of `U`,
+  some element of `D` lies strictly between them;
+- (ii) every countable ordered abelian group `G` has an injective order-preserving homomorphism into
+  `D`, and every injective order-preserving homomorphism from a subgroup of `G` into `D` extends to
+  one from `G`;
+- (iii) if `D` is the additive group of an ordered field `F`, every countable ordered abelian group
+  `G` has an injective order-preserving homomorphism `e : G → F` with all its values infinitesimal:
+  `n·|e(g)| < 1` for every `g ∈ G` and every natural number `n`.
+
+Route: (i) The partial type `{l < x : l ∈ L} ∪ {x < u : u ∈ U}` over the countable set `L ∪ U` is
+finitely satisfiable, a nontrivial divisible ordered group being densely ordered without endpoints,
+so it is realized by 0.1. (ii) An injective order-preserving homomorphism into the divisible
+torsion-free `D` extends uniquely to the divisible hulls, which are countable ordered `ℚ`-vector
+spaces, and the first assertion is the case of the trivial subgroup. Enumerate the divisible hull of `G`, and let
+`H` be the divisible hull of what is already embedded, by `e`. For the next `g ∉ H`, (i) gives `d` with
+`{e(h) : h ∈ H, h < g} < d < {e(h) : h ∈ H, h > g}`, and `h + q·g ↦ e(h) + q·d` (`q ∈ ℚ`) is
+order-preserving: for `q > 0`, `h + q·g > 0` exactly when `g > −h/q`, exactly when `d > e(−h/q)`, and
+`q < 0` is symmetric. The union of the countable chain of extensions is the extension to `G`.
+(iii) For an injective order-preserving `e : G → F` given by the first assertion of (ii), the set of
+the `b/|e(g)|`, for `b` a positive rational and `g ≠ 0`, is a countable set of positive elements, so
+(i) gives `δ` with `0 < δ` below all of them, and `g ↦ δ·e(g)` is order-preserving with infinitesimal
+values.
+
+*Needs:* §§0.1, 0.4 and 3.1; Mathlib `RootableBy`, `Hyperreal`.
+
+**Checks.**
+
+- `ℝ` itself is a nontrivial divisible ordered group in which (i) fails: for `L = {0}` and
+  `U = {1/n : n ≥ 1}` no real number lies between, so `ℝ` is not `ℵ₁`-saturated; in `Hyperreal` the
+  germ of `(1/n)` does.
+- `ℤ²` with the lexicographic order embeds into an ordered field `F` as in (iii) by
+  `(a, b) ↦ a·δ + b·δ²` for a positive infinitesimal `δ`, while no injective order-preserving homomorphism
+  sends it into `ℝ`, whose subgroups are archimedean.
+- Countability is needed in (ii): `Hyperreal` has the cardinality `2^ℵ₀` of the real sequences, and
+  an ordered group of larger cardinality, such as the ordered `ℚ`-vector space with a basis indexed by
+  a set of cardinality `2^(2^ℵ₀)` well-ordered, under the lexicographic order, has no injective map
+  into it.
+
 ### Dependencies
 
 Tau Ceti `Language.group`, `TauCeti.Group.structureOfGroup`, `Theory.group`, `model_group`;
@@ -436,6 +480,9 @@ SequentCalculusAndCutElimination `LKDerivation`, `LKDerivation.cutRank`,
   test), Layer 3.3 (`ℤ`-groups) and Layer 4 (decidability).
 - **LogicAndDefinabilityInNumberTheory.** Its §4.31 takes `IsModelComplete` and Robinson's test
   from 2.5.
+- **ResolutionInPositiveCharacteristicPartII.** Its §1.2 takes 0.4 and 3.1 for the
+  `ℵ₁`-saturation of the additive group of `Hyperreal`, and clauses (i) and (iii) of 3.5 for its
+  countable cuts and its infinitesimal embeddings of countable ordered abelian groups.
 
 ## Scope and ownership
 
@@ -492,11 +539,8 @@ Boundaries:
 
 The series [mathlib4#41112](https://github.com/leanprover-community/mathlib4/pull/41112)–#41116,
 file `Mathlib/ModelTheory/QuantifierElimination.lean` (shape only): `Theory.IsQFEquivalent`,
-`Theory.HasQuantifierElimination`,
-`hasQuantifierElimination_iff_finite_isQFEquivalent`,
-`hasQuantifierElimination_iff_ex_isQFEquivalent_of_isQF`,
-`isQFEquivalent_iff_realize_iff_of_embeddings`,
-`hasQuantifierElimination_of_exists_realize_of_embeddings`, `IsElementaryExtensionPair`,
+`Theory.HasQuantifierElimination`, the first four criteria of 2.2 above (the second is
+`hasQuantifierElimination_iff_ex_isQFEquivalent_of_isQF`), `IsElementaryExtensionPair`,
 `IsElementaryExtensionPairFG`, `IsElementaryExtensionPairCardinalLTGenerated`.
 
 ### From Tau Ceti
@@ -506,7 +550,7 @@ file `Mathlib/ModelTheory/QuantifierElimination.lean` (shape only): `Theory.IsQF
 - `TauCeti.PotentialIso` (`TauCeti/ModelTheory/BackAndForth/PotentialIso.lean`),
   `PotentialIso.infEquivAt`, `InfEquivAt.elementarilyEquivalent`, `karp_theorem`
   (`TauCeti/ModelTheory/BackAndForth/Karp.lean`).
-- `elementarilyEquivalent_int_sumLex_int`, `not_potentialIso_int_sumLex_int`
+- `TauCeti.elementarilyEquivalent_int_sumLex_int`, `TauCeti.not_potentialIso_int_sumLex_int`
   (`TauCeti/ModelTheory/BackAndForth/DiscreteOrder.lean`), for the Checks of Layer 1.
 - `AElementary`, `aElementary_iSup` (`TauCeti/ModelTheory/ModelExistence/AElementary.lean`,
   `DirectedUnion.lean`).

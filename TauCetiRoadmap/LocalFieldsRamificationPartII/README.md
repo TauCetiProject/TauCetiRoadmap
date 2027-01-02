@@ -1438,6 +1438,117 @@ whose residue field is an algebraic closure of `κ_i`. *Needs:* §2.7, §5.5.
   field (the `u`-adic valuation, residue field `𝔽_p((t))`) is not tame, so `K` is not tame, and the
   divisibility of `Γ_{K_1} = ℤ` need not be examined.
 
+**5.7 Graded rings of valuations.**
+Let `A` be a commutative ring and `v` a valuation of `A`, written additively, as for rational ranks
+in the Conventions: `v : A → Γ ∪ {∞}` for a linearly ordered abelian group `Γ`, with
+`v(ab) = v(a) + v(b)` and `v(a + b) ≥ min(v(a), v(b))`; its support `{v = ∞}` may be a nonzero prime.
+The graded ring `gr_v A` of `v` and its principal symbols are those of the section *The graded ring
+of a valuation and Gauss valuations* of this layer, which writes values multiplicatively. That
+section proves that `gr_v A` is a graded domain whose nonzero homogeneous elements are the symbols,
+that `sym` is multiplicative, that elements whose symbols are algebraically independent over a
+subfield `k` on which `v` is trivial are themselves algebraically independent, so that
+`trdeg_k gr_v A ≤ trdeg_k A` in `ℕ ∪ {∞}`, and that `trdeg_k gr_v K = rr(Γ_v) + trdeg_k κ_v` for a field
+`K` over `k`. Written additively, `gr_v A = ⊕_(γ ∈ Γ) {v ≥ γ}/{v > γ}`; the *initial form* `in_γ(a)` is the class
+of `a` in degree `γ` when `v(a) = γ`, and `0` otherwise, and the principal symbol is
+`sym(a) = in_(v(a))(a)`, `0` on the support (Teissier, *Valuations, deformations, and toric
+geometry*, arXiv:math/0303200, 2003, §2.3, for the graded ring and initial forms). Prove:
+
+- (a) *Symbols.* `gr_v A` is the graded ring of the valuation that `v` induces on the domain
+  `A/supp v`. For `a`, `b` of the same finite value `γ`, `in_γ(a) = in_γ(b)` exactly when
+  `v(a − b) > γ`. For a subfield `k ⊆ A` on which `v` is trivial, `gr_v A` being a `k`-algebra through
+  its degree `0`:
+  - the symbols of a family `(a_i)` are linearly independent over `k` exactly when every `a_i` has
+    finite value and `v(Σ c_i a_i) = min_i v(c_i a_i)` for all `c_i ∈ k`, not all zero;
+  - if the symbols of `x_1, …, x_n` are algebraically independent over `k`, the value of a polynomial
+    over `k` in the `x_i` is the least value of its monomials;
+  - for a field `K` with a valuation `v`: the degree-`0` part of `gr_v K` is the residue field `κ_v`,
+    each nonzero homogeneous piece is a line over `κ_v`, and the symbols of nonzero `x_1, …, x_n` are
+    algebraically independent over `κ_v` exactly when `v(x_1), …, v(x_n)` are linearly independent
+    over `ℤ`. With the transfer of independence of that section, this gives the case of
+    `algebraicIndependent_of_valuation_independent` of §5.3 over a trivially valued field.
+- (b) *Gauss valuations.* Let `M` be a commutative monoid with unique sums (Mathlib `UniqueSums`; for
+  instance `ℕ^σ`, `ℤ^σ`, or any cancellative torsion-free commutative monoid) and `γ : M → Γ`
+  additive. On the monoid algebra `A[M]`, with basis `χ^m`, the map
+  `v_γ(Σ_m a_m·χ^m) = min_m (v(a_m) + γ(m))` is a valuation. It equals `v` on `A`, has
+  `v_γ(χ^m) = γ(m)`, and has zero support when `v` has. It is minimal: every valuation `w` of `A[M]`
+  with `w ≥ v` on `A` and `w(χ^m) ≥ γ(m)` for every `m` satisfies `w ≥ v_γ`. It is monotone in `v` and
+  in `γ`, and it commutes with order-preserving homomorphisms of value groups and with pulling back
+  along ring maps into `A`. Hence, for an `A`-algebra `B` with a valuation `w ≥ v` on `A` and elements
+  `x_1, …, x_n` with `w(x_i) ≥ γ_i`, `w(P(x)) ≥ v_γ(P)` for every polynomial `P` over `A`, with
+  `γ(e) = Σ e_i·γ_i` on `ℕ^n`. For `M = ℕ` this is Tau Ceti's `Valuation.gauss`, written
+  multiplicatively, with its maximality `Valuation.le_gauss_iff`; for `M = ℕ`, `γ = 0` and `A` a
+  field, it is the Gauss valuation of ClassicalAdicEtaleCohomology §5.3; for `M = ℕ` and `A` a
+  field, it is, read additively, the Gauss valuation with the weight `γ(1)` of clause (e) of the
+  section *The graded ring of a valuation and Gauss valuations*, which adds its extension to the
+  rational function field and its value group. For `γ = 0` and `v = −log|·|` with `|·|` a
+  nonarchimedean absolute value with real values, so that `v` has zero support, `v_0` is minus the
+  logarithm of the Gauss norm `max_m |a_m|`, and its multiplicativity is Tau Ceti's
+  `AddMonoidAlgebra.gaussNorm_mul`. *Graded domains:* if a
+  domain `A` is graded by a commutative monoid `M` and `χ : M → Γ` is additive and injective, then
+  `f = Σ_d f_d ↦ min{χ(d) : f_d ≠ 0}` is a valuation of `A` with zero support, hence of `Frac A`; the
+  component of `f` of least `χ`-value is multiplicative in `f`; and every valuation `w` of `A` with
+  `w(f) ≥ χ(d)` for every homogeneous `f` of degree `d` is at least this valuation on `A`.
+- (c) *Transcendence degrees.* Let `k ⊆ A` be a subfield on which `v` is trivial.
+  - For a ring map `A → B` and a valuation `w` of `B` restricting to `v`, `gr_w B` is a
+    `gr_v A`-algebra. If `v` has zero support, so that `A → B` and `gr_v A → gr_w B` are injective,
+    then `trdeg_(gr_v A) gr_w B ≤ trdeg_A B`; so `trdeg_k gr_w B = trdeg_k gr_v A` when `B` is algebraic
+    over `A`, for instance a localisation of `A`.
+  - If `w` is a coarsening of `v` (`v(a) ≤ v(b)` implies `w(a) ≤ w(b)`, and `w` has the support of
+    `v`), then `trdeg_k gr_v A ≤ trdeg_k gr_w A`; for a field, that section proves this for the
+    coarsenings `Valuation.map`.
+  - If `K/k` is finitely generated and `trdeg_k gr_v K = trdeg_k K`, then `Γ_v` is free of finite
+    rank, `κ_v` is finitely generated over `k`, `gr_v K` is generated over `κ_v` by the symbols of
+    `t_i` and `t_i⁻¹` for any `t_i` whose values form a basis of `Γ_v`, and the fraction field of
+    `gr_v K` is finitely generated over `k`.
+
+Route: (a) The support lies in every `{v > γ}`, so passing to `A/supp v` changes nothing. For a
+combination `Σ c_i a_i`, the initial form in the least value `γ` of its terms is the combination of the
+symbols of the terms of value `γ`. Algebraically independent symbols make the symbols of distinct
+monomials linearly independent, and the previous clause applies. For a field, `sym(a)/sym(b) = sym(a/b)`
+lies in degree `0`, so each nonzero piece is a line; monomials in symbols of `ℤ`-independent degrees lie
+in distinct degrees, and a `ℤ`-relation `Σ n_i v(x_i) = 0` puts two distinct monomials in one degree,
+where they are proportional over `κ_v`. (b) For `f` and `g` outside the support, let `S_f`, `S_g` be the
+exponents at which the minima are attained; unique sums give `m ∈ S_f` and `n ∈ S_g` such that `m + n`
+is the sum of no other pair from `S_f × S_g`, so the coefficient of `χ^(m+n)` in `fg` is `f_m·g_n` plus
+terms of larger value. Minimality is the ultrametric inequality for `w`, and the graded-domain clause
+is the same argument, the least component being unique because `χ` is injective. (c) Over `A → B`, a
+polynomial relation over `A` among elements whose symbols are algebraically independent over `gr_v A`
+gives, in its least value, a relation among the symbols. For a coarsening `w`, `v` induces on the domain
+`gr_w A` a valuation `v̄`, with `v̄(in(a)) = v(a)` on homogeneous elements and `v̄` of a sum the value of
+its component of least `w`-degree; `gr_v A` is the graded ring of `v̄`, which is trivial on `k`, and the
+inequality of that section applies to `gr_w A`. In the finitely generated case, the formula
+`trdeg_k gr_v K = rr(Γ_v) + trdeg_k κ_v` of that section (Teissier 2003, Proposition 3.5, applied to the
+valuation ring of `v`, whose graded ring has `gr_v K` as a localisation, gives
+`trdeg_(κ_v) gr_v K = rr(Γ_v)` over its residue field `κ_v`; additivity of transcendence degree over
+`k ⊆ κ_v` adds `trdeg_k κ_v`) yields `ρ + τ = trdeg_k K`
+for `ρ = rr(Γ_v)` and `τ = trdeg_k κ_v`. Take `x_1, …, x_ρ` whose values are a
+basis of `ℚ ⊗ Γ_v` and units `y_1, …, y_τ` whose residues are a transcendence basis of `κ_v/k`. Their
+symbols are algebraically independent over `k` by (a), so by the transfer of independence of that
+section these `ρ + τ` elements are algebraically independent, and `K` is finite over `K₀ = k(x, y)`,
+whose value group is `⊕ ℤ·v(x_i)` and whose residue field is `k(ȳ)`. Elements of `K` with values in
+distinct cosets of that value group, and units whose residues are linearly independent over `k(ȳ)`, are
+linearly independent over `K₀`, as in the route of §5.3; so the value group of `K₀` has finite index in
+`Γ_v`, and `κ_v` is finite over `k(ȳ)`.
+
+*Needs:* §5.3; the section *The graded ring of a valuation and Gauss valuations* of this layer;
+Mathlib `AddMonoidAlgebra`, `UniqueSums`, `Algebra.trdeg`, `AlgebraicIndependent`; Tau Ceti
+`Valuation.gauss`, `Valuation.le_gauss_iff`, `AddMonoidAlgebra.gaussNorm_mul`.
+
+**Checks.**
+- For `k[t]` with the `t`-adic valuation, `gr_v k[t] = k[τ]` with `τ` the symbol of `t`, in degree `1`,
+  and for its localisation `k(t)`, `gr_v k(t) = k[τ, τ⁻¹]`: both have transcendence degree `1` over
+  `k`, as the first clause of (c) says. The degree-`0` part of `gr_v k(t)` is `κ_v = k`, each piece
+  `k·τⁿ` is a line, and `gr_v k(t)` is generated over `κ_v` by the symbols of `t` and `t⁻¹`, as the last
+  clause of (c) says with `t_1 = t`.
+- For the lexicographic valuation of `k(s, t)` with values `(1, 0)` and `(0, 1)`, the symbols of `s`
+  and `t` are algebraically independent over `κ_v = k`, their values being `ℤ`-independent, while those
+  of `s` and `s²`, of values `(1, 0)` and `(2, 0)`, are not: `sym(s)² = sym(s²)`.
+- *Unique sums are needed.* For `M = ℤ/2`, the only additive `γ` is `0`, and over a field `A` with
+  the trivial valuation `v_0(1 + χ) = v_0(1 − χ) = 0` while `(1 + χ)(1 − χ) = 1 − χ² = 0`: `v_0` is not
+  multiplicative on `A[ℤ/2]`.
+- *Symbols see cancellation.* For the `t`-adic valuation of `k[t]`, `in_0(1) = in_0(1 + t)`, as
+  `v((1 + t) − 1) = 1 > 0`.
+
 ### Examples
 
 `ℚ_p((t))` with the composite of the `t`-adic and `p`-adic valuations: value group `ℤ × ℤ`
@@ -1450,6 +1561,9 @@ Abhyankar inequality for the `t`-adic and Gauss valuations (§5.3).
 Layers 1–2 (§1.5, §§2.1–2.7); ClassicalAdicEtaleCohomology §5.3 (§5.5); Mathlib valuation subrings,
 `ringKrullDim`, `Algebra.trdeg`, `AlgebraicIndependent`; Tau Ceti `TauCeti.ConvexSubgroup`,
 `Valuation.coarsenByUnits`. Layers 3 and 4 are not used, and Layer 0 only through Layer 2.
+§5.7 uses §5.3, the section *The graded ring of a valuation and Gauss valuations* of this layer,
+Mathlib `AddMonoidAlgebra` and `UniqueSums`, and Tau Ceti `Valuation.gauss`, `Valuation.le_gauss_iff`
+and `AddMonoidAlgebra.gaussNorm_mul`.
 
 ## Layer 6: the tameness theorem and the separable export
 
@@ -1594,6 +1708,11 @@ Layer 0, Layer 2, Layer 4 (§4.5) and Layer 5 (§§5.1–5.3, 5.6); Layers 1 and
   of Layer 5.
 - PadicallyClosedFields (Layer 7) and GaloisCharacterizationOfPadicallyClosedFields (Layer 5)
   consume the comparison `G_K ≅ G_K̂` of §4.6.
+- ResolutionInPositiveCharacteristicPartII consumes the graded-domain clause of §5.7(b) in its 2.2,
+  compares its 7.4 with the minimality in that clause, and uses §5.7(a) in its 3.3 through
+  DefectOfValuedFields §2.7.
+- DefectOfValuedFields §2.7 consumes §5.7: the graded ring and the principal symbols in additive
+  notation, and, from (a), the nonzero homogeneous pieces of `gr_v K` as lines over the residue field.
 
 ## Worked examples
 
@@ -1788,6 +1907,10 @@ coarsening chains, the Abhyankar inequality and the height bound, and the compos
   presentation); `HomogeneousLocalization.Away`,
   `Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.lean` (the degree-zero part `S_(f)` of
   the localization of a graded ring at a homogeneous element). Used in §1.5.
+- `AddMonoidAlgebra`, `Mathlib/Algebra/MonoidAlgebra/Defs.lean` (the monoid algebra `A[M]`), and
+  `UniqueSums`, `Mathlib/Algebra/Group/UniqueProds/Basic.lean` (any two nonempty finite subsets `S`,
+  `T` of `M` have a sum `s + t` with `s ∈ S` and `t ∈ T` that no other pair of `S × T` gives). Used in
+  §5.7(b).
 
 ### From Tau Ceti
 
@@ -1888,6 +2011,15 @@ coarsening chains, the Abhyankar inequality and the height bound, and the compos
   `TauCeti.StrictHenselization.existsUnique_lift` (`Lift.lean`), functoriality
   `TauCeti.StrictHenselization.map` (`Map.lean`) and the local map from the henselization
   `TauCeti.StrictHenselization.fromHenselization` (`FromHenselization.lean`).
+- `Valuation.gauss` and `Valuation.le_gauss_iff`,
+  `TauCeti/RingTheory/Polynomial/Gauss/Valuation/Basic.lean`: for a valuation `v` of a ring and a
+  radius `r`, the Gauss valuation `Σ_i a_i X^i ↦ max_i v(a_i)·r^i` of the polynomial ring, and its
+  maximality: a valuation `w` of the polynomial ring is at most it everywhere exactly when `w ≤ v` on
+  constants and `w(X) ≤ r`. `AddMonoidAlgebra.gaussNorm_mul`,
+  `TauCeti/Algebra/MonoidAlgebra/GaussNorm.lean`: for a nonarchimedean absolute value with real
+  values and exponents with unique sums, the largest absolute value of a coefficient is multiplicative
+  on the monoid algebra. §5.7(b) names the first two as its case `M = ℕ`, and the third as its
+  multiplicativity for `γ = 0` and a real-valued `v`.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -2005,6 +2137,9 @@ coarsening chains, the Abhyankar inequality and the height bound, and the compos
   pp. 18–19.
 - **rg71**: M. Raynaud, L. Gruson, *Critères de platitude et de projectivité. Techniques de
   « platification » d'un module*, Inventiones Mathematicae 13 (1971), 1–89: Corollaire 3.4.7.
+- **Tei03**: B. Teissier, *Valuations, deformations, and toric geometry*, arXiv:math/0303200v1
+  (2003), arXiv pagination: §2.3, p. 11 (the graded ring of a valuation and initial forms);
+  Proposition 3.5, p. 19 (its transcendence degree).
 
 ### Notes on the sources
 

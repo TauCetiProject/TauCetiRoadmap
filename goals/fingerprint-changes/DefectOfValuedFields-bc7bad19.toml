@@ -1,0 +1,167 @@
+[[section]]
+key = "DefectOfValuedFields.2.1"
+from_fp = "1994848fe96b"
+to_fp = "67058dcfc541"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain one sentence naming the suppliers of the new 2.7 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis, a comparison); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.2.2"
+from_fp = "69a64ba4ce31"
+to_fp = "69a734027da7"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain one sentence naming the suppliers of the new 2.7 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis, a comparison); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.2.3"
+from_fp = "81139c19891f"
+to_fp = "3d5fc711dabf"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain one sentence naming the suppliers of the new 2.7 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis, a comparison); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.2.4"
+from_fp = "2923ccf983b2"
+to_fp = "77fe7eb91be7"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain one sentence naming the suppliers of the new 2.7 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis, a comparison); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.2.5"
+from_fp = "240992b05fe4"
+to_fp = "d42e8c4cb86f"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain one sentence naming the suppliers of the new 2.7 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis, a comparison); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.2.6"
+from_fp = "43350a3e9c3d"
+to_fp = "d672bad85036"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 2 Dependencies gain one sentence naming the suppliers of the new 2.7 (LocalFieldsRamificationPartII 5.7, DerivedDeRhamCohomology 0.23, TauCeti.IsPBasis, a comparison); nothing removed; own text and signatures unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.Layer2"
+from_fp = "b861c26a6795"
+to_fp = "f831331907be"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 2 Dependencies paragraph changed: it gains a sentence naming the suppliers of the new 2.7; nothing removed. 2.7 is a new unit of its own."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.5.1"
+from_fp = "5e5ce9e60ef6"
+to_fp = "2187cd892a64"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 uses (5.3, the graded-ring section, AddMonoidAlgebra, UniqueSums, Valuation.gauss, le_gauss_iff, gaussNorm_mul); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.5.2"
+from_fp = "1bb381bcbd2b"
+to_fp = "59e4a627bfe0"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 uses (5.3, the graded-ring section, AddMonoidAlgebra, UniqueSums, Valuation.gauss, le_gauss_iff, gaussNorm_mul); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.5.3"
+from_fp = "958c6f7ef9d1"
+to_fp = "e793446c4412"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 uses (5.3, the graded-ring section, AddMonoidAlgebra, UniqueSums, Valuation.gauss, le_gauss_iff, gaussNorm_mul); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.5.4"
+from_fp = "e88b0436a930"
+to_fp = "6005f7aa8d72"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 uses (5.3, the graded-ring section, AddMonoidAlgebra, UniqueSums, Valuation.gauss, le_gauss_iff, gaussNorm_mul); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.5.5"
+from_fp = "b2db304b6752"
+to_fp = "45b6b7fa044a"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 uses (5.3, the graded-ring section, AddMonoidAlgebra, UniqueSums, Valuation.gauss, le_gauss_iff, gaussNorm_mul); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.5.6"
+from_fp = "577883a87ecd"
+to_fp = "6e618f6c87cb"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 5 Dependencies gain one sentence naming what the new 5.7 uses (5.3, the graded-ring section, AddMonoidAlgebra, UniqueSums, Valuation.gauss, le_gauss_iff, gaussNorm_mul); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "LocalFieldsRamificationPartII.Layer5"
+from_fp = "61bb20dbfffb"
+to_fp = "4f1170cfe893"
+fp_rule = 1
+kind = "editorial"
+note = "Only change to the layer own text is one Dependencies sentence naming what the new 5.7 uses; the layer introduction and Examples are unchanged, nothing is removed, and no hypothesis or conclusion changes."
+
+[[section]]
+key = "SaturationAndQuantifierElimination.1.3"
+from_fp = "d7bb2f734702"
+to_fp = "8f50dc55e4a0"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Checks change: the two Tau Ceti declarations are now named with their TauCeti. namespace. Same declarations, same claims; the 1.3 text and IsBackAndForth.potentialIso are unchanged."
+
+[[section]]
+key = "SaturationAndQuantifierElimination.2.2"
+from_fp = "e33b78a4f604"
+to_fp = "469ca723a14c"
+fp_rule = 1
+kind = "editorial"
+note = "Four series names are replaced by prose names of the same criteria, which are still built with the Mathlib series' statements. No criterion is added or dropped, and the prototyped hasQuantifierElimination_iff_ex_isQFEquivalent_of_isQF is unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.Layer8"
+from_fp = "4bab7e237e39"
+to_fp = "29e28da76b7d"
+fp_rule = 1
+kind = "editorial"
+note = "Only change to the layer own text is one Dependencies sentence naming what the new 8.5 uses; the layer introduction and Examples are unchanged, nothing is removed, and no hypothesis or conclusion changes."
+
+[[section]]
+key = "DefectOfValuedFields.8.1"
+from_fp = "312252ec7f72"
+to_fp = "6bf8f4903ff7"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 Dependencies gain one sentence naming what the new 8.5 uses (LocalFieldsRamificationPartII Layer 5, its section on the graded ring of a valuation and Gauss valuations); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.8.2"
+from_fp = "fc08baa47f7a"
+to_fp = "14555923aa66"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 Dependencies gain one sentence naming what the new 8.5 uses (LocalFieldsRamificationPartII Layer 5, its section on the graded ring of a valuation and Gauss valuations); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.8.3"
+from_fp = "7e788f06cd30"
+to_fp = "079f7061845f"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 Dependencies gain one sentence naming what the new 8.5 uses (LocalFieldsRamificationPartII Layer 5, its section on the graded ring of a valuation and Gauss valuations); nothing removed; own text and Lean statements unchanged."
+
+[[section]]
+key = "DefectOfValuedFields.8.4"
+from_fp = "4a5ef507005a"
+to_fp = "b6974ab159be"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 8 Dependencies gain one sentence naming what the new 8.5 uses (LocalFieldsRamificationPartII Layer 5, its section on the graded ring of a valuation and Gauss valuations); nothing removed; own text and Lean statements unchanged."
