@@ -1,0 +1,15 @@
+[[section]]
+key = "NeukirchUchidaWithRestrictedRamification.7.1"
+from_fp = "dc3b44f608b9"
+to_fp = "1352bcbf6694"
+fp_rule = 1
+kind = "editorial"
+note = "The proof sketch obtains the sequence for N ⊴ H, whose quotient H' need not be procyclic, from the Pontryagin dual of the five-term sequence of ProfiniteCohomology §5.5 with coefficients ℚ_l/ℤ_l instead of the procyclic comparison of IntegralIwasawaTheory §2.4a, which stays for the quotient Γ; ProfiniteCohomology §5.5 is added to the Needs line. The exact sequence, the finite generation of J⁰ and X_{S_l}, the vanishing for the cyclotomic tower and the three shapes of J_𝔭 are unchanged."
+
+[[section]]
+key = "NeukirchUchidaWithRestrictedRamification.9.5"
+from_fp = "39214319bd25"
+to_fp = "1f0e1520717e"
+fp_rule = 1
+kind = "editorial"
+note = "A Lean line names nonempty_ringEquiv_of_continuousMulEquiv_of_density, which Suggested.lean now states for the existing Thm. 5.8: the same strict inequality δ_sup(S₁) + δ_inf(S₂) > 2 − 1/[K̃₁K̃₂ : ℚ], equivalently through one-sided density bounds, with the Galois closures as IntermediateField.normalClosure in AlgebraicClosure ℚ; Mathlib's normalClosure is added to the Needs line, which creates no dependency. Lemmas 4.5–4.6 and Thm. 5.8 are unchanged."
