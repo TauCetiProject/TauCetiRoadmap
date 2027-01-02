@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "TateShafarevichFiniteness"
+kind = "editorial"
+fp_rule = 1
+sections = 11
+digest = "c2372120bd4adeca10e2fee23cc91ce825ded62735a9ff28c8405cc320767ca1"
+note = "Layers 2 and 3 each gain one section (2.5 and 3.6), with a sentence in the layer introduction and a line in Dependencies. The text of the sections that were there before is unchanged, and what each of them asks to be proved is unchanged."
