@@ -46,6 +46,47 @@ attribution does not claim independent expert review.
   ordinary finite-dimensional algebras in 0.1, the usual opposite algebra
   is available.
 
+**Comparison with the source category conventions.**
+
+Use native `Preadditive`, zero-object and finite-biproduct APIs for the
+additive categories in [EGNO] Definition 1.2.1. Its three clauses have
+separate roles: A1 gives the abelian Hom groups and biadditive
+composition, A2 gives a zero object, and A3 gives specified projections
+and inclusions with `p₁i₁=id`, `p₂i₂=id` and
+`i₁p₁+i₂p₂=id`. In Mathlib's diagrammatic order the total equation is
+`p₁ ≫ i₁ + p₂ ≫ i₂ = 𝟙`.
+The two cross composites vanish as consequences of these three
+equations and biadditivity; derive them before constructing the native
+`BinaryBicone`, which records them explicitly. Its total equation then
+uses `CategoryTheory.Limits.hasBinaryBiproduct_of_total`. Conversely, native `biprod` supplies
+the source projections, inclusions and total equation. Preserve all
+three source clauses in this comparison: `Preadditive` by itself does
+not supply A2 or A3. Chosen biproduct objects and their maps are compared
+by their universal isomorphisms rather than identified definitionally.
+
+For [EGNO] Definition 1.3.1 compare its shared-image kernel/cokernel
+decomposition with native `Abelian`. The native class uses normal
+monomorphisms/epimorphisms, finite products, kernels and cokernels.
+`Abelian.coimage f=cokernel(kernel.ι f)` and
+`Abelian.image f=kernel(cokernel.π f)` have the native isomorphism
+`Abelian.coimageIsoImage f`; transport the cokernel map across it to
+obtain the book's common intermediate I and both universal properties.
+Conversely, a source common-image decomposition makes the canonical
+coimage-image comparison invertible, and the native constructor
+`Abelian.ofCoimageImageComparisonIsIso` supplies the class. Retain the
+factorization equation and natural comparison maps; a bare object
+isomorphism does not encode the source's full decomposition. The
+normal-morphism constructor and common-image definition are equivalent
+presentations, not identical field lists.
+
+For the direct-sum monoidal example [EGNO] 2.3.2 reuse
+`CategoryTheory.monoidalOfHasFiniteCoproducts`, its coproduct associator/unitors and the
+native product/coproduct `CategoryTheory.Limits.biprodIso`. Compare the chosen initial unit
+with the zero object and the tensor with the chosen biproduct; this
+supplies the additive source example through existing structures.
+The cartesian tensor on structured-set categories instead comes from
+`CartesianMonoidalCategory.ofHasFiniteProducts`.
+
 ## Layer 0: finite categories and tensor exactness
 
 The native interfaces in `Suggested.lean` are `IsFiniteLinear`,
@@ -146,6 +187,18 @@ A monomorphism of equal FP dimension is an isomorphism. Construct
 the split Grothendieck group `K₀(proj C)` of projective objects, with
 direct-sum relations and its projective-cover basis. Exact tensoring gives
 left and right actions of the ordinary Grothendieck ring on this group.
+Give their actual integer matrices. Write `N_ij^l=[S_i⊗S_j:S_l]`.
+Let `d(j)` index the dual with coevaluation `𝟙→S_j⊗S_d(j)` and
+evaluation `S_d(j)⊗S_j→𝟙`, and `e(j)` index the dual with
+coevaluation `𝟙→S_e(j)⊗S_j` and evaluation `S_j⊗S_e(j)→𝟙`.
+Prove `P_i⊗S_j ≅ ⊕_l N_(l,d(j))^i P_l` and
+`S_j⊗P_i ≅ ⊕_l N_(e(j),l)^i P_l`, using the rigid adjunctions
+and `dim_k Hom(P_i,S_l)=δ_il`. Construct the Cartan comparison
+`K₀(proj C)→Gr(C)`, `[P_i]↦Σ_l[P_i:S_l][S_l]`, and prove that it
+intertwines both actions. No involutivity of `d` or equality `d=e` is
+assumed in this nonsemisimple setting. These formulas are the projective
+action calculation of [EO] Proposition 2.2 (= [EGNO] Proposition 6.1.2),
+taken with `Z=S_j` (arXiv:math/0301027).
 In `K₀(proj C) ⊗_ℤ ℝ`, define
 `R_C = Σ_i FPdim(S_i)[P_i]`, where `P_i` is the projective cover of `S_i`
 from 0.1, and prove
@@ -170,6 +223,18 @@ API and the projective-preservation/regular-image steps of this section.
 Source: [EGNO] §§3.3, 4.5, Definitions 6.1.6–7, Proposition 6.1.11,
 Theorems 6.1.16 and 6.2.1, and Lemma 6.2.4. This shared
 foundation has no dependency on a fibre functor or a centre theorem.
+
+### 0.6 Units, multitensor blocks and unit extensions
+
+For a locally finite k-linear abelian rigid monoidal category with bilinear tensor product, prove the unit is semisimple. Decompose it into finitely many pairwise nonisomorphic simples `𝟙_i`, prove `𝟙_i⊗𝟙_j=0` for i≠j and `𝟙_i⊗𝟙_i≅𝟙_i`, and construct the orthogonal unit idempotents. For finite multitensor categories construct `C_ij=𝟙_i⊗C⊗𝟙_j`, their abelian direct-sum decomposition, tensor products `C_ij⊗C_jl→C_il` and duality `C_ij↔C_ji`. Each diagonal block `C_ii` is a finite tensor category with unit `𝟙_i`. Unmatched-middle products vanish; matched-middle products of nonzero objects are nonzero. Prove `C_ij≠0` is an equivalence relation on unit indices, its classes give the indecomposable multitensor summands, and C is indecomposable iff every `C_ij` is nonzero.
+
+For a finite tensor category in characteristic zero prove `Ext¹_C(𝟙,𝟙)=0`, as splitting of every `0→𝟙→E→𝟙→0`, and compare with the native Ext group.
+
+Source: [EGNO] Theorems 4.3.1, 4.3.8 and 4.4.1; Remark 4.3.4 and Exercises 4.3.3, 4.3.6 and 4.3.11(1) for the block statements.
+
+*Needs:* Mathlib abelian, linear, Simple, biproduct and RigidCategory APIs; §§0.1–0.2 for finite projectives and tensor exactness.
+
+**Check.** In `Vec_k⊕Vec_k`, the unit summand `(k,0)` is not a sum of copies of `(k,k)`. In `Rep_k(C_p)` in characteristic p the unit has a nontrivial self-extension.
 
 ## Layer 1: module actions and module functors
 
@@ -335,11 +400,16 @@ assume characteristic-zero global-dimension nonvanishing.
 ## References
 
 [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
-Mathematical Surveys and Monographs 205, AMS, 2015, §§1.8, 1.11, 3.3,
-4.2, 4.5–4.6, 6.1–6.2, 7.1–7.3, 7.5–7.6, 7.8–7.10 and 7.12, with
+Mathematical Surveys and Monographs 205, AMS, 2015, Definitions 1.2.1
+and 1.3.1, Example 2.3.2, §§1.8, 1.11, 3.3,
+4.2–4.6, 6.1–6.2, 7.1–7.3, 7.5–7.6, 7.8–7.10 and 7.12, with
 [the authors’ corrections dated November 8, 2026](https://math.mit.edu/~etingof/EGNOcorr.pdf),
 especially the p. 9 correction to Definition 1.8.3.
 
 [DSPS] C. L. Douglas, C. Schommer-Pries and N. Snyder, *The balanced tensor
 product of module categories*, [arXiv:1406.4204v3](https://arxiv.org/abs/1406.4204v3),
 §§1–2, especially Proposition 1.4, Theorem 2.18 and Corollary 2.26.
+
+[EO] P. Etingof and V. Ostrik, *Finite tensor categories*,
+[arXiv:math/0301027](https://arxiv.org/abs/math/0301027), Proposition 2.2 in
+§2.2 (= [EGNO] Proposition 6.1.2).

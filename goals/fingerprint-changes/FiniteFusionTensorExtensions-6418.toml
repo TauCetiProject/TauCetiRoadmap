@@ -1,0 +1,231 @@
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.Layer0"
+from_fp = "86032770f8da"
+to_fp = "caa79e3de1cf"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.0.1"
+from_fp = "da51965f6778"
+to_fp = "4988c638affc"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.0.2"
+from_fp = "a5d178449ad6"
+to_fp = "2a745690dd35"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.0.3"
+from_fp = "4f470ad36765"
+to_fp = "4fc35a232557"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.0.4"
+from_fp = "625307ef70a6"
+to_fp = "11b74bf5578f"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.0.5"
+from_fp = "e0a3f51363bf"
+to_fp = "ee008040172a"
+fp_rule = 1
+kind = "strengthened"
+note = "Adds the integer matrices of both tensor actions on K0(proj C) and the Cartan comparison intertwining them (Etingof-Ostrik Proposition 2.2)."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.Layer1"
+from_fp = "630e476ef81b"
+to_fp = "c341e397d838"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.1.1"
+from_fp = "53eacbe65f2d"
+to_fp = "234b8c3cbabb"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.1.2"
+from_fp = "e7ce5eeb335a"
+to_fp = "8b64df20f35b"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.Layer2"
+from_fp = "212f5342d214"
+to_fp = "4651db142820"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.2.1"
+from_fp = "f2d28c42edad"
+to_fp = "01cbd201e714"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.2.2"
+from_fp = "a12c491ceaa5"
+to_fp = "e573046a7190"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.Layer3"
+from_fp = "bc603e7b9c42"
+to_fp = "ae4494dde847"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.3.1"
+from_fp = "532c62883d34"
+to_fp = "db1a7248bbb1"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.3.2"
+from_fp = "923ba53804d7"
+to_fp = "120ebe048c6d"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.3.3"
+from_fp = "f97f2c1a8457"
+to_fp = "a20d254f6aea"
+fp_rule = 1
+kind = "editorial"
+note = "Conventions gain a comparison of EGNO Definitions 1.2.1, 1.3.1 and Example 2.3.2 with the native Preadditive, biproduct, Abelian and monoidal APIs; this section's statement is unchanged."
+
+[[section]]
+key = "FiniteTensorAndExactModuleCategories.7.3.1"
+from_fp = "8e0061603765"
+to_fp = "c3cb266678b8"
+fp_rule = 1
+kind = "editorial"
+note = "A labelled line inside 3.3; only the roadmap conventions changed."
+
+[[section]]
+key = "ModularDataClassificationCertificates.3.3.5"
+from_fp = "d924acc6763a"
+to_fp = "8b43bd06b5ef"
+fp_rule = 1
+kind = "editorial"
+note = "Algebraic integrality of abstract based-ring formal codegrees is now supplied by BasedRingsAndFusionGradings 4.2; this section keeps the comparison of its numerical eigencharacters with formal codegrees. A proof that also proved integrality still discharges it."
+
+[[section]]
+key = "PivotalSpherical.Layer6"
+from_fp = "3d34e8eb688a"
+to_fp = "6f10da8ecf45"
+fp_rule = 1
+kind = "editorial"
+note = "The Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10."
+
+[[section]]
+key = "PivotalSpherical.6.1"
+from_fp = "4ca1eaa1232c"
+to_fp = "5e06a3dff24c"
+fp_rule = 1
+kind = "editorial"
+note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
+
+[[section]]
+key = "PivotalSpherical.6.2"
+from_fp = "9d148e71dbaf"
+to_fp = "01c61518831c"
+fp_rule = 1
+kind = "editorial"
+note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
+
+[[section]]
+key = "PivotalSpherical.6.3"
+from_fp = "e3e2299fb30d"
+to_fp = "6fbc0d9ef8b1"
+fp_rule = 1
+kind = "editorial"
+note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
+
+[[section]]
+key = "PivotalSpherical.6.4"
+from_fp = "f89d806edaa3"
+to_fp = "e3e0ecbdb814"
+fp_rule = 1
+kind = "editorial"
+note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
+
+[[section]]
+key = "PivotalSpherical.6.5"
+from_fp = "9363b2c2c30f"
+to_fp = "3ac87917f3bd"
+fp_rule = 1
+kind = "editorial"
+note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
+
+[[section]]
+key = "PivotalSpherical.6.6"
+from_fp = "6fb283499d14"
+to_fp = "8b295dbe31ff"
+fp_rule = 1
+kind = "editorial"
+note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
+
+[[section]]
+key = "PivotalSpherical.6.7"
+from_fp = "dfa31728cdea"
+to_fp = "ecb95975889f"
+fp_rule = 1
+kind = "editorial"
+note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
+
+[[section]]
+key = "PivotalSpherical.6.8"
+from_fp = "cfe867436167"
+to_fp = "f76c06ac7ef5"
+fp_rule = 1
+kind = "strengthened"
+note = "Adds the braided paragraph: the braiding on the pivotalization, its hexagons, the faithful braided forgetful functor and the ribbon twist from 10.1."
+
+[[section]]
+key = "PivotalSpherical.6.9"
+from_fp = "e44faa5aa4b4"
+to_fp = "0ce31f88829d"
+fp_rule = 1
+kind = "editorial"
+note = "The Layer 6 Dependencies line records that only the new braided paragraph of 6.8 uses Layer 10; this section's statement is unchanged."
+
+[[roadmap]]
+roadmap = "BraidedFusionAndModularData"
+kind = "editorial"
+fp_rule = 1
+sections = 18
+digest = "ba3589feb4db876b5c95ca0c3680dbf7d313ef187e174d10ec291763e159f9e3"
+note = "Against main after #7707, every changed section of this roadmap changes only through the opening summary, which gains a sentence on the new Layer 4 and a notation line for the double left dual. In addition, 1.1 names PivotalSpherical 6.1 as where the simple-dimension nonvanishing consumed through TauCeti.leftDim_ne_zero_of_surjective is stated, and 3.2 rewords the projective SL2(Z) construction and its FuchsianOrbifolds Layer 2 quotient comparison. No section's statement changes, including 1.5 from #7707."

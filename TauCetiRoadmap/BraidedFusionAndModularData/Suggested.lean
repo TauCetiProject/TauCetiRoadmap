@@ -4,6 +4,7 @@ import TauCeti.CategoryTheory.Monoidal.Pivotal.Spherical
 import TauCeti.CategoryTheory.Monoidal.Pivotal.GlobalDim
 import TauCeti.CategoryTheory.Monoidal.Pivotal.Character
 import TauCeti.CategoryTheory.Monoidal.Pivotal.Balanced
+import TauCeti.CategoryTheory.Semisimple.FrobeniusPerron
 import TauCeti.CategoryTheory.Simple.Classes
 import TauCeti.CategoryTheory.Monoidal.Pivotal.Nondegenerate
 import TauCeti.NumberTheory.Modular.SpecialLinearPresentation
@@ -12,7 +13,8 @@ import TauCeti.NumberTheory.Modular.SpecialLinearPresentation
 # Braided fusion and modular data: native matrix targets
 
 The numerical block over ℂ and the GeneralField block over k state
-README §§1–3; the GeneralField block states §3.3 over algebraically closed characteristic-zero k. Both
+README §§1–3; the GeneralField block states §3.3 and the field-general Vafa statement of §4.1 over
+algebraically closed characteristic-zero k. Both
 use the canonical twist of the chosen braided spherical pivotal category. Invertibility of S is an explicit
 modularity hypothesis for the identities that require it. The dual matrix
 is the duality permutation, not the identity. All `sorry` statements are
@@ -21,9 +23,18 @@ braided Deligne carrier built in README 0.2; it is not represented by a
 placeholder here. The modular-centre theorem of README 2.3 additionally
 needs finite semisimplicity and finite simple classes of `Center C`, supplied
 by PivotalSpherical 11.3; inherited pivotal/spherical structures alone do not
-provide these. The projective SL₂(ℤ) action uses the pinned
-TauCeti.ModularGroup.slPresentation and slLift. Its categorical generator
-relations and scalar-to-projective comparisons remain roadmap targets.
+provide these. The projective SL₂(ℤ) representation of README 3.2 uses native
+`TauCeti.ModularGroup.slPresentation` and `TauCeti.ModularGroup.slLift`;
+converting these numerical matrices
+into its projective action is a separate construction.
+Layer 4 below records finite-order twists and the coprime dichotomy; the latter
+explicitly requires the canonical positive spherical dimension comparison. The
+field-general Vafa exponent of §4.1 is stated in the GeneralField block and the
+complex twist statement is its specialization.
+Section 4.7 owns the categorical cyclotomic-character statement on the native
+`TauCeti.SplitK0`, after the based-ring and modular-data suppliers.
+General fusion-subcategory centralizers and normalized double-dual traces
+still need the interfaces specified in the README.
 The README defines the mathematical targets; this Suggested file is
 an illustrative, non-exhaustive set of their interfaces.
 -/
@@ -122,11 +133,63 @@ theorem sMatrix_det_ne_zero_iff [DecidableEq (SimpleClasses C)] :
       IsTransparent C i.repr → Nonempty (i.repr ≅ 𝟙_ C) := by
   sorry
 
+
+/-- README 0.3: scalar double braiding of simple `X` and `Y`, rather than
+identity double braiding. Its use below is restricted to simple representatives. -/
+def ProjectivelyCentralize (X Y : C) : Prop :=
+  ∃ c : ℂ, c ≠ 0 ∧
+    (β_ X Y).hom ≫ (β_ Y X).hom = c • 𝟙 (X ⊗ Y)
+
+/-- The complex spherical instance of README 4.1 and EGNO Corollary 8.18.2(i), which is deduced
+from Theorem 8.18.1, for the twist of the chosen spherical structure. No modularity hypothesis is
+added. -/
+theorem twist_pow_eq_one :
+    ∃ N : ℕ, 0 < N ∧ ∀ i : SimpleClasses C, tMatrix C i i ^ N = 1 := by
+  sorry
+
+/-- README 4.2; EGNO Lemma 9.15.1. Integral coprime dimensions do not
+force projective centralization: the zero S-entry branch is essential. -/
+theorem projectivelyCentralize_or_sMatrix_eq_zero
+    (hcanonical : ∀ a : SimpleClasses C,
+      simpleDim C a = (frobeniusPerronDim ℂ a.repr : ℂ))
+    (hall : ∀ a : SimpleClasses C, ∃ r : ℕ, frobeniusPerronDim ℂ a.repr = r)
+    (i j : SimpleClasses C) (m n : ℕ)
+    (hi : frobeniusPerronDim ℂ i.repr = m)
+    (hj : frobeniusPerronDim ℂ j.repr = n) (hmn : Nat.Coprime m n) :
+    ProjectivelyCentralize C i.repr j.repr ∨ sMatrix C i j = 0 := by
+  sorry
+
 end TauCetiRoadmap.BraidedFusionAndModularData
 
-/-! ## General-field acceptance interfaces for README §3.3
+namespace TauCetiRoadmap.BraidedFusionAndModularData.CategoricalCharacters
 
-All eight `sorry` declarations below are unproved acceptance targets.
+open TauCeti CategoryTheory CategoryTheory.Limits MonoidalCategory
+
+universe u_k v_k u_c w_c
+
+variable (k : Type u_k) [Field k] [IsAlgClosed k] [CharZero k]
+  (C : Type u_c) [Category.{v_k} C] [Abelian C] [MonoidalCategory C]
+  [MonoidalPreadditive C] [RigidCategory C] [Linear k C] [MonoidalLinear k C]
+  [IsFiniteSemisimpleCategory C] [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
+  [Simple (𝟙_ C)] [EssentiallySmall.{w_c} C] [Finite (SimpleClasses C)]
+  (E : Type*) [AddCommGroup E] [Module k E] [FiniteDimensional k E] [Nontrivial E]
+
+/-- README 4.7; EGNO Theorem 9.3.11: one root of unity contains all character values. -/
+theorem cyclotomic_character_values
+    (ρ : TauCeti.SplitK0 C →+* Module.End k E)
+    (hirr : ∀ S : Submodule k E,
+      (∀ a x, x ∈ S → ρ a x ∈ S) → S = ⊥ ∨ S = ⊤) :
+    ∃ (ξ : k) (n : ℕ), 0 < n ∧ ξ ^ n = 1 ∧
+      ∀ S : SimpleClasses C,
+        LinearMap.trace k E (ρ (TauCeti.SplitK0.simpleBasis C S)) ∈
+          Algebra.adjoin ℤ ({ξ} : Set k) := by
+  sorry
+
+end TauCetiRoadmap.BraidedFusionAndModularData.CategoricalCharacters
+
+/-! ## General-field acceptance interfaces for README §§3.3 and 4.1
+
+All nine `sorry` declarations below are unproved acceptance targets.
 They use the same categorical simple representatives, spherical trace,
 duality permutation and inverse twist. The block over k specializes to
 the mathematical statements of the block over ℂ, without transporting
@@ -241,6 +304,16 @@ theorem projective_action [DecidableEq (SimpleClasses C)]
       (∀ g : GL (SimpleClasses C) k,
         (g : Matrix (SimpleClasses C) (SimpleClasses C) k) = tMatrix k C →
         ρ ModularGroup.T = Matrix.ProjGenLinGroup.mk g) := by
+  sorry
+
+/-- README §4.1 over a general field; EGNO Theorem 8.18.1 and Corollary 8.18.2(i).
+Over an algebraically closed field of characteristic zero one positive integer exponent
+kills the twist of every simple class at once, so every simple twist is a root of unity.
+No nondegeneracy, modularity, positivity or unitarity hypothesis is added, and the
+complex statement `TauCetiRoadmap.BraidedFusionAndModularData.twist_pow_eq_one` is its
+specialization at `k = ℂ`. -/
+theorem twist_pow_eq_one :
+    ∃ N : ℕ, 0 < N ∧ ∀ i : SimpleClasses C, tMatrix k C i i ^ N = 1 := by
   sorry
 
 end TauCetiRoadmap.BraidedFusionAndModularData.GeneralField
