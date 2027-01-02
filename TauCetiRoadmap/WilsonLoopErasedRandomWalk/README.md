@@ -15,8 +15,9 @@ from $x$ stopped at $y$. In particular, reversing the erased list gives
 the law obtained by starting at $y$ and stopping at $x$.
 
 Mathlib supplies paths and their uniqueness in trees. Tau Ceti supplies
-the network, walk law, finite mean hitting times and weighted spanning
-tree law. Layer 1 identifies chronological erasure on graph walks.
+the network, walk law, occupation measure, finite mean hitting times
+and weighted spanning tree law. Layer 1 identifies chronological erasure
+on graph walks.
 Layer 2 calculates a path probability by summing over erased loops.
 Layer 3 multiplies the path probabilities to get the tree law.
 Layer 4 reads the path in either direction.
@@ -55,12 +56,11 @@ word, and acts as the identity on lists without repetitions.
 
 For every `G.Walk` $p$ identify $\mathrm{LE}(p.\mathrm{support})$ with
 `p.reverse.bypass.reverse.support` (`chronological`).
-Mathlib's `bypass` recurses on the suffix first. The proof in
-[Suggested.lean](Suggested.lean) inducts on the reversed walk.
+Mathlib's `bypass` recurses on the suffix first. Induct on the reversed walk.
 On a repeat the suffix retained by `dropUntil` reverses to a simple
 prefix ending at the repeated vertex, exactly the prefix kept by `push`.
 Also prove that deleting consecutive repetitions preserves the answer
-(`erase_stays`). Both results are proved in the prototype.
+(`erase_stays`).
 
 Prove the equivalent last-visit rule used below. On a nonempty word with
 first vertex $x$, output $x$ followed by $\mathrm{LE}$ of the suffix
@@ -72,16 +72,14 @@ of that suffix above it. This is the deterministic rule of LP §4.1.
 
 **Check.** The walk $0,1,2,0,3,1,4$ in the complete graph on five
 vertices erases to $0,3,1,4$. A direct `bypass` gives $0,1,4$.
-The theorem `order_matters` evaluates both orders on this walk.
 
 ### 1.2 Stopping on the first hit
 
 For any $S\subseteq V$, take all vertices up to **and including**
 time $\tau_S$ (`stopped`), with the empty list on a miss. Return their
 chronological erasure (`lerw`). Prove measurability on all inputs,
-including $S=\varnothing$ (`measurable_lerw`). The prototype partitions
-by the first hit time and reads a fixed list of coordinates on each
-finite part.
+including $S=\varnothing$ (`measurable_lerw`). Partition by the first
+hit time and read a fixed list of coordinates on each finite part.
 
 For nonempty $S$, prove that under $\mathbf P_x$ almost surely the
 output is a simple path from $x$ to some $y\in S$, with every earlier
@@ -100,18 +98,25 @@ almost surely. This includes a root of weight zero.
 
 ### 2.1 Green products and adjacent transpositions
 
-Let $S$ be nonempty. Use the Green function counting visits strictly
-before absorption in $S$, including time zero outside $S$.
+Let $S$ be nonempty. For the coordinate process $X$ under $\mathbf P_x$,
+use Tau Ceti's `MeasureTheory.Measure.occupationMeasure` before $\tau_S$.
+Define `green` as its real mass at the singleton $\{y\}$. By
+`occupationMeasure_apply_singleton` this gives (`green_eq_tsum`)
 $$
  G_S(x,y)=\sum_{n\ge0}\mathbf P_x(X_n=y,\ n<\tau_S).
 $$
-Prove summability (`green_summable`) and the interpretation as the
-expected number of visits. Bound the total count by $\tau_S$, whose
-mean is finite. For each start, reach any fixed member of $S$ in some
-number of steps with positive probability and use Tau Ceti's criterion
-for finite mean hitting time. Zero steps suffice if the start already
-belongs to $S$. In that case $\tau_S=0$ almost surely, even at a vertex
-of zero weight, and all summands vanish. Thus `green` converges.
+Indeed, $n<\tau_S$ means $X_j\notin S$ for every $0\le j\le n$.
+The count includes time zero outside $S$ and excludes the hitting step.
+Use `occupationMeasure_apply_eq_lintegral_encard` for the expected visit
+count and `occupationMeasure_univ` for the total mass $\mathbf E_x\tau_S$.
+
+Prove summability (`green_summable`) by bounding the singleton mass by
+this total mass **before** converting to real numbers. From each start,
+reach a fixed member of $S$ in some number of steps with positive
+probability and use Tau Ceti's criterion for finite mean hitting time.
+Zero steps suffice if the start already belongs to $S$. In that case
+$\tau_S=0$ almost surely, even at a vertex of zero weight, and all
+summands vanish.
 Show $G_S(x,x)\ge1$ outside $S$ and $G_S(x,y)=0$ if either input is in $S$.
 
 For any vertex list $l=(v_1,\ldots,v_k)$ define `factors` by
@@ -143,7 +148,7 @@ finite-dimensional chain probabilities on consecutive times and
 reindex nonnegative sums over words, counting the shared endpoint
 just once.
 
-*Needs:* Tau Ceti finite mean hitting time, reachability and cylinder probabilities, Mathlib nonnegative series and list permutations.
+*Needs:* §1.2, Tau Ceti occupation measures, finite mean hitting time, reachability and cylinder probabilities, Mathlib nonnegative series and list permutations.
 
 **Check.** In the unit triangle with $S=\{2\}$, the chance of returning
 to $0$ before absorption after time zero is $1/4$. Thus $G_S(0,0)=4/3$.
@@ -199,9 +204,8 @@ schedule amounts to an extra trivial step. This is LP §4.1 with the
 independent paths drawn in advance.
 
 Prove measurability of the output for any finite list of starts
-(`measurable_wilson`). The prototype inducts by appending one start
-at a time, partitions by the current finite state and uses
-`measurable_lerw` for each fixed target.
+(`measurable_wilson`). Append one start at a time, partition by the
+current finite state and use `measurable_lerw` for each fixed target.
 
 For a schedule, prove that almost surely every step stops at finite
 time and the final vertices and edges form a spanning tree of $G$
@@ -260,8 +264,7 @@ $$
 Deduce independence in law of the deterministic order and the root
 (`independent_of_order`), and equality in law with the first-entrance
 tree of one walk from any vertex (`same_as_first_entrance`).
-The latter uses Tau Ceti's Aldous–Broder theorem. The prototype proves
-both deductions from `wilson_law`.
+The latter uses Tau Ceti's Aldous–Broder theorem.
 
 *Needs:* §§2.1–2.2, 3.1, Tau Ceti network transition formula, tree masses and Aldous–Broder theorem, Mathlib uniqueness of paths in a tree and finite product measures.
 
@@ -283,14 +286,15 @@ the endpoints (`branch_reverse`).
 Take root $y$ and put $x$ first by `schedule_first`. Almost surely the first
 erased path is exactly the branch from $x$ to $y$ in the final tree,
 since later steps keep every one of its edges. Apply §3.2 and project
-the product law to the $x$ coordinate to prove (`branch_law`)
+the product law to the $x$ coordinate to prove `branch_law`
+(LP §4.1, Corollary 4.3, p. 101).
 $$
  \mathrm{Law}_{T\sim N.\mathrm{ust}}(\mathrm{branch}(x,y,T))
  =\mathrm{Law}_{\mathbf P_x}(\mathrm{lerw}(\{y\},X)).
 $$
-Deduce that the reversal of the list on the right has the law of
-$\mathrm{lerw}(\{x\},X)$ under $\mathbf P_y$ (`reversible`). The
-prototype proves this implication by mapping the tree law twice.
+Map the tree law in both directions and use `branch_reverse`. The
+reversal of the list on the right has the law of $\mathrm{lerw}(\{x\},X)$
+under $\mathbf P_y$ (`reversible`, LP §4.1, Corollary 4.4, p. 102).
 Both conclusions include $x=y$.
 
 *Needs:* §§1.2, 3.1–3.2, Tau Ceti measurable lists, Mathlib reversal, uniqueness of paths and pushforwards.
@@ -354,6 +358,16 @@ limits and identification with SLE are outside its scope.
   In the latter namespace use `meanHittingTime_def` and
   `meanHittingTime_dirac_ne_top` with the finite-state reachability
   criterion of §2.1.
+- In `MeasureTheory.Measure` use `occupationMeasure` for the coordinate
+  process and `Function.hittingAfter` starting at zero. Each coordinate
+  is measurable, as are the survival events by measurability of the
+  hitting time. Use `occupationMeasure_apply_singleton` for the series,
+  `occupationMeasure_apply_eq_lintegral_encard` for the visit count and
+  `occupationMeasure_univ` with `ProbabilityTheory.Kernel.meanHittingTime_def`
+  for the total mass. For the diagonal check in §2.1,
+  `markovChainLaw_setOf_lt_encard_before_hittingAfter` gives the geometric
+  tail of the number of visits from a starting vertex outside $S$ back
+  to itself before absorption.
 - Use `TauCeti.instDiscreteMeasurableSpaceList` on countable spaces
   with measurable singletons and `TauCeti.measurable_list_map` to
   read a fixed list of coordinates.
@@ -365,6 +379,9 @@ limits and identification with SLE are outside its scope.
 
 ### From Mathlib
 
+Use `Function.hittingAfter_le_iff` for the survival event,
+`ENNReal.tsum_toReal_eq` for the series of finite terms and
+`ENNReal.summable_toReal` when the total mass is finite.
 Use `List.Perm` and `List.destutter`, `Function.hittingAfter`,
 `SimpleGraph.Walk.bypass`, `bypass_isPath`, `support_reverse`,
 `IsPath.reverse` and `SimpleGraph.IsTree.existsUnique_path`.
@@ -375,10 +392,12 @@ and `MeasureTheory.Measure.map_map` for composition of the path laws.
 ## References
 
 - **LP.** Russell Lyons and Yuval Peres, [*Probability on Trees and
-  Networks*, draft of 29 July 2013](https://www.stat.berkeley.edu/~aldous/206-SNET/Papers/lyons_peres.pdf#page=117),
-  §4.1, Theorem 4.1, pp. 106–107. The statement covers general finite
+  Networks*](https://rdlyons.pages.iu.edu/prbtree/), Cambridge University
+  Press, 2016, §4.1. In the authors' hardback version of 8 November 2016
+  see p. 97 for loop erasure, Wilson's method and Theorem 4.1, and
+  pp. 101–102 for Corollaries 4.3–4.4. Theorem 4.1 covers finite
   irreducible chains. We take its conductance specialization and use
-  the proof by path probabilities below.
+  the path probability argument of L.
 - **L.** Gregory F. Lawler, [*Topics in loop measures and the loop-erased
   walk*, lecture notes of 22 March 2017](https://www.math.uchicago.edu/~lawler/fall16.pdf#page=11),
   §3, Propositions 3.1–3.4 and Exercise 3, on last visits, the boundary

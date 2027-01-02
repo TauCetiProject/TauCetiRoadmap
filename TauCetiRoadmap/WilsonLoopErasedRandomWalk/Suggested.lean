@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import TauCeti.Probability.Process.Occupation.Measure
 public import TauCeti.Probability.Process.PathLaw.Filtration
 public import TauCeti.MeasureTheory.MeasurableSpace.List
 public import TauCeti.Combinatorics.ElectricalNetwork.AldousBroder
@@ -104,7 +105,7 @@ def sample : (⊤ : SimpleGraph (Fin 5)).Walk 0 4 :=
   .cons (v := 0) (by decide) <| .cons (v := 3) (by decide) <|
   .cons (v := 1) (by decide) <| .cons (v := 4) (by decide) .nil
 
-/-- §1.1. Direct evaluation, independent of the general correspondence. -/
+/-- §1.1. Sanity check for the order of erasure on a walk in the complete graph. -/
 theorem order_matters :
     sample.support = [0, 1, 2, 0, 3, 1, 4] ∧
     sample.bypass.support = [0, 1, 4] ∧
@@ -212,11 +213,27 @@ theorem lerw_path (hN : N.graph.Connected) {S : Finset V} (hS : S.Nonempty) (x :
       p.IsPath ∧ (∀ z ∈ p.support.dropLast, z ∉ S) ∧ lerw S ω = p.support := by
   sorry
 
-/-- §2.1. Green function counting visits strictly before the first hit of S. -/
+/-- §2.1. Real mass at y of the occupation measure strictly before the first hit of S. -/
 def green (S : Finset V) (x y : V) : ℝ :=
-  ∑' n : ℕ, (trajectory N x).real {ω | ω n = y ∧ ∀ j ≤ n, ω j ∉ S}
+  ((trajectory N x).occupationMeasure (fun n ω => ω n)
+    (fun ω => Function.hittingAfter ω (S : Set V) 0)).real {y}
 
-/-- §2.1. Finiteness of the series defining the Green function. -/
+omit [DecidableEq V] in
+/-- §2.1. At time n the surviving words avoid S through n, including the last letter. -/
+theorem green_eq_tsum (S : Finset V) (x y : V) :
+    green N S x y = ∑' n : ℕ, (trajectory N x).real {ω | ω n = y ∧ ∀ j ≤ n, ω j ∉ S} := by
+  have : IsProbabilityMeasure (trajectory N x) := by unfold trajectory; infer_instance
+  rw [green, measureReal_def, Measure.occupationMeasure_apply_singleton
+    (fun n => (measurable_pi_apply n).aemeasurable),
+    ENNReal.tsum_toReal_eq (fun _ => measure_ne_top _ _)]
+  refine tsum_congr fun n => ?_
+  have avoid (ω : ℕ → V) :
+      (n : WithTop ℕ) < Function.hittingAfter ω (S : Set V) 0 ↔ ∀ j ≤ n, ω j ∉ S := by
+    rw [← not_le, Nat.cast_withTop, Function.hittingAfter_le_iff]
+    simp
+  simp only [avoid, measureReal_def]
+
+/-- §2.1. Summability of the visit probabilities on a connected network. -/
 theorem green_summable (hN : N.graph.Connected) {S : Finset V} (hS : S.Nonempty) (x y : V) :
     Summable (fun n : ℕ => (trajectory N x).real {ω | ω n = y ∧ ∀ j ≤ n, ω j ∉ S}) := by
   sorry
@@ -248,7 +265,7 @@ theorem lerw_mass (hN : N.graph.Connected) {S : Finset V} {x y : V}
 def input : Measure (V → ℕ → V) := Measure.pi (trajectory N)
 
 omit [DecidableEq V] in
-/-- §3.1. The input is a probability law, even on a disconnected network. -/
+/-- §3.1. Sanity check that the product is a probability law even without connectedness. -/
 theorem input_probability : IsProbabilityMeasure (input N) := by
   unfold input trajectory
   infer_instance
