@@ -6,10 +6,13 @@ rigidified inner twists, component groups, L-packets, enhancements normalized by
 tempered parameters, and local and global Arthur parameters. This roadmap defines these objects for
 a connected reductive group G over a local field F, archimedean or not and of any characteristic,
 each at the generality the papers use, and gives every definition the basic theorems and the Checks
-that pin down its meaning. It constructs no correspondence and asserts no conjecture: an assignment
-of parameters to representations, and an enhancement of it, are data subject to stated axioms.
+that pin down its meaning. A general assignment of parameters to representations and its
+enhancement are data subject to stated axioms. For tame regular semisimple elliptic parameters
+of unramified groups over p-adic fields, the dictionary identifies the enhancements with
+DeBacker–Reeder packet members on each pure inner form. It proves that inertia and the
+connected central character determine the parameter in this case.
 
-Three statements carry the roadmap. First, for nonarchimedean F, Frobenius-semisimple Weil–Deligne
+Three general statements guide the dictionary. First, for nonarchimedean F, Frobenius-semisimple Weil–Deligne
 parameters (ρ, N) with `Ad(ρ(w)) N = ‖w‖ N` and the parameters of `W_F × SL₂(ℂ)` that are
 algebraic on `SL₂(ℂ)` give the same set of Ĝ-conjugacy classes; for `GLₙ` this is Tau Ceti's
 Weil–Deligne parameter with its Frobenius-semisimplicity predicate. Second, if Kaletha's profinite
@@ -36,7 +39,8 @@ parabolic subgroups of the L-group and relevance. Layer 3 defines L-parameters i
 the coefficient-general parameters. Layer 4 defines centralizers, the four component groups and
 temperedness. Layer 5 defines Whittaker data, local Langlands assignments, L-packets and
 enhancements. Layer 6 defines local Arthur parameters and Layer 7 the formal global Arthur
-parameters of quasi-split classical groups.
+parameters of quasi-split classical groups. Layer 8 applies Layers 0–5 to tame inertia and
+the DeBacker–Reeder packet labels. SmoothRepresentationsOfLocalGroups supplies the representations.
 
 ## How to read the build
 
@@ -44,8 +48,9 @@ Layers are in build order; each section ends with a *Needs:* line naming exactly
 and its proof route use. Layers 0, 2, 3 and 4 hold over every local field. In Layer 1 the pure and
 extended pure inner twists hold over every local field and the rigid ones over local fields of
 characteristic zero, which is Kaletha's setting. Layer 5 inherits the hypotheses of the
-rigidification it uses. Layer 7 is global, over number fields. The proposed names of definitions
-are written in prose. The headline theorems are not statable against the pinned libraries, which
+rigidification it uses. Layer 7 is global, over number fields. Section 8.1 works in both characteristics. Sections 8.2–8.6 take finite extensions of ℚ_p. Section 8.1
+includes an illustrative Lean predicate for the Frobenius relation. Other proposed names
+are given in prose. The headline theorems are not statable against the pinned libraries, which
 have neither the L-group nor Kaletha's group u, so `Suggested.lean` declares nothing and says in
 its docstring what each headline lacks.
 
@@ -1364,7 +1369,159 @@ AutomorphicSpectralTheory
 EndoscopicTransferAndUnitaryTraceComparison §§10.26, 10.30, 11.0d–11.0e, 11.0g–11.0h;
 SmoothRepresentationsOfLocalGroups SR.5.2.
 
+## Layer 8: tame inertia and the DeBacker–Reeder L-packet labels
+
+In §8.1 let E be a nonarchimedean local field with residue field 𝔽_q. Start with
+E = 𝔽_q((t)), then consider finite extensions of ℚ_p. In §§8.2–8.6 use only the latter.
+Let G be a connected reductive group over E which splits over an unramified extension. Fix its quasi-split inner form, a pinned dual group Ĝ, a dual maximal torus T̂ and its absolute Weyl group W. In §§8.2–8.6 take G quasi-split and use its pure inner forms. In this layer E denotes the local field and F denotes arithmetic Frobenius.
+
+Write W_E, I_E and P_E for the Weil group, inertia and wild inertia. Choose a generator τ of tame inertia and an arithmetic Frobenius lift F, so FτF⁻¹ = τ^q modulo P_E. Write σ for the pinned action of F on Ĝ. Fix compatible roots of unity for the finite-torus duality and the identification of tame inertia. Use k = 𝔽̄_ℓ with ℓ ≠ p in the modular case. Use ℂ in the ordinary case and specify a field isomorphism when transporting the construction to ℚ̄_ℓ. Continuity conditions on inertia refer to finite image with open kernel.
+
+### 8.1 Geometric labels and the Frobenius convention
+
+**Evaluation on tame inertia.** In equal characteristic, Eteve compares the Genestier–Lafforgue
+parameter of a depth-zero representation with its Lusztig label (Definition 4.1.5 and
+Theorem 4.1.6). Evaluation at τ takes values in the conjugacy quotient T̂/W.
+Separate this operation from classifying the inertia maps themselves.
+
+For each coefficient field let S consist of the W-orbits of points s of T̂ of finite order
+prime to p for which σ(s) is W-conjugate to s^q. Prove finiteness by taking the union over W
+of the kernels of the isogenies q − wσ on T̂.
+
+Prove that S parametrizes the Ĝ-conjugacy classes of tame inertia maps with **semisimple**
+value at τ that extend to Weil cocycles. In characteristic zero finite image suffices.
+Over 𝔽̄_ℓ, semisimplicity of this value is equivalent to the cyclic image having order prime
+to ℓ. Indeed, diagonalize the value in a faithful representation and use that roots of unity
+in 𝔽̄_ℓ have order prime to ℓ. Conversely, if the order m is prime to ℓ, the polynomial
+X^m − 1 has distinct roots. Prove that the resulting semisimple class meets T̂ in one
+W-orbit. For a representative s in that orbit, an extension needs an element n of Ĝ satisfying
+
+    n σ(s) n⁻¹ = s^q .
+
+The following Lean predicate isolates the relation in the dual group after right multiplication by n. The pinned automorphism, the finite-order condition on s and the choice of q come from the Weil data.
+
+```lean
+namespace DepthZero
+
+def IsTameFrobenius {G : Type _} [Mul G] [Pow G Nat]
+    (q : Nat) (σ : G → G) (s n : G) : Prop :=
+  n * σ s = s ^ q * n
+
+end DepthZero
+```
+
+Conversely choose a normalizer lift of a suitable Weyl element and check the relations of W_E/P_E. This gives existence, without choosing a canonical extension.
+
+For any tame Weil cocycle with finite inertia image, prove that evaluation in the
+conjugacy quotient gives the W-orbit of the semisimple part of its value at τ.
+Indeed Jordan decomposition commutes with the pinned action and conjugation.
+Taking semisimple parts in the Frobenius relation puts this orbit in S. Show that
+in every algebraic representation the trace is unchanged on passing to the semisimple
+part, by restricting to each eigenspace and using unipotence. Conclude by Chevalley
+restriction and separation of semisimple classes. This defines the evaluation used
+in Eteve’s equal-characteristic diagram and in Fu’s mixed-characteristic comparison.
+It does not prove that a given parameter is tame.
+
+**Check.** For split GL₂ over 𝔽̄_ℓ with ℓ ≠ p take u = [[1,1],[0,1]]. Sending τ to u
+through the cyclic quotient of order ℓ gives an inertia map with open kernel.
+For n = diag(q,1), compute n u n⁻¹ = [[1,q],[0,1]] = u^q. This map extends, but u is
+nontrivial unipotent and cannot be conjugated into T̂. Its semisimple part is 1.
+The label of that part cannot distinguish this map from the trivial inertia map.
+
+*Needs:* §§0.1–0.4, 3.1, 3.3; ReductiveGroups §§4.1–4.3, 7.1–7.2, 7.5; ReductiveGroupsPartII §§RG2.5.1–RG2.5.2; ReductiveGroupsPartIII §§0.3, 0.5.
+
+### 8.2 Enhancements and pure inner forms
+
+Use characteristic zero. Let φ be a tame regular semisimple elliptic Langlands parameter in the sense of DeBacker–Reeder §4.1. Require that the full centralizer of φ(I_E) in Ĝ be a maximal torus. Conjugate it to T̂. Show that the commuting SL₂ acts trivially. Use geometric Frobenius Φ = F⁻¹ in their convention. Convert the cocycle explicitly by φ(Φ) = σ⁻¹(φ(F)⁻¹) for the group component.
+
+Let X = X_*(T) for the reference torus T of the quasi-split group. Write ϑ for the arithmetic action on X. Recover w from the normalizer part of the geometric Frobenius value using the Weyl anti-isomorphism of DeBacker–Reeder §4.1. Set d = wϑ. Prove that the action on T̂ of the full geometric Frobenius value has pullback d on X. Write d̂ for this action. Ellipticity means that (T̂^d̂)° equals the identity component of the pinned Frobenius invariants of Z(Ĝ).
+
+Identify the centralizer S_φ of §4.1 with the fixed subgroup T̂^d̂. Compute the pure inner component group C_φ = π₀(S_φ). Prove the isomorphism
+
+    torsion(X/(1−d)X) ≅ Irr(C_φ).
+
+Write X_w for the inverse image of the torsion subgroup in X. For λ ∈ X_w call the resulting character ρ_λ. Restrict it along the map from the fixed dual centre, and apply Kottwitz duality to get r(λ) ∈ H¹(E,G). Prove compatibility with the quotient by coroots and Frobenius coinvariants. For a class ω, define Irr(C_φ,ω) as the corresponding fibre. Keep the pure inner twist as part of the datum.
+
+*Needs:* §8.1; ReductiveGroups §§4.2–4.3, 7.5; ReductiveGroupsPartII §§RG2.1.5, RG2.5.1–RG2.5.2; §§1.1–1.2, 1.9, 3.1–3.2, 4.1; EndoscopicTransferAndUnitaryTraceComparison §§1.1–1.2, 1.11.
+
+**Check.** In PGL₂ over ℂ the class of diag(−1,1) has a torus as connected centralizer. The permutation matrix also centralizes the class. Replacing the full centralizer condition by a dimension test would admit this example.
+
+### 8.3 The torus character and its central restriction
+
+Construct the unramified torus with Frobenius action d on X. Identify its bounded subgroup modulo the first congruence subgroup with the corresponding finite torus. Pair the inertial point with that quotient, using the character convention of §8.1 and the finite torus duality of DeligneLusztigTheory §3.1. Identify the valuation quotient with X^d and split it by a uniformizer.
+
+Put Ĝ_ab = Ĝ/Ĝ_der. Prove that 1 − d̂ on T̂ ∩ Ĝ_der is an isogeny by ellipticity. Deduce the isomorphism of DeBacker–Reeder (16)
+
+    T̂/(1−d̂)T̂ ≅ Ĝ_ab/(1−σ⁻¹)Ĝ_ab .
+
+Lift the image of the geometric Frobenius component in the right quotient to a representative t in T̂ on the left. On μ ∈ X^d take the value μ(t). Combine this character with the bounded character. Prove independence of the representative and check the change of uniformizer against the change of reciprocity splitting. Prove equivariance for torus automorphisms and regularity from the full centralizer condition. Prove the depth-zero reciprocity formula for unramified tori by descent from a splitting field. Compare the norm on units and the valuation pairing on invariant cocharacters. Under this correspondence, identify the parameter of its restriction to Z(G)° with the projection of φ to Ĝ_ab. Check the reciprocity direction on the split one-dimensional torus.
+
+*Needs:* §8.2; ClassFieldTheory §7.1; EndoscopicTransferAndUnitaryTraceComparison §1.2; ReductiveGroupsPartII §RG2.3.2; DeligneLusztigTheory §§1.8, 3.1.
+
+### 8.4 Detecting inertia by specialization
+
+The proof of Fu, Lemma 5.1.1 (pp. 55–56, equations (5.3)–(5.11)), compares points of the
+finite Frobenius-fixed locus in T̂/W by reduction at infinitely many primes. Fu invokes
+[DL25] there for triviality on wild inertia. The criterion below instead compares character
+values and derives the wild-inertia step from the trace identities on all powers.
+
+Prove the following characteristic-zero criterion. Fix φ as in §8.2 and a second Weil cocycle ψ with finite inertia image. Write s for the inertial point of φ. Assume that values on inertia of the characters used below lie in a common number field. Use prime ideals of that field outside the denominators of these values. Assume that at infinitely many such primes the specialized characters of ψ agree on inertia with the tame map sending τ to the reduced point s. Use a faithful representation of Ĝ and a finite family of characters separating semisimple conjugacy classes. Require the agreement on all powers of representatives of the finite joint inertia image.
+
+Show that the two inertia maps are conjugate. For wild inertia apply the trace identities to all powers of each element. A nonzero algebraic number has only finitely many prime divisors. Lift the identities and use Newton identities and finite order in characteristic zero to conclude triviality. Then compare the values of both maps at τ by separation of semisimple classes. Check independence of a simultaneous change of tame generator and roots of unity.
+
+*Needs:* §§8.1–8.2; ReductiveGroupsPartIII §§0.3, 0.5.
+
+**Check.** The values 1 and −1 on the generator of a cyclic group of order two coincide after reduction at 2. Agreement in one residual characteristic alone does not give the lifting criterion.
+
+### 8.5 Uniqueness with the connected central character
+
+Fix φ as in §8.2. Write h for the projection Ĝ → Ĝ_ab, with Ĝ_ab identified with the dual of Z(G)°. Suppose ψ is a Weil cocycle with inertia conjugate to that of φ and [hψ] = [hφ] in H¹(W_E,Ĝ_ab). Prove that ψ and φ are conjugate, as in Fu Lemma 5.2.1.
+
+Align the two restrictions to inertia. Use surjectivity of h on T̂ to lift an abelian coboundary and make the projected Frobenius values equal without disturbing inertia. Write n = φ(F), x = ψ(F) for the group components. Then x n⁻¹ centralizes s^q. Since s has finite order prime to p, this centralizer equals T̂. Thus x n⁻¹ lies in T̂ ∩ Ĝ_der. On this torus the automorphism θ = Ad(n)σ has finite fixed group by ellipticity. Prove surjectivity of u ↦ u⁻¹θ(u) and use it to remove the discrepancy by conjugation. Verify the cocycles on both generators.
+
+*Needs:* §§0.3, 3.1, 8.2–8.3; ReductiveGroups §§4.2–4.3, 7.5.
+
+**Checks.** In GL₂ with θ exchanging the diagonal entries, u = diag(1,a) gives u⁻¹θ(u) = diag(a,a⁻¹). Drop ellipticity and take q > 2 and distinct split inertial eigenvalues fixed by q-power. The two Frobenius matrices 1 and diag(2,1/2) then have the same determinant and satisfy the same relation with inertia. They are not conjugate.
+
+### 8.6 DeBacker–Reeder L-packets on pure inner forms
+
+Fix a tame regular semisimple elliptic parameter φ as in §8.2. Use the torus character of §8.3.
+SmoothRepresentationsOfLocalGroups §§SR.6a.5–SR.6a.6 construct the descended cocycle u_λ and
+the compactly induced representation π_λ for each λ ∈ X_w. Use their equivalence criterion
+to index the representations on each pure inner form.
+
+For each ω let Π(φ,ω) consist of the classes [u_λ,π_λ] for r(λ) = ω under simultaneous
+transport of cocycle and representation. Show that ρ_λ ↦ [u_λ,π_λ] gives a well-defined
+bijection from Irr(C_φ,ω) to Π(φ,ω), as in DeBacker–Reeder Theorem 4.5.3. Indeed the kernel
+of the lattice map to enhancements is (1−d)X, exactly the relation on the inducing data.
+Check that the central restriction selects the same ω on both sides. Keep the pure twist
+in the equivalence relation of §5.2. If an assignment as in §5.2 agrees on these members,
+prove the inclusion in its fibre over φ. Equality with that entire fibre would also require
+exhaustion. The bijection here concerns the constructed family.
+
+Prove the following comparison for a member π. Let ψ be a Weil cocycle with finite inertia image
+satisfying the specialization hypotheses of §8.4 and the connected-central-character
+condition of §8.5. Use §8.4 to align inertia and §8.5 to identify ψ with φ up to conjugacy.
+SmoothRepresentationsOfLocalGroups §SR.6a.7 supplies the reduction of the finite type for
+applications of this criterion.
+
+For Fu Theorems 1.0.6 and 1.0.7, the comparison across coefficient fields, compatibility with
+the connected central character and the identification of modular inertia with the Lusztig
+label require independent proofs. For Theorem 1.0.6 take the unramified group and exclude
+primes dividing p times the order of the component group of Z(G). Both theorems use
+Assumptions 2.4.1 and 4.3.1. Neither the nearby-cycles comparison for shtukas nor twisted
+hyperbolic localization follows from these parameter calculations.
+
+*Needs:* §§5.2, 8.1–8.5; SmoothRepresentationsOfLocalGroups §§SR.6a.5–SR.6a.7.
+
+**Checks.** For split GL₁ recover the single character prescribed by reciprocity. For split GL₂ with d interchanging the two basis vectors, X/(1−d)X is infinite cyclic. Its torsion subgroup is zero, so the construction gives one member. Varying the unramified central data can still change the packet with inertia fixed.
+
 ## Downstream consumers
+
+SmoothRepresentationsOfLocalGroups §SR.6a.2 uses the semisimple labels of §8.1.
+Its §§SR.6a.5–SR.6a.6 use the lattice and the character of §§8.2–8.3 to construct the inducing
+pairs. Only then does §8.6 use §§SR.6a.5–SR.6a.7 to index the packet and compare parameters.
+The construction of the representations requires no packet bijection.
 
 The roadmaps that state narrower forms of these objects are compared with in Checks; they do not
 consume this one. Roadmaps stating the Kottwitz conjecture for local shtuka spaces
@@ -1384,7 +1541,11 @@ fields, assignments, also modulo pinned outer automorphisms, L-packets and enhan
 local Arthur parameters, with those of unitary groups as conjugate self-dual representations
 (Layer 6); and formal global Arthur parameters of quasi-split classical groups with their isobaric
 representations and localizations, and the sign of a conjugate self-dual cuspidal representation
-(Layer 7).
+(Layer 7). Layer 8 owns the tame inertia labels, the pure-inner-form enhancement fibres,
+the character of the unramified torus, and the parameter comparison for the explicitly
+constructed DeBacker–Reeder family. It makes no claim of stability or a general correspondence.
+SmoothRepresentationsOfLocalGroups §§SR.6a.5–SR.6a.6 own the compact induction and the
+equivalence of inducing data used in §8.6.
 
 It leaves to named roadmaps:
 
@@ -1474,6 +1635,8 @@ forms, *l-group-change-of-pinning*, *dual-centre-and-fundamental-group*, *l-grou
 §RG2.1.5 (`π₁(G)`). The construction of RG2.5 uses only the Galois group of the base field and is
 applied here over every local field and number field.
 
+Layer 8 uses §§RG2.1.5, RG2.3.2 and RG2.5.1–RG2.5.2 for the Kottwitz homomorphism, torus models and duality.
+
 ### From TauCetiRoadmap.ReductiveGroups
 
 §4.2 supplies the description of groups of multiplicative type for the image torus in §3.4.
@@ -1485,6 +1648,8 @@ subgroup schemes over a field, conjugacy over `ℂ`, Levi complements, parabolic
 arbitrary field*): inner twists of a connected reductive group over any field via `F^sep`, their
 equivalence, the bijection with `H¹(F, G_ad)`, the existence and uniqueness of the quasi-split
 inner form, and composition of inner twists.
+
+Layer 8 uses §§4.1–4.3, 7.1–7.2 and 7.5 for Jordan decomposition, tori, Weyl groups and semisimple centralizers.
 
 ### From TauCetiRoadmap.FlagVarieties
 
@@ -1506,6 +1671,9 @@ fields of characteristic 0), §1.9 (abelianization, and surjectivity from a fund
 §1.11 (Kottwitz's map), §10.26 (the parameter of a Langlands quotient formed block by block) and
 §10.30 (its identification with the classical correspondence), in §7.3, §§11.0d–11.0e and
 §§11.0g–11.0h (classifications used in §7.3), and §11.0e (agreement Check of §7.2).
+
+Layer 8 uses §§1.1–1.2 and 1.11 for nonabelian cohomology and Kottwitz duality in §8.2,
+and §1.2 for Tate–Nakayama duality in the torus character calculation of §8.3.
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
@@ -1547,6 +1715,8 @@ and 1.8.
 Layers 5, 8 and 9 (local duality and the Brauer invariant, local existence, the Weil group), in
 §§0.1 and 1.6.
 
+Layer 8 uses §7.1 for local reciprocity on units and the uniformizer convention in §8.3.
+
 ### From TauCetiRoadmap.ProfiniteCohomology
 
 Layer 7 (Shapiro's lemma), in §1.6.
@@ -1556,6 +1726,8 @@ Layer 7 (Shapiro's lemma), in §1.6.
 SR.0.4 (admissible representations), SR.2.3 (*whittaker-functionals*: generic characters,
 Whittaker data and Whittaker functionals over nonarchimedean fields), SR.5.2 (*wd-raw-parameters*,
 *classical-llc-normalization*: `rec`).
+
+Layer 8 uses §§SR.6a.5–SR.6a.7 for the inducing pairs, their equivalence criterion and the reduction of the finite type.
 
 ### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups
 
@@ -1588,7 +1760,19 @@ Layer 2 (Jacobson–Morozov and conjugacy of `sl₂`-triples), in §3.2.
 §3.1 (the centralizer of a tempered unitary parameter as a form-preserving centralizer, its
 component group and the central element `[−Id]`), agreement Check of §6.2.
 
+### From TauCetiRoadmap.DeligneLusztigTheory
+
+Layer 8 uses §§1.8 and 3.1 for finite torus labels and the lattice convention for their duality.
+
+### From TauCetiRoadmap.ReductiveGroupsPartIII
+
+Layer 8 uses §§0.3 and 0.5 for Chevalley restriction and separation of semisimple classes by characters.
+
 ## References
+
+- S. DeBacker and M. Reeder, [Depth-zero supercuspidal L-packets and their stability](https://annals.math.princeton.edu/wp-content/uploads/annals-v169-n3-p03.pdf), Annals of Mathematics 169 (2009), §§2.7–2.8 and 4.1–4.5, especially Theorem 4.5.3, pp. 832–833.
+- Arnaud Eteve, [Faisceaux monodromiques, théorie de Deligne-Lusztig, et cohomologie des champs de chtoucas en profondeur 0](https://webusers.imj-prg.fr/~jean-francois.dat/enseignement/memoires/theseArnaud.pdf), doctoral thesis, Sorbonne Université (2023), Definition 4.1.5, Theorem 4.1.6 and Corollary 4.8.4.
+- C. Fu, [Depth-zero local Langlands via shtukas in mixed characteristic](https://arxiv.org/abs/2610.16445v1), Theorem 1.0.7, §§2.1–2.2, 5.1–5.2 and Lemma 5.2.1, pp. 57–58.
 
 - K. Buzzard and T. Gee, [The conjectural connections between automorphic representations and
   Galois representations](https://doi.org/10.1017/CBO9781107446335.006), in *Automorphic Forms

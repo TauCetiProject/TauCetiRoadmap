@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "DeligneLusztigTheory"
+kind = "editorial"
+fp_rule = 1
+sections = 26
+digest = "28120f79ba32f5e16b862bad4ccda25aa7712ede2a2fac44b94c434444e5f646"
+note = "Layers 1 and 2 retain their complex coefficients, targets and dependencies. The overview and conventions now distinguish the modular coefficient rings of the new Layer 3."
