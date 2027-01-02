@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "QuantumHarmonicAnalysis"
+kind = "editorial"
+fp_rule = 1
+sections = 37
+digest = "ed4667d97c0a346f90875d354e4303ca338ee0437d2e19a99c24377ff482b3dd"
+note = "The overview covers Layers 6–10. The explicit dependencies in §§2.3 and 5.3 were already transitive. The Euclidean prototype illustrates the existing target of §1.6. Mathematical requirements of Layers 1–5 are unchanged."

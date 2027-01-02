@@ -1,6 +1,12 @@
 module
 
+import Mathlib.Analysis.InnerProductSpace.LinearPMap
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import TauCeti.Analysis.Fourier.STFT.Basic
+import TauCeti.MeasureTheory.Function.Lp.MaximalMultiplication.Basic
+import TauCeti.MeasureTheory.Group.AxB
+import TauCeti.MeasureTheory.Group.ModularCharacter
+import TauCeti.RepresentationTheory.Continuous.Unitary.AdmissibleWindows
 import TauCeti.Analysis.OperatorIdeal.Family.TraceClass.Positive
 import Mathlib.Topology.Algebra.PontryaginDual
 import Mathlib.MeasureTheory.Measure.Haar.Basic
@@ -17,6 +23,8 @@ import TauCeti.RepresentationTheory.ProjectiveRepresentation.Basic
 README.md is the definitive specification. These are sample interfaces, not an exhaustive
 checklist. The groups here use multiplicative notation, including the phase group.
 The trace class and the compact endpoint use the pinned Tau Ceti operator gauges.
+In Layers 6–10 the measure parameter is left Haar and its inverse is right Haar.
+The weighted trace is represented by a trace-class witness on the form domain.
 -/
 
 open MeasureTheory TauCeti TauCeti.OperatorIdealFamily InnerProductSpace
@@ -90,6 +98,7 @@ def HasProjectiveFormalDegree (D : Lift G H) (μ : Measure G) (d : ℝ) : Prop :
   0 < d ∧ ∀ v u : H, (∫⁻ x, ‖inner ℂ (D.U x v) u‖ₑ ^ 2 ∂μ) =
     ENNReal.ofReal (‖v‖ ^ 2 * ‖u‖ ^ 2 / d)
 
+/-- Sanity check on a genuine lift. -/
 theorem hasProjectiveFormalDegree_iff (π : ContRepresentation ℂ G H)
     (hπ : ∀ x v, π x v = D.U x v) :
     HasProjectiveFormalDegree D μ d ↔ π.HasFormalDegree μ d := sorry
@@ -98,7 +107,7 @@ theorem degree_smul_measure (hd : HasProjectiveFormalDegree D μ d) {c : ℝ} (h
     HasProjectiveFormalDegree D (ENNReal.ofReal c • μ) (d / c) := sorry
 
 variable [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G]
-  [SecondCountableTopology G] [BorelSpace G] [μ.IsHaarMeasure] [μ.Regular]
+  [SecondCountableTopology G] [BorelSpace G] [μ.IsHaarMeasure]
 
 /-- One nonzero pair suffices for unimodular groups. -/
 theorem existsUnique_projectiveFormalDegree [μ.IsInvInvariant]
@@ -136,6 +145,18 @@ structure Parity (D : Lift X H) where
   reflect : ∀ x, P * D.U x * P = D.U x⁻¹
 
 def reflect (P : StrongUnitary ℂ H) (A : B) : B := P.toCLM ∘L A ∘L P.toCLM
+
+section Euclidean
+
+/-- §1.6. The uncentered Euclidean model realizes all three inputs. -/
+theorem exists_shift_model (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] :
+    ∃ D : Lift (Multiplicative (E × E)) (Lp ℂ 2 (volume : Measure E)),
+      (∀ z : E × E, ∀ f, D.U (Multiplicative.ofAdd z) f = TauCeti.TimeFrequencyAnalysis.shift z f) ∧
+      Moyal D ((volume : Measure (E × E)).map Multiplicative.ofAdd) ∧
+      Duality D ∧ Nonempty (Parity D) := sorry
+
+end Euclidean
 
 def starPair (D : Lift X H) (R : Parity D) (T A : S) : X → ℂ :=
   correlation D T (reflect R.P A.toContinuousLinearMap)
@@ -246,6 +267,154 @@ theorem berezin_injective_iff (h : Moyal D μ) (hd : Duality D) (T : S) :
 theorem compact_iff_berezin (h : Moyal D μ) (hd : Duality D) (R : Parity D)
     (T : S) (ht : ∀ ξ, fw D T ξ ≠ 0) (A : B) (ha : Continuous (fun x => translate D x A)) :
     IsCompactOperator A ↔ Filter.Tendsto (berezin D T A) (Filter.cocompact X) (nhds 0) := sorry
+
+section RightHaar
+
+variable [MeasurableSpace G] {ν : Measure G} {U : Lift G H} {C D₀ : H →ₗ.[ℂ] H}
+
+/-- §6.1. Right-Haar coefficients and the unreflected correlation of §1.3. -/
+def rightCoeff (U : Lift G H) (w u : H) (x : G) : ℂ := inner ℂ w (U.U x u)
+
+def overlap (U : Lift G H) (T : S) (A : B) (x : G) : ℂ :=
+  correlation U T A x⁻¹
+
+/-- Orthogonality data usable independently of their construction. -/
+structure WindowData (U : Lift G H) (ν : Measure G) (C : H →ₗ.[ℂ] H) : Prop where
+  selfAdjoint : IsSelfAdjoint C
+  positive (w : C.domain) : 0 ≤ (inner ℂ (C w) (w : H)).re
+  dense : Dense (C.domain : Set H)
+  injective : Function.Injective C.toFun
+  criterion (w u : H) (hu : u ≠ 0) : MemLp (rightCoeff U w u) 2 ν.inv ↔ w ∈ C.domain
+  orthogonality (w v : C.domain) (u t : H) :
+    (∫ x, rightCoeff U w u x * conj (rightCoeff U v t x) ∂ν.inv) =
+      inner ℂ t u * inner ℂ (C w) (C v)
+
+/-- Domain and value are specified in both directions. -/
+def InverseGraph (C D₀ : H →ₗ.[ℂ] H) : Prop :=
+  ∀ u v : H, (u, v) ∈ C.graph ↔ (v, u) ∈ D₀.graph
+
+/-- §7.1. The form specifies the entire bounded extension, including the zero case. -/
+def HasWeight (C : H →ₗ.[ℂ] H) (A : B) (R : S) : Prop :=
+  ∀ u v : C.domain, inner ℂ (C u) (A (C v)) = inner ℂ (u : H) (R.toContinuousLinearMap v)
+
+theorem inverseGraph_iff (hC : WindowData U ν C) :
+    InverseGraph C D₀ ↔ D₀ = C.inverse := sorry
+
+theorem hasWeight_iff_graph (hC : WindowData U ν C) (A : B) (R : S) :
+    HasWeight C A R ↔ ∀ v : C.domain, (A (C v), R.toContinuousLinearMap v) ∈ C.graph := sorry
+
+/-- §7.2. Both vectors of a nonzero rank-one seed must be admissible. -/
+theorem rankOne_hasWeight_iff (hC : WindowData U ν C) {u v : H} (hu : u ≠ 0) (hv : v ≠ 0) :
+    (∃ R : S, HasWeight C (rankOne ℂ u v) R) ↔ u ∈ C.domain ∧ v ∈ C.domain := sorry
+
+variable [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G]
+  [SecondCountableTopology G] [BorelSpace G] [ν.IsHaarMeasure]
+
+/-- §6.3. The central extension is only needed in the construction. -/
+theorem exists_windowData (hirr : U.IsTopologicallyIrreducible) {w u : H}
+    (hw : w ≠ 0) (hu : u ≠ 0) (hsq : MemLp (rightCoeff U w u) 2 ν.inv) :
+    ∃! C : H →ₗ.[ℂ] H, WindowData U ν C := sorry
+
+/-- §6.2. Graph membership includes invariance of the domain. -/
+theorem windowData_covariance (hC : WindowData U ν C) (x : G) (v : C.domain) :
+    (U.U x v, (Real.sqrt (Measure.modularCharacter x) : ℂ) • U.U x (C v)) ∈ C.graph := sorry
+
+/-- §6.4. Recover scalar normalization on the whole space. -/
+theorem windowData_scalar (hC : WindowData U ν C) [ν.IsInvInvariant]
+    {d : ℝ} (hd : HasProjectiveFormalDegree U ν d) :
+    C.domain = ⊤ ∧ ∀ u : C.domain, C u = ((Real.sqrt d)⁻¹ : ℂ) • (u : H) := sorry
+
+/-- §7.3. The test uses just one nonzero signal. -/
+theorem positive_hasWeight_iff (hC : WindowData U ν C) {A : B} (ha : A.IsPositive)
+    {u : H} (hu : u ≠ 0) :
+    (∃ R : S, HasWeight C A R) ↔
+      Integrable (fun x ↦ inner ℂ (U.U x u) (A (U.U x u))) ν.inv := sorry
+
+/-- §8.1. The bounded seed need not have finite ordinary trace. -/
+theorem overlap_integral (hC : WindowData U ν C) {A : B} {R : S}
+    (hR : HasWeight C A R) (T : S) :
+    Integrable (overlap U T A) ν.inv ∧
+      (∫ x, ‖overlap U T A x‖ ∂ν.inv) ≤ ‖T‖ * ‖R‖ ∧
+      (∫ x, overlap U T A x ∂ν.inv) = traceClassTraceCLM ℂ H T * traceClassTraceCLM ℂ H R := sorry
+
+/-- §8.2. The averaging integral and the integral of the weight use opposite Haar measures. -/
+theorem integrated_weight (hC : WindowData U ν C) {A : B} {R : S}
+    (hR : HasWeight C A R) {f : G → ℂ} (hl : Integrable f ν) (hr : Integrable f ν.inv) :
+    ∃ (M : B) (W : S), (∀ u, M u = ∫ x, f x • translate U x⁻¹ A u ∂ν.inv) ∧
+      HasWeight C M W ∧
+      (∀ u, W.toContinuousLinearMap u = ∫ x, f x • translate U x⁻¹ R.toContinuousLinearMap u ∂ν) ∧
+      traceClassTraceCLM ℂ H W = (∫ x, f x ∂ν) * traceClassTraceCLM ℂ H R := sorry
+
+/-- §8.2. For a nonzero positive seed, the left mass is necessary as well. -/
+theorem average_hasWeight_iff (hC : WindowData U ν C) {A M : B} {R : S}
+    (ha : A.IsPositive) (hne : A ≠ 0) (hR : HasWeight C A R)
+    {f : G → ℝ} (hr : Integrable f ν.inv) (hp : ∀ᵐ x ∂ν.inv, 0 ≤ f x)
+    (hM : ∀ u, M u = ∫ x, f x • translate U x⁻¹ A u ∂ν.inv) :
+    (∃ W : S, HasWeight C M W) ↔ Integrable f ν := sorry
+
+/-- §8.3. The two endpoint constants control the finite exponent estimate. -/
+theorem overlap_memLp (hC : WindowData U ν C) {A R : S}
+    (hR : HasWeight C A.toContinuousLinearMap R)
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp : p ≠ ∞) (T : SchattenClass ℂ p H H) :
+    let b := fun x ↦ (T.toContinuousLinearMap ∘L translate U x⁻¹ A.toContinuousLinearMap).trace
+    MemLp b p ν.inv ∧ (eLpNorm b p ν.inv).toReal ≤
+      ‖T‖ * ‖A‖ ^ (1 - p.toReal⁻¹) * ‖R‖ ^ p.toReal⁻¹ := sorry
+
+/-- §8.4. The Hilbert–Schmidt extension agrees on the entire window domain. -/
+theorem star_comp_hasWeight_iff (hC : WindowData U ν C) (A : B) :
+    (∃ R : S, HasWeight C (A.adjoint ∘L A) R) ↔
+      ∃ K : SchattenClass ℂ 2 H H, ∀ u : C.domain, A (C u) = K.toContinuousLinearMap u := sorry
+
+/-- §9.1. This formula only applies the inverse to vectors on its domain.
+The cancellation of the modular factor gives the left measure in the integral. -/
+def FormQuantizes (U : Lift G H) (ν : Measure G) (D₀ : H →ₗ.[ℂ] H)
+    (R : S) (Q : Lp ℂ ∞ ν.inv →L[ℂ] (B)) : Prop :=
+  ∀ (f : Lp ℂ ∞ ν.inv) (u v : D₀.domain),
+    let a := fun x ↦ f x * inner ℂ (U.U x (D₀ v)) (R.toContinuousLinearMap (U.U x (D₀ u)))
+    Integrable a ν ∧ inner ℂ (v : H) (Q f u) = ∫ x, a x ∂ν
+
+theorem exists_formQuantization (hC : WindowData U ν C) (hi : InverseGraph C D₀) (R : S) :
+    ∃ Q : Lp ℂ ∞ ν.inv →L[ℂ] (B), FormQuantizes U ν D₀ R Q ∧ ‖Q‖ ≤ ‖R‖ ∧
+      ∀ f, (∀ᵐ x ∂ν.inv, f x = 1) → Q f = traceClassTraceCLM ℂ H R • (1 : B) := sorry
+
+/-- §9.2. The normal map uses the right-translation action on masks. -/
+theorem unique_form_seed [TopologicalSpace.SeparableSpace H] (hC : WindowData U ν C)
+    (hi : InverseGraph C D₀) (Q : Lp ℂ ∞ ν.inv →L[ℂ] (B))
+    (hn : ∃ L : S →L[ℂ] Lp ℂ 1 ν.inv, ∀ T f,
+      (T.toContinuousLinearMap ∘L Q f).trace = ∫ x, f x * L T x ∂ν.inv)
+    (hp : ∀ f, (∀ᵐ x ∂ν.inv, f x ∈ Set.range (fun t : ℝ≥0 => (t : ℂ))) → (Q f).IsPositive)
+    (hu : ∀ f, (∀ᵐ x ∂ν.inv, f x = 1) → Q f = 1)
+    (hc : ∀ x (f g : Lp ℂ ∞ ν.inv), (∀ᵐ y ∂ν.inv, g y = f (y * x⁻¹)) →
+      Q g = translate U x⁻¹ (Q f)) :
+    ∃! R : S, R.toContinuousLinearMap.IsPositive ∧ traceClassTraceCLM ℂ H R = 1 ∧
+      FormQuantizes U ν D₀ R Q := sorry
+
+/-- §9.3. Right volume times ordinary trace gives the localization trace. -/
+theorem exists_localization (hC : WindowData U ν C) {A R : S}
+    (ha : A.toContinuousLinearMap.IsPositive) (hR : HasWeight C A.toContinuousLinearMap R)
+    (hn : traceClassTraceCLM ℂ H R = 1) {Ω : Set G} (ho : MeasurableSet Ω)
+    (hf : ν.inv Ω ≠ ∞) :
+    ∃ E : S, (∀ u, E.toContinuousLinearMap u = ∫ x in Ω,
+      translate U x⁻¹ A.toContinuousLinearMap u ∂ν.inv) ∧
+      E.toContinuousLinearMap.IsPositive ∧ ‖E.toContinuousLinearMap‖ ≤ 1 ∧
+      traceClassTraceCLM ℂ H E = (ν.inv Ω).toReal * traceClassTraceCLM ℂ H A := sorry
+
+end RightHaar
+
+section Affine
+
+local notation "ρ" => Measure.restrict (volume : Measure ℝ) (Set.Ioi 0)
+local notation "H₊" => Lp ℂ 2 ρ
+
+/-- §§10.1–10.2. The positive-frequency model uses Lebesgue measure on the half-line. -/
+theorem exists_affine_model :
+    ∃ U : Lift TauCeti.AxB H₊, U.IsTopologicallyIrreducible ∧ (∀ g h, U.m g h = 1) ∧
+      (∀ g f, ∀ᵐ ξ ∂ρ, U.U g f ξ = (Real.sqrt g.a : ℂ) *
+        (Real.fourierChar (-g.b * ξ) : ℂ) * f (g.a * ξ)) ∧
+      WindowData U volume (Lp.maximalMultiplication (E := ℂ) 2 ρ
+        (fun ξ ↦ (Real.sqrt ξ : ℂ)⁻¹)) := sorry
+
+end Affine
 
 end
 end TauCetiRoadmap.QuantumHarmonicAnalysis
