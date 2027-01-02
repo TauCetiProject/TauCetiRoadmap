@@ -894,9 +894,11 @@ both. It is used for probability measures.
   (Chord interpolants on refining grids lie above `φ` and decrease, so they do not serve.) Each
   `∫ φ_n` is ordered by the hypothesis and equal means; pass to the limit by monotone
   convergence applied to `φ_n − φ_1 ≥ 0`.
-- Strong form: the same approximation with `φ` only `ν`-integrable: `φ ≥ ℓ` makes the negative
-  part `μ`-integrable, and the monotone limit bounds `∫ φ⁺ dμ` by `∫ φ dν − ∫ ℓ dν` plus the
-  affine terms.
+- Strong form: the same approximation with `φ` only `ν`-integrable. Let `ℓ = φ_1`, the first
+  supporting line, which is affine, hence integrable for `μ` and `ν`. Then `φ ≥ ℓ` makes the
+  negative part of `φ` `μ`-integrable, and the monotone limit gives
+  `∫ (φ − ℓ) dμ ≤ ∫ φ dν − ∫ ℓ dν`, so `φ` is `μ`-integrable; since `∫ ℓ dμ = ∫ ℓ dν`,
+  `∫ φ dμ ≤ ∫ φ dν`.
 
 *Needs:* monotone convergence, Mathlib's convexity slopes.
 
