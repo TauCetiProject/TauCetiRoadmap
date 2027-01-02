@@ -853,6 +853,55 @@ idealKernel_intCast, and AbelianScheme.invariantDifferentialAction.
 - Over a base of characteristic `p` with `g > 0`, `[p]^* = p = 0` on `ω_A` although `[p] ≠ 0`, so
   the action on `ω_A` does not determine an endomorphism.
 
+### A1.10 The isomorphism locus of a homomorphism
+
+Prove isomorphismLocus. Let `A, B` be abelian schemes over a scheme `S` and `f : A → B` a homomorphism,
+and let `U_f ⊆ S` be the set of points `s` at which the fibre `f_s : A_s → B_s` over the residue field
+`κ(s)` is an isomorphism. (1) `U_f` is open, and `f` is an isomorphism over `U_f`: its base change along
+every morphism `T → S` with image in `U_f` is an isomorphism. (2) `U_f` is also closed; so over a
+connected base `f` is an isomorphism as soon as one fibre `f_s` is. No Noetherian hypothesis, no
+reducedness and no equality of relative dimensions is assumed. The proof of (1): the kernel `K` of `f`
+is a closed subgroup scheme of `A`, proper over `S`. The quasi-finite locus of `K → S` is open (Mathlib
+`AlgebraicGeometry.Scheme.Hom.isOpen_quasiFiniteAt`), so the set `U₀` of points over which `K` is
+quasi-finite, the complement of the image of its closed complement under the proper `K → S`, is open,
+and `K` is finite over `U₀` (Mathlib `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`).
+Its algebra is a finite `O_(U₀)`-module split by the zero section, so by Nakayama's lemma the set
+`U ⊆ U₀` where its fibre rank is `1` is open, and over `U` the zero section of `K` is an isomorphism;
+there `f` is a proper monomorphism, hence a closed immersion (EGA IV₄, Corollaire 18.12.6, p. 182). On
+the open `U′ ⊆ U` where the relative dimensions of `A` and `B` agree (A1.1), each `f_s` is a closed
+immersion of smooth connected schemes of the same dimension, hence an isomorphism; conversely a point
+with `f_s` an isomorphism has trivial `K_s` and equal dimensions, so it lies in `U′`, and `U′ = U_f`.
+Over `U_f`, `f` is finite and of finite presentation and `A` is flat, so `f` is flat by the fibrewise
+criterion (Tau Ceti `AlgebraicGeometry.Scheme.Hom.flat_of_flat_pullback_fiberι`) and an isomorphism
+(EGA IV₄, Corollaire 17.9.5, p. 80). The proof of (2): for `S` locally Noetherian, a specialisation
+`s′ ⇝ s` with `s′ ∈ U_f` is realised by a morphism `Spec R → S` from a discrete valuation ring (Stacks,
+Lemma 28.5.10, Tag 054F); over `Spec R` the inverse of `f` on the generic fibre extends to a
+homomorphism (A1.8 (2)), and both composites are the identity by the uniqueness there, so `f_s` becomes
+an isomorphism after a field extension and is one (Mathlib
+`AlgebraicGeometry.descendsAlong_isomorphisms_surjective_inf_flat_inf_quasicompact`). An open subset of
+a locally Noetherian scheme that is stable under specialisation is closed: on a Noetherian affine open,
+a point of its closure specialises the generic point of one of the finitely many irreducible components
+of the open subset. A general base reduces to a Noetherian one by Noetherian approximation
+(SchemeAndStackFoundations §0.9), `A`, `B` and `f` being of finite presentation and `U_f` the preimage of
+the corresponding locus, since being an isomorphism on a fibre is insensitive to field extension. The
+same locus is the set of points `s` over which the fibre of `B` lies in Tau Ceti's iso locus
+`AlgebraicGeometry.Scheme.Hom.isoLocus` of the scheme morphism of `f`. `Suggested.lean` states (1) and
+(2) as `AbelianScheme.isClopen_setOf_isIso_baseChange`. *Needs:* A1.1, A1.8; SchemeAndStackFoundations
+§0.9; Mathlib `AlgebraicGeometry.Scheme.Hom.isOpen_quasiFiniteAt`,
+`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`,
+`AlgebraicGeometry.descendsAlong_isomorphisms_surjective_inf_flat_inf_quasicompact`; Tau Ceti
+`AlgebraicGeometry.Scheme.Hom.flat_of_flat_pullback_fiberι`, `AlgebraicGeometry.Scheme.Hom.isoLocus`.
+
+**Checks.**
+
+- For `f = id`, `U_f = S`.
+- For `f = [n]` with `n ≠ ±1` on an abelian scheme of positive relative dimension, `U_f = ∅`; on the
+  abelian scheme `S` of relative dimension `0`, `U_f = S` for every `n`, `n = p` included.
+- On `S = Spec k ⊔ Spec k` with `A = B` an elliptic curve on the first copy and the identity scheme on
+  the second, `[2]` has `U_f` the second copy: open and closed, neither empty nor `S`.
+- Properness is needed for (2): multiplication by `p` on `𝔾_a` over `ℤ_(p)` is an isomorphism exactly
+  on the generic fibre, an open set that is not closed.
+
 ### Examples
 
 For `E/K` and `L = O(0)`: `[2]^*L ≅ L⁴` because `O(0)` is symmetric, while for the antisymmetric
@@ -1189,6 +1238,80 @@ Layer E.
   `ρ = 1`.
 - In characteristic zero, if `End(E_{K̄}) = ℤ`, then `ρ(E × E) = 3`
   (the two factor classes and the diagonal), not `2`.
+
+### A2.11 The duality locus
+
+Prove dualityLocus. Let `A, B` be abelian schemes over a scheme `S` and `P` a line bundle on `A ×_S B`
+whose restrictions to `A ×_S 0` and to `0 ×_S B` are trivial, for instance one whose class is
+biadditive; rigidify it along both zero sections, the two trivialisations agreeing at `(0, 0)`. The
+classifying morphism `c_P : B → A^∨`, `b ↦ P|_(A × b)`, is a homomorphism. The set of `s ∈ S` at which
+`(c_P)_s : B_s → (A_s)^∨` is an isomorphism is open and closed, and `c_P` is an isomorphism over it. The
+proof: through its rigidification along `0 ×_S B`, `P` is a point over `B` of the rigidified Picard
+sheaf of `A` (A0.3 (2)) sending `0` to `0`; the fibres of `B` are connected, so it lies fibrewise in the
+identity component and defines `c_P : B → A^∨` (A2.2); `c_P` preserves the zero sections, hence is a
+homomorphism (A1.2 (1)); its formation commutes with base change (A2.2), so A1.10 applies to it. *Needs:*
+A0.3, A1.2, A1.10, A2.2.
+
+**Checks.**
+
+- For `B = A^∨` and the Poincaré bundle, `c_P` is the identity and the locus is `S`.
+- For `P` trivial and `A` of positive relative dimension, `c_P = 0` and the locus is empty.
+- For an elliptic curve `E` over `ℤ_(p)`, `B = E` and `P` the pullback of the Poincaré bundle along
+  `1 × (λ ∘ [p])`, `λ` the positive self-duality, `c_P = λ ∘ [p]`, of degree `p²` on both fibres, so the
+  locus is empty, while `P` itself has biadditive class.
+
+### A2.12 Biextensions by the multiplicative group
+
+Define Biextension X Y for commutative group schemes `X, Y` over a scheme `S`: a line bundle `L` on
+`X ×_S Y` with isomorphisms `L_(x+x′, y) ≅ L_(x, y) ⊗ L_(x′, y)` and `L_(x, y+y′) ≅ L_(x, y) ⊗ L_(x, y′)`
+of line bundles over the points `(x, x′, y)` of `X ×_S X ×_S Y` and `(x, y, y′)` of `X ×_S Y ×_S Y` (the
+two partial composition laws), each associative and commutative, compatible with each other (the two
+ways of decomposing `L_(x+x′, y+y′)` agree), and trivialised on the axes compatibly with the laws
+(SGA 7 I, Exposé VII, for biextensions of sheaves of groups by a group). A morphism of biextensions
+of `(X, Y)` is an isomorphism of line bundles respecting both laws. Biextensions pull back along pairs
+of homomorphisms, commute with base change, and are exchanged by `X ×_S Y ≅ Y ×_S X`. For an `S`-point
+`x` of `X`, the `𝔾_m`-torsor of frames of the restriction of `L` to `x × Y`, `𝔾_m` acting by scaling,
+with the group law given by the second partial law, is a commutative extension `1 → 𝔾_m → E_x → Y → 0`,
+the row extension at `x`.
+
+Prove biextensionCalculus. (1) For abelian schemes `X, Y` over any `S`, a line bundle `L` on `X ×_S Y`
+that is trivial on the axes and whose additivity bundles `(m × 1)^*L ⊗ p₁₃^*L^(−1) ⊗ p₂₃^*L^(−1)` on
+`X ×_S X ×_S Y` and `(1 × m)^*L ⊗ p₁₂^*L^(−1) ⊗ p₁₃^*L^(−1)` on `X ×_S Y ×_S Y` are trivial carries
+exactly one biextension structure with a given unit at the origin (a frame of `L` at `(0, 0)`, which the
+trivialisations of the structure on the axes are to give there); the morphisms between two
+biextensions of `(X, Y)` are the isomorphisms of their line bundles that respect the units at the
+origin, and there is at most one; so for biextensions `B` of `(X, Y)` and `C` of `(X′, Y′)` with `X` and
+`Y′` abelian schemes and homomorphisms `f : X → X′`, `g : Y′ → Y`, a morphism `(1 × g)^*B → (f × 1)^*C`
+exists exactly when the classes agree, `(1 × g)^*[B] = (f × 1)^*[C]`. The Mumford bundle of A2.3 and
+the Poincaré bundle of A2.2 are biextensions. (2) Row operations: a morphism `(1 × g)^*B ≅ (f × 1)^*C`
+identifies the row extension of `C` at `f x`, an extension of `Y′`, with the pullback along `g` of the
+row extension of `B` at `x`; the Baer sum of the row extensions at `x` and `x′` is the row extension at `x + x′`, through the
+first law; the row extension at `0` is split by the unit of the first law, and when `Hom(Y, 𝔾_m) = 0`
+this is its only splitting. (3) Lifting criterion: a point `y : T → Y` lifts to the row extension at
+`x` exactly when the line bundle `L_(x, y)` on `T` is trivial. The proof of (1): a structure is a
+trivialisation of each additivity bundle, normalised at the origin; units on `X ×_S X ×_S Y` and on
+`X ×_S Y ×_S Y` come from `S` (A0.3 (1), for these abelian schemes), so such a trivialisation is unique,
+and associativity, commutativity and compatibility hold, each being an identity between two
+trivialisations of one line bundle that agree at the origin; an isomorphism of line bundles respecting
+the units at the origin respects the laws for the same reason, and two such differ by a unit of
+`X ×_S Y` equal to `1` at the origin, hence by `1`. The Mumford bundle satisfies the identities of A2.3,
+and the additivity bundles of the Poincaré bundle are trivial by A2.2 and A2.3. (2) and (3) are the
+definitions of extensions, Baer sums and splittings read through the laws, with the torsors of
+SchemeAndStackFoundations §1.15; a second splitting at `0` differs from the first by a homomorphism
+`Y → 𝔾_m`. *Needs:* A0.3, A1.1, A1.2, A2.2, A2.3; SchemeAndStackFoundations §1.15.
+
+**Checks.**
+
+- The trivial line bundle with the identity laws is a biextension of every `(X, Y)`, whose row
+  extensions are all the split `𝔾_m × Y`.
+- On `E × E`, `E` an elliptic curve with origin `0`, the Mumford bundle
+  `m^*O(0) ⊗ p₁^*O(0)^(−1) ⊗ p₂^*O(0)^(−1)` is a biextension, the pullback of the Poincaré biextension
+  along `1 × φ_(O(0))` (A2.3).
+- Abelian schemes are needed in (1): for the constant groups `X = Y = ℤ` over `S`, every unit `u` of
+  `Γ(S, O_S)` gives the automorphism `(m, n) ↦ u^(mn)` of the trivial biextension, equal to `1` at the
+  origin, so morphisms are not unique when `S` has units other than `1`.
+- The uniqueness of the splitting needs `Hom(Y, 𝔾_m) = 0`: for `Y = 𝔾_m` and the trivial biextension,
+  the splittings of the row extension at `0` are `y ↦ (y^a, y)`, one for each `a ∈ ℤ`.
 
 ### Examples
 
@@ -1653,6 +1776,40 @@ extensions by `𝔾_m`, inseparable factors included, is not proved there and is
   point, and yields `L` of degree `1` with `[2]^*L ≅ M²`, where `M = (id, λ)^*P` has degree `2`. A
   splitting of the theta extension only over the geometric points of `E[2]` is a splitting over the
   trivial group and descends nothing.
+
+### A3.14 Line bundles with trivial pullback along an isogeny
+
+Prove isogenyPullbackCharacters. Let `f : A → B` be an isogeny of abelian schemes over a scheme `S` with
+kernel `H` (A3.1). The rigidified line bundles `M` on `B` whose pullback `f^*M` is trivial as a
+rigidified line bundle correspond bijectively and additively to the characters `χ : H → 𝔾_m`: the
+rigidified trivialisation of `f^*M` is unique, the sections of `M` over an open `V ⊆ B` are then the
+functions `F` on `f^(−1)(V)` with `F(v + h) = χ(h)·F(v)`, and the character `χ` so defined depends on
+nothing else; conversely a character `χ` descends the trivial bundle along the `H`-torsor `f`, with
+descent datum `χ` on `H ×_S A ≅ A ×_B A`. Every such `M` is a point of `ker f^∨`, and on these points the
+correspondence is the isomorphism `β : ker f^∨ ≅ H^D` of A3.5 with its fibre-coordinate convention. The
+proof: `f`, finite locally free and surjective, is an fpqc covering and an `H`-torsor in the sense of
+SchemeAndStackFoundations §1.15, with `A ×_B A ≅ H ×_S A` (A3.1); a descent datum on `O_A` along `f` is a
+unit on `H ×_S A` satisfying the cocycle condition; by A0.3 (1) for the abelian scheme `H ×_S A` over `H`
+that unit is pulled back from `H`, and the cocycle condition makes it a character; descent data on
+quasi-coherent modules along `f` are effective and morphisms descend (SchemeAndStackFoundations §1.1,
+`qcoh_fpqc_descent`), the module descended from `O_A` is invertible, local freeness of rank one
+descending along fpqc coverings (AlgebraicModuliForArithmeticGeometry §3.1, `finiteLocallyFreeDescent`),
+and it is rigidified along the zero section `f ∘ e_A` of `B`; two rigidified trivialisations of `f^*M`
+differ by a unit of `A` equal to `1` along zero, hence by `1` (A0.3 (1)). A rigidified `M` with `f^*M`
+trivial is determined by its descent datum, morphisms descending, and every character is `β` of a point
+of `ker f^∨` (A3.5), so every such `M` is that point.
+*Needs:* A0.3, A3.1, A3.5; SchemeAndStackFoundations §§1.1 and 1.15; AlgebraicModuliForArithmeticGeometry §3.1.
+
+**Checks.**
+
+- For `f = id`, `H = 0` and only the trivial bundle occurs.
+- For `f = [2]` on an elliptic curve `E` over an algebraically closed field of characteristic `≠ 2`, the
+  four characters of `E[2]` correspond to the four bundles `O([t] − [0])`, `t ∈ E[2]`, each with
+  `[2]^*O([t] − [0])` trivial.
+- Characters see nilpotents: for the relative Frobenius `F : E → E^(p)` of a supersingular elliptic curve
+  over a field `k` of characteristic `p`, `H = α_p` has only the trivial character over `k`, while over
+  `k[t]/(t²)` the character `h ↦ 1 + th` is nontrivial, so a nontrivial line bundle on `E^(p)` over
+  `k[t]/(t²)` becomes trivial on `E`.
 
 ### Examples
 
@@ -4691,6 +4848,40 @@ ComplexComparisonPartII C-1.1; Tau Ceti `TauCeti.Hodge.IsPolarization`.
   irrational, `q^ℤ` is dense in the unit circle and not discrete; for `q = −1`, `u(ℤ) = {±1}` and
   `ℂ^×/{±1} ≅ ℂ^×`, by `z ↦ z²`, is not compact.
 
+### A7.10 The boundary map on `A[n]` and splittings of extensions by `𝔾_m`
+
+Prove torsionExtensionBoundary. Let `A` be an abelian scheme over a scheme `S` and `n ≠ 0` an integer;
+for `y ∈ A^∨(S)` write `E_y` for the extension of `A` by `𝔾_m` with class `y` (A7.2 with `T = 𝔾_m`,
+`X = ℤ`, `c(1) = y`). (1) The push-out of `0 → A[n] → A → A → 0`, the second map `[n]`, along a
+character `c : A[n] → 𝔾_m` is an extension of `A` by `𝔾_m`; its class `∂c` defines an isomorphism of
+fppf sheaves `∂ : Hom(A[n], 𝔾_m) ≅ A^∨[n]`, inverse to the isomorphism `β : ker([n]^∨) ≅ A[n]^D` of A3.5
+for `f = [n]`, with `[n]^∨ = [n]` on `A^∨`. (2) If the inclusion `A[n] → A` lifts to a homomorphism
+`A[n] → E_y`, then `y = nz` for some `z ∈ A^∨(S)`. (3) For every character `c` of `A[n]`, `n·∂c = 0`,
+`∂c = 0` only if `c = 0`, and `E_(∂c)` has a homomorphism `s : A → E_(∂c)` over `[n]` whose restriction
+to `A[n]` is `c` followed by `𝔾_m → E_(∂c)`. The proof: `Hom(A, 𝔾_m) = 0` after every base change (by
+A0.3 (1) a unit on `A_T` comes from `T`, and a homomorphism sends `0` to `1`), every extension of fppf
+sheaves of `A` by `𝔾_m` is representable, its torsor being the frames of a line bundle, and A7.2
+identifies the group of such extensions, `Ext¹(A, 𝔾_m)` in abelian sheaves on the big fppf site
+(SchemeAndStackFoundations §§2.9 and 2.9a; Mathlib `CategoryTheory.Abelian.Ext`), with `A^∨(S)`. The
+long exact sequence of `Hom(−, 𝔾_m)` on `0 → A[n] → A → A → 0` then reads
+`0 → Hom(A[n], 𝔾_m) → A^∨(S) → A^∨(S) → Ext¹(A[n], 𝔾_m)`, the middle map `[n]` and the last the
+restriction of extensions to `A[n]`, which gives (1) over every `S`-scheme and (2). The push-out is
+`(𝔾_m × A)/{(c(h), −h) : h ∈ A[n]}`; its functions of weight one are the functions `F` on `A` with
+`F(v + h) = c(h)·F(v)`, which by the convention of A7.2 are the sections of the line of `∂c`, and this is
+`β^(−1)(c)` in the convention of A3.5. For (3), `s(a)` is the class of `(1, a)`, and `s(h)` for
+`h ∈ A[n]` is the class of `(c(h), 0)`. *Needs:* A0.3, A3.2 (`[n]` is an isogeny), A3.5, A6.43
+(additivity of the dual map, so `[n]^∨ = [n]`), A7.2; SchemeAndStackFoundations §§2.9 and 2.9a; Mathlib
+`CategoryTheory.Abelian.Ext`.
+
+**Checks.**
+
+- For `n = ±1`, `A[n] = 0`, both sides of (1) are `0`, and (2) holds with `z = ±y`.
+- For an elliptic curve `E` over an algebraically closed field of characteristic `≠ 2` and `n = 2`, the
+  four characters of `E[2]` go to the four points of `E^∨[2]`.
+- The sign: the push-out along `c^(−1)` has class `−∂c`, and for `c` of order `3`, `E_(∂c)` and
+  `E_(−∂c)` are different extensions (the second Check of A7.2 for `X = ℤ`); `s` of (3) exists for
+  `E_(∂c)` with restriction `c`, and for `E_(−∂c)` only with restriction `c^(−1)`.
+
 ### Examples
 
 - `𝔾_m × E`, for an elliptic curve `E`, is the extension of `E` by `𝔾_m` with `c = 0`, semi-abelian
@@ -5484,4 +5675,11 @@ cyclic-affine and logarithmic-transform constructions remain in ComplexTori.
 - [Stacks] The Stacks Project, <https://stacks.math.columbia.edu>: tags 0BEV (Lemma 33.45.9), 081I
   (Lemma 29.26.16), 052A (Proposition 29.28.1), 02L2 (Lemma 35.23.17),
   047P (Lemma 39.8.4), 047N (Lemma 39.8.2), 05YF (Proposition 97.11.5), 05YC
-  (Lemma 97.11.2), 0D24 (§99.11), 0F14 (Lemma 59.97.2), 0A1H (Lemma 36.30.1).
+  (Lemma 97.11.2), 0D24 (§99.11), 0F14 (Lemma 59.97.2), 0A1H (Lemma 36.30.1). Also tag 054F (Lemma 28.5.10).
+- [EGA IV₄] A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique IV. Étude locale des
+  schémas et des morphismes de schémas (Quatrième partie)*, Publications Mathématiques de l'IHÉS 32
+  (1967), 5–361; Numdam, <https://www.numdam.org/item/PMIHES_1967__32__5_0/>. Corollaires 17.9.5
+  (p. 80) and 18.12.6 (p. 182). Printed pages.
+- [SGA 7 I] A. Grothendieck, *Biextensions de faisceaux de groupes*, Exposé VII of *Groupes de monodromie
+  en géométrie algébrique (SGA 7 I)*, Lecture Notes in Mathematics 288, Springer, 1972; cited by its
+  locator.
