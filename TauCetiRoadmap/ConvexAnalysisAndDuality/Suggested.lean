@@ -30,7 +30,8 @@ checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sor
 bold headlines of the README, each with every conclusion the README attaches to it, together
 with the definitions their statements need; every bold headline of the README carries a Lean name
 and is stated here. The README's bullets without a bold name are targets of the same standing,
-stated there in prose with their locators or proof routes.
+stated there in prose with their locators or proof routes. Those of 4.7 are stated and
+proved in `SquareRootEnvelopes.lean`.
 
 The conventions of the README are used throughout. Extended-real functions are `E → EReal`; a
 function is *convex* when its real epigraph `{p : E × ℝ | f p.1 ≤ p.2}` is convex, *proper*
