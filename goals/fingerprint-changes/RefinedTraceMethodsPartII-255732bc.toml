@@ -1,0 +1,7 @@
+[[section]]
+key = "RefinedTraceMethodsPartII.8.1"
+from_fp = "bb7849d8a684"
+to_fp = "8b467c7e9b22"
+fp_rule = 1
+kind = "strengthened"
+note = "The definition of a pre-prismatic delta-pair now requires the cover to make the ideal principal, with a generator whose delta is invertible; before, the condition was empty on an open where the ideal has no generator."
