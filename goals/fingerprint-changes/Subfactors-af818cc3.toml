@@ -1,0 +1,7 @@
+[[section]]
+key = "Subfactors.V11"
+from_fp = "4f1314a90640"
+to_fp = "8db508360e9b"
+fp_rule = 1
+kind = "strengthened"
+note = "The V11 supplier contract now also assumes the tensor product of fns weights with sigma^(phi(x)psi) = sigma^phi (x) sigma^psi (VNA 11.2) and the Pedersen-Takesaki theorem (VNA 11.7), used by the new 2.7: two more required statements."
