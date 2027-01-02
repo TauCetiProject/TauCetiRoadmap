@@ -89,10 +89,12 @@ def initial (f : ℂ → ℝ) : ℝ :=
 def formAt (W : Driver) (t : ℝ≥0) (f k : ℂ → ℝ) : ℝ :=
   ∫ z in disk, ∫ w in disk, f z * k w * kernelAt W t z w
 
-/-- §1.2. A check at time zero with the field covariance normalization. -/
-theorem start (W : Driver) (hw : W 0 = 0) (f k : DiskTest) :
+/-- §1.2. Initial mean and covariance for all square-integrable disk densities. -/
+theorem start (W : Driver) (hw : W 0 = 0) (f k : ℂ → ℝ)
+    (hf : MemLp f 2 (volume.restrict disk)) (hk : MemLp k 2 (volume.restrict disk)) :
     meanAt W 0 f = initial f ∧
-    formAt W 0 f k = dualCov disk (density disk f) (density disk k) := by sorry
+    formAt W 0 f k = dualCov disk (fun u => ∫ z in disk, f z * u z)
+      (fun u => ∫ z in disk, k z * u z) := by sorry
 
 /-- §1.2. Uniform bounds and contraction for all signed square-integrable densities. -/
 theorem form_bounds :
