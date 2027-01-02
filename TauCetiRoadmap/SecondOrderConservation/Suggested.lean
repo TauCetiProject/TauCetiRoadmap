@@ -422,6 +422,7 @@ theorem exists_semiregularCut {M : Type} [Countable M] [PRALang.Structure M] (hM
 
 section PRAReduct
 
+/-- Local instance equipping a `PRALang`-structure with its canonical `arith`-reduct. -/
 local instance instArithStructureOfPRALang {M : Type*} [PRALang.Structure M] :
     arith.Structure M :=
   PRALang.toArithStructure
@@ -688,6 +689,7 @@ theorem WKL0_sigma0kInd_isPi11Conservative {n : ℕ} (hn : 1 ≤ n) :
 
 section SemiregularCutModel
 
+/-- Local instance equipping a `PRALang`-structure with its canonical `arith`-reduct. -/
 local instance instArithStructureOfPRALang' {M : Type*} [Arithmetic.PRALang.Structure M] :
     arith.Structure M :=
   Arithmetic.PRALang.toArithStructure
