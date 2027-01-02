@@ -1194,9 +1194,11 @@ API:
 ### 3.5 The finite Diamond socle modules
 
 For a finite set `𝒟` of pairwise nonisomorphic Serre weights define `D₀(𝒟)` as the largest
-submodule of the injective envelope `Inj_{GL₂(k_F)}(⊕_{σ∈𝒟} σ)` in which each `σ ∈ 𝒟` occurs with
-multiplicity one. Prove that it has socle `⊕_{𝒟} σ` and decomposes as `⊕_{σ∈𝒟} D_{0,σ}(𝒟)` with
-`soc D_{0,σ} = σ` (BP12, Proposition 13.1 and Corollary 13.2, pp. 75–76; BHHMS23, §6.3, p. 63,
+submodule of the injective envelope `Inj_{GL₂(k_F)}(⊕_{σ∈𝒟} σ)` that contains the socle
+`⊕_{𝒟} σ` of the envelope and in which each `σ ∈ 𝒟` occurs with multiplicity one. Prove that such
+a largest submodule exists, that its socle is `⊕_{𝒟} σ`, and that it decomposes as
+`⊕_{σ∈𝒟} D_{0,σ}(𝒟)` with `soc D_{0,σ} = σ` (BP12, Proposition 13.1 and Corollary 13.2,
+pp. 75–76; BHHMS23, §6.3, p. 63,
 §6.4, pp. 72–73). For tame `ρ̄` with `μ − η` 1-deep put `D₀(ρ̄) = D₀(W(ρ̄))` and
 `D₁(ρ̄) = D₀(ρ̄)^{I₁}`, an `I`-representation inflated from `H`. Only these finite modules are
 used; no choice of the normaliser action of a full diagram is made. *Needs:* §3.4;
