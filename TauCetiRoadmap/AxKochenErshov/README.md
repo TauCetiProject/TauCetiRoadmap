@@ -37,8 +37,9 @@ henselization of a valued field and the composition and coarsening of valuations
 valuation subrings, henselian local rings and Witt vectors, and on RigidAnalyticGeometry, which
 supplies quantifier elimination for algebraically closed valued fields. It feeds
 PadicallyClosedFields, whose classification of `p`-adically closed fields of `p`-rank `d` uses the
-finitely ramified case, and the planned roadmap CiFieldsAndArtinsConjecture, which uses the fixed-prime
-theory of `ℚ_p` beside the asymptotic transfer of LogicAndDefinabilityInNumberTheory.
+finitely ramified case, and CiFieldsAndArtinsConjecture, which uses the residue characteristic `0`
+theorem and the axioms of `Th(ℚ_p)` beside the asymptotic transfer of
+LogicAndDefinabilityInNumberTheory.
 
 Layer 0 fixes the language and interprets the residue field and the value group. Layer 1 treats
 algebraically closed valued fields. Layer 2 builds pseudo-Cauchy sequences and maximal fields, and Layer 3
@@ -246,10 +247,12 @@ For `f ∈ K[X]` and `a ∈ K`, write `f(a + X) = f(a) + f'(a)X + Σ_{i ≥ 2} f
 
 In a henselian field, `f` then has a unique root `b` with `|b − a| ≤ γ`, and `|b − a| = γ`
 (Lem. 4.20, p. 109); when `f(a) = 0` the root is `b = a`. The route: substituting
-`X = (f(a)/f'(a))·Y` and dividing by `f(a)` gives `g(Y) = 1 + Y + Σ_{i ≥ 2} cᵢYⁱ` with `|cᵢ| = |f_i(a)|γⁱ/|f(a)| < 1`,
-so `g ∈ V[Y]` reduces to `1 + Y`. Hensel's lemma lifts the simple residue root `−1` to the unique
-root of `g` in `V`, and that root is a unit. The roots of `g` in `V` are the `(b − a)f'(a)/f(a)`
-with `|b − a| ≤ γ`.
+`X = (f(a)/f'(a))·Y` and dividing by `f(a)` gives `g(Y) = 1 + Y + Σ_{2 ≤ i ≤ n} cᵢYⁱ`, `n = deg g`,
+with `|cᵢ| = |f_i(a)|γⁱ/|f(a)| < 1`, so `g ∈ V[Y]` reduces to `1 + Y`. Hensel's lemma, which
+`HenselianLocalRing` states for monic polynomials, applies to the reversed polynomial
+`Yⁿg(1/Y) = Yⁿ + Yⁿ⁻¹ + c₂Yⁿ⁻² + … + cₙ`, monic over `V` with simple residue root `−1`. The inverse
+of its lifted root is the unique root of `g` in `V`, and it is a unit. The roots of `g` in `V` are
+the `(b − a)f'(a)/f(a)` with `|b − a| ≤ γ`.
 
 **Checks.**
 
@@ -525,12 +528,11 @@ SaturationAndQuantifierElimination Layers 3 and 4; LocalFieldsRamificationPartII
 
 ## Downstream consumers
 
-CiFieldsAndArtinsConjecture is a planned roadmap of the same series.
-
 - **PadicallyClosedFields.** Layer 0 for the language, Layer 5.6 for the coarse valuation, Layer
   5.8 for a classification of the completions of the theory of `p`-adically closed fields of
   `p`-rank `d` by their residue rings, and Layer 6.1 for the case `d = 1`.
-- **CiFieldsAndArtinsConjecture.** Layer 6.1 for the fixed-prime theory of `ℚ_p`.
+- **CiFieldsAndArtinsConjecture.** 0.2, 5.3 and 6.1 for the computability of the exceptional set
+  of Artin's conjecture, and 5.5 for the Witt vectors of an algebraically closed field.
 - **LogicAndDefinabilityInNumberTheory.** Its §1.4 is the angular-component form of 5.3. The two
   are stated independently, in different languages.
 
