@@ -1,0 +1,71 @@
+[[section]]
+key = "ReductiveGroups.Layer3A"
+from_fp = "8963ce0a4d17"
+to_fp = "0e12f5bc33ab"
+fp_rule = 1
+kind = "strengthened"
+note = "The layer's list of targets gains 3A.8, the homogeneous spaces G/H of affine groups as orbits in projective spaces, and its Dependencies gain what 3A.8 needs. The introduction also says, theorem by theorem, over which fields the pinned orbit library holds, and names the target of 3A.2 as the reduced locally closed subscheme on an orbit, the local closedness being in Tau Ceti."
+
+[[section]]
+key = "ReductiveGroups.3A.2"
+from_fp = "f8a62880b8b9"
+to_fp = "6db77e74c692"
+fp_rule = 1
+kind = "editorial"
+note = "Nothing more is required. The local closedness of an orbit over every field is cited from Tau Ceti (isLocallyClosed_orbit, isOpen_orbitClosure_preimage_orbit), so the sentence naming it as a Suggested.lean headline and that headline are removed; the construction of the reduced locally closed subscheme on the orbit, with its immersion, the restricted action and the comparison after base change, is unchanged."
+
+[[section]]
+key = "ReductiveGroups.3A.6"
+from_fp = "5af4e7b320a8"
+to_fp = "f85f9daf1a20"
+fp_rule = 1
+kind = "strengthened"
+note = "The dual action on V*, its action on P(V*) and the O(1) linearization are now required over every field and with no smoothness hypothesis on G."
+
+[[section]]
+key = "ReductiveGroups.Layer7"
+from_fp = "b3faaeb1ec3f"
+to_fp = "0e04a1fddd9c"
+fp_rule = 1
+kind = "editorial"
+note = "The layer's Dependencies gain 3A.8, which 7.1 and 7.3 cite for the representability of G/B and G/P; nothing is removed."
+
+[[section]]
+key = "ReductiveGroups.7.1"
+from_fp = "8496ca632009"
+to_fp = "a500e135148a"
+fp_rule = 1
+kind = "editorial"
+note = "The Needs line gains 3A.8 for the representability of G/B; the statements are unchanged."
+
+[[section]]
+key = "ReductiveGroups.7.3"
+from_fp = "aad29c7bfa0c"
+to_fp = "67d505fddcb6"
+fp_rule = 1
+kind = "editorial"
+note = "The representability of G/P is cited from 3A.8, which gives a quasi-projective scheme, in place of the clause quoting it for a separated scheme, and the Needs line gains 3A.8. What this section proves is unchanged."
+
+[[section]]
+key = "ReductiveGroups.9B.0"
+from_fp = "cc76a9ef31b6"
+to_fp = "bc742e685793"
+fp_rule = 1
+kind = "editorial"
+note = "The comparison of convolution points with scheme points is named by the current Tau Ceti declarations, CommHopfAlgCat.mapMulEquivOfPresentation at the presentation kostantToralGroupScheme_eq_hopfSpec; the statement is unchanged."
+
+[[section]]
+key = "SchemeAndStackFoundations.R70"
+from_fp = "4aa786aa3a80"
+to_fp = "f415eac7191f"
+fp_rule = 1
+kind = "editorial"
+note = "A reference entry for SGA 1 is added after this entry, whose own text is unchanged."
+
+[[roadmap]]
+roadmap = "ReductiveGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 142
+digest = "834f0e8d730b6ba0cd98baabbc4d0bb101923b614c6ed18964108a00788a43f6"
+note = "The opening material states the pinned orbit library at its current generality (the orbit scheme, its immersion and projection, local closedness, the boundary and base change over every field; the closed points of an orbit and closed orbits over an algebraically closed field), names the Kostant toral point comparison by the current Tau Ceti declarations, and gains the supplier contracts that the new 3A.8 consumes; the Dependencies of Layers 3A and 7 gain what 3A.8 needs and 3A.8 itself. Every pinned declaration that is no longer named has a named replacement. The own text and the Lean statements of these units are unchanged."
