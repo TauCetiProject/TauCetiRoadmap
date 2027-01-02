@@ -260,6 +260,7 @@ body:
         - ConstructiveFieldTheoryPhi4
         - ConsumerTheoryDuality
         - ContinuousRankLatticesAndFiltrations
+        - ContinuousStateBranchingProcesses
         - ContinuousTimeMarkovChains
         - ContinuumRandomTrees
         - ControlledPermutationNetworks
@@ -888,6 +889,7 @@ body:
         - MotivicEtaleKTheory
         - MotivicStructuresInModuliOfCurves
         - MultiArmedBandits
+        - MultiStateReliabilityTheory
         - MultilevelAndDomainDecompositionMethods
         - MultiquadraticPartII
         - MultivariateMomentProblemsAndPositivstellensatze
@@ -997,6 +999,7 @@ body:
         - PivotalSpherical
         - PlanarBrownianLoopSoup
         - PlanarGaussianFreeField
+        - PlanarLoopSoupIsomorphism
         - PlanarMaps
         - PlanarQuasiconformalMaps
         - PlanePartitions
@@ -1380,6 +1383,7 @@ body:
         - TropicalAndBerkovichArithmetic
         - Trusses
         - TurningPointsAndUniformAiryExpansions
+        - TuttePathsInPlaneGraphs
         - TuttePolynomialAndArrangements
         - TweedieDistributions
         - TwistedAutomorphicDescents
