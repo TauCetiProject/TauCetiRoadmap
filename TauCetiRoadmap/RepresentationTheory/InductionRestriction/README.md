@@ -173,6 +173,95 @@ generator lemmas, `TauCeti.Rep.indFunctorMulEquivIso`; Mathlib `Rep.ind`, `Repre
 Mathlib's induction, restriction and coinduction functors and their adjunctions; Tau Ceti's
 transitivity isomorphisms for §0.1. Layer 0 needs no other layer.
 
+### 0.2 Restriction and forgetful functors as tensor functors
+
+For a commutative ring k, groups H and G and a homomorphism `f : H →* G`,
+Mathlib's `Rep.resFunctor f : Rep k G ⥤ Rep k H` keeps the underlying module
+and linear map and replaces `ρ_X` by `ρ_X ∘ f`, in the compatible universes
+of `Rep`. Define its strong symmetric monoidal structure with tensorator
+`f*X ⊗ f*Y → f*(X ⊗ Y)` sending `v ⊗ w` to `v ⊗ w`, and unit map the
+identity on k. Use Tau Ceti's `Rep.isIntertwiningMap_tensor_res` for the
+tensorator's equivariance, and prove the unit's equivariance, naturality
+and the associativity, unit and braiding compatibilities of a monoidal
+functor. The tensor identity is
+`(ρ_X ⊗ ρ_Y)(f(h)) = ρ_X(f(h)) ⊗ ρ_Y(f(h))`. This extends the group
+representation and pullback examples of Etingof–Gelaki–Nikshych–Ostrik,
+Examples 2.3.4 and 2.5.1, from fields to commutative rings and makes the
+symmetric compatibility explicit.
+
+For the action model, use Tau Ceti's existing `Action.resMonoidal` on
+`Action.res V f`, for every monoidal V. Its `Action.res_ε_hom`,
+`Action.res_μ_hom`, `Action.res_η_hom` and `Action.res_δ_hom` identify the
+structure maps and their inverses with identities. Prove that this
+restriction is braided when V is braided. Compare the structure on Rep
+with this action structure by proving monoidality of `Rep.RepToAction`
+and of the restriction comparison; the existing monoidal action
+restriction is an input, not another construction to prove.
+
+Define the strong symmetric monoidal structure of
+`forget₂ (Rep k G) (ModuleCat k)` by the same pure-tensor and unit maps.
+Use Mathlib's `Rep.forgetNatIsoActionForget` to compare it with
+`Rep.RepToAction` followed by `Action.forget`; the latter already has
+monoidal and braided instances. Prove that this comparison is monoidal
+and that forgetting after restriction agrees monoidally with forgetting
+before restriction.
+
+For `q : K →* H`, use the restriction comparison in Layer 0's
+Transitivity paragraph, Tau Ceti's `TauCeti.Rep.resFunctorCompIso`, and
+the equalities `MonoidHom.resFunctor_comp` and `MonoidHom.resFunctor_id`.
+On actions use `MonoidHom.actionRes_comp` and `MonoidHom.actionRes_id`.
+Prove that their identity component comparisons are monoidal for the
+structures above, compatible with further composition and with the
+forgetful square. The equalities of the underlying functors are already
+proved; their monoidal compatibility is the target. Specialize f to a
+subgroup inclusion to obtain the usual restriction tensor functor.
+
+Over a field, use `FDRep k G = Action (FGModuleCat k) G`: its restriction
+already receives `Action.resMonoidal`, and Mathlib's Tannaka file supplies
+the monoidal instance on `forget₂ (FDRep k G) (FGModuleCat k)`. Prove
+braidedness and the natural monoidal comparisons with the inclusions
+into all representations and all vector spaces. Restriction preserves
+finite dimension because it keeps the vector space. Use Tau Ceti's
+`CategoryTheory.Functor.mapExactPairing`, `mapHasLeftDual`,
+`mapHasRightDual` and `mapRightDualIso` for transport of duals under a
+strong monoidal functor. Identify their specialization to restriction
+with the identity comparison on dual vector spaces, using
+`f(h⁻¹) = f(h)⁻¹`, and compare evaluation and coevaluation. The general
+dual-transport construction is already proved; the representation
+comparison and its compatibility are the targets.
+
+Mathlib supplies faithfulness, linearity, preservation of limits and
+colimits, and `Rep.res_map_exact`; use these and transport the
+finite-limit, finite-colimit and exactness conclusions to FDRep. Surjectivity of f gives fullness via
+`Rep.full_res`. No finite-group, Maschke or splitting hypothesis is added
+to these tensor and dual comparisons. A subgroup inclusion or forgetting
+need not be full, and induction and coinduction are not asserted strong
+monoidal.
+
+For a field of characteristic different from 2, restriction along
+`1 → C₂` sends the trivial and sign lines to the same trivial-group
+module: `Hom(triv, sign)` has dimension 0 before restriction and 1
+after it. In characteristic 2, take the action on k² given by
+`ρ(s) = I + N`, with `N(e₁) = 0` and `N(e₂) = e₁`. The invariant line
+`k e₁` has no invariant complement, whereas after restricting to the
+trivial subgroup it has the complements `k(e₂ + a e₁)`, a ∈ k. Over
+𝔽₂ there are exactly two. Thus exact faithful tensor restriction
+does not reflect splitting or imply Maschke's theorem.
+
+*Needs:* Tau Ceti `Action.resMonoidal`, `Action.res_ε_hom`,
+`Action.res_μ_hom`, `Action.res_η_hom`, `Action.res_δ_hom`,
+`MonoidHom.resFunctor_comp`, `MonoidHom.resFunctor_id`,
+`MonoidHom.actionRes_comp`, `MonoidHom.actionRes_id`,
+`TauCeti.Rep.resFunctorCompIso`, `Rep.isIntertwiningMap_tensor_res`,
+`CategoryTheory.Functor.mapExactPairing`,
+`CategoryTheory.Functor.mapHasLeftDual`,
+`CategoryTheory.Functor.mapHasRightDual`,
+`CategoryTheory.Functor.mapRightDualIso`; Mathlib `Rep`, `FDRep`,
+`Rep.resFunctor`, `Rep.resMap`, `Rep.full_res`, `Rep.res_map_exact`,
+`Rep.RepToAction`, `Rep.forgetNatIsoActionForget`, `Action.forget`,
+`CategoryTheory.Functor.mapAction`, `ModuleCat`, `FGModuleCat`, their
+tensor products and finite-dimensional duality.
+
 ## Layer 1: the conjugate representation
 
 Over a ring `k` (the constructions need only a semiring); the character statements over a field.
@@ -1641,6 +1730,11 @@ consume the following.
 
 ## References
 
+- P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*, AMS Mathematical
+  Surveys and Monographs 205 (2015), Examples 2.3.4 (p. 26) and 2.5.1 (p. 32),
+  for the tensor product of group representations and the monoidal forgetful,
+  restriction and pullback functors of §0.2. The commutative-ring extension and
+  compatibility with symmetry are proved here from the pure-tensor maps.
 - J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977). Part II, §7
   (induced representations, the induced character), §7.2 (the reciprocity formula), and the
   Mackey irreducibility criterion (§7.4). Part II, §§9–12 (the ring `R(G)` and Artin's theorem
