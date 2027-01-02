@@ -538,7 +538,7 @@ Sources: Schneider–Weil (5.8), p. 172, and (14.7), p. 601; Chiu et al. (1.50),
 
 ### 5.4 Zonotopes and zonoids
 
-Sources: Schneider–Weil (14.35), p. 614, and (14.39), p. 615.
+Sources: Schneider–Weil, p. 614: the mixed-volume formula for zonoids (unnumbered) and (14.35).
 
 - **Definition** (`gramDet`): the Gram determinant of `j` vectors, the square of the `j`-volume
   of the parallelepiped they span.
