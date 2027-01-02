@@ -580,6 +580,81 @@ affine charts.
   the lattice `ω_M` is finite projective and not free; a definition carrying a free module would be
   wrong for such `R`.
 
+### 1.12 Base change along regular maps of discrete valuation rings
+
+Let `S` be a connected Dedekind scheme with function field `K`, `A` an abelian variety over `K` with
+Néron model `M` over `S` (1.9), `s` a closed point of `S`, and `O_(S,s) → R` a local homomorphism to
+a discrete valuation ring `R` with fraction field `F` that is a regular ring map: flat with
+geometrically regular fibres (SchemeAndStackFoundations §0.21; Tau Ceti
+`TauCeti.Excellence.RegularAlgebraMap`). Prove that `M ×_S Spec R` is the Néron model of `A ×_K F`
+over `R`; in particular every `F`-point of `A` extends uniquely to an `R`-point of `M`.
+
+Route. The closed fibre `R/m_s R` of a regular map is regular of dimension zero, hence a field, so
+`m_s R = m_R` and `F = R ⊗_(O_(S,s)) K`. By Néron–Popescu desingularization
+(SchemeAndStackFoundations §0.15), `R` is a filtered colimit of smooth `O_(S,s)`-algebras `B_i`. Let
+`T` be a smooth `R`-scheme and `g : T ×_R F → A ×_K F` an `F`-morphism. An extension of `g` to
+`T → M ×_S Spec R` is unique: `M` is separated, and the generic fibre of `T` is schematically dense in
+`T`, which is flat over `R` (Tau Ceti `TauCeti.ext_of_genericFiberι_eq`); so existence is local on
+`T`, and `T` may be taken affine. By the limit results of SchemeAndStackFoundations §0.9 (schemes of
+finite presentation over a filtered limit, their smoothness and their morphisms come from a finite
+stage), there are an index `i`, a smooth `B_i`-scheme `T_i` of finite presentation with
+`T = T_i ×_(B_i) R`, and a `K`-morphism `g_i` from `T_i ⊗ K` to `A` inducing `g`, `F` being the
+colimit of the `B_i ⊗ K`. `T_i` is smooth over `O_(S,s)`, the colimit of the rings of the affine open
+neighbourhoods of `s`, so by SchemeAndStackFoundations §0.9 again it is the base change of a smooth
+scheme `T′` over such a neighbourhood, with the same generic fibre. `T′` is smooth over `S`, so the
+mapping property of `M` (1.1) extends `g_i` to `T′ → M`, and the pull-back of this map along
+`T → T_i → T′` extends `g`. `M ×_S Spec R` is smooth, separated and of finite type over `R` with
+generic fibre `A ×_K F`, so it is the Néron model of `A ×_K F` (1.2, 1.4); the case `T = Spec R` is
+the extension of points. 1.7 takes the same compatibility for the completion of a discrete valuation
+ring, 1.10 states it for étale base change, and Tau Ceti has it for every smooth base change
+(`TauCeti.AlgebraicGeometry.Neron.NeronModel.baseChange`).
+*Needs:* 1.1, 1.2, 1.4, 1.9; SchemeAndStackFoundations §§0.9, 0.15 and 0.21; Tau Ceti
+`TauCeti.Excellence.RegularAlgebraMap`, `TauCeti.ext_of_genericFiberι_eq`.
+
+**Checks.**
+
+- For `R = O_(S,s)` and the identity, the statement is the compatibility of the Néron model with
+  localisation at `s`.
+- (non-example) For an extension of discrete valuation rings of ramification index two,
+  `R/m_s R = R/m_R²` is not reduced, so the map is not regular; for a split Tate curve with
+  `ord(q) = n` the component group over `R` becomes `ℤ/2n` (3.4), so the base change of `M` is not the
+  Néron model and the regularity cannot be dropped.
+
+### 1.13 The Lie bundle of a smooth group scheme
+
+Let `G` be a smooth group scheme over a scheme `S` with unit section `e`, commutative or not, and
+`ω_G = e^*Ω¹_(G/S)` its invariant differentials (SchemeAndStackFoundations §3.8). Define the Lie
+bundle `Lie(G/S) = Hom(ω_G, O_S)`, the dual of `ω_G`. Prove that `ω_G` and `Lie(G/S)` are finite
+locally free, of rank at `s ∈ S` the relative dimension of `G` at `e(s)`; that their formation
+commutes with every base change `S′ → S`; and that for `S` proper over a field `k` every
+`Hⁱ(S, Lie(G/S))` is finite-dimensional over `k` and vanishes for `i > dim S`, so that the Euler
+characteristic `χ(S, Lie(G/S)) = Σ_i (−1)^i dim_k Hⁱ(S, Lie(G/S))` is an integer. For the Néron model
+`M` of 1.9, `ω_M` is the invariant-differential lattice of 1.11 and `Lie(M/S)` is its dual.
+
+Route. `Ω¹_(G/S)` is finite locally free of rank the relative dimension because `G` is smooth: étale
+coordinates (SchemeAndStackFoundations §0.8) and the base change of Kähler differentials along an
+étale map (Mathlib `KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`); so its pull-back `ω_G` is
+finite locally free, and SchemeAndStackFoundations §3.8 gives `Ω¹_(G/S)` as the pull-back of `ω_G`
+along the structure map. `Ω¹` commutes with base change (StableReduction §0.1), and so do the
+pull-back of a finite locally free sheaf and its dual. Over an affine `S` and for `G = Spec H` affine,
+Tau Ceti has this base change for the dual of the cotangent space of `H` at the unit when that space
+is finite projective (`Derivation.cotangentDualBaseChangeEquiv`). The coherent cohomology of a proper
+`k`-scheme is finite-dimensional (SchemeAndStackFoundations §2.6) and vanishes above its dimension
+(SchemeAndStackFoundations §2.5). AbelianSchemesAndArithmeticModuli §A1.3 states the case of abelian
+schemes, and 1.11 the case of Néron models with étale base change.
+*Needs:* 1.11; SchemeAndStackFoundations §§0.8, 2.5, 2.6 and 3.8; StableReduction §0.1; Mathlib
+`KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`; Tau Ceti
+`Derivation.cotangentDualBaseChangeEquiv`.
+
+**Checks.**
+
+- `𝔾_(m,S)` has `ω = O_S·dt/t` and `Lie = O_S`, of rank one; a finite étale group has `Lie = 0`.
+- The vector group whose points over `T → S` are the sections of the pull-back of a line bundle `L`
+  has `ω = L^∨` and Lie bundle `L`; on `S = ℙ¹_k` with `L = O(1)`,
+  `χ(S, Lie) = χ(O(1)) = 2`, while `χ(O(−1)) = 0`, so the dual cannot be dropped.
+- (non-example) `μ_p` over `𝔽_p` is not smooth: `e^*Ω¹` has rank one while the relative dimension is
+  zero, so the smoothness hypothesis is needed.
+
 ### Examples
 
 - Over `ℤ_p` an elliptic curve with good reduction has as Néron model the smooth proper
@@ -597,6 +672,10 @@ for abelian schemes over a base; SchemeAndStackFoundations §§0.16, 0.20–0.21
 (modifications) for 1.7; ReductiveGroupsPartII RG2.3.2 is a sibling, not an input: its
 locally-finite-type Néron models of tori share the mapping property of 1.1 and are compared with
 it there, not here.
+Section 1.12 uses SchemeAndStackFoundations §§0.9, 0.15 and 0.21 (limits of schemes, Néron–Popescu
+desingularization and regular ring maps). Section 1.13 uses SchemeAndStackFoundations
+§§0.8, 2.5, 2.6 and 3.8 (étale coordinates, the vanishing and finiteness of coherent cohomology and
+invariant differentials) and StableReduction §0.1 (relative differentials and their base change).
 
 ## Layer 2: special fibres and component groups
 
@@ -919,6 +998,35 @@ the tame valuation rows, supply the wild discriminant exponents.
 - Over `ℤ₃`, `y² = x³ + 9` reaches the `IV` branch because `v₃(b₆) = 2` and
   `b₈ = 0`; `v₃(Δ_min) = v₃(−432·9²) = 7`, exceeding the tame value `4`.
 - For `char k ≥ 5` the tame table applies and gives the discriminant valuations above.
+
+### 2.10 Finite index of the sections of the identity component
+
+Let `S` be a connected Dedekind scheme with function field `K`, `A` an abelian variety over `K`, `M`
+its Néron model over `S` (1.9) and `M⁰ ⊂ M` the open identity model of 2.1. Prove that the sections
+`M⁰(S)` form a subgroup of finite index of `M(S) = A(K)`: the set `T` of closed points of `S` at which
+the fibre of `M` is not connected is finite, and sending a section to the classes of its values at the
+points of `T` gives an injective homomorphism `M(S)/M⁰(S) → ∏_(t∈T) Φ_t(κ(t))`, where `Φ_t` is the
+component group of the fibre of `M` at `t` (2.2).
+
+Route. `M(S) = A(K)` by the mapping property for `S` itself (1.1). `A` extends to an abelian scheme
+over a nonempty open `U` of `S` (1.9), which is a Néron model of `A` over `U` (1.8), as is the
+restriction of `M` to `U` (1.10); by uniqueness (1.4) `M` is an abelian scheme over `U`, so the fibres
+of `M` over `U` are connected and `T`, contained in the finite set `S ∖ U`, is finite. The map
+`σ ↦ (class of σ(t))_(t∈T)` into `∏_(t∈T) Φ_t(κ(t))`, a finite group since each `Φ_t` is finite étale
+over `κ(t)` (2.2), is a homomorphism. A section `σ` in its kernel lies in `M⁰` at every point: at
+`t ∈ T` its value lies in the identity component of the fibre, the kernel of the projection onto
+`Φ_t` (2.2), which is the fibre of `M⁰` (2.1); off `T` the fibre is connected and `M⁰` is the whole
+fibre. A section whose image lies in an open subscheme factors through it, so the kernel is `M⁰(S)`.
+6.4b has this embedding, at the start of its exact sequence, for `S` a nonempty open subscheme of the
+spectrum of the integers of a number field.
+*Needs:* 1.1, 1.4, 1.8, 1.9, 1.10, 2.1, 2.2.
+
+**Checks.**
+
+- For `A` with good reduction at every closed point of `S`, `T` is empty and `M⁰(S) = M(S)`.
+- For `S = Spec R`, `R` a complete discrete valuation ring with residue field `κ`, and a split Tate
+  curve `A(K) = K^×/q^ℤ` with `ord(q) = n`, the sections of `M⁰` are the image of `R^×`, so
+  `M(S)/M⁰(S) = K^×/(R^× q^ℤ) ≅ ℤ/n`, the whole of `Φ(κ) = ℤ/n`.
 
 ### Examples
 
@@ -4192,6 +4300,11 @@ Mathlib's Weierstrass reduction predicates and `IsPGroup` fixed-point theorems. 
 - **NeronModelsAndSemistableAbelianVarieties Part II** and **JacobianChallenge Part II**: the
   component groups and configurations of Layer 2, the Picard theory of Layer 4 and the stable
   Picard scheme 4.13.
+- **NeronModelsAndHeights** (Néron models over a curve over a finite field, their identity models and
+  the volumes in the function-field Birch–Swinnerton-Dyer leading coefficient): the mapping property,
+  marked models, uniqueness and group law of 1.1–1.5, abelian schemes, existence and base change
+  of 1.8–1.10 and 1.12, the differential lattice 1.11, the Lie bundle 1.13, the identity model 2.1,
+  the component group 2.2 and the finite index 2.10.
 - The modularity of abelian surfaces over `ℚ` (through PotentialModularityAndCompatibleSystems
   and its successors): the compatible system 6.10, the ordinary adapters 6.11–6.13 and the
   unramified-`3`-torsion example of 3.12.
@@ -4653,6 +4766,15 @@ maximal connected normal smooth unipotent subgroup of an affine finite-type grou
 on a Hopf ideal. Section 2.3 applies these inside its affine subgroup after the
 Chevalley construction, with the stated perfect-field hypothesis.
 
+`TauCeti.Excellence.RegularAlgebraMap`, in
+`TauCeti/RingTheory/RegularLocalRing/RegularAlgebraMap/Basic.lean`, is the class of flat algebras
+whose fibre over every prime of the base is geometrically regular over its residue field; 1.12 takes
+its local map to a discrete valuation ring in this class. `Derivation.cotangentDualBaseChangeEquiv`, in
+`TauCeti/Algebra/AlgebraicGroup/Tangent/Lie/BaseChange.lean`, needs a commutative bialgebra `H` over
+`R` whose cotangent space `I/I²` at the counit is finite projective; for a commutative `R`-algebra `S`
+it identifies `S ⊗_R Hom_R(I/I², R)` with the `S`-dual of the cotangent space of `S ⊗_R H` over `S`
+at its counit, linearly over `S`. Section 1.13 uses it for an affine group over an affine base.
+
 `Representation.exists_ne_zero_apply_eq_self_of_forall_pow_eq_one` in
 `TauCeti/RepresentationTheory/PGroupInvariants.lean` supplies the nonzero invariant vector
 for a finite group representation over a commutative ring of characteristic `p`, when every
@@ -4683,6 +4805,9 @@ at-worst-nodal model) and nodal reduction of curves after a finite separable ext
 simultaneously at every place of the integral closure. Layer 8: stabilization of nodal models of
 genus at least two, and existence and uniqueness up to unique isomorphism of the stable model over
 a discrete valuation ring. All over an arbitrary discrete valuation ring unless stated.
+Section 1.13 uses §0.1: the sheaf of relative differentials `Ω_(X/S)` of a morphism over an arbitrary
+base, with its base-change isomorphism `g′^*Ω_(X/S) ≅ Ω_(X′/S′)` along every `g : S′ → S`, where
+`X′ = X ×_S S′`.
 
 ### From `TauCetiRoadmap.ProfiniteCohomology`
 
@@ -4712,6 +4837,12 @@ models of tori, their finite-type and connected open subgroups. RG2.3.7 supplies
 and `H¹(k,H) = 0` for smooth geometrically connected finite-type groups over finite fields.
 
 ### From `SchemeAndStackFoundations`
+
+Section 1.12 uses §0.9 for schemes of finite presentation, their morphisms and their smoothness over a
+cofiltered limit of schemes, §0.15 for Néron–Popescu desingularization and §0.21 for regular ring maps.
+Section 1.13 uses §0.8 for étale coordinates on a smooth morphism, §2.5 for the vanishing of
+cohomology above the dimension of a Noetherian space, §2.6 for the finiteness of the cohomology of a
+coherent sheaf on a proper scheme over a Noetherian ring, and §3.8 for the invariant differentials.
 
 The contracts are §§0.12–0.14 for henselisation, equivalence of finite étale algebras
 and the finite part of henselian quasi-finite algebras; §§0.16, 0.20–0.21 for catenary,

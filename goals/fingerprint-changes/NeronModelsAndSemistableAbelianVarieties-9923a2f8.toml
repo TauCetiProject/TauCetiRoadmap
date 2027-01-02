@@ -1,0 +1,103 @@
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.1.1"
+from_fp = "f6fcdf69aaea"
+to_fp = "064bde6c4155"
+fp_rule = 1
+kind = "editorial"
+note = "Section 1.1 and its Lean are unchanged; the fingerprint moved only because the Layer 1 Dependencies paragraph gained sentences naming the suppliers of the new sections 1.12 and 1.13."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.1.10"
+from_fp = "aabd91b93359"
+to_fp = "8b172df32410"
+fp_rule = 1
+kind = "editorial"
+note = "Section 1.10 and its Lean are unchanged; the fingerprint moved only because the Layer 1 Dependencies paragraph gained sentences naming the suppliers of the new sections 1.12 and 1.13."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.1.11"
+from_fp = "9152d66210e3"
+to_fp = "282eb54fba26"
+fp_rule = 1
+kind = "editorial"
+note = "Section 1.11 and its Lean are unchanged; the fingerprint moved only because the Layer 1 Dependencies paragraph gained sentences naming the suppliers of the new sections 1.12 and 1.13."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.1.2"
+from_fp = "1927b7413948"
+to_fp = "be7d6f52094e"
+fp_rule = 1
+kind = "editorial"
+note = "Section 1.2 and its Lean are unchanged; the fingerprint moved only because the Layer 1 Dependencies paragraph gained sentences naming the suppliers of the new sections 1.12 and 1.13."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.1.3"
+from_fp = "aa7501c5931e"
+to_fp = "cc95625d6979"
+fp_rule = 1
+kind = "editorial"
+note = "Section 1.3 and its Lean are unchanged; the fingerprint moved only because the Layer 1 Dependencies paragraph gained sentences naming the suppliers of the new sections 1.12 and 1.13."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.1.4"
+from_fp = "cbe81b895f35"
+to_fp = "1fd9d231f506"
+fp_rule = 1
+kind = "editorial"
+note = "Section 1.4 and its Lean are unchanged; the fingerprint moved only because the Layer 1 Dependencies paragraph gained sentences naming the suppliers of the new sections 1.12 and 1.13."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.1.5"
+from_fp = "29683d2bc641"
+to_fp = "ebd1fea97fff"
+fp_rule = 1
+kind = "editorial"
+note = "Section 1.5 and its Lean are unchanged; the fingerprint moved only because the Layer 1 Dependencies paragraph gained sentences naming the suppliers of the new sections 1.12 and 1.13."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.1.6"
+from_fp = "c5504667ab07"
+to_fp = "5319485c90fa"
+fp_rule = 1
+kind = "editorial"
+note = "Section 1.6 and its Lean are unchanged; the fingerprint moved only because the Layer 1 Dependencies paragraph gained sentences naming the suppliers of the new sections 1.12 and 1.13."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.1.7"
+from_fp = "f3e96e6a80ee"
+to_fp = "0631413dc993"
+fp_rule = 1
+kind = "editorial"
+note = "Section 1.7 and its Lean are unchanged; the fingerprint moved only because the Layer 1 Dependencies paragraph gained sentences naming the suppliers of the new sections 1.12 and 1.13."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.1.8"
+from_fp = "e94cf7fb118e"
+to_fp = "029486c1e570"
+fp_rule = 1
+kind = "editorial"
+note = "Section 1.8 and its Lean are unchanged; the fingerprint moved only because the Layer 1 Dependencies paragraph gained sentences naming the suppliers of the new sections 1.12 and 1.13."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.1.9"
+from_fp = "20eb0ed39f58"
+to_fp = "730eefb34145"
+fp_rule = 1
+kind = "editorial"
+note = "Section 1.9 and its Lean are unchanged; the fingerprint moved only because the Layer 1 Dependencies paragraph gained sentences naming the suppliers of the new sections 1.12 and 1.13."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.1.9a"
+from_fp = "f308484c6bf0"
+to_fp = "3ff7e633d055"
+fp_rule = 1
+kind = "editorial"
+note = "Section 1.9a and its Lean are unchanged; the fingerprint moved only because the Layer 1 Dependencies paragraph gained sentences naming the suppliers of the new sections 1.12 and 1.13."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.Layer1"
+from_fp = "a5e3a27e631d"
+to_fp = "fcd53c861a30"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 1 Dependencies paragraph changed: two sentences naming the suppliers of the new sections 1.12 and 1.13. The layer introduction and every statement in it are unchanged."
