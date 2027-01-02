@@ -1,0 +1,55 @@
+[[roadmap]]
+roadmap = "GeometricSatakeAndFusion"
+kind = "editorial"
+fp_rule = 1
+sections = 19
+digest = "dc72b3736e58db202bd914d4a92c5873b67221d48acc521be792c46db8a24866"
+note = "Both GS0 dependency summaries list the L1 comparison already used in the text. Section 1.3 displays the exceptional pullback correctly. Sections 1.10 and 4.17 point to related results in NearbyCyclesAndCentralSheaves without changing their prerequisites. The statements to prove are unchanged."
+
+[[roadmap]]
+roadmap = "GeometricSatakeAndFusionPartII"
+kind = "editorial"
+fp_rule = 1
+sections = 95
+digest = "6f9cf2940d76e64540b4e3ddb480512dfefe28eade01dd89369965a08e32d855"
+note = "Sections 7.1, 7.4 and 7.5 cite the suppliers of the existing results. Section 7.4 cites the standard, costandard and Wakimoto objects explicitly. Section 8.6 keeps its statement and cites the proof in NearbyCyclesAndCentralSheaves §5.2. The scope and dependencies follow these changes."
+
+[[section]]
+key = "GeometricSatakeAndFusionPartII.8.1"
+from_fp = "63b1beb64ba8"
+to_fp = "0c2e9eef8bb0"
+fp_rule = 1
+kind = "strengthened"
+note = "Section 8.1 now requires unipotence of splitting-field inertia at every connected parahoric without a tameness hypothesis. Apply the inertia-equivariant projection of NearbyCyclesAndCentralSheaves §5.1(1) to §5.5."
+
+[[roadmap]]
+roadmap = "KloostermanSheavesAndBesselIsocrystals"
+kind = "editorial"
+fp_rule = 1
+sections = 14
+digest = "70c525aa0aac937c297c3b9166894be038529870b177a0478eb911f3c9888867"
+note = "NearbyCyclesAndCentralSheaves §§9.4 and 12.1–12.2 supply central sheaves over a curve. The supplier notes explain the orientation and distinguish the remaining gap on weights and constituents from the monodromy operator. No statement changes."
+
+[[roadmap]]
+roadmap = "ReductiveGroupsPartII"
+kind = "strengthened"
+fp_rule = 1
+sections = 3
+digest = "cf9479b1a87aa5e4e754a064119bfd47f0c812e6bef658b000433a9d56f7c2b5"
+note = "Three new targets: cell-product-support in RG2.4.2, translation-length-absolute-roots in RG2.4.3 and iwasawa-iwahori in RG2.4.4."
+
+[[roadmap]]
+roadmap = "SmoothRepresentationsOfLocalGroups"
+kind = "strengthened"
+fp_rule = 1
+sections = 1
+digest = "e2f80e6c0f58db172edf97e2356ab7e3bbdd6c6c368b6475f0982076b080e4d3"
+note = "SR.1.5 has a new target, iwahori-hecke-centre-coefficients, in place of a gap label for the centre of the Iwahori–Hecke algebra over a coefficient field."
+
+[[section]]
+key = "ReductiveGroupsPartII.RG2.5.3"
+from_fp = "424debc97d37"
+to_fp = "d2b3635e04c5"
+fp_rule = 1
+kind = "editorial"
+note = "Check labels are in italics to distinguish them from Lean declarations."

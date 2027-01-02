@@ -5564,6 +5564,16 @@ Lem. 4.7, p. 14; [Richarz], (1.14) in the proof of Prop. 1.11, p. 123 (arXiv p. 
 *positive-depth-filtration-basis*; *affine-tits-system*.
 *Lean:* none (README-only).
 
+**Supports of products of cells.** (*cell-product-support*) For `w, w' ∈ W̃` the set `IẇI·Iẇ'I`
+lies in `⋃_{x ≤ w'} Iẇẋ I`, and also in `⋃_{y ≤ w} Iẏẇ'I`. *Proof.* Write `w' = s_1⋯s_kτ`
+reduced, so that `Iẇ'I = Iṡ_1I⋯Iṡ_kI·Iτ̇I`. By *simple-cell-multiplication* on the right,
+`Iv̇I·IṡI ⊆ Iv̇ṡI ∪ Iv̇I`. By induction on `k` the product lies in the union of the `Iẇẋ_0τ̇I`, where
+`x_0` is the product of a subword of `s_1, …, s_k`. By the subword property `x_0 ≤ s_1⋯s_k`, so
+`x_0τ ≤ w'`. The second inclusion follows by inversion, which preserves the length and the Bruhat
+order. ∎ For `w = w' = s` both bounds are `{1, s}`, and they are attained. *Needs:*
+*simple-cell-multiplication*; *length-and-bruhat-order*.
+*Lean:* none (README-only).
+
 **The Iwahori factorization.** (*iwahori-factorization*) Let `P = MN` be a `K`-parabolic with Levi
 `M ⊇ Z`, `N = ⟨U_a : a ∈ Φ_N⟩` and `N^-` the opposite unipotent group, and let `H` be attached to
 the apartment `A = A(S)` of `S ⊆ Z ⊆ M`: the Iwahori subgroup `P°_C` of an alcove `C ⊂ A`, a
@@ -5848,6 +5858,26 @@ from `Σ_E`. In *BruhatTits.Coinvariants*, prove `length_translation_eq_dominant
 *echelonnage-root-system*.
 *Lean:* none (README-only).
 
+**Lengths of translations and absolute roots.** (*translation-length-absolute-roots*) Let `L` be the
+completed maximal unramified extension of `E`. Then `G_L` is quasi-split. Let `T = Z` be the
+centralizer of a maximal `L`-split torus, `B ⊇ T` a Borel subgroup over `L`, and `2ρ ∈ X^*(T)` the sum
+of the absolute roots of `T` in `B`. The character `2ρ` is defined over `L`, so it pairs with
+`X_*(T)_I`. For `λ ∈ X_*(T)_I` dominant for `B` one has `ℓ(t^λ) = ⟨λ, 2ρ⟩`, and hence
+`⟨λ, 2ρ_Σ⟩ = ⟨λ, 2ρ⟩`. *Proof.* Replace `E` by a finite unramified extension, which does not change
+`L`. So assume that `S`, `B` and the alcove are defined over `E`, that `G` is residually split and
+that `σ` acts trivially on `X_*(T)_I`. The Kottwitz map `T(E) → X_*(T)_I` is then surjective, by its
+surjectivity over `L` and Lang's theorem for the parahoric subgroup `T(L)_0`. Choose `z ∈ T(E)` over `λ`
+or over `−λ`, such that `⟨a, v(z)⟩ ≤ 0` for all `B`-positive roots `a`. Since `ℓ(t^λ) = ℓ(t^{−λ})`,
+*double-coset-cardinalities* gives `#(IzI/I) = q^{ℓ(t^λ)}`. The number is also `[I : I ∩ zIz^{-1}]`,
+which is `δ_B(z)^{-1} = |det(Ad z | Lie U)|^{-1} = q^{ω(2ρ(z))}` by the third part of
+*iwahori-factorization*. By *kottwitz-homomorphism-torus* `ω(2ρ(z)) = ±⟨λ, 2ρ⟩`. Both `ℓ(t^λ)` and
+`⟨λ, 2ρ⟩` are nonnegative, so they are equal. The last formula follows from
+*translation-length-formula*. ∎ For the ramified `SU_3` attached to `L'/L`, with `λ` the generator
+of `X_*(T)_I = ℤ`, `⟨λ, 2ρ⟩ = 2`. *Needs:* *translation-length-formula*;
+*double-coset-cardinalities*; *iwahori-factorization*; RG2.1 *kottwitz-homomorphism-torus*;
+RG2.1 *steinberg-quasi-split*; RG2.3 *lang-for-pro-algebraic-groups*.
+*Lean:* none (README-only).
+
 **Dominant double-coset normal form.** (*dominant-normal-form*) Write `W̃ = Λ ⋊ W_0` via a
 special vertex, with `Λ = X_*(T)_I` over `L` and `Λ = Λ_Z` over `E`, let `S` be its simple reflections and `^S W̃` the set of minimal elements of the left
 `W_0`-cosets. Every `w ∈ W̃` is uniquely `w = xt^λy` with `λ` dominant, `x, y ∈ W_0` and
@@ -6023,6 +6053,30 @@ Cor. (7.3.2) (ii), p. 165 (the cells); [Bruhat–Tits I], Prop. (4.4.3), p. 80; 
 statement is derived here from (7.3.1), (4.4.3) and Prop. (6.4.9), p. 136; no source states it in
 this form. *Needs:* *parahoric-double-cosets*; RG2.3 *parahoric-subgroup*;
 *iwahori-weyl-exact-sequences*; RG2.2 *stabilizers-and-fixers*.
+*Lean:* none (README-only).
+
+**The Iwasawa decomposition at Iwahori level.** (*iwasawa-iwahori*) Let `I` be the Iwahori subgroup of
+an alcove of `A` whose closure contains the special vertex `x`, and `P = ZU` as in *iwasawa-decomposition*.
+Then `G(K) = ⊔_{w ∈ W̃} U(K)ẇI`.
+
+*Proof.* Write `K_x = 𝒢°_x(O)`. By *parahoric-double-cosets*, `K_x = ⋃_{u ∈ W_x} Iu̇I`.
+As `x` is special, `W_x` maps isomorphically to `W_0`. Choose the alcove of `A` at `x`
+on the positive side of the walls through `x` for `P`. Its Iwahori is `I' = v̇Iv̇⁻¹`
+for some `v ∈ W_x`. Left multiplication by `v̇` gives `K_x = ⋃_{u ∈ W_x} I'u̇I`.
+By the root cutoffs at this alcove, `I' ∩ U^-(K) ⊆ P_x^+`: for a negative root the
+cutoff is strict at `x`. Factor `I'` in the order `U, Z, U^-` by *iwahori-factorization*.
+The middle factor is `Z(K)_0`, normalized by `u̇` and contained in `I`. The last factor
+lies in `P_x^+`, normal in `K_x` and contained in `I`. Hence
+`K_x = ⋃_{u ∈ W_x} (U(K) ∩ K_x) u̇ I`.
+Now `G(K) = U(K)Z(K)K_x` by *iwasawa-decomposition*. Since `Z(K)` normalizes `U(K)` and
+the images of `Z(K)` and `W_x` multiply onto `W̃`, the asserted cosets cover.
+
+For disjointness let `ẇ = uẇ'i` with `u ∈ U(K)` and `i ∈ I`. Choose `z ∈ Z(K)` with
+`zuz⁻¹ ∈ I` by the contraction in *iwahori-factorization*. Then `IzẇI = Izẇ'I`.
+Thus `zw = zw'` in `W̃` by *iwahori-bruhat-decomposition*, and `w = w'`. ∎
+*Needs:* *iwasawa-decomposition*; *iwahori-bruhat-decomposition*; *parahoric-double-cosets*;
+*iwahori-weyl-exact-sequences*; *iwahori-factorization*; RG2.3 *parahoric-subgroup*;
+RG2.3 *pro-unipotent-radical-and-nested-facets*.
 *Lean:* none (README-only).
 
 **Iwasawa decomposition for an arbitrary parabolic and its integral form.** (*iwasawa-parabolic-integral*)
@@ -6976,16 +7030,16 @@ type; the derived group; the absolute based root datum with its Galois action); 
 
 **Checks.**
 
-- `twistingElement_gl_n` — for `GL_n` (`X^* = ℤ^n`, simple coroots `e_k − e_{k+1}`, trivial `μ_G`)
+- *twistingElement_gl_n* — for `GL_n` (`X^* = ℤ^n`, simple coroots `e_k − e_{k+1}`, trivial `μ_G`)
   the twisting elements are `(n−1, n−2, …, 0) + c(1, …, 1)`, `c ∈ ℤ`, the vector `(1, …, 1)` being
   `det`; `δ = ((n−1)/2, (n−3)/2, …, (1−n)/2)` is one of them iff `n` is odd.
-- `twistingElement_pgl_2` (non-example) — for `PGL_2`, `X^* = ℤα` and `⟨kα, α^∨⟩ = 2k ≠ 1`, so
+- *twistingElement_pgl_2* (non-example) — for `PGL_2`, `X^* = ℤα` and `⟨kα, α^∨⟩ = 2k ≠ 1`, so
   there is no twisting element, although `δ = α/2 ∈ ½X^*` satisfies both conditions. For `SL_2`,
   `X^* = ℤϖ` with `⟨ϖ, α^∨⟩ = 1`, and `δ = ϖ` is the only twisting element: a semisimple simply
   connected group has `δ ∈ X^*` and no nontrivial character.
-- `twistingElement_torus` — for a torus `T`, `Δ` is empty and the twisting elements are the
+- *twistingElement_torus* — for a torus `T`, `Δ` is empty and the twisting elements are the
   elements of `X^*(T)^{Γ_K}`, `0` among them.
-- `twistingElement_unitary` — for a quasi-split unitary group, with the absolute datum of `GL_n`
+- *twistingElement_unitary* — for a quasi-split unitary group, with the absolute datum of `GL_n`
   and `γ ∈ Γ_K` acting on `X^* = ℤ^n` by `(a_k) ↦ (−a_{n+1−k})` (RG2.5.1, check
   `galoisAction_unitary`), the elements pairing to `1` with every simple coroot are
   `θ = (a, a−1, …, a−n+1)`, `a ∈ ℤ`, and `γθ = θ` iff `2a = n − 1`. So a twisting element exists
@@ -7035,18 +7089,18 @@ the centre; the simply connected cover of the adjoint group and its kernel).
 
 **Checks.**
 
-- `canonicalExtension_torus` — for a torus `T`, `G^ad = G^sc = 1`, `G̃ = T × G_m`, `ξ(t, λ) = λ²`
+- *canonicalExtension_torus* — for a torus `T`, `G^ad = G^sc = 1`, `G̃ = T × G_m`, `ξ(t, λ) = λ²`
   and `θ̃` is the projection to `G_m`; the splittings `θ̃ − (t, 0)`, `t ∈ X^*(T)^{Γ_K}`, are all
   the characters of `T × G_m` defined over `K` that restrict to the identity on `G_m`.
-- `canonicalExtension_pgl_2` — for `PGL_2`, `Z^sc = μ_2 ⊂ SL_2` and `γ_G` is the identity of
+- *canonicalExtension_pgl_2* — for `PGL_2`, `Z^sc = μ_2 ⊂ SL_2` and `γ_G` is the identity of
   `μ_2` (`δ` is the fundamental weight, with `δ(−1) = −1`); `[(h, λ)] ↦ λh` identifies
   `G̃ = G^1` with `GL_2`, `ι` with the scalars and `ξ` with `det`. As there is no twisting element,
   no character `r` of `GL_2` has `r(λ·1) = λ`: the characters are the powers of `det`, and
   `det(λ·1) = λ²`.
-- `canonicalExtension_sl_2` — for `SL_2`, `G^1 = GL_2` as for `PGL_2`, and
+- *canonicalExtension_sl_2* — for `SL_2`, `G^1 = GL_2` as for `PGL_2`, and
   `G̃ = {(g, h) ∈ SL_2 × GL_2 : h ∈ G_m·g}`; writing `h = λg` identifies `G̃` with `SL_2 × G_m`,
   and `(g, λg) ↦ λ` is the splitting `θ̃ − (δ, 0)` given by the twisting element `δ = ϖ`.
-- `canonicalExtension_pgl_3` (non-example) — for `PGL_3`, `Z^sc = μ_3 ⊂ SL_3` and
+- *canonicalExtension_pgl_3* (non-example) — for `PGL_3`, `Z^sc = μ_3 ⊂ SL_3` and
   `δ = α_1 + α_2 ∈ Q`, so `γ_G = 1`, `G̃ = PGL_3 × G_m` and `δ` is a twisting element. All of
   `Z^sc` has to be divided out of `G^sc × G_m`: the quotient of `SL_3 × G_m` by a subgroup of order
   at most `2`, such as the one generated by `(z, −1)` for a central `z` of order at most `2`,
@@ -7099,18 +7153,18 @@ pinned groups by diagonalizable subgroups of the torus; homomorphisms of diagona
 
 **Checks.**
 
-- `dualCanonical_gl_n` — for `GL_n`, `2δ = (n−1, n−3, …, 1−n)`, `ε_G(ζ) = ζ^{n−1}·1` and
+- *dualCanonical_gl_n* — for `GL_n`, `2δ = (n−1, n−3, …, 1−n)`, `ε_G(ζ) = ζ^{n−1}·1` and
   `e_G = (−1)^{n−1}`; `[(g, z)] ↦ (z^{n−1}g, z²)` is an isomorphism `(GL_n × G_m)/μ_2 ≅ GL_n × G_m`
   carrying `d` to the second projection.
-- `dualCanonical_pgl_2` — for `PGL_2`, `Ĝ = SL_2`, `2δ` is the coroot `t ↦ diag(t, t⁻¹)` of
+- *dualCanonical_pgl_2* — for `PGL_2`, `Ĝ = SL_2`, `2δ` is the coroot `t ↦ diag(t, t⁻¹)` of
   `SL_2`, `ε_G(ζ) = ζ·1` and `e_G = −1`; `[(g, z)] ↦ zg` is an isomorphism
   `(SL_2 × G_m)/μ_2 ≅ GL_2` carrying `d` to `det`, as it must be, `G̃ = GL_2` being self-dual.
   `diag(2, 1) ∈ GL_2(ℚ)` has determinant `2 ∉ ℚ^{×2}`, so it is not the image of a point of
   `SL_2(ℚ) × ℚ^×`: the quotient of the groups of points is a proper subgroup of `Ĝ̃(ℚ)`.
-- `dualCanonical_sl_2` — for `SL_2`, `Ĝ = PGL_2` and `2δ = 2ϖ ∈ 2X^*`, so `ε_G = 1`, and
+- *dualCanonical_sl_2* — for `SL_2`, `Ĝ = PGL_2` and `2δ = 2ϖ ∈ 2X^*`, so `ε_G = 1`, and
   `[(g, z)] ↦ (g, z²)` is an isomorphism `(PGL_2 × G_m)/μ_2 ≅ PGL_2 × G_m` carrying `d` to the
   second projection.
-- `dualCanonical_product` — for `G = G_1 × G_2`, `ε_G = (ε_{G_1}, ε_{G_2})`, and
+- *dualCanonical_product* — for `G = G_1 × G_2`, `ε_G = (ε_{G_1}, ε_{G_2})`, and
   `[(g_1, g_2, z)] ↦ ([(g_1, z)], [(g_2, z)])` is a `Γ_K`-equivariant isomorphism of `Ĝ̃` onto the
   fibre product of `Ĝ̃_1` and `Ĝ̃_2` over `d_1` and `d_2`, carrying `d` to their common value.
 
@@ -7145,11 +7199,11 @@ algebraically closed coefficient fields of characteristic different from `p` and
 
 **Checks.**
 
-- `cGroup_gl_n` — for `GL_n` the Galois action on `Ĝ̃ ≅ GL_n × G_m` (`dualCanonical_gl_n`) is
+- *cGroup_gl_n* — for `GL_n` the Galois action on `Ĝ̃ ≅ GL_n × G_m` (`dualCanonical_gl_n`) is
   trivial, so `^CG(R) ≅ GL_n(R) × R^× × Γ` over `Γ`, with `d` the projection to `R^×`.
-- `cGroup_torus` — for a torus `T`, `[(t, z)] ↦ (t, z²)` identifies `Ĝ̃` with `T̂ × G_m`, `Γ`
+- *cGroup_torus* — for a torus `T`, `[(t, z)] ↦ (t, z²)` identifies `Ĝ̃` with `T̂ × G_m`, `Γ`
   acting on `T̂` alone, so `^CT(R) ≅ ^LT(R) × R^×` with `d` the projection to `R^×`.
-- `cGroup_pgl_2` — for split `PGL_2`, `^CG(R) ≅ GL_2(R) × Γ` with `d = det`, and `^LG(R)` is
+- *cGroup_pgl_2* — for split `PGL_2`, `^CG(R) ≅ GL_2(R) × Γ` with `d = det`, and `^LG(R)` is
   `SL_2(R) × Γ`, the kernel of `d`. Through the isomorphism of `dualCanonical_pgl_2` the
   cocharacter `θ̃` is `z ↦ diag(z, 1)`, a section of `det`, and `d` takes the value `2` on
   `^CG(ℚ)` although no point of `SL_2(ℚ) × ℚ^×` has image of determinant `2`.

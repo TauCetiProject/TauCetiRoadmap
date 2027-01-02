@@ -423,7 +423,7 @@ For `G=GL₂` and `μ=(1,0)`, the stabilizer reduces to the opposite parabolic a
 
 ### Dependencies
 
-RelativeFarguesFontaine §§3.1–3.9, 4.7–4.13, 6.5–6.10, 7.0–7.6; ReductiveGroupsPartII §§RG2.1, RG2.3–RG2.4; DiamondsAndVStacks D3–D6; DiamondSixOperations §§S2, S4–S5; the Witt flag targets in GS0.
+RelativeFarguesFontaine §§3.1–3.9, 4.7–4.13, 6.5–6.10, 7.0–7.6; ReductiveGroupsPartII §§RG2.1, RG2.3–RG2.4; DiamondsAndVStacks D3–D6; DiamondSixOperations §§S2, S4–S5; the Witt flag targets in GS0. AdicCoefficientsAndComparisons L1 supplies `char-p-scheme-diamond-and-comparison-functor`.
 
 ## Layer GS0: Witt bounds, determinant lines and projective models
 
@@ -957,7 +957,7 @@ For type `λ=(2,1,0)` the Demazure tower chooses a rank-two quotient of `Q/pQ` a
 
 ### Dependencies
 
-The loop and divisor constructions of GS0; SchemeAndStackFoundations §§0.24–0.26 and Layers 1, 4; AlgebraicVectorBundles §§L0A–L0C; EnhancedDerivedSheaves §E2.8; ReductiveGroupsPartII §§RG2.3–RG2.4; CrystallineCohomology §§CR.1, CR.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2, R07.6. SchubertGeometry §5.2 supplies the compatible-ideal calculus of Frobenius splittings.
+The loop and divisor constructions of GS0; SchemeAndStackFoundations §§0.24–0.26 and Layers 1, 4; AlgebraicVectorBundles §§L0A–L0C; EnhancedDerivedSheaves §E2.8; ReductiveGroupsPartII §§RG2.3–RG2.4; CrystallineCohomology §§CR.1, CR.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2, R07.6. SchubertGeometry §5.2 supplies the compatible-ideal calculus of Frobenius splittings. AdicCoefficientsAndComparisons L1 supplies `char-p-scheme-diamond-and-comparison-functor`.
 
 ## Layer GS1: Semi-infinite geometry, ULA and relative perversity
 
@@ -1004,7 +1004,7 @@ Multiply `L` by a power of `ξ` to reduce to `L⊂B⁺`. This changes every rela
 
 ### 1.3 Semi-infinite strata and constant terms
 
-For a parabolic `P⁺⊂G` with Levi `M` and opposite `P⁻`, `Hck_{P±}→Hck_G` and `Hck_{P±}→Hck_M` give `CT_P=R(p⁺)_!(q⁺)*`. On bounded monodromic objects it identifies with `R(p⁻)_*R(q⁻)`!. For a Borel, on a one-leg geometric fibre with primitive equation `t`, the local strata are `S_λ=L U·λ(t)`. On a general geometric fibre the stratum of total cocenter weight `ν` is the union of products of these local strata over the distinct supports, with local labels summing to `ν`. The union of total-weight strata with `ν′≤ν` is closed as in VI.3.1; for a Borel this is the coroot order on all coweights, without requiring dominance; the attracting and repelling decompositions come from a regular central cocharacter of `M`.
+For a parabolic `P⁺⊂G` with Levi `M` and opposite `P⁻`, `Hck_{P±}→Hck_G` and `Hck_{P±}→Hck_M` give `CT_P=R(p⁺)_!(q⁺)*`. On bounded monodromic objects it identifies with `R(p⁻)_*R(q⁻)^!`. For a Borel, on a one-leg geometric fibre with primitive equation `t`, the local strata are `S_λ=L U·λ(t)`. On a general geometric fibre the stratum of total cocenter weight `ν` is the union of products of these local strata over the distinct supports, with local labels summing to `ν`. The union of total-weight strata with `ν′≤ν` is closed as in VI.3.1; for a Borel this is the coroot order on all coweights, without requiring dominance; the attracting and repelling decompositions come from a regular central cocharacter of `M`.
 
 `G` split for labels; bounded quasicompact Schubert support; coefficients killed by an integer prime to `p` initially, with derived adic passage supplied by L0. The cocenter degree is the sum of the combined local cocharacters over distinct geometric supports, counted once each. At collisions the ordered-leg labels add first; the support multiplicity is not an additional weight.
 
@@ -1135,7 +1135,7 @@ For a split integral model and one leg, restriction induces equivalences `D^ULA(
 
 Algebraically closed complete untilt `C`; split integral model; bounded quasicompact support; prime-to-p/derived adic coefficients.
 
-Use the cellwise locally constant perfect criterion, whose restriction over the strictly local trait is an equivalence.
+Use the cellwise locally constant perfect criterion, whose restriction over the strictly local trait is an equivalence. For the related extension of the constant sheaf from `Spd C` to `Spd O_C`, see NearbyCyclesAndCentralSheaves §1.2.
 
 **Checks.**
 
@@ -2047,7 +2047,7 @@ Provide the following API.
 
 Assume `E/ℚ_p` finite, 𝓚 a connected parahoric `O_E`-model of a connected reductive group, and μ a geometric cocharacter conjugacy class. Over its reflex-field base, construct `𝓜_{𝓚,μ}` as the v-closure of the generic Schubert bound in the integral Grassmannian. Identify its reduced special fibre with `A_{𝓚,μ}`. No minuscule or tame-ramification hypothesis is imposed.
 
-Construct the bounded nearby-cycle comparison on these models, its constant-term compatibility and its support calculation from generic Satake. These supply the special-fibre identification, as in AGLR §§6.1–6.5.
+Construct the bounded nearby-cycle comparison on these models, its constant-term compatibility and its support calculation from generic Satake. These supply the special-fibre identification, as in AGLR §§6.1–6.5. For the general parahoric statement on bounded ULA sheaves and the compatibility of nearby cycles with convolution and constant terms, see NearbyCyclesAndCentralSheaves §2.5.
 
 Provide the following API.
 
