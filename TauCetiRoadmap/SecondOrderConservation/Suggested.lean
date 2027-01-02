@@ -58,7 +58,7 @@ section AnalyticalHierarchy
 variable {α : Type*} {β : Type*}
 
 /-- `Π¹₁` formulas of `L₂`: a block of universal set quantifiers over an arithmetical matrix
-[DM, §5.9]. -/
+[DM, Def. 5.2.5]. -/
 inductive IsPi11 : {n s : ℕ} → TauCeti.SecondOrder.BoundedFormula L2 α β n s → Prop
   | arith {n s : ℕ} {φ : TauCeti.SecondOrder.BoundedFormula L2 α β n s} :
       φ.IsArithmetical → IsPi11 φ
@@ -66,7 +66,7 @@ inductive IsPi11 : {n s : ℕ} → TauCeti.SecondOrder.BoundedFormula L2 α β n
       IsPi11 φ → IsPi11 (∀ˢ φ)
 
 /-- `Σ¹₁` formulas of `L₂`: a block of existential set quantifiers over an arithmetical matrix
-[DM, §5.9]. -/
+[DM, Def. 5.2.5]. -/
 inductive IsSigma11 : {n s : ℕ} → TauCeti.SecondOrder.BoundedFormula L2 α β n s → Prop
   | arith {n s : ℕ} {φ : TauCeti.SecondOrder.BoundedFormula L2 α β n s} :
       φ.IsArithmetical → IsSigma11 φ
@@ -346,7 +346,7 @@ def toPRATerm {α : Type*} : arith.Term α → PRALang.Term α
   | .func .mul ts => .func .mul (fun i => toPRATerm (ts i))
 
 /-- Canonical translation of a first-order `arith` bounded formula into `PRALang`, sending
-`t₁ < t₂` to `monus(S t₁, t₂) = 0` [S, Def. IX.3.4]. -/
+`t₁ < t₂` to `monus(S t₁, t₂) = 0` (equivalent in `PRA` to `t₂ ∸ t₁ ≠ 0`) [cf. S, Def. IX.3.4]. -/
 def toPRABoundedFormula {α : Type*} :
     {n : ℕ} → arith.BoundedFormula α n → PRALang.BoundedFormula α n
   | _, .falsum => .falsum
@@ -459,7 +459,7 @@ theorem underspill_sigma0k {N : Type w} [L2.Structure N] {M : TauCeti.SecondOrde
   sorry
 
 /-- `M` is an ω-submodel of `M'` when both share the same carrier and `L₂`-structure and
-`M.sets ⊆ M'.sets` [S, Def. IX.1.2; DM, §5.9]. -/
+`M.sets ⊆ M'.sets` [S, Def. VII.1.11; DM, Def. 5.1.6(2)]. -/
 def IsOmegaSubmodel {N : Type w} (M M' : TauCeti.SecondOrder.Model N) : Prop :=
   M.sets ⊆ M'.sets
 
