@@ -4477,6 +4477,195 @@ ClassFieldTheory Layers 5 and 10; RepresentationTheory/SemisimpleAlgebras §§6.
   `D` and is a maximal subfield, but it is not Galois over `ℚ`: the theorem asserts that a cyclic
   maximal subfield exists, not that every maximal subfield is cyclic.
 
+### R02.4.9 Top-degree duality on an open curve over a finite field
+
+**Top-degree duality on an open curve over a finite field.** Let `U` be a smooth, geometrically
+connected, affine curve over a finite field `𝔽_q`, `k̄` an algebraic closure of `𝔽_q`,
+`U_k̄ = U ×_(𝔽_q) k̄`, and `φ` a Frobenius of `k̄` over `𝔽_q` (the arithmetic one or its inverse) acting
+on the cohomology of `U_k̄` by transport of structure. Let `ℓ ≥ 1` be an integer prime to `q`, `μ_ℓ` the
+étale sheaf of `ℓ`-th roots of unity on `U`, and `F` a sheaf of `ℤ/ℓ`-modules on `U_ét` that is locally
+constant with finite values (EtaleCohomologyFoundations §F.0.1) and whose stalks are free over `ℤ/ℓ`
+(automatic when `ℓ` is prime). Write `Hⁱ_c` for the compact-support cohomology of
+EtaleCohomologyFoundations §F.2.5. Prove:
+
+- `Hⁱ_c(U, F)` is finite for every `i` and `0` for `i > 3`;
+- `H³_c(U, μ_ℓ)` has `ℓ` elements;
+- the map `Hom(F, μ_ℓ) → Hom(H³_c(U, F), H³_c(U, μ_ℓ))` given by functoriality is bijective, naturally
+  in `F`;
+- `H³_c(U, F)` is the group of coinvariants of `φ` on `H²_c(U_k̄, F)`, naturally in `F` (the
+  coinvariants of an automorphism and of its inverse are the same quotient);
+- `H²(U_k̄, F) = 0`.
+
+(Milne, *Arithmetic Duality Theorems*, II, Theorem 3.1 and Corollary 3.3, p. 177, where compact
+support is defined as the fibre over the henselian local fields. There the duality holds for every
+constructible sheaf killed by an integer invertible on `U`, on every open subscheme of the smooth
+compactification of `U`; this section is its case of a locally constant `F` with free stalks over
+`ℤ/ℓ` on an affine `U`, the hypotheses under which the route below runs, and only the last clause
+needs `U` affine.)
+
+*Proof sketch.* `Hⁱ_c(U, F) = Hⁱ(Spec 𝔽_q, Ra_!F)` for `a : U → Spec 𝔽_q`, and through the
+field-extension exchange of EtaleCohomologyFoundations §F.2.5 the geometric stalk of `H^b(Ra_!F)` is
+`H^b_c(U_k̄, F)`. Sheaves on `Spec 𝔽_q` are discrete `Gal(k̄/𝔽_q)`-modules (SchemeAndStackFoundations
+§2.15, `etale_galois_comparison`), so the hypercohomology spectral sequence
+`E₂^(a,b) = H^a(Gal(k̄/𝔽_q), H^b_c(U_k̄, F)) ⇒ H^(a+b)_c(U, F)` applies. It has two columns:
+`Gal(k̄/𝔽_q)` is `Ẑ`, the arithmetic Frobenius going to the generator (Tau Ceti
+`TauCeti.FiniteField.galoisGroupEquivZHat`); for a discrete torsion module `H⁰` is the invariants and
+`H¹` the coinvariants (Tau Ceti `TauCeti.zHat.h1AddEquivCoinvariants`); and `H^a = 0` for `a ≥ 2`,
+the coefficients being killed by `ℓ`, hence finite direct sums of their primary parts, and `Ẑ`
+having cohomological dimension one (Tau Ceti `TauCeti.zHat.cohomologicalDimension_eq_one`; in degree
+`2` for every discrete torsion module, `TauCeti.zHat.subsingleton_continuousCohomology_two_of_isAddTorsion`).
+So `0 → H^(i−1)_c(U_k̄, F)_φ → Hⁱ_c(U, F) → Hⁱ_c(U_k̄, F)^φ → 0` is exact. `Hⁱ_c(U_k̄, F)` is finite
+(EtaleCohomologyFoundations §F.3, through `RΓ_c(U_k̄, F) = RΓ(X_k̄, j_!F)` on the smooth
+compactification) and `0` for `i > 2` (EtaleCohomologyFoundations §F.3.0); whence finiteness,
+vanishing above `3` and `H³_c(U, F) = H²_c(U_k̄, F)_φ`. Curve duality (EtaleCohomologyFoundations
+§0.11, in dimension `1` with `Λ = ℤ/ℓ`, `F` being locally free over `Λ` and so of finite Tor amplitude)
+makes `H²_c(U_k̄, F)` dual to `H⁰(U_k̄, Hom(F, μ_ℓ)) = Hom(F_k̄, μ_ℓ)`, the pairing being cup product
+followed by the trace `H²_c(U_k̄, μ_ℓ) ≅ ℤ/ℓ` (`U_k̄` is connected); on `H⁰` classes the pairing is
+functoriality followed by the trace. Curve duality is stated over the base `Spec 𝔽_q` with base
+change, so the duality and the trace commute with `φ`, which acts trivially on `ℤ/ℓ`. The dual of the
+coinvariants is the invariants of the dual, and `Hom(F_k̄, μ_ℓ)^φ = Hom(F, μ_ℓ)`: sections without
+supports descend, the degree-`0` edge of the Hochschild–Serre spectral sequence of the profinite Galois
+covering `U_k̄ → U` (SchemeAndStackFoundations §2.15, `hochschildSerre_galois_covering`) for the sheaf
+`Hom(F, μ_ℓ)` giving `H⁰(U, Hom(F, μ_ℓ)) = H⁰(U_k̄, Hom(F, μ_ℓ))^(Gal(k̄/𝔽_q))`, and the invariants of
+`Gal(k̄/𝔽_q)` on a discrete module being those of `φ`, whose powers are dense. This gives the duality,
+and for `F = μ_ℓ`, `H³_c(U, μ_ℓ) = (ℤ/ℓ)_φ = ℤ/ℓ`. Finally `H²(U_k̄, F) = 0` by the affine Artin
+vanishing of EtaleCohomologyFoundations §F.3 (`affineArtinVanishing`), `U_k̄` being affine of dimension
+one.
+*Needs:* EtaleCohomologyFoundations §§0.11, F.0.1, F.2.5, F.3 and F.3.0; SchemeAndStackFoundations
+§2.15; Tau Ceti `TauCeti.FiniteField.galoisGroupEquivZHat`, `TauCeti.zHat.h1AddEquivCoinvariants`,
+`TauCeti.zHat.cohomologicalDimension_eq_one` and
+`TauCeti.zHat.subsingleton_continuousCohomology_two_of_isAddTorsion`.
+
+**Checks.**
+
+- For `U = 𝔾_m` over `𝔽_3`, `ℓ = 2` and `F = ℤ/2` constant: `H²_c(U_k̄, ℤ/2) = ℤ/2(−1)`, on which `φ`
+  acts through `3^(±1) ≡ 1 (mod 2)`, so `H³_c(U, ℤ/2) ≅ ℤ/2`; and `Hom(ℤ/2, μ_2)` over `U` is
+  `μ_2(𝔽_3) = {±1}`, of the same order, as the duality requires.
+- For `U = 𝔾_m` over `𝔽_5`, `ℓ = 3` and `F = ℤ/3`: `φ` acts on `ℤ/3(−1)` through `5^(±1) ≡ 2 (mod 3)`, the
+  coinvariants are `(ℤ/3)/(1 − 2)(ℤ/3) = 0`, and `μ_3(𝔽_5) = 1`: both sides of the duality are trivial.
+  For `F = μ_3` the group `H²_c(U_k̄, μ_3)` is `ℤ/3` with trivial action and `H³_c(U, μ_3)` has three
+  elements: the order `ℓ` of the second clause belongs to `μ_ℓ`, not to every sheaf locally isomorphic
+  to it.
+- Affineness is needed for the last clause: on the proper `ℙ¹_k̄`, `H²(ℙ¹_k̄, μ_ℓ) ≅ ℤ/ℓ ≠ 0`.
+- For the trivial module `ℤ/2` of `Ẑ` the three groups `H⁰`, `H¹`, `H²` are `ℤ/2`, `ℤ/2` and `0`: the
+  vanishing in degree `2` is what makes the spectral sequence two columns wide.
+- Homomorphisms descend through sections without supports, not through the compact-support sequence:
+  for `U = 𝔾_m` over `𝔽_q` and `F = μ_ℓ`, `H⁰(U_k̄, Hom(F, μ_ℓ))^φ = (ℤ/ℓ)^φ = ℤ/ℓ = Hom(F, μ_ℓ)`, while the
+  compact-support term `H⁰_c(U_k̄, ℤ/ℓ)^φ` is `0`, `U_k̄` being affine.
+
+### R02.4.10 A trace on compactly supported `H³` of `𝔾_m` on an open curve
+
+**A trace on `H³_c(U, 𝔾_m)` calibrated on cup products of local units.** Let `X` be a smooth,
+projective, geometrically connected curve over a finite field `𝔽_q`, `x_1, …, x_r` (`r ≥ 1`) closed
+points of `X` of degrees `deg(x_i)`, and `U = X ∖ {x_1, …, x_r}`, an affine curve. Let `k̄` be an
+algebraic closure of `𝔽_q`, and `K̂_i` the completion of the function field of `X` at `x_i`, with
+normalized valuation `ord_i`. Fibres of maps of complexes are those of the Conventions (*Compact
+support*): the fibre of `f : P → Q` has terms `Pⁱ ⊕ Q^(i−1)` and differential
+`(x, y) ↦ (dx, −f(x) − dy)`, its connecting map `H^(i−1)(Q) → Hⁱ(fibre f)` is induced by `y ↦ (0, y)`,
+and `P/n` is the fibre of `n·id_P`. (The fibre with differential `(x, y) ↦ (dx, f(x) − dy)` and
+connecting map induced by `y ↦ (0, −y)` is isomorphic to this one through `(x, y) ↦ (x, −y)`,
+compatibly with the projection to `P`, the connecting map and the maps of fibres induced by maps of
+complexes, so the statement reads the same in that convention.) Here `RΓ(Y, −)` denotes complexes
+computing the étale cohomology of `Y` that are strictly functorial in `Y` and in the sheaf and exact
+in each degree on short exact sequences of sheaves, for instance the complexes of global sections of
+the Godement resolutions of SchemeAndStackFoundations Layer 2 (its section on Godement cochains on
+the small étale site); base change, restriction and `φ` then act on cochains, and the statement holds
+for each such choice. Let `RΓ_c(U, 𝔾_m)` be the fibre of restriction
+`RΓ(U, 𝔾_m) → ⊕_i RΓ(Spec K̂_i, 𝔾_m)` (a definition: `𝔾_m` is not torsion, so the compact support of
+EtaleCohomologyFoundations §F.2.5 does not apply), `C̄` the same fibre for `U_k̄` and the rings
+`K̂_i ⊗_(𝔽_q) k̄`, `φ` a Frobenius of `k̄` over `𝔽_q` (either one) acting on `C̄` by transport of
+structure, `W` the fibre of `1 − φ` on `C̄`, and `h : RΓ_c(U, 𝔾_m) → W` the map `x ↦ (x_k̄, 0)` given by
+base change, a map of complexes because `φ` fixes the base change of every cochain. Prove:
+
+- (a) for every `n ≥ 1`, `h/n` is a quasi-isomorphism;
+- (b) for `n ≥ 1` let `cup_n : H¹_c(U, 𝔾_m) → H³_c(U, 𝔾_m)` be the composite of base change
+  `H¹_c(U, 𝔾_m) → H¹(C̄)`, the connecting map `H¹(C̄) → H²(W)` of the fibre of `1 − φ`, the connecting
+  map `H²(W) → H³(W/n)` of the fibre of `n·id_W`, the inverse of `H³(h/n)`, and the projection
+  `H³(RΓ_c(U, 𝔾_m)/n) → H³_c(U, 𝔾_m)`. Then there is an additive `tr : H³_c(U, 𝔾_m) → ℚ/ℤ` with
+  `tr(cup_n(∂u)) = (Σ_i deg(x_i)·ord_i(u_i))/n` modulo `ℤ` for every `n ≥ 1` and every family of units
+  `u_i ∈ K̂_i^×`, `∂ : ⊕_i H⁰(Spec K̂_i, 𝔾_m) → H¹_c(U, 𝔾_m)` the connecting map of the fibre; and
+  `n·cup_n(x) = 0` for every `x`;
+- (c) if the `deg(x_i)` have greatest common divisor `1`, then for every `n ≥ 1`, `tr` takes the value
+  `1/n` on a class killed by `n`.
+
+(Milne, *Arithmetic Duality Theorems*, II, Proposition 2.6, p. 169, computes `H³_c(U, 𝔾_m) ≅ ℚ/ℤ` for
+compact support defined through the henselian local fields. The statement here asserts existence
+only; it does not identify `tr` with the invariant map of §R02.4.5, which is defined for the finite
+coefficients `μ_m`.)
+
+*Proof sketch.* (a) Let `Y` be `U` or one of the `Spec K̂_i`, quasi-compact and quasi-separated over
+`𝔽_q`, and `Y_k̄` its base change to `k̄`. The Frobenius fibre sequence of GaloisActionOnEtaleCohomology
+Layer 2 (its section on the Frobenius fibre sequence over a finite field), for the abelian sheaf `𝔾_m`
+after derived reduction modulo `n`, identifies `RΓ(Y, 𝔾_m)/n` with the fibre of `1 − φ` on
+`RΓ(Y_k̄, 𝔾_m)`, reduced modulo `n`, through base change `x ↦ (x_k̄, 0)`. The map `h/n` is
+the map these induce on the fibres of restriction, and the five lemma, applied to the long exact
+sequences of those fibres, shows that it is a quasi-isomorphism.
+(b) `H²(U_k̄, 𝔾_m) = 0` (SchemeAndStackFoundations §2.16, `curve_Gm_cohomology`) and `H¹` of `𝔾_m` on the
+rings `K̂_i ⊗_(𝔽_q) k̄` is `0` (SchemeAndStackFoundations §2.11, `hilbert90`, on the finite products of
+fields of which these rings are filtered colimits, with §2.15, `etale_cohomology_limits`), so
+`H²(C̄) = 0`. Let `∂̄ : ⊕_i H⁰(Spec(K̂_i ⊗_(𝔽_q) k̄), 𝔾_m) → H¹(C̄)` be the connecting map of the fibre
+`C̄`, `K̄` the function field of `X_k̄` and `Div(U_k̄)` the group of divisors of `U_k̄`. The divisor
+sequence `0 → 𝔾_m → j_*𝔾_m → ⊕_u (i_u)_*ℤ → 0` on `U_k̄`, with `j` the inclusion of the generic point and
+`u` running over the closed points, is exact, and its middle and last terms have no cohomology in
+positive degrees (Stacks, Theorem 59.68.1 and Lemmas 59.68.3–59.68.4, Tags 03RI, 03RK and 03RL, the
+results on which SchemeAndStackFoundations §2.16 rests). Restriction to the rings `K̂_i ⊗_(𝔽_q) k̄`,
+which lie over the generic point, extends to `j_*𝔾_m` and kills the last term. Computing `C̄` through
+these complexes, `H¹(C̄)` is the quotient of `Div(U_k̄) ⊕ ⊕_i (K̂_i ⊗_(𝔽_q) k̄)^×` by the pairs
+`(div f, f⁻¹)` for `f ∈ K̄^×`, and `∂̄v` is the class of `(0, v)`. The degree `deg̅ : H¹(C̄) → ℤ` sends
+the class of `(D, v)` to `ord(v) − deg D`, where `ord(v)` is the sum of the orders of `v` at the
+geometric points over the `x_i`, `deg(x_i)` of them over `x_i`, at each of which a unit of `K̂_i` has
+its order `ord_i`. It is well defined because the divisor of `f` on `X_k̄`, whose part on `U_k̄` is
+`div f` and whose part over the `x_i` is given by the orders of `f`, has degree `0`
+(SchemeAndStackFoundations §2.16, the degree sequence); `deg̅(∂̄v) = ord(v)`; and `deg̅ ∘ φ = deg̅`, `φ`
+permuting the geometric points over each `x_i` and preserving the degrees of divisors. As
+`H²(C̄) = 0`, the connecting map `H¹(C̄) → H²(W)` is onto with kernel the image of `1 − φ`, so `deg̅`
+induces `deg : H²(W) → ℤ`. `deg` vanishes on the image of `H²(h)`: since `H¹(Spec K̂_i, 𝔾_m) = 0`,
+`H²_c(U, 𝔾_m)` injects into `H²(U, 𝔾_m)`; as `H²(U_k̄, 𝔾_m) = 0`, the Hochschild–Serre spectral
+sequence of `U_k̄ → U` (§2.15, `hochschildSerre_galois_covering`) filters `H²(U, 𝔾_m)` with graded
+pieces a quotient of `H²(Gal(k̄/𝔽_q), Γ(U_k̄, O)^×)` and a subgroup of
+`H¹(Gal(k̄/𝔽_q), Pic(U_k̄))`, both torsion as every positive-degree cohomology group of a profinite
+group with discrete coefficients (Tau Ceti `TauCeti.ContinuousCohomology.isAddTorsion_continuousCohomology`;
+Stacks, Lemma 59.57.6, Tag 0DV3); and `ℤ` is torsion-free. In the exact sequence of the fibre of
+`h`, the connecting map `δ_h : H²(W) → H³(fibre h)` has kernel the image of `H²(h)`, so `−deg` defines an
+additive map on the image of `δ_h`, which extends to `w : H³(fibre h) → ℚ` (`ℚ` is divisible). The kernel
+of the projection `π_* : H³(fibre h) → H³_c(U, 𝔾_m)` is the image of `δ_h`, on which `w` takes integer
+values, so `w` modulo `ℤ` descends to the image of `π_*` and extends to `tr` (`ℚ/ℤ` is divisible). For the
+formula, let `x ∈ H¹_c(U, 𝔾_m)`, `z` a cocycle of `W` whose class is the image of `x` under the first two
+maps of `cup_n`, and `a = [(a₁, a₂)] ∈ H³(RΓ_c(U, 𝔾_m)/n)` with `H³(h/n)(a) = [(0, z)]`, so `da₁ = 0`,
+`da₂ = −n·a₁` and `cup_n(x) = [a₁]`. Then `(h(a₁), h(a₂)) − (0, z) = d(u₁, u₂) = (du₁, −n·u₁ − du₂)` for
+some `(u₁, u₂)`, the class `t = [(a₁, −u₁)] ∈ H³(fibre h)` has `π_*(t) = cup_n(x)`, and
+`n·(a₁, −u₁) + (0, z) = d(−a₂, −u₂)`, so `δ_h([z]) = −n·t`. Hence `n·w(t) = deg([z])` and
+`tr(cup_n(x)) = w(t) = deg([z])/n` modulo `ℤ`; for `x = ∂u` the base change of `x` is `∂̄` of the
+base-changed units, so `deg([z]) = Σ_i deg(x_i)·ord_i(u_i)`. The projection
+`H³(RΓ_c(U, 𝔾_m)/n) → H³_c(U, 𝔾_m)` followed by multiplication by `n` is zero (two consecutive maps of
+the long exact sequence of the fibre of `n·id`), so `n·cup_n(x) = 0`.
+(c) Choose integers `m_i` with `Σ_i m_i·deg(x_i) = 1` and `u_i = ϖ_i^(m_i)` for uniformizers `ϖ_i`; then
+`cup_n(∂u)` is killed by `n` and has trace `1/n`.
+*Needs:* GaloisActionOnEtaleCohomology Layer 2 (its section on the Frobenius fibre sequence over a
+finite field); SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale
+site) and SchemeAndStackFoundations §§2.11, 2.15 and 2.16; Tau Ceti
+`TauCeti.ContinuousCohomology.isAddTorsion_continuousCohomology`.
+
+**Checks.**
+
+- For `U = 𝔾_m` over `𝔽_q`, with `x_1 = 0` and `x_2 = ∞` of degree one: the global unit `T` gives the
+  local units `T` at `0`, of order `1`, and `T = (1/T)⁻¹` at `∞`, of order `−1` in the parameter `1/T`,
+  of total order `0`, and `∂` of a restricted global unit is `0`; calibration asks `tr(0) = 0`, as it
+  must. The pair `(T, 1)` has total order `1` and gives a class killed by `6` with trace `1/6` for
+  `n = 6`.
+- Points of degrees `2` and `3` with local units of orders `−1` and `1` have total degree
+  `−2 + 3 = 1`, so (c) applies although no point is rational.
+- The divisor term of `deg̅` cannot be dropped. For an elliptic curve `E` over `𝔽_q` with origin `O`,
+  `U = E ∖ {O}` and a point `P ≠ O` of `E(k̄)`, of finite order `m` as every point of `E(k̄)` is, a
+  function `f` with divisor `m[P] − m[O]` gives the relation `(m[P], f⁻¹)`: the orders alone give
+  `−ord_O(f) = m ≠ 0`, while `deg̅` gives `m − m = 0`. The class of `([P], 1)` maps to the nonzero element
+  `P` of `Pic(U_k̄) ≅ E(k̄)`, so in positive genus `H¹(C̄)` is larger than the image of `∂̄`, and this
+  class has degree `−1`.
+- The `tr` of the sketch has `tr(cup_n(x)) = deg̅(x_k̄)/n` for every `x ∈ H¹_c(U, 𝔾_m)`, not only for
+  `x = ∂u`. Extending `+deg` instead of `−deg` along `δ_h` gives `tr′` with
+  `tr′(cup_n(x)) = −deg̅(x_k̄)/n`, and (b) excludes it: for `U = 𝔾_m`, `n = 3` and `u = (T, 1)`, (b) asks
+  `tr(cup_3(∂u)) = 1/3`, where `tr′` gives `−1/3 = 2/3`.
+
 ### Examples
 
 - For `K = ℚ`, `S = {p, ∞}` with `p` odd and `M = μ_p`: `H⁰(G_S, μ_p) = 0`; by the `S`-unit Kummer
@@ -4521,6 +4710,12 @@ ClassFieldTheory Layers 5 and 10; RepresentationTheory/SemisimpleAlgebras §§6.
   `RestrictedProduct.topologicalSpace`, Mathlib `PontryaginDual`.
 - TauCetiRoadmap RepresentationTheory/SemisimpleAlgebras: §§6.1–6.2, and Tau Ceti's Brauer–cohomology
   comparison and crossed-product declarations named in its *Needs:* line, for §R02.4.8.
+- EtaleCohomologyFoundations §§0.11, F.0.1, F.2.5, F.3 and F.3.0, SchemeAndStackFoundations §2.15
+  and the Tau Ceti declarations named in its *Needs:* line, for §R02.4.9.
+- GaloisActionOnEtaleCohomology Layer 2 (its section on the Frobenius fibre sequence over a finite
+  field), SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale
+  site), SchemeAndStackFoundations §§2.11, 2.15 and 2.16, and the Tau Ceti declaration named in its
+  *Needs:* line, for §R02.4.10.
 
 ## Layer D7: Derived continuous cohomology and compact arithmetic duality
 
@@ -8050,6 +8245,14 @@ as inputs; and Galois representations attached to automorphic forms.
   `TauCeti.BrauerGroup.crossedProductClass_eq_of_cohomologous`, `TauCeti.TwoCocycle.cyclic`,
   `TauCeti.TwoCocycle.cohomologyClass_cyclic` and `TauCeti.cyclicClass_surjective`: splitting fields,
   crossed products and cyclic classes. Section R02.4.8 consumes these.
+- `TauCeti.FiniteField.galoisGroupEquivZHat` (the Galois group of a separably closed algebraic
+  extension of a finite field is `Ẑ`, the arithmetic Frobenius going to the generator),
+  `TauCeti.zHat.h1AddEquivCoinvariants` (`H¹` of `Ẑ` with discrete torsion coefficients is the group of
+  coinvariants), `TauCeti.zHat.cohomologicalDimension_eq_one` (`Ẑ` has cohomological dimension one)
+  and `TauCeti.zHat.subsingleton_continuousCohomology_two_of_isAddTorsion` (`H²` of `Ẑ` vanishes on
+  every discrete torsion module): Section R02.4.9 consumes these.
+  `TauCeti.ContinuousCohomology.isAddTorsion_continuousCohomology` (positive-degree continuous
+  cohomology of a compact group with discrete coefficients is torsion): Section R02.4.10 consumes it.
 
 ### From TauCetiRoadmap roadmaps
 
@@ -8155,6 +8358,19 @@ as inputs; and Galois representations attached to automorphic forms.
   **Projective lifting** for Tate's vanishing. The three targets of §§4.7, 7.2 and 7.7 cited
   without a Lean name are consumed as stated there, with their coefficient restrictions and
   small-field exceptions.
+- GaloisActionOnEtaleCohomology Layer 2 (its section on the Frobenius fibre sequence over a finite
+  field): the Frobenius fibre sequence for every abelian sheaf on a quasi-compact quasi-separated
+  scheme over a finite field, after derived reduction modulo every `m ≥ 1`, used for `𝔾_m` on an open
+  curve and on the spectra of its completions at the missing points;
+  SchemeAndStackFoundations Layer 2 (its section on Godement cochains on the small étale site): strictly
+  functorial complexes computing étale cohomology, exact in each degree; SchemeAndStackFoundations
+  §2.11 (`hilbert90`), §2.15 (`etale_cohomology_limits`, `hochschildSerre_galois_covering`) and §2.16
+  (`curve_Gm_cohomology` and the degree sequence). Section R02.4.10 consumes these.
+- EtaleCohomologyFoundations §§0.11, F.0.1, F.2.5, F.3 and F.3.0: curve duality, finite locally
+  constant sheaves, compact-support cohomology with its field-extension exchange, finiteness and affine
+  Artin vanishing, and the vanishing of cohomology above twice the dimension over a separably closed
+  field; SchemeAndStackFoundations §2.15 (`etale_galois_comparison`, `hochschildSerre_galois_covering`).
+  Section R02.4.9 consumes these.
 
 ## References
 

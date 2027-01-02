@@ -679,6 +679,68 @@ SGA 4½ [Rapport] §1.) *Needs:* §§F.0.2, F.0.A0; Mathlib `FiniteField.frobeni
 - For the cover `Spec ℤ[i, 1/2] → Spec ℤ[1/2]` with group `C₂`, the image of frobeniusClass at the
   point `(p)` is trivial exactly when `p ≡ 1 mod 4`.
 
+### F.0.A3 Specialization maps and finite locally constant sheaves
+
+**Specialization maps of stalks.** Let `X` be a scheme, `s` a geometric point of `X` and `t` a
+geometric point of the strict localisation `X^sh_s = Spec O^sh_(X,s)`, the spectrum of the strict
+henselisation of the local ring at the image of `s`, read as a geometric point of `X` through
+`X^sh_s → X` (Stacks, Section 59.75, Tag 0GJ2). `X^sh_s` is the limit of the affine étale
+neighbourhoods `(V, v)` of `s`: for affine `X = Spec R`, with `s` given by an algebra map `R → Ω`,
+this is Tau Ceti `TauCeti.StrictHenselization.neighbourhoodLimitConeIsLimit`, and in general it
+follows after restricting to an affine open neighbourhood `W` of the image of `s`, the affine étale
+neighbourhoods of `s` over `W` being cofinal among all of them. So every such neighbourhood carries
+a lift of `t`, the image of `t` under the projection `X^sh_s → V`. For an étale sheaf of sets `F` on
+`X`, define the specialization map `sp : F_s → F_t` as the map sending the germ at `v` of a section
+`σ ∈ F(V)` to the germ of `σ` at that lift of `t`, stalks being those of §F.0.1. Prove that it is
+well defined and natural in `F`, that it is the identity of the value of a constant sheaf, that for a
+sheaf of `Λ`-modules it is `Λ`-linear, and that it is compatible with pullback: for a morphism
+`g : X' → X`, a geometric point `s'` of `X'` and a geometric point `t'` of `X'^sh_(s')`, the
+specialization map of `g^*F` from `s'` to `t'` is that of `F` from `g ∘ s'` to the image of `t'`
+under the induced morphism `X'^sh_(s') → X^sh_(g ∘ s')`, through the identifications of the stalks
+of `g^*F` with stalks of `F` of §F.0.1 (Stacks, Lemma 59.75.4, Tag 0GJ6). A geometric point `t` of
+`X` whose image specializes to the image of `s` lifts to `X^sh_s` (Stacks, Remark 59.75.3, Tag 0GJ5),
+so specialization maps exist between the stalks at every such pair of geometric points.
+
+**Finite locally constant sheaves through specialization maps.** Let `X` be a scheme every
+quasi-compact open of which has finitely many irreducible components (for instance a locally
+noetherian scheme, or a scheme whose underlying space is noetherian). Prove:
+
+- an étale sheaf of sets `F` on `X` is finite locally constant (locally constant in the sense of
+  §F.0.1, with finite values) if and only if all its stalks are finite and all its specialization
+  maps are bijective (Stacks, Lemma 59.75.5, Tag 0GJ7);
+- for a noetherian ring `Λ`, an étale sheaf of `Λ`-modules on `X` is locally constant of finite type
+  (§F.0.1) if and only if all its stalks are finitely generated `Λ`-modules and all its
+  specialization maps are bijective (Stacks, Lemma 59.75.6, Tag 0GKC).
+
+*Proof sketch.* On an étale neighbourhood where `F` is constant, its specialization maps are
+identities of its value, so a locally constant sheaf has bijective specialization maps. Conversely,
+let `s` be a geometric point. As `F_s` is finite, finitely many sections `σ_1, …, σ_n` of `F` over an
+affine étale neighbourhood `(V, v)` of `s` map bijectively onto `F_s`; they define a map from the
+constant sheaf on `{1, …, n}` to `F|V` that is bijective on the stalk at `v`. The set of points of `V`
+at whose geometric points this map is bijective contains the image of `v` and is stable under
+specialization and generization, because both sheaves have bijective specialization maps and every
+specialization of points lifts to the strict localisation (Remark 59.75.3). `V` has finitely many
+irreducible components; after removing those that do not pass through the image of `v`, this set is
+all of `V`, and a map of sheaves that is bijective on every stalk is an isomorphism (Mathlib
+`AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`), so `F|V` is constant. For sheaves of
+`Λ`-modules, a finite presentation of `F_s`, which exists because `Λ` is noetherian, replaces the
+finitely many sections. *Needs:* §F.0.1 (geometric points, stalks and locally constant sheaves);
+Tau Ceti `TauCeti.StrictHenselization.neighbourhoodLimitConeIsLimit`; Mathlib
+`AlgebraicGeometry.Scheme.isConservative_pointSmallEtale`.
+
+**Checks.**
+
+- For `j : 𝔾_m → 𝔸¹` over a field and `Λ = ℤ/2`, `j_!Λ` has finite stalks, but the specialization
+  map from the stalk at a geometric point over the origin to the stalk at a geometric generic point
+  is `0 → ℤ/2`, not bijective: `j_!Λ` is not locally constant, as the Checks of §F.0.1 record.
+- On `X = Spec k`, `k` a field, the strict localisation at a geometric point `s` is `Spec k^sep`; its
+  geometric points all lie over its one point, every specialization map is a bijection, and every
+  sheaf of sets with finite stalks is finite locally constant: it is a finite discrete
+  `Gal(k^sep/k)`-set, trivialised over a finite separable extension.
+- The constant sheaf on an infinite set has bijective specialization maps and infinite stalks; it is
+  locally constant but not finite locally constant, so the finiteness of the stalks is part of the
+  first criterion, not a consequence of it.
+
 ## Layer EC.3: Derived sheaves and supports
 
 ### 0.5 Finite-presentation geometry and coefficient descent
@@ -1290,6 +1352,43 @@ geometric points; Tau Ceti's strict henselization (supplier table); ModularCurve
 - ofStrictHenselization of `ℤ_(p)` is a discrete valuation ring with residue field `𝔽̄_p` that is
   not complete; its inertia group is the whole Galois group, as for every strictly henselian
   trait in the Checks of the henselian traits above.
+
+### F.9 Compact support on a curve as a fibre over the henselian local fields
+
+**Compact support through the henselian local fields.** Let `k` be a field, `X` a proper
+`k`-scheme, `x_1, …, x_r` closed points of `X` whose local rings are discrete valuation rings,
+`Z = {x_1, …, x_r}` with its reduced structure, `j : U → X` the open complement of `Z` and `F` an
+abelian sheaf on `U_ét` with torsion stalks. Let `K^h_i` be the fraction field of the henselisation of
+`O_(X,x_i)` and `η_i : Spec K^h_i → U` the induced morphism. Prove that `RΓc(U, F)` of §F.2.5, for the
+separated finite-type `U → Spec k`, is, naturally in `F`, the fibre of the restriction map
+`RΓ(U, F) → ⊕_i RΓ(Spec K^h_i, η_i^*F)`; hence the long exact sequence
+`⋯ → Hⁱc(U, F) → Hⁱ(U, F) → ⊕_i Hⁱ(Spec K^h_i, η_i^*F) → Hⁱ⁺¹c(U, F) → ⋯`. (Milne, *Arithmetic
+Duality Theorems*, II, Proposition 2.3 (d) and Lemma 2.4, pp. 166–167, where `k` is finite and this
+fibre is the definition of compact support.)
+
+*Proof sketch.* `RΓc(U, F) = RΓ(X, j_!F)`, computed through the compactification `X` (§F.2.5,
+lowerShriekIso). The localization triangle `j_!j^*K → K → i_*i^*K` of §0.7 for `K = Rj_*F`, with
+`j^*Rj_*F = F`, identifies `RΓ(X, j_!F)` with the fibre of `RΓ(U, F) → RΓ(Z, i^*Rj_*F)`, using
+`RΓ(X, i_*−) = RΓ(Z, −)` for the finite morphism `i : Z → X` (SchemeAndStackFoundations §2.11,
+`finite_pushforward_exact`). `Rj_*F` is bounded below with torsion cohomology sheaves, so Gabber's
+theorem for the henselian pairs `(O^h_(X,x_i), m_i)` (SchemeAndStackFoundations §2.15,
+`gabber_affine_proper_base_change`), applied to each cohomology sheaf and assembled by the
+hypercohomology spectral sequence, gives `RΓ(x_i, i^*Rj_*F) = RΓ(Spec O^h_(X,x_i), Rj_*F)`; and this
+is `RΓ(Spec K^h_i, η_i^*F)` by SchemeAndStackFoundations §2.15 (`etale_cohomology_limits`), the part
+of `Spec O^h_(X,x_i)` over `U` being `Spec K^h_i` because the local ring is a discrete valuation ring.
+Each step is natural in `F`. *Needs:* §§0.7 and F.2.5; SchemeAndStackFoundations §§2.11 and 2.15.
+
+**Checks.**
+
+- For `r = 0`, `U = X` is proper, the sum is empty, and the statement is the forget-supports
+  equivalence of §F.2.5 on a proper scheme.
+- For `X = ℙ¹_k`, one rational point removed and `F = ℤ/ℓ` with `ℓ` invertible in `k`, degree `0` gives
+  the kernel of the identity of `ℤ/ℓ`, so `H⁰c(𝔸¹, ℤ/ℓ) = 0`, as the Checks of §F.2.5 record.
+- For `X = ℙ¹_k` with `k` separably closed, `U = 𝔸¹` and `F = ℤ/ℓ` with `ℓ` invertible in `k`:
+  `H¹(𝔸¹, ℤ/ℓ) = H²(𝔸¹, ℤ/ℓ) = 0` and `H¹(Spec K^h_∞, ℤ/ℓ) ≅ ℤ/ℓ` (tame inertia), so the sequence
+  gives `H²c(𝔸¹, ℤ/ℓ) ≅ ℤ/ℓ`, the order Poincaré duality asks for. With the function field `k(T)` in
+  place of `K^h_∞` the third term would contain the independent Kummer classes of all `T − a`, so
+  it would be infinite.
 
 ## Layer EC.6: Adic coefficients and Frobenius
 
@@ -2437,3 +2536,4 @@ The individual targets give theorem, section, page and Stacks-tag locators.
 - The Stacks Project: [compactifications](https://stacks.math.columbia.edu/tag/0F41), [lower shriek](https://stacks.math.columbia.edu/tag/0F7H), [torsor perfectness](https://stacks.math.columbia.edu/tag/03TV), and the individual locators in the targets.
 - O. Dudas and J. Michel, *Lectures on finite reductive groups and their representations* (2015), §13, Proposition 13.6; [text](https://webusers.imj-prg.fr/~jean.michel/papiers/lectures_beijing_2015.pdf).
 - L. Illusie and W. Zheng, *Odds and ends on finite group actions and traces*, Int. Math. Res. Not. 2013, 1–62, Theorem 3.2; [text](https://arxiv.org/pdf/1001.1982v3).
+- J. S. Milne, *Arithmetic Duality Theorems*, second edition, BookSurge, 2006, II, Proposition 2.3 (d) and Lemma 2.4, pp. 166–167; [author PDF](https://www.jmilne.org/math/Books/ADTnot.pdf).
