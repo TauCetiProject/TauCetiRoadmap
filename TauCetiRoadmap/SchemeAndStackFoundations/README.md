@@ -7759,6 +7759,53 @@ Part III, Propositions 2.1, 2.2, pp. 91–92). *Needs:* §3.3, §3.6; StableRedu
   spanned by `dx/(2y + a_1 x + a_3)`.
 - For `E = J`, `ι = 𝟙` and `ι^* = 𝟙`.
 
+### 3.9 Picard groups of faithfully flat families
+
+Let `f : X → Y` be a faithfully flat morphism of locally Noetherian schemes that is quasi-compact or
+open, with `Y` normal and the fibre `X_y` integral for every point `y ∈ Y` of codimension one. Prove that
+every invertible `O_X`-module whose restriction to the fibre `X_η` over each generic point `η` of `Y`
+is trivial is isomorphic to `f^*N` for an invertible `O_Y`-module `N` (EGA IV₄, Corollaire 21.4.13,
+p. 361; the divisorial form is Proposition 21.4.9, p. 358, with Corollaire 21.4.11, p. 360). In
+particular, for `S` Noetherian, regular and integral with generic point `η`, and `π : X → S` smooth,
+separated and of finite type with geometrically integral fibres, the kernel of the restriction
+`Pic(X) → Pic(X_η)` is `π^* Pic(S)`: `π` is faithfully flat (smooth, with nonempty fibres) and
+quasi-compact, `S` is normal, and a class pulled back from `S` is trivial on `X_η` because
+`Pic(Spec κ(η)) = 0`.
+
+Route. The divisors here are those of a locally Noetherian scheme, which need not be integral or
+reduced: the global sections of the sheaf of regular meromorphic functions modulo units, in bijection
+with the classes of pairs `(L, s)` of an invertible module and a regular meromorphic section (EGA IV₄,
+Définition 21.1.2, p. 255, and Proposition 21.2.11, p. 262), with an inverse image along a flat
+morphism (Définition 21.4.2, p. 265, and Proposition 21.4.5 (i), p. 266) that is injective when the
+morphism is faithfully flat (Proposition 21.4.8, p. 267). §3.4 compares Cartier divisors with
+line-bundle classes only for integral schemes, so this divisor theory and its flat inverse image are
+part of this section. When `X` and `Y` are integral, as in the special case above (where `X` is
+regular and each of its generic points lies in the integral `X_η`), these divisors are §3.4's
+Cartier divisors, and this section supplies only their inverse image along `f`.
+An invertible module trivial on the generic fibres has a regular meromorphic section whose
+divisor `D′` vanishes at every point over a generic point of `Y`. At a point `y` of codimension one,
+`O_(Y,y)` is a discrete valuation ring (`Y` normal), the integral fibre `X_y` has one generic point `x`,
+and `O_(X,x)` is a discrete valuation ring in which a uniformiser of `O_(Y,y)` stays a uniformiser; so
+the germ of `D′` along `X_y` is a multiple of the pull-back of the divisor of `y`. The divisors of
+this local form glue to a divisor `D` on `Y` with `f^*D = D′`, by faithful flatness and the
+quasi-compact or open hypothesis (Proposition 21.4.9). Over a discrete valuation ring, Tau Ceti's
+`AlgebraicGeometry.Scheme.Hom.pullback_genericFiberι_eq_one_iff` describes the classes trivial on the
+generic fibre of a Noetherian, locally factorial, integral scheme through the components of its special
+fibre; under the hypotheses here that fibre is integral and is the pull-back of the closed point.
+*Needs:* §3.4; Tau Ceti `LineBundleClass`,
+`AlgebraicGeometry.Scheme.Hom.pullback_genericFiberι_eq_one_iff`.
+
+**Checks.**
+
+- For the identity of a normal `Y`, the generic fibres are the generic points, every invertible module
+  is trivial there, and the statement is `N = L`.
+- (non-example) For a proper regular model `X` of a curve over a discrete valuation ring whose special fibre
+  has two components `C₁`, `C₂` that meet, the class `O(C₁)` is trivial on the generic fibre and is
+  not pulled back from `Pic(Spec R) = 0`, since its degree on `C₂` is `C₁·C₂ > 0`: integral fibres in
+  codimension one are needed.
+- For `S = ℙ¹_k` and `X = S × 𝔾_a`, the class `π^*O(1)` restricts to `0` on `X_η` and is not trivial
+  on `X`, its pull-back along the zero section being `O(1)`: the kernel is `π^* Pic(S)`, not zero.
+
 ### Examples
 
 Genus zero (`ℙ¹` and the pointless conic), genus one (elliptic curves and index-`n` torsors), the
@@ -10694,6 +10741,8 @@ AlgebraicModuliForArithmeticGeometry imports torsors and their classes (§1.15),
 NeronModelsAndSemistableAbelianVarieties imports formal functions and algebraization (§§4.9–4.10)
 and the semistable alteration theorem (§4.20). NeronModelsAndSemistableAbelianVarietiesPartII §1.9
 uses the schemehood of separated locally quasi-finite algebraic spaces over a scheme (§1.9a).
+NeronModelsAndHeightsPartII §3.4 and HeightsRationalPointsAndObstructions §1.20 use §3.9 for line
+bundles on smooth group schemes with connected fibres over a regular base.
 EtaleDualityAndPerverseSheaves imports coherent
 duality (§§2.18–2.21) and the pro-étale foundations. AbelianSchemesAndArithmeticModuli imports Chow
 groups (§§5.1–5.8) and numerical equivalence of divisors on surfaces (§5.10) in every
@@ -11410,6 +11459,10 @@ for §1.1a.
 - Kleiman 1966: S. Kleiman, *Toward a numerical theory of ampleness*, Ann. of Math. 84 (1966).
 - EGA I: Grothendieck–Dieudonné, *EGA I*, Publ. IHÉS 4 (1960).
 - EGA IV₃: Grothendieck–Dieudonné, *EGA IV, troisième partie*, Publ. IHÉS 28 (1966).
+- EGA IV₄: Grothendieck–Dieudonné, *EGA IV, quatrième partie*, Publ. IHÉS 32 (1967),
+  https://www.numdam.org/item/PMIHES_1967__32__5_0/; Proposition 21.4.9 and Corollaires 21.4.11 and
+  21.4.13, cited in §3.9, are additions to §21.4 printed in the volume's closing *Errata et addenda,
+  liste 3*, pp. 358–361.
 - SGA 4 XVI: M. Artin, *Théorème de changement de base par un morphisme lisse, et applications*, SGA
   4, Exposé XVI, LNM 305.
 - SGA 6: Berthelot–Grothendieck–Illusie, *Théorie des intersections et théorème de Riemann–Roch*,

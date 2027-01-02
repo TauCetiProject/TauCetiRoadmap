@@ -1,0 +1,311 @@
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.1"
+from_fp = "ebd44e2e55c0"
+to_fp = "a80057f33a83"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.10"
+from_fp = "95e34bd9e975"
+to_fp = "0085f311bd5e"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.11"
+from_fp = "94a7d7104f8a"
+to_fp = "61b8f4f7fdc7"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.12"
+from_fp = "f3fc352edd3b"
+to_fp = "85cc4062a3a3"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.13"
+from_fp = "08a6d1226a38"
+to_fp = "4e0165be3280"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.14"
+from_fp = "e97e9cd8cbb5"
+to_fp = "de74864aa108"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.2"
+from_fp = "40a34123012f"
+to_fp = "67a26b13c2b8"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.3"
+from_fp = "5fb2532f7257"
+to_fp = "c3343bcaf346"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.4"
+from_fp = "1be873d491c8"
+to_fp = "6dada8bd2375"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.5"
+from_fp = "142ba0e45648"
+to_fp = "e2da99801111"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.5a"
+from_fp = "d4b5e199a2ff"
+to_fp = "80d839f4ecad"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.6"
+from_fp = "8222c6149b31"
+to_fp = "fb1f713a3ed3"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.7"
+from_fp = "9787b7b1a95c"
+to_fp = "85f34a63cd04"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.7a"
+from_fp = "6282685c8cee"
+to_fp = "325071761e66"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.8"
+from_fp = "fce1b2027647"
+to_fp = "c3b821877b80"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.9"
+from_fp = "0cadfb3460b4"
+to_fp = "48799e166f00"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.CR.7.2"
+from_fp = "87f5d089ff83"
+to_fp = "00729843e086"
+fp_rule = 1
+kind = "editorial"
+note = "The section and its Lean statements are unchanged from main. Its fingerprint changes only through the shared Dependencies note scoped to new A4.15, which adds no obligation to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.LayerA4"
+from_fp = "325003b30979"
+to_fp = "6631a2e6628d"
+fp_rule = 1
+kind = "editorial"
+note = "The shared Dependencies block adds a citation scoped only to new A4.15; the existing layer introduction, examples and proof obligations are unchanged from main."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.0a"
+from_fp = "1c5aa8107ca2"
+to_fp = "8b143e5d4de8"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.0b"
+from_fp = "0677a3b8becc"
+to_fp = "72b776ee1ba4"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.0c"
+from_fp = "076d9499aff2"
+to_fp = "592dcc833978"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.1"
+from_fp = "c69a9deff8e1"
+to_fp = "77e4361e8fff"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.1a"
+from_fp = "17ea8ba11e67"
+to_fp = "94c5338b4833"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.2"
+from_fp = "f650c601668c"
+to_fp = "467eb95ec7da"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.3"
+from_fp = "2e38b86b669b"
+to_fp = "a1efe69e103a"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.3a"
+from_fp = "e25c1478d371"
+to_fp = "b0815dbf3ca4"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.3b"
+from_fp = "0ffc8a8a9c5f"
+to_fp = "9ca223d94c13"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.3c"
+from_fp = "3ca8450aafd0"
+to_fp = "4480a0f46644"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.3d"
+from_fp = "214ad4e9e300"
+to_fp = "aac2ff8be400"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.3e"
+from_fp = "43e5d7e38bd2"
+to_fp = "2e9485b0f689"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.3g"
+from_fp = "e90b97c7c469"
+to_fp = "83cda37bb1f5"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.3h"
+from_fp = "af1d0a6c6b3d"
+to_fp = "dd23555e1436"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.3i"
+from_fp = "5f9786f3ef7d"
+to_fp = "309496359501"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.4"
+from_fp = "7053892047da"
+to_fp = "beae57326d7f"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.5"
+from_fp = "966b13bc9280"
+to_fp = "fb11edec8a78"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.6"
+from_fp = "d19e919098c7"
+to_fp = "97fcc62238df"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.5.7"
+from_fp = "ebe697e765e1"
+to_fp = "f4856193aa87"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.Layer5"
+from_fp = "19c814f8658f"
+to_fp = "eb49fa23f81c"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; no statement of the layer is added, removed or altered."
+
+[[section]]
+key = "NeronModelsAndSemistableAbelianVarieties.SR.5.2"
+from_fp = "e3dd2136cc02"
+to_fp = "b42382725b63"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Layer 5 Dependencies paragraph changed, gaining a sentence that lists the inputs of the new sections 5.8 and 5.9; this unit's own text and its Lean statements are unchanged."
