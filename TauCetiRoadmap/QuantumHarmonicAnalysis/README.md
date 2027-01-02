@@ -746,7 +746,7 @@ supplied conditions with the ordinary ones for
 a genuine lift. Descend the maximal domain and polarized identity as in §1.4. This construction works
 without the unimodularity assumption used to obtain the scalar in §1.4.
 
-*Needs:* §§6.1–6.2. OperatorAlgebraDynamics D1.BorelPrefix. RepresentationTheory/DufloMoore Layer 1 and §§2.1–2.2. Tau Ceti `ContRepresentation.IsTopologicallyIrreducible.mem_squareIntegrableVectors_of_memLp`.
+*Needs:* §§6.1–6.2. OperatorAlgebraDynamics D1.BorelPrefix. RepresentationTheory/DufloMoore Layer 1 and RepresentationTheory/DufloMoore §§2.1–2.2. Tau Ceti `ContRepresentation.IsTopologicallyIrreducible.mem_squareIntegrableVectors_of_memLp`.
 
 ### 6.4 The unimodular comparison
 
@@ -1076,8 +1076,7 @@ Use translation parameter `−x` in `Measure.translateLp`. Prove that
 on `L²((0,∞),dξ/ξ)`. Transfer strong continuity and topological
 irreducibility from SpecialFunctionsGroupModels §2.4. Compare the multiplier
 there with `AxB.affineAction` at complex parameter `−2πi`.
-See [H], §§2.3.3–2.3.4, p. 6. The
-[continuous wavelet proposal](https://github.com/TauCetiProject/TauCetiRoadmap/pull/6136)
+See [H], §§2.3.3–2.3.4, p. 6. ContinuousWaveletAndWeinsteinTransforms
 treats the full-line transform and its positive-scale isometry for balanced
 frequency halves. Here both input and window belong to the positive-frequency
 subspace.
@@ -1105,7 +1104,7 @@ identity with `μₗ` for `W` and `μᵣ` for `W` composed with inversion.
 Check `C U_(x,a) g = √a U_(x,a) Cg` on `dom C`.
 Compare [H], Theorem 4.1, p. 13.
 
-*Needs:* §§6.2, 10.1. RepresentationTheory/DufloMoore Layer 1 and §2.1. Mathlib Plancherel and Tonelli. Tau Ceti `Integrable.coeFn_fourierInv_toLp`, `Lp.maximalMultiplication`, `Lp.isSelfAdjoint_maximalMultiplication` and `Lp.re_inner_maximalMultiplication_self`.
+*Needs:* §§6.2, 10.1. RepresentationTheory/DufloMoore Layer 1 and RepresentationTheory/DufloMoore §2.1. Mathlib Plancherel and Tonelli. Tau Ceti `Integrable.coeFn_fourierInv_toLp`, `Lp.maximalMultiplication`, `Lp.isSelfAdjoint_maximalMultiplication` and `Lp.re_inner_maximalMultiplication_self`.
 
 ### 10.3 Wavelet localization and the two traces
 

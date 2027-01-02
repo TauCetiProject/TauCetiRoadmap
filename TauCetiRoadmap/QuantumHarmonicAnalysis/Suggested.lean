@@ -20,8 +20,8 @@ import TauCeti.RepresentationTheory.ProjectiveRepresentation.Basic
 /-!
 # Quantum harmonic analysis — suggested signatures
 
-README.md is the definitive specification. These are sample interfaces, not an exhaustive
-checklist. The groups here use multiplicative notation, including the phase group.
+README.md is the definitive specification. These are suggested forms of its statements, not an
+exhaustive checklist. The groups here use multiplicative notation, including the phase group.
 The trace class and the compact endpoint use the pinned Tau Ceti operator gauges.
 In Layers 6–10 the measure parameter is left Haar and its inverse is right Haar.
 The weighted trace is represented by a trace-class witness on the form domain.
@@ -272,9 +272,11 @@ section RightHaar
 
 variable [MeasurableSpace G] {ν : Measure G} {U : Lift G H} {C D₀ : H →ₗ.[ℂ] H}
 
-/-- §6.1. Right-Haar coefficients and the unreflected correlation of §1.3. -/
+/-- §6.1. The right-Haar coefficient `b_w u(x) = ⟪w, Uₓ u⟫`. -/
 def rightCoeff (U : Lift G H) (w u : H) (x : G) : ℂ := inner ℂ w (U.U x u)
 
+/-- §6.1. The unreflected correlation `P(T,A)(x) = tr(T Uₓ* A Uₓ)`, which is the correlation
+of §1.2 evaluated at `x⁻¹`. -/
 def overlap (U : Lift G H) (T : S) (A : B) (x : G) : ℂ :=
   correlation U T A x⁻¹
 
@@ -297,9 +299,12 @@ def InverseGraph (C D₀ : H →ₗ.[ℂ] H) : Prop :=
 def HasWeight (C : H →ₗ.[ℂ] H) (A : B) (R : S) : Prop :=
   ∀ u v : C.domain, inner ℂ (C u) (A (C v)) = inner ℂ (u : H) (R.toContinuousLinearMap v)
 
+/-- §6.2. Reversing the graph of the injective window operator gives the graph of its inverse. -/
 theorem inverseGraph_iff (hC : WindowData U ν C) :
     InverseGraph C D₀ ↔ D₀ = C.inverse := sorry
 
+/-- §7.1. Self-adjointness turns the form identity into `A (ran C) ⊆ dom C` together with
+`C (A (C v)) = R v` for every `v ∈ dom C`. -/
 theorem hasWeight_iff_graph (hC : WindowData U ν C) (A : B) (R : S) :
     HasWeight C A R ↔ ∀ v : C.domain, (A (C v), R.toContinuousLinearMap v) ∈ C.graph := sorry
 
@@ -360,6 +365,19 @@ theorem overlap_memLp (hC : WindowData U ν C) {A R : S}
     MemLp b p ν.inv ∧ (eLpNorm b p ν.inv).toReal ≤
       ‖T‖ * ‖A‖ ^ (1 - p.toReal⁻¹) * ‖R‖ ^ p.toReal⁻¹ := sorry
 
+/-- §8.3. The mask estimate `‖Q_A(f)‖_{Sᵖ} ≤ ‖A‖₁^(1/p) ‖W_C(A)‖₁^(1/q) ‖f‖_p` at finite `p`, with
+`Q_A(f)` given by its matrix coefficients. Compared with `overlap_memLp` the two constants are
+interchanged. At infinity the average lies in `B(H)`. There `Q_A = Γ_{W_C(A)}` by §9.1, and
+`exists_formQuantization` gives the bound `‖W_C(A)‖₁`. -/
+theorem mask_schatten_bound (hC : WindowData U ν C) {A R : S}
+    (hR : HasWeight C A.toContinuousLinearMap R)
+    (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp : p ≠ ∞) (f : Lp ℂ p ν.inv) :
+    ∃ M : SchattenClass ℂ p H H,
+      (∀ u v : H,
+        let a := fun x ↦ f x * inner ℂ v (translate U x⁻¹ A.toContinuousLinearMap u)
+        Integrable a ν.inv ∧ inner ℂ v (M.toContinuousLinearMap u) = ∫ x, a x ∂ν.inv) ∧
+      ‖M‖ ≤ ‖f‖ * ‖A‖ ^ p.toReal⁻¹ * ‖R‖ ^ (1 - p.toReal⁻¹) := sorry
+
 /-- §8.4. The Hilbert–Schmidt extension agrees on the entire window domain. -/
 theorem star_comp_hasWeight_iff (hC : WindowData U ν C) (A : B) :
     (∃ R : S, HasWeight C (A.adjoint ∘L A) R) ↔
@@ -373,9 +391,23 @@ def FormQuantizes (U : Lift G H) (ν : Measure G) (D₀ : H →ₗ.[ℂ] H)
     let a := fun x ↦ f x * inner ℂ (U.U x (D₀ v)) (R.toContinuousLinearMap (U.U x (D₀ u)))
     Integrable a ν ∧ inner ℂ (v : H) (Q f u) = ∫ x, a x ∂ν
 
+/-- §9.1. Every trace-class parameter `R`, positive or not, gives a bounded map with the form of
+`FormQuantizes`. Its norm is at most `‖R‖₁` and it sends the constant mask one to `tr(R) I`. -/
 theorem exists_formQuantization (hC : WindowData U ν C) (hi : InverseGraph C D₀) (R : S) :
     ∃ Q : Lp ℂ ∞ ν.inv →L[ℂ] (B), FormQuantizes U ν D₀ R Q ∧ ‖Q‖ ≤ ‖R‖ ∧
       ∀ f, (∀ᵐ x ∂ν.inv, f x = 1) → Q f = traceClassTraceCLM ℂ H R • (1 : B) := sorry
+
+/-- §9.2. Each density operator gives a normal positive unital map that is covariant for the
+right-translation action on masks. The converse is `unique_form_seed`. -/
+theorem density_quantization (hC : WindowData U ν C) (hi : InverseGraph C D₀) {R : S}
+    (hp : R.toContinuousLinearMap.IsPositive) (ht : traceClassTraceCLM ℂ H R = 1) :
+    ∃ Q : Lp ℂ ∞ ν.inv →L[ℂ] (B), FormQuantizes U ν D₀ R Q ∧
+      (∃ L : S →L[ℂ] Lp ℂ 1 ν.inv, ∀ T f,
+        (T.toContinuousLinearMap ∘L Q f).trace = ∫ x, f x * L T x ∂ν.inv) ∧
+      (∀ f, (∀ᵐ x ∂ν.inv, f x ∈ Set.range (fun t : ℝ≥0 => (t : ℂ))) → (Q f).IsPositive) ∧
+      (∀ f, (∀ᵐ x ∂ν.inv, f x = 1) → Q f = 1) ∧
+      ∀ x (f g : Lp ℂ ∞ ν.inv), (∀ᵐ y ∂ν.inv, g y = f (y * x⁻¹)) →
+        Q g = translate U x⁻¹ (Q f) := sorry
 
 /-- §9.2. The normal map uses the right-translation action on masks. -/
 theorem unique_form_seed [TopologicalSpace.SeparableSpace H] (hC : WindowData U ν C)
@@ -405,14 +437,33 @@ section Affine
 
 local notation "ρ" => Measure.restrict (volume : Measure ℝ) (Set.Ioi 0)
 local notation "H₊" => Lp ℂ 2 ρ
+local notation "C₊" => Lp.maximalMultiplication (E := ℂ) 2 ρ (fun ξ ↦ (Real.sqrt ξ : ℂ)⁻¹)
 
 /-- §§10.1–10.2. The positive-frequency model uses Lebesgue measure on the half-line. -/
 theorem exists_affine_model :
     ∃ U : Lift TauCeti.AxB H₊, U.IsTopologicallyIrreducible ∧ (∀ g h, U.m g h = 1) ∧
       (∀ g f, ∀ᵐ ξ ∂ρ, U.U g f ξ = (Real.sqrt g.a : ℂ) *
         (Real.fourierChar (-g.b * ξ) : ℂ) * f (g.a * ξ)) ∧
-      WindowData U volume (Lp.maximalMultiplication (E := ℂ) 2 ρ
-        (fun ξ ↦ (Real.sqrt ξ : ℂ)⁻¹)) := sorry
+      WindowData U volume C₊ := sorry
+
+/-- §10.3. The two traces for a finite mixture of admissible windows in the model of
+`exists_affine_model`. The ordinary trace carries the right Haar mass of the region and the
+weighted trace carries its left Haar mass. -/
+theorem affine_localization_traces (U : Lift TauCeti.AxB H₊)
+    (hU : ∀ g f, ∀ᵐ ξ ∂ρ, U.U g f ξ = (Real.sqrt g.a : ℂ) *
+      (Real.fourierChar (-g.b * ξ) : ℂ) * f (g.a * ξ))
+    {n : ℕ} (g : Fin n → (C₊).domain) (t : Fin n → ℝ) (ht : ∀ j, 0 ≤ t j)
+    {Ω : Set TauCeti.AxB} (ho : MeasurableSet Ω)
+    (hl : volume Ω ≠ ∞) (hr : (volume : Measure TauCeti.AxB).inv Ω ≠ ∞) :
+    let A := ∑ j, (t j : ℂ) • rankOne ℂ (g j : H₊) (g j : H₊)
+    ∃ E W : OperatorGauge.Carrier (operatorGauge (traceClass ℂ) H₊ H₊),
+      (∀ u, E.toContinuousLinearMap u =
+        ∫ x in Ω, translate U x⁻¹ A u ∂(volume : Measure TauCeti.AxB).inv) ∧
+      HasWeight C₊ E.toContinuousLinearMap W ∧
+      traceClassTraceCLM ℂ H₊ E =
+        (((volume : Measure TauCeti.AxB).inv Ω).toReal * ∑ j, t j * ‖(g j : H₊)‖ ^ 2 : ℝ) ∧
+      traceClassTraceCLM ℂ H₊ W =
+        ((volume Ω).toReal * ∑ j, t j * ‖C₊ (g j)‖ ^ 2 : ℝ) := sorry
 
 end Affine
 
