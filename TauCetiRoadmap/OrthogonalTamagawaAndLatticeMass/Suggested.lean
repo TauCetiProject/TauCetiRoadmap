@@ -5,6 +5,7 @@ import TauCeti.LinearAlgebra.IntegralLattice.Signature
 import TauCeti.LinearAlgebra.IntegralLattice.Even
 import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
 import TauCeti.LinearAlgebra.IntegralLattice.PosDef.EvenUnimodular
+import TauCeti.NumberTheory.DirichletCharacter.GeneralizedBernoulli
 import TauCeti.NumberTheory.IntegralLattice.ClassNumber
 import TauCeti.NumberTheory.IntegralLattice.Mass
 import TauCeti.NumberTheory.IntegralLattice.LocalDensity.Basic
@@ -17,12 +18,13 @@ and Tau Ceti, the class finiteness of indefinite lattices of rank at least three
 Eichler's theorem (0.3), and the headline theorems of the positive-definite branch: the numerical
 mass formula for an arbitrary positive definite integral lattice of rank at least three (1.3), its
 rank-two form with the product over the primes taken in increasing order (1.3, through 1.4), the
-even-unimodular mass formula (3.1) and the unconditional class counts in ranks 16, 24, 32 and 40.
+even-unimodular mass formula (3.1), the odd-unimodular mass formula (3.3) and the unconditional
+class counts in ranks 16, 24, 32 and 40.
 They are stated on Tau Ceti's native integral lattices, with Tau Ceti's class set
 `IntegralLattice.genusClasses`, mass `IntegralLattice.mass`, class number
 `IntegralLattice.classNumber`, Gram matrix `IntegralLattice.gramMatrix`, determinant
-`IntegralLattice.determinant` and local density `Matrix.localDensity`; the only definition made
-here is the Bernoulli product of 3.1.
+`IntegralLattice.determinant` and local density `Matrix.localDensity`; the only definitions
+made here are the Bernoulli products of 3.1 and 3.3.
 
 Not statable at the pins, and therefore not stated here:
 * the structure theorems of 0.1 (Spin of an arbitrary nondegenerate form is a semisimple simply
@@ -105,7 +107,7 @@ theorem genusMass_eq_rank_two {V : Type*} [AddCommGroup V] [Module ℚ V] (L : I
       Filter.atTop (nhds (L.mass : ℝ)) := by
   sorry
 
-/-! ## Layer 3: even-unimodular specialization and exact arithmetic -/
+/-! ## Layer 3: unimodular specializations and exact arithmetic -/
 
 /-- `|B_m/(2m)| · ∏_{j=1}^{m−1} |B_{2j}/(4j)|`, with Mathlib's Bernoulli numbers `bernoulli`
 (`B₁ = −1/2`); at `m = 0` the division by zero makes it `0`. -/
@@ -124,6 +126,45 @@ theorem evenUnimodularMass_eq {V : Type*} [AddCommGroup V] [Module ℚ V] (L : I
     (hL : L.IsPosDef) (hLe : L.IsEven) (hLu : L.IsUnimodular)
     (hn : 0 < Module.finrank ℤ L) :
     L.mass = bernoulliFullMass (Module.finrank ℤ L / 2) := by
+  sorry
+
+/-- The generalized Bernoulli number `B_{m,χ}` of the nontrivial character `χ` modulo 4 is
+`4^(m−1) · (B_m(1/4) − B_m(3/4))`, with Mathlib's Bernoulli polynomials `Polynomial.bernoulli`. -/
+theorem generalizedBernoulli_chiFour (m : ℕ) :
+    DirichletCharacter.generalizedBernoulli (ZMod.χ₄.ringHomComp (Int.castRingHom ℚ)) m =
+      4 ^ (m - 1) *
+        ((Polynomial.bernoulli m).eval (1 / 4) - (Polynomial.bernoulli m).eval (3 / 4)) := by
+  sorry
+
+/-- The full mass of the genus of `ℤⁿ` for `n > 0`, as a product of Bernoulli numbers, and `0` at
+`n = 0`. With `m = n / 2` and `P r = ∏_{j=1}^{r} |B_{2j}/(4j)|` it is `1/2` for `n = 1`,
+`(2^m ± 1)/2 · P m` for odd `n ≥ 3`, with the sign `+` exactly when `n ≡ ±1 (mod 8)`,
+`|B_{m,χ}|/(4m) · P (m−1)` for `n ≡ 2 (mod 4)`, with `χ` the nontrivial character modulo 4, and
+`(2^m − 1)(2^(m−1) ± 1)/(4m) · |B_m| · P (m−1)` for `4 ∣ n`, with the sign `+` exactly when
+`8 ∣ n`. -/
+def oddUnimodularFullMass (n : ℕ) : ℚ :=
+  if n = 0 then 0
+  else if n = 1 then 1 / 2
+  else if n % 2 = 1 then
+    (2 ^ (n / 2) + if n % 8 = 1 ∨ n % 8 = 7 then 1 else -1) / 2 *
+      ∏ j ∈ Finset.Icc 1 (n / 2), |bernoulli (2 * j) / (4 * (j : ℚ))|
+  else if n % 4 = 2 then
+    |DirichletCharacter.generalizedBernoulli (ZMod.χ₄.ringHomComp (Int.castRingHom ℚ)) (n / 2)| /
+        (2 * (n : ℚ)) *
+      ∏ j ∈ Finset.Ico 1 (n / 2), |bernoulli (2 * j) / (4 * (j : ℚ))|
+  else
+    (2 ^ (n / 2) - 1) * (2 ^ (n / 2 - 1) + if n % 8 = 0 then 1 else -1) / (2 * (n : ℚ)) *
+      |bernoulli (n / 2)| *
+        ∏ j ∈ Finset.Ico 1 (n / 2), |bernoulli (2 * j) / (4 * (j : ℚ))|
+
+/-- The mass formula for odd unimodular lattices: for a positive definite unimodular integral
+lattice `L` of rank `n` that is not even (so that `n > 0`), the full mass of its genus, the sum of
+`1/|O(M)|` over the classes of positive definite odd unimodular lattices `M` of rank `n`, is
+`oddUnimodularFullMass n`. Belolipetsky–Gan, Theorems 6.2 and 6.3, pp.12–13, at signature `(n, 0)`,
+give twice this value: their mass sums `1/|SO(M)|` over the proper classes. -/
+theorem oddUnimodularMass_eq {V : Type*} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V)
+    (hL : L.IsPosDef) (hLo : ¬ L.IsEven) (hLu : L.IsUnimodular) :
+    L.mass = oddUnimodularFullMass (Module.finrank ℤ L) := by
   sorry
 
 /-! ## Layer 4: automorphism orders and class counts -/
