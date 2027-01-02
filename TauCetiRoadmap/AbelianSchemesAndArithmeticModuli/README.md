@@ -853,6 +853,86 @@ idealKernel_intCast, and AbelianScheme.invariantDifferentialAction.
 - Over a base of characteristic `p` with `g > 0`, `[p]^* = p = 0` on `ω_A` although `[p] ≠ 0`, so
   the action on `ω_A` does not determine an endomorphism.
 
+### A1.10 Rigidity along the Jacobson radical and lifting of group laws
+
+Prove relativeRigidityJacobson. Throughout, `R` is a Noetherian ring, `I` an ideal contained in the
+Jacobson radical of `R`, and a subscript `0` denotes reduction modulo `I`. Two remarks are used
+throughout. (J) A closed subset of a proper `R`-scheme that misses the fibre over `V(I)` is empty:
+its image in `Spec R` is closed and contains no closed point, every maximal ideal containing `I`.
+(I) A morphism `u : W → W′` of proper `R`-schemes with `W` flat over `R` and `u₀` an isomorphism is
+an isomorphism: the points where the fibre of `u` has positive dimension form a closed set with
+closed image, empty by (J), so `u` is finite; the cokernel of `O_(W′) → u_*O_W` vanishes over
+`V(I)` by Nakayama, hence everywhere by (J); its kernel `𝒥` has `𝒥/I𝒥 = 0` because `u_*O_W` is flat
+over `R` and `u₀` is an isomorphism, so `𝒥 = 0` likewise. Flatness of `W` is needed: over
+`R = k[ε]/(ε²)` the closed immersion `Spec k → Spec R` is an isomorphism modulo `ε` and is not one.
+
+(1) Let `T` be proper over `R`, `P → T` proper and flat, `Q → T` smooth and separated, with `P₀ → T₀`
+an abelian scheme and `Q₀ → T₀` a group scheme. Two `T`-morphisms `f, g : P → Q` that agree on `P₀`
+and along one section `e` of `P → T` are equal. In particular, for abelian schemes `A`, `B` over
+`Spec R`, restriction `Hom_R(A, B) → Hom_(R/I)(A₀, B₀)` is injective, which extends A1.2(4) from
+nilpotent ideals to ideals in the Jacobson radical. This case holds for every ring `R`, Noetherian
+or not: it is A1.9(3) for `Spec(R/I) → Spec R`, whose image `V(I)` contains every maximal ideal and
+so meets every connected component of `Spec R`, each being closed and nonempty. The proof of the
+first statement shows `f = g` modulo `Iⁿ` by induction on `n`: two lifts of `f₀` over `Iⁿ/Iⁿ⁺¹`
+differ by a homomorphism `f₀^*Ω_(Q₀/T₀) → π^*M` with `M = IⁿO_T/Iⁿ⁺¹O_T`
+(SchemeAndStackFoundations §4.1; `P` is flat over `T`); `Ω_(Q₀/T₀)` is the pullback of the
+invariant differentials `ω` of `Q₀` (SchemeAndStackFoundations §3.8), so the difference is a map
+`π^*ω → π^*M`, determined by its pullback along `e` because
+`π_*π^* = id` on quasi-coherent modules (A0.3, applied to square-zero thickenings of the base); that
+pullback is `0`. The ideal of the equaliser of `f` and `g`, a closed subscheme as `Q` is separated,
+therefore lies in every `IⁿO_P`, vanishes at the points over `V(I)` by Krull's intersection theorem,
+and is `0` by (J). `Suggested.lean` states the case of homomorphisms, over every ring, as
+`AbelianScheme.eq_of_restrict_jacobson`.
+
+(2) Let `X` be smooth and proper over `R` with `X₀` an abelian scheme over `R/I`. (a) If a morphism
+`m : X ×_R X → X` restricts to the group law of `X₀`, then `m` is a commutative group law with a
+unit section, every fibre of `X` is geometrically connected, and `X` with `m` is an abelian scheme,
+its group law being the one determined by its unit section (A1.2(2)). (b) Such an `m` exists when
+`R` is Artinian local with maximal ideal `I`, and when `(R, I)` is a henselian pair and `X` is
+projective over `R`.
+
+The route of (a): by (I), `(u, v) ↦ (m(u, v), v)` and `(u, v) ↦ (u, m(u, v))` are automorphisms of
+`X ×_R X`, so there is `ε : X → X` with `m(u, ε(u)) = u` and `ε₀ = 0`. By (1) over `T = X`, applied to
+`(u, v) ↦ (ε(u), v)` and `(u, v) ↦ (ε(v), v)`, which agree on the diagonal, `ε ∘ pr₁ = ε ∘ pr₂`. The
+structure morphism `X → Spec R` is flat, quasi-compact and surjective (its image is open, closed and
+contains `V(I)`), hence an effective epimorphism (Mathlib, the effective-epimorphism instance of
+`AlgebraicGeometry/Sites/Fpqc.lean`), so `ε` factors through a section `x`, a right unit; a left
+unit `x′` exists likewise and `x′ = m(x′, x) = x`. Associativity and commutativity follow from (1)
+over `T = X ×_R X` and `T = X`, along the section given by `x`; inverses come from the first
+automorphism. The function `s ↦ h⁰(X_s, O)` is upper semicontinuous (JacobianChallenge §C.2) and is
+`1` over `V(I)`, so it is `1` everywhere by (J), and the smooth proper fibres are geometrically
+connected. The route of (b), Artinian case, by induction on the length along `R → R′ = R/(ε)` with
+`ε` killed by `I`: the law `m′` on `X′ = X ⊗ R′` is a group law by (a), and its unit lifts to
+`x ∈ X(R)` by smoothness. The graph `Γ′ ⊆ X′ ×_(R′) X′ ×_(R′) X′` of `m′` has special fibre
+`X_k ×_k X_k` with normal bundle the pullback of the tangent bundle of `X_k`, which is trivial.
+SchemeAndStackFoundations §4.27(c), applied to `u ↦ (u, x, u)` and `u ↦ (x, u, u)` from `X ⊇ X′`,
+whose obstruction is `0`, to `X³ ⊇ Γ′`, shows that `ob(Γ′)` restricts to `0` on both axes; the group
+`H¹(X_k ×_k X_k, O)` is the sum of the pullbacks of `H¹(X_k, O)` along the two projections
+(EllipticSurfacesAndUniruledness §0.4, with `H⁰(X_k, O) = k`), so restriction to the axes is
+injective on it and `ob(Γ′) = 0`. A flat lift `Γ ⊆ X³` of `Γ′` maps isomorphically to `X ×_R X` by
+(I): it is the graph of the required `m`. Henselian case: over an Artinian local `R`-algebra, a flat
+deformation of the graph of the group law of a fibre of `X₀` is a graph by (I), of a group law by
+(a), and it lifts along small extensions by the Artinian case; SchemeAndStackFoundations §4.28(b)
+lifts the graph of the group law of `X₀` to a closed subscheme `Γ ⊆ X³` flat over `R`, which is a
+graph by (I). Tau Ceti has the injectivity of restriction along a surjective base change, for a
+source `A` over `S` with `Γ(V, O_S) → Γ(A_V, O_A)` bijective for every affine open `V ⊆ S`
+(`TauCeti.AlgebraicGeometry.AbelianScheme.baseChangeFunctor_map_injective_of_isIso_app`); the
+reduction `Spec R/I → Spec R` has image `V(I)`, so it is surjective only when `I` lies in the
+nilradical of `R` (`Spec 𝔽_p → Spec ℤ_p` misses the generic point), which is why (1) passes through
+(J).
+*Needs:* A0.3, A1.2, A1.9; SchemeAndStackFoundations §§3.8, 4.1, 4.27 and 4.28; JacobianChallenge §C.2;
+EllipticSurfacesAndUniruledness §0.4; Mathlib `HenselianRing`, `IsNoetherianRing`,
+`Ideal.iInf_pow_eq_bot_of_isLocalRing`; Tau Ceti
+`TauCeti.AlgebraicGeometry.AbelianScheme.baseChangeFunctor_map_injective_of_isIso_app`.
+
+**Checks.**
+- `I = 0`: (1) is the identity statement and (2)(a) is the definition.
+- The flatness hypothesis of (I) is needed, by the closed point of `Spec k[ε]/(ε²)` above.
+- (2)(a) on a law with a shifted unit: on an elliptic curve over `k[ε]/(ε²)`, `m(u, v) = u + v + c`
+  for a section `c` that vanishes modulo `ε` restricts to the group law of the special fibre; its unit
+  is `−c`, and both composites of associativity are `u + v + w + 2c`, so `m` is a group law with unit
+  section `−c`, isomorphic to the original by translation by `c`.
+
 ### Examples
 
 For `E/K` and `L = O(0)`: `[2]^*L ≅ L⁴` because `O(0)` is symmetric, while for the antisymmetric
@@ -863,6 +943,7 @@ sum–difference map pulls `L ⊠ L` back to `L² ⊠ L²`, not to a diagonal pu
 
 A0; JacobianChallenge Layer E; ModularCurves 1C, 1D, 2D; AlgebraicModuliForArithmeticGeometry Layers 1 and 7;
 SchemeAndStackFoundations Layer 3, Layer 4; AlgebraicVectorBundles L0B.
+A1.10 uses JacobianChallenge §C.2 and EllipticSurfacesAndUniruledness §0.4.
 
 
 ## Layer A2: Duality, polarizations and ample classes
@@ -1190,6 +1271,61 @@ Layer E.
 - In characteristic zero, if `End(E_{K̄}) = ℤ`, then `ρ(E × E) = 3`
   (the two factor classes and the diagonal), not `2`.
 
+### A2.11 Polarized abelian schemes over directed colimits of rings
+
+Prove polarizedLimitDescent. Let `S = colim S_α` be the colimit of a directed system of rings and,
+for a scheme `X` over `Spec S_α` and `β ≥ α`, write `X_β` and `X_S` for its base changes to
+`Spec S_β` and to `Spec S`. (1) Every abelian scheme `A` over `Spec S` is isomorphic, as an abelian
+scheme, to `(A_α)_S` for some `α` and some abelian scheme `A_α` over `Spec S_α`. (2) For abelian
+schemes `A_α`, `B_α` over `Spec S_α`, every homomorphism `A_S → B_S` is the base change of a
+homomorphism `A_β → B_β` for some `β ≥ α`, and two homomorphisms `A_α → B_α` with the same base
+change to `S` agree over some `S_β`. (3) If `λ_α : A_α → A_α^∨` is a homomorphism whose base change
+to `S` is a polarization (A2.5), then `λ_β` is a polarization for some `β ≥ α`. (4) If the relative
+dimension of `A_S` (A1.1) is constant with value `g`, then so is that of `A_β` for some `β ≥ α`; if
+`λ_α` is a polarization and the degree function of `λ_S` is constant with value `d`, then so is that
+of `λ_β` for some `β ≥ α`.
+
+The proof of (1) and (2): `A` is smooth, proper and of finite presentation over `S`, so `A`, its group
+law, its inverse and its zero section are base changes from some `Spec S_α`; the group axioms, which
+are equalities of morphisms, hold after enlarging `α`, and so do smoothness and properness
+(SchemeAndStackFoundations §0.9, `finite_presentation_limits`; Stacks, Lemma 32.10.1, tag 01ZM). The
+number of geometric connected components of the fibres is compatible with base change (Stacks,
+Lemma 37.28.3, tag 055F), and its level sets are locally constructible for a morphism of finite
+presentation (Stacks, Lemma 37.28.6, tag 055I); the level set where it is `1` contains the image of
+`Spec S`, hence the image of `Spec S_β` for `β` large (Stacks, Lemma 32.4.10, tag 05F4), and then
+`A_β` is an abelian scheme (A0.1). Homomorphisms are the morphisms over the base that respect the
+group laws (A0.1), which gives (2) by Lemma 32.10.1 again. The proof of (3): by A2.6(1) there are
+finitely many affine schemes `T_j` étale over `Spec S`, jointly surjective, and line bundles `L_j` on
+`A_(T_j)` with `φ_(L_j) = λ_(T_j)`. Each `L_j` is ample on every fibre: at a geometric point `t`,
+`λ_t = φ_(L′)` for an ample `L′` (A2.5); `L_(j,t) ⊗ L′^(−1)` is a point of `A_t^∨` (A2.6(1)), and as
+`φ_(L′)` is an isogeny (A2.5) that point is `φ_(L′)(x) = t_x^*L′ ⊗ L′^(−1)` for a point `x` of `A_t`
+(A2.3), so `L_(j,t) ≅ t_x^*L′` is ample. Hence `L_j` is relatively ample over `T_j` (Stacks, Lemma
+37.50.3, tag 0D2S), that is, ample on `A_(T_j)`, `T_j` being affine. After enlarging `α`, the `T_j`
+are base changes of affine schemes `T_(j,α)` étale over `Spec S_α` (Lemma 32.10.1; Stacks, Lemma
+32.4.13, tag 01Z6, and Lemma 32.8.10, tag 07RP), jointly surjective (Stacks, Lemma 32.8.15, tag 07RR,
+applied to their disjoint union); `L_j` is the pullback of a line bundle `L_(j,α)` on
+`A_α ×_(S_α) T_(j,α)` (Stacks, Lemma 32.10.3, tag 0B8W) with `φ_(L_(j,α)) = λ_α` over `T_(j,α)` (the
+Mumford map commutes with base change, A2.3, and Lemma 32.10.1); and `L_(j,α)` is ample (Stacks,
+Lemma 32.4.15, tag 09MT), hence ample on the fibres over the affine `T_(j,α)`. Every geometric point
+of `Spec S_α` lifts to some `T_(j,α)`, the residue fields of a scheme étale over a point being finite
+separable over its residue field, so every geometric fibre of `λ_α` is the Mumford map of an ample
+line bundle. The proof of (4): the relative dimension and the degree are locally constant and
+compatible with base change (A1.1, A2.5), so each of their level sets is open and closed in the
+quasi-compact `Spec S_α`, hence constructible, and Lemma 32.4.10 applies. *Needs:* A0.1, A1.1, A2.2,
+A2.3, A2.5, A2.6; SchemeAndStackFoundations §0.9.
+
+**Checks.**
+
+- For a constant system, `S_α = S` for every `α`, each statement holds with `β = α`.
+- The index has to be enlarged in (3). For the system `S_0 = k × k → S_1 = k`, the first projection,
+  with `S_β = k` for `β ≥ 1` and colimit `k`, let `E` be an elliptic curve over `k` with its principal
+  polarization `λ`, `A_0 = E ⊔ E` over `Spec(k × k)` and `λ_0 = λ ⊔ (−λ)`. The base change of `λ_0` to
+  `k` is `λ`, and `λ_1 = λ` is a polarization, while `λ_0` is not: on an elliptic curve `φ_M` is
+  `deg M` times `λ`, so `−λ = φ_M` would need `deg M = −1`, and such an `M` is not ample.
+- The index has to be enlarged in (1) as well: in the same system, `A_0 = E ⊔ (E × ℤ/2)`, the second
+  piece a smooth proper group scheme with two geometric components, is not an abelian scheme, while
+  its base change `E` to `k` is one.
+
 ### Examples
 
 For `E` elliptic with the principal polarization `λ` and every integer `d`:
@@ -1203,6 +1339,7 @@ principal. For a type-`(1, 2)` polarization of an abelian surface, `deg λ = 4` 
 
 A0, A1; JacobianChallenge Layer E; ModularCurves §2.4; AlgebraicModuliForArithmeticGeometry Layers 1 and 7;
 SchemeAndStackFoundations Layer 1, Layer 5; ComplexComparisonPartII C3.2f.2.
+A2.11 uses SchemeAndStackFoundations §0.9.
 
 
 ## Layer A3: Isogenies, finite-flat quotients, torsion and pairings
@@ -4790,6 +4927,9 @@ polarizations and Lie exponentials.
   Deligne's equivalence, Cartier duality and polarizations, realizations over a complex base,
   symmetric data and analytic quotients of 1-motives (A7.3–A7.9) for the complex boundary charts of
   unitary Shimura varieties.
+- **AbelianDualityAndLiftingPartII** uses rigidity along the Jacobson radical and the lifting of
+  group laws (A1.10) in its 2.4, and the descent of polarized abelian schemes from directed
+  colimits of rings (A2.11) in its 3.7.
 
 ## Scope and ownership
 
@@ -5245,6 +5385,9 @@ are those of Tau Ceti `f98bd9c` (with Mathlib `9a422c5`), the revision at which 
   Layer 2 supplies descent of the scheme, morphisms, sections and group operations
   by relative Proj; the exchange linearization on `N ⊗ [−1]^*N` supplies the line-bundle
   cocycle. No descent of an unpolarized scheme is inferred from this contract.
+- *JacobianChallenge §C.2*: semicontinuity of the dimensions of the cohomology of the fibres;
+  *EllipticSurfacesAndUniruledness §0.4*: the coherent Künneth formula over a field. Both are used
+  by A1.10.
 
 ### From EtaleCohomologyFoundations
 
@@ -5378,6 +5521,11 @@ part of that target. Its C0.3 identifies holomorphic vector bundles with locally
 modules and its C0.4 analytifies coherent sheaves, compatibly with tensor products; A7.5 uses them
 with C1.9 for extensions of abelian varieties by tori, and A7.7 for the Hodge filtration of a
 family over a smooth base.
+
+SchemeAndStackFoundations §4.27 (embedded deformations of regularly immersed subschemes) and
+SchemeAndStackFoundations §4.28 (lifting of flat closed subschemes over henselian pairs) are used by
+A1.10, for the graph of a group law; SchemeAndStackFoundations §0.9 is also used by A2.11, for
+directed colimits of rings.
 
 ### From ComplexTori
 

@@ -1,0 +1,7 @@
+[[section]]
+key = "PadicDifferentialEquationsAndRigidCohomology.pinnedat2fd255d997f47c0b5d834ee416c7015d55444ce5"
+from_fp = "7f5c5803fab7"
+to_fp = "c23a8e9ac924"
+fp_rule = 1
+kind = "editorial"
+note = "The only change to this supplier list adds a citation and locator for the existing Tau Ceti henselian root criterion used in RD.3.56; no proof obligation or Lean statement changes."

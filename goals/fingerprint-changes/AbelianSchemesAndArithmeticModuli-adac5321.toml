@@ -1,0 +1,15 @@
+[[roadmap]]
+roadmap = "AbelianSchemesAndArithmeticModuli"
+kind = "editorial"
+fp_rule = 1
+sections = 32
+digest = "4e696c399ced8aa598b1d702397b18cc6277246f3471dd109ebcb855de5e4f8b"
+note = "Only change from main for Layers A1 and A2 and their existing sections: the Dependencies of Layer A1 gain a line saying that the new A1.10 uses JacobianChallenge C.2 and EllipticSurfacesAndUniruledness 0.4, and those of Layer A2 a line saying that the new A2.11 uses SchemeAndStackFoundations 0.9. The text and Lean statements of the existing sections are unchanged, and the two lines add no requirement to them."
+
+[[roadmap]]
+roadmap = "SchemeAndStackFoundations"
+kind = "editorial"
+fp_rule = 1
+sections = 46
+digest = "55c66b0348dcae4be58cb517d937dc0d0f676a696572653f743c75ea1b384060"
+note = "Only change from main for Layers 4 and 5 and their existing sections: the Dependencies of Layer 4 gain a sentence saying that the new 4.28 also uses 0.14 and 1.31, and those of Layer 5 a sentence saying that the new 5.14 uses 4.1. The text and Lean statements of the existing sections are unchanged, and the two sentences add no requirement to them."
