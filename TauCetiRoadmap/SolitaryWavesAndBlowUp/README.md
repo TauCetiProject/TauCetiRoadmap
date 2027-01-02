@@ -581,6 +581,71 @@ contraction, chain rules `TauCeti.W1p.hasWeakFDerivOn_comp` and `TauCeti.W1p.pos
 compactness, decay lemma and strong minimum principle; Mathlib's dominated convergence and Fatou's
 lemma.
 
+### 2.5 Two competing powers
+
+Let `β, γ > 0` and `0 < α < α′`, with `α′` arbitrary. This section treats
+`−Δφ + ωφ = β|φ|^α φ − γ|φ|^{α′}φ`, whose cubic–quintic case `α = 2`, `α′ = 4` is the last example of
+§2.4. For `f ∈ H¹ ∩ L^{α′+2}` put
+`E(f) = ½D(f) − (β/(α + 2))∫|f|^{α+2} + (γ/(α′ + 2))∫|f|^{α′+2}`, and let
+`κ = (1 − α/α′)A(αA/(α′B))^{α/(α′−α)}` with `A = β/(α + 2)` and `B = γ/(α′ + 2)`.
+
+Prove the following.
+- **The sharp bound** (`mul_rpow_sub_mul_rpow_le`, `mul_rpow_sub_mul_rpow_eq_iff`). For
+  `0 < p < r`, `A ≥ 0`, `B > 0` and `q ≥ 0`,
+  `Aq^p − Bq^r ≤ (1 − p/r)A(pA/(rB))^{p/(r−p)}`. For `A > 0` equality holds exactly at
+  `q = (pA/(rB))^{1/(r−p)}`.
+- **The mass bound** (`integral_mul_rpow_sub_mul_rpow_le`). On any measure space, for `q ≥ 0` almost
+  everywhere with `q`, `q^{p+1}` and `q^{r+1}` integrable, `∫(Aq^{p+1} − Bq^{r+1})` is at most this
+  constant times `∫q`. So `E(f) ≥ ½D(f) − κM(f)` and
+  `E(f) + (ω/2)M(f) ≥ ½D(f) + (ω/2 − κ)M(f)` for `f ∈ H¹ ∩ L^{α′+2}`.
+- **The cubic–quintic case** (`cubic_quintic_eq`, `neg_mul_integral_le_cubic_quintic`). For real `β`
+  and `γ ≠ 0`,
+  `(γ/3)q³ − (β/2)q² + (3β²/(16γ))q = (γ/3)q(q − 3β/(4γ))²`. So `κ = 3β²/(32γ)` for `β > 0`, and the
+  mass bound with this constant holds for every real `β` and `γ > 0`.
+- **The threshold.** If `ω ≥ 2κ`, the only real solution `φ ∈ H¹ ∩ L^{α′+2} ∩ L^∞_loc` is `φ = 0`,
+  for every `d ≥ 1`. If `d ≥ 3` and `ω > 0`, a nonzero real solution in this class exists exactly
+  when `ω < 2κ`, and then there is one that is positive, radial and nonincreasing in `|x|`.
+
+See Killip–Oh–Pocovnicu–Vişan for the cubic–quintic case `β = γ = 1` in dimension `d = 3`, with the
+same normalization: Lemma 2.1, p. 13, gives `0 < ω < 3/16` for every nonzero solution in `H¹`, by
+the Pohozaev identity and the sign of the polynomial; Theorem 2.2, p. 13, gives a positive
+decreasing radial solution for each such `ω`; and the identity (4.4), p. 29, is the mass bound
+`E(f) + (3/32)M(f) ≥ ½D(f)` with its completed square. Carles–Sparber, Proposition 3.1, p. 12, has
+the same threshold for `d ≤ 3`. No source is claimed for general powers and coefficients, where the
+argument is the same with Bernoulli's inequality in place of the completed square.
+
+Route:
+- *The bounds.* With `Q = (pA/(rB))^{1/(r−p)}` and `z = q/Q`,
+  `Aq^p − Bq^r = AQ^p(z^p − (p/r)z^r)`, and Bernoulli's inequality for `(z^p)^{r/p}` gives
+  `z^p − (p/r)z^r ≤ 1 − p/r`, with equality only for `z = 1`. Multiply by `q` and integrate. For the
+  energy take `q = |f|²`, `p = α/2` and `r = α′/2`.
+- *Nonexistence.* Let `G(s) = A|s|^{α+2} − B|s|^{α′+2} − (ω/2)s²`. For `ω ≥ 2κ`, `G ≤ 0`, and `G(s) = 0`
+  only for `s = 0` and, when `ω = 2κ`, for `|s| = s₀ = (αA/(α′B))^{1/(α′−α)}`. By §2.1 `φ` is
+  continuous, and by §2.2 `(d − 2)D(φ) = 2d∫G(φ)`. For `d ≥ 3` this gives `D(φ) = 0`. For `d = 2` it
+  gives `G(φ) = 0`, so `|φ|` takes only the values `0` and `s₀`; it is continuous and in `L²`, so it
+  is `0`. For `d = 1`, `½φ′² + G(φ)` is constant and integrable, so it is `0`. At a maximum point of
+  `|φ|`, `G(φ) = 0`. If `φ ≠ 0`, then `|φ| = s₀` there. Since `G` has a maximum at `s₀`, the constant
+  `±s₀` is a solution with the same data, and by uniqueness `φ` is constant, which contradicts
+  `φ ∈ L²`.
+- *Existence.* Apply the Berestycki–Lions theorem (§2.4) with
+  `g(s) = β|s|^α s − γ|s|^{α′}s − ωs`. For `ω > 0` its first two conditions hold, and `G(ζ) > 0` for
+  some `ζ > 0` exactly when `ω < 2κ`.
+
+**Checks.**
+
+- `α = 2`, `α′ = 4`, `β = γ = 1`: `A = 1/4`, `B = 1/6`, `κ = 3/32`, attained at `s² = 3/4`, and
+  `2κ = 3/16`. This is the threshold of the last example of §2.4.
+- `d = 1` with the same coefficients: for `0 < ω < 3/16` the function
+  `φ² = 4ω/(1 + √(1 − 16ω/3) cosh(2√ω x))` defines a solution `φ > 0`. As `ω → 3/16` it tends to
+  `3/4` at every point.
+- The order of the powers matters. For `p = 2`, `r = 1` and `A = B = 1`, `q² − q` is unbounded.
+- For `β < 0` the cubic–quintic bound still holds but is not sharp: at `β = −1`, `γ = 1` the energy
+  density `q³/3 + q²/2` is nonnegative, and the bound is `−(3/16)q`.
+- The hypothesis `φ ∈ L²` is needed: for `ω = 2κ` the constant `s₀` is a solution.
+
+*Needs:* §2.1, §2.2 and §2.4; Mathlib's `one_add_mul_self_lt_rpow_one_add`,
+`MeasureTheory.integral_mono_ae` and uniqueness theorem for ordinary differential equations.
+
 ### Examples
 
 The acceptance examples of this layer are the function `x₁x₂ log|x|` of §2.1, the explicit profiles
@@ -1483,6 +1548,115 @@ In these Checks `X₀ = X` unless stated otherwise, and `dist₀ = dist` is the 
 `Metric.mem_closure_iff_infDist_zero`; Tau Ceti's `TauCeti.forwardSolutions` and
 `TauCeti.IsLyapunovStable` (for the Check on the library's notion).
 
+### 6.5 Stability from conserved quantities
+
+This section isolates the metric part of the argument of §6.1, in the form in which it applies to
+any conserved quantity and any nonincreasing one. Let `X` be a pseudometric space, `S ⊆ X`,
+`Q, 𝓔 : X → ℝ` and `m, e ∈ ℝ`. Write `S_r = {x : dist(x, a) < r for some a ∈ S}` (Mathlib's
+`Metric.thickening r S`); for nonempty `S` it is `{x : dist(x, S) < r}`. The two estimates are:
+- (A) for every `δ > 0` there is `s > 0` such that `|Q(x) − m| < δ` and `𝓔(x) < e + δ` for
+  `x ∈ S_s`;
+- (B) for every `r > 0` there is `δ > 0` such that `|Q(x) − m| < δ` and `𝓔(x) < e + δ` imply
+  `x ∈ S_r`.
+
+Prove the following.
+- **Stability** (`exists_thickening_forall_mem_thickening`). Assume (A) and (B). For every `r > 0`
+  there is `s > 0` with the following property. If `u : 𝕋 → X`, `I ⊆ 𝕋` and `u(t₀) ∈ S_s`, and if
+  `Q(u(t)) = Q(u(t₀))` and `𝓔(u(t)) ≤ 𝓔(u(t₀))` for `t ∈ I`, then `u(t) ∈ S_r` for `t ∈ I`. The
+  number `s` depends on `r` alone, and nothing is assumed about continuity of `u`. So a nonempty `S`
+  is stable in the sense of §6.4 for every evolution whose solutions conserve `Q` and do not
+  increase `𝓔`, provided that some solution on `𝕋` starts at every admissible datum near `S`.
+- **The first estimate** (`near_of_uniformContinuousOn`). If `Q = m` and `𝓔 ≤ e` on `S`, and `Q` and
+  `𝓔` are uniformly continuous on `S_ρ` for some `ρ > 0`, then (A) holds. This applies when `S` is
+  bounded and `Q` and `𝓔` are Lipschitz on bounded sets, as the mass and the energy are on `H¹`.
+- **The second estimate** (`forall_exists_mem_thickening_iff_seq`). (B) holds exactly when every
+  sequence `(x_n)` with `Q(x_n) → m` and `limsup 𝓔(x_n) ≤ e` is eventually in `S_r`, for every
+  `r > 0`.
+
+See Cazenave–Lions, Theorem II.2, p. 556, and Carles–Sparber, Definition 1.5, p. 3, and §5.1,
+pp. 17–19, where this argument proves the stability of the set of minimizers of the energy at fixed
+mass, for one power and for the cubic–quintic nonlinearity. There the energy is conserved. The
+metric form, which separates (A) and (B) from the function spaces and allows a nonincreasing `𝓔`, is
+an elementary abstraction of it, for which no source is claimed.
+
+For `X = H¹`, `Q = M`, `𝓔 = E` and `S = 𝒪_ω`, the first statement of §6.1 is the condition on
+sequences, and the second statement of §6.1 follows. The set `S` need not be one orbit: for a
+nonlinearity for which the uniqueness of minimizers is not known, `S` is the set of all minimizers
+of the energy at mass `m`.
+
+Route: choose `δ` for `r` by (B) and then `s` for `δ` by (A). For the second estimate, if (B) fails
+for `r`, choose `x_n ∉ S_r` with `|Q(x_n) − m| < 1/(n + 1)` and `𝓔(x_n) < e + 1/(n + 1)`.
+
+**Checks.**
+
+- On `X = ℝ` with `S = {0}`, `Q = 0`, `𝓔 = x²` and `m = e = 0`, (A) and (B) hold. The solutions
+  `e^{−t}x` do not increase `𝓔` for `t ≥ 0`, and `{0}` is stable. They do not conserve `𝓔`, so a
+  statement for conserved energies would not apply. The solutions `e^{t}x` increase `𝓔`, and `{0}`
+  is unstable.
+- (B) cannot be dropped. On `X = ℝ²` with `S = {0}`, `Q = 0`, `𝓔(x, y) = x²` and `m = e = 0`, the
+  solutions `(x, y + tx)` conserve `𝓔`, and (A) holds. (B) fails at the points `(0, y)`. The
+  solution that starts at `(δ, 0)` is unbounded for `δ ≠ 0`.
+- For `S = ∅`, (B) says that for some `δ > 0` no `x` has `|Q(x) − m| < δ` and `𝓔(x) < e + δ`, and
+  the statement on stability is vacuous. §6.4 requires a nonempty set.
+
+*Needs:* §6.4 for the notion of stability; Mathlib's `Metric.thickening`,
+`Metric.mem_thickening_iff_infDist_lt` and `UniformContinuousOn`.
+
+### 6.6 Strict subadditivity
+
+In the concentration-compactness method, strict subadditivity of the infimum of the energy as a
+function of the mass excludes the splitting `0 < μ < a` of §1.4. This section derives it from the
+energy per unit mass, for the power nonlinearity and for the two-power energy of §2.5, whose
+infimum is not a power of the mass.
+
+**The criterion.** Let `I : ℝ → ℝ`. Prove the following.
+- (`map_sum_lt_sum_of_div_le`) Let `u₁, …, u_n > 0` with sum `m`. If `I(m)/m ≤ I(u_i)/u_i` for every
+  `i`, with strict inequality for one `i`, then `I(m) < I(u₁) + … + I(u_n)`.
+- (`map_add_lt_add_of_strictAntiOn_div`) If `I(x)/x` is strictly decreasing on `(0, M]`, then
+  `I(a + b) < I(a) + I(b)` for `a, b > 0` with `a + b ≤ M`.
+- (`strictAntiOn_div_iff`) `I(x)/x` is strictly decreasing on `(0, ∞)` exactly when
+  `I(θx) < θI(x)` for all `x > 0` and `θ > 1`.
+
+**The power nonlinearity.** Let `0 < α < 4/d`, and let `e(m)` be the infimum of §6.1. Prove that
+`e(m) = m^{1+2α/(4−dα)}e(1)`. So `e(m)/m` is strictly decreasing
+(`strictAntiOn_const_mul_rpow_div`), and `e(a + b) < e(a) + e(b)` for `a, b > 0`.
+
+**Two powers.** Let `β, γ > 0`, `0 < α < α′` and `α < 4/(d − 2)`. For `m > 0` let `e(m)` be the
+infimum of the energy `E` of §2.5 over the `f ∈ H¹ ∩ L^{α′+2}` with `M(f) = m`. Prove that `e(m)` is
+finite, and that if `e(m) < 0`, then
+- `e(θm) < θe(m)` for every `θ > 1`, so `e` is negative on `[m, ∞)`;
+- `e(m) < e(u) + e(m − u)` for `0 < u < m`.
+
+See Lions, part 1, for the role of strict subadditivity (§1.4), and Carles–Sparber, §5.1, pp. 17–19,
+for the dilation `f(θ^{−1/d}·)`, which excludes the splitting of minimizing sequences in the
+cubic–quintic case. For `d = 3` and that case, Killip–Oh–Pocovnicu–Vişan, Theorem 4.1, p. 28, proves
+more: `e` is concave and nonincreasing, vanishes up to a critical mass and is negative beyond it.
+The two statements above for `e(m) < 0` follow from this. No source is claimed for them for general
+powers.
+
+Route: for the criterion, multiply `I(m)/m ≤ I(u_i)/u_i` by `u_i` and add. For the power
+nonlinearity, `f ↦ λ^{2/α}f(λ·)` multiplies the mass by `λ^{4/α−d}` and the energy by
+`λ^{4/α−d+2}`, and `e(1) < 0` by §6.1. For two powers, `e(m) ≥ −κm` by §2.5. The function
+`f_θ = f(θ^{−1/d}·)` has `M(f_θ) = θM(f)` and
+`E(f_θ) = θE(f) − (θ/2)(1 − θ^{−2/d})D(f)`. Let `M(f_n) = m` and `E(f_n) → e(m) < 0`. Then
+`liminf D(f_n) > 0`, since `E(f) ≥ −(β/(α + 2))N(f)` and `N(f) ≤ C_αD(f)^{dα/4}M(f)^{k/4}` by §3.2.
+This gives the first statement. For the second, `e(m)/m < e(u)/u` for `0 < u < m`: if `e(u) < 0`,
+take `θ = m/u` in the first statement, and if `e(u) ≥ 0`, the left side is negative. Apply the
+criterion.
+
+**Checks.**
+
+- `d = 1`, `α = 2`: `M(Q_ω) = 4√ω` and `E(Q_ω) = −(2/3)ω^{3/2}`, so `e(m) = −m³/96`, in agreement
+  with the exponent `1 + 2α/(4 − dα) = 3`. Then `e(a) + e(b) − e(a + b) = ab(a + b)/32 > 0`.
+- One strict inequality is needed: for `I(x) = −x` all the quotients are equal, and
+  `I(a + b) = I(a) + I(b)`.
+- The sign of `e(1)` matters: `I(x) = x²` has `I(θx) > θI(x)` and `I(a + b) > I(a) + I(b)`.
+- `e(m) < 0` is needed for two powers. For `d = 3`, `α = 2` and `α′ = 4`, Hölder's and Sobolev's
+  inequalities give `∫|f|⁴ ≤ M(f)^{1/2}(∫|f|⁶)^{1/2} ≤ C M(f)^{1/2}(D(f) + ∫|f|⁶)`, so `E ≥ 0` at small
+  mass. Since `E(λ^{3/2}f(λ·)) → 0` as `λ → 0`, `e(m) = 0` for small `m`, and `e` is additive there.
+
+*Needs:* §1.4, §2.5, §3.2 and §6.1; NonlinearSchrodingerEquations §3.2.
+
 ### Examples
 
 The acceptance examples of this layer are the two solutions of §6.1, which show that the phase and
@@ -2383,7 +2557,8 @@ This roadmap owns:
   localized variance law and the variance at the initial time;
 - the local regularity theorem of §2.1 and the Brezis–Kato theorem; the regularity, decay,
   positivity and Pohozaev identity of the solutions of `−Δφ + ωφ = |φ|^α φ`; the classification for
-  `d = 1`; the Berestycki–Lions theorem; and the extension to nonnegative functions in `H¹` of the
+  `d = 1`; the Berestycki–Lions theorem; the mass bound and the threshold for two competing powers
+  (§2.5); and the extension to nonnegative functions in `H¹` of the
   rearrangement inequality for gradients;
 - the sharp Gagliardo–Nirenberg inequality on `H¹` with its optimizers, and the variational
   characterizations of ground states;
@@ -2393,7 +2568,8 @@ This roadmap owns:
   kernel of `L₊` and `L₋`;
 - the stability of a set for a general evolution equation, with possibly nonunique or local
   solutions, admissible data and two distances, with its Lipschitz form and its form with
-  comparison solutions (§6.4);
+  comparison solutions (§6.4), its derivation from a conserved and a nonincreasing quantity (§6.5),
+  and strict subadditivity from the energy per unit mass (§6.6);
 - orbital stability (Cazenave–Lions, the abstract theorem and the Lyapunov estimate), the invariant
   regions, the lower bound on the blow-up rate, instability by blow-up and the abstract
   instability theorem;
@@ -2491,7 +2667,7 @@ At the revision `9a422c5` pinned by the content repository's `lake-manifest.json
   contain the solutions, `ODE_solution_unique_of_mem_Icc_right`
   (`Mathlib/Analysis/ODE/ExistUnique.lean:194`) and `ODE_solution_unique_of_mem_Icc` (`:252`), and
   existence, `IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt` (`:57`). Used in §2.3,
-  §4.3 and §10.4.
+  §2.5, §4.3 and §10.4.
 - The fixed point of a contraction, `ContractingWith.fixedPoint`
   (`Mathlib/Topology/MetricSpace/Contracting.lean:276`), and the implicit function theorem in Banach
   spaces, `ContDiffAt.implicitFunction`
@@ -2501,6 +2677,9 @@ At the revision `9a422c5` pinned by the content repository's `lake-manifest.json
   `Metric.mem_closure_iff_infDist_zero`
   (`Mathlib/Topology/MetricSpace/HausdorffDistance.lean:466`, `:568` and `:578` at the revision
   `9a422c5`, all in `namespace Metric` for a `PseudoMetricSpace`). Used in §6.4.
+- The thickening of a set, `Metric.thickening`, with `Metric.mem_thickening_iff_infDist_lt`. Used in
+  §6.5. Bernoulli's inequality for real exponents, `one_add_mul_self_lt_rpow_one_add`
+  (`Mathlib/Analysis/Convex/SpecificFunctions/Basic.lean:97`). Used in §2.5.
 - The Tietze extension theorem, `ContinuousMap.exists_restrict_eq`
   (`Mathlib/Topology/TietzeExtension.lean:69`). Used in §10.1.
 - The gradient, `gradient` (`Mathlib/Analysis/Calculus/Gradient/Basic.lean:83`), and Hilbert bases,
@@ -2689,6 +2868,29 @@ of real functions. The results on them are applied to real and imaginary parts.
   functions `F` with `F(0) = 0`, and its power-nonlinearity corollary, consumed in §9.4 for
   `d ≥ 7`.
 
+## Prior formalization
+
+`VariationalReductions.lean` proves the parts of §§2.5, 6.5 and 6.6 that do not need the function
+spaces of the roadmap. The following statements originate in work of Richard J. Reyes, Independent
+Researcher, Wave Confinement Theory (WCT)
+([ORCID 0009-0005-5975-8718](https://orcid.org/0009-0005-5975-8718),
+[GitHub](https://github.com/rickyjreyes), [website](https://rickyjreyes.github.io)), in the
+repository `math`, revision `b59519cbaa8936bee3f3184973503e2cf151aff9`:
+- stability from the estimates (A) and (B) of §6.5 for a conserved mass and energy:
+  `orbital_stability_of_near_minimizers`, 2026-10-27, in
+  [`lean/MathProofs/OrbitalStabilityCriterion.lean`](https://github.com/rickyjreyes/math/blob/b59519cbaa8936bee3f3184973503e2cf151aff9/lean/MathProofs/OrbitalStabilityCriterion.lean);
+- the criterion of §6.6 for two summands (`strict_binding_of_specific_energy`), and the completed
+  square and the lower bound of the cubic–quintic case of §2.5 (`cubic_quintic_potential_square`,
+  `cubic_quintic_potential_lower`), 2026-10-26, in
+  [`lean/MathProofs/VariationalBinding.lean`](https://github.com/rickyjreyes/math/blob/b59519cbaa8936bee3f3184973503e2cf151aff9/lean/MathProofs/VariationalBinding.lean).
+
+No code of these files is included, and the rights in them are unchanged. The extensions to
+nonincreasing energies, several summands and general powers, and the proofs, are AI-assisted. The
+use of conserved minimizing sequences for stability is due to Cazenave and Lions, and strict
+subadditivity as a criterion for compactness to Lions; see §6.1 and §1.4. The completed square and
+the lower bound of the cubic–quintic case are in Killip–Oh–Pocovnicu–Vişan, (4.4), and were
+published before the files above.
+
 ## References
 
 - V. Banica, *Remarks on the blow-up for the Schrödinger equation with critical mass on a plane
@@ -2704,6 +2906,9 @@ of real functions. The results on them are applied to real and imaginary parts.
 - H. Berestycki, P.-L. Lions, *Nonlinear scalar field equations, II. Existence of infinitely many
   solutions*, Arch. Rational Mech. Anal. 82 (1983), 347–375: Theorems 7 and 9 (pp. 352 and 357)
   (§10.2); Theorem 6 with (7.3) (p. 348), Remark 9.2 (p. 368) and Section 10.2 (p. 369) (§10.3).
+- R. Carles, C. Sparber, *Orbital stability vs. scattering in the cubic-quintic Schrödinger
+  equation*, Rev. Math. Phys. 33 (2021), 2150004, numbering and pages of arXiv:2002.05431v3:
+  Proposition 3.1 (p. 12) (§2.5); Definition 1.5 (p. 3) (§6.5); §5.1 (pp. 17–19) (§6.5, §6.6).
 - T. Cazenave, *Semilinear Schrödinger Equations*, Courant Lecture Notes in Mathematics 10,
   American Mathematical Society, 2003:
   - Proposition 1.7.1 and Lemmas 1.7.2–1.7.3 (pp. 20–21) (§1.1); Lemma 1.7.7 (p. 24) (§1.3);
@@ -2724,7 +2929,7 @@ of real functions. The results on them are applied to real and imaginary parts.
     Theorem 6.6.10, Proposition 6.6.11 and Lemma 6.6.12 (p. 201), with their proofs (pp. 201–204)
     (§8.3); Remark 6.6.2 (p. 196) and Remark 6.7.6 (p. 208) (§8.4).
 - T. Cazenave, P.-L. Lions, *Orbital stability of standing waves for some nonlinear Schrödinger
-  equations*, Comm. Math. Phys. 85 (1982), 549–561: Theorem II.2 (p. 556) (§6.1).
+  equations*, Comm. Math. Phys. 85 (1982), 549–561: Theorem II.2 (p. 556) (§6.1, §6.5).
 - S.-M. Chang, S. Gustafson, K. Nakanishi, T.-P. Tsai, *Spectra of linearized operators for NLS
   solitary waves*, SIAM J. Math. Anal. 39 (2007), 1070–1111, numbering and pages of
   arXiv:math/0611483v1: (2.1)–(2.5) (pp. 10–11) (§5.1, §5.6), Lemma 2.1 (pp. 11–12) (§5.4),
@@ -2753,6 +2958,10 @@ of real functions. The results on them are applied to real and imaginary parts.
   (§7.2); (1.8) (p. 2816) (§8.2); Theorem 1.1 (pp. 2816–2817) and Theorem 2.1 (p. 2817) with its
   proof (pp. 2818–2819) (§8.3); Theorems 2.3 and 2.4 (p. 2820) with their proofs (pp. 2819–2822)
   (§8.4).
+- R. Killip, T. Oh, O. Pocovnicu, M. Vişan, *Solitons and scattering for the cubic–quintic nonlinear
+  Schrödinger equation on ℝ³*, Arch. Ration. Mech. Anal. 225 (2017), 469–548, numbering and pages of
+  arXiv:1409.6734v1: Lemma 2.1 and Theorem 2.2 (p. 13), (4.4) (p. 29) (§2.5); Theorem 4.1 (p. 28)
+  (§6.6).
 - R. Killip, M. Visan, *Nonlinear Schrödinger equations at critical regularity*, in Evolution
   Equations, Clay Math. Proc. 17 (2013), 325–437, page numbers of the authors' copy: Lemma A.5
   (p. 105) (§1.2), Theorem 4.1 (pp. 31–32) (§3.3, §4.5), Corollary 4.3 (p. 33) (§8.1).

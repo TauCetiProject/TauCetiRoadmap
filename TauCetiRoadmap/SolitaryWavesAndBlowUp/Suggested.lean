@@ -34,7 +34,8 @@ Stated here:
   critical points (§10.2), infinitely many radial bound states (§10.3), and the linear instability
   of real radial bound states for both equations (§10.4).
 
-Every headline theorem of the README is stated.
+Every headline theorem of the README is stated. The targets of §2.5, §6.5 and §6.6 that do not need
+function spaces are stated and proved in `VariationalReductions.lean`.
 -/
 
 @[expose] public section
