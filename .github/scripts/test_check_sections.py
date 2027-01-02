@@ -528,6 +528,48 @@ Kato §1.4 and the bound, 1.3.
             (25, "Alpha *twice-defined*", None), (25, "Alpha §1.3", "section line 17"),
             (25, "Alpha *third-target*", "section line 23")])
 
+    def test_links_to_own_sections(self) -> None:
+        # links to the README's own sections close a cycle as ids do; one whose text and anchor name two sections,
+        # or whose text names a section no longer there, is unresolved, with both named
+        text = """# Roadmap: alpha
+
+### 1.1 One
+
+*Needs:* [§1.2](#12-two).
+
+### 1.2 Two
+
+*Needs:* [1.1 One](#11-one).
+
+### 1.3 Three
+
+*Needs:* [§1.2](#11-one); [1.9 One](#11-one).
+
+### 1.4 Four
+
+*Needs:* [§1.1–§1.8](#11-one); [1.1 One](#11-one)–[1.7 Gone](#17-gone).
+
+#### A lemma
+
+Text.
+
+### 1.5 Five
+
+*Needs:* [§1.3](#a-lemma); [§1.4](#a-lemma).
+"""
+        root = self.tree("own-links", {"Alpha": text})
+        readme = "TauCetiRoadmap/Alpha/README.md"
+        self.assertEqual([f.text for f in cs.findings(root, {"TauCetiRoadmap/Alpha"}, 8000)], [
+            f"CYCLE: Alpha.1.1 -> Alpha.1.2 -> Alpha.1.1 ({readme}:5; {readme}:9)",
+            f"UNRESOLVED: {readme}:13: Alpha §1.2: the link's anchor names §1.1 (line 3), its text a unit at line 7",
+            f"UNRESOLVED: {readme}:13: Alpha §1.9: the link's anchor names §1.1 (line 3), its text an id the "
+            "README does not define",
+            f"UNRESOLVED: {readme}:17: Alpha §1.7: mentioned in the README, never defined",
+            f"UNRESOLVED: {readme}:17: Alpha §1.8: mentioned in the README, never defined",
+            f"UNRESOLVED: {readme}:25: Alpha §1.3: the link's anchor names the heading at line 19, in §1.4, its text a "
+            "unit at line 11",
+        ])
+
     def test_slug_after_bold_needs(self) -> None:
         # a slug right after a bold `**Needs:**` or `**Prerequisites:**` label is cited there, not defined
         for label in ("**Needs:**", "**Prerequisites:**", "**Needs (dimension):**"):

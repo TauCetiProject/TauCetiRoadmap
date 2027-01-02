@@ -366,7 +366,19 @@ Both files are generated from the roadmaps' READMEs:
   parenthesis or that defines it right after a bold label, `**Normalized local
   Haar measures.** (*local-haar-character*)`; a slug no unit defines needs
   nothing, and `check_sections.py` lists it as `SLUG`; one several units define
-  resolves to none of them and holds its item, as an id that does not resolve), and
+  resolves to none of them and holds its item, as an id that does not resolve),
+  links to its own sections and layers whose text starts with the id, with a
+  sign or not, whatever follows it (`[§1.1](#11-title)`, `[4.5 Title](#45-title)`,
+  `[§4.2(i)](#42-title)`), or with a list of ids, each of which it names
+  (`[§§1.1 and 1.2](#11-title)`); a link to a heading without an id names the
+  section that heading is in, whose id or whose layer's the text starts with
+  (`[§1.1, a lemma](#a-lemma)`, `[Layer 1/a-lemma](#a-lemma)`; either end of a
+  range may be such a link, `[§1.1](#11-title)–[§1.3](#13-title)`, with spaces
+  around the dash or not, `§1.1 – [§1.3](#13-title)`, and a list
+  goes on after one as after an id with its sign, `[§1.1](#11-title) or 1.3`,
+  but not with a number of the sentence, `[§1.1](#11-title) and 2-adic Hodge
+  theory`, `[Layer 2](#layer-2-title) and 3 lemmas`: after a link to a section
+  such as `§1.1` a whole number needs its sign), and
   citations of other roadmaps (`Name §1.2`, `Name §§1.1–1.3 and 2.4`,
   `Name Layers 3 and 5`, `Name A5.3`; a name may also be written
   `` `Name` `` or `TauCetiRoadmap.Name`, or in words right before a sign,
@@ -408,8 +420,11 @@ Both files are generated from the roadmaps' READMEs:
   id, so a reference to one needs nothing, unless the layer is excluded
   (`exclude_layers`, below). A section without such a line needs
   what the `### Dependencies` subsection of its layer names in the clauses
-  about it: a clause that names sections of the layer by `§` or `Section` is
-  about those (`§§2.1–2.3 use Layers 0–1`), one that names none about those of
+  about it: a clause that names sections of the layer by `§`, `Section` or a
+  link is about those (`§§2.1–2.3 use Layers 0–1`, `[2.1 Title](#21-title) uses
+  Layer 1`; but a link that nothing follows, in a clause with no reference
+  outside the layer, is an item of a list of inputs, `The inputs are
+  [2.1 Title](#21-title); Alpha §1.2`), one that names none about those of
   the clause before it in its sentence, or else about every section; a clause
   that names the layer's sections in more than one list (`§2.4 uses §2.1`)
   holds them, written `[~]` with a `held:` clause unless the list records

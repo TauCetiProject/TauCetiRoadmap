@@ -1590,9 +1590,10 @@ reviewers, can act on it without guessing.
 - **State each section's inputs in a `*Needs:*` line.** A section closes its statement, before any
   Checks, with a paragraph beginning `*Needs:*`; a section whose targets use different inputs may
   give one per target, and needs them all. Tooling reads these lines, so write each reference in a
-  form it knows: the roadmap's own section ids (`§2.1`, `§§2.1–2.3`) and layers (`Layer 1`), and
-  for another roadmap its name and an id or layer (`AdicSpaces §0.5`, `SeibergWittenTheory §3.4`,
-  `StableReduction Layer 2`). `Mathlib …` and `Tau Ceti …` name library material and create no
+  form it knows: the roadmap's own section ids (`§2.1`, `§§2.1–2.3`) and layers (`Layer 1`), which
+  may be links that start with the id (`[§2.1](#21-title)`, `[2.1 Title](#21-title)`; a link whose
+  text is the title alone is not read), and for another roadmap its name and an id or layer
+  (`AdicSpaces §0.5`, `SeibergWittenTheory §3.4`, `StableReduction Layer 2`). `Mathlib …` and `Tau Ceti …` name library material and create no
   dependency; end such a run with `;` before the next reference. An alternative ("§2.1 or
   §2.2") is not a list of needs, and tooling cannot tell which route a contributor will take:
   choose the route, or name it in the line and keep the other as a remark outside it.

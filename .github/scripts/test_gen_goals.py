@@ -633,6 +633,287 @@ substitution; Alpha §1.2 for the topology.
         self.assertEqual((item["mark"], item["clauses"].get("held"), item["needs"]),
                          ("~", "unresolved reference Alpha *same-target*", []))
 
+    def test_links_to_own_sections(self) -> None:
+        # a link to a heading of the README whose text starts with the id is a need, wherever an id with its sign
+        # would be one and past any name before it, whatever follows the id in the text; under a cue or in an aside it
+        # is none, nor is one to another file or whose text is no id; a disagreement of text and anchor holds. A
+        # heading that is no section stands for the section it is in, which the text may also name by its layer
+        cases = [
+            ("[§1.1](#11-first-gl₂)", ["1.1"], None),
+            ("[1.1](#11-first-gl), [1.2 The *second*, with `code`](#12-second)", ["1.1", "1.2"], None),
+            ("[§1.1 A title\nover a line break](#11-first-gl₂).", ["1.1"], None),
+            ("[Section 1.2](#12-second) and [Layer 2](#layer-2-two)", ["1.2", "2.1", "2.2"], None),
+            ("Layers [1](#layer-1-one) and [2](#layer-2-two)", ["1.1", "1.2", "1.3", "2.1", "2.2"], None),
+            ("([§1.1](#11-first-gl₂)), [2.2](#second)", ["1.1", "2.2"], None),
+            ("[§1.1–§1.3](#11-first-gl₂)", ["1.1", "1.2", "1.3"], None),
+            ("[1.3.2 An item of 1.3](#13-second)", ["1.3.2"], None),
+            ("[§1.2](#12-second-1)", ["1.2"], None),                         # an anchor no heading has: the id
+            ("[§1.3](#13-second); [1.2](#12-second), 1.1.", ["1.1", "1.2", "1.3"], None),
+            ("Mathlib groups and [§1.1](#11-first-gl₂); Beta §1.1, [§1.2](#12-second)", ["Beta", "1.1", "1.2"], None),
+            ("no [§1.1](#11-first-gl₂) input; independently of [1.2](#12-second); [1.3](#13-second) is not needed",
+             [], None),
+            ("[1.1](#11-first-gl₂); used by [§1.2](#12-second) and [§1.3](#13-second)", ["1.1"], None),
+            ("[§1.2](#12-second) consumes it; 1.1 (compare [§1.3](#13-second))", ["1.1"], None),
+            ("[1.1](#11-first-gl₂), whose [§1.2 Uses not used by](#12-second) and 1.3", ["1.1", "1.2", "1.3"], None),
+            ("[§1.1](../Beta/README.md#11-base); [1.2](https://example.org/#12-second)", [], None),
+            ("[Second](#12-second); [2 lemmas](#12-second); [2 lemmas](#key-lemma); ![1.1](#11-first-gl₂)", [], None),
+            ("[§1.1(i)](#11-first-gl₂) only; [§1.2](#12-second)", ["1.1", "1.2"], None),
+            ("[§1.1's bound](#11-first-gl₂), [§1.2’s](#12-second) and [1.3/slug](#13-second)", ["1.1", "1.2", "1.3"], None),
+            ("[§1.1-bound](#11-first-gl₂); [(§1.2)](#12-second); [layer 2](#layer-2-two)", ["1.1", "1.2", "2.1", "2.2"],
+             None),
+            ("[§1.1_a](#11-first-gl₂)", [], "unresolved reference Alpha §1.1_a"),
+            ("[§2.1, the key lemma](#key-lemma)", ["2.1"], None),
+            ("[Layer 2/key-lemma](#key-lemma), [§2.2](#second-facts)", ["2.1", "2.2"], None),
+            ("[Layer 2](#key-lemma)", ["2.1", "2.2"], None),
+            ("[§2.2](#key-lemma); 1.1", ["1.1"], "unresolved reference Alpha §2.2"),
+            ("[Layer 1, the key lemma](#key-lemma)", [], "unresolved reference Alpha Layer 1"),
+            ("[§1.2](#conventions)", [], "unresolved reference Alpha §1.2"),
+            ("`[§1.1](#11-first-gl₂)`", [], None),
+            ("[§1.1](#11-first-gl₂) or [§1.2](#12-second)", [], "route choice Alpha §1.1 or Alpha §1.2"),
+            ("[§1.3](#12-second); 1.1", ["1.1"], "unresolved reference Alpha §1.3"),
+            ("[1.9 Second](#12-second)", [], "unresolved reference Alpha §1.9"),
+            ("[§1.9](#19-gone)", [], "unresolved reference Alpha §1.9"),
+        ]
+        rest = ("## Conventions\n\nText.\n\n## Layer 1: One\n\n### 1.1 First, `GL₂`\n\n*Needs:* none.\n\n"
+                "### 1.2 Second\n\n*Needs:* none.\n\n### 1.3 Second\n\n*Needs:* none.\n\n1. A.\n2. B.\n\n"
+                "## Layer 2: Two\n\n### 2.1 Third\n\n*Needs:* none.\n\n#### Key lemma\n\nText.\n\n"
+                "### 2.2 Fourth\n\n*Needs:* none.\n\n#### Second facts\n\nText.\n\n## Layer 3: Three\n\n")
+        uses = "".join(f"### 3.{i} Consumer\n\n*Needs:* {line}\n\n" for i, (line, *_r) in enumerate(cases, 1))
+        root = self.tree("own-links", {"Alpha": "# Roadmap: alpha\n\n" + rest + uses,
+                                       "Beta": "# Roadmap: beta\n\n### 1.1 Base\n"}, goals={"G": goal(("Alpha", None))})
+        items = self.items(self.generate(root, "G"))
+        for i, (line, needs, held) in enumerate(cases, 1):
+            with self.subTest(line=line):
+                item = items[f"Alpha.3.{i}"]
+                self.assertEqual((item["needs"], item["clauses"].get("held")),
+                                 (["Beta.1.1" if n == "Beta" else f"Alpha.{n}" for n in needs], held))
+        g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "G.toml")
+        diagnostics = gg.diagnostics_text(g.tree, [g])
+        for reason in ("the link's anchor names §1.2 (line 13), its text a unit at line 17",
+                       "the link's anchor names the heading at line 30, in §2.1, its text a unit at line 34",
+                       "the link's anchor names the heading at line 3, in no section, its text a unit at line 13"):
+            self.assertIn(reason, diagnostics)
+
+    def test_ranges_with_linked_ends(self) -> None:
+        # a range is its ends and the ids between them, whether an end is an id or a link and whether the two are in
+        # one link: after a name as before one, in a list, and set aside whole under a cue. An end that does not
+        # resolve holds the item; what no dash joins, or another roadmap's id, ends no range. With a space before the
+        # dash neither does an id that is a source's, nor a number that no list of layers makes a layer
+        a, b, c, e = "[§1.1](#11-first)", "[1.2 Second](#12-second)", "[§1.3](#13-third)", "[§1.5](#15-fifth)"
+        gone = "unresolved reference Alpha §1.9"
+        cases = [
+            (f"{a}–{c}", ["1.1", "1.2", "1.3"], None),
+            ("[1.1 First](#11-first) – [1.3 Third](#13-third)", ["1.1", "1.2", "1.3"], None),
+            ("§§[1.1](#11-first)-[1.3](#13-third).", ["1.1", "1.2", "1.3"], None),
+            (f"({a} (its first part)–{c})", ["1.1", "1.2", "1.3"], None),
+            (f"{a}–§1.3", ["1.1", "1.2", "1.3"], None),
+            (f"{a}–1.3, 1.5", ["1.1", "1.2", "1.3", "1.5"], None),
+            (f"§1.1–{c}", ["1.1", "1.2", "1.3"], None),
+            (f"§§1.1, {c}–1.5", ["1.1", "1.3", "1.4", "1.5"], None),
+            (f"{a}–{b}–1.4", ["1.1", "1.2", "1.3", "1.4"], None),
+            ("[§1.1–§1.2](#11-first)–[1.4 Fourth](#14-fourth)", ["1.1", "1.2", "1.3", "1.4"], None),
+            (f"Mathlib groups, {a}–{c}", ["1.1", "1.2", "1.3"], None),
+            (f"Mathlib groups, {a}–1.3", ["1.1", "1.2", "1.3"], None),
+            (f"Mathlib groups, §1.1–{c} and 1.5", ["1.1", "1.2", "1.3", "1.5"], None),
+            (f"The result uses 1.1–{c} or 1.5", [],
+             "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3 or Alpha §1.5"),
+            (f"Mathlib groups, §1.1 – {c}", ["1.1", "1.2", "1.3"], None),
+            (f"Mathlib groups, §1.1 –{c} and 1.5", ["1.1", "1.2", "1.3", "1.5"], None),
+            (f"Mathlib groups, §1.1\n– {c}", ["1.1", "1.2", "1.3"], None),
+            (f"Mathlib groups, 1.1 -- §{c}", ["1.1", "1.2", "1.3"], None),
+            (f"Mathlib, §1.1 ({'what of it is used here, and why; ' * 3})–{c}", ["1.1", "1.2", "1.3"], None),
+            (f"The result uses 1.1 – {c} or 1.5", [],
+             "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3 or Alpha §1.5"),
+            (f"Mathlib groups, no §1.1 – {c} input; 1.4", ["1.4"], None),
+            (f"Mathlib groups, §1.9 – {c}", ["1.3"], gone),
+            ("Mathlib groups, Layer 2 – [Layer 4](#layer-4-four)", ["2.1", "3.1", "4.1"], None),
+            ("Mathlib groups, Layers 1 (§1.1), 2 – [Layer 4](#layer-4-four)", ["2.1", "3.1", "4.1"], None),
+            ("Mathlib groups in degree 2 – [Layer 4](#layer-4-four)", ["4.1"], None),
+            (f"Kato §1.1 – {c}", ["1.3"], None),
+            (f"Mathlib groups, Kato §§9.1 and 9.2 – {c}", ["1.3"], None),
+            (f"Mathlib groups, Kato §9.1, §1.1 – {c}", ["1.1", "1.2", "1.3"], None),
+            (f"The result uses Theorem 1.1 – {c}; Mathlib groups, [HB] §9.1 – {c}", ["1.3"], None),
+            (f"Peterson, §9.2 – {c}", ["1.3"], None),                    # a name locates it, and no section has the id
+            (f"Hecke algebras of §1.1 – {c}", ["1.1", "1.2", "1.3"], None),
+            (f"The result uses {a}--1.3", ["1.1", "1.2", "1.3"], None),
+            ("[Layer 2](#layer-2-two)–[Layer 4](#layer-4-four)", ["2.1", "3.1", "4.1"], None),
+            ("[Layer 2](#layer-2-two)–4", ["2.1", "3.1", "4.1"], None),
+            ("Layers 2–[4](#layer-4-four)", ["2.1", "3.1", "4.1"], None),
+            (f"no {a}–{c} input; 1.4", ["1.4"], None),
+            (f"{a}–{c} are not needed; 1.4; used by {c}–{e}", ["1.4"], None),
+            (f"{a}–{c} or {e}", [], "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3 or Alpha §1.5"),
+            (f"{a}–{b} or {c}", [], "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3"),       # nothing between
+            (f"{c} or {a}–1.2; 1.5", ["1.5"], "route choice Alpha §1.3 or Alpha §1.1 or Alpha §1.2"),
+            ("§§1.1–1.2 or 1.3", [], "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3"),
+            (f"{a}–{b}–{c} or {e}", [], "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3 or Alpha §1.5"),
+            (f"{a}–[§1.9](#19-gone) or {c}", [], "route choice Alpha §1.1 or Alpha §1.9 or Alpha §1.3"),
+            ("[§1.1–§1.9](#11-first)", ["1.1"], gone),
+            ("[§1.1–§1.9](#11-old)", ["1.1"], gone),
+            ("[§1.9–§1.3](#19-gone)", ["1.3"], gone),
+            (f"{a}–[§1.9](#19-gone)", ["1.1"], gone),
+            (f"{a}–§1.9", ["1.1"], gone),
+            ("[§1.2](#11-first)–[§1.4](#14-fourth)", ["1.4"], "unresolved reference Alpha §1.2"),
+            ("[§1.1–§1.9](#11-first) is not needed", [], None),
+            (f"{a} — {c}", ["1.1", "1.3"], None),
+            (f"{a} – 3 lemmas; {b}–2-adic", ["1.1", "1.2"], None),
+            ("[Layer 2](#layer-2-two) – 3 lemmas", ["2.1"], None),
+            (f"The result uses {a} – K3 surfaces", ["1.1"], None),
+            (f"{a}–§1.3 of Beta", ["Beta", "1.1"], None),
+            (f"Beta §1.3–{c}", ["Beta", "1.3"], None),
+            (f"Beta §1.3 – {c}; Mathlib groups, §1.3 of Beta – {c}", ["Beta", "1.3"], None),
+        ]
+        rest = "## Layer 1: One\n\n" + "".join(f"### 1.{i} {t}\n\n*Needs:* none.\n\n" for i, t in enumerate(
+            ("First", "Second", "Third", "Fourth", "Fifth"), 1))
+        rest += "".join(f"## Layer {i}: {t}\n\n### {i}.1 In {t}\n\n*Needs:* none.\n\n" for i, t in (
+            (2, "Two"), (3, "Three"), (4, "Four")))
+        uses = "".join(f"### 5.{i} Consumer\n\n*Needs:* {line}\n\n" for i, (line, *_r) in enumerate(cases, 1))
+        root = self.tree("linked-ranges", {"Alpha": f"# Roadmap: alpha\n\n{rest}## Layer 5: Five\n\n{uses}",
+                                           "Beta": "# Roadmap: beta\n\n### 1.3 Base\n"},
+                         goals={"G": goal(("Alpha", None))})
+        items = self.items(self.generate(root, "G"))
+        for i, (line, needs, held) in enumerate(cases, 1):
+            with self.subTest(line=line):
+                item = items[f"Alpha.5.{i}"]
+                self.assertEqual((item["needs"], item["clauses"].get("held")),
+                                 (["Beta.1.3" if n == "Beta" else f"Alpha.{n}" for n in needs], held))
+
+    def test_a_list_goes_on_past_a_link(self) -> None:
+        # what goes on from a link is read as after an id with its sign, after a sentence opener too: each line gives
+        # the item its control gives, with ids for the links. Past a name or a stop, where ids are not the README's
+        # own, the list that a link opens still is, up to its end
+        a, b, layer = "[§1.1](#11-first)", "[1.2 Second](#12-second)", "[Layer 2](#layer-2-two)"
+        choice = "route choice Alpha §1.1 or Alpha §1.3"
+        cases = [
+            (f"The result uses {a} or 1.3.", "The result uses §1.1 or 1.3.", [], choice),
+            (f"The result uses {a} and 1.3.", "The result uses §1.1 and 1.3.", ["1.1", "1.3"], None),
+            (f"This uses {b}, 1.3–1.5 and §1.1", "This uses §1.2, 1.3–1.5 and §1.1",
+             ["1.1", "1.2", "1.3", "1.4", "1.5"], None),
+            (f"The result uses {a}–1.3 or 1.5", "The result uses §§1.1–1.3 or 1.5", [],
+             "route choice Alpha §1.1 or Alpha §1.2 or Alpha §1.3 or Alpha §1.5"),
+            (f"The bound in {layer}, 3 and 4", "The bound in Layers 2, 3 and 4", ["2.1", "3.1", "4.1"], None),
+            (f"The bounds of {a} and 1.3 are not needed; 1.4", "The bounds of §1.1 and 1.3 are not needed; 1.4",
+             ["1.4"], None),
+            (f"The result uses {a} and the 1.3 of it", "The result uses §1.1 and the 1.3 of it", ["1.1"], None),
+            (f"Mathlib groups, {a} or 1.3", None, [], choice),
+            (f"Mathlib groups, {a} and §1.3, Mathlib rings, 1.4", None, ["1.1", "1.3"], None),
+            (f"Peterson, {a}, 1.3 in Chapter 1.4", None, ["1.1", "1.3"], None),
+            (f"[Third](#13-third), {layer}, 3 and 1.1–1.3 with 1.4", None, ["1.1", "1.2", "1.3", "2.1", "3.1"], None),
+            (f"Beta §1.3, {a}, 1.4", None, ["Beta", "1.1", "1.4"], None),
+            (f"The proof of {a}, 1.3 of Beta", None, ["1.1"], None),
+            (f"The result uses {layer} (2.1), 3 (3.1) and 4", "The result uses Layers 2 (2.1), 3 (3.1) and 4",
+             ["2.1", "3.1", "4.1"], None),
+            (f"The result uses {layer}, 1.1 and 4 for it", "The result uses Layers 2, 1.1 and 4 for it",
+             ["1.1", "2.1", "4.1"], None),
+            (f"The result uses {a} (1.3, 1.4)", "The result uses §1.1 (1.3, 1.4)", ["1.1", "1.3", "1.4"], None),
+            # after an id with its sign the list is read as any other
+            (f"{a}, Layers 2 (2.1) and 3", "§1.1, Layers 2 (2.1) and 3", ["1.1", "2.1", "3.1"], None),
+            (f"{a}, Layers 2, 3.1 and 4", "§1.1, Layers 2, 3.1 and 4", ["1.1", "2.1", "3.1", "4.1"], None),
+            # a list inside one link is read whole, the anchor being that of any of its sections; what its text says
+            # past the list is not
+            ("[§§1.1 and 1.2](#11-first)", "§§1.1 and 1.2", ["1.1", "1.2"], None),
+            ("[§1.1(i), §1.2's and 1.3–1.5 only](#12-second)", "§1.1(i), §1.2 and 1.3–1.5 only",
+             ["1.1", "1.2", "1.3", "1.4", "1.5"], None),
+            ("[Layers 2 and 3](#layer-2-two)", "Layers 2 and 3", ["2.1", "3.1"], None),
+            ("Mathlib groups, [Layers 2,3,4](#layer-2-two); 1.1", "Layers 2,3,4; 1.1", ["1.1", "2.1", "3.1", "4.1"], None),
+            ("([§§1.1, 1.2 and 1.3](#11-first))", "(§§1.1, 1.2 and 1.3)", ["1.1", "1.2", "1.3"], None),
+            ("[§1.1 or §1.3](#11-first)", "§1.1 or §1.3", [], choice),
+            ("[§1.1](#11-first) or [1.3](#13-third)", "[§§1.1 or 1.3](#11-first)", [], choice),
+            ("[`§1.1` or `§1.3`](#11-first)", "[§1.1's or **§1.3**](#11-first)", [], choice),
+            ("[Layers 2 (§2.1) and 3](#layer-2-two)", "Layers 2 (§2.1) and 3", ["2.1", "3.1"], None),
+            ("no [§§1.1 and 1.2](#11-first) input; 1.3", "no §§1.1 and 1.2 input; 1.3", ["1.3"], None),
+            ("[§§1.1 and 1.9](#11-first)", "§§1.1 and 1.9", ["1.1"], "unresolved reference Alpha §1.9"),
+            ("[§1.1, 2-adic and 3 lemmas](#11-first)", "[1.1 The bound of §1.3 and 1.4](#11-first)", ["1.1"], None),
+        ]
+        rest = "## Layer 1: One\n\n" + "".join(f"### 1.{i} {t}\n\n*Needs:* none.\n\n" for i, t in enumerate(
+            ("First", "Second", "Third", "Fourth", "Fifth"), 1))
+        rest += "".join(f"## Layer {i}: {t}\n\n### {i}.1 In {t}\n\n*Needs:* none.\n\n" for i, t in (
+            (2, "Two"), (3, "Three"), (4, "Four")))
+        lines = [(line, needs, held) for linked, plain, needs, held in cases for line in (linked, plain) if line]
+        uses = "".join(f"### 5.{i} Consumer\n\n*Needs:* {line}\n\n" for i, (line, *_r) in enumerate(lines, 1))
+        root = self.tree("linked-lists", {"Alpha": f"# Roadmap: alpha\n\n{rest}## Layer 5: Five\n\n{uses}",
+                                          "Beta": "# Roadmap: beta\n\n### 1.3 Base\n"},
+                         goals={"G": goal(("Alpha", None))})
+        items = self.items(self.generate(root, "G"))
+        for i, (line, needs, held) in enumerate(lines, 1):
+            with self.subTest(line=line):
+                item = items[f"Alpha.5.{i}"]
+                self.assertEqual((item["needs"], item["clauses"].get("held")),
+                                 (["Beta.1.3" if n == "Beta" else f"Alpha.{n}" for n in needs], held))
+
+    def test_a_number_of_the_sentence_ends_the_list_of_a_link(self) -> None:
+        # a number that no sign makes an id does not go on from a link: a word with a hyphen, a count, a year, a
+        # formula, a name with a number, an item of the section or a source's; after an opener or a name too
+        a, layer = "[§1.1](#11-first)", "[Layer 2](#layer-2-two)"
+        cases = [(f"{before}{a}{after}", ["1.1"]) for before in ("", "The result uses ", "Mathlib groups, ")
+                 for after in (" and 2-adic Hodge theory", " and 2-torsion", ", 3-manifolds", " or 3 lemmas", ", 2024",
+                               " and 3 × 3 matrices", " (2) and 3", " and Lean 3.1")]
+        cases += [(f"The result uses {a} and {what}", ["1.1"]) for what in (
+            "K3 surfaces", "GL_2 theory", "2D theory", "Lean 1.3")]
+        cases += [(f"{layer} and {what}", ["2.1"]) for what in (
+            "2-adic Hodge theory", "3-torsion", "3 lemmas", "3\nlemmas", "3 × 3 matrices", "SGA 3.1",
+            "SGA theorem 3.1", "2024")]
+        cases += [(f"Mathlib groups, {a}, §1.2 and 3 lemmas", ["1.1", "1.2"]),
+                  (f"The result uses {a}, 1.2 and 3-torsion, 1.3", ["1.1", "1.2"]),
+                  (f"{a}, 1.2-raw and 1.3", ["1.1", "1.2", "1.3"]),              # an item named after its section
+                  (f"{layer} and 3 radical theory", ["2.1", "3.1"])]             # as `Layers 2 and 3 radical theory`
+        rest = "".join(f"### 1.{i} {t}\n\n*Needs:* none.\n\n" for i, t in enumerate(("First", "Second", "Third"), 1))
+        rest += "".join(f"## Layer {i}: {t}\n\n### {i}.1 In {t}\n\n*Needs:* none.\n\n" for i, t in (
+            (2, "Two"), (3, "Three")))
+        uses = "".join(f"### 5.{i} Consumer\n\n*Needs:* {line}\n\n" for i, (line, _n) in enumerate(cases, 1))
+        root = self.tree("prose-numbers", {"Alpha": f"# Roadmap: alpha\n\n## Layer 1: One\n\n{rest}## Layer 5: Five\n\n"
+                                                    f"{uses}"}, goals={"G": goal(("Alpha", None))})
+        items = self.items(self.generate(root, "G"))
+        for i, (line, needs) in enumerate(cases, 1):
+            with self.subTest(line=line):
+                item = items[f"Alpha.5.{i}"]
+                self.assertEqual((item["needs"], item["clauses"].get("held")), ([f"Alpha.{n}" for n in needs], None))
+        # the layer of such a number needs the section that names it: no cycle, and the list keeps its marker
+        text = "# Roadmap: alpha\n\n## Layer 1: One\n\n### 1.1 First\n\n*Needs:* none.\n\n## Layer 2: Two\n\n" \
+               "### 2.1 Second\n\n*Needs:* §3.1.\n\n## Layer 3: Three\n\n### 3.1 Third\n\n" \
+               "*Needs:* [§1.1](#11-first) and 2-adic Hodge theory.\n"
+        root = self.tree("prose-number-cycle", {"Alpha": text}, goals={"G": goal(("Alpha", None), assignable=True)})
+        code, output = self.command(root)("--fix")
+        self.assertEqual(code, 0, output)
+        text = (root / "goals" / "G-items.md").read_text(encoding="utf-8")
+        self.assertEqual(worker_read(text)[1], [])
+        self.assertEqual({k: v["needs"] for k, v in self.items(text).items()},
+                         {"Alpha.1.1": [], "Alpha.2.1": ["Alpha.3.1"], "Alpha.3.1": ["Alpha.1.1"]})
+
+    def test_links_scope_dependencies(self) -> None:
+        # a clause of a Dependencies subsection is about the sections of the layer its links name, with a sign or
+        # not, as about those it names by `§`; but links that nothing follows, in a clause with no reference outside
+        # the layer, are items of a list of inputs, and the rest of the list is still every section's
+        one, two, three = "[2.1 First](#21-first)", "[2.2 Second](#22-second)", "[§2.3](#23-third)"
+        base, other = "[§1.1](#11-base)", "[1.2 Other](#12-other)"
+        every = (["1.1", "1.2"],) * 3
+        held = "Dependencies line 18 names sections of the layer in more than one place"
+        cases = [
+            (f"{one} uses {base}; {two} uses {other}.", (["1.1"], ["1.2"], []), None),
+            ("§2.1 uses §1.1; §2.2 uses §1.2.", (["1.1"], ["1.2"], []), None),
+            (f"{one}: {base}; {other}. {three} uses {other}.", (["1.1", "1.2"], [], ["1.2"]), None),
+            (f"{one}–{three} use {base}. {one}–2.2 use {other}.", (["1.1", "1.2"], ["1.1", "1.2"], ["1.1"]), None),
+            (f"§§2.1, {two} and 2.3 use {base}–{other}.", every, None),
+            (f"[§§2.1 and 2.3](#21-first) use {base}; [§2.2(i)](#22-second) uses {other}.",
+             (["1.1"], ["1.2"], ["1.1"]), None),
+            ("[2.1 First, as in §2.3](#21-first) uses §1.1.", (["1.1"], [], []), None),
+            (f"{base} is used in {two}.", ([], ["1.1"], []), None),
+            (f"The bound in {two} is standard; the principle uses {other}.", ([], ["1.2"], []), None),
+            (f"The inputs are {one}; {base}; {other}.", every, None),
+            (f"{base}; {one}, {two} and {three} (the notation); {other}.", every, None),
+            (f"\n- Mathlib groups, §1.1\n- {other}", (["1.2"],) * 3, None),      # the hyphen of an item is no range's
+            (f"{two} uses {one}.", ([], [], []), (held, held, None)),
+            ("[2.1 First](#22-second) uses §1.1.", (["1.1"],) * 3, ("unresolved reference Work §2.1",) * 3),
+        ]
+        work = "# Roadmap: work\n\n## Layer 1: base\n\n### 1.1 Base\n\n### 1.2 Other\n\n## Layer 2: work\n\n" \
+               "### 2.1 First\n\n### 2.2 Second\n\n### 2.3 Third\n\n### Dependencies\n\n{}\n"
+        for n, (text, needs, holds) in enumerate(cases):
+            with self.subTest(text=text):
+                root = self.tree(f"linked-scope{n}", {"Work": work.format(text)}, goals={"G": goal(("Work", None))})
+                items = self.items(self.generate(root, "G"))
+                got = [items[f"Work.2.{i}"] for i in (1, 2, 3)]
+                self.assertEqual([[need.removeprefix("Work.") for need in item["needs"]] for item in got], list(needs))
+                self.assertEqual(tuple(item["clauses"].get("held") for item in got), holds or (None,) * 3)
+
     def test_missing_qualified_roadmap_holds(self) -> None:
         # with the package prefix any name is a roadmap's, a single word or an acronym too, in code font or not
         for line, what in (("TauCetiRoadmap.Missing §1.1", "Missing §1.1"), ("TauCetiRoadmap.PDE §1.1", "PDE §1.1"),
