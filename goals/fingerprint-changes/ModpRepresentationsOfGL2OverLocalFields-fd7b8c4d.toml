@@ -1,0 +1,7 @@
+[[section]]
+key = "ModpRepresentationsOfGL2OverLocalFields.3.5"
+from_fp = "c93cc5ee07ed"
+to_fp = "89d3a63353e5"
+fp_rule = 1
+kind = "strengthened"
+note = "D0 of a set of Serre weights is now the largest submodule of the injective envelope that contains the socle and has each weight of the set once, and its existence is to be proved; without the socle condition the family has no largest member in general."
