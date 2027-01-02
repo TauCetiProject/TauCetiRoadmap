@@ -1005,17 +1005,19 @@ global trivialization on the value bundles. The Riemannian curvature constructio
 Geometric Topology.
 
 - **1.6 Whitney's extension theorem** [Burgos, Thm. 3.1, p. 72; Malgrange, Ch. I; Tougeron,
-  pp. 68–78]. Let `U ⊆ ℝⁿ` be open, `A ⊆ U` relatively closed and `E` a finite-dimensional real
-  vector space. A jet on `A` is a family `F = (F_α)_{α ∈ ℕⁿ}` of continuous maps `A → E`, and the
-  jet of a smooth `f : U → E` is the family `(∂^α f|_A)` of restricted partial derivatives. `F` is
-  a Whitney jet when, for every compact `K ⊆ A`, every `m` and every `|α| ≤ m`, the remainder
-  `F_α(y) − Σ_{|β| ≤ m − |α|} F_{α+β}(x) (y − x)^β / β!` is `o(‖y − x‖^{m − |α|})` as
-  `‖y − x‖ → 0`, uniformly for `x, y ∈ K`. By Taylor's theorem the jet of a smooth map is a
-  Whitney jet. Prove the converse: every Whitney jet on `A` is the jet of a smooth map `U → E`.
-  `Suggested.lean` states it as `exists_contDiffOn_iteratedFDeriv_eq_of_isWhitneyJet` for a
-  finite-dimensional real space in place of `ℝⁿ`, with the jet written as symmetric multilinear
-  maps `F k x` (`IsWhitneyJet`), whose multi-index entries are `F_α(x) = F k x (e_{i₁}, …, e_{i_k})`
-  for `α = e_{i₁} + ⋯ + e_{i_k}`; the Taylor terms insert `y − x` with `applyFirst`. Route:
+  pp. 68–78]. This section is an exception to the convention that Layers 0–1 stay Banach-general:
+  the source and the values are finite-dimensional. Let `U ⊆ ℝⁿ` be open, `A ⊆ U` relatively closed
+  and `E` a finite-dimensional real vector space. A jet on `A` is a family `F = (F_α)_{α ∈ ℕⁿ}` of
+  continuous maps `A → E`, and the jet of a smooth `f : U → E` is the family `(∂^α f|_A)` of
+  restricted partial derivatives. `F` is a Whitney jet when, for every compact `K ⊆ A`, every `m`
+  and every `|α| ≤ m`, the remainder `F_α(y) − Σ_{|β| ≤ m − |α|} F_{α+β}(x) (y − x)^β / β!` is
+  `o(‖y − x‖^{m − |α|})` as `‖y − x‖ → 0`, uniformly for `x, y ∈ K`. By Taylor's theorem the jet of
+  a smooth map is a Whitney jet. Prove the converse: every Whitney jet on `A` is the jet of a smooth
+  map `U → E`. `Suggested.lean` states it as `exists_contDiffOn_iteratedFDeriv_eq_of_isWhitneyJet`
+  for a finite-dimensional real space in place of `ℝⁿ`, with the jet written as symmetric
+  multilinear maps `F k x` (`IsWhitneyJet`), whose multi-index entries are
+  `F_α(x) = F k x (e_{i₁}, …, e_{i_k})` for `α = e_{i₁} + ⋯ + e_{i_k}`; the Taylor terms insert
+  `y − x` with `applyFirst`. Route:
   1. Reduce to `E = ℝ` through the coordinates of a basis.
   2. Reduce to compact `A` and `U = ℝⁿ`. Take a locally finite partition of unity `(χᵢ)` on `U`
      with compact supports and `ψᵢ` smooth with compact support in `U`, equal to `1` near
@@ -3295,7 +3297,8 @@ constructions they share with it and their single owners.
   (1994), 61–86 (§3, Whitney functions, pp. 71–74).
 - [Malgrange] Bernard Malgrange, *Ideals of Differentiable Functions*, Oxford University Press,
   1966 (Ch. I, Whitney's extension theorem).
-- [Michor] Peter W. Michor, *Topics in Differential Geometry*, draft of 21 March 2005,
+- [Michor] Peter W. Michor, *Isometric Actions of Lie Groups and Invariants*, lecture notes,
+  draft of 21 March 2005,
   https://www.mat.univie.ac.at/~michor/tgbook.pdf (3.4, Whitney's extension theorem for compact
   sets).
 - [Tougeron] Jean-Claude Tougeron, *Idéaux de fonctions différentiables*, Ergebnisse der

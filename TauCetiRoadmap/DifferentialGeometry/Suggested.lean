@@ -227,14 +227,10 @@ noncomputable abbrev mextDeriv (φ : RoughForm I M F k) : RoughForm I M F (k + 1
 
 end ExtDeriv
 
-section WhitneyExtension
-
-variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-
 /-- **Layer 1.6.** Insert `j` copies of a vector `v` in the first slots of a `(k + j)`-linear map,
 leaving a `k`-linear map: `p ↦ p (v, …, v, ·)`. -/
-noncomputable def applyFirst (v : V) {k : ℕ} :
+noncomputable def applyFirst {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] (v : V) {k : ℕ} :
     (j : ℕ) → ContinuousMultilinearMap ℝ (fun _ : Fin (k + j) ↦ V) E →
       ContinuousMultilinearMap ℝ (fun _ : Fin k ↦ V) E
   | 0, p => p
@@ -245,8 +241,9 @@ continuous in `x` on `A`, whose Taylor remainders are small uniformly on every c
 `A`: for compact `K ⊆ A` and `k ≤ m`, `F k y − Σ_{j ≤ m − k} F (k + j) x (y − x, …, y − x, ·) / j!`
 is `o(‖y − x‖^(m − k))` as `‖y − x‖ → 0`, uniformly for `x, y ∈ K`. In coordinates this is the
 multi-index condition of the README. -/
-def IsWhitneyJet (A : Set V) (F : (k : ℕ) → V → ContinuousMultilinearMap ℝ (fun _ : Fin k ↦ V) E) :
-    Prop :=
+def IsWhitneyJet {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (A : Set V)
+    (F : (k : ℕ) → V → ContinuousMultilinearMap ℝ (fun _ : Fin k ↦ V) E) : Prop :=
   (∀ k, ContinuousOn (F k) A) ∧
   (∀ k, ∀ x ∈ A, ∀ (σ : Equiv.Perm (Fin k)) (v : Fin k → V), F k x (v ∘ σ) = F k x v) ∧
   ∀ K ⊆ A, IsCompact K → ∀ m k, k ≤ m → ∀ ε > 0, ∃ δ > 0, ∀ x ∈ K, ∀ y ∈ K, ‖y - x‖ < δ →
@@ -254,17 +251,17 @@ def IsWhitneyJet (A : Set V) (F : (k : ℕ) → V → ContinuousMultilinearMap �
       ((j.factorial : ℝ)⁻¹) • applyFirst (y - x) j (F (k + j) x)‖ ≤ ε * ‖y - x‖ ^ (m - k)
 
 /-- **Layer 1.6, Whitney's extension theorem** (Burgos, Theorem 3.1, p. 72; Malgrange, Chapter I;
-Tougeron, Chapter IV): on an open `U` of a finite-dimensional real space, every Whitney jet of
+Tougeron, pp. 68–78): on an open `U` of a finite-dimensional real space, every Whitney jet of
 infinite order on a relatively closed `A ⊆ U` with values in a finite-dimensional real space is
 the jet of a smooth map on `U`. -/
-theorem exists_contDiffOn_iteratedFDeriv_eq_of_isWhitneyJet {U A : Set V} (hU : IsOpen U)
+theorem exists_contDiffOn_iteratedFDeriv_eq_of_isWhitneyJet {V E : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {U A : Set V} (hU : IsOpen U)
     (hAU : A ⊆ U) (hA : IsClosed (Subtype.val ⁻¹' A : Set U))
     {F : (k : ℕ) → V → ContinuousMultilinearMap ℝ (fun _ : Fin k ↦ V) E}
     (hF : IsWhitneyJet A F) :
     ∃ f : V → E, ContDiffOn ℝ ∞ f U ∧ ∀ k, ∀ x ∈ A, iteratedFDeriv ℝ k f x = F k x := by
   sorry
-
-end WhitneyExtension
 
 /-! ## Layer 2: orientations and the orientation double cover -/
 
