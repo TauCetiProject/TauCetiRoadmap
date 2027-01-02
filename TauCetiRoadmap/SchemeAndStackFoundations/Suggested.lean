@@ -1,3 +1,6 @@
+import Mathlib.AlgebraicGeometry.Geometrically.Connected
+import Mathlib.FieldTheory.Separable
+import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.Algebra.Category.Grp.FilteredColimits
 import Mathlib.CategoryTheory.Sites.LeftExact
 import Mathlib.AlgebraicGeometry.Sites.AffineEtale
@@ -533,6 +536,37 @@ theorem universalHomeomorphismEtaleEquivalence_baseChange {X Y Y' : Scheme.{u}}
           pullback.fst (pullback.snd V.hom f) (pullback.fst f g) ≫ pullback.fst V.hom f ∧
         (e.hom.app V).left ≫ pullback.snd (pullback.snd V.hom g) (pullback.snd f g) =
           pullback.snd (pullback.snd V.hom f) (pullback.fst f g) := by sorry
+
+/-! ### §0.36 Idempotents of tensor products over a field and geometric connectedness -/
+
+/-- The elements of a commutative algebra over a field whose minimal polynomials are
+separable form a subalgebra, without a reducedness or finite-type hypothesis. -/
+theorem separable_elements_subalgebra (K S : Type*) [Field K] [CommRing S] [Algebra K S] :
+    ∃ E : Subalgebra K S, ∀ s : S, s ∈ E ↔ IsSeparable K s := by
+  sorry
+
+/-- Every idempotent of `S ⊗[K] T` is in the image of `E ⊗[K] T`, where `E` is exactly
+ the subalgebra of elements of `S` separable over the field `K`. -/
+theorem idempotent_mem_separable_tensor
+    (K S T : Type*) [Field K] [CommRing S] [CommRing T]
+    [Algebra K S] [Algebra K T]
+    (E : Subalgebra K S) (hE : ∀ s : S, s ∈ E ↔ IsSeparable K s)
+    (e : S ⊗[K] T) (he : IsIdempotentElem e) :
+    ∃ x : E ⊗[K] T, Algebra.TensorProduct.map E.val (AlgHom.id K T) x = e := by
+  sorry
+
+/-- If every separable element of a nonzero commutative `K`-algebra `S` is a scalar,
+`Spec S → Spec K` is geometrically connected, and the idempotents of `S ⊗[K] T` are exactly
+`1 ⊗ t` for idempotents `t` of `T`, for any commutative `K`-algebra `T`.
+Compare Stacks, Definition 10.48.3 (037T) and Lemma 10.48.6 (037W). -/
+theorem geometrically_connected_of_separably_closed
+    (K S : Type u) [Field K] [CommRing S] [Nontrivial S] [Algebra K S]
+    (hS : ∀ s : S, IsSeparable K s → ∃ k : K, algebraMap K S k = s)
+    (T : Type*) [CommRing T] [Algebra K T] :
+    GeometricallyConnected (Spec.map (CommRingCat.ofHom (algebraMap K S))) ∧
+      ∀ e : S ⊗[K] T, IsIdempotentElem e ↔
+        ∃ t : T, IsIdempotentElem t ∧ e = (1 : S) ⊗ₜ[K] t := by
+  sorry
 
 end Layer0
 
