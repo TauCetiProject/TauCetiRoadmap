@@ -1,0 +1,39 @@
+[[section]]
+key = "ComplexKahlerGeometry.1.1"
+from_fp = "89fafba1f5df"
+to_fp = "75a87fb90213"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main is in the inherited Layer 1 Dependencies: a sentence giving the new section 1.5's prerequisites (1.2, Mathlib IsProperMap); this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "ComplexKahlerGeometry.1.2"
+from_fp = "29ae105519f4"
+to_fp = "89ee736d0126"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main is in the inherited Layer 1 Dependencies: a sentence giving the new section 1.5's prerequisites (1.2, Mathlib IsProperMap); this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "ComplexKahlerGeometry.1.3"
+from_fp = "6b44c1277e31"
+to_fp = "78fdc99809b7"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main is in the inherited Layer 1 Dependencies: a sentence giving the new section 1.5's prerequisites (1.2, Mathlib IsProperMap); this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "ComplexKahlerGeometry.1.4"
+from_fp = "a6fec4cabde5"
+to_fp = "bd88d8c0ff37"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main is in the inherited Layer 1 Dependencies: a sentence giving the new section 1.5's prerequisites (1.2, Mathlib IsProperMap); this section's text and Lean statements are unchanged."
+
+[[section]]
+key = "ComplexKahlerGeometry.Layer1"
+from_fp = "02a6b2fcd1db"
+to_fp = "b2aa1e0d84db"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: Layer 1 Dependencies gains the sentence that the new section 1.5 needs 1.2 and Mathlib IsProperMap; the layer's own Examples and Dependencies require nothing new."

@@ -308,6 +308,37 @@ here.
   coordinate fields `∂_z`, `∂_z̄` vanishes, so `N_J=0` and both eigenbundles are
   involutive, as the Newlander–Nirenberg converse requires.
 
+### 1.5 Families of compact complex manifolds and deformation equivalence
+
+A *family of compact complex manifolds* over a connected complex manifold B is a proper surjective
+holomorphic submersion `π : 𝒳 → B` from a complex manifold 𝒳 (Mathlib `IsProperMap`); its fibres
+`X_b = π⁻¹(b)` are compact complex submanifolds of 𝒳, as regular holomorphic zero sets (1.2), of
+complex dimension `dim 𝒳 − dim B`. Compact complex manifolds X and X′ are *deformation equivalent*
+when there are a finite chain `X = X₀, X₁, …, X_k = X′` of compact complex manifolds and families
+`π_i : 𝒳_i → B_i`, i = 1, …, k, over connected complex manifolds, with `X_(i−1)` and `X_i` each
+biholomorphic to a fibre of `π_i`. The fibres need not be projective or Kähler. Prove that
+deformation equivalence is an equivalence relation on compact complex manifolds, that nonempty
+biholomorphic manifolds are deformation equivalent, and that deformation equivalent manifolds have
+the same complex dimension: the product `X × B → B` with X nonempty and B connected is a family, a
+chain read backwards is a chain, two chains concatenate, and all fibres of one family have complex
+dimension `dim 𝒳 − dim B`.
+
+**Checks.**
+
+- Elliptic curves: `ℤ²` acts freely and properly on `ℂ × ℍ`, ℍ the upper half-plane, by
+  `(m, n)·(z, τ) = (z + m + nτ, τ)`, and the quotient `𝒳 → ℍ` is a family whose fibre over τ is the
+  complex torus `ℂ/(ℤ + τℤ)`. Any two complex tori of dimension one are therefore deformation
+  equivalent, although `ℂ/(ℤ + iℤ)` and `ℂ/(ℤ + e^(2πi/3)ℤ)` are not biholomorphic (their
+  automorphism groups fixing 0 have orders 4 and 6).
+- Properness asks more than compact fibres: for an elliptic curve E, the map
+  `(E × ℂ) ⊔ (E × ℂ*) → ℂ` that is the second projection on each piece is a surjective holomorphic
+  submersion onto a connected base, and each of its fibres is compact (one copy of E over 0, two
+  over every other point), so a definition asking only for compact fibres would accept it. It is
+  not a family: the preimage of the closed unit disc has `E × {t : 0 < |t| ≤ 1}` as an open and
+  closed subset, which is not compact.
+
+*Needs:* 1.2 (holomorphic submanifolds as regular holomorphic zero sets); Mathlib `IsProperMap`.
+
 ### Examples
 
 The chart changes `z↦2z` and `z↦z̄` of ℂ; the holomorphy test on `z̄`, `z²` and `|z|²`; the implicit
@@ -320,6 +351,7 @@ ComplexManifolds Milestones 1–2 and 7.4; DifferentialGeometry 2.1; SmoothBundl
 RealAlgebraicGeometry Layer 7; PDE §1.7 (A7); 3.1 (K3.0), which precedes this layer; the pinned
 orientation, implicit-map, type-form and Nijenhuis APIs. 1.1 precedes K7.1 and
 SmoothBundlesConnections B1's acceptance examples; 1.3's eigenbundle calculus precedes Layer 2.
+1.5 needs 1.2 and Mathlib `IsProperMap`.
 
 ## Layer 2: Dolbeault calculus and the local lemmas (K2)
 
@@ -3523,6 +3555,8 @@ filtered-complex spectral sequence supplies convergence after those inputs.
   `TauCeti.ComplexProjectiveSpace 1` with `Projectivization ℂ (Fin 2 → ℂ)` and its Riemann-sphere
   diffeomorphism from `OnePoint ℂ` to `Projectivization ℂ (Fin 2 → ℂ)` on Mathlib's topology;
   MorseTheory uses K7.1 and K7.2, and GeneralizedCohomology K1 and K7.1.
+- RicciFlatManifoldsAndSpecialHolonomyDictionary consumes 1.5's families of compact complex
+  manifolds and deformation equivalence, 2.5, 4.1, 5.3, 5.5, 6.1, 6.3 and 7.3.
 
 ## Scope and ownership
 
@@ -3647,6 +3681,7 @@ them.
   `real_linearMap_map_smul_complex`, `ContinuousLinearMap.complexOfReal`,
   `LinearMap.det_restrictScalars`, `Algebra.norm_complex_eq`, `ContDiffAt.to_localInverse`,
   `ContDiffAt.implicitFunction` and `ImplicitFunctionData.contDiffAt_implicitFunction` (Layer 1).
+  Families of compact complex manifolds use `IsProperMap` (1.5).
 - Sheaves and local algebra: `smoothSheafCommRing`, `ChartedSpace.locallyRingedSpace`,
   `SheafOfModules`, `Opens.overPullbackSheafEquivOver`, the Ext-based sheaf cohomology,
   `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`, `MvPolynomial.mul_esymm_eq_sum`,
