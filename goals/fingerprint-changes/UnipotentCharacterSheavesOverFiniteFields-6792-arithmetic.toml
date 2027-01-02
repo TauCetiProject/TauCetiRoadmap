@@ -1,0 +1,15 @@
+[[roadmap]]
+roadmap = "EtaleDualityAndPerverseSheaves"
+kind = "strengthened"
+fp_rule = 1
+sections = 16
+digest = "2a7016844f70f95accdcb3f037c8a67f00e289dca16309a01d64db7344887038"
+note = "Layer supplier requirements now include arithmetic Weil inputs and the ordinary trace, Lang-torsor, recurrence and weight interfaces for compatible middle extension; earlier completion is not carried forward without evidence."
+
+[[roadmap]]
+roadmap = "CharacterTheory"
+kind = "strengthened"
+fp_rule = 1
+sections = 16
+digest = "2a0a05e183b32583640d87ddfd2abf1b6a4f8ae437fd797fadbf390c993a8a02"
+note = "Layer supplier requirements now include the arithmetic Weil/character inputs; earlier completion is not carried forward without evidence."
