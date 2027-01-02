@@ -220,8 +220,10 @@ The structure statement and (i)–(vi) are proved here from the presentation, an
 - For `p = 2` the group `⟨a, b | b a b⁻¹ = a⁻¹⟩ ≅ ℤ₂ ⋊ ℤ₂` is a non-abelian Demushkin group of rank
   `2` (Labute 1967, Thm. 1, relation (3) with `N = 1`, `f = ∞`, character image `{±1}`), but `b²`
   is central and the action is not faithful, and its open subgroup `⟨a, b²⟩ ≅ ℤ₂ × ℤ₂` is abelian,
-  so (i) fails. Ivanov 2014, Def. 2.1 and the text after it, and Ivanov 2017, Def. 3.1, describe
-  groups of `p`-decomposition type as faithful semidirect products for every `p`, which this group
+  so (i) fails. Ivanov 2014, Def. 2.1, admits this group. The text after it derives the faithful
+  form only under the simplifying assumption `q ≠ 2`, and the proof of Ivanov 2014,
+  Lemma 2.2(i)–(ii), takes a continuous homomorphism `ℤ_p → Aut(ℤ_p)` to be trivial or injective,
+  which fails here. Ivanov 2017, Def. 3.1, asserts the faithful form for every `p`, which this group
   contradicts at `p = 2`; Shimizu 2023+, Def. 2.2, imposes faithfulness. Layers 0–5 use only odd
   `p`; Layers 8–9 use `p = 2` only for Demushkin invariant `q ≠ 2` (§8.1).
 - `ℤ_3 ⋊ ℤ_3` with `u = 4` has `q = 3`; its open subgroup `⟨x³⟩ ⋊ ⟨y⟩` has `u = 4` again and
@@ -1042,12 +1044,18 @@ is the profinite space of primes of ArithmeticGaloisDuality §R02.7.1, and `⊕'
 over the finite `K ⊆ K' ⊆ F`, of `⊕_{𝔭 ∈ (S ∖ S_l)(K')} H¹(K'_𝔭, A)` [NSW, remark after
 Cor. 10.5.4].
 
-Proof, as in [NSW, §10.5]: `Gal(K_S(l)/F)` is free pro-`l` by Neumann's theorem
-(ArithmeticGaloisDuality §R02.7.2), and the comparison of abelianizations is local and global class
-field theory (ClassFieldTheory Layers 7 and 13), in the limit over `K'`.
+Proof, as in [NSW, §10.5]. Neumann's theorem as ArithmeticGaloisDuality §R02.7.2 states it, with
+`𝓛 = F` and `𝓜 = K_S` (`K_S = F_S` is `l`-`S`-closed, and `F` is `l`-`S_l`-closed), gives
+`H^i(Gal(K_S/F), ℤ/l) = 0` for `i ≥ 2`, and dévissage and limits give the same for `A`. The group
+`H¹(Gal(K_S/F), A)` is that of the maximal pro-`l` quotient of `Gal(K_S/F)`, the Galois group over
+`F` of its maximal pro-`l` extension inside `K_S`, and the comparison of its abelianization with the
+local terms is local and global class field theory (ClassFieldTheory Layers 7 and 13), in the limit
+over `K'`.
 
 By subject the theorem sits beside Neumann's theorem in ArithmeticGaloisDuality Layer R02.7, which
-does not state it; no roadmap on `main` does, so it is a target here.
+does not state it, so it is a target here. StableSetsOfPrimes §4.1, of the same name, is Ivanov's
+form, with a base set `S` sharply `p`-stable; the base set here is `S_l`, which is finite and so not
+stable (StableSetsOfPrimes §1.1), and neither theorem implies the other.
 
 *Needs:* ArithmeticGaloisDuality §§R02.3.1, R02.7.1–R02.7.2; ClassFieldTheory Layers 7 and 13.
 
@@ -1145,10 +1153,10 @@ of `l`-decomposition type, write `χ_H : H → ℤ_l^×` for its character (§0.
   Prop. 9.2.1]. For `Ш²`, the pairing of §R02.4.3(a) gives
   `Ш²(G_{K,S}, μ_{l^n}) ≅ Ш¹(G_{K,S}, ℤ/l^n)^∨ ≅ Cl_S(K)/l^n`, with `Cl_S(K)` finite. The transition
   maps of the colimit over `n` are induced by multiplication by `l`, so the colimit vanishes.
-- (Lemma 3.4) Let `H ≤ G_{K,S}` be of `l`-decomposition type with an open `H₀ ≤ H` inside `D_𝔓`,
-  `𝔓 ∈ S(K_S)`. Then `𝔓 ∉ S_l(K_S)`, and `H ≤ D_𝔓`. Proof: `D_𝔓` is full for `𝔓` over `l` (§6.1),
-  so §0.4 (for `l = 2`, as extended in §8.1) excludes `𝔓 | l`. The `H`-core of `H₀` is open in an
-  `l`-Sylow subgroup of `D_𝔓` (§§8.1, 0.2(ii)), and §8.2(i) applies.
+- (Lemma 3.4 and its proof) Let `H ≤ G_{K,S}` be of `l`-decomposition type with an open
+  `H₀ ≤ H` inside `D_𝔓`, `𝔓 ∈ S(K_S)`. Then `𝔓 ∉ S_l(K_S)`, and `H ≤ D_𝔓`. Proof: `D_𝔓` is full
+  for `𝔓` over `l` (§6.1), so §0.4 (for `l = 2`, as extended in §8.1) excludes `𝔓 | l`. The
+  `H`-core of `H₀` is open in an `l`-Sylow subgroup of `D_𝔓` (§§8.1, 0.2(ii)), and §8.2(i) applies.
 - (Prop. 3.5) For such `H`, these are equivalent: (a) `H ≤ D_𝔓` for some `𝔓 ∈ (S ∖ S_l)(K_S)`, and
   then `𝔓` is unique; (b) `χ_l|_{H₀} = χ_{H₀}` for some open `H₀ ≤ H`. Proof: (a)⇒(b): pass to an open
   subgroup of `G_{K,S}` in which `H` is an `l`-Sylow subgroup of the decomposition group. There
@@ -1208,8 +1216,8 @@ Choose `U₀` such that `Dec_{U₀'} = Dec_{U₀}` for every open `U₀' ≤ U�
 uniqueness.
 
 Shimizu's own same-fibre step is [Ivanov 2014, Lemma 3.9], the kernel of restriction on
-`H²(U, ℤ/l)`. It holds once `#S(U) ≥ 3`, but is not needed here, as Sylow conjugacy does the same
-work.
+`H²(U, ℤ/l)`. It holds when `μ_l ⊆ K_S^U` and `#S(K_S^U) ≥ 3`, the hypotheses its proof uses, but
+is not needed here, as Sylow conjugacy does the same work.
 
 *Needs:* §§1.4, 7.6, 8.1–8.3; ArithmeticGaloisDuality §R02.7.1.
 
@@ -1573,10 +1581,14 @@ restricted-ramification material.
 [Ivanov 2014] was read in arXiv:1309.2801v1, and every statement of it used here was checked against
 that version. §0.2 proves Lemma 2.2 from the presentation, §0.4 gives a proof of Lemma 3.2, §1.4(b)
 replaces the same-fibre criterion of Lemma 3.9 by Sylow conjugacy, and §2.1 obtains distinct
-decomposition groups at every level from §1.1; §§8.1–8.4 follow Ivanov's Lemma 2.3, Prop. 2.4,
-Cors. 2.6–2.7, Lemma 3.4, Prop. 3.5, Rem. 3.6 and §3.4 for possibly infinite `S`. Ivanov states
-Def. 2.1 and Lemma 2.2 for every `p`, but at `p = 2` they need Demushkin invariant `q ≠ 2` (§0.2,
-Checks; §8.1).
+decomposition groups at every level from §1.1. §6.1 is Cor. 2.6, and §§8.1–8.4 follow Ivanov's
+Lemma 2.3, Prop. 2.4, Cor. 2.7, Lemmas 3.2 and 3.4, Prop. 3.5, Rem. 3.6 and §3.4 for possibly
+infinite `S`. Ivanov states Def. 2.1 and Lemma 2.2 for every `p`. At `p = 2` the proof of
+Lemma 2.2(i)–(ii) asserts that a continuous homomorphism `ℤ_p → Aut(ℤ_p)` is trivial or injective,
+which is false there, where the image can be `{±1}`. The group with `u = −1` of §0.2's Checks is of
+`2`-decomposition type in the sense of Def. 2.1, and Lemma 2.2(i)–(iii) fail for it. The lemma and
+its proof hold at `p = 2` for faithful semidirect products, in particular for Demushkin invariant
+`q ≠ 2`, the definition §8.1 uses.
 
 [Shimizu 2022] was read in the published version. Three departures from it are made. The converse
 direction of its Lemma 1.2, for infinite `S`, would give the weak Leopoldt conjecture for every

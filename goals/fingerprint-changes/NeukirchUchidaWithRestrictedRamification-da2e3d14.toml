@@ -1,0 +1,31 @@
+[[section]]
+key = "NeukirchUchidaWithRestrictedRamification.0.2"
+from_fp = "22f9cea04a27"
+to_fp = "fe67f925a262"
+fp_rule = 1
+kind = "editorial"
+note = "Only the p = 2 Check changes: it describes Ivanov 2014's Def. 2.1 text (faithful form derived under q != 2) and the faulty step in the proof of its Lemma 2.2 accurately. The structure statement and items (i)-(vi) are unchanged."
+
+[[section]]
+key = "NeukirchUchidaWithRestrictedRamification.7.8"
+from_fp = "d41f35c28600"
+to_fp = "7f6b9b8859b2"
+fp_rule = 1
+kind = "editorial"
+note = "The theorem and its Needs line are unchanged. The proof sketch now applies Neumann's theorem (ArithmeticGaloisDuality R02.7.2, already needed) to Gal(K_S/F) with L = F, M = K_S, instead of writing Gal(K_S(l)/F), and names the maximal pro-l quotient. The ownership remark now says how the section differs from StableSetsOfPrimes 4.1."
+
+[[section]]
+key = "NeukirchUchidaWithRestrictedRamification.8.3"
+from_fp = "2c0eae834842"
+to_fp = "984b86836e45"
+fp_rule = 1
+kind = "editorial"
+note = "Citation label only: the item '(Lemma 3.4)' becomes '(Lemma 3.4 and its proof)', since the conclusion that the prime is not above l is in Ivanov's proof. The item is otherwise reflowed and unchanged."
+
+[[section]]
+key = "NeukirchUchidaWithRestrictedRamification.8.4"
+from_fp = "d3be31173e28"
+to_fp = "f5350eae5bbc"
+fp_rule = 1
+kind = "editorial"
+note = "The closing remark on Ivanov 2014, Lemma 3.9, which the section does not use, now names both hypotheses of its proof (mu_l in K_S^U and at least three primes). The theorem and proof are unchanged."
