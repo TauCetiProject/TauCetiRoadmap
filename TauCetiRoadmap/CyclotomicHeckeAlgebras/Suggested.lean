@@ -41,6 +41,8 @@ Stated targets:
   `TauCeti.CellularBasis` with the more dominant cells lower
   (`CyclotomicHeckeAlgebra.exists_cellularBasis`,
   `DegenerateCyclotomicHeckeAlgebra.exists_cellularBasis`);
+* the tower maps `H^f_n → H^f_(n+1)`, their injectivity and the freeness of the target
+  (`CyclotomicHeckeAlgebra.exists_tower`, `DegenerateCyclotomicHeckeAlgebra.exists_tower`);
 * the level-one comparisons with Tau Ceti's `TauCeti.TypeAHeckeAlgebra` and with the group algebra
   of the symmetric group (`CyclotomicHeckeAlgebra.exists_algEquiv_typeAHeckeAlgebra`,
   `DegenerateCyclotomicHeckeAlgebra.exists_algEquiv_monoidAlgebra`);
@@ -63,6 +65,9 @@ Not statable at the pins:
 * the Jucys–Murphy triangularity of the cellular bases (README §0.4):
   `TauCeti.CellularBasis.IsJucysMurphyFamily` needs a partial order on the standard tableaux of
   each shape, the dominance order of tableaux of README §0.4, which Mathlib and Tau Ceti lack;
+* the completed affine isomorphism and its corollary `1_J H^f_n ≅ R^Λ_n(Γ_J)` (README §§1.8, 1.10), and
+  the functors `E_j`, `F_j` (README §1.9): the completion of a noncommutative algebra at an ideal
+  of its centre and the weight idempotents `e(𝐢)` are not declarations of Mathlib or Tau Ceti;
 * the blocks (README §1.6): they lack the idempotents `e_α` of README §1.6 as declarations of
   Tau Ceti;
 * the Fock space, the graded categorification, the dual canonical basis and the graded
@@ -298,6 +303,19 @@ theorem exists_basis (hf : f.Monic) (hf₀ : IsUnit (f.coeff 0))
         (CyclotomicHeckeAlgebra k q n f),
       ∀ a w, b (a, w) = Xmon (fun r ↦ (a r : ℕ)) * Tword (ω w) := sorry
 
+/-- The tower: for `f` monic of positive degree with unit constant term, `T i ↦ T i`, `X r ↦ X r`
+is an injective algebra map `H^f_n → H^f_(n+1)`, and `H^f_(n+1)` is a free right `H^f_n`-module on
+the `X_j^r T_j ⋯ T_n` with `0 ≤ r < deg f` (README §0.5). -/
+theorem exists_tower (hf : f.Monic) (hf₀ : IsUnit (f.coeff 0)) (hpos : 0 < f.natDegree) :
+    ∃ ι : CyclotomicHeckeAlgebra k q n f →ₐ[k] CyclotomicHeckeAlgebra k q (n + 1) f,
+      (∀ i : Fin (n - 1), ι (T i) = T (Fin.castLE (Nat.sub_le n 1) i)) ∧
+        (∀ r : Fin n, ι (X r) = X r.castSucc) ∧ Function.Injective ι ∧
+          ∀ h : CyclotomicHeckeAlgebra k q (n + 1) f,
+            ∃! c : Fin (n + 1) × Fin f.natDegree → CyclotomicHeckeAlgebra k q n f,
+              h = ∑ p, X p.1 ^ (p.2 : ℕ) *
+                Tword (n := n + 1)
+                  ((List.finRange n).filter fun i : Fin n ↦ (p.1 : ℕ) ≤ i) * ι (c p) := sorry
+
 /-- Level one: at `q²` and `f = X - c`, the cyclotomic Hecke algebra is Tau Ceti's type-`A` Hecke
 algebra, with `T i ↦ q • T i` and `X r ↦ c • J_r` (README §0.3). -/
 theorem exists_algEquiv_typeAHeckeAlgebra (q : kˣ) (c : kˣ) :
@@ -307,7 +325,7 @@ theorem exists_algEquiv_typeAHeckeAlgebra (q : kˣ) (c : kˣ) :
         ∀ r, φ (X r) = (c : k) • TypeAHeckeAlgebra.jucysMurphy q r := sorry
 
 /-- The eigenvalue lemma: if a finite set of scalars contains `q^m c` for every root `c`
-of `f` and every `|m| < n`, then `∏_j (X_r − c_j)` is nilpotent in `H^f_n` (README §0.4). -/
+of `f` and every `|m| < n`, then `∏_j (X_r − c_j)` is nilpotent in `H^f_n` (README §0.6). -/
 theorem isNilpotent_aeval_prod {k : Type*} [Field k] {q : kˣ} {J : Type*} [Fintype J]
     (c : J ↪ k) (Λ : J → ℕ)
     (hclosed : ∀ j, Λ j ≠ 0 → ∀ m : ℤ, |m| < n → ∃ j', c j' = (q : k) ^ m * c j)
@@ -370,6 +388,19 @@ theorem exists_basis (hf : f.Monic) (ω : Equiv.Perm (Fin n) → List (Fin (n - 
         (DegenerateCyclotomicHeckeAlgebra k n f),
       ∀ a w, b (a, w) = xmon (fun r ↦ (a r : ℕ)) * sword (ω w) := sorry
 
+/-- The tower: for `f` monic of positive degree, `s i ↦ s i`, `x r ↦ x r` is an injective
+algebra map `H^f_n → H^f_(n+1)`, and `H^f_(n+1)` is a free right `H^f_n`-module on the
+`x_j^r s_j ⋯ s_n` with `0 ≤ r < deg f` (README §0.5). -/
+theorem exists_tower (hf : f.Monic) (hpos : 0 < f.natDegree) :
+    ∃ ι : DegenerateCyclotomicHeckeAlgebra k n f →ₐ[k] DegenerateCyclotomicHeckeAlgebra k (n + 1) f,
+      (∀ i : Fin (n - 1), ι (s i) = s (Fin.castLE (Nat.sub_le n 1) i)) ∧
+        (∀ r : Fin n, ι (x r) = x r.castSucc) ∧ Function.Injective ι ∧
+          ∀ h : DegenerateCyclotomicHeckeAlgebra k (n + 1) f,
+            ∃! c : Fin (n + 1) × Fin f.natDegree → DegenerateCyclotomicHeckeAlgebra k n f,
+              h = ∑ p, x p.1 ^ (p.2 : ℕ) *
+                sword (n := n + 1)
+                  ((List.finRange n).filter fun i : Fin n ↦ (p.1 : ℕ) ≤ i) * ι (c p) := sorry
+
 /-- Level one: for `f = x - c` the degenerate cyclotomic Hecke algebra is the group algebra of the
 symmetric group, with `s i` the adjacent transposition and `x r ↦ c + Σ_(t<r) (t r)` (README §0.3). -/
 theorem exists_algEquiv_monoidAlgebra (c : k) :
@@ -381,7 +412,7 @@ theorem exists_algEquiv_monoidAlgebra (c : k) :
         ∑ t ∈ Finset.univ.filter (· < r), MonoidAlgebra.of k _ (Equiv.swap t r) := sorry
 
 /-- The eigenvalue lemma in the degenerate case: if a finite set of scalars contains `c + m` for
-every root `c` of `f` and every `|m| < n`, then `∏_j (x_r − c_j)` is nilpotent (README §0.4). -/
+every root `c` of `f` and every `|m| < n`, then `∏_j (x_r − c_j)` is nilpotent (README §0.6). -/
 theorem isNilpotent_aeval_prod {k : Type*} [Field k] {J : Type*} [Fintype J]
     (c : J ↪ k) (Λ : J → ℕ)
     (hclosed : ∀ j, Λ j ≠ 0 → ∀ m : ℤ, |m| < n → ∃ j', c j' = c j + m)
