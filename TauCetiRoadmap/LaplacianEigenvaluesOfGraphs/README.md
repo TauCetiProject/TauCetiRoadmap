@@ -31,13 +31,25 @@ The headline theorems are these.
   pairs of vertices is `2n Σ 1/νᵢ`, over the nonzero eigenvalues (the Kirchhoff index formula).
 - *The dual Cheeger inequality.* With `σ(G)` the least value of `xᵀ(D + A)x / xᵀDx` and `β(G)` the
   bipartiteness ratio of Trevisan, `σ/2 ≤ β ≤ √(2σ)`.
+- *Robertson's inequality on the path.* For Hermitian `M, N` and a unit vector `ψ`, the Gram defect
+  `Δ_ψ(M,N) = Var_ψ(M) Var_ψ(N) − Cov_ψ(M,N)² − ¼|⟨ψ, [M,N]ψ⟩|²`, the Gram determinant of the
+  centered vectors `(M − ⟨M⟩)ψ` and `(N − ⟨N⟩)ψ`, is nonnegative (Schrödinger), and dropping it
+  gives `σ_ψ(M) σ_ψ(N) ≥ ½|⟨ψ, [M,N]ψ⟩|` (Robertson). For the normalized adjacency matrix `T_d` of
+  the path on `d` vertices, the diagonal matrix `P_d` of equally spaced points of `[−1, 1]` and the
+  eigenvector `ψ_d` of `i[T_d, P_d]`, the defect `Δ_d` vanishes exactly for `d = 2` and `d = 3`
+  (Niven) and is positive for `d ≥ 4`; scaled by `(d − 1)²` it increases for `d ≥ 3` to
+  `π²/3 − 3 > 0`. Its spectral data is that of the cycle of length `2(d + 1)` and the algebraic
+  connectivity `2 − 2cos(π/(d + 1))` of the path.
 
 The roadmap builds on Mathlib's graph Laplacian and on Tau Ceti's min-max theory of eigenvalues.
+The spectrum of the cycle in Layer 10 is that of GraphSymmetryAndCayleyGraphs 5.1.
 Effective resistance is that of the roadmap ElectricalNetworksAndRandomWalks.
 
 Layer 1 defines the sorted eigenvalues and counts the zero ones, and Layer 2 treats complements
 and added edges. Layers 3 to 8 take up the remaining themes in the order listed, except the
-Grone–Merris inequality, which is Layer 9.
+Grone–Merris inequality, which is Layer 9. Layer 10 computes the variance inequalities of
+Robertson and Schrödinger on the path, using the spectrum of the cycle of length `2(d + 1)` from
+GraphSymmetryAndCayleyGraphs and the algebraic connectivity of Layer 3.
 
 ## Conventions
 
@@ -764,6 +776,157 @@ The star `K_(1,3)` and the path on four vertices, with the values in the Checks.
 `LinearMap.IsSymmetric.eigenvalues_eq_iSup_iInf_re_inner`,
 `Submodule.projectionGap_le_norm_sub_div`, `Matrix.IsHermitian.abs_eigenvalues₀_sub_le_norm`.
 
+## Layer 10: Robertson's inequality on the path graph
+
+Layer 10 computes the variance inequalities of Robertson and Schrödinger for the adjacency
+matrix of the path and a diagonal matrix of equally spaced points. For `d ≥ 2` write
+`θ = π/(d+1)`, `ρ_d = 2cos θ`, vertices `j = 1, …, d`, `A_d = (pathGraph d).adjMatrix ℝ`,
+`T_d = ρ_d⁻¹A_d`, `P_d = diag(p_j)` with `p_j = (2j − d − 1)/(d − 1)`, `K_d = [T_d, P_d]`, `J` the
+exchange matrix `J_{jk} = δ_{j, d+1−k}` and `ψ_d(j) = (−i)^{j−1}√(2/(d+1)) sin(jθ)`. For a Hermitian
+matrix `M` and a unit vector `ψ` the mean is `⟨M⟩ = ⟨ψ, Mψ⟩`, the variance
+`Var_ψ(M) = ⟨ψ, M²ψ⟩ − ⟨M⟩²`, the standard deviation `σ_ψ(M) = √Var_ψ(M)`, and
+`R(d) = (d − 1) σ_{ψ_d}(T_d) σ_{ψ_d}(P_d)`. The *Gram defect* of two Hermitian matrices in `ψ` is
+`Δ_ψ(M,N) = Var_ψ(M) Var_ψ(N) − Cov_ψ(M,N)² − ¼|⟨ψ, [M,N]ψ⟩|²` (10.1). Write
+`Δ_d = Δ_{ψ_d}(T_d, P_d)` and `D(d) = (d − 1)² Δ_d`; then `R(d)² = 1 + D(d)` (10.4).
+
+### 10.1 Variance and the inequalities of Schrödinger and Robertson
+
+Prove `robertson_vec`, `vecGramDefect_nonneg` and `vecGramDefect_eq_zero_iff`: for Hermitian
+`M, N` and a unit vector `ψ`, `Var_ψ(M) = ‖(M − ⟨M⟩)ψ‖² ≥ 0`, with equality iff `ψ` is an
+eigenvector of `M`. With `Cov_ψ(M,N) = Re⟨ψ, ½(MN + NM)ψ⟩ − ⟨M⟩⟨N⟩`, the Gram defect
+`Δ_ψ(M,N)` is the Gram determinant `‖a‖²‖b‖² − |⟨a,b⟩|²` of `a = (M − ⟨M⟩)ψ` and
+`b = (N − ⟨N⟩)ψ`. Hence `Δ_ψ(M,N) ≥ 0` (Schrödinger 1930), and `Δ_ψ(M,N) = 0` iff `a` and `b` are
+linearly dependent. Dropping `Cov²` and `Δ` gives `σ_ψ(M) σ_ψ(N) ≥ ½|⟨ψ, [M,N]ψ⟩|` (Robertson
+1929), with equality iff `Δ_ψ(M,N) = 0` and `Cov_ψ(M,N) = 0`.
+
+Route: `⟨(M − ⟨M⟩)ψ, (N − ⟨N⟩)ψ⟩ = Cov_ψ(M,N) + ½⟨ψ, [M,N]ψ⟩` with `Cov` real and
+`⟨ψ, [M,N]ψ⟩` purely imaginary, and the Cauchy–Schwarz inequality.
+
+**Checks.**
+- `M = N` gives `Δ = 0`, that is `Var Var = Var²`. For commuting `M, N` the commutator term is `0`.
+- `d = 2`, `ψ = e₁`, `M = diag(1, −1)`: `Var = 0`. For `M = [[0,1],[1,0]]`: `⟨M⟩ = 0`, `Var = 1`.
+- The Pauli matrices `σ_x, σ_y` and `ψ = e₁`: `σ(σ_x) σ(σ_y) = 1 = ½|⟨ψ, [σ_x,σ_y]ψ⟩| = ½|2i|`,
+  an equality.
+
+*Needs:* Mathlib `Matrix.IsHermitian`, `dotProduct`, `Matrix.mulVec`.
+
+### 10.2 The path as the odd part of a Cayley graph
+
+Prove `pathGraph_adjMatrix_eq_oddRestriction`: on `ZMod (2(d+1))` the Cayley graph
+`C = addCayley {1, −1}` is the cycle of length `2N`; its adjacency matrix maps the subspace of
+odd functions `f(−x) = −f(x)` (which vanish at `0` and at `d+1`) to itself, and in the basis
+`e_j − e_{−j}`, `j = 1, …, d`, it acts as `A_d`. By the characters of GraphSymmetryAndCayleyGraphs
+5.1, `x ↦ exp(πi m x/(d+1))` has eigenvalue `2cos(mπ/(d+1))` for `C`, and the odd parts
+`x ↦ sin(mπ x/(d+1))` of the characters `m` and `−m`, `m = 1, …, d`, give for `A_d` the eigenvalues
+`2cos(kθ)`, `k = 1, …, d`, with orthonormal eigenvectors `v_k(j) = √(2/(d+1)) sin(jkθ)`. Deduce that
+`ρ_d` is the largest eigenvalue, `‖T_d‖ = 1`, and `det(A_d − λ) = U_d(λ/2)` for the Chebyshev
+polynomial `U_d` of the second kind (the recursion `U_{d+1}(x) = 2xU_d(x) − U_{d−1}(x)` is the
+three-term expansion of the tridiagonal determinant).
+
+**Checks.**
+- `d = 2`: `A_2 = [[0,1],[1,0]]`, the odd part of `C₆` spanned by `e₁ − e₋₁, e₂ − e₋₂`; spectrum
+  `{±1}`, `ρ_2 = 1`. `d = 3`: spectrum `{−√2, 0, √2}`, `ρ_3 = √2`. `d = 4`:
+  `ρ_4 = (1 + √5)/2`.
+- The odd part of the adjacency matrix of `C₈` (`d = 3`, cycle length `2(d+1)`) equals `A_3` entry
+  by entry; the even part carries the eigenvalues `±2`, which `A_3` does not.
+- The path is not itself a Cayley graph: on `d = 3` vertices the degrees `1, 2, 1` are not constant.
+
+*Needs:* 1.1; GraphSymmetryAndCayleyGraphs 3.1 and 5.1; Mathlib `SimpleGraph.addCayley`,
+`SimpleGraph.pathGraph`, `SimpleGraph.adjMatrix`, `AddChar`, `Polynomial.Chebyshev.U`.
+
+### 10.3 The pair `(T_d, P_d)` and its commutator
+
+Prove `pathTransport_exchange` and `pathPosition_exchange`: `J T_d J = T_d` and `J P_d J = −P_d`
+because `p_{d+1−j} = −p_j` (Cantoni and Butler). Prove `pathTransport_commutator_apply`:
+`(K_d)_{jk} = (T_d)_{jk}(p_k − p_j)`, so `K_d` is tridiagonal with `p_{j+1} − p_j = 2/(d − 1)`:
+`K_d = cB_d` with `c = 2/((d − 1)ρ_d)` and `B_d` the antisymmetric matrix with
+`(B_d)_{j,j+1} = 1`, `(B_d)_{j+1,j} = −1`. Prove `D⁻¹(iB_d)D = A_d` for `D = diag((−i)^{j−1})`, so
+`spec(iK_d) = c · spec(A_d)` and `‖K_d‖ = cρ_d = 2/(d − 1)`. The anticommutator `{T_d, P_d}` is
+tridiagonal with zero diagonal and `({T_d,P_d})_{j,j+1} = (p_j + p_{j+1})/ρ_d`, not constant in
+`j`; `K_d` and `{T_d, P_d}` are anti-centrosymmetric.
+
+**Checks.**
+- `P_2 = diag(−1, 1)`, `P_3 = diag(−1, 0, 1)`, `P_4 = diag(−1, −1/3, 1/3, 1)`.
+- `‖K_2‖ = 2`, `‖K_3‖ = 1`, `‖K_4‖ = 2/3`.
+- `{T_4, P_4}` has off-diagonal entries `ρ_4⁻¹ · (−4/3, 0, 4/3)`.
+
+*Needs:* 10.2.
+
+### 10.4 The algebraic connectivity, the vector `ψ_d` and the closed form of the Gram defect
+
+Prove `pathDirichlet_leastEigenvalue`: the matrix `2I − A_d`, the Dirichlet discretization of `−u''`
+on `d` interior nodes with step `1/(d+1)`, has least eigenvalue `2 − ρ_d = 2 − 2cos(π/(d+1))` with
+eigenvector `v_1`, and this is the algebraic connectivity `a(P_{d+1})` of the path on `d+1` vertices
+and also `a(C)` of the cycle of 10.2 (Fiedler): `a(P_n) = 2 − 2cos(π/n)` for `n ≥ 2` is the general
+form of the Check of 1.1, and the cycle has least nonzero Laplacian eigenvalue `2 − 2cos(2π/2N)`.
+Prove `pathVector_eigenvector`: `ψ_d = Dv_1` is a unit eigenvector of `iK_d` for its largest
+eigenvalue `2/(d − 1)`, and `⟨T_d⟩ = ⟨P_d⟩ = 0` in `ψ_d`. Prove `pathVariance_transport`:
+`σ_{ψ_d}(T_d)² = (d − 1) tan²θ / (d+1)`. Prove `pathCovariance_eq_zero`:
+`Cov_{ψ_d}(T_d, P_d) = 0`. Prove `pathGramDefect_closed_form`: since `½|⟨ψ_d, K_dψ_d⟩| = 1/(d − 1)`,
+`D(d) = (d − 1)² Δ_d = R(d)² − 1 = (2(d − 1)/((d+1) cos²θ)) · ((((d+1)² + 2)/6) sin²θ − 1) − 1`,
+and `σ_{ψ_d}(P_d)² = (1 + D(d)) (d+1) / ((d − 1)³ tan²θ)`.
+
+**Checks.**
+- The least eigenvalue of `2I − A_d` for `d = 2, 3, 4, 7` is `1`, `2 − √2`, `2 − 2cos(π/5)`,
+  `2 − 2cos(π/8)`, equal to `a(P_{d+1})` and to the least nonzero Laplacian eigenvalue of `C₆`,
+  `C₈`, `C₁₀`, `C₁₆`.
+- `σ_{ψ_2}(T_2)² = 1`, `σ_{ψ_3}(T_3)² = 1/2`; `D(2) = D(3) = 0`, `D(4) = 0.017029…`,
+  `D(5) = 1/27 = 0.037037…`, `D(6) = 0.056223…`.
+- `Cov_{ψ_d}(T_d, P_d) = 0` and `½|⟨ψ_d, K_dψ_d⟩| (d − 1) = 1` for `d = 2, …, 6, 10, 50, 500`; `Δ_d`
+  equals the determinant of the `2 × 2` Gram matrix of `a` and `b`.
+
+*Needs:* 1.1, 10.1, 10.2, 10.3.
+
+### 10.5 Niven's theorem and the zeros of the Gram defect
+
+Prove `pathGramDefect_eq_zero_iff_tan`: `Δ_d = 0` iff `(T_d − ⟨T_d⟩)ψ_d` and `(P_d − ⟨P_d⟩)ψ_d` are
+linearly dependent, iff `F(j) = p_j tan(jθ)` is constant in `j`; since `Cov = 0`, this is also
+equality in Robertson's inequality, `R(d) = 1`. `F(1) = F(2)` is equivalent to
+`cos²θ = (d − 1)/4`. Niven's theorem: if `r` is rational and `cos(rπ)` is rational then
+`cos(rπ) ∈ {0, ±1/2, ±1}` (Mathlib `NumberTheory.Niven`). Prove `pathGramDefect_eq_zero_iff`: a
+zero of `Δ_d` forces `cos(2π/(d + 1)) = (d − 3)/2` to be rational, hence `d − 3 ∈ {0, ±1, ±2}`, and
+the equation holds only for `d = 2` and `d = 3`: `Δ_d = 0 ↔ d = 2 ∨ d = 3`. Prove
+`pathGramDefect_pos`: `0 < Δ_d` for every `d ≥ 4`.
+
+**Checks.**
+- `F(1) = F(2) = −√3` for `d = 2`; `F(1) = F(3) = −1` for `d = 3`.
+- `d = 4`: `p_1 = −1`, `p_2 = −1/3`, and `F(1) = F(2)` would need `tan²(π/5) = 1/3`, whereas
+  `tan²(π/5) = 5 − 2√5`; equivalently `cos(2π/5) = (√5 − 1)/4 ≠ 1/2`.
+- `d = 5` would need `cos(π/3) = 1`; for `d ≥ 6`, `(d − 3)/2 > 1` is not a cosine.
+
+*Needs:* 10.1, 10.4; Mathlib `NumberTheory.Niven`.
+
+### 10.6 Monotonicity, bounds and the Szegő limit
+
+Prove `pathGramDefectScaled_strictMonoOn`: `D(d)` is strictly increasing on `{d | 3 ≤ d}`, and
+`pathGramDefectScaled_bounds`: `0 < D(d) < π²/3 − 3` for `d ≥ 4`. Prove `tendsto_cos_sum`: for every
+continuous `g`, `(1/d) ∑_{k=1}^d g(2cos(kθ)) → (1/π) ∫₀^π g(2cos x) dx`, by Riemann sums on the
+explicit spectrum of 10.2 (Szegő's limit theorem for the tridiagonal Toeplitz sequence `A_d` with
+symbol `2cos x`). Prove `tendsto_pathGramDefectScaled`: `(d − 1) σ_{ψ_d}(T_d) → π`, `σ_{ψ_d}(P_d)² →
+(π² − 6)/(3π²) = ∫₀¹ (2t − 1)² · 2 sin²(πt) dt` and `D(d) → π²/3 − 3`, and
+`pathGramDefect_limit_pos`: `0 < π²/3 − 3`. So the defect, scaled by `(d − 1)²`, does not tend to
+`0`; in terms of `R`, `R(d) = √(1 + D(d)) → √(π²/3 − 2)`.
+
+**Checks.**
+- `D(4) ≈ 0.017029`, `D(5) = 1/27`, `D(10) ≈ 0.114727`, `D(50) ≈ 0.242425`, `D(500) ≈ 0.284753`,
+  below `π²/3 − 3 ≈ 0.289868`; equivalently `R(10) ≈ 1.055806`, `R(50) ≈ 1.114641`, below
+  `√(π²/3 − 2) ≈ 1.135724`.
+- `d = 3000`: `(d − 1)σ_{ψ_d}(T_d) ≈ 3.13845`, `σ_{ψ_d}(P_d)² ≈ 0.130865`, against `π` and
+  `(π² − 6)/(3π²) ≈ 0.130691`.
+
+*Needs:* 10.4, 10.5; Mathlib `intervalIntegral` and Riemann sums for continuous functions.
+
+### Examples
+
+The paths on two, three and four vertices, the cycles `C₆`, `C₈`, `C₁₀` and the Pauli matrices,
+with the values in the Checks.
+
+### Dependencies
+
+1.1; GraphSymmetryAndCayleyGraphs 3.1 and 5.1; Mathlib `SimpleGraph.addCayley`,
+`SimpleGraph.pathGraph`, `SimpleGraph.adjMatrix`, `AddChar`, `Polynomial.Chebyshev.U`,
+`NumberTheory.Niven`, `intervalIntegral`.
+
 ## Scope and ownership
 
 This roadmap owns the targets stated above: the sorted Laplacian eigenvalues of a simple graph,
@@ -772,7 +935,9 @@ edges, Fiedler's superadditivity and vertex-cut bound for the algebraic connecti
 Anderson–Morley and Grone–Merris bounds on the largest eigenvalue, Grone's degree bound in the
 form of Brouwer–Haemers' second proof, Fiedler's nodal domain theorem and the strong and weak
 nodal domain theorems of Davies, Leydold and Stadler for the Laplacian, the Kirchhoff index
-formula, the signless dual Cheeger inequality, and the Grone–Merris inequality.
+formula, the signless dual Cheeger inequality, the Grone–Merris inequality, and the variance
+inequalities of Robertson and Schrödinger on the path with the saturation dimensions of Niven and
+the limit of Szegő.
 
 Already in the libraries and therefore not targets: Mathlib's Laplacian with its symmetry,
 positive semidefiniteness, quadratic form, vanishing determinant
@@ -823,6 +988,9 @@ Boundaries with neighbouring roadmaps, none of which is a supplier:
   (its Layer 3, the bottleneck ratio, 3.2) for Markov chains; none is stated here. The dual Cheeger
   inequality of Layer 8 bounds the bottom of the signless spectrum, not the spectral gap, by a
   combinatorial ratio; that roadmap states no such bound.
+
+- GraphSymmetryAndCayleyGraphs owns Cayley graphs and their spectra (3.1, 5.1); Layer 10 consumes
+  the eigenvalue `∑_{s ∈ S} ψ(s)` of a character on `addCayley {1, −1}` and restates none of it.
 
 Outside the scope: weighted graphs, the normalized and signless Laplacian spectra as such,
 multigraphs; higher-order Cheeger inequalities; equality cases of 4.1, 4.2, 5.1 and 9.1; the
@@ -911,6 +1079,14 @@ every procedure for computing eigenvalues or cuts.
   `B`-invariant subspace `V`, `B` symmetric, whose quadratic forms are separated by `g > 0` in both
   orientations, `‖P_U − P_V‖ ≤ ‖B − A‖ / g`).
 
+### From TauCetiRoadmap.GraphSymmetryAndCayleyGraphs
+
+- Section 3.1: `SimpleGraph.addCayley` adjacency `x ~ y ↔ y − x ∈ S` for a symmetric `S`.
+- Section 5.1: `adjMatrix_addCayley_mulVec_addChar`: for a finite commutative group `A`, a
+  symmetric `S : Finset A` avoiding `0` and `ψ : AddChar A ℂ`, the vector `ψ` is an eigenvector of
+  the adjacency matrix of `addCayley S` with eigenvalue `∑_{s ∈ S} ψ(s)`; used for
+  `A = ZMod (2(d + 1))`, `S = {1, −1}`.
+
 ### From TauCetiRoadmap.ElectricalNetworksAndRandomWalks
 
 - Section 1.1: the structure `Network` (fields `cond`, `symm`, `nonneg`) and `Network.weight`,
@@ -940,5 +1116,13 @@ every procedure for computing eigenvalues or cuts.
   28–31).
 - Luca Trevisan, "Max Cut and the Smallest Eigenvalue", arXiv:0806.1978: Lemmas 2 and 3, and
   inequality (8) of §5.
+- H. P. Robertson, "The uncertainty principle", Phys. Rev. 34 (1929), 163.
+- E. Schrödinger, "Zum Heisenbergschen Unschärfeprinzip", Sitzungsber. Preuss. Akad. Wiss. (1930),
+  296–303.
+- Ivan Niven, *Irrational Numbers*, Carus Mathematical Monographs 11, Mathematical Association of
+  America, 1956: the rational values of the cosine at rational multiples of `π`.
+- Gábor Szegő, "Beiträge zur Theorie der Toeplitzschen Formen", Math. Z. 6 (1920), 167–202.
+- A. Cantoni and P. Butler, "Properties of the eigenvectors of persymmetric matrices with
+  applications to communication theory", IEEE Trans. Commun. 24 (1976), 804–809.
 - The work of Fiedler, Anderson and Morley, Grone and Merris, Grone, and Bai is named as the
   sources above attribute it; no locator into it is given.
