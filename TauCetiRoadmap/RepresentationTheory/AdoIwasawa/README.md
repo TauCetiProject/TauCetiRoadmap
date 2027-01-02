@@ -1297,7 +1297,7 @@ Paths are under `TauCeti/`. Every declaration below is proved at the pin.
   `TauCeti.UniversalEnvelopingAlgebra.moduleFinite_quotient_pow`,
   `TauCeti.UniversalEnvelopingAlgebra.moduleFinite_quotient_pow_of_isIntegral` (`Cofinite.lean`).
   Also `TauCeti.UniversalEnvelopingAlgebra.prodEquivTensor` (`Algebra/Lie/UniversalEnveloping/Prod.lean`)
-  and `Subalgebra.centralSubalgebraAlgebra` (`Algebra/Subalgebra/Center.lean`).
+  and `Subalgebra.centerAlgebra` (`Algebra/Subalgebra/Center/Basic.lean`), which with Mathlib's `Subalgebra.toAlgebra` makes a subalgebra of the center a ring of scalars.
 - *Augmentation and weighted truncation*: `TauCeti.HopfIdeal.augmentation`,
   `TauCeti.HopfIdeal.augmentation_toIdeal` (`Algebra/HopfAlgebra/HopfIdeal/Augmentation.lean`, with
   the Hopf algebra structure of `U(L)` in `Algebra/Lie/UniversalEnveloping/HopfAlgebra.lean`);

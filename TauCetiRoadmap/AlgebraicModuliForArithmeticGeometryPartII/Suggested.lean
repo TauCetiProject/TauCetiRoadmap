@@ -8,7 +8,7 @@ import TauCeti.AlgebraicGeometry.LineBundle.Class
 import TauCeti.AlgebraicGeometry.LineBundle.Degree
 import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 import TauCeti.AlgebraicGeometry.LineBundle.Pullback
-import TauCeti.AlgebraicGeometry.PicardFunctor.Fppf
+import TauCeti.AlgebraicGeometry.PicardFunctor.Fppf.Basic
 
 /-!
 # Algebraic moduli for arithmetic geometry, Part II: target signatures

@@ -712,12 +712,13 @@ for the real bilinear form `a_α` and `j` (`formSolutionOperator = J ∘ formSol
 `isCompactOperator_formSolutionOperator` and `isSymmetric_formSolutionOperator` as the native
 compactness and symmetry (Hunter §4.8, equation (4.26), p. 106). Normalize signs:
 `S_α = (A + α)⁻¹ = −R_A(−α)` since the shared resolvent is `(z I − A)⁻¹`; through Tau Ceti
-`mem_resolventSet_subScalar_iff` and `resolvent_subScalar` the shift is `subScalar A (−α)`.
+`mem_continuousResolventSet_subScalar_iff` and `resolvent_subScalar` the shift is
+`subScalar A (−α)`.
 For nonreal `z` consume `IsSelfAdjoint.smul_sub_bijective` and SA-D17–SA-D19. Identify Layer 4's
 ordered eigenbasis with the eigenbasis of `A`: `A (j uₙ) = λₙ j uₙ`, and `S_α (j uₙ) = (λₙ+α)⁻¹ j uₙ`.
 *Needs:* 2.3, 2.4, 4.1, 4.2; UnboundedOperators §4.7 (`closedFormOperator`, graph characterization, witness
 independence, real-shift criterion); Tau Ceti `IsCoercive.formSolutionOperator` and its
-compactness and symmetry, `mem_resolventSet_subScalar_iff`, `resolvent_subScalar`,
+compactness and symmetry, `mem_continuousResolventSet_subScalar_iff`, `resolvent_subScalar`,
 `IsSelfAdjoint.smul_sub_bijective`; SelfAdjointSpectralTheory SA-D17–SA-D22.
 
 - The operator domain is `j (operatorDomainV)` and the action is `j u ↦ f`.
@@ -748,7 +749,7 @@ orthonormal family `{bₙ, I • bₙ}`, so a complex eigenspace of dimension `m
 `2m`; compare native real multiplicity blocks only after this doubling. Identify the spectrum
 (`CompactFormPair.mem_resolventSet_iff`): for a self-adjoint `A` with the representing graph and
 an eigenbasis with `λₙ → +∞`, the shift `z • I − A` has a bounded two-sided inverse on `H`
-(membership in Tau Ceti `LinearPMap.resolventSet`, unfolded) iff `z ≠ λₙ` for all `n`; the
+(membership in Tau Ceti `LinearPMap.continuousResolventSet`, unfolded) iff `z ≠ λₙ` for all `n`; the
 inverse is the coefficient multiplier `x ↦ Σ (z − λₙ)⁻¹ inner (j uₙ) x j uₙ`, bounded because
 `λₙ → ∞` keeps `inf |z − λₙ| > 0`, and at `z = λₙ` the shift kills `j uₙ`. Hence SA-D02's
 spectrum is the closed set `{λₙ}`, every `λₙ` is an eigenvalue with the finite-dimensional
@@ -762,7 +763,8 @@ at `λ = λₙ`, prove solvability iff `ℓ` annihilates the eigenspace, with so
 it (Hunter §4.10, the alternatives after Theorem 4.25, p. 109–110); off the spectrum prove
 uniqueness and the bound through the resolvent. For `ℓ : StrongDual 𝕜 V` use 2.3's dual-forcing
 map and the expansion in `V`; distinguish `H`-forcing, dual forcing and membership in `dom A`.
-*Needs:* 4.3, 5.1; Tau Ceti `LinearPMap.resolventSet`, `IsResolventAt`; SelfAdjointSpectralTheory
+*Needs:* 4.3, 5.1; Tau Ceti `LinearPMap.continuousResolventSet`, `IsResolventAt`;
+SelfAdjointSpectralTheory
 SA-C39, SA-D02, SA-E03, SA-E05; UnboundedOperators §4.7 (`realSpectralRestriction`, `P_R`).
 
 **Checks.**
@@ -1053,12 +1055,12 @@ PDE Lane D–E, which consume Mathlib and Tau Ceti directly.
 - `subdifferential B f x` and `mem_subdifferential_iff` (`TauCeti/Analysis/Convex/Subdifferential/Basic.lean`),
   for a pairing `B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ` and `f : E → EReal`; `TauCeti/Analysis/Convex/FenchelMoreau.lean`
   for convex duality. Layer 2.1 adds only the constrained-minimum and normal-cone bridge.
-- `LinearPMap.resolventSet`, `LinearPMap.IsResolventAt`, `LinearPMap.resolvent`
+- `LinearPMap.continuousResolventSet`, `LinearPMap.IsResolventAt`, `LinearPMap.resolvent`
   (`TauCeti/Topology/Algebra/Module/LinearPMap/Resolvent.lean`, re-exported with the resolvent
   identities by `TauCeti/Analysis/Normed/Operator/Resolvent/Unbounded.lean`): `z` is in the
   resolvent set when `z • I − A` is a bijection of the domain onto the space with a bounded
   inverse. `LinearPMap.subScalar` (`TauCeti/LinearAlgebra/LinearPMap/Shift.lean`) and
-  `mem_resolventSet_subScalar_iff`, `resolvent_subScalar`
+  `mem_continuousResolventSet_subScalar_iff`, `resolvent_subScalar`
   (`TauCeti/Analysis/Normed/Operator/Resolvent/Shift.lean`) for shifted operators.
 - `IsSelfAdjoint.smul_sub_bijective` and the surrounding self-adjoint resolvent API
   (`TauCeti/Analysis/InnerProductSpace/LinearPMap/SelfAdjoint.lean`), for nonreal shifts of

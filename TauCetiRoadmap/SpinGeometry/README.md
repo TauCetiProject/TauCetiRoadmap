@@ -2706,7 +2706,7 @@ frame bundles, orientation covers and Thom and Euler classes.
   structure group along continuous homomorphisms; the continuous
   orthonormal/oriented frames beyond Tau Ceti's are CharacteristicClasses
   C1.0's.
-- [GeneralizedCohomology G5.5](../GeneralizedCohomology/README.md#g5-finite-duality-thom-spectra-and-rational-hurewicz)
+- [GeneralizedCohomology G5.5](../GeneralizedCohomology/README.md#55-orientation-example-interfaces-g55)
   specifies the real Hilbert and finite-Clifford functional-calculus,
   regularity, stabilization and negative-Clifford family-index suppliers
   consumed by G5.0/G6.0. [TopologicalKTheory T7](../TopologicalKTheory/README.md#t7-real-k-theory-and-concrete-acceptance-calculations)

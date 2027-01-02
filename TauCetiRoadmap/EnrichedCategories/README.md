@@ -454,9 +454,14 @@ instances.
 *Needs:* §4.2.1; Mathlib `SimplicialCategory/SimplicialObject.lean`.
 
 **8.1.3.** Prove: for `V` modules over a commutative ring `R`, `V`-categories with their underlying
-categories are Mathlib's `Linear R` categories, and `V`-functors are `R`-linear functors.
+categories are Mathlib's `Linear R` categories, and `V`-functors correspond to ordinary functors
+`F` with both `F.Additive` and `F.Linear R`, so their hom maps are `R`-linear maps.
+The determinant on the one-object categories with endomorphism rings `M₂(𝔽₂)` and `𝔽₂`
+preserves multiplication, the identity and the two scalars, but `det(E₁₁) = det(E₂₂) = 0`
+while `det(E₁₁ + E₂₂) = det(I) = 1`. Its hom map therefore fails to be additive.
 
-*Needs:* §1.1.2; Mathlib `Preadditive`, `Linear`, `Functor.Linear`.
+*Needs:* §1.1.2; Mathlib `Preadditive`, `Linear`, `Functor.Additive`,
+`Functor.Linear`, `Functor.mapLinearMap`.
 
 **8.1.4.** For `V` cochain complexes of modules over a commutative ring `R`, a `V`-category structure is by
 definition Tau Ceti's `DGCategory R`. Prove: the `V`-category `[C, D]` is isomorphic to Tau Ceti's
@@ -545,8 +550,9 @@ for every `V`.
   `CategoryTheory/Functor/KanExtension/Basic.lean`: `Functor.IsLeftKanExtension`,
   `Functor.IsRightKanExtension`.
 - `AlgebraicTopology/SimplicialCategory/Basic.lean`: `SimplicialCategory`. `CategoryTheory/Linear/Basic.lean`:
-  `Linear`. `CategoryTheory/Linear/LinearFunctor.lean`: `Functor.Linear`.
+  `Linear`. `CategoryTheory/Linear/LinearFunctor.lean`: `Functor.Linear`, `Functor.mapLinearMap`.
   `CategoryTheory/Preadditive/Basic.lean`: `Preadditive`.
+  `CategoryTheory/Preadditive/AdditiveFunctor.lean`: `Functor.Additive`.
 - `CategoryTheory/Presentable/`: `IsLocallyPresentable`.
 
 ### From Tau Ceti

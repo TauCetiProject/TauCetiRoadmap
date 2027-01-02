@@ -29,7 +29,7 @@ import TauCeti.NumberTheory.Height.Twisted.Determinant
 import TauCeti.NumberTheory.NumberField.Global.Places.Extension
 import TauCeti.NumberTheory.Transcendental.AlgebraicLogs
 import TauCeti.NumberTheory.Transcendental.GelfondSchneider.Theorem
-import TauCeti.NumberTheory.Transcendental.Lindemann.Theorem
+import Mathlib.NumberTheory.Transcendental.Lindemann.Basic
 import TauCeti.NumberTheory.UnitEquation.ExponentBound
 import TauCeti.NumberTheory.UnitEquation.FinitelyGenerated
 import TauCeti.NumberTheory.UnitEquation.Nondegenerate
@@ -103,8 +103,8 @@ namespace TauCetiRoadmap.DiophantineApproximationAndTranscendence
 #check @MvPolynomial.IsHomogeneous.exists_pos_mul_max_abs_rpow_le_abs_eval
 #check @TauCeti.thue_approximation_real
 #check @MvPolynomial.IsHomogeneous.finite_setOf_eval_eq_of_three_le_card_roots
-#check @TauCeti.linearIndependent_exp
-#check @TauCeti.algebraicIndependent_exp
+#check @Complex.linearIndependent_exp
+#check @Complex.algebraicIndependent_exp
 #check @TauCeti.transcendental_rpow
 #check @TauCeti.NumberField.Units.max_abs_le_of_mul_add_mul_eq_one
 #check @TauCeti.abs_padicValRat_le_of_add_eq_one

@@ -63,7 +63,7 @@ independence of `c₄, c₆` over `ℤ` and the `ℤ`-torsion-freeness of the qu
 theorem ker_aeval_c₄_c₆_Δ :
     RingHom.ker (MvPolynomial.aeval (R := ℤ)
         ![WeierstrassCurve.Universal.curve.c₄, WeierstrassCurve.Universal.curve.c₆,
-          WeierstrassCurve.Universal.curve.Δ]) =
+          WeierstrassCurve.Universal.curve.Δ]).toRingHom =
       Ideal.span {MvPolynomial.X 0 ^ 3 - MvPolynomial.X 1 ^ 2 - 1728 * MvPolynomial.X 2} := by
   sorry
 

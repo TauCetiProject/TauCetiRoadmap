@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "TimeFrequencyAnalysis"
+kind = "editorial"
+fp_rule = 1
+sections = 27
+digest = "33b3b336c4bdc0f9cfca9c19063aec0aa206442ecdad0d4762e89613dfef15cd"
+note = "The overview now previews Layers 6–9. The mathematical requirements and dependencies of Layers 1–5 are unchanged."

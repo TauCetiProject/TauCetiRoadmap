@@ -1,8 +1,9 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.Convex.Conjugate
+public import TauCeti.Analysis.Convex.Conjugate.Basic
 public import TauCeti.Analysis.Convex.Subdifferential.Basic
+public import TauCeti.Analysis.Convex.Subdifferential.Intrinsic
 public import TauCeti.Analysis.Convex.FenchelMoreau
 public import TauCeti.Analysis.Convex.Polyhedron.Basic
 public import TauCeti.Analysis.Convex.Superlinear
@@ -11,7 +12,7 @@ public import TauCeti.Analysis.Convex.Subgradient.Image
 public import TauCeti.Analysis.Convex.Hessian
 public import TauCeti.Analysis.Convex.Alexandrov
 public import TauCeti.Analysis.Convex.Strong
-public import TauCeti.Analysis.Convex.EffectiveDomain
+public import TauCeti.Analysis.Convex.EffectiveDomain.Basic
 public import TauCeti.Analysis.Convex.Recession.Constant
 public import TauCeti.Analysis.Calculus.Rademacher
 public import TauCeti.Analysis.LocallyConvex.Bipolar
@@ -686,7 +687,7 @@ end TauCetiRoadmap.ConvexAnalysisAndDuality
 #check @TauCeti.mem_subdifferential_fenchelConjugate_iff
 #check @TauCeti.mem_subdifferential_coe_iff_isMinOn_sub
 #check @TauCeti.apply_le_apply_of_mem_subdifferential
-#check @TauCeti.nonempty_subdifferential_of_mem_interior
+#check @TauCeti.nonempty_subdifferential_of_mem_intrinsicInterior
 #check @TauCeti.hasFDerivAt_apply_eq_of_mem_subdifferential
 #check @TauCeti.mem_subdifferential_of_hasFDerivAt
 #check @TauCeti.hasGradientAt_toReal_of_continuousAt_subgradient
@@ -698,7 +699,7 @@ end TauCetiRoadmap.ConvexAnalysisAndDuality
 #check @TauCeti.isCyclicallyMonotone_pairingCost_iff_exists_fenchelConjugate
 #check @StrictConvexOn.contDiff_legendreTransformToReal_of_superlinear
 #check @StrictConvexOn.mem_subdifferential_iff_eq_gradient_legendreTransformToReal_of_superlinear
-#check @TauCeti.convexOn_of_hasFDerivAt_gradient
+#check @Convex.convexOn_of_hasFDerivAt_gradient
 #check @TauCeti.isCompact_toWeakSpace_of_isClosed_of_convex_of_isBounded
 #check @TauCeti.recessionConstant
 #check @TauCeti.exists_forall_dual_pos_iff
@@ -709,7 +710,7 @@ end TauCetiRoadmap.ConvexAnalysisAndDuality
 #check @ConvexOn.isPositive_of_hasFDerivAt_gradient
 #check @ConvexOn.ae_differentiableAt_of_mem_interior
 #check @ConvexOn.ae_existsUnique_isPositive_isLittleO
-#check @StrongDual.bipolar_eq_closedAbsConvexHull
+#check @LinearMap.flip_polar_polar_eq_closedAbsConvexHull_insert_zero
 #check @ConvexOn.continuousOn_tfae
 #check @ConvexOn.locallyLipschitzOn_interior
 #check @ConvexOn.locallyLipschitzOn_intrinsicInterior

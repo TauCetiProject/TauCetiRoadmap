@@ -1,0 +1,7 @@
+[[section]]
+key = "EndoscopicTransferAndUnitaryTraceComparison.1.1"
+from_fp = "7910f062632e"
+to_fp = "851b88d6b5c6"
+fp_rule = 1
+kind = "strengthened"
+note = "The group-structure bullet was false (the maps into H^1 need not be homomorphisms); it now claims homomorphy only for H^0(H) -> H^0(H~->H), a group for every crossed module, and for two-term complexes of commutative groups. Two checks give counterexamples; a Tau Ceti locator line is added."

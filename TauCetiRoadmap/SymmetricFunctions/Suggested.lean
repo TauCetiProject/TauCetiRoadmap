@@ -3,12 +3,12 @@ import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Skew
 import TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Basic
 import TauCeti.Combinatorics.Young.StandardTableau.Basic
-import TauCeti.Combinatorics.Young.StandardTableau.Skew
+import TauCeti.Combinatorics.Young.StandardTableau.Skew.Basic
 import TauCeti.Combinatorics.Young.Rect.Basic
 import TauCeti.Combinatorics.Young.HookLength.Basic
 import TauCeti.Combinatorics.Enumerative.Partition.Dominance
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Omega
-import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Cauchy
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Cauchy.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.MvPowerSeries
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.MultiplicativeBasis
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Map
@@ -38,9 +38,10 @@ Schur positivity of plethysm (Layer 6).
 
 The ring `Λ_R` of SchurWeyl §7.5 is Tau Ceti's `TauCeti.SymmetricFunction R`, with its
 specializations, `ω`, Hall form, Cauchy elements, power series and stable Frobenius
-characteristic; the statements of §§1.6–1.7 and Layer 6 use it. Plethysm (§4.3) is not built at
-the pins, so Layer 6 is stated for every operation with the three properties that characterize
-plethysm in §4.3 (`IsPlethysm`). The labelled posets and linear extensions of §5.2, with the
+characteristic; the statements of §§1.6–1.7 and Layer 6 use it. Layer 6 is stated for
+every operation with the three properties that characterize plethysm in §4.3 (`IsPlethysm`);
+Tau Ceti's plethysm of a symmetric function with an element of a pre-λ ring is
+`TauCeti.SymmetricFunction.plethysm`. The labelled posets and linear extensions of §5.2, with the
 fundamental theorem of P-partitions, are specified in `README.md` and have no form here. Not
 stated here either: the other statements of Layers 1–5, which
 `README.md` specifies against the Tau Ceti declarations it names; those about the stable ring

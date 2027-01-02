@@ -179,6 +179,38 @@ nothing about `u`.
 - `d = 1`, `u(x) = x sin(1/x)`, `u(0) = 0`: `D⁺u(0) = D⁻u(0) = ∅`.
 - `d = 1`, `u(x) = √|x|`: `D⁻u(0) = ℝ` and `D⁺u(0) = ∅`.
 
+*In Tau Ceti:* the statements of this section except the choice of a test function that is also
+`C^∞` on `V \ {x}`, and except the checks `x sin(1/x)` and `√|x|`, in
+`TauCeti/Analysis/Calculus/FrechetSubdifferential.lean` and
+`TauCeti/Analysis/Calculus/FrechetSubdifferential/ContDiff.lean` (Tau Ceti `main` commit
+`38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99`): `TauCeti.frechetSuperdifferential` and
+`TauCeti.frechetSubdifferential` define the two sets, with membership
+`TauCeti.mem_frechetSuperdifferential_iff` and `TauCeti.mem_frechetSubdifferential_iff`. Negation
+swaps them by `TauCeti.frechetSubdifferential_neg` and `TauCeti.frechetSuperdifferential_neg`; both
+are closed and convex by `TauCeti.isClosed_frechetSuperdifferential`,
+`TauCeti.isClosed_frechetSubdifferential`, `TauCeti.convex_frechetSuperdifferential` and
+`TauCeti.convex_frechetSubdifferential`. Differentiability is characterized by
+`TauCeti.differentiableAt_iff_nonempty_frechetSuperdifferential_and_nonempty_frechetSubdifferential`,
+with singletons `DifferentiableAt.frechetSuperdifferential_eq` and
+`DifferentiableAt.frechetSubdifferential_eq`. The characterization by test functions differentiable
+at `x` is `TauCeti.mem_frechetSuperdifferential_iff_exists_isLocalMax` and
+`TauCeti.mem_frechetSubdifferential_iff_exists_isLocalMin`;
+`TauCeti.mem_frechetSuperdifferential_iff_exists_contDiff` and
+`TauCeti.mem_frechetSubdifferential_iff_exists_contDiff` give the exact characterization by `C¹`
+functions on all of `V`, touching `u` strictly from above and from below, respectively. For upper or
+lower semicontinuous `u`, `TauCeti.exists_contDiff_infty_upper_contact` and
+`TauCeti.exists_contDiff_infty_lower_contact` give only approximate `C^∞` strict contacts at nearby
+points; choosing one test function at the same point `x` that is also `C^∞` on `V \ {x}` remains
+open. Density is `ContinuousOn.subset_closure_setOf_nonempty_frechetSuperdifferential` and
+`ContinuousOn.subset_closure_setOf_nonempty_frechetSubdifferential`; touching and sums are
+`IsLocalMax.mem_frechetSuperdifferential`, `HasFDerivAt.mem_frechetSuperdifferential_add_iff` and
+`HasFDerivAt.mem_frechetSubdifferential_add_iff`; convex functions are treated by
+`ConvexOn.innerSL_mem_frechetSubdifferential_iff` and
+`ConvexOn.mem_frechetSubdifferential_iff_mem_subdifferential`. For the norm at the origin,
+`TauCeti.frechetSubdifferential_norm_zero` and `TauCeti.frechetSuperdifferential_norm_zero` give the
+closed unit ball and the empty set (the latter on a nontrivial space); the negation lemmas exchange
+the roles for `−‖x‖`. The checks `x sin(1/x)` and `√|x|` are not in these files.
+
 *Needs:* Mathlib `fderiv`, `IsLocalMax`.
 
 ### 1.3 Semiconcave functions

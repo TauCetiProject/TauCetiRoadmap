@@ -1,49 +1,52 @@
-<!--tauceti-status:v1 {"roadmap":"TableauAlgorithms","to_sha":"5d07c806703200990c3b7c9d464524d2cb4528f6","ts":"2026-12-25T02:19:43Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"§0.2: promotion and evacuation of linear extensions and Schützenberger's theorem","state":"partial"},{"id":"Layer 1","remaining":"skew Knuth reading word, Knuth-class uniqueness and plactic bijection, small-letter lemma; §§1.2–1.4","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","remaining":"involution count and odd columns (§3.1), dual RSK (§3.2), inversion poset and RSK growth diagrams (§3.3)","state":"partial"}],"readme_sha":"205fc0d3dfeef937f0fe4ccce67d611254984f099d2252b05f9ebabfd1711841","roadmap":"TableauAlgorithms","to_sha":"5d07c806703200990c3b7c9d464524d2cb4528f6"}-->
+<!--tauceti-status:v1 {"roadmap":"TableauAlgorithms","to_sha":"27ba1c4f01c2a84d4bc04dd21a7fd3d6e0176c4d","ts":"2026-12-31T04:24:51Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","remaining":"Knuth-invariance of standardization (§1.2); counts of permutations by longest increasing/decreasing subsequence (§1.3)","state":"partial"},{"id":"Layer 2","remaining":"JdtEquiv, rect = P(reading word), restriction and relabelling (§2.1); slide growth diagrams (§2.3); Δ and evacuation by reflection (§2.4); tableau promotion (§2.5)","state":"partial"},{"id":"Layer 3","remaining":"involution and odd-column counts (§3.1); dual RSK bijection and Kostka count (§3.2); inversion poset layers (§3.3)","state":"partial"}],"readme_sha":"205fc0d3dfeef937f0fe4ccce67d611254984f099d2252b05f9ebabfd1711841","roadmap":"TableauAlgorithms","to_sha":"27ba1c4f01c2a84d4bc04dd21a7fd3d6e0176c4d"}-->
 # Status: TableauAlgorithms
 
-This file documents the status of the TableauAlgorithms roadmap up until `5d07c80` (2026-12-25T02:19:43Z). There may have been subsequent updates.
+This file documents the status of the TableauAlgorithms roadmap up until `27ba1c4` (2026-12-31T04:24:51Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** No layer is complete. The swap operators on linear extensions (§0.1) are done, and so is most of the Knuth-class part of §1.1. Half of the symmetric-matrix part of Layer 3 is already in the library. Promotion and evacuation, standardization, Greene invariants, column insertion, all of Layer 2 (jeu de taquin, chains, growth diagrams), dual RSK and the permutation growth diagram have not begun.
+**At a glance.** Layer 0 is done: promotion and evacuation of linear extensions, with Schützenberger's theorem. Layer 1 is done apart from two items. The Knuth classes, the plactic monoid, Greene's theorem in both forms, Erdős–Szekeres and insertion from both ends of a word are all in. Layers 2 and 3 are partial. Skew tableaux are chains and cone paths, slides preserve Knuth classes, and dual RSK is defined, but jeu de taquin equivalence, evacuation of tableaux and the matrix bijections and counts have not begun.
 
 ### Named results
 
-**The reading word of the insertion tableau.** Every word is Knuth equivalent to the Knuth reading word of its insertion tableau: [`knuthEquiv_rowsKnuthReadingWord_robinsonSchensted`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/KnuthEquiv.html#TauCeti.knuthEquiv_rowsKnuthReadingWord_robinsonSchensted). It follows that words with the same insertion tableau are Knuth equivalent.
+**Schützenberger's theorem** — for a finite poset, evacuation and dual evacuation of linear extensions are involutions, with `∂^p = ε* ∘ ε` and `∂ ∘ ε ∘ ∂ = ε`: [`promotion_pow_eq_dualEvacuation_mul_evacuation`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/LinearExtension/Promotion/Basic.html#TauCeti.LinExt.promotion_pow_eq_dualEvacuation_mul_evacuation), [`promotion_mul_evacuation_mul_promotion`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/LinearExtension/Promotion/Basic.html#TauCeti.LinExt.promotion_mul_evacuation_mul_promotion).
 
-**Recovering a tableau from its reading word.** Inserting the reading word of a tableau returns the tableau, so the reading word is injective on tableaux of all shapes together: [`robinsonSchensted_rowsKnuthReadingWord`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/KnuthEquiv.html#List.IsTableauRows.robinsonSchensted_rowsKnuthReadingWord), [`injOn_rowsKnuthReadingWord`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/KnuthEquiv.html#TauCeti.injOn_rowsKnuthReadingWord).
+**Knuth classes are insertion classes** — two words are Knuth equivalent exactly when they have the same insertion tableau, so the plactic monoid is in bijection with tableaux: [`knuthEquiv_iff_robinsonSchensted_fst_eq`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/KnuthEquiv.html#TauCeti.knuthEquiv_iff_robinsonSchensted_fst_eq), [`Plactic.equivTableauRows`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/KnuthEquiv.html#TauCeti.Plactic.equivTableauRows).
 
-**Stanley's promotion-word identities.** In any monoid whose `τ_i` square to one and commute at distance, `γ_j² = (γ*_j)² = 1`, `δ_j γ_j δ_j = γ_j` and `δ_j^(j+1) = γ_j γ*_j`: [`deltaWord_pow_succ_eq_gammaWord_mul_gammaStarWord`](https://taucetiproject.org/docs/TauCeti/Algebra/Group/PromotionWord.html#TauCeti.deltaWord_pow_succ_eq_gammaWord_mul_gammaStarWord). This is the algebraic content of Schützenberger's theorem.
+**Greene's theorem and its dual** — the largest union of `k` weakly increasing subsequences of a word has as many letters as the first `k` rows of its insertion tableau, and the largest union of `k` strictly decreasing ones as many as its first `k` columns: [`maxUnionLength_le_eq_sum_rowLen`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/GreeneTheorem.html#List.maxUnionLength_le_eq_sum_rowLen), [`maxUnionLength_gt_eq_sum_colLen`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/GreeneTheorem.html#List.maxUnionLength_gt_eq_sum_colLen).
 
-**Transitivity of the swap action.** Any two linear extensions of a finite poset are related by a word in the `τ_i`. Equivalently, the Coxeter group acts transitively: [`isPretransitive_range_promotionGroupHom`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/LinearExtension/PromotionGroup.html#TauCeti.LinExt.isPretransitive_range_promotionGroupHom).
+**The Erdős–Szekeres theorem** — a word longer than `pq` has a weakly increasing subsequence longer than `p` or a strictly decreasing one longer than `q`: [`lt_maxUnionLength_or_lt_maxUnionLength`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/GreeneTheorem.html#List.lt_maxUnionLength_or_lt_maxUnionLength).
 
-**Symmetric RSK.** A two-line array is symmetric exactly when its insertion and recording tableaux coincide: [`robinsonSchenstedKnuth_fst_eq_snd_iff`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/Symmetry.html#TauCeti.robinsonSchenstedKnuth_fst_eq_snd_iff). With [`robinsonSchenstedKnuthSymmetricEquiv`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/Symmetry.html#TauCeti.robinsonSchenstedKnuthSymmetricEquiv), this makes symmetric arrays correspond to single tableaux.
+**Fomin's growth diagram of a permutation** — the local rules determine the diagram, inverting the permutation reflects it, and its two far edges are the chains of the insertion and recording tableaux: [`IsRSKGrowth.eq_rskGrowth`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/Growth.html#Equiv.Perm.IsRSKGrowth.eq_rskGrowth), [`rskGrowth_inv`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/Growth.html#Equiv.Perm.rskGrowth_inv), [`initialDiagram_snd_fst_rsk_apply`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/SaturatedChain.html#Equiv.Perm.initialDiagram_snd_fst_rsk_apply).
 
 ### Notable definitions and infrastructure
 
-- **The plactic monoid** [`Plactic`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Words/Plactic.html#TauCeti.Plactic) is the quotient of the free monoid by the congruence the Knuth relations generate. That congruence is shown to be [Knuth equivalence](https://taucetiproject.org/docs/TauCeti/Combinatorics/Words/Plactic.html#List.KnuthEquiv) of words, with weak inequalities so that repeated letters work. Monotone relabelling and deletion above or below a threshold are already available for the small-letter lemma.
-- **The swap operators** [`LinExt.tau`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/LinearExtension/Tau.html#TauCeti.LinExt.tau) and the homomorphism [`promotionGroupHom`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/LinearExtension/PromotionGroup.html#TauCeti.LinExt.promotionGroupHom) give the setting in which promotion and evacuation become words in the `τ_i`.
+- **Insertion from both ends.** Putting a letter in front of a word column inserts it, `P(x w) = x → P(w)` ([`robinsonSchensted_cons_fst`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/ColumnInsertion.html#TauCeti.robinsonSchensted_cons_fst)), and [row and column insertion commute](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/ColumnInsertion.html#List.IsTableauRows.rowInsert_colInsert).
+- **The skew Knuth reading word and slides.** The [Knuth reading word](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/SkewTableau/KnuthReadingWord.html#TauCeti.SkewSemistandardYoungTableau.knuthReadingWord) of a skew tableau determines it within its shape. A single inward [slide](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/SkewTableau/Slide/Basic.html#TauCeti.SkewSemistandardYoungTableau.slide) [preserves its Knuth class](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/SkewTableau/Slide/KnuthEquiv.html#TauCeti.SkewSemistandardYoungTableau.knuthEquiv_knuthReadingWord_slide).
+- **The triangle of shapes.** For a word of natural numbers, [`shapeTriangle`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/Triangle.html#List.shapeTriangle) obeys [Fomin's local rule](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/Schensted/Triangle.html#List.covBy_and_covBy_shapeTriangle_iff) for letters occurring once, and its row `k = 0` determines the word up to Knuth equivalence.
 
 ### Roadmap coverage
 
-- **Layer 0 is partial.** §0.1 is done. §0.2 has not begun: the tree has no promotion or evacuation of linear extensions.
-- **Layer 1 is partial.** §1.1 is done except for three things:
-  - the Knuth reading word of skew tableaux;
-  - uniqueness of the tableau in a Knuth class, with the bijection from the plactic monoid onto tableaux and its product;
-  - the small-letter lemma.
-
-  Of §1.2 only the existing monotone-relabelling law [`robinsonSchensted_map`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/RobinsonSchensted.html#TauCeti.robinsonSchensted_map) is there. §§1.3–1.4 (dual Greene, the first row, Erdős–Szekeres, column insertion) are not begun.
-- **Layer 2 is untouched.** The tree has no jeu de taquin equivalence, no chain equivalences, no growth diagrams and no triangle of shapes.
-- **Layer 3 is partial.** The first two bullets of §3.1 are in the library. The involution count, the fixed-point and odd-column count, dual RSK (§3.2) and the inversion poset with Fomin's growth diagram (§3.3) are not.
+- **Layer 0 is done.**
+- **Layer 1 is partial.** §§1.1 and 1.4 are done. §1.2 lacks only the Knuth invariance of standardization, for which I found no declaration. §1.3 lacks only the counts of permutations by longest subsequence.
+- **Layer 2 is partial.**
+  - §2.2 is done, now including the [cone-path equivalence](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/StandardTableau/ConePath.html#TauCeti.StandardYoungTableau.conePathEquiv) and its count.
+  - §2.1 has only the Knuth invariance of a single slide.
+  - §2.4 has the triangle of shapes for words with its local rule, but not `Δ`, the large-letter lemma in rectification form, or the reflection.
+  - §§2.3 and 2.5 have not begun.
+- **Layer 3 is partial.**
+  - §3.1 has symmetric RSK, but neither the involution count nor the odd-column count.
+  - §3.2 has dual RSK with its shape, tableau and content properties and `Pᵗ = P(reverse)`, but not the bijection or the Kostka count.
+  - §3.3 has the growth diagram, but not the inversion poset and its layers.
 
 ## The frontier
 
-- **Promotion and evacuation of linear extensions (§0.2).** Define `∂` by the sliding chain and `ε` recursively, and show they are the actions of `δ_(p−1)` and `γ_(p−1)`. Schützenberger's theorem then follows from the word identities already proved.
-- **Small-letter lemma (§1.1).** Deletion preserves Knuth equivalence, but the statement about the insertion tableau of the letters below `k` is not in the tree.
-- **Knuth classes and the plactic bijection (§1.1).** This needs the converse: Knuth equivalent words have the same insertion tableau. It is the SchurWeyl §7.1 supplier, and I could not find it in the tree. With it, uniqueness and the bijection from the plactic monoid onto tableaux are short.
-- **Knuth reading word of skew tableaux (§1.1).** Define it as the reverse of the existing Littlewood–Richardson [`readingWord`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Young/SkewTableau/Basic.html#TauCeti.SkewSemistandardYoungTableau.readingWord). This is the entry point to Layer 2, which also waits on SchurWeyl's slides.
-- **Involutions and fixed points (§3.1).** Symmetric RSK is available. What remains is to show that `Σ f^λ` counts involutions and that the trace of a symmetric matrix is the number of odd columns of its tableau.
+- **Dual RSK as a bijection (§3.2).** What remains is to restrict to `0`-`1` matrices, prove that `A ↦ (P, Q)` is a bijection onto pairs with `Pᵗ` and `Q` tableaux, using the reverse dual row insertion already in place, and derive `Σ_ξ K_(ξᵗ μ) K_(ξ ν)`.
+- **Jeu de taquin equivalence (§2.1).** Slides and their Knuth invariance exist. What remains: define `JdtEquiv`, prove `rect T = P(knuthReadingWord T)`, the staircase tableau `T_w`, restriction to `[a, b)`, relabelling and descent invariance. I found no rectification in the tree; the README expects it from SchurWeyl §7.1.
+- **Involutions and fixed points (§3.1).** `Σ f^λ` counts involutions, and the trace of a symmetric matrix is the number of odd columns of its tableau.
+- **Evacuation by reflection and tableau promotion (§§2.3–2.5).** The triangle of shapes is ready. Missing are `Δ`, the growth diagrams of slides and the identification with Layer 0's promotion. I found no evacuation of tableaux in the tree, so this waits on SchurWeyl §7.2 or on a local definition.
+- **Remaining small items.** These are the Knuth invariance of standardization (§1.2), the counts by longest subsequence (§1.3) and the layers of the inversion poset (§3.3).

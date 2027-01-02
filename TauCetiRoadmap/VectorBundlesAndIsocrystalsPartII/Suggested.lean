@@ -27,12 +27,14 @@ The other headline theorems are not statable at the pins:
   1.5): there is no category of Banach Galois representations, no category of almost
   `C`-representations and no `Ext` in it.
 * The disc extension isomorphism `Ext¹_TVS(V₁, V₁) ≅ C` (README §3.7) and full faithfulness of
-  reasonable quasi-Banach–Colmez spaces (README §5.4): there is no category of sympathetic
-  algebras, no left heart of nonarchimedean locally convex spaces, and no Topological Vector
-  Space, period Pair or qBC carrier.
-* The height–rank formula `rank h(W) = ht(W) + rank Ext¹_VS(W, B_dR)` (README §6.7): there is no
-  category of sympathetic Vector Spaces, no Banach–Colmez space and no period-valued functor
-  `B_dR` on sympathetic algebras.
+  reasonable quasi-Banach–Colmez spaces (README §5.4): the pinned Tau Ceti has the category of
+  sympathetic algebras (`TauCeti.SympatheticAlgebra`, in
+  `TauCeti/Analysis/Normed/Algebra/Sympathetic/Basic.lean`), but there is no left heart of
+  nonarchimedean locally convex spaces, and no Topological Vector Space, period Pair or qBC carrier.
+* The height–rank formula `rank h(W) = ht(W) + rank Ext¹_VS(W, B_dR)` (README §6.7): the pinned
+  Tau Ceti has the category of sympathetic Vector Spaces (`TauCeti.SympatheticVectorSpace`, in
+  `TauCeti/Analysis/Normed/Algebra/Sympathetic/VectorSpace.lean`), but there is no Banach–Colmez
+  space and no period-valued functor `B_dR` on sympathetic algebras.
 -/
 
 namespace TauCetiRoadmap.VectorBundlesAndIsocrystalsPartII

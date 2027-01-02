@@ -609,9 +609,8 @@ def lagrangeSolution (φ : σ → MvPowerSeries σ R) : σ → MvPowerSeries σ 
 /-- 6.1: the solution has zero constant coefficients. -/
 theorem constantCoeff_lagrangeSolution (φ : σ → MvPowerSeries σ R) (i : σ) :
     MvPowerSeries.constantCoeff (lagrangeSolution φ i) = 0 := by
-  rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
-  change MvPowerSeries.coeff 0 ((fun f : σ → MvPowerSeries σ R ↦ fun j ↦
-    MvPowerSeries.X j * (φ j).subst f)^[(0 : σ →₀ ℕ).degree + 1] 0 i) = 0
+  rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, MvPowerSeries.coeff_apply,
+    lagrangeSolution]
   simp
 
 /-- 6.1: **existence** (Goulden–Jackson, Theorem 1.2.9), for arbitrary `φᵢ` and finite `σ`. -/

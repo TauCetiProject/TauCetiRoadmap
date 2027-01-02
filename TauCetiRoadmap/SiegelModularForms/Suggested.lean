@@ -371,7 +371,8 @@ instance : MulAction (GSpPos g ℝ) ℍ[g] where
 def translation (S : Matrix (Fin g) (Fin g) ℝ) (hS : S.IsSymm) : Sp g ℝ :=
   ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.fromBlocks 1 S 0 1)
       (by simp),
-    TauCeti.GLSymplectic.mem_iff_mem_symplecticGroup.mpr (SymplecticGroup.fromBlocks_upper_mem hS)⟩
+    TauCeti.GLSymplectic.mem_iff_mem_symplecticGroup.mpr
+      (SymplecticGroup.fromBlocks_upper_mem_iff.mpr hS)⟩
 
 /-- The translation by an integral symmetric matrix, as an element of `Sp_{2g}(ℝ)` (0.6). -/
 def translationInt (S : Matrix (Fin g) (Fin g) ℤ) (hS : S.IsSymm) : Sp g ℝ :=

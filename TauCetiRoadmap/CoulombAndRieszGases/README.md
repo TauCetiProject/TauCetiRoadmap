@@ -1,6 +1,8 @@
 # Roadmap: Coulomb and Riesz gases
 
-**Summary.** Build the statistical mechanics of Coulomb and Riesz gases in `ℝ^d` at leading order.
+**Summary.** Build the probabilistic and analytic theory of Coulomb and Riesz gases in `ℝ^d` at
+leading order: equilibrium problems of potential theory, obstacle problems, large deviations, and
+functional inequalities in dimension one. The models come from statistical mechanics.
 `N` points `x₁, …, x_N` in `ℝ^d` interact through the kernel `g(x) = |x|^{−s}/s`
 (`g(x) = −log|x|` when `s = 0`), with `−1 ≤ s < d` for the
 gas, and are confined by an external potential `V`: the energy is
@@ -66,18 +68,17 @@ special linear statistics, and the functional inequalities of the one-dimensiona
   `h^μ = g ∗ μ = s⁻¹U^μ_α`. In the Coulomb case `−Δg = |S^{d−1}|δ₀` for every `d ≥ 1` (`|S⁰| = 2`,
   `|S¹| = 2π`), the constant `c_d` of [S, (1.1.10)–(1.1.11)].
 - **Extension and fractional Laplacian.** For `d − 2 < s < d` set `k = 1` and `γ = s + 1 − d`, so
-  that `−1 < γ < 1`; in the Coulomb case set `k = 0` and `γ = 0` ([S, (2.2.3)–(2.2.4)], p. 39). The
-  extension constant is `c_{d,s} = 2π^{d/2}Γ((s + 2 − d)/2)/Γ(s/2 + 1)`, the flux of `|y|^γ∇g`
-  through the unit sphere of `ℝ^{d+1}` (`c_{1,0} = 2π`, `c_{2,1} = 4π`), and
-  `c_{d,d−2} = |S^{d−1}|`. The Fourier transform is Mathlib's, `𝓕f(ξ) = ∫ e^{−2πi⟨x,ξ⟩} f(x) dx`;
-  then `𝓕g = C_{d,s}|ξ|^{s−d}` with `C_{d,s} = π^{s−d/2}Γ((d − s)/2)/(sΓ(s/2))`, continued at
-  `s = 0` by `Γ(d/2)/(2π^{d/2})`, and the fractional Laplacian `(−Δ)^σ`, the Fourier multiplier
-  `|2πξ|^{2σ}`, satisfies `(−Δ)^{(d−s)/2}g = κ_{d,s}δ₀` with
-  `κ_{d,s} = (2π)^{d−s}C_{d,s} = 2^{d−s}π^{d/2}Γ((d − s)/2)/(sΓ(s/2))` (`κ_{1,0} = π`,
-  `κ_{2,0} = 2π`, `κ_{d,d−2} = |S^{d−1}|`). The two constants differ outside the Coulomb case:
-  `c_{1,0} = 2π` but `κ_{1,0} = π`. [S] writes `c_{d,s}` for both, and the first line of its
-  (1.1.13), for `s > max(0, d − 2)`, is `sκ_{d,s}`, the constant of the kernel `|x|^{−s}` rather
-  than of `g`.
+  that `−1 < γ < 1`; in the Coulomb case set `k = 0` and `γ = 0` ([S, (2.2.3)–(2.2.4)], pp. 39–40).
+  The extension constant is `c_{d,s} = 2π^{d/2}Γ((s + 2 − d)/2)/Γ(s/2 + 1)`, the flux of `|y|^γ∇g`
+  through the unit sphere of `ℝ^{d+1}` (`c_{1,0} = 2π`, `c_{2,1} = 4π`), and `c_{d,d−2} =
+  |S^{d−1}|`. The Fourier transform is Mathlib's, `𝓕f(ξ) = ∫ e^{−2πi⟨x,ξ⟩} f(x) dx`; then `𝓕g =
+  C_{d,s}|ξ|^{s−d}` with `C_{d,s} = π^{s−d/2}Γ((d − s)/2)/(sΓ(s/2))`, continued at `s = 0` by
+  `Γ(d/2)/(2π^{d/2})`, and the fractional Laplacian `(−Δ)^σ`, the Fourier multiplier `|2πξ|^{2σ}`,
+  satisfies `(−Δ)^{(d−s)/2}g = κ_{d,s}δ₀` with `κ_{d,s} = (2π)^{d−s}C_{d,s} = 2^{d−s}π^{d/2}Γ((d −
+  s)/2)/(sΓ(s/2))` (`κ_{1,0} = π`, `κ_{2,0} = 2π`, `κ_{d,d−2} = |S^{d−1}|`). The two constants
+  differ outside the Coulomb case: `c_{1,0} = 2π` but `κ_{1,0} = π`. [S] writes `c_{d,s}` for both,
+  and the first line of its (1.1.13), for `s > max(0, d − 2)`, is `sκ_{d,s}`, the constant of the
+  kernel `|x|^{−s}` rather than of `g`.
 - **Energies.** `H_N(X_N) = ½∑_{i≠j} g(x_i − x_j) + N∑_i V(x_i)` for `X_N ∈ (ℝ^d)^N`
   (`gasHamiltonian`), and `E(μ) = ½∬ g(x − y) dμ(x) dμ(y) + ∫ V dμ` on probability measures
   (`gasEnergy`), defined as the integral of the symmetrized kernel `½g(x − y) + ½V(x) + ½V(y)` by
@@ -87,7 +88,7 @@ special linear statistics, and the functional inequalities of the one-dimensiona
   2.3]). The energy of [BHS] is `∬ (K_s(x − y) + V′(x) + V′(y)) dμ dμ`; for `s ≠ 0` it equals
   `2|s|E_V(μ)` with `V = V′/|s|`, so their field `V′` is `|s|V`, their equilibrium measure is `μ_V`
   and their Frostman constant is `|s|c`; for `s = 0` it is `2E_V` with `V = V′`.
-- **Hypotheses on `V`** ([S], pp. 31, 33, 49, 51). In §§1.1–1.2 and 1.4–1.5 the field is
+- **Hypotheses on `V`** ([S], pp. 31, 33, 49, 50). In §§1.1–1.2 and 1.4–1.5 the field is
   `V : ℝ^d → (−∞, +∞]` (for instance `0` on a closed ball and `+∞` outside); in §1.3, §§1.6–1.7 and
   Layer 2 it is real-valued. (A1) `V` is lower semicontinuous and bounded below; (A2)
   `κ_s g(x) + V(x) → +∞` as `|x| → ∞`, where `κ_s = 1` for `s ≥ −1` and `κ_s = 2^{−s−1}` for
@@ -1072,8 +1073,8 @@ points, `β > 0`, and `V : ℝ → ℝ` `κ`-convex, `κ > 0` (`V − κx²/2` c
 - **Poincaré and logarithmic Sobolev inequalities** (`orderedGasMeasure_poincare`,
   `orderedGasMeasure_logSobolev`): `P^↓_{n,β}` satisfies Tau Ceti's `PoincareInequality C` and
   `LogSobolevInequality C` with `C = (βn^{1−s}κ)⁻¹`, by MarkovDiffusionOperators §9.2 (the
-  Bakry–Émery criterion of [BGL], Chapters 4–5, for a density vanishing on the boundary of a convex
-  domain).
+  Bakry–Émery criterion of [BGL], Chapters 4–5, for a strongly log-concave density on a convex
+  domain, vanishing on its boundary or not).
 - **Optimality for quadratic confinement**: if `V = κx²/2`, the linear functions `f(x) = λ∑x_i + c`
   attain equality in the Poincaré inequality and the functions `e^{λ∑x_i + c}` in the logarithmic
   Sobolev inequality.

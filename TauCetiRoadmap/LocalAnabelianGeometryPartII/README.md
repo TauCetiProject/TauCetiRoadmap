@@ -1307,8 +1307,10 @@ It does not own:
   characteristic `0`. The Main Lemma remains a target, for Layer 11.
 - **The global criterion** [Abrashkin 2010, p. 3] for automorphisms of decomposition groups of
   number fields. Its converse needs the Neukirch–Uchida theorem.
-- **Higher-dimensional local fields** and their ramification filtrations
-  [Abrashkin 2003; Abrashkin 2007].
+- **Higher-dimensional local fields**: their ramification filtrations, HigherLocalFieldRamification;
+  the analogue of Theorem A for two-dimensional local fields, `p ≥ 3`, and the higher field of
+  norms in every dimension [Abrashkin 2003; Abrashkin 2007], LocalAnabelianGeometryPartIII; the
+  analogue in dimension `≥ 3` is in no roadmap.
 
 **Dependency order.** Layer 0 needs Tau Ceti and GeometricTopology §4.12.1. Layer 1 needs Layer 0 and
 FunctionFieldArithmetic 3.1–3.2 and 4.3. Layer 2 needs Layer 1 and FunctionFieldArithmetic 4.4.
@@ -1453,8 +1455,10 @@ needs Layers 7, 8 and 10 and FieldOfNorms 1.4, 2.2, 3.3.
 - V. Abrashkin, *A ramification filtration of the Galois group of a local field*, Trudy
   S.-Peterburg. Mat. Obshch. **3** (1995), 47–127 — the filtration modulo `I^pC_p(I)`.
 - V. Abrashkin, *An analogue of the Grothendieck conjecture for two-dimensional local fields of
-  finite characteristic*, Trudy Mat. Inst. Steklov. **241** (2003), 8–42; and J. Algebraic Geom.
-  **16** (2007), 671–730 — the higher-dimensional sequels, not here.
+  finite characteristic*, Trudy Mat. Inst. Steklov. **241** (2003), 8–42; and *An analogue of the
+  field-of-norms functor and of the Grothendieck conjecture*, J. Algebraic Geom. **16** (2007),
+  671–730 — the higher-dimensional sequels, built in HigherLocalFieldRamification and
+  LocalAnabelianGeometryPartIII.
 - P. Deligne, *Les corps locaux de caractéristique p, limites de corps locaux de caractéristique
   0*, in J.-N. Bernstein, P. Deligne, D. Kazhdan, M.-F. Vignéras, *Représentations des groupes
   réductifs sur un corps local*, Travaux en Cours, Hermann, Paris, 1984, 119–157 — §1 (1.1–1.5),

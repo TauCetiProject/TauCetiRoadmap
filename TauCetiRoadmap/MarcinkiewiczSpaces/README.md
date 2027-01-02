@@ -67,6 +67,26 @@ almost-everywhere inequality and invariance under almost-everywhere equality. Pr
 `(f_n)* ↑ f*` when `f_n ↑ f` pointwise. See thesis Definitions 3.7 and 3.10 and
 Lemmas 3.8, 3.11, 3.13 and 3.18.
 
+*In Tau Ceti:* the statements of this section except antitonicity of `d_f` on all of `ℝ≥0∞` as a
+named theorem, in `TauCeti/MeasureTheory/Function/DecreasingRearrangement.lean`,
+`TauCeti/MeasureTheory/Measure/Continuity.lean` and `TauCeti/MeasureTheory/Integral/LayerCake.lean`
+(Tau Ceti `main` commit `38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99`): The decreasing rearrangement is
+`MeasureTheory.Measure.decreasingRearrangement`
+(`MeasureTheory.Measure.decreasingRearrangement_def`). The distribution function restricted to
+thresholds `ENNReal.ofReal t` is antitone by `MeasureTheory.Measure.antitone_measure_ofReal_lt`, and
+the distribution function on all of `ℝ≥0∞` is right continuous by
+`MeasureTheory.Measure.continuousWithinAt_Ici_measure_setOf_lt`. The rearrangement is antitone by
+`MeasureTheory.Measure.antitone_decreasingRearrangement` and right continuous by
+`MeasureTheory.Measure.continuousWithinAt_decreasingRearrangement`. The duality is
+`MeasureTheory.Measure.decreasingRearrangement_le_iff`, with the strict inequality form
+`MeasureTheory.Measure.lt_decreasingRearrangement_iff`. Monotonicity and invariance almost
+everywhere are `MeasureTheory.Measure.decreasingRearrangement_mono_ae` and
+`MeasureTheory.Measure.decreasingRearrangement_congr_ae`. The shifted sum bound and scalar
+multiplication are `MeasureTheory.Measure.decreasingRearrangement_add_le` and
+`MeasureTheory.Measure.decreasingRearrangement_const_mul`, the latter for every `c : ℝ≥0∞`. Monotone
+limits are `MeasureTheory.Measure.tendsto_decreasingRearrangement_of_monotone` and
+`MeasureTheory.Measure.decreasingRearrangement_iSup`.
+
 *Needs:* Mathlib measure continuity and the order on `ℝ≥0∞`.
 
 ### 1.2 Equimeasurability and preservation of the integral
@@ -75,6 +95,14 @@ Prove equimeasurability: for every `s`, the Lebesgue measure of `{t > 0 | s < f*
 equals `d_f(s)`. Deduce `∫_{(0,∞)} f* = ∫ f dμ` for measurable `f` and any measure `μ`.
 Apply Mathlib's layer-cake identity to finite truncations and pass to the limit by
 monotone convergence for extended-valued functions. See thesis Lemma 3.12.
+
+*In Tau Ceti:* all of this section, in `TauCeti/MeasureTheory/Function/DecreasingRearrangement.lean`
+and `TauCeti/Analysis/SpecialFunctions/Pow/Integral.lean` (Tau Ceti `main` commit
+`38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99`): Equimeasurability is
+`MeasureTheory.Measure.volume_restrict_setOf_lt_decreasingRearrangement`, and preservation of the
+integral is `MeasureTheory.Measure.lintegral_decreasingRearrangement`, deduced from
+`MeasureTheory.Measure.lintegral_rpow_decreasingRearrangement` by applying the layer-cake identity
+`TauCeti.lintegral_rpow_eq_lintegral_meas_ofReal_lt_mul` to both functions.
 
 *Needs:* §1.1 and Mathlib’s layer-cake API.
 
@@ -89,6 +117,24 @@ threshold is infinite, both sides are infinite. For `t = 0`, choose `c = ∞`.
 Deduce subadditivity of the integrated rearrangement for measurable `f` and `g` by using
 the sum of their thresholds and `(f + g − (a + b))₊ ≤ (f − a)₊ + (g − b)₊`.
 See thesis Lemmas 3.17 and 3.26.
+
+*In Tau Ceti:* the statements of this section except the two layer-cake expressions in terms of
+`d_f`, in `TauCeti/MeasureTheory/Function/DecreasingRearrangement.lean` and
+`TauCeti/MeasureTheory/Integral/LayerCake.lean` (Tau Ceti `main` commit
+`38ecd6e11b535a4ee1ec5b05e4ee2c1908dacd99`): For
+`MeasureTheory.Measure.integratedDecreasingRearrangement`
+(`MeasureTheory.Measure.integratedDecreasingRearrangement_apply`), the infimum formula is
+`MeasureTheory.Measure.integratedDecreasingRearrangement_eq_iInf_lintegral_sub`, combining the bound
+`MeasureTheory.Measure.integratedDecreasingRearrangement_le_lintegral_sub` with attainment at `c =
+f*(t)`, `MeasureTheory.Measure.integratedDecreasingRearrangement_eq_lintegral_sub`. The latter holds
+without a finiteness assumption on `f*(t)`;
+`MeasureTheory.Measure.mul_decreasingRearrangement_le_integratedDecreasingRearrangement` also gives
+`t f*(t) ≤ ∫_{(0,t]} f*`, so both sides are infinite for `t > 0` and infinite `f*(t)`. At `t = 0`
+the integral vanishes by `MeasureTheory.Measure.integratedDecreasingRearrangement_of_nonpos`.
+Subadditivity is `MeasureTheory.Measure.integratedDecreasingRearrangement_add_le`, for arbitrary
+functions. These proofs do not use the two intermediate layer-cake expressions `t c + ∫_{(c,∞)}
+d_f(a) da` and `∫_{(0,∞)} min(t, d_f(a)) da`; a layer-cake formula for truncated differences under
+an s-finite measure is `TauCeti.lintegral_sub_eq_lintegral_measure_sdiff`.
 
 *Needs:* §§1.1–1.2 and Mathlib integration.
 
@@ -568,7 +614,7 @@ weak nullity of the coordinate functionals to weak compactness of the operator i
 Use `MeasureTheory.Measure.IsAtom` from `TauCeti.MeasureTheory.Measure.Atom`.
 The standard Borel special cases are `MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval`
 from `TauCeti.MeasureTheory.Measure.AtomlessStandardBorel` and
-`MeasureTheory.Measure.exists_subset_measure_eq_of_nullSingleton` from its `Transport` module.
+`MeasureTheory.Measure.exists_subset_measure_eq_of_nullSingleton` from `TauCeti.MeasureTheory.Measure.Typeclasses.NoAtoms`.
 The point-map classification gives the isomorphisms of the finite-measure Borel bands in §4.1.
 
 ## References

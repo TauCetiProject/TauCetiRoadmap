@@ -229,8 +229,8 @@ theorem CompactFormPair.mem_operatorDomainV_iff_summable
 /-- The spectrum of the represented operator is exactly the eigenvalue sequence: for every
 self-adjoint partial operator whose graph is the representing relation and every Hilbert basis
 of form-domain eigenvectors with eigenvalues tending to `+∞`, the shift `z•I − A` has a bounded
-two-sided inverse on `H` (membership of `z` in Tau Ceti's `resolventSet`, unfolded) iff `z` is
-none of the eigenvalues. -/
+two-sided inverse on `H` (membership of `z` in Tau Ceti's `continuousResolventSet`, unfolded) iff
+`z` is none of the eigenvalues. -/
 theorem CompactFormPair.mem_resolventSet_iff
     (P : CompactFormPair 𝕜 E H) (A : H →ₗ.[𝕜] H)
     (hA : ∀ x f : H, (x, f) ∈ A.graph ↔

@@ -1,0 +1,23 @@
+[[section]]
+key = "SelfDualAutomorphicRepresentationsWithPrescribedRamification.2.1"
+from_fp = "749ec954d1a7"
+to_fp = "943a48e06113"
+fp_rule = 1
+kind = "editorial"
+note = "The Needs line cites ArithmeticLocallySymmetricSpaces §§ALS.F.5, ALS.F.7 (relative Lie algebra cohomology, algebraic weights) in place of §§ALS.F.6–ALS.F.7; ALS.F.7 needs ALS.F.5–F.6, so the suppliers it waits for are unchanged, and the statement is unchanged."
+
+[[section]]
+key = "SelfDualAutomorphicRepresentationsWithPrescribedRamification.6.3"
+from_fp = "1bcae784345d"
+to_fp = "091bb1e83ad1"
+fp_rule = 1
+kind = "editorial"
+note = "The auxiliary prime is obtained by an elementary argument (roots modulo infinitely many primes, Dedekind–Kummer) instead of an unsupplied appeal to Chebotarev, and the real quadratic field is exhibited; the statement is unchanged."
+
+[[section]]
+key = "SelfDualAutomorphicRepresentationsWithPrescribedRamification.7.2"
+from_fp = "11bccd315078"
+to_fp = "c209fca1f6dc"
+fp_rule = 1
+kind = "editorial"
+note = "The joint faithfulness of irreducible representations is cited to CharacterTheory §2.1 (Wedderburn), which proves it, in place of CharacterTheory Layer 1 (class sums), which does not; the statement is unchanged."

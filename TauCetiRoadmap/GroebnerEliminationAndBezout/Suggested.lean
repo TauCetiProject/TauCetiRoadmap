@@ -269,7 +269,7 @@ in `X 0` is taken through Mathlib's `MvPolynomial.finSuccEquiv`. The route appli
 specialization of Mathlib's `Polynomial.resultant` into an algebraically closed field, which is
 7.1 of PolynomialRemainderSequencesAndResultants and is not restated here. -/
 theorem exists_extension {S : Set (MvPolynomial (Fin (n + 1)) K)} {a : Fin n → K}
-    (ha : ∀ f ∈ (Ideal.span S).comap (rename Fin.succ), eval a f = 0)
+    (ha : ∀ f ∈ (Ideal.span S).comap (rename Fin.succ).toRingHom, eval a f = 0)
     (hc : ∃ f ∈ S, eval a (finSuccEquiv K n f).leadingCoeff ≠ 0) :
     ∃ a₀ : K, ∀ f ∈ Ideal.span S, eval (Fin.cons a₀ a : Fin (n + 1) → K) f = 0 := by
   sorry
@@ -286,7 +286,7 @@ end Extension
 theorem mem_radical_iff_map_rename_some_sup_span_eq_top {σ R : Type*} [CommRing R]
     {I : Ideal (MvPolynomial σ R)} {f : MvPolynomial σ R} :
     f ∈ I.radical ↔
-      I.map (rename some) ⊔ Ideal.span {rename some f * X none - 1} = ⊤ := by
+      I.map (rename (R := R) (σ := σ) some) ⊔ Ideal.span {rename some f * X none - 1} = ⊤ := by
   have h := Ideal.mem_comap_rename_some_map_rename_some_sup_span_iff (I := I) (f := f) (g := 1)
   rw [Ideal.mem_comap, map_one] at h
   simp only [mul_one] at h
@@ -542,8 +542,13 @@ theorem hilbertFunction_sup_span_singleton_add {I : Ideal (MvPolynomial (Fin n) 
     have h := (e.finrank_map_eq _).symm.trans (congrArg
       (fun q : Submodule k (MvPolynomial (Fin n) k ⧸ (I ⊔ Ideal.span {f})) ↦
         Module.finrank k q) hmap)
-    rw [Ideal.map_span, Set.image_singleton] at h
-    exact h
+    have key : ∀ J, J = (Ideal.span {f}).map (Ideal.Quotient.mk I) →
+        Module.finrank k (TauCeti.GradedAlgebra.quotientPiece
+          (TauCeti.GradedAlgebra.quotientPiece 𝒜 I) J m) =
+            hilbertFunction (I ⊔ Ideal.span {f}) m := by
+      rintro _ rfl
+      exact h
+    exact key _ (by rw [Ideal.map_span, Set.image_singleton])
   rw [hdim] at hstep
   exact hstep
 
@@ -576,7 +581,7 @@ chart `Projectivization.affineChart`, at the first chart containing the point, f
 dehomogenized ideal. -/
 def projectivePointMultiplicity (I : Ideal (MvPolynomial (Fin (n + 1)) k))
     (p : ℙ k (Fin (n + 1) → k)) : ℕ :=
-  pointMultiplicity (I.map (TauCeti.dehomogenize (chartIndex p)))
+  pointMultiplicity (I.map (TauCeti.dehomogenize (chartIndex p)).toRingHom)
     (Projectivization.affineChart (chartIndex p) p)
 
 /-- 6.4 For a homogeneous ideal the multiplicity may be computed in any chart containing the
@@ -585,7 +590,8 @@ theorem projectivePointMultiplicity_eq {I : Ideal (MvPolynomial (Fin (n + 1)) k)
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin (n + 1)) k)) {v : Fin (n + 1) → k}
     (hv : v ≠ 0) {i : Fin (n + 1)} (hi : v i ≠ 0) :
     projectivePointMultiplicity I (Projectivization.mk k v hv) =
-      pointMultiplicity (I.map (TauCeti.dehomogenize i)) (fun j ↦ v (i.succAbove j) / v i) := by
+      pointMultiplicity (I.map (TauCeti.dehomogenize i).toRingHom)
+        (fun j ↦ v (i.succAbove j) / v i) := by
   sorry
 
 /-- 6.4 For a homogeneous ideal the multiplicity may be computed in the chart `ℓ = 1` of any
@@ -633,7 +639,7 @@ theorem projectivePointMultiplicity_eq_zero_of_notMem
     change ¬ eval a _ = 0
     rw [TauCeti.eval_dehomogenize_div i (homogeneousComponent_isHomogeneous d f) w hi]
     exact mul_ne_zero (pow_ne_zero _ (inv_ne_zero hi)) hd
-  have htop : (I.map (TauCeti.dehomogenize i)).map (algebraMap (MvPolynomial (Fin n) k)
+  have htop : (I.map (TauCeti.dehomogenize i).toRingHom).map (algebraMap (MvPolynomial (Fin n) k)
       (Localization.AtPrime (vanishingIdeal k {a}))) = ⊤ :=
     Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem _ hmem))
       (IsLocalization.map_units _
