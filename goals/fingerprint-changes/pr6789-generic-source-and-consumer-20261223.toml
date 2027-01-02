@@ -1,0 +1,81 @@
+# Rule 1 classification for the integrated original PR.
+
+[[section]]
+key = "GenericQuantumGroupTensorCategories.Layer0"
+from_fp = "644d49103145"
+to_fp = "b3bede79201d"
+fp_rule = 1
+kind = "strengthened"
+note = "Adds the new arbitrary-field type-A tensor commutant and determinant targets."
+
+[[section]]
+key = "GenericQuantumGroupTensorCategories.0.1"
+from_fp = "793079606f9b"
+to_fp = "ab8acbffc821"
+fp_rule = 1
+kind = "editorial"
+note = "Clarifies notation and separates source commentary from the intended supplier inputs."
+
+[[section]]
+key = "GenericQuantumGroupTensorCategories.0.2"
+from_fp = "47e7d182bd64"
+to_fp = "cddf55c5ec27"
+fp_rule = 1
+kind = "strengthened"
+note = "Adds explicit finite-support integrability and source-model transport; retains arbitrary-field scope."
+
+[[section]]
+key = "GenericQuantumGroupTensorCategories.Layer1"
+from_fp = "d627dc6b4090"
+to_fp = "27e82fed26c8"
+fp_rule = 1
+kind = "editorial"
+note = "Notation clarification; the theorem and intended hypotheses are unchanged."
+
+[[section]]
+key = "GenericQuantumGroupTensorCategories.1.1"
+from_fp = "94e5de859d5f"
+to_fp = "f12e5f12d819"
+fp_rule = 1
+kind = "editorial"
+note = "Names the existing 0.1\u20130.2 inputs and separates source/convention commentary from Needs."
+
+[[section]]
+key = "GenericQuantumGroupTensorCategories.1.2"
+from_fp = "a5801e52b46c"
+to_fp = "c81e0855871e"
+fp_rule = 1
+kind = "editorial"
+note = "Adds explicit external section signs without changing the intended inputs."
+
+[[section]]
+key = "GenericQuantumGroupTensorCategories.Layer2"
+from_fp = "b9d69e1be89b"
+to_fp = "ef605671eaa8"
+fp_rule = 1
+kind = "editorial"
+note = "Notation clarification; the theorem and intended hypotheses are unchanged."
+
+[[section]]
+key = "GenericQuantumGroupTensorCategories.2.1"
+from_fp = "84ec54c37509"
+to_fp = "fa85b00dea74"
+fp_rule = 1
+kind = "editorial"
+note = "Separates source commentary and names the existing split-density/reconstruction inputs."
+
+[[section]]
+key = "GenericQuantumGroupTensorCategories.2.2"
+from_fp = "c6731fdb42a1"
+to_fp = "7f0d02b5db63"
+fp_rule = 1
+kind = "editorial"
+note = "Clarifies notation and separates source commentary from the intended supplier inputs."
+
+[[section]]
+key = "GenericQuantumGroupTensorCategories.3.1"
+from_fp = "0650ebb44ea2"
+to_fp = "091a8159a9ca"
+fp_rule = 1
+kind = "editorial"
+note = "Notation clarification; the theorem and intended hypotheses are unchanged."
