@@ -1,0 +1,17 @@
+# PR6794: existing requirements preserved; new marked-surface sections use unused IDs.
+
+[[roadmap]]
+roadmap = "GeometricTopology"
+kind = "editorial"
+fp_rule = 1
+sections = 54
+digest = "e27a2ae2d727ae92ce89d185eb249245c2aba59610aefb461aabd85f6e959db2"
+note = "Existing obligations are unchanged. The new marked-surface and Lego-Teichmuller sections are new IDs, not replacements for Counting; existing prototype mathematical statements are unchanged, their exports are exposed to importing consumers, and deprecated primitive names are corrected."
+
+[[roadmap]]
+roadmap = "CotangentLagrangian"
+kind = "editorial"
+fp_rule = 1
+sections = 10
+digest = "8d684d28aeb72ce5c6cff37868fc335fb6afeb007870fedfa6e9acfa60113e16"
+note = "The fibre-scaling formula and pinned primitive names are clarified, and deprecated smoothness-lemma names are updated. The existing proof obligations, declaration types and exports are unchanged."

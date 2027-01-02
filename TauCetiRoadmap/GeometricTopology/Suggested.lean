@@ -88,6 +88,9 @@ proved at the pin (`TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subs
 Brown's bicollaring theorem for spheres (Layer 2.1, `TauCeti.brownBicollaring`).
 
 Not statable at the pins:
+* the marked-surface sewing groupoid (Layer 1.7.3) and the full/maximal
+  Lego–Teichmüller marking complexes (Layer 9.3.8): the pins have no native
+  marked/rayed surface sewing carrier or cut/marking-graph move complex;
 * Reidemeister's theorem in its geometric form (Layer 4.2): the pins have no realization of a
   diagram as a link in `ℝ³`, hence no diagram of a generic projection of a smooth link; Markov's
   theorem is stated in its combinatorial form, on braid words, Markov equivalence, braid closures
