@@ -100,19 +100,26 @@ symplectic reduction as a Poisson differential space, with leaves equal to strat
    LieGroupoidsPoisson's Conventions and §G4.1. The Lie–Poisson bracket on `𝔤*` is the positive
    one, `{ℓ_ξ, ℓ_η} = ℓ_[ξ,η]` (LieGroupoidsPoisson §G4.6A). Momentum maps, fundamental vector
    fields and actions follow HamiltonianReduction's Conventions. Śniatycki uses
-   `X_f ⌟ ω = −df`; when his formulas are cited, his `X_f` is `−X_f` here and his symplectic forms
-   on leaves are `−ω_L`.
+   `X_f ⌟ ω = −df`. When his formulas are cited, exactly one datum is reversed: for a fixed
+   symplectic form his Hamiltonian field of `f` is `−X_f` here, and for fixed Hamiltonian fields,
+   as on the leaves of a given Poisson bracket, his leaf form is `−ω_L`. Reversing both would keep
+   the contraction: in the plane with `ω = dx ∧ dy` and `f = y`, `X_y = ∂_x`, and `−∂_x` contracted
+   into `−ω` gives `dy`, not `−dy`.
 6. **Actions.** `G` is a Lie group acting smoothly and properly (Mathlib `ProperSMul`) on a
-   Hausdorff, second-countable manifold; `G` need not be connected. `K` denotes a compact group.
-   `M_(H)` is the set of points whose stabilizer is conjugate to `H`, `M_H` the set whose
-   stabilizer is `H`. An *orbit-type piece* of a reduced space is the image of
-   `μ⁻¹(0) ∩ M_(H)`; it is a manifold whose components may have different dimensions
-   (Sjamaar–Lerman, Remark 1.3, p. 378, and Remark 2.6, p. 387). A *stratum* is a connected
-   component of a piece.
+   Hausdorff, second-countable manifold without boundary, and `G` is modelled without boundary; `G`
+   need not be connected. `K` denotes a compact group. `M_(H)` is the set of points whose stabilizer
+   is conjugate to `H`, `M_H` the set whose stabilizer is `H`. An *orbit-type piece* of a reduced
+   space is the image of `μ⁻¹(0) ∩ M_(H)`; it is a manifold whose components may have different
+   dimensions (Sjamaar–Lerman, Remark 1.3, p. 378, and Remark 2.6, p. 387). A *stratum* is a
+   connected component of a piece.
 7. **Hilbert maps.** For a compact `K` acting linearly on a finite-dimensional real `V`, a
-   *Hilbert basis* is a finite set of homogeneous generators `σ₁, …, σₖ` of the invariant
-   polynomials `ℝ[V]^K` and the *Hilbert map* is `σ = (σ₁, …, σₖ) : V → ℝᵏ`. Nothing requires
-   the basis to be minimal unless a statement says so.
+   *Hilbert basis* is a finite family `σ₁, …, σₖ` of invariant polynomials generating the algebra
+   `ℝ[V]^K`, and the *Hilbert map* is `σ = (σ₁, …, σₖ) : V → ℝᵏ`. The statements of §§3.2 and 3.4
+   hold for every Hilbert basis, as in `Suggested.lean`; a *homogeneous* Hilbert basis, whose
+   members are homogeneous, exists by §3.1 and is required where a statement says so, in the
+   degree arguments of §§3.3–3.4. For `ℤ₂` acting on `ℝ` by `−1`, `1 + x²` alone is a Hilbert
+   basis that is not homogeneous. Nothing requires the basis to be minimal unless a statement says
+   so.
 8. **Names.** New declarations live in namespace `TauCeti`; names given below are suggestions,
    and `Suggested.lean` states the headline theorems that are statable at the pins. The term is
    *momentum map*, in prose and in the names of new declarations (`momentumMap`,
@@ -144,7 +151,11 @@ Define `TauCeti.SikorskiSpace` (Conventions 1) and its smooth maps, and build th
   `G((fᵢ(y))ᵢ) = 1`.
 - *Manifolds.* A finite-dimensional Hausdorff smooth manifold (Mathlib `IsManifold`) with its
   `ContMDiff` real functions is a differential space, and a map between two such manifolds is
-  smooth in the sense of Conventions 1 exactly when it is `ContMDiff` of class `∞`. The space
+  smooth in the sense of Conventions 1 exactly when it is `ContMDiff` of class `∞`. Mathlib's
+  `IsManifold` admits models with boundary, and this item holds for them too; the later
+  assertions about manifolds (§§1.4, 1.5, 2.3, 2.4 and Layers 3–4) are for manifolds without
+  boundary (Mathlib `BoundarylessManifold`, or a model with `ModelWithCorners.Boundaryless`), and
+  the half-line `[0, ∞)` shows that they fail otherwise (§1.4). The space
   `ℝⁿ` with `ContDiff ℝ ∞` functions is the case `M = ℝⁿ`.
 - API: smooth maps compose; smooth maps are continuous; `C∞(S)` is closed under composition
   with smooth functions of finitely many variables, hence is an `ℝ`-subalgebra; restrictions to
@@ -181,6 +192,11 @@ Define subcartesian and locally closed subcartesian spaces (Conventions 2) and p
   every smooth function on the differential subspace `C` is the restriction of an element of
   `C∞(S)`, so `C∞(C) = C∞(S)/N(C)` with `N(C)` the ideal of functions vanishing on `C`
   (Śniatycki, Corollary 2.2.5, p. 24).
+
+A *chart* of an open `U ⊆ S` is a topological embedding `e : U → ℝⁿ` such that the germs at
+each point of the smooth functions on `U` are exactly the germs of `F ∘ e` with `F` smooth on
+`ℝⁿ`; `Suggested.lean` states it as `SikorskiSpace.IsChart`, and a subcartesian space is one
+covered by charts.
 
 *Needs:* §1.1; Mathlib `IsLocallyClosed`, `exists_contDiff_tsupport_subset`,
 `exists_contDiff_support_eq_eq_one_iff`, `SmoothPartitionOfUnity`.
@@ -244,11 +260,15 @@ Prove:
 - on a locally closed subcartesian space, a derivation is a vector field exactly when every
   maximal integral curve has an open domain (Śniatycki, Proposition 3.2.6, p. 35), and the local
   closedness cannot be dropped (Śniatycki, Example 3.2.7, p. 37);
-- on a manifold every derivation of `C∞` is a vector field, with the flow of Mathlib's integral
-  curves.
+- on a manifold without boundary every derivation of `C∞` is a vector field, with the flow of
+  Mathlib's integral curves, whose domain is open and on which it is jointly smooth (Tau Ceti
+  `TauCeti.isOpen_flowDomain`, `TauCeti.contMDiffOn_flowOf`). With boundary this fails: `d/dx` on
+  the half-line manifold `[0, ∞)` has maximal integral curve `t ↦ t` through `0`, defined only
+  for `t ≥ 0`.
 
 *Needs:* §1.3; Mathlib `HasDerivWithinAt`, `IsPicardLindelof`, `ODE_solution_unique`,
-`IsMIntegralCurve`.
+`IsMIntegralCurve`, `BoundarylessManifold`; Tau Ceti `TauCeti.isOpen_flowDomain`,
+`TauCeti.contMDiffOn_flowOf`.
 
 **Checks.**
 - `d/dx` on `[0, ∞)` is a derivation and not a vector field: its maximal integral curve through
@@ -269,8 +289,10 @@ connected manifold structure an *immersed submanifold* of `S` if its smooth func
 the functions on `N` that agree, near each point of `N` in the manifold topology, with the
 restriction of a function in `C∞(S)`; that topology may be finer than the subspace topology, and
 `T_y N` is a subspace of `T_y S` through the inclusion, which is injective on tangent spaces
-because the structure is locally induced. For a manifold `S` these are the connected injectively
-immersed submanifolds. Prove:
+because the structure is locally induced. The manifold structure of `N` is without boundary:
+otherwise `[0, ∞)` would be an immersed submanifold of `ℝ` with full tangent spaces, and not open
+in the orbit `ℝ` of `∂_x`. For a manifold `S` these are the connected injectively immersed
+submanifolds. Prove:
 
 - every family extends to a locally complete family with the same orbits (Śniatycki,
   Proposition 3.4.4, p. 46);
@@ -459,6 +481,9 @@ invariants of positive degree is `ℝ[x]`. Homogeneous invariants of positive de
 and cannot generate it, so the argument needs the ideal generated by the homogeneous ones, which is
 proper.
 
+In `Suggested.lean` invariance of a polynomial is `IsInvariantPoly` and the theorem is
+`exists_finset_isHomogeneous_generators_of_isInvariantPoly`.
+
 *Needs:* Mathlib `MvPolynomial.isNoetherianRing`, `MvPolynomial.IsHomogeneous`,
 `MvPolynomial.homogeneousComponent`, `Algebra.adjoin`; Tau Ceti `ContRepresentation.haarAverageMap`,
 `ContRepresentation.isProj_haarAverageMap`, `TauCeti.haarProb`.
@@ -476,7 +501,8 @@ proper.
 
 ### 3.2 The Hilbert map
 
-For a Hilbert map `σ : V → ℝᵏ` of a compact `K` (Conventions 7), prove:
+For a Hilbert map `σ : V → ℝᵏ` of a compact `K` (Conventions 7), for any Hilbert basis, homogeneous
+or not, prove:
 
 - `σ` separates `K`-orbits (an averaged uniform polynomial approximation of a continuous function
   separating two disjoint orbits is an invariant polynomial separating them);
@@ -486,6 +512,11 @@ For a Hilbert map `σ : V → ℝᵏ` of a compact `K` (Conventions 7), prove:
 - `σ(V)` and the image of every semialgebraic `K`-invariant subset of `V` are semialgebraic
   (Tarski–Seidenberg, Tau Ceti `TauCeti.IsSemialgebraic.image_eval` with the instance
   `TauCeti.HasSemialgebraicProjections ℝ`).
+
+The first three items are `hilbertMap_eq_iff`, `isProperMap_hilbertMap` and
+`isClosedEmbedding_hilbertMap_quotient` of `Suggested.lean`, for the orbit relation of
+`linearAction ρ`. Two Hilbert bases are polynomial in each other, so separation, properness and
+the embedding transport between them (Michor, 3.7, p. 16).
 
 *Needs:* §3.1; Mathlib `ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints`;
 Tau Ceti `TauCeti.IsSemialgebraic`, `TauCeti.IsSemialgebraic.image_eval`,
@@ -511,7 +542,8 @@ For `K`, `V` and `σ` as in §3.2, prove:
    `x`; differentiating in `x` gives all mixed derivatives at `0`. The Taylor-series API describes
    the derivatives of given functions and does not replace this step: the series `Σ m! tᵐ` has
    radius of convergence `0`.
-2. *Formal Schwarz*: let `σ'` be the members of `σ` of positive degree; they still generate
+2. *Formal Schwarz*: for a homogeneous Hilbert basis `σ`, let `σ'` be its members of positive
+   degree; they still generate
    `ℝ[V]^K`, since the others are constants. The Taylor series at `0` of every `f ∈ C∞(V)^K` is
    `Φ ∘ σ'` for a formal power series `Φ` in the coordinates of `σ'`, because each homogeneous
    part is an invariant polynomial (§3.1) and each member of `σ'` vanishes at `0` (Michor,
@@ -545,12 +577,20 @@ For `K`, `V` and `σ` as in §3.2, prove:
 For `K`, `V` and a Hilbert map `σ` as in §3.2, prove that every `K`-invariant smooth function on
 `V`, or on a `K`-invariant open subset `U ⊆ V`, is `F ∘ σ` for some smooth `F` on `ℝᵏ`, respectively
 on an open neighbourhood of `σ(U)` (Schwarz 1975; statement as in Field, Theorem 6.6.1, p. 217,
-and Pflaum, Theorem 4.4.3, p. 163). Both forms are headlines of `Suggested.lean`,
-`exists_contDiff_eq_comp_hilbertMap` and `exists_contDiffOn_eq_comp_hilbertMap`; the second is not
-a consequence of the first, since for the sign action on `ℝ ∖ {0}` the invariant `1/x²` is
-`1/t` on `t > 0` and has no continuous extension to `t = 0`. The proof is Schwarz's as presented
-in Michor, *Isometric actions of Lie groups and invariants*, Chapter 3, pp. 11–33, after Poénaru;
-every step below is a target here, with the locator of its statement and proof there.
+and Pflaum, Theorem 4.4.3, p. 163), for every Hilbert basis. Both forms are headlines of
+`Suggested.lean`, `exists_contDiff_eq_comp_hilbertMap` and `exists_contDiffOn_eq_comp_hilbertMap`.
+The second follows from the first by localization. For each orbit `K·x ⊆ U` take a smooth
+invariant cutoff `χ` supported in `U` and equal to `1` on an invariant open neighbourhood `U_x`
+of `K·x` (a bump averaged over `K`, using compactness of the orbit), and apply the global theorem
+to `χf`, extended by `0`, to get `F_x`. By §3.2, `σ(U_x)` is open in `σ(V)`; choose open
+`W_x ⊆ ℝᵏ` with `W_x ∩ σ(V) = σ(U_x)`, and glue the `F_x` with a partition of unity on
+`W = ⋃ W_x` subordinate to the `W_x`; on `σ(U)` every `F_x` that is used equals `f ∘ σ⁻¹`, since
+`σ` separates orbits. The lift need not extend to `ℝᵏ`: for the sign action on `ℝ ∖ {0}`, the
+invariant `1/x²` is `1/t` on `t > 0`, with no continuous extension to `t = 0`.
+
+The proof is Schwarz's as presented in Michor, *Isometric actions of Lie groups and invariants*,
+Chapter 3, pp. 11–33, after Poénaru; every step below is a target here, with the locator of its
+statement and proof there.
 
 *Reduction to a compact Lie group.* The group `K` is any compact group acting continuously through
 `ρ : K → GL(V)`. Its image `ρ(K)` is compact, hence closed in `GL(V)`, hence an embedded Lie
@@ -566,9 +606,12 @@ Route:
 
 1. *Reductions.* By §3.3(3), `σ*C∞(ℝᵏ)` is dense in `C∞(V)^K`, so the claim is that it is closed
    (Michor, 3.7(3), p. 16). The statement does not depend on the Hilbert basis, since any two are
-   polynomial in each other, and the generators may be taken homogeneous of positive degree
-   (3.7(4), p. 16). By §3.3(2) and Borel's lemma it suffices to show that every invariant function
-   flat at `0` is `F ∘ σ` with `F` flat at `0` (Lemma 3.11, pp. 17–18).
+   polynomial in each other: a lift for one composed with the change of generators is a lift for
+   the other, and for the open version the domain of the lift is replaced by its inverse image
+   under the change of generators. So the generators may be taken homogeneous of positive degree
+   (3.7(4), p. 16), as in the rest of the route. By §3.3(2) and Borel's lemma it suffices to show
+   that every invariant function flat at `0` is `F ∘ σ` with `F` flat at `0` (Lemma 3.11,
+   pp. 17–18).
 2. *Fixed vectors as parameters* (Lemma 3.10, p. 17). Write `V = E ⊕ W` with `E = V^K` and
    `W = E^⊥`, whose only fixed vector is `0`; the coordinates of `E` with a Hilbert basis `σ_W` of
    `W` form a Hilbert basis of `V`. If `σ_W*` maps `C∞(ℝᵐ)` onto `C∞(W)^K`, then `(id_E, σ_W)*`
@@ -604,7 +647,15 @@ Route:
    infinite order on a compact set, the equivalence on a 1-regular compact set of the Whitney jet
    norms with the sup norms of the derivatives (3.4–3.5, pp. 13–15, after Tougeron), and the
    multivariate Faà di Bruno formula (3.6, pp. 15–16; Mathlib `HasFTaylorSeriesUpToOn.comp`).
-   Whitney's extension theorem is §3.3(4).
+   Whitney's extension theorem is §3.3(4). Two steps of the source's proof need repair. In the
+   proof that `L = B([−1, 1] × Δ)` is 1-regular (p. 22), the rescaled coordinates `s^{−dᵢ/2} y'ᵢ`
+   are undefined when `t' = 0`; there `y' = 0`, and the segment from `(t, y')` to `(t', y')` lies
+   on the axis `ℝ × {0}`, which meets `L` in `[0, 1] × {0}`. The final `H` of p. 24, defined
+   piecewise as the Whitney extension on `B([−1, 1] × σ(S^{n−1}))` and as `h ∘ B⁻¹` outside, is not
+   smooth as stated; instead put `H' = χ H + (1 − χ) h ∘ β₀`, where `β₀(t, y) = (t^{1/2},
+   (t^{−dᵢ/2} yᵢ)ᵢ)` for `t > 0` and `χ` is a smooth function of the first coordinate, `1` for
+   `t ≤ 1/2` and `0` for `t ≥ 1`. On `B(ℝ × σ(S^{n−1}))` with `1/2 ≤ t ≤ 1` both `H` and `h ∘ β₀`
+   have the prescribed values, so `B*H' = h` on `ℝ × σ(S^{n−1})`, and `H'` is flat at `0`.
 4. *Induction on the group* (3.15–3.21, pp. 25–32). Order compact Lie groups by dimension and then
    by number of components, and assume the theorem for all smaller groups and all their
    representations, and that `V^K = 0`. *Key lemma* (3.15, p. 25): `σ*C∞(ℝᵏ ∖ {0})` is
@@ -643,8 +694,16 @@ Route:
    take open sets `Uₚ ⊆ ℝᵏ ∖ {0}` with `Uₚ ∩ σ(V) = σ(K·S)` and the local solutions on them, and
    glue with a partition of unity on `ℝᵏ ∖ {0}` subordinate to the `Uₚ` and to the complement of
    the closed set `σ(V)`, using that `σ` is proper and separates orbits.
-   Corollary 3.16 (pp. 25–26, with (a)–(c) for the factor `C∞(ℝ; 0)`), the polar coordinates of
-   step 3, and Lemma 3.21 (p. 32) then show that every invariant function flat at `0` is `F ∘ σ`
+   *Corollary 3.16* (pp. 25–26) applies (a)–(c) to `C∞(S^{n−1})`, which is not an open subset of a
+   Euclidean space; pass through open sets instead. For `h` on `ℝ × S^{n−1}`, flat along
+   `0 × S^{n−1}` and `K`-invariant, pull back along `(t, x) ↦ (t, x/|x|)` to `ℝ × (V ∖ {0})`. By
+   the key lemma and (a)–(c), with `X = ℝ` carrying the flat factor `C∞(ℝ; 0)` and `Y` the open
+   sets `V ∖ {0}` and `ℝᵏ ∖ {0}`, the pullback is `H ∘ (id × σ)` with `H` on `ℝ × (ℝᵏ ∖ {0})`
+   flat along `0 × (ℝᵏ ∖ {0})`. Since `V^K = 0`, `σ(S^{n−1})` is a compact set not containing `0`;
+   multiply `H` by a cutoff in the `ℝᵏ` variable that is `1` near `σ(S^{n−1})` and supported away
+   from `0`, restrict to `ℝ × σ(S^{n−1})`, and for the `A`-invariant form (b) average over `A`.
+   Flatness is preserved throughout. This, the polar coordinates of step 3, and Lemma 3.21
+   (p. 32) then show that every invariant function flat at `0` is `F ∘ σ`
    with `F` flat at `0`, which by steps 1–2 proves the theorem for `K` (p. 32).
 
 *Needs:* §1.2, §3.2, §3.3; SmoothBundlesConnections §B1.4; NoncommutativeGeometry §N1.Tensor;
@@ -775,7 +834,8 @@ and closed-subgroup theorem.
 Throughout, `(M, ω)` is a symplectic manifold (Tau Ceti `TauCeti.SmoothTwoForm`, closed and
 nondegenerate), `G` acts properly by symplectomorphisms with equivariant momentum map `μ`
 (Tau Ceti's `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), `Z = μ⁻¹(0)`, `ρ : M → M/G` is the
-orbit map and `M₀ = Z/G`.
+orbit map and `M₀ = Z/G`. §4.1 uses less: a smooth proper action and an equivariant momentum map
+for a smooth two-form, nondegenerate or not, so that `Z` is closed and invariant.
 
 ### 4.1 The reduced differential space
 
@@ -800,12 +860,14 @@ one, glued with an invariant partition of unity on `M/G` (§§1.2, 3.5, as in th
 Arms–Cushman–Gotay, Proposition 2, pp. 39–40). So the local definition of §1.1 agrees with the
 global one of Arms–Cushman–Gotay, Appendix, p. 49, where a function on a subvariety is smooth when
 it is the restriction of a single smooth function. Conclude that `M₀` is a locally closed
-subcartesian space (§§1.2, 3.5). With `M₀` Hausdorff and second countable, this is the headline
-`exists_sikorskiSpace_reducedSmoothFunctions` of `Suggested.lean`: a Sikorski structure on `Z/G`
-whose smooth functions are exactly `reducedSmoothFunctions 0`, are exactly the functions locally
-induced by smooth invariant functions, and admit locally closed charts. The
-orbit space `M/G` with the bracket of invariant functions is a Poisson differential space (§2.2,
-quotients).
+subcartesian space (§§1.2, 3.5). None of this uses nondegeneracy or closedness of `ω`: for the
+trivial group acting on `ℝ²` with `ω = 0` and `μ = 0`, `M₀` is the plane with its standard
+structure. With `M₀` Hausdorff and second countable, this is the headline
+`exists_sikorskiSpace_reducedSmoothFunctions` of `Suggested.lean`, stated in that generality: a
+Sikorski structure on `Z/G` whose smooth functions are exactly `reducedSmoothFunctions 0`, are
+exactly the functions locally induced by smooth invariant functions, and admit locally closed
+charts. The orbit space `M/G` with the bracket of invariant functions is a Poisson differential
+space (§2.2, quotients).
 
 *Needs:* §1.2, §2.2, §3.5; Tau Ceti
 `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.reducedSmoothFunctions`,

@@ -131,7 +131,9 @@ theorem exists_finset_isHomogeneous_generators_of_isInvariantPoly
         ∀ q, IsInvariantPoly ρ q → q ∈ Algebra.adjoin ℝ (s : Set (MvPolynomial (Fin n) ℝ)) := by
   sorry
 
-/-- The **Hilbert map** `x ↦ (σ₁(x), …, σₖ(x))` of a family of polynomials (Conventions 7). -/
+/-- The **Hilbert map** `x ↦ (σ₁(x), …, σₖ(x))` of a family of polynomials (Conventions 7). The
+theorems below hold for every finite family generating the invariant polynomials, homogeneous or
+not; homogeneity is needed only inside the proofs. -/
 def hilbertMap {n k : ℕ} (σ : Fin k → MvPolynomial (Fin n) ℝ) (x : Fin n → ℝ) : Fin k → ℝ :=
   fun i ↦ MvPolynomial.eval x (σ i)
 
@@ -278,7 +280,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-- **The singular reduced space is a locally closed subcartesian space whose smooth functions
 are the reduced algebra** (§4.1; Arms–Cushman–Gotay, Proposition 2, pp. 39–40): for a proper
-action with equivariant momentum map, `M₀ = μ⁻¹(0)/G` carries a differential structure whose
+action with an equivariant momentum map of a smooth two-form `σ`, nondegenerate or not,
+`M₀ = μ⁻¹(0)/G` carries a differential structure whose
 smooth functions are Tau Ceti's `reducedSmoothFunctions 0`, and are exactly the functions that are
 near each point induced by a smooth invariant function on `M`; `M₀` is Hausdorff and second
 countable and has charts onto locally closed subsets of some `ℝⁿ`. -/
