@@ -21,7 +21,9 @@ the openness of such a subgroup in another (0.2(ii)); `p`-Sylow subgroups of the
 group of an `ℓ`-adic field are of `p`-decomposition type (0.3(a)); the absolute Galois group of a
 `p`-adic field has no closed subgroup of `p`-decomposition type (0.4, for `κ' = κ̄`); the recovery of
 the decomposition groups at `S` when `S` almost contains `cs(M/K)` (1.5); Theorem A (5.1); and
-Theorem B in its symmetric form (9.4), with the sets `P_S` and `cs(K/ℚ)` of rational primes.
+Theorem B in its symmetric form (9.4), with the sets `P_S` and `cs(K/ℚ)` of rational primes, and in
+its density form (9.5), with the Galois closures in `AlgebraicClosure ℚ` as
+`IntermediateField.normalClosure`.
 
 `K_S` is Tau Ceti's `RestrictedRamification.maxUnramifiedOutside K (AlgebraicClosure K) S`, and
 `G_{K,S}` its `galoisGroupS`. Primes of `K_S` are nonarchimedean `AbsoluteValue.Place`s, as in
@@ -38,11 +40,19 @@ Not stated here: the technical condition and Ivanov's Theorem 3.5 and Corollary 
 need `⟨⟨H⟩⟩_U` and supernatural indices of the cohomological argument; the local correspondence
 and its invariants (Layer 2), which need DecompositionGroupsOfNumberFields §4.2, not declared at the
 pin; the `ℤ_l`-ranks of Layers 3–4, which need IntegralIwasawaTheory §2.7a, not declared at the
-pin; Layers 7–8, and the forms 9.3 and 9.6 of Theorem B, whose hypothesis `(⋆_l)` asks, for
-every `ℤ_l`-extension `K_∞/K`, that Frobenius elements generate an open subgroup of
-`Gal(K_∞K_{∞,0}/K)`; the pin has Tau Ceti's `ZpExtension` but not the cyclotomic `ℤ_l`-extension of
-a number field, nor Frobenius elements in an infinite abelian extension; and the density form
-(9.5), which needs the Galois closures of `K₁` and `K₂` in a common algebraic closure of `ℚ`.
+pin; Layers 7–8, which need the module `X_S` of IntegralIwasawaTheory §2.3 and, for the quotient
+`G_{K,S} ↠ Gal(K_∞/K)`, the inclusion `K_∞ ⊆ K_S` of a `ℤ_l`-extension [NSW, Prop. 10.3.20(ii)],
+neither declared at the pin; and the forms 9.3 and 9.6 of Theorem B, whose hypothesis `(⋆_l)` asks,
+for every `ℤ_l`-extension `K_∞/K`, that Frobenius elements generate an open subgroup of
+`Gal(K_∞K_{∞,0}/K)`.
+
+For `(⋆_l)` the pin has the cyclotomic `ℤ_l`-extension: with ambient field `AlgebraicClosure K`,
+`K_{∞,0}` is `TauCeti.cyclotomicZpExtension l K (AlgebraicClosure K)`, the fixed field of the
+torsion of `Gal(K(μ_{l^∞})/K)` inside `TauCeti.cyclotomicTower l K (AlgebraicClosure K)`, and
+`TauCeti.nonempty_zpExtension_cyclotomicZpExtension` makes it a `ZpExtension` of a number field
+`K`. What the pin lacks is the Frobenius element of a prime in an infinite abelian extension such
+as `K_∞K_{∞,0}/K`: it has the arithmetic Frobenius lifts `TauCeti.GaloisRep.frobeniusSet` in `G_K`,
+but not their restriction to such an extension as one element at each unramified prime.
 
 Suggested home: `TauCeti/NumberTheory/NumberField/Anabelian/RestrictedRamification/`.
 -/
@@ -174,6 +184,21 @@ theorem nonempty_ringEquiv_of_continuousMulEquiv_of_ratPrimesBelow
       (ratPrimesBelow K₁ S₁ ∩ splitRatPrimes K₁) 0)
     (h₂ : ¬ NumberField.Set.IsUpperDirichletDensityBound
       (ratPrimesBelow K₂ S₂ ∩ splitRatPrimes K₂) 0)
+    (σ : galoisGroupS K₁ (AlgebraicClosure K₁) S₁ ≃ₜ* galoisGroupS K₂ (AlgebraicClosure K₂) S₂) :
+    Nonempty (K₁ ≃+* K₂) :=
+  sorry
+
+/-- **Theorem B, density form (§9.5)** [Shimizu 2022, Thm. 5.8]. If
+`δ_sup(S₁) + δ_inf(S₂) > 2 − 1/[K̃₁K̃₂ : ℚ]`, where `K̃ᵢ` is the Galois closure of `Kᵢ` in `ℚ̄`, and
+`G_{K₁,S₁}` and `G_{K₂,S₂}` are isomorphic as topological groups, then `K₁` and `K₂` are
+isomorphic. The inequality is stated through one-sided bounds: some lower density bound `b` of
+`S₂` has `2 − 1/[K̃₁K̃₂ : ℚ] − b` not an upper density bound of `S₁`. This is equivalent, since
+`δ_inf(S₂)` is itself a lower bound and the upper bounds of `S₁` are the reals `≥ δ_sup(S₁)`. -/
+theorem nonempty_ringEquiv_of_continuousMulEquiv_of_density
+    (h : ∃ b : ℝ, NumberField.Set.IsLowerDirichletDensityBound S₂ b ∧
+      ¬ NumberField.Set.IsUpperDirichletDensityBound S₁
+        (2 - 1 / (Module.finrank ℚ ↥(IntermediateField.normalClosure ℚ K₁ (AlgebraicClosure ℚ) ⊔
+          IntermediateField.normalClosure ℚ K₂ (AlgebraicClosure ℚ)) : ℝ) - b))
     (σ : galoisGroupS K₁ (AlgebraicClosure K₁) S₁ ≃ₜ* galoisGroupS K₂ (AlgebraicClosure K₂) S₂) :
     Nonempty (K₁ ≃+* K₂) :=
   sorry

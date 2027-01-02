@@ -802,8 +802,13 @@ quotient `H' = Gal(F/K_∞)`; `X_S = H^{ab}` and `X_{S_l} = H'^{ab}`.
   abelian pro-`l` extension of `F` unramified outside `S` lies in `K_S(l)`, so `N` and
   `Gal(K_S/F)` have the same `H¹`. As `F_𝔭` is the maximal unramified pro-`l` extension of `K_𝔭`,
   `H¹(F_𝔭, ℚ_l/ℤ_l) = H¹(I_𝔭(l), ℚ_l/ℤ_l)`, with `I_𝔭(l)` the inertia group of `K_𝔭(l)/K_𝔭`.
-- *The sequence.* The five-term sequence in compact homology for `N ⊴ H` (IntegralIwasawaTheory
-  §2.4a) gives `H_2(H', ℤ_l) → (N^{ab})_{H'} → X_S → X_{S_l} → 0`. Dualizing the first item and
+- *The sequence.* The quotient `H'` is not procyclic in general, so take the five-term sequence of
+  ProfiniteCohomology §5.5 for `N ⊴ H` with trivial coefficients `ℚ_l/ℤ_l`,
+  `0 → H¹(H', ℚ_l/ℤ_l) → H¹(H, ℚ_l/ℤ_l) → H¹(N, ℚ_l/ℤ_l)^{H'} → H²(H', ℚ_l/ℤ_l) → H²(H, ℚ_l/ℤ_l)`.
+  Its Pontryagin dual, with `H¹(P, ℚ_l/ℤ_l)^∨ = P^{ab}` for a pro-`l` group `P` and
+  `(Y^{H'})^∨ = (Y^∨)_{H'}`, is `H_2(H', ℤ_l) → (N^{ab})_{H'} → X_S → X_{S_l} → 0`, where
+  `H_2(H', ℤ_l) = H²(H', ℚ_l/ℤ_l)^∨` by the compact comparison of IntegralIwasawaTheory §2.4a for
+  `H' ⊴ Gal(F/K)`, whose quotient is `Γ`. Dualizing the description of `H¹(N, ℚ_l/ℤ_l)` above and
   inducing from the decomposition groups identifies `(N^{ab})_{H'}` with `J`; so `J⁰` is the image
   of `H_2(H', ℤ_l)`.
 - *Finite generation.* By the procyclic Hochschild–Serre sequence of IntegralIwasawaTheory §2.4a for
@@ -829,7 +834,7 @@ conjecture for every `ℤ_l`-extension, which is open. The finite generation of 
 converse's place in §§7.2 and 7.5.
 
 *Needs:* §7.8; ArithmeticGaloisDuality §§R02.3.1, R02.4.4, R02.7.2; IntegralIwasawaTheory §§2.3,
-2.4a, 2.6; PadicMeasuresIwasawaAlgebras §5.2.
+2.4a, 2.6; PadicMeasuresIwasawaAlgebras §5.2; ProfiniteCohomology §5.5.
 
 **Checks.**
 
@@ -1372,9 +1377,15 @@ Proof.
   `δ_sup(P_{S₁^s}) ≤ 1/[K̃₁ : ℚ]` and `δ_inf(P_{S₂^s}) ≤ 1/[K̃₂ : ℚ]`, the inequality also gives
   `δ_sup(P_{S₁^s}) > 0` and `δ_inf(P_{S₂^s}) > 0`, and §9.4 applies.
 
+*Lean:* `nonempty_ringEquiv_of_continuousMulEquiv_of_density` (Thm. 5.8), with `K̃₁K̃₂` the join of
+the normal closures `IntermediateField.normalClosure ℚ K_i (AlgebraicClosure ℚ)`, and the inequality
+stated as: some lower density bound `b` of `S₂` has `2 − 1/[K̃₁K̃₂ : ℚ] − b` not an upper density
+bound of `S₁`.
+
 *Needs:* §9.4; StableSetsOfPrimes §0.3; Tau Ceti
 `NumberField.Chebotarev.hasDirichletDensity_splitCompletely`,
-`TauCeti.hasDirichletDensity_higherDegreePrimes`; Mathlib `HasDirichletDensity`.
+`TauCeti.hasDirichletDensity_higherDegreePrimes`; Mathlib `HasDirichletDensity`,
+`IntermediateField.normalClosure`.
 
 **Checks.**
 
@@ -1549,7 +1560,8 @@ It does not own:
   open subgroups), Layer 9 (`isDemushkin_marked_of_q_ne_two`).
 - LocalGaloisGroups Layers 1, 2 and 4: `H²(G_κ, 𝔽_p)`, inflation from `G_κ(p)`, the free/Demushkin
   dichotomy for `G_κ(p)`.
-- ProfiniteCohomology Layers 5 and 11: inflation–restriction and cohomological dimension.
+- ProfiniteCohomology Layers 5 and 11: inflation–restriction, the five-term sequence (§5.5, used
+  in §7.1) and cohomological dimension.
 
 ### From Mathlib and the rest of Tau Ceti
 
