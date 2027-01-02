@@ -31,6 +31,9 @@ import pathlib
 import re
 import sys
 
+sys.dont_write_bytecode = True      # importing the generator writes no `__pycache__`
+import gen_umbrella  # noqa: E402  (the README reader: `readme_text`)
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROADMAP_DIR = ROOT / "TauCetiRoadmap"
 DROPDOWN_TEMPLATES = [
@@ -83,9 +86,10 @@ def title_from_h1(area: str) -> str:
     and capitalize. This reproduces the curated root-README title exactly for
     most roadmaps, and gives a sensible starting point for the rest -- which a
     human can still shorten by hand, since the healer never rewrites a line
-    that already exists.
+    that already exists. The README is read as every script reads it, without
+    the anchors of section tags (`gen_umbrella.readme_text`).
     """
-    for line in (ROADMAP_DIR / area / "README.md").read_text().splitlines():
+    for line in gen_umbrella.readme_text((ROADMAP_DIR / area / "README.md").read_bytes()).splitlines():
         if line.startswith("# "):
             t = re.sub(r"(?i)^roadmap:\s*", "", line[2:].strip())
             return t[:1].upper() + t[1:] if t else area
