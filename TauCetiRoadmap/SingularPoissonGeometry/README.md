@@ -516,7 +516,8 @@ or not, prove:
 The first three items are `hilbertMap_eq_iff`, `isProperMap_hilbertMap` and
 `isClosedEmbedding_hilbertMap_quotient` of `Suggested.lean`, for the orbit relation of
 `linearAction ρ`. Two Hilbert bases are polynomial in each other, so separation, properness and
-the embedding transport between them (Michor, 3.7, p. 16).
+the embedding transport between them; Michor, Lemma 3.2(1)–(3), pp. 11–12, proves all three for
+any finite generating system.
 
 *Needs:* §3.1; Mathlib `ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints`;
 Tau Ceti `TauCeti.IsSemialgebraic`, `TauCeti.IsSemialgebraic.image_eval`,
@@ -834,40 +835,45 @@ and closed-subgroup theorem.
 Throughout, `(M, ω)` is a symplectic manifold (Tau Ceti `TauCeti.SmoothTwoForm`, closed and
 nondegenerate), `G` acts properly by symplectomorphisms with equivariant momentum map `μ`
 (Tau Ceti's `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), `Z = μ⁻¹(0)`, `ρ : M → M/G` is the
-orbit map and `M₀ = Z/G`. §4.1 uses less: a smooth proper action and an equivariant momentum map
-for a smooth two-form, nondegenerate or not, so that `Z` is closed and invariant.
+orbit map and `M₀ = Z/G`. The differential structure of §4.1 and its smooth functions use less:
+a smooth proper action and an equivariant momentum map for a smooth two-form, nondegenerate or not,
+so that `Z` is closed and invariant. Every bracket, from the Lie quotient in §4.1 on, uses the full
+hypotheses.
 
 ### 4.1 The reduced differential space
 
 Tau Ceti already has the reduced algebra at every value `c`, with no properness assumption. Let
 `Z_c = μ⁻¹(G·c)` be the preimage of the coadjoint orbit of `c`, Tau Ceti's
 `orbitPreimageSubMulAction c`, and `Z_c/G` its Mathlib `MulAction.orbitRel.Quotient` with the
-quotient topology. Then `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.reducedSmoothFunctions c`
-is the algebra of functions on `Z_c/G` induced by smooth invariant functions on `M`; its members
-are continuous (`continuous_of_mem_reducedSmoothFunctions`), and
-`levelVanishingLieIdealQuotientEquiv` identifies it with `C∞(M)^G / I_{Z_c}^G`, where
+quotient topology. Then `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.reducedSmoothFunctions c` is
+the algebra of functions on `Z_c/G` induced by smooth invariant functions on `M`; its members are
+continuous (`continuous_of_mem_reducedSmoothFunctions`), and, for `ω` symplectic and preserved by
+`G`, `levelVanishingLieIdealQuotientEquiv` identifies it with `C∞(M)^G / I_{Z_c}^G`, where
 `I_{Z_c}^G` is the ideal of invariant functions vanishing on `Z_c` (Arms–Cushman–Gotay, (3)–(5),
-p. 35; Sjamaar–Lerman, Example 1.11, p. 380). At `c = 0`, `Z_0 = Z` and `Z_0/G = M₀`. This
-section makes `M₀` a differential space and proves that its smooth functions are that algebra at
-`c = 0`.
+p. 35; Sjamaar–Lerman, Example 1.11, p. 380). At `c = 0`, `Z_0 = Z` and `Z_0/G = M₀`. This section
+makes `M₀` a differential space and proves that its smooth functions are that algebra at `c = 0`.
 
 Prove that `ρ(Z)` is closed in `M/G` and that `Z/G → ρ(Z)` is a homeomorphism, and give `M₀` the
-differential-subspace structure of `ρ(Z) ⊆ M/G` (§1.1). Prove that a function on `Z/G` is smooth
-for this structure exactly when it lies in `reducedSmoothFunctions 0`, and that the identification
+differential-subspace structure of `ρ(Z) ⊆ M/G` (§1.1). Prove that a function on `Z/G` is smooth for
+this structure exactly when it lies in `reducedSmoothFunctions 0`, and that the identification
 respects products. One direction is the definition of the subspace structure. For the other, a
-function that near each point is induced by a smooth invariant function is induced by a single
-one, glued with an invariant partition of unity on `M/G` (§§1.2, 3.5, as in the proof of
-Arms–Cushman–Gotay, Proposition 2, pp. 39–40). So the local definition of §1.1 agrees with the
-global one of Arms–Cushman–Gotay, Appendix, p. 49, where a function on a subvariety is smooth when
-it is the restriction of a single smooth function. Conclude that `M₀` is a locally closed
-subcartesian space (§§1.2, 3.5). None of this uses nondegeneracy or closedness of `ω`: for the
-trivial group acting on `ℝ²` with `ω = 0` and `μ = 0`, `M₀` is the plane with its standard
-structure. With `M₀` Hausdorff and second countable, this is the headline
-`exists_sikorskiSpace_reducedSmoothFunctions` of `Suggested.lean`, stated in that generality: a
-Sikorski structure on `Z/G` whose smooth functions are exactly `reducedSmoothFunctions 0`, are
-exactly the functions locally induced by smooth invariant functions, and admit locally closed
-charts. The orbit space `M/G` with the bracket of invariant functions is a Poisson differential
-space (§2.2, quotients).
+function that near each point is induced by a smooth invariant function is induced by a single one:
+if the invariant `Fᵢ` induces `f` on `ρ(Uᵢ ∩ Z)` and `(hᵢ)` is an invariant partition of unity
+subordinate to the invariant open cover `(Uᵢ)` (§§1.2, 3.5), then `Σ hᵢFᵢ` induces `f`, each local
+lift weighted once by its `hᵢ` (as in the proof of Arms–Cushman–Gotay, Proposition 2, pp. 39–40). So
+the local definition of §1.1 agrees with the global one of Arms–Cushman–Gotay, Appendix, p. 49,
+where a function on a subvariety is smooth when it is the restriction of a single smooth function.
+Conclude that `M₀` is a locally closed subcartesian space (§§1.2, 3.5). None of this uses
+nondegeneracy or closedness of `ω`: for the trivial group acting on `ℝ²` with `ω = 0` and `μ = 0`,
+`M₀` is the plane with its standard structure. With `M₀` Hausdorff and second countable, this is the
+headline `exists_sikorskiSpace_reducedSmoothFunctions` of `Suggested.lean`, stated in that
+generality: a Sikorski structure on `Z/G` whose smooth functions are exactly
+`reducedSmoothFunctions 0`, are exactly the functions locally induced by smooth invariant functions,
+and admit locally closed charts. For `ω` symplectic and preserved by `G`, the orbit space `M/G` with
+the bracket of invariant functions is a Poisson differential space (§2.2, quotients). Preservation
+is needed: `ℤ₂` acting on `(ℝ², dx ∧ dy)` by `(x, y) ↦ (x, −y)` is proper with the equivariant
+momentum map `μ = 0`, yet for the invariant functions `x` and `y²` the bracket `±2y` is not
+invariant.
 
 *Needs:* §1.2, §2.2, §3.5; Tau Ceti
 `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.reducedSmoothFunctions`,
