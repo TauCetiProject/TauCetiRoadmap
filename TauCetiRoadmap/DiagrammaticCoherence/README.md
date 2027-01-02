@@ -307,6 +307,64 @@ Tau Ceti's duals and pivotal structures (`TauCeti.rightDualFunctorMonoidal`,
 and pivotal functor comparisons and PivotalSpherical Layer 10's central
 equivalence with its fixed curl formula.
 
+### 0.4 Strictification of an arbitrary monoidal category
+
+For every monoidal category C, construct a strict monoidal category S(C) and
+a strong monoidal equivalence S(C) ≃ C. There are no field, linearity,
+semisimplicity, rigidity or finiteness hypotheses. This is the general
+strictification theorem, not only the strict word model of a free presentation
+in §2.1. Source: [EGNO] Definition 2.8.1 and Theorem 2.8.5.
+
+Use finite lists of objects of C as objects. Put E([])=𝟙 and
+E(X::s)=X⊗E(s), and define Hom(s,t)=Hom_C(E(s),E(t)), with composition and
+identities those of C. Construct natural coherence isomorphisms
+χ_(s,t):E(s++t)≅E(s)⊗E(t). The tensor of f:s→s′ and g:t→t′ is
+χ_(s,t).hom ≫ (f⊗g) ≫ χ_(s′,t′).inv. Tensor of objects is list concatenation;
+the unit is []. Prove bifunctoriality and all associativity/unit identities,
+including transports along list equalities.
+
+Strictness means object equalities (s++t)++u=s++(t++u), []++s=s and s++[]=s,
+with the associator and unitors equal to their corresponding `eqToIso` maps.
+Do not require these equalities to be definitional in Lean. State and prove
+the transported strict associativity and unit laws on arbitrary morphisms;
+identity structural maps after transport do not identify arbitrary morphisms.
+
+The evaluation functor is identity on each Hom and has tensorator χ⁻¹ and
+identity unit map. Its strong monoidal quasi-inverse sends X to [X] and f to
+ρ_X.hom ≫ f ≫ ρ_Y.inv. Construct its tensorator and both monoidal natural
+inverse comparisons, using the right unitor E([X])=X⊗𝟙≅X. Give the formulas
+for a strong monoidal functor F:C→D: applying F to each letter defines a
+strict monoidal S(F):S(C)→S(D), with a monoidal natural isomorphism
+E_D ∘ S(F) ≅ F ∘ E_C. Prove compatibility with identity and composition:
+S(G∘F) and S(G)∘S(F) agree on words and on morphisms after the specified
+evaluation comparisons. A braiding on C induces a braiding on S(C) for which
+E is braided. If C is right (left) rigid, S(C) is right (left) rigid, with
+the dual of a word the reversed word of chosen duals. Neither braiding nor
+rigidity is an assumption of the base theorem.
+
+For symmetric monoidal C, the transported symmetry gives the permutative
+strictification owned by StableHomotopyKTheory §4.23. Compare its
+left-parenthesised evaluation L with E by structural isomorphisms
+η_s:E(s)≅L(s). Construct the strict monoidal isomorphism between the two
+word models that is identity on words and sends f:E(s)→E(t) to
+η_s.inv ≫ f ≫ η_t.hom; prove compatibility with both evaluation functors
+and their symmetries. The symmetric word model and its group-completion
+applications remain owned by that section; the comparison identifies the
+two bracketing conventions rather than introducing a second library owner.
+
+*Needs:* Mathlib `MonoidalCategory`, `Functor.Monoidal`,
+`NatTrans.IsMonoidal`, `List.append_assoc`, `eqToIso` and
+`CategoryTheory.FreeMonoidalCategory.project`, `BraidedCategory`,
+`Functor.Braided` and `ExactPairing`; native structural coherence;
+StableHomotopyKTheory §4.23 for the symmetric word-model comparison only.
+
+**Checks.** Hom([],[]) is End_C(𝟙), not a singleton: for vector spaces over ℚ
+it contains distinct scalar maps 1 and 2. E([X]) is X⊗𝟙, so the inverse
+comparison is a unitor rather than an assumed equality. The result is not
+claimed skeletal; strictification and passage to a skeleton are different
+constructions (EGNO Remark 2.8.7).
+
+
 ### Examples
 
 Unary generators with the relations of a category recover the
@@ -316,7 +374,8 @@ nullary coupon still carries its label after word normalization.
 ### Dependencies
 
 Mathlib monoidal, braided and rigid APIs; TemperleyLieb Layer 2;
-PivotalSpherical Layers 0–2 and 10. No geometric coherence theorem is an
+PivotalSpherical Layers 0–2 and 10; StableHomotopyKTheory §4.23 for the
+symmetric word-model comparison only. No geometric coherence theorem is an
 input to the algebraic comparison.
 
 ## Layer 1: geometric diagrams, gluing and generic presentations (G0)
@@ -1280,6 +1339,119 @@ PivotalSpherical Layers 2 and 10 for closures; GeometricTopology Layer 4
 and KhovanovHomology G for the ordinary-knot normalization. Each evaluation
 row needs only its own structural target, not the stronger rows.
 
+## Layer 9: unframed, unoriented tangles
+
+### 9.1 The geometric category on nonnegative integers
+
+Construct the category of EGNO Example 2.3.14 (printed p.29), using the
+existing finite interval/circle incidence and geometric realization floor.
+Objects are nonnegative integers. A representative from `p` to `q` is a
+smooth embedding of a finite disjoint union of intervals and circles into
+`ℝ²×[0,1]`, taking boundary to the `p` fixed lower and `q` fixed upper
+points on `y=0`, and interior to interior. Allow cups, caps, disconnected
+components, closed circles and the empty representative. There are no
+coupons, orientations, winding labels or normal/framing fields.
+
+Record an explicit boundary bijection, and quotient by changes of domain
+parameterization (including orientation reversal and component permutation)
+and smooth isotopies through embeddings fixing those boundary points.
+Define this geometric equivalence independently of a presentation by local
+moves. Prove it is an equivalence relation and compare the incidence and
+embedded-image descriptions. Domain relabelling is not an extra mathematical
+orientation on a tangle.
+
+Construct vertical boundary-collar representatives and parametric collar
+straightening, with the endpoint-fixed and relative-subfamily conditions
+stated explicitly. In particular prove the comparison with the source's
+boundary-to-boundary/interior-to-interior presentation: do not silently add
+transversality, fixed tangent jets or fixed normal fields as extra axioms.
+Isotopies here fix the endpoints; ambient extension comparisons must retain
+the actual strip-confinement hypotheses, rather than requiring the entire
+boundary planes to be fixed without proof.
+
+Concatenate `T_{p,q} × T_{q,r} → T_{p,r}` by gluing vertical collars and
+rescaling the height coordinate. Give the explicit finite endpoint-gluing
+graph, suppress subdivision vertices, and retain every circle created by
+gluing. Prove independence of representatives, collar choices and height
+rescaling. Identity at `p` is the `p` vertical intervals. Prove category
+associativity and left/right identity on isotopy classes by the relative
+rescaling/gluing comparisons of the geometric floor. Include source/target,
+component and endpoint-matching formulas and the basic composition API.
+
+*Needs:* §§1.1–1.2 for interval/circle incidence, embedded realizations,
+collars, relative straightening, gluing and parameterization comparisons.
+
+Checks: no representatives exist when `p+q` is odd; `T_{0,0}` contains
+closed links of every component count, and its identity is the empty link.
+A cup `0→2` followed by a cap `2→0` creates a circle, not an identity
+or a deleted component. Gluing two identity intervals gives one interval.
+
+### 9.2 Side-by-side tensor and its coherence
+
+Construct the tensor of EGNO Example 2.3.14 and Exercise 2.3.15
+(printed p.29). Objects tensor by addition. For tangles
+`t : p→q` and `u : r→s`, use disjoint collared placement regions to
+construct `t⊗u : p+r→q+s`. Its lower boundary order is the `p` endpoints
+followed by the `r` endpoints, and its upper order is the `q` endpoints
+followed by the `s` endpoints. The right-hand placement shifts by `p` at
+the lower boundary and by `q` at the upper boundary; when `p≠q` a single
+constant horizontal translation cannot give both prescribed boundaries.
+Use the geometric floor's boundary-compatible varying placements.
+
+Prove independence of the representative, disjoint placement regions and
+collar/rescaling choices; identity tensor and composition interchange.
+Give the associator on `(p+r)+v = p+(r+v)` by the corresponding boundary
+identification and vertical identity strands, and the two unitors for the
+object `0`. Verify naturality, pentagon and triangle using the actual
+coherent relative comparisons among the disjoint placements. The empty
+tangle is the tensor unit's identity; a closed circle is a morphism
+`0→0`, not the unit object and not its identity.
+
+Include the tensor formulas for boundary matching and component count,
+the canonical `p`-strand tensor decomposition, and compatibility with
+the domain-parameterization/embedded-image comparison. This constructs
+the monoidal structure on the geometric quotient; no graphical coherence
+or free-ribbon theorem is assumed as its definition.
+
+*Needs:* §9.1; §1.1 for disjoint placement, gluing interchange and
+the coherent relative placement/rescaling comparisons.
+
+Checks: two disjoint vertical intervals have two components; tensoring
+two circles has two circular components. The tensor of a cap `2→0` and
+an identity `1→1` has lower right-hand shift `2` and upper shift `0`.
+The composite of cup and cap stays a circle after tensoring with the empty
+tangle; adding or erasing that circle fails the component formula.
+
+### 9.3 Forget orientation and framing from the ribbon model
+
+From the coupon-free framed oriented tangle category of §7.1, construct
+the strong monoidal functor to §§9.1–9.2. On objects it takes a signed
+boundary word to its length; on arrows it forgets the component orientations
+and normal fields, retaining the actual embedded interval/circle images.
+Give the tensorator, unit comparison, boundary formulas and compatibility
+with isotopy, composition, tensor and closure. Compare this functor with
+the framing-forgetful closed-link maps already used in §8.2.
+
+Every unframed unoriented representative has a lift after choosing an
+orientation and normal field on each component and the resulting signed
+boundary words. Prove existence using the actual normal-bundle/framing
+construction, with no prescribed incompatible signed words. Do not infer
+fullness for any fixed pair of source words from this varying-boundary
+lifting result. Prove that choices differing only in orientation or
+framing have the same underlying target arrow, and record the exact
+forgetful map on closed links.
+
+The functor is not faithful: the unknots with framing numbers `0` and `1`
+have the same unframed image but are not framed isotopic. It is not full:
+for a boundary word of two outward-oriented points, an unoriented cup is
+a target arrow from length `0` to length `2` but has no oriented cup lift
+with both those prescribed outward signs. Include the framed/unframed
+curl comparison. This is a forgetful comparison, not an equivalence of
+the geometric tangle categories or an unframed free-ribbon theorem.
+
+*Needs:* §§9.1–9.2; §7.1 for the coupon-free framed oriented model,
+its normal-field construction and framing/isotopy dictionary.
+
 ## Downstream consumers
 
 Representation categories such as those of QuantumGroups Q8 are concrete
@@ -1318,7 +1490,17 @@ result each source proves; a citation does not discharge this extension.
 
 ## Scope and ownership
 
-The six rows are the coherence endpoints. Symmetric/compact-closed coherence,
+The six rows are the coherence endpoints. Layer 9 separately owns the
+elementary unframed unoriented tangle category, its monoidal structure and
+the forgetful comparison from the coupon-free ribbon model. Its category
+and tensor constructions depend only on the geometric gluing floor; the
+comparison consumes the ribbon row. No existing coherence endpoint is
+made to depend on this elementary category. Section 0.4 additionally owns
+general monoidal strictification, independently of the geometric layers;
+the symmetric word model is StableHomotopyKTheory §4.23, with the explicit
+bracketing comparison of §0.4. The free word model of §2.1 is the full
+subcategory of S(P), for the presented category P, on lists of generating
+objects; it has the same tensor and structural maps. Symmetric/compact-closed coherence,
 independent balanced or traced coherence, spherical graphical coherence,
 Frobenius/surface-bordism presentations, higher categorical coherence and the
 higher tangle hypothesis are outside this roadmap. Balanced/ribbon definitions
@@ -1331,6 +1513,7 @@ planar and three-dimensional diagram applications.
 | --- | --- |
 | Mathlib `CategoryTheory/Monoidal/Free/{Basic,Coherence}` | Consume `FreeMonoidalCategory`, `project`, and the proved thin structural category. Add arbitrary morphism generators and geometric models; do not reprove structural Mac Lane coherence behind new names. |
 | Mathlib `CategoryTheory/Monoidal/{Functor,NaturalTransformation,Braided/*,Rigid/*}` | Consume strong monoidal functors, `NatTrans.IsMonoidal`, braidings, chosen duals, `ExactPairing` and mate maps. |
+| StableHomotopyKTheory §4.23 | Owns the symmetric word category with left-parenthesised evaluation and its strong symmetric monoidal evaluation equivalence; §0.4 consumes these only for the bracketing comparison. |
 | [PivotalSpherical, Layers 0–2, 7 and 10](../PivotalSpherical/README.md) | Owns double duals, pivotal structures/functors, traces, representation-category rigidity, balanced/ribbon structures and their algebraic relationships. This roadmap owns their free constructions and graphical coherence. The functor-level compatibility of the Drinfeld comparison is constructed in Layer 0.3 here. |
 | [GeometricTopology, Layers 1–4](../GeometricTopology/README.md) | Owns general manifold/embedding/isotopy foundations, knot presentations and braid groups. Its closed Reidemeister comparison is shared with Khovanov G. This roadmap constructs boundary- and coupon-labelled tangles and their Morse-word presentation against those same realization and isotopy definitions. |
 | [KhovanovHomology, G](../KhovanovHomology/README.md#g-plane-geometry-relative-extension-and-smooth-link-comparison) | Owns the common finite-dimensional relative jet/multijet general-position floor, relative ambient extension and finite-labelled smooth projection/Reidemeister comparison. Consume these in their shared manifold namespaces, independent of Khovanov complexes. G0 adds strip/boundary/coupon adapters, height/progressive constraints and framing sections; the closed coupon-free specialization compares with G's supported plane-event words and GT's presentations. |
@@ -1348,6 +1531,12 @@ strong-monoidal universal property. The other five presentation structures and
 the functor-level Drinfeld compatibility are extensions owned here.
 
 ## Exact supplier contracts
+
+**From TauCetiRoadmap.StableHomotopyKTheory.** Section 4.23 supplies the
+symmetric word category with left-parenthesised evaluation and its strong
+symmetric monoidal evaluation equivalence. Section 0.4 compares its
+bracketing and symmetry with the right-parenthesised model. This supplier
+is needed only for that comparison, not general monoidal strictification.
 
 **From Mathlib.** In `Mathlib/CategoryTheory/Monoidal/Free/Basic.lean`,
 `CategoryTheory.FreeMonoidalCategory.projectObj` and
@@ -1453,3 +1642,11 @@ One-parameter birth/death and coupon normal forms are Layer 1 targets here.
   projected traces, Morse functions on multiple-point/branch loci and the
   curve specialization. Use its method for G0; its unlabelled knot theorem
   does not itself supply the coupon/height/framing completeness required here.
+
+- [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
+  [*Tensor Categories*](https://bookstore.ams.org/surv-205), AMS, 2015,
+  Example 2.3.14 and Exercise 2.3.15, printed p.29: the unframed,
+  unoriented interval/circle tangle category and its monoidal structure;
+  Definition 2.8.1 and Theorem 2.8.5, printed p. 36, and Remark 2.8.7,
+  printed p. 39: general monoidal strictification and its distinction from
+  a skeleton.
