@@ -7,7 +7,8 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.Basic
 This file is not the roadmap: the roadmap is `README.md`. It states the roadmap's headline
 theorems against the pinned Mathlib and Tau Ceti APIs, each with `sorry`, together with the
 definitions they need; every definition has a real body. Every headline theorem of the README is
-statable at the pins and is stated here. The README's remaining targets, API lists and Checks are
+statable at the pins and is stated here, except those of 6.4, which `CayleyStepStability.lean`
+states with proofs. The README's remaining targets, API lists and Checks are
 not restated.
 
 Suppliers used by the README and not restated here: Mathlib `IsIntegralCurveOn`, `gronwallBound`,
