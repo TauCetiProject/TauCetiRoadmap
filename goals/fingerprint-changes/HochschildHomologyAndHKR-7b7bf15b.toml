@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "HochschildHomologyAndHKR"
+kind = "editorial"
+fp_rule = 1
+sections = 61
+digest = "7b7bf15b1bbc278b80d071c3c09e719c32155182d7124b47259dc361ba158cce"
+note = "The opening material describes the new arithmetic layer. The requirements of the existing sections are unchanged."
