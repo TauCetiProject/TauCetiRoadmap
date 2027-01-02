@@ -1,0 +1,43 @@
+# Review repairs to pull request #6879 (Taft convention, §§7.3a-7.3b). Layer 7's Dependencies
+# paragraph gains Layer 1, which §7.3a already cites on its *Needs:* line, and the References list
+# gains the EGNO entry that §7.3a's locator needs. Neither changes what any section must prove.
+
+[[section]]
+key = "HopfologicalAlgebra.Layer7"
+from_fp = "b1ded9767179"
+to_fp = "57c37028cf94"
+fp_rule = 1
+kind = "editorial"
+note = "Layer 1 added to the Dependencies paragraph; it was already cited by §7.3a's *Needs:* line"
+
+[[section]]
+key = "HopfologicalAlgebra.7.1"
+from_fp = "e2fea3cc104e"
+to_fp = "2e2ae834eae6"
+fp_rule = 1
+kind = "editorial"
+note = "only through the layer's Dependencies paragraph; §7.1's own text and suppliers are unchanged"
+
+[[section]]
+key = "HopfologicalAlgebra.7.2"
+from_fp = "115852e6cc99"
+to_fp = "0b43ece86be9"
+fp_rule = 1
+kind = "editorial"
+note = "only through the layer's Dependencies paragraph; §7.2's own text and suppliers are unchanged"
+
+[[section]]
+key = "HopfologicalAlgebra.7.3"
+from_fp = "9050f28fd280"
+to_fp = "3dd097a4b6c1"
+fp_rule = 1
+kind = "editorial"
+note = "only through the layer's Dependencies paragraph; §7.3's own text and suppliers are unchanged"
+
+[[section]]
+key = "HopfologicalAlgebra.1640006"
+from_fp = "e15d98214c2d"
+to_fp = "83dd7b2e5009"
+fp_rule = 1
+kind = "editorial"
+note = "the References list, keyed by the article number ending the Khovanov entry; one bibliography entry (EGNO, Tensor Categories) added for the locator §7.3a already cites"
