@@ -448,6 +448,44 @@ not assumed finite. *Needs:* `ContinuousLinearMap.isOpenMap_of_isTate` (§1.2)
 for a presentation `R^n→M`, `TauCeti.Huber.IsTateRing.isModuleTopology`,
 `LinearEquiv.exists_norm_bounds_of_module_finite`, Mathlib `IsModuleTopology`.
 
+### 1.5 Shear form of orthogonalisation
+
+Let `K` be a complete ultrametric normed field and `E` an ultrametric seminormed `K`-space. For
+`C≥1`, a finite family `b` of `E` is `C`-orthogonal if `‖a_i‖‖b_i‖≤C‖Σ_j a_j b_j‖` for all scalars
+`a` and every `i`, that is `TauCeti.IsTOrthogonalFamily K (1/C) b`. A shear of a finite family
+`x=(x_1,…,x_m)` is a family `y` with each `y_i−x_i` in the span of the `x_j` with `j<i`.
+
+Target: (a) for every `C>1`, every finite family of `E` has a `C`-orthogonal shear, and an initial
+segment of the family that is `C′`-orthogonal for some `C′<C` can be kept unchanged; (b) if `K` is
+spherically complete (`TauCeti.SphericallyCompleteSpace`), `C=1` is allowed: every finite family has
+a `1`-orthogonal shear, keeping any initial segment that is `1`-orthogonal; (c) a shear of a basis
+is a basis, the change of basis being unitriangular, with the same initial spans. This extends the
+orthogonal bases of §1.3 to the form in which a given family is changed by a unitriangular matrix,
+and to spherically complete fields.
+
+Route: induction on the length. Given a shear `y_1,…,y_(i−1)` of the first `i−1` vectors with
+constant `D`, choose `z` in their span with `‖x_i−z‖` at most `λ` times the distance from `x_i` to
+that span, for some `λ>1` (a finite-dimensional span is closed modulo the vectors of norm `0`, so a
+distance `0` is attained), and put `y_i=x_i−z`. For a combination `s` of the earlier `y_j`,
+`‖a_iy_i+s‖≥‖a_i‖·dist(y_i,span)≥λ⁻¹‖a_iy_i‖`, and then `‖s‖≤λ‖a_iy_i+s‖` by the ultrametric
+inequality, so the new family is `λD`-orthogonal; the factors `λ` are chosen with product times the
+constant of the kept segment below `C`. Over a spherically complete `K` the distance is attained
+(`Submodule.exists_infDist_eq_dist_of_sphericallyComplete`, in the separation quotient when `E` is
+only seminormed), and `TauCeti.IsTOrthogonalFamily.finCons` keeps the constant `1`. For `C>1` and
+no kept segment, `TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq` gives a family with the
+same initial spans; dividing each member by its coefficient at `x_i`, and taking `0` where `x_i`
+lies in the span of the earlier vectors, gives a shear with the same constant. *Needs:*
+`TauCeti.IsTOrthogonalFamily`, `TauCeti.IsTOrthogonalFamily.finCons`,
+`Submodule.exists_infDist_eq_dist_of_sphericallyComplete`,
+`TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`, `TauCeti.SphericallyCompleteSpace`.
+
+**Checks.**
+
+- Over `ℚ_p` with the max norm on `ℚ_p²`, `x=((1,1),(1,1+p))` is not `1`-orthogonal:
+  `‖x_2−x_1‖=‖p‖<1=‖x_1‖`. Its shear `y=((1,1),(0,p))` is: `‖a_1y_1+a_2y_2‖` is
+  `max(‖a_1‖,‖a_1+a_2p‖)≥max(‖a_1‖,‖a_2p‖)`.
+- A `1`-orthogonal family is its own shear for every `C≥1`, and (a) and (b) keep it.
+
 ### Examples
 
 **Checks.**
@@ -1685,6 +1723,10 @@ and [LWX] §§2–3, Lemma 3.15.
   | §5.3, clause 4 | §5.3, the Amice-coordinate comparison |
   | §5.3, clause 5 | §5.3, `TauCeti.measureFun` in the pinned library, with the targets separation by weights and specialisation of measure functions |
 
+- ResolutionInPositiveCharacteristicPartIV §8.2 consumes §1.5(b), the shear
+  form of orthogonalisation with `C=1` over a spherically complete field, in its
+  clause (v).
+
 ## Scope and ownership
 
 | Area | In the pinned library | Targets here | Owned elsewhere |
@@ -1730,6 +1772,7 @@ each section; a section's remaining targets consume exactly these declarations.
 | §0.4 | `TauCeti.NormedRing.IsTate`, `TauCeti.NormedRing.IsTate.isTateRing`, `TauCeti.NormedRing.PseudoUniformizer.logGauge`, `TauCeti.Huber.tateGauge`, `TauCeti.Huber.exists_tateSeminorm` | `Analysis/Normed/Ring/PseudoUniformizer.lean`, `Analysis/Normed/Ring/LogGauge.lean`, `RingTheory/Huber/TateGauge/Basic.lean`, `RingTheory/Huber/TateGauge/UnitBall.lean` |
 | §§1.1–1.2 | `ContinuousLinearMap.ringOpNorm`, `ContinuousLinearMap.le_ringOpNorm`, `ContinuousLinearMap.exists_preimage_norm_le_of_isTate`, `TauCeti.NormedRing.IsTate.banach_steinhaus` | `Analysis/Normed/Operator/RingOpNorm.lean`, `Analysis/Normed/Operator/RingOpNorm/{Banach,OpenMapping,UniformBoundedness}.lean` |
 | §§1.3–1.4 | `TauCeti.exists_basis_isTOrthogonalFamily`, `TauCeti.Huber.IsTateRing.isModuleTopology`, `LinearEquiv.exists_norm_bounds_of_module_finite` | `Analysis/Normed/Module/Bases/CountableType.lean`, `RingTheory/Huber/OpenMapping.lean`, `Analysis/Normed/Module/Finite/Basic.lean` |
+| §1.5 | `TauCeti.IsTOrthogonalFamily`, `TauCeti.IsTOrthogonalFamily.finCons`, `Submodule.exists_infDist_eq_dist_of_sphericallyComplete`, `TauCeti.exists_isTOrthogonalFamily_span_image_Iio_eq`, `TauCeti.SphericallyCompleteSpace` | `Analysis/Normed/Module/Bases/{TOrthogonal,Orthogonal,CountableType}.lean`, `Topology/MetricSpace/SphericallyComplete.lean` |
 | §§2.1–2.3 | `ZeroAtInftyContinuousMap.linearCombinationEquiv`, `TauCeti.exists_isOrthonormalBasis_iff`, `TauCeti.hasPr_iff_forall_exists_comp_eq_id`, `TauCeti.isONable_iff_free_residueModule` | `Topology/ContinuousMap/ZeroAtInfty/LinearCombination.lean`, `Analysis/Normed/Module/Bases/{Orthonormal,PotentiallyONable,ResidueBasis,DiscreteNorm}.lean` |
 | §2.4 | `TauCeti.exists_isTOrthogonalBasis_of_dense_span`, `TauCeti.exists_continuousLinearEquiv_prod_of_countableType`, `TauCeti.Huber.BanachModule.CompletedTensor` | `Analysis/Normed/Module/Bases/{CountableType,ModelSpace,Splitting}.lean`, `RingTheory/Huber/BanachModule/CompletedTensor.lean` |
 | §§2.5–2.7 | `ZeroAtInftyContinuousMap.toLpInftyDual`, `ContinuousLinearMap.matrixCoeff`, `Submodule.exists_finset_norm_le`, `Matrix.toZeroAtInftySMulLinearIsometryEquiv` | `Topology/ContinuousMap/ZeroAtInfty/{UltrametricDual,Matrix,FiniteCoordinates,Triangular}.lean` |
