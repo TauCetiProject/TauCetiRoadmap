@@ -840,7 +840,10 @@ Other roadmaps and libraries own:
   closedness (CountableStructureSpaces §1.2, on Tau Ceti's relational configurations). §0.1
   consumes the closedness, and §0.3 compares `BinRel` with the configurations of the order
   language;
-- Ramsey numbers and Hales–Jewett numbers (RamseyNumbers, ArithmeticRamseyTheory);
+- Ramsey numbers and Hales–Jewett numbers (RamseyNumbers, ArithmeticRamseyTheory), and Ramsey
+  numbers of non-complete graphs (GraphRamseyNumbers). That roadmap counts non-induced copies
+  only. The existence of induced Ramsey graphs follows from §2.4 by forgetting the order, and no
+  roadmap targets induced Ramsey numbers;
 - natural extensions of measure-preserving endomorphisms: the history space, its shifts, the
   history law and its uniqueness (ClassicalErgodicTheory §0.7, in Tau Ceti). §1.6 works on that
   carrier.
