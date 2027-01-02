@@ -30,9 +30,11 @@ codes is a target. The main theorems are these.
   average error probability of codes for words of length `n` with at least `exp (n R)` messages
   stays above a positive constant for all large `n`.
 
-The entropy of a random variable with finitely many values and the finite mutual information
-come from the roadmap ProbabilisticAndMetricNumberTheory; the mutual information of an input law
-and a channel is that finite mutual information, evaluated on the joint law of input and output.
+The entropy of a random variable with finitely many values comes from Tau Ceti
+(`TauCeti.labelEntropy`, the finite-label entropy of the roadmap
+ProbabilisticAndMetricNumberTheory) and the finite mutual information from that roadmap; the
+mutual information of an input law and a channel is that finite mutual information, evaluated on
+the joint law of input and output.
 Fano's inequality, which drives the converse, comes from the roadmap EntropyAndSourceCoding.
 Mathlib supplies Markov kernels, of which channels are the matrices, the binary entropy, product
 measures and Chebyshev's inequality. The combinatorial bounds on codes in Hamming space are the
@@ -63,9 +65,10 @@ both halves of the coding theorem, and uses Layers 1 and 2.
   `p a · W a b` on `(a, b)`. Mutual information is `channelMutualInformation p W`, the finite
   mutual information `finiteMutualInformation μ X Y = H(X) + H(Y) − H((X, Y))` of the two
   coordinates `X = Prod.fst` and `Y = Prod.snd` under `μ = jointMeasure p W`, where `H` is the
-  finite-label entropy `labelEntropy`. Both definitions are those of
-  ProbabilisticAndMetricNumberTheory §5.1a and §5.2, copied into `Suggested.lean` with that
-  citation; no second mutual information is defined.
+  finite-label entropy `TauCeti.labelEntropy` of Tau Ceti, the entropy of
+  ProbabilisticAndMetricNumberTheory §5.1a. `finiteMutualInformation` is the definition of
+  ProbabilisticAndMetricNumberTheory §5.2, copied into `Suggested.lean` with that citation; no
+  second mutual information is defined.
 - **Information density.** `outputLaw p W b = ∑ a, p a · W a b` is the output law `q`, and
   `informationDensity p W a b = log (W a b / q b)`. Where `p a · W a b > 0` also `q b > 0`, so
   the density is the logarithm of a positive number there; elsewhere Mathlib's conventions
@@ -94,8 +97,8 @@ both halves of the coding theorem, and uses Layers 1 and 2.
 ### 1.1 The joint law, mutual information and information density
 
 Define `IsChannel`, `jointMeasure`, `channelMutualInformation`, `outputLaw` and
-`informationDensity` as in the conventions, with `labelEntropy` and `finiteMutualInformation`
-copied from ProbabilisticAndMetricNumberTheory §5.1a and §5.2. Prove
+`informationDensity` as in the conventions, with `finiteMutualInformation` copied from
+ProbabilisticAndMetricNumberTheory §5.2 and built on Tau Ceti's `TauCeti.labelEntropy`. Prove
 `channelMutualInformation_eq_sum`: for a channel `W` and nonnegative weights `p`,
 
 `I(p, W) = ∑ a, ∑ b, p a · W a b · i(a; b)`,
@@ -145,7 +148,8 @@ nonnegativity and `I = H(X) − H(X | Y)`); Mathlib `MeasureTheory.Measure.dirac
 `ENNReal.toReal_ofReal`, `Real.negMulLog_mul`, `Real.continuous_negMulLog`,
 `ProbabilityTheory.IsMarkovKernel`, `MeasureTheory.Measure.compProd`,
 `MeasureTheory.Measure.compProd_apply_prod`, `PMF.ofFintype`; Tau Ceti
-`ProbabilityTheory.Kernel.toMatrix`, `ProbabilityTheory.Kernel.ofPMF`. (Proved here.)
+`TauCeti.labelEntropy`, `ProbabilityTheory.Kernel.toMatrix`, `ProbabilityTheory.Kernel.ofPMF`.
+(Proved here.)
 
 ### 1.2 Concavity in the input law
 
@@ -260,7 +264,7 @@ ProbabilisticAndMetricNumberTheory §5.1a and §5.2; Mathlib `MeasureTheory.Meas
 `MeasureTheory.Measure.compProd_apply_prod`, `PMF.ofFintype`,
 `Real.concaveOn_negMulLog`, `Metric.isCompact_of_isClosed_isBounded`,
 `IsCompact.image_of_continuousOn`, `IsCompact.sSup_mem`, `Fintype.prod_sum`, `Real.binEntropy`,
-`Real.binEntropy_two_inv`, `Real.binEntropy_le_log_two`; Tau Ceti
+`Real.binEntropy_two_inv`, `Real.binEntropy_le_log_two`; Tau Ceti `TauCeti.labelEntropy`,
 `ProbabilityTheory.Kernel.toMatrix`, `ProbabilityTheory.Kernel.ofPMF`. No other layer.
 
 ## Layer 2: codes for one use of a channel
@@ -476,31 +480,36 @@ the binary erasure channel with `ε = 1/2` at rate `log 2`.
 
 ## Scope and ownership
 
-This roadmap owns the statements above: channels on finite alphabets as matrices, their joint
-law with an input law, the information density, capacity with its concavity, attainment and
+This roadmap states the following for Tau Ceti: channels on finite alphabets as matrices, their
+joint law with an input law, the information density, capacity with its concavity, attainment and
 tensorization, the capacities of the binary symmetric and erasure channels, codes with their
 largest and average error probabilities, Feinstein's and Shannon's bounds, the weak converse, the
-finite-blocklength bound and both halves of the noisy-channel coding theorem.
+finite-blocklength bound and both halves of the noisy-channel coding theorem. Several of these
+statements are proved outside Tau Ceti in another setting; see Prior formalization below.
 
 Stated by roadmaps on main and consumed here:
 
 - ProbabilisticAndMetricNumberTheory §5.1a defines the finite-label entropy and conditional
   entropy, with the chain rule, the bounds `0 ≤ H(X) ≤ log |A|` and additivity for independent
-  labels; the paragraph on finite mutual information in its §5.2 defines
+  labels; these are in Tau Ceti (see From Tau Ceti), and `Suggested.lean` imports Tau Ceti's
+  `TauCeti.labelEntropy`. The paragraph on finite mutual information in its §5.2 defines
   `I(X, Y) = H(X) + H(Y) − H((X, Y))` and proves symmetry, `I = H(X) − H(X | Y)` and
   nonnegativity. The mutual information of an input law and a channel is this finite mutual
-  information of the two coordinates under the joint law; the two definitions are copied into
-  `Suggested.lean` with that citation, and none of the facts is restated.
+  information of the two coordinates under the joint law; the definition of finite mutual
+  information is copied into `Suggested.lean` with that citation, and none of the facts is
+  restated.
 - MathematicalStatisticsNonparametric §2.4 (Fano's method) defines `mutualInfoUniform`, the
   average Kullback–Leibler divergence of a finite family of laws from their mixture, valued in
   `ℝ≥0∞` on an arbitrary measurable space: the mutual information between a uniformly
-  distributed index and an observation. For the laws `V (c.enc m)` of a code on a finite output
-  alphabet it is the quantity `I(U; Y)` of the route of 2.4, here computed as a finite mutual
-  information and never defined a second time. Its `fano_average` bounds the average error of
-  every randomized decoder through `(1 − Pₑ) log M ≤ I(U; Y) + log 2` for `M ≥ 2`. The weak
-  converse 2.4 is a different statement: it has `h(Pₑ)` in place of `log 2` and the capacity in
-  place of `I(U; Y)`, holds for every `M`, and is proved from Fano's inequality of
-  EntropyAndSourceCoding. Nothing of §2.4 is used here, and nothing here is used there.
+  distributed index and an observation. It is in Tau Ceti as `TauCeti.mutualInfoUniform`, with
+  `TauCeti.fano_average`, in `TauCeti/Statistics/Minimax/Fano.lean`. For the laws
+  `V (c.enc m)` of a code on a finite output alphabet it is the quantity `I(U; Y)` of the route
+  of 2.4, here computed as a finite mutual information and never defined a second time. Its
+  `fano_average` bounds the average error of every randomized decoder through
+  `(1 − Pₑ) log M ≤ I(U; Y) + log 2` for `M ≥ 2`. The weak converse 2.4 is a different
+  statement: it has `h(Pₑ)` in place of `log 2` and the capacity in place of `I(U; Y)`, holds
+  for every `M`, and is proved from Fano's inequality of EntropyAndSourceCoding. Nothing of
+  §2.4 is used here, and nothing here is used there.
 
 Consumed from EntropyAndSourceCoding: its 1.3, Fano's inequality for a label and an arbitrary
 estimate, in the route of 2.4. Its typical sets and asymptotic equipartition property (its 3.1)
@@ -521,13 +530,126 @@ real random variables with Chebyshev's inequality, the Kullback–Leibler diverg
 general sense: 1.1 identifies a channel matrix with the Markov kernel it comes from through Tau
 Ceti's `ProbabilityTheory.Kernel.toMatrix` and `ProbabilityTheory.Kernel.ofPMF`, and the joint
 law with Mathlib's `MeasureTheory.Measure.compProd`. Neither library has the mutual information
-of a channel, its capacity, or codes with their error probabilities; Tau Ceti's coding library
+of an input law and a channel (`TauCeti.mutualInfoUniform`, above, is that of a uniform index and
+a family of laws), the capacity of a channel, or codes with their error probabilities; Tau Ceti's
+coding library
 (`TauCeti/InformationTheory/Coding/`) treats linear codes and Hamming distance, not channels.
 
 Outside the scope: error exponents (Gallager's random-coding exponent and the reliability
-function), the strong converse and channel dispersion; channels with memory, feedback or
-continuous alphabets; zero-error capacity; linear codes for channels; decoding procedures and
-their complexity; rate–distortion theory and channels with several users.
+function), the strong converse (proved outside Tau Ceti, see Prior formalization) and channel
+dispersion; channels with memory, feedback or continuous alphabets; zero-error capacity; linear
+codes for channels; decoding procedures and their complexity; rate–distortion theory and channels
+with several users.
+
+**Prior formalization.** Public Lean libraries outside Tau Ceti prove statements of this roadmap
+in another setting. There a channel is a map `W : X → PMF Y` (in one library a Markov kernel),
+an input law is a `PMF` (in one library a vector of Mathlib's `stdSimplex`), logarithms are to
+base `2` unless said otherwise, the mutual information is defined as `H(q) − ∑ x, p x · H(W x)`
+or as a Kullback–Leibler divergence rather than through label entropies, and codes are block
+codes for the `n`-fold memoryless extension. Here a channel is a real matrix with `IsChannel`, an
+input law is a real vector, logarithms are natural, the mutual information is the finite mutual
+information of 1.1, and a code in Layer 2 serves one use of an arbitrary finite channel. These
+libraries are not dependencies of Tau Ceti, so the statements here remain the targets for the
+library.
+
+- 1.1: google-deepmind/formal-papers proves, in
+  `PaperLib/InformationTheory/ChannelCapacity/Defs.lean`,
+  `InformationTheory.channelMutualInfo_eq_sum`, the double sum with `Real.logb 2`, for every
+  `p : PMF X` and `W : X → PMF Y` on finite alphabets. There
+  `InformationTheory.channelMutualInfo` is defined as `(H(q) − ∑ x, p x · H(W x)) / log 2`, the
+  API bullet `I(p, W) = H(q) − ∑ a, p a · H(W a)` of 1.1 in bits, and
+  `InformationTheory.toReal_mutualInfo_channelJointPMF` identifies it with the Kullback–Leibler
+  mutual information of the joint law divided by `log 2`. The identity of 1.1 for the finite
+  mutual information of label entropies was not found.
+- 1.2: in the same file, `InformationTheory.add_mul_channelMutualInfo_le_mix`:
+  `a I(p₁, W) + b I(p₂, W) ≤ I(p₁.mix hab p₂, W)` for `a b : ℝ≥0` with `hab : a + b = 1`
+  (`PMF.mix`) and every channel.
+- 1.3: in the same file, `InformationTheory.isGreatest_range_channelMutualInfo`: for a nonempty
+  finite input alphabet and a finite output alphabet, `InformationTheory.infoCapacity W`, the
+  supremum over `PMF X`, is the greatest value of the mutual information.
+  FujiHaruka/information-theory proves, in
+  `InformationTheory/Shannon/ChannelCoding/ShannonTheorem.lean`,
+  `InformationTheory.Shannon.ChannelCoding.exists_capacity_achiever`: for a Markov kernel between
+  nonempty finite alphabets with measurable singletons, some vector of `stdSimplex` maximizes on
+  `stdSimplex` the `toReal` of the Kullback–Leibler mutual information, in nats.
+- 1.4: `Papers.arxiv_2604_17964.infoCapacity_dmcExtend` in google-deepmind/formal-papers-2026,
+  `arxiv/2604.17964/Papers/arxiv_2604_17964/DMCRates.lean`, and
+  `Papers.arxiv_2102_12692.infoCapacity_dmcExtend` in google-deepmind/formal-papers-2021,
+  `arxiv/2102.12692/Papers/arxiv_2102_12692/BinarySymmetricChannel.lean`, both on the definitions
+  of formal-papers: `infoCapacity (dmcExtend k W) = k * infoCapacity W` for every `k`, on a
+  nonempty finite input alphabet; 1.4 here has no nonemptiness hypothesis.
+- 1.5: formal-papers proves `InformationTheory.infoCapacity_binarySymmetricChannel` (`Defs.lean`),
+  the capacity `1 − Real.qaryEntropyBase 2 ε` of a channel `Bool → PMF Bool`, and
+  `InformationTheory.infoCapacity_binaryErasureChannel`
+  (`PaperLib/InformationTheory/ChannelCapacity/BinaryErasure.lean`), the capacity `1 − ε` of a
+  channel `Bool → PMF (Option Bool)`, both for `ε ∈ [0, 1]`. facebookresearch/atlas-lean proves,
+  in `MathlibExt/InformationTheory/SymmetricChannelCapacity.lean`,
+  `InformationTheory.bsc_finiteMutualInformation_max` and
+  `InformationTheory.bec_finiteMutualInformation_max`: for a parameter `δ`, respectively `ε`, in
+  `ℝ≥0∞` at most `1` and input laws in `PMF (Fin 2)`, every input law has mutual information at most
+  `1 − h(δ) / log 2`, respectively `1 − ε`, bits, with equality for the uniform law.
+- 2.2 and 2.3: Feinstein's lemma in the per-message form of 2.2 was not found. The average-error
+  bound, in the form of 2.3 for the `n`-fold extension and a product input law, is
+  `InformationTheory.exists_blockCode_avgBlockError_le_of_threshold` in formal-papers
+  (`PaperLib/InformationTheory/ChannelCapacity/CodingTheorem.lean`): for every `n`, `M ≥ 1`,
+  `p : PMF X`, channel and real `τ` there is a block code whose average error is at most the
+  probability, under the joint law of the product input law and the extension, that
+  `2^τ q⊗ⁿ(y) < Wⁿ(y | x)` fails, plus `M 2^(−τ)`. google-deepmind/formal-papers-2026 proves a
+  one-shot average-error form for every channel `X → PMF Y`,
+  `Papers.arxiv_2604_17964.exists_code_feinstein_s`
+  (`arxiv/2604.17964/Papers/arxiv_2604_17964/ProbabilityBounds.lean`), for codes decoded at
+  random by a decoding metric and a tilting parameter `0 < s ≤ 1`.
+- 2.4: atlas-lean proves
+  `MathlibExt.InformationTheory.ChannelCodingWanted.channelCoding_weak_converse`
+  (`MathlibExt/InformationTheory/ChannelCodingWeakConverse.lean`): for `W : α → PMF β` with a
+  nonempty finite input alphabet and a finite output alphabet, every `n`, every `M ≥ 1` and every
+  code of length `n`, `(1 − Pₑ) log₂ M ≤ n C + h(Pₑ) / log 2`, where `C` is the supremum of the
+  mutual information in bits. 2.4 here is the statement for one use of a channel, without the
+  hypotheses `M ≥ 1` and nonempty input alphabet. formal-papers proves
+  `InformationTheory.one_sub_avgBlockError_mul_logb_le` (`ChannelCapacity/Converse.lean`), with
+  `1` in place of `h(Pₑ) / log 2`, for `M > 0` and a nonempty finite input alphabet.
+- 3.1: the per-message bound in the form of 3.1 was not found. formal-papers proves
+  `InformationTheory.channelThresholdSet_compl_prob_le_chebyshev` (`CodingTheorem.lean`): for
+  `n ≥ 1` and `δ > 0`, the probability that the threshold condition of the previous bullet fails at
+  `τ = n (I(p, W) − δ)` is at most `V(p, W) / (n δ²)`, where `V` is the variance of the base-2
+  information density; with the average-error bound above it bounds the average error, and the
+  expurgation lemma `InformationTheory.exists_expurgated_code_maxBlockError_le` (same file) turns
+  the average error of a code with `2 M` messages into a maximal error at most twice as large for
+  `M` messages. atlas-lean proves a per-message bound of another form, Gallager's,
+  `MathlibExt.InformationTheory.RandomCodingBound.exists_code_mlErrorProb_le`
+  (`RandomCodingBound.lean`): for every input law, `N`, `M ≥ 1` and `0 ≤ ρ ≤ 1` some code of
+  length `N` has every error probability under maximum-likelihood decoding, ties counted as
+  errors, at most `4 M^ρ exp (−N E₀(ρ, p))`.
+- 3.2: atlas-lean proves
+  `MathlibExt.InformationTheory.ChannelCodingAchievability.channelCoding_achievability`
+  (`ChannelCodingAchievability.lean`): for a nonempty finite input alphabet, `R` below the
+  capacity in bits and `ε > 0`, for all large `n` there are `M ≥ 2^(n R)` and a code of length `n`
+  each of whose error probabilities is at most `ε`; its route is Gallager's random-coding bound
+  with a maximum-likelihood decoder, not a bound of the form of 3.1. formal-papers proves
+  `InformationTheory.isAchievableMaxRate_of_lt_infoCapacity` (`CodingTheorem.lean`): on a
+  nonempty input alphabet every rate `0 ≤ R < infoCapacity W` is achievable with maximal error
+  tending to `0`. FujiHaruka/information-theory proves
+  `InformationTheory.Shannon.ChannelCoding.shannon_noisy_channel_coding_theorem_general`
+  (`InformationTheory/Shannon/ChannelCoding/ShannonTheoremMaxError.lean`): for a Markov kernel
+  between nonempty finite alphabets with measurable singletons, `0 < R` below the capacity in nats
+  and `ε > 0`, for all large `n` there is a code of length `n` with at least `⌈exp (n R)⌉`
+  messages each of whose error probabilities is below `ε`.
+- 3.3: atlas-lean proves
+  `MathlibExt.InformationTheory.ChannelCodingWanted.channelCoding_strong_converse`
+  (`ChannelCodingStrongConverse.lean`): for a nonempty finite input alphabet, `R` above the
+  capacity in bits and every `ε < 1`, for all large `n` every code of length `n` with
+  `M ≥ 2^(n R)` messages has average error above `ε`. Its proof compares the channel rows with
+  one positive output weight through an exponential tilt and does not use Fano's inequality.
+  FujiHaruka/information-theory proves
+  `InformationTheory.Shannon.ChannelCoding.channelCoding_strong_converse_asymptotic`
+  (`InformationTheory/Shannon/ChannelCoding/StrongConverseAsymptotic.lean`): for a Markov kernel
+  from a finite alphabet to a nonempty finite one, a capacity-achieving input law whose output law
+  charges every output, and codes with `M n ≥ 1` messages whose rate `log (M n) / n` is eventually
+  at least the capacity in nats plus `δ > 0`, the average error tends to `1`.
+
+Not found in these libraries: the identity 1.1 between the label-entropy mutual information and
+the double sum, Feinstein's lemma in the per-message form 2.2, and the per-message
+finite-blocklength bound in the form of 3.1.
 
 ## Exact supplier contracts
 
@@ -569,14 +691,23 @@ their complexity; rate–distortion theory and channels with several users.
   singleton masses of a kernel, in `ℝ≥0`). `TauCeti/Probability/Kernel/PMF.lean`:
   `ProbabilityTheory.Kernel.ofPMF` (the Markov kernel with given rows, on a countable source with
   measurable singletons). Both are used only in the kernel bullet of 1.1.
+- `TauCeti/InformationTheory/LabelEntropy.lean`: `TauCeti.labelEntropy` (the finite-label
+  entropy `∑ a, negMulLog (μ.real (X ⁻¹' {a}))`, in nats; `Suggested.lean` imports it),
+  `TauCeti.condLabelEntropy`, the chain rule `TauCeti.labelEntropy_pair_eq_add`
+  (`H((X, Y)) = H(Y) + H(X | Y)` for a finite measure and measurable `X`),
+  `TauCeti.labelEntropy_nonneg_le_log_card` (`0 ≤ H(X) ≤ log |A|` for a probability measure and
+  measurable `X`) and `TauCeti.labelEntropy_pair_of_indepFun` (`H((X, Y)) = H(X) + H(Y)` for
+  measurable independent labels under a probability measure, the second alphabet with measurable
+  singletons). These are the facts of ProbabilisticAndMetricNumberTheory §5.1a consumed here.
 
 ### From TauCetiRoadmap.ProbabilisticAndMetricNumberTheory
 
-- §5.1a (finite-label entropy): the finite-label entropy (copied as `labelEntropy`) and
-  conditional entropy, the bounds `0 ≤ H(X) ≤ log |A|` for a nonempty alphabet (its target
-  labelEntropy_nonneg_le_log_card) and `H((X, Y)) = H(X) + H(Y)` for independent labels (its
-  target labelEntropy_pair_of_indepFun). These are stated for measurable labels into finite types
-  on a probability space, with natural logarithms, as here.
+- §5.1a (finite-label entropy): the finite-label entropy (in Tau Ceti as
+  `TauCeti.labelEntropy`, see From Tau Ceti) and conditional entropy, the bounds
+  `0 ≤ H(X) ≤ log |A|` for a nonempty alphabet (its target labelEntropy_nonneg_le_log_card) and
+  `H((X, Y)) = H(X) + H(Y)` for independent labels (its target labelEntropy_pair_of_indepFun).
+  These are stated for measurable labels into finite types on a probability space, with natural
+  logarithms, as here, and are in Tau Ceti under the names listed in From Tau Ceti.
 - §5.2, the paragraph defining finite mutual information (copied as `finiteMutualInformation`):
   it is symmetric, equals `H(X) − H(X | Y)` and is nonnegative.
 
