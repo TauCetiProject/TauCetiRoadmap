@@ -131,7 +131,7 @@ variable (K) in
 /-- The cyclotomic `ℤ_l`-extension `K_{∞,0}` as an intermediate field of `AlgebraicClosure K`: Tau
 Ceti's `cyclotomicZpExtension l K (AlgebraicClosure K)`, a `ℤ_l`-extension of `K` by
 `TauCeti.nonempty_zpExtension_cyclotomicZpExtension`, lifted from the tower `K(μ_{l^∞})`. -/
-abbrev cyclotomicZpExtensionLift : IntermediateField K (AlgebraicClosure K) :=
+noncomputable abbrev cyclotomicZpExtensionLift : IntermediateField K (AlgebraicClosure K) :=
   IntermediateField.lift (cyclotomicZpExtension l K (AlgebraicClosure K))
 
 /-- **(F), §7.5** [Shimizu 2022, Def. 1.12]. For every `T ⊆ S ∖ S_l` with finite complement, the
