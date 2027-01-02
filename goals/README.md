@@ -68,11 +68,9 @@ author, a book or the library material a section uses, is not read as a referenc
 Membership is computed on the stated dependencies.
 
 Each item carries `fp:`, the first 12 hex digits of its section's fingerprint, and the file names
-the rule in a line `<!-- fingerprint-rule: 1 -->`. A section id says which section; the fingerprint
-says what it asks for. Rule 1 is a SHA-256 over, in order and separated, the rule number; the
-roadmap's opening material (its README before the first layer heading); the introduction of the
-section's layer (its text before its first section or nested layer) and the layer's Dependencies
-subsection; the section's own text, heading included, without the units nested in it; and the
+the rule in a line `<!-- fingerprint-rule: 2 -->`. A section id says which section; the fingerprint
+says what it asks for. Rule 2 is a SHA-256 over, in order and separated, the rule number; the
+section's own text, heading included, without the units nested in it; and the
 signatures of the declarations of the roadmap's `Suggested.lean` that the section names in code font,
 by full name or a tail of it at least as long as the name the declaration writes. A declaration's
 signature is its text up to `:=` (or `where`, or its first `|`), all of it for a structure, class or
@@ -80,17 +78,28 @@ inductive type, so that its fields and constructors count, after the commands in
 open a namespace or section or change what a statement means (`variable`, `universe`, `open`,
 notation and the like); a proof is outside it. For a
 layer that is itself an item, its own text takes the section's place and the layer around it gives
-the introduction. Only line endings and white space at the end of a line or a part are ignored, so
-editing one section changes its fingerprint alone and editing a roadmap's conventions changes all of
-its. A later rule gets a new number; a fingerprint is compared only with one of the same rule.
+the introduction. Only line endings and white space at the end of a line or a part are ignored.
+
+Before `fp:` stands `ctx:`, the section's context digest: the first 12 hex digits of the SHA-256 of the
+roadmap's opening material (its README before the first layer heading), a `/`, and those of the
+introduction of the section's layer (its text before its first section or nested layer) with the layer's
+Dependencies subsection. Editing one section changes its fingerprint alone; editing a roadmap's
+conventions changes the context of all of its sections and no fingerprint. A changed context ends no
+completion: it makes a done section due for another audit, after every other reason for one. What a
+section requires therefore belongs in its own text, which may cite the shared text.
+
+A rule that hashes other text gets a new number, and a fingerprint is compared only with one of the same
+rule. Rule 1 hashed the opening material and the layer text too, between the rule number and the section's
+own text; what was recorded under it is carried over by
+[`[[conversion]]` entries](#changes-to-what-a-section-requires).
 
 `python3 .github/scripts/gen_goals.py --changed BASE`, `BASE` a commit, reads the roadmaps at `BASE`
 from the local repository and lists, for each roadmap whose files differ: the ids whose fingerprint
-changed, with the part that changed (opening material, layer introduction or Dependencies, own text,
-Lean signatures) and the title if it changed; the ids removed; and the ids reassigned, whose title
-changed beyond editing: fewer than half the words of the shorter title, lower-cased and leaving out
-short words such as "the" and "of", kept in order in the other. It is meant for
-reading on a pull request that edits READMEs; it always exits zero.
+changed, with the part that changed (own text, Lean signatures) and the title if it changed; whether
+the opening material changed, and the ids whose layer's introduction or Dependencies did; the ids
+removed; and the ids reassigned, whose title changed beyond editing: fewer than half the words of
+the shorter title, lower-cased and leaving out words such as "the" and "of", kept in order in the
+other. It is meant for reading on a pull request that edits READMEs; it always exits zero.
 
 `goals/cycle-exceptions.toml`, written by hand and reviewed, lists the dependencies set aside to
 order the work, each an `[[edge]]` with the `unit` and the unit it `needs`, by slug, under a comment
@@ -182,31 +191,33 @@ section cites. The object, schema `tauceti-section-material/v1`:
   `TauCetiRoadmap/` or `Completed/` is staged, modified, untracked or ignored, and otherwise `null`,
   as it is outside a repository: a reader that needs committed text refuses `null`;
 - `fp`, the whole fingerprint, `fp_shown`, its first 12 hex digits as the lists show it, and
-  `fp_rule`;
+  `fp_rule`; `context_shown`, the context digest as the lists show it;
 - `title` and `line`, the README line that defines the item;
 - `text`, the item's own text, and `context`: `opening`, `layer_introduction` and `dependencies` (the
   layer's `Dependencies` subsections, joined by a blank line), each `""` when there is none, exactly
-  as the fingerprint reads them;
+  as the context digest reads them;
 - `needs`, the keys of the items it states it needs, before any edge is set aside for a cycle, and
   `held`, why the reader holds it (empty when it does not);
 - `lean`, `[{name, signature}]`, the `Suggested.lean` declarations its text names, in the file's
   order, each signature as the fingerprint reads it;
-- `parts`, `[{label, sha256}]`, the pieces the fingerprint hashes, in order: `rule`, `opening`,
-  `layer`, `text`, then `lean NAME` for each entry of `lean`;
+- `parts`, `[{label, sha256}]`, the pieces the fingerprint hashes, in order: `rule`,
+  `text`, then `lean NAME` for each entry of `lean`;
 - `pins_exhaustive`, always `false`: reserved for a roadmap that states that a section's pins in
   `Suggested.lean` are its whole obligation, which none does yet.
 
-`fp` is recomputed from the object alone. The pieces are the strings `str(fp_rule)`; `opening`;
-the layer piece, `layer_introduction` followed, when `dependencies` is not empty, by `"\n\n"` and
-`dependencies`; `text`; and the `signature` of each entry of `lean`. Each piece's SHA-256 over its
-UTF-8 bytes is its entry of `parts`, and `fp` is the SHA-256 of the pieces joined by
-`"\n\x1e\n"`:
+`fp` and `context_shown` are recomputed from the object alone. The pieces are the strings `str(fp_rule)`;
+`text`; and the `signature` of each entry of `lean`. Each piece's SHA-256 over its UTF-8 bytes is its
+entry of `parts`, and `fp` is the SHA-256 of the pieces joined by `"\n\x1e\n"`. The layer text is
+`layer_introduction` followed, when `dependencies` is not empty, by `"\n\n"` and `dependencies`. An object
+of `fp_rule` 1, as an earlier commit prints it, has `opening` and the layer text between the first two
+pieces and no `context_shown`:
 
 ```python
 c = m["context"]
 layer = c["layer_introduction"] + ("\n\n" + c["dependencies"] if c["dependencies"] else "")
-pieces = [str(m["fp_rule"]), c["opening"], layer, m["text"]] + [d["signature"] for d in m["lean"]]
+pieces = [str(m["fp_rule"]), m["text"]] + [d["signature"] for d in m["lean"]]
 assert sha256("\n\x1e\n".join(pieces).encode()).hexdigest() == m["fp"]
+assert "/".join(sha256(t.encode()).hexdigest()[:12] for t in (c["opening"], layer)) == m["context_shown"]
 ```
 
 An item of an active roadmap takes about fifty seconds, since its key and needs are read from the
@@ -231,7 +242,7 @@ follows the roadmap's README, so today's may differ):
 ```markdown
 # RestrictedPowerSeriesPrinciples: items
 <!-- tauceti-targets:v1 -->
-<!-- fingerprint-rule: 1 -->
+<!-- fingerprint-rule: 2 -->
 
 Goal: Analytic substitution and the identity and maximum principles for restricted power series,
 with everything they rest on.
@@ -244,19 +255,19 @@ worker skips.
 …
 
 ## RestrictedPowerSeries
-- [ ] `RestrictedPowerSeries.0.1` — §0.1 Native restricted-series algebra (fp: a6c7601b12f6; needs: none)
-- [ ] `RestrictedPowerSeries.0.2` — §0.2 Maps of coefficients (fp: 19ca12bcf320; needs: RestrictedPowerSeries.0.1)
+- [ ] `RestrictedPowerSeries.0.1` — §0.1 Native restricted-series algebra (ctx: f08c0f317167/c4a55355e140; fp: f2d092c95174; needs: none)
+- [ ] `RestrictedPowerSeries.0.2` — §0.2 Maps of coefficients (ctx: f08c0f317167/c4a55355e140; fp: 0f70b86aae8a; needs: RestrictedPowerSeries.0.1)
 …
-- [ ] `RestrictedPowerSeries.2.2` — §2.2 Analytic substitution and translation (fp: 302be7b1582b; needs: RestrictedPowerSeries.0.1, RestrictedPowerSeries.0.2, RestrictedPowerSeries.0.3, RestrictedPowerSeries.1.1, RestrictedPowerSeries.1.2, RestrictedPowerSeries.1.3)
-- [ ] `RestrictedPowerSeries.2.4` — §2.4 Identity and maximum principles (fp: 0fbe31c9bfa8; needs: RestrictedPowerSeries.2.1, RestrictedPowerSeries.3.3)
-- [ ] `RestrictedPowerSeries.3.3` — §3.3 Integral structure at unit radii (fp: e2d8f99beda8; needs: RestrictedPowerSeries.0.2, RestrictedPowerSeries.2.1)
+- [ ] `RestrictedPowerSeries.2.2` — §2.2 Analytic substitution and translation (ctx: f08c0f317167/c86cb5c0f3f9; fp: 391e5e79bd75; needs: RestrictedPowerSeries.0.1, RestrictedPowerSeries.0.2, RestrictedPowerSeries.0.3, RestrictedPowerSeries.1.1, RestrictedPowerSeries.1.2, RestrictedPowerSeries.1.3)
+- [ ] `RestrictedPowerSeries.2.4` — §2.4 Identity and maximum principles (ctx: f08c0f317167/c86cb5c0f3f9; fp: 8f779090c064; needs: RestrictedPowerSeries.2.1, RestrictedPowerSeries.3.3)
+- [ ] `RestrictedPowerSeries.3.3` — §3.3 Integral structure at unit radii (ctx: f08c0f317167/a3732ebb8447; fp: 279eae314d72; needs: RestrictedPowerSeries.0.2, RestrictedPowerSeries.2.1)
 ```
 
 An item the README does not settle is held. In a goal that contains §3.2 of `ModularCurves`, whose
 *Needs:* line offers a choice of route, it reads
 
 ```markdown
-- [~] `ModularCurves.3.2` — §3.2 Naive level structures (held: route choice ModularCurves §0.8 or ModularCurves Layer 4; fp: 2dc3f6f72f94; needs: ModularCurves.0.3, ModularCurves.0.4, ModularCurves.0.7, ModularCurves.2.1)
+- [~] `ModularCurves.3.2` — §3.2 Naive level structures (held: route choice ModularCurves §0.8 or ModularCurves Layer 4; ctx: 2711875806c5/ed876948920d; fp: 9ec3701c0e4c; needs: ModularCurves.0.3, ModularCurves.0.4, ModularCurves.0.7, ModularCurves.2.1)
 ```
 
 and `goals/DIAGNOSTICS.md` lists it under "Held items", where the README states the choice:
@@ -298,8 +309,8 @@ that `cycle-exceptions.toml` does not break, a worker key that names two section
 two keys, conflicting recorded state, or a reference among a goal's items that newly resolves to
 nothing, a citation of a roadmap the change deletes among them. It does not fail because the generated items files are now stale: the author of a roadmap
 change does not regenerate them. The workflow's summary lists what `--changed BASE` reports, the
-sections whose fingerprint or title the change alters and the ids it removes or reassigns, for the
-reviewers.
+sections whose fingerprint or title the change alters, the shared text it edits and the ids it removes
+or reassigns, for the reviewers.
 
 The same workflow fails when the change alters the fingerprint of a section and does not classify
 that change (next section).
@@ -330,6 +341,10 @@ a file of its own, `goals/fingerprint-changes/NAME.toml`:
   is open for its new text, and what depends on it is not eligible until there is evidence for that
   text.
 
+An edit of the text a roadmap's sections share, its opening material, a layer's introduction or a layer's
+Dependencies, changes no fingerprint and needs no entry. When it asks more of a section, say so in the
+section, which is what a worker is given and an audit judges.
+
 The file is written by hand, from the entries the check prints, and its reviewer is the reviewer of
 the pull request. Its author chooses its name: short, made of letters, digits, `.`, `_` and `-`, and
 not the name of a file already there; the check suggests one, the first roadmap the change alters
@@ -342,14 +357,14 @@ roadmap that the change alters:
 key = "RestrictedPowerSeries.2.2"
 from_fp = "302be7b1582b"
 to_fp = "9d04c1e7a3b0"
-fp_rule = 1
+fp_rule = 2
 kind = "editorial"
 note = "a citation renumbered"
 
 [[roadmap]]
 roadmap = "RestrictedPowerSeries"
 kind = "editorial"
-fp_rule = 1
+fp_rule = 2
 sections = 41
 digest = "5be0c4b07d3e9a1f…"   # 64 hex digits, as the check prints it
 ```
@@ -358,8 +373,8 @@ digest = "5be0c4b07d3e9a1f…"   # 64 hex digits, as the check prints it
   (`Layer3` for a layer); `from_fp` and `to_fp` are the first 12 hex digits of its fingerprint before
   and after the change, under rule `fp_rule`. The pair binds the entry to one change of that section.
 - **`[[roadmap]]`**: classifies every section of the roadmap `roadmap` (its id) whose fingerprint the
-  change alters and no `[[section]]` entry classifies, which is how one entry records a conventions
-  edit that changes every section of a roadmap. `digest` is a SHA-256 of the rule number and the
+  change alters and no `[[section]]` entry classifies, which is how one entry records an edit made
+  throughout a roadmap. `digest` is a SHA-256 of the rule number and the
   sorted `key from_fp to_fp` of exactly those sections, and `sections` is how many there are. A later
   change starts from the fingerprints this one ends at, so its set has another digest: an entry
   cannot classify a change it was not computed for, and if the pull request goes on to alter
@@ -406,7 +421,27 @@ part of the section's text, so a retitled section is classified like any other; 
 changed beyond editing, the check says that the id now names another section, whose earlier
 completion is not its own. Sections of a roadmap under `Completed/` need none: they are done by
 archival. Only fingerprints of the current rule are compared; entries of an earlier rule stay as
-history.
+history. In a file a pull request adds, an entry of an earlier rule, written before the rule changed, is
+named as ignored and classifies nothing.
+
+What was recorded under rule 1 is carried over by entries of a third kind, which
+`convert_fingerprints.py` writes into a file of their own:
+
+```toml
+[[conversion]]
+key = "RestrictedPowerSeries.2.2"
+from_rule = 1
+from_fp = "302be7b1582b"
+to_rule = 2
+to_fp = "9d04c1e7a3b0"
+context = "5be0c4b07d3e/9a1f77c02b64"
+roadmap_commit = "804ff73d3387c482ca36b684be0fc910566c1bcd"
+```
+
+The two fingerprints are of one text of the section, its text at `roadmap_commit`, and `context` is its
+context digest there; a reader takes the entry as an `editorial` change from the one to the other. A
+credit, target marker or assessment of rule 1 that no entry leads from counts for nothing until it is
+converted or the section is audited, and the audit queue names it.
 
 The files are **history**: a file is never edited or removed once it has landed, and every entry of
 the file a pull request adds must classify something in that pull request. An entry of any file
@@ -425,8 +460,8 @@ workflow runs it against the `main` the pull request merges into, and fails whil
 unclassified or a kind is unchosen, a file of `main` was edited or removed, or an added entry
 classifies nothing.
 
-Nothing reads the classifications yet: they are recorded now so that completion can be carried
-across these changes when evidence of completion is computed from recorded fingerprints.
+A worker given a goal reads the `[[section]]` and `[[conversion]]` entries when it computes which sections
+are done; a `[[roadmap]]` entry does not name its sections, so it carries no evidence across the change.
 
 ## Working from a goal
 

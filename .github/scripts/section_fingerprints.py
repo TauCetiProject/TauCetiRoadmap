@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Section fingerprints: what a roadmap section asks for, as a hash, under a numbered rule.
 
-A section id says which section; its fingerprint says what it asks for. Rule 1 (`Fingerprints`) hashes
-the section's own text with what it inherits: its roadmap's opening material, its layer's introduction
-and Dependencies subsection, and the signatures of the `Suggested.lean` declarations its text names
-(`lean_signatures`). An edit to another section leaves it unchanged. `gen_goals.py` writes it into the
-goals' items files and `gen_umbrella.py` into the umbrellas' target lists, so that one section carries
-one fingerprint in every list; both import this module, which imports neither.
+A section id says which section; its fingerprint says what it asks for. Rule 2 (`Fingerprints`) hashes
+the section's own text with the signatures of the `Suggested.lean` declarations it names
+(`lean_signatures`). What it inherits, its roadmap's opening material and its layer's introduction and
+Dependencies subsection, is outside the fingerprint and has a digest of its own beside it
+(`Fingerprints.context`): evidence of completion is bound to the fingerprint, and a change of context
+alone asks for another look at the section and suspends nothing. Rule 1 hashed the inherited text too;
+`Fingerprints(root, 1)` still computes it, for `convert_fingerprints.py`. `gen_goals.py` writes both
+values into the goals' items files and `gen_umbrella.py` into the umbrellas' target lists, so that one
+section carries one fingerprint in every list; both import this module, which imports neither.
 """
 
 from __future__ import annotations
@@ -20,7 +23,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from gen_umbrella import Roadmap, Unit
 
-FP_RULE = 1
+FP_RULE = 2
+FP_RULES = (1, 2)
 FP_RULE_LINE = f"<!-- fingerprint-rule: {FP_RULE} -->"
 FP_SHOWN = 12          # hex digits of the `fp:` clause
 FP_SEP = "\n\x1e\n"    # between the parts hashed; it occurs in no README
@@ -203,18 +207,21 @@ def lean_signatures(src: str) -> dict[str, tuple[str, int]]:
 
 
 class Fingerprints:
-    """Section fingerprints under rule 1: SHA-256 of, in order and joined by `FP_SEP`, the rule number; the
-    roadmap's opening material (its README before the first layer heading, or before its first unit when
-    it has no layer); the introduction of the unit's layer (the layer's text before its first section or
-    nested layer) and that layer's `Dependencies` subsections; the unit's own text (its lines that no unit
-    nested in it owns; a layer that is an item is such a unit); and the signature (`lean_signatures`: the
-    statement with the context commands in scope before it, a structure's fields, no proof) of each
-    declaration of the roadmap's `Suggested.lean` that the unit's own text names in code font, by
-    its full name or a dot-separated tail of it, in the file's order. Each part is `normalized` first, so
-    only line endings and white space at the end of lines or parts are ignored."""
+    """Section fingerprints under rule `rule`: SHA-256 of, in order and joined by `FP_SEP`, the rule number;
+    the unit's own text (its lines that no unit nested in it owns; a layer that is an item is such a unit);
+    and the signature (`lean_signatures`: the statement with the context commands in scope before it, a
+    structure's fields, no proof) of each declaration of the roadmap's `Suggested.lean` that the unit's own
+    text names in code font, by its full name or a dot-separated tail of it, in the file's order. Rule 1 has two more parts after the
+    rule number, the context (`context_parts`): the roadmap's opening material (its README before the first
+    layer heading, or before its first unit when it has no layer); and the introduction of the unit's layer
+    (the layer's text before its first section or nested layer) with that layer's `Dependencies`
+    subsections. Each part is `normalized` first, so only line endings and white space at the end of lines
+    or parts are ignored."""
 
-    def __init__(self, root: pathlib.Path):
-        self.root = root
+    def __init__(self, root: pathlib.Path, rule: int = FP_RULE):
+        if rule not in FP_RULES:
+            raise ValueError(f"no fingerprint rule {rule!r}")
+        self.root, self.rule = root, rule
         self._opening: dict[Roadmap, str] = {}
         self._layers: dict[Roadmap, list[tuple[int, int]]] = {}
         self._lean: dict[Roadmap, tuple[dict[str, str], dict[str, list[str]]]] = {}
@@ -293,17 +300,26 @@ class Fingerprints:
         named = {full for m in CODE_SPAN.finditer(self.own_text(u)) for full in tails.get(m.group(1).strip(), ())}
         return [full for full in sigs if full in named]
 
-    def parts(self, u: Unit) -> tuple[str, str, str, str]:
-        """(opening material, layer text, own text, signatures), the parts hashed after the rule number."""
+    def context_parts(self, u: Unit) -> list[tuple[str, str]]:
+        """The text the unit inherits, each piece with its label: `opening` and `layer`."""
+        return [("opening", self.opening(u.roadmap)), ("layer", self.layer_text(u))]
+
+    def context(self, u: Unit) -> str:
+        """The unit's context digest: the first `FP_SHOWN` hex digits of the SHA-256 of its opening material
+        and of its layer text, joined by `/`. A reader compares it whole; the halves say which part changed."""
+        return "/".join(hashlib.sha256(text.encode("utf-8")).hexdigest()[:FP_SHOWN]
+                        for _label, text in self.context_parts(u))
+
+    def parts(self, u: Unit) -> tuple[str, str]:
+        """(own text, signatures), the parts rule 2 hashes after the rule number."""
         sigs = self.lean(u.roadmap)[0]
-        return (self.opening(u.roadmap), self.layer_text(u), self.own_text(u),
-                FP_SEP.join(sigs[f] for f in self.signatures(u)))
+        return self.own_text(u), FP_SEP.join(sigs[f] for f in self.signatures(u))
 
     def labelled(self, u: Unit) -> list[tuple[str, str]]:
-        """The pieces the fingerprint hashes, in order, each with its label: `rule`, `opening`, `layer`,
-        `text`, then `lean NAME` for each signature (`signatures`)."""
+        """The pieces the fingerprint hashes, in order, each with its label: `rule`, `text`, then `lean NAME`
+        for each signature (`signatures`); under rule 1, `context_parts` before `text`."""
         sigs = self.lean(u.roadmap)[0]
-        return [("rule", str(FP_RULE)), ("opening", self.opening(u.roadmap)), ("layer", self.layer_text(u)),
+        return [("rule", str(self.rule)), *(self.context_parts(u) if self.rule == 1 else ()),
                 ("text", self.own_text(u))] + [(f"lean {f}", sigs[f]) for f in self.signatures(u)]
 
     def __call__(self, u: Unit) -> str:

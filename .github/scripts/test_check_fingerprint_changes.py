@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import importlib
 import os
 import pathlib
 import re
@@ -13,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -21,7 +23,7 @@ sys.path.insert(0, str(HERE))
 import check_fingerprint_changes as cf
 
 SCRIPTS = ("check_fingerprint_changes.py", "gen_goals.py", "gen_umbrella.py", "roadmap_ids.py",
-           "section_fingerprints.py")
+           "section_fingerprints.py", "convert_fingerprints.py")
 
 ALPHA = """# Roadmap: alpha
 
@@ -163,13 +165,13 @@ class CheckFingerprintChangesTest(unittest.TestCase):
                       "in it: [[section]] Alpha.1.1", output)
 
     def test_bulk_entry(self) -> None:
-        # a conventions edit changes every section of the roadmap, and one entry records it
-        self.write("Alpha", ALPHA.replace("Rings are commutative.", "Rings are commutative and unital."))
+        # an edit made throughout a roadmap changes every section of it, and one entry records it
+        throughout = ALPHA.replace("*Needs:*", "Over rings. *Needs:*").replace("Layer 1: base", "Layer 1: basics")
+        self.write("Alpha", throughout)
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
         for n, line in (("Layer1", 7), ("1.1", 9), ("1.2", 15), ("1.3", 19)):
             self.assertIn(f"UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:{line}: Alpha.{n}: ", output)
-        self.assertIn("(opening material)", output)
         [bulk] = self.suggested(output, "roadmap")
         self.assertIn('roadmap = "Alpha"', bulk)
         self.assertIn("sections = 4", bulk)
@@ -182,8 +184,7 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("4 sections of 1 roadmap change fingerprint against HEAD: 4 editorial", output)
         # the set has grown since the digest was computed: nothing is classified by it
-        self.write("Alpha", ALPHA.replace("Rings are commutative.", "Rings are commutative and unital.")
-                   .replace("*Needs:* 1.2.", "*Needs:* 1.2.\n\nAlso for modules."))
+        self.write("Alpha", throughout.replace("*Needs:* 1.2.", "*Needs:* 1.2.\n\nAlso for modules."))
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
         self.assertIn("4 unclassified", output)
@@ -207,11 +208,11 @@ class CheckFingerprintChangesTest(unittest.TestCase):
 
     def test_long_listing(self) -> None:
         # past ten sections of a roadmap, the listing counts the rest and the bulk entry is the only one offered
-        many = "# Roadmap: many\n\nConventions.\n\n" + "".join(f"### 1.{n} S{n}\n\n*Needs:* none.\n\n"
-                                                              for n in range(1, 13))
+        many = "# Roadmap: many\n\n" + "".join(f"### 1.{n} S{n}\n\n*Needs:* none.\n\n"
+                                              for n in range(1, 13))
         self.write("Many", many)
         self.commit()
-        self.write("Many", many.replace("Conventions.", "Other conventions."))
+        self.write("Many", many.replace("none.", "none at all."))
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
         self.assertEqual(output.count("UNCLASSIFIED: TauCetiRoadmap/Many/"), 10)
@@ -1043,12 +1044,201 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         self.record("")
         self.assertEqual(cf.gg.goal_paths(self.root), [])
 
+    def test_shared_text_needs_no_entry(self) -> None:
+        self.write("Alpha", ALPHA.replace("Rings are commutative.", "Rings are commutative and unital.")
+                   .replace("## Layer 1: base\n", "## Layer 1: base\n\nFree modules only.\n"))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)     # the layer is an item, and its introduction is its own text
+        self.assertEqual(re.findall(r"UNCLASSIFIED: \S+ (\S+):", output), ["Alpha.Layer1"])
+        self.write("Alpha", ALPHA.replace("Rings are commutative.", "Rings are commutative and unital."))
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("0 sections of 0 roadmaps change fingerprint", output)
+
+    def test_entry_of_an_earlier_rule_is_ignored(self) -> None:
+        self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.4]"))
+        [entry] = self.suggested(self.run_check()[1], "section")
+        entry = self.chosen(entry, "editorial")
+        old = entry.replace("fp_rule = 2", "fp_rule = 1")
+        self.assertNotEqual(old, entry)
+        self.record(old + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:9: Alpha.1.1", output)
+        self.assertIn("IGNORED: goals/fingerprint-changes/change.toml", output)
+        self.record(old + "\n\n" + entry + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("IGNORED: ", output)
+
+    def test_conversion_form(self) -> None:
+        good = dict(key='"Alpha.1.1"', from_rule="1", from_fp='"' + "0" * 12 + '"', to_rule="2",
+                    to_fp='"' + "1" * 12 + '"', context='"' + "2" * 12 + "/" + "3" * 12 + '"',
+                    roadmap_commit='"' + "4" * 40 + '"')
+
+        def check(**over: str | None) -> tuple[int, str]:
+            fields = {k: v for k, v in {**good, **over}.items() if v is not None}
+            self.record("[[conversion]]\n" + "".join(f"{k} = {v}\n" for k, v in fields.items()))
+            return self.run_check()
+        self.assertEqual(check()[0], 0)
+        for over in ({"to_rule": "1"}, {"from_fp": '"0"'}, {"context": '"' + "2" * 12 + '"'},
+                     {"roadmap_commit": '"HEAD"'}, {"context": None}, {"kind": '"editorial"'}):
+            with self.subTest(over):
+                code, output = check(**over)
+                self.assertEqual(code, 1, output)
+                self.assertIn("ERROR: goals/fingerprint-changes/change.toml: [[conversion]] #1", output)
+
+    def test_convert(self) -> None:
+        """`convert_fingerprints.py` on records of a history with changes of both kinds recorded under rule 1."""
+        fps = importlib.import_module("section_fingerprints")
+
+        def texts(digits: int = 12) -> tuple[str, dict[str, tuple[str, str, str]]]:
+            tree = cf.gg.GoalTree(self.root)
+            [rm] = [r for r in tree.roadmaps.values() if r.rel == "TauCetiRoadmap/Alpha"]
+            one, two = (fps.Fingerprints(self.root, rule) for rule in (1, 2))
+            head = subprocess.run(["git", "-C", str(self.root), "rev-parse", "HEAD"], capture_output=True, text=True,
+                                  check=True, env=self.env).stdout.strip()
+            return head, {f"Alpha.{ident}": (one(u)[:digits], two(u)[:12], two.context(u))
+                          for ident, lines in cf.gg.assignable_titles(rm).items() for u, _t, _i in lines.values()}
+
+        def entry(key: str, was: str, now: str, kind: str) -> str:
+            return (f'[[section]]\nkey = "{key}"\nfrom_fp = "{was}"\nto_fp = "{now}"\nfp_rule = 1\n'
+                    f'kind = "{kind}"\n')
+
+        def run(*args: str, lines: str = "") -> tuple[int, str]:
+            r = subprocess.run([sys.executable, "-B", str(self.root / ".github/scripts/convert_fingerprints.py"), *args],
+                               input=lines, capture_output=True, text=True, env=self.env, cwd=self.root)
+            return r.returncode, r.stdout + r.stderr
+
+        head, first = texts()
+        whole = {k: fp for k, (fp, _to, _context) in texts(64)[1].items()}
+        self.write("Alpha", ALPHA.replace("[Serre, §3.2]", "[Serre, §3.4]").replace("*Needs:* 1.2.", "*Needs:* 1.2. More."))
+        second = texts()[1]
+        self.record("\n".join(entry(k, first[k][0], second[k][0], kind)
+                              for k, kind in (("Alpha.1.1", "editorial"), ("Alpha.1.3", "strengthened"))))
+        self.commit()
+        landed = texts()[0]
+        path = self.root / RECORDS / "rule-2.toml"
+
+        def rows() -> list[dict]:
+            return tomllib.loads(path.read_text(encoding="utf-8"))["conversion"]
+
+        # every digit a line gives is checked, those past the twelve of a conversion too. A refused line has no
+        # row, nor has the text an editorial change leads from it to: what is left is where §1.3 was strengthened to
+        def wrong(fp: str, n: int) -> str:
+            return fp[:n - 1] + ("1" if fp[n - 1] == "0" else "0")
+        for name, bad in (("suffix", {k: fp[:12] + "0" * 52 for k, fp in whole.items()}),
+                          ("digit 12", {k: wrong(fp, 12) for k, fp in whole.items()}),
+                          ("digit 13", {k: wrong(fp, 13) for k, fp in whole.items()}),
+                          ("digit 64", {k: wrong(fp, 64) for k, fp in whole.items()})):
+            with self.subTest(name):
+                path.unlink(missing_ok=True)
+                code, output = run("--write", "rule-2", lines="".join(
+                    f"{k} {bad[k]} {head}\n" for k in ("Alpha.1.1", "Alpha.1.2")))
+                self.assertEqual(code, 1, output)
+                for k in ("Alpha.1.1", "Alpha.1.2"):
+                    self.assertIn(f"REFUSED: {k} {bad[k]}: no text of the section has it at {head}", output)
+                self.assertEqual([(r["key"], r["from_fp"]) for r in rows()], [("Alpha.1.3", second["Alpha.1.3"][0])])
+        # a right fingerprint gives one conversion, whatever part of it the lines have
+        written = set()
+        for given in ((12,), (13,), (64,), (12, 64)):
+            path.unlink(missing_ok=True)
+            code, output = run("--write", "rule-2", lines="".join(
+                f"{k} {whole[k][:n]} {head}\n" for k in ("Alpha.1.1", "Alpha.1.2") for n in given))
+            self.assertEqual(code, 0, output)
+            written.add(path.read_text(encoding="utf-8"))
+        self.assertEqual(len(written), 1)
+
+        # each line is held to its own commit, whatever converts its text: a right line beside it, whose commit may
+        # sort before or after its own, or the editorial change that leads to it. `landed` has another text
+        key, fp = "Alpha.1.1", whole["Alpha.1.1"]
+        right, later = f"{key} {fp[:12]} {head}\n", second[key][0]
+        tree = subprocess.run(["git", "-C", str(self.root), "rev-parse", f"{head}^{{tree}}"], capture_output=True,
+                              text=True, check=True, env=self.env).stdout.strip()
+        absent = {c: f"{c} cannot be read: not a commit of this repository" for c in ("0" * 40, "f" * 40, tree)}
+        bad = {f"{key} {fp[:n]} {c}": f"{key} {fp[:n]}: {why}" for n in (12, 13, 64)
+               for c, why in {**absent, landed: f"no text of the section has it at {landed}"}.items()}
+        bad |= {f"{key} {later} {c}": f"{key} {later}: {why}"
+                for c, why in {**absent, head: f"no text of the section has it at {head}"}.items()}
+        bad |= {f"{k} {fp[:12]} {head}": f"{k} {fp[:12]}: no text of the section has it at {head}"
+                for k in ("Alpha.9.9", "Gamma.1.1", "Alpha")}
+        bad |= {line: f"{line}: not `KEY FP ROADMAP_COMMIT`"
+                for line in (f"{key} {fp[:11]} {head}", f"{key} {fp[:12]} {head[:12]}", f"{key} {fp[:12]}")}
+
+        def refuses(name: str, lines: dict[str, str], also: str = "") -> None:
+            code, output = run("--write", name, lines=also + "".join(f"{line}\n" for line in lines))
+            self.assertEqual(code, 1, output)
+            self.assertEqual(sorted(re.findall(r"^REFUSED: (.*)$", output, re.M)), sorted(lines.values()))
+        path.unlink()
+        refuses("rule-2", bad, right)
+        self.assertEqual([(r["key"], r["from_fp"], r["roadmap_commit"]) for r in rows()],
+                         sorted([(key, fp[:12], head), (key, later, landed), ("Alpha.1.3", second["Alpha.1.3"][0], landed)]))
+        # with every line refused, §1.1's later text gets no row either, though refused lines name it
+        path.unlink()
+        refuses("rule-2", bad)
+        self.assertEqual([(r["key"], r["from_fp"]) for r in rows()], [("Alpha.1.3", second["Alpha.1.3"][0])])
+        path.unlink()
+        # a roadmap whose sections were strengthened in bulk
+        self.record(f'[[roadmap]]\nroadmap = "Beta"\nkind = "strengthened"\nfp_rule = 1\nsections = 1\ndigest = "{"0" * 64}"\n',
+                    "bulk.toml")
+        code, output = run("--write", "rule-2", lines=f"Beta.1.1 {fp[:12]} {head}\n")
+        self.assertEqual(code, 1, output)
+        self.assertIn(f"REFUSED: Beta.1.1 {fp[:12]}: a [[roadmap]] entry strengthened sections of the roadmap", output)
+        self.assertEqual([r["key"] for r in rows()], ["Alpha.1.3"])
+        path.unlink()
+        (self.root / RECORDS / "bulk.toml").unlink()
+
+        code, output = run("--write", "rule-2", lines="".join(
+            f"{k} {fp} {head}\n" for k, fp in (("Alpha.1.1", first["Alpha.1.1"][0]), ("Alpha.1.2", first["Alpha.1.2"][0]),
+                                               ("Alpha.1.3", first["Alpha.1.3"][0]), ("Alpha.1.2", "f" * 12))))
+        self.assertEqual(code, 1, output)
+        self.assertIn(f"REFUSED: Alpha.1.3 {first['Alpha.1.3'][0]}: strengthened since, by {RECORDS}/change.toml", output)
+        self.assertIn(f"REFUSED: Alpha.1.2 {'f' * 12}: no text of the section has it at {head}", output)
+        self.assertEqual(
+            sorted((r["key"], r["from_fp"], r["to_fp"], r["context"], r["roadmap_commit"]) for r in rows()),
+            sorted([("Alpha.1.1", *first["Alpha.1.1"], head), ("Alpha.1.1", *second["Alpha.1.1"], landed),
+                    ("Alpha.1.2", *first["Alpha.1.2"], head), ("Alpha.1.3", *second["Alpha.1.3"], landed)]))
+        self.assertEqual(self.run_check()[0], 0)
+        self.commit()
+        self.assertEqual(run("--check")[0], 0)
+        # what a file on record converts gets no second entry, and a wrong digit is refused all the same
+        for fp, status in ((first["Alpha.1.2"][0], 0), (whole["Alpha.1.2"], 0), (whole["Alpha.1.2"][:12] + "0" * 52, 1)):
+            code, output = run("--write", "again", lines=f"Alpha.1.2 {fp} {head}\n")
+            self.assertEqual(code, status, output)
+            self.assertFalse((self.root / RECORDS / "again.toml").exists())
+        # and so is a line whose commit lacks the text, alone and beside a right one
+        for also in ("", right):
+            refuses("again", bad, also)
+            self.assertFalse((self.root / RECORDS / "again.toml").exists())
+        # a refused line gets no row for a later text that the files lack, which a right one does
+        kept = path.read_text(encoding="utf-8")
+        [entry_later] = [e for e in kept.split("\n\n") if f'from_fp = "{later}"' in e]
+        path.write_text(kept.replace(entry_later + "\n\n", ""), encoding="utf-8")
+        refuses("again", {line: why for line, why in bad.items() if later not in line})
+        self.assertFalse((self.root / RECORDS / "again.toml").exists())
+        self.assertEqual(run("--write", "again", lines=right)[0], 0)
+        again = self.root / RECORDS / "again.toml"
+        self.assertEqual([(r["from_fp"], r["roadmap_commit"])
+                          for r in tomllib.loads(again.read_text(encoding="utf-8"))["conversion"]], [(later, landed)])
+        again.unlink()
+        path.write_text(kept, encoding="utf-8")
+        # `--check` wants a commit too
+        path.write_text(kept.replace(f'roadmap_commit = "{head}"', f'roadmap_commit = "{tree}"'), encoding="utf-8")
+        code, output = run("--check")
+        self.assertEqual(code, 1, output)
+        self.assertIn(f"{tree} cannot be read: not a commit of this repository", output)
+        path.write_text(kept, encoding="utf-8")
+        path.write_text(path.read_text(encoding="utf-8").replace(first["Alpha.1.2"][1], "e" * 12), encoding="utf-8")
+        code, output = run("--check")
+        self.assertEqual(code, 1, output)
+        self.assertIn("Alpha.1.2", output)
+
     def test_digest(self) -> None:
         a = cf.Change("A", "A.1", "r", 1, "0" * 12, "1" * 12, (), None)
         b = cf.Change("A", "A.2", "r", 2, "2" * 12, "3" * 12, (), None)
         self.assertEqual(cf.bulk_digest([a, b]), cf.bulk_digest([b, a]))
         self.assertNotEqual(cf.bulk_digest([a, b]), cf.bulk_digest([a]))
-        self.assertNotEqual(cf.bulk_digest([a]), cf.bulk_digest([a], rule=2))
+        self.assertNotEqual(cf.bulk_digest([a]), cf.bulk_digest([a], rule=1))
 
 
 if __name__ == "__main__":

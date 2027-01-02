@@ -46,11 +46,12 @@ loses the marker its items file had. An item's mark and the clauses the generato
 kept by slug when the file is regenerated, as for an umbrella's target list.
 
 Each item carries `fp:`, the first 12 hex digits of its fingerprint under the rule a file-level
-`<!-- fingerprint-rule: 1 -->` line names (`Fingerprints`): a hash of the section's own text, its
-roadmap's opening material, its layer's introduction and Dependencies subsection, and the signatures of
-the `Suggested.lean` declarations its text names in code font. `--changed BASE` lists, for the roadmaps
-whose files differ from the commit BASE, the ids whose fingerprint changed (and which part), the ids
-removed and the ids reassigned to a section of another title.
+`<!-- fingerprint-rule: 2 -->` line names (`Fingerprints`): a hash of the section's own text and the
+signatures of the `Suggested.lean` declarations its text names in code font; and `ctx:`, the digest of
+what it inherits, its roadmap's opening material and its layer's introduction and Dependencies
+subsection. `--changed BASE` lists, for the roadmaps whose files differ from the commit BASE, the ids
+whose fingerprint changed (and which part), the shared text that changed, the ids removed and the ids
+reassigned to a section of another title.
 
 A section has one state and one key across every published list, the umbrellas' target lists and the
 goals' items files (`shared_state`). What one list records for a section (`[x]`, `[~]`,
@@ -117,7 +118,7 @@ EXCLUDE_KEYS = {"roadmap", "layer"}
 LIST_FORMAT = 1
 LIST_MARKERS = {1: gu.MARKER, 2: "<!-- tauceti-targets:v2 -->"}
 SAVED_CLAUSES = ("partial",)        # the clauses that save completion, which format 2 does not have
-OWN_CLAUSES = ("archived", "fp")    # written by this generator besides `serves`, `held` and `needs`
+OWN_CLAUSES = ("archived", "ctx", "fp")    # written by this generator besides `serves`, `held` and `needs`
 EXCEPTIONS = "cycle-exceptions.toml"
 FINGERPRINT_CHANGES = "fingerprint-changes"    # a directory, read by check_fingerprint_changes.py
 DIAGNOSTICS = "DIAGNOSTICS.md"
@@ -328,11 +329,12 @@ class Closure(gu.Goal):
         return shown_state(super().saved(u))
 
     def item(self, u: Unit) -> str:
-        """The item line of `gen_umbrella.Goal.item`, which writes the unit's fingerprint (`Fingerprints`)
-        as an `fp:` clause just before `needs:`, always the last clause; an archived unit's is written here.
+        """The item line of `gen_umbrella.Goal.item`, which writes the unit's context digest and
+        fingerprint (`Fingerprints`) as `ctx:` and `fp:` clauses just before `needs:`, always the last clause;
+        an archived unit's is written here.
         A worker reads the line's last parenthesis as its clauses, split at `;`, so no clause may hold a
         parenthesis or a `;`."""
-        fp = f"fp: {self.tree.fingerprint(u)[:FP_SHOWN]}; "
+        own = [f"ctx: {self.tree.fingerprint.context(u)}", f"fp: {self.tree.fingerprint(u)[:FP_SHOWN]}"]
         kept = self.saved(u)[1]
         values = list(self.holds.get(u, ())) + kept
         if u.roadmap.completed:
@@ -342,14 +344,14 @@ class Closure(gu.Goal):
             if self.aliases[u]:
                 label += " [" + ", ".join(self.aliases[u]) + "]"
             desc = gu.description(label, self.title(u), ": " if kind == "layer" else " ")
-            clauses = [f"archived: {u.roadmap.rel}", *kept, fp[:-2], "needs: none"]
+            clauses = [f"archived: {u.roadmap.rel}", *kept, *own, "needs: none"]
             line = f"- [x] `{self.slug[u]}` — {desc} ({'; '.join(clauses)})"
         else:
             line = super().item(u)
         bad = [v for v in values if CLAUSE_BREAK.search(v)]
         group = gu.ITEM_CLAUSES.search(line)
         clauses = group.group(1).split("; ") if group else [""]
-        if bad or not clauses[-1].startswith("needs: ") or fp[:-2] not in clauses:
+        if bad or not clauses[-1].startswith("needs: ") or not set(own) <= set(clauses):
             raise GoalError(f"{u.roadmap.rel}/README.md:{u.line}: the item's clauses would not read back"
                             + (f": {bad[0]!r} holds a parenthesis or `;`" if bad else "") + f": {line}")
         return line
@@ -712,12 +714,13 @@ def paired_roadmaps(old: GoalTree, new: GoalTree) -> tuple[dict[Roadmap, Roadmap
 
 def changed_sections(old: GoalTree, new: GoalTree) -> list[str]:
     """What changed in the roadmaps between two checkouts, unit by unit: ids whose fingerprint changed,
-    with the parts that changed and whether the title did; ids removed; ids whose title changed beyond
+    with the parts that changed and whether the title did; the shared text that changed, which changes no
+    fingerprint, with how many units inherit it; ids removed; ids whose title changed beyond
     editing (`similar_titles`), reported as reassigned. A roadmap is matched as `paired_roadmaps`
     matches it; only roadmaps whose files differ are read."""
     paired, removed = paired_roadmaps(old, new)
     out = [f"- {o.rel}: the roadmap is removed" for o in removed]
-    labels = ("layer introduction or Dependencies", "own text", "Lean signatures")
+    labels = ("own text", "Lean signatures")
     for rm, o in paired.items():
         if fp_files(old, o) == fp_files(new, rm):
             continue
@@ -726,10 +729,10 @@ def changed_sections(old: GoalTree, new: GoalTree) -> list[str]:
         by_title = collections.defaultdict(list)
         for ident, (u, title) in after.items():
             by_title[(u.kind, title.lower())].append(ident)
-        lines = []
+        lines, layers = [], []
         opening = old.fingerprint.opening(o) != new.fingerprint.opening(rm)
         if opening:
-            lines.append(f"  - the opening material changed: every fingerprint of {rid} changes")
+            lines.append("  - the opening material changed: no fingerprint changes by it")
         for ident, (ou, otitle) in before.items():
             if ident not in after:
                 lines.append(f"  - `{rid}.{ident}` ({o.rel}/README.md:{ou.line}): removed (was “{otitle}”)")
@@ -741,14 +744,19 @@ def changed_sections(old: GoalTree, new: GoalTree) -> list[str]:
                 lines.append(f"  - `{rid}.{ident}` ({where}): reassigned, “{otitle}” → “{ntitle}”"
                              + (f"; that title is now {', '.join(moved)}" if moved else ""))
                 continue
-            was, now = old.fingerprint.parts(ou)[1:], new.fingerprint.parts(nu)[1:]
+            if old.fingerprint.layer_text(ou) != new.fingerprint.layer_text(nu):
+                layers.append(ident)
+            was, now = old.fingerprint.parts(ou), new.fingerprint.parts(nu)
             if was == now:
                 continue
             what = [label for label, a, b in zip(labels, was, now) if a != b]
             lines.append(f"  - `{rid}.{ident}` ({where}): fp {old.fingerprint(ou)[:FP_SHOWN]} → "
                          f"{new.fingerprint(nu)[:FP_SHOWN]}, changed: {', '.join(what)}"
                          + (f"; title “{otitle}” → “{ntitle}”" if otitle != ntitle else ""))
-        if lines[opening:] or opening:
+        if layers:
+            lines.append("  - the layer introduction or Dependencies of these changed, which changes no "
+                         f"fingerprint: {', '.join(f'`{rid}.{i}`' for i in layers)}")
+        if lines:
             out += [f"- {rm.rel}" + (f" (was {o.rel})" if o.rel != rm.rel else "")] + lines
     return out
 
@@ -948,9 +956,10 @@ def items_text(closure: Closure, name: str, config: dict, assignable: bool = Fal
         "a reference read as one of its needs resolves to nothing."
         + (" A recorded `[x]` outranks a hold." if LIST_FORMAT == 1 else ""),
         "`fp:` is the start of the item's fingerprint under the rule the `fingerprint-rule` line names: a "
-        "SHA-256 of the item's own text, its roadmap's opening material, its layer's introduction and "
-        "Dependencies subsection, and the signatures of the `Suggested.lean` declarations its text names. It "
-        "changes when what the item asks for may have changed, and not when another section is edited.",
+        "SHA-256 of the item's own text and the signatures of the `Suggested.lean` declarations its text names. "
+        "It changes when what the item asks for may have changed, and not when another section is edited. "
+        "`ctx:` is the digest of what the item inherits, `opening/layer`: its roadmap's opening material, and its "
+        "layer's introduction and Dependencies subsection.",
         f"This file is generated by `{SCRIPT}` from `{GOAL_DIR}/{name}.toml` and the roadmaps' READMEs. "
         + ("Everything is regenerated except an item's mark and the clauses the generator does not write, which "
            "are kept by slug and shared with every other list that has the item, umbrellas' target lists "
@@ -1039,7 +1048,8 @@ def graph_json(tree: GoalTree, graph: Closure) -> dict:
     slug = graph.slug
     return {
         "units": [{"slug": slug[u], "roadmap": tree.id_of[u.roadmap], "file": f"{u.roadmap.rel}/README.md",
-                   "line": u.line, "kind": u.kind, "title": graph.title(u), "fp": tree.fingerprint(u)}
+                   "line": u.line, "kind": u.kind, "title": graph.title(u), "fp": tree.fingerprint(u),
+                   "ctx": tree.fingerprint.context(u)}
                   for u in sorted(graph.units, key=graph.file_order)],
         "edges": [{"unit": slug[u], "needs": slug[v], "rank": graph.edge_rank[(u, v)],
                    "at": [located(tree, w) for w in graph.edge_where[(u, v)]]}
@@ -1157,14 +1167,16 @@ def find_item(tree: GoalTree, key: str) -> tuple[Closure, Unit]:
 
 def fingerprint_material(fps: Fingerprints, u: Unit) -> dict:
     """The part of `section_material` that `fps` alone gives: the unit's fingerprint, the text it hashes,
-    and the label and SHA-256 of each piece hashed (`Fingerprints.labelled`)."""
+    the label and SHA-256 of each piece hashed (`Fingerprints.labelled`), and the text it inherits with the
+    digest of it (`Fingerprints.context`)."""
     sigs = fps.lean(u.roadmap)[0]
     intro, deps = fps.layer_parts(u)
     fp = fps(u)
     return {
         "fp": fp,
         "fp_shown": fp[:FP_SHOWN],
-        "fp_rule": FP_RULE,
+        "fp_rule": fps.rule,
+        "context_shown": fps.context(u),
         "text": fps.own_text(u),
         "context": {"opening": fps.opening(u.roadmap), "layer_introduction": intro,
                     "dependencies": "\n\n".join(deps)},
@@ -1176,7 +1188,7 @@ def fingerprint_material(fps: Fingerprints, u: Unit) -> dict:
 
 def section_material(tree: GoalTree, graph: Closure, u: Unit, commit: str | None) -> dict:
     """What one item asks for, as `--material` prints it: its key and place, the commit read, what its
-    fingerprint hashes (`fingerprint_material`), its stated needs and why the reader holds it."""
+    fingerprint hashes and what it inherits (`fingerprint_material`), its stated needs and why the reader holds it."""
     rm = u.roadmap
     fp = fingerprint_material(tree.fingerprint, u)
     return {
@@ -1185,7 +1197,7 @@ def section_material(tree: GoalTree, graph: Closure, u: Unit, commit: str | None
         "section": {"focus": graph.area_of(u), "id": graph.slug[u]},
         "roadmap": {"id": tree.id_of[rm], "path": rm.rel, "archived": rm.completed},
         "roadmap_commit": commit,
-        **{k: fp[k] for k in ("fp", "fp_shown", "fp_rule")},
+        **{k: fp[k] for k in ("fp", "fp_shown", "fp_rule", "context_shown")},
         "title": graph.title(u),
         "line": u.line,
         **{k: fp[k] for k in ("text", "context")},
@@ -1206,25 +1218,27 @@ def read_files_differ(root: pathlib.Path) -> bool:
     return bool(got.stdout)
 
 
+def commit_id(root: pathlib.Path, rev: str) -> str | None:
+    """The full id of the commit `rev` of the repository at `root`, None when it has none."""
+    got = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "--quiet", f"{rev}^{{commit}}"],
+                         capture_output=True, text=True)
+    return got.stdout.strip() if got.returncode == 0 else None
+
+
 def material(key: str, at: str | None, worktree: bool = False) -> int:
     """`--material KEY [--at REV | --worktree]`: the item's material (`section_material`) as JSON on
     standard output, read from the commit REV of the local repository (`HEAD` by default), its goal files
     included (`find_item`), or, with `worktree`, from the working tree, naming `HEAD` only if no roadmap
     file it reads differs from it (a goal file can only refuse a key); exit 1 with one line on an unknown
     or ambiguous key, one that names no item, or a commit the repository lacks."""
-    def rev(r: str) -> str | None:
-        got = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", f"{r}^{{commit}}"],
-                             capture_output=True, text=True)
-        return got.stdout.strip() if got.returncode == 0 else None
-
     try:
         if worktree:
             tree = GoalTree(ROOT)
             graph, u = find_item(tree, key)
-            head = rev("HEAD")
+            head = commit_id(ROOT, "HEAD")
             data = section_material(tree, graph, u, head if head and not read_files_differ(ROOT) else None)
         else:
-            commit = rev(at or "HEAD")
+            commit = commit_id(ROOT, at or "HEAD")
             if commit is None:
                 raise GoalError(f"--at {at}: not a commit of this repository" if at else
                                 "HEAD is not a commit of this repository; --worktree reads the working tree")

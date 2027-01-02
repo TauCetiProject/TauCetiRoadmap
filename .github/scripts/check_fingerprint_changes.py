@@ -3,7 +3,7 @@
 
     python3 .github/scripts/check_fingerprint_changes.py --base REV
 
-A section's fingerprint (`section_fingerprints.py`) hashes the text that defines what it requires, so
+A section's fingerprint (`section_fingerprints.py`) hashes its own text and the signatures it names, so
 completion recorded against one fingerprint says nothing about another. A change that alters the
 fingerprint of an existing section therefore says which kind of change it is, in a record file of its
 own, `goals/fingerprint-changes/NAME.toml`, whose name its author chooses:
@@ -12,13 +12,13 @@ own, `goals/fingerprint-changes/NAME.toml`, whose name its author chooses:
     key = "RestrictedPowerSeries.2.2"
     from_fp = "302be7b1582b"
     to_fp = "9d04c1e7a3b0"
-    fp_rule = 1
+    fp_rule = 2
     kind = "editorial"
 
     [[roadmap]]                        # every section of one roadmap that the change alters
     roadmap = "RestrictedPowerSeries"
     kind = "editorial"
-    fp_rule = 1
+    fp_rule = 2
     sections = 41
     digest = "<64 hex digits>"
 
@@ -29,8 +29,20 @@ section's roadmap id and its id as in a slug (`gen_goals.assignable_titles`); `f
 either form, says why. A `[[roadmap]]` entry classifies the sections of roadmap `roadmap` that the
 change alters and no `[[section]]` entry classifies, when `digest` is `bulk_digest` of exactly that set
 of (key, from_fp, to_fp) and `sections` its size: it cannot classify a later change, whose fingerprints
-start where this one's end. The files are history: one REV has may not be edited or removed, and every
-entry of a file the change adds must classify something in it. One file per change keeps two pull
+start where this one's end. An edit to text that sections share, a
+roadmap's opening material or a layer's introduction or Dependencies, changes no fingerprint and needs no
+entry. Only entries of the current rule classify: one of an earlier rule is history, and in a file the
+change adds it is named and otherwise ignored, so that a pull request opened before the rule changed
+fails only for the sections whose own text it changes.
+
+A file can hold `[[conversion]]` entries too, which `convert_fingerprints.py` writes: each says that
+`from_fp` under `from_rule` and `to_fp` under `to_rule` are the fingerprints of one text of `key`, its
+text at `roadmap_commit`, where its context digest was `context`. This check holds them to their form;
+`convert_fingerprints.py --check` computes them again.
+
+The files are history: one REV has may not be edited or removed, and every
+entry of a file the change adds, those of an earlier rule and conversions aside, must classify something
+in it. One file per change keeps two pull
 requests from editing the same file.
 
 With `--base REV`, a commit of the local repository, it reads the roadmaps at REV and compares each
@@ -78,12 +90,15 @@ IGNORED = {"README.md"}
 FILE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\.toml")
 KINDS = ("editorial", "strengthened")
 KIND_PLACEHOLDER = "editorial or strengthened"
+CONVERSION_KEYS = {"key", "from_rule", "from_fp", "to_rule", "to_fp", "context", "roadmap_commit"}
 SECTION_KEYS = {"key", "from_fp", "to_fp", "fp_rule", "kind"}
 ROADMAP_KEYS = {"roadmap", "kind", "fp_rule", "sections", "digest"}
 OPTIONAL = {"note"}
 FP_HEX = re.compile(rf"[0-9a-f]{{{gg.FP_SHOWN}}}")
 DIGEST_HEX = re.compile(r"[0-9a-f]{64}")
-PART_LABELS = ("opening material", "layer introduction or Dependencies", "own text", "Lean signatures")
+CONTEXT_HEX = re.compile(rf"[0-9a-f]{{{gg.FP_SHOWN}}}/[0-9a-f]{{{gg.FP_SHOWN}}}")
+COMMIT_HEX = re.compile(r"[0-9a-f]{40}")
+PART_LABELS = ("own text", "Lean signatures")
 SHOWN_PER_ROADMAP = 10
 
 
@@ -254,10 +269,37 @@ def read_records(root: pathlib.Path) -> tuple[dict[str, bytes], dict[str, dict],
     return raw, parsed, problems
 
 
+def is_rule(rule, last: int = gg.FP_RULE) -> bool:
+    return isinstance(rule, int) and not isinstance(rule, bool) and 1 <= rule <= last
+
+
+def conversion_problems(where: str, rows) -> list[str]:
+    """What is wrong with the form of the `[[conversion]]` entries of the record file `where`."""
+    if not isinstance(rows, list):
+        return [f"{where}: `conversion` must be an array of tables, `[[conversion]]`"]
+    out = []
+    for n, e in enumerate(rows, 1):
+        at = f"{where}: [[conversion]] #{n}"
+        if not isinstance(e, dict) or set(e) != CONVERSION_KEYS:
+            out.append(f"{at}: wants {', '.join(sorted(CONVERSION_KEYS))}")
+            continue
+        if not (is_rule(e["to_rule"]) and is_rule(e["from_rule"], e["to_rule"] - 1)):
+            out.append(f"{at}: from_rule {e['from_rule']!r} and to_rule {e['to_rule']!r} are not an earlier "
+                       f"and a later fingerprint rule (1 to {gg.FP_RULE})")
+        for f, form in (("from_fp", FP_HEX), ("to_fp", FP_HEX), ("context", CONTEXT_HEX),
+                        ("roadmap_commit", COMMIT_HEX)):
+            if not isinstance(e[f], str) or not form.fullmatch(e[f]):
+                out.append(f"{at}: {f} {e[f]!r} is malformed")
+        if not isinstance(e["key"], str) or "." not in e["key"].strip("."):
+            out.append(f"{at}: key {e['key']!r} is not a roadmap id and a section id (`Roadmap.2.2`)")
+    return out
+
+
 def record_problems(where: str, record: dict) -> list[str]:
     """What is wrong with the entries of the parsed record file `where`, one line each."""
-    out = [f"{where}: unknown table or key `{k}`: only `[[section]]` and `[[roadmap]]` entries"
-           for k in sorted(set(record) - {"section", "roadmap"})]
+    out = [f"{where}: unknown table or key `{k}`: only `[[section]]`, `[[roadmap]]` and "
+           "`[[conversion]]` entries" for k in sorted(set(record) - {"section", "roadmap", "conversion"})]
+    out += conversion_problems(where, record.get("conversion", []))
     for table, keys in (("section", SECTION_KEYS), ("roadmap", ROADMAP_KEYS)):
         entries = record.get(table, [])
         if not isinstance(entries, list):
@@ -277,7 +319,7 @@ def record_problems(where: str, record: dict) -> list[str]:
             elif e["kind"] not in KINDS:
                 out.append(f"{at}: kind {e['kind']!r} is neither \"editorial\" nor \"strengthened\"")
             rule = e["fp_rule"]
-            if not isinstance(rule, int) or isinstance(rule, bool) or not 1 <= rule <= gg.FP_RULE:
+            if not is_rule(rule):
                 out.append(f"{at}: fp_rule {rule!r} is not a fingerprint rule (1 to {gg.FP_RULE})")
             if "note" in e and not isinstance(e["note"], str):
                 out.append(f"{at}: note is not a string")
@@ -313,7 +355,7 @@ def entry_text(table: str, fields: list[tuple[str, object]]) -> str:
 def classify(changes: list[Change], records: dict[str, dict], added: set[str]) -> tuple[dict, list[str]]:
     """Each change's kind by its transition, or None when no entry classifies it; and the problems: a change that
     entries classify both ways, a bulk entry whose `sections` is wrong, an entry of a file in `added`
-    that classifies nothing. The records have no `record_problems`."""
+    that classifies nothing, one of an earlier rule aside. The records have no `record_problems`."""
     problems, kinds, used = [], {}, set()
 
     def kind_of(found: list, what: str) -> str | None:
@@ -349,7 +391,7 @@ def classify(changes: list[Change], records: dict[str, dict], added: set[str]) -
         for c in cs:
             kinds[c.transition] = kind
     for at, e in entries(records):
-        if at[0] in added and at not in used:
+        if at[0] in added and at not in used and e["fp_rule"] == gg.FP_RULE:
             problems.append(f"{at[0]}: an entry this change adds classifies nothing in it: {pretty(at[1], e)}")
     return kinds, problems
 
@@ -411,7 +453,12 @@ def against(base: str) -> int:
         print(f"\ncheck_fingerprint_changes: {len(changes)} sections change fingerprint against {base}; "
               f"none is read as classified until the record files are fixed.")
         return 1
-    kinds, problems = classify(changes, now, set(raw) - set(had))
+    added = set(raw) - set(had)
+    kinds, problems = classify(changes, now, added)
+    for at, e in entries(now):
+        if at[0] in added and e["fp_rule"] != gg.FP_RULE:
+            print(f"IGNORED: {at[0]}: an entry of fingerprint rule {e['fp_rule']}, which classifies nothing under "
+                  f"rule {gg.FP_RULE}: {pretty(at[1], e)}")
     unclassified = [c for c in changes if kinds.get(c.transition) is None]
     shown, hidden = collections.Counter(), collections.Counter()
     for c in sorted(unclassified, key=lambda c: (c.readme, c.line)):
