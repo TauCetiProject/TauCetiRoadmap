@@ -1190,6 +1190,61 @@ Layer E.
 - In characteristic zero, if `End(E_{K̄}) = ℤ`, then `ρ(E × E) = 3`
   (the two factor classes and the diagonal), not `2`.
 
+### A2.12 Biextensions by the multiplicative group
+
+Define Biextension X Y for commutative group schemes `X, Y` over a scheme `S`: a line bundle `L` on
+`X ×_S Y` with isomorphisms `L_(x+x′, y) ≅ L_(x, y) ⊗ L_(x′, y)` and `L_(x, y+y′) ≅ L_(x, y) ⊗ L_(x, y′)`
+of line bundles over the points `(x, x′, y)` of `X ×_S X ×_S Y` and `(x, y, y′)` of `X ×_S Y ×_S Y` (the
+two partial composition laws), each associative and commutative, compatible with each other (the two
+ways of decomposing `L_(x+x′, y+y′)` agree), and trivialised on the axes compatibly with the laws
+(SGA7VII, Exposé VII, for biextensions of sheaves of groups by a group). A morphism of biextensions
+of `(X, Y)` is an isomorphism of line bundles respecting both laws. Biextensions pull back along pairs
+of homomorphisms, commute with base change, and are exchanged by `X ×_S Y ≅ Y ×_S X`. For an `S`-point
+`x` of `X`, the `𝔾_m`-torsor of frames of the restriction of `L` to `x × Y`, `𝔾_m` acting by scaling,
+with the group law given by the second partial law, is a commutative extension `1 → 𝔾_m → E_x → Y → 0`,
+the row extension at `x`.
+
+Prove biextensionCalculus. (1) For abelian schemes `X, Y` over any `S`, a line bundle `L` on `X ×_S Y`
+that is trivial on the axes and whose additivity bundles `(m × 1)^*L ⊗ p₁₃^*L^(−1) ⊗ p₂₃^*L^(−1)` on
+`X ×_S X ×_S Y` and `(1 × m)^*L ⊗ p₁₂^*L^(−1) ⊗ p₁₃^*L^(−1)` on `X ×_S Y ×_S Y` are trivial carries
+exactly one biextension structure with a given unit at the origin (a frame of `L` at `(0, 0)`, which the
+trivialisations of the structure on the axes are to give there); the morphisms between two
+biextensions of `(X, Y)` are the isomorphisms of their line bundles that respect the units at the
+origin, and there is at most one; so for biextensions `B` of `(X, Y)` and `C` of `(X′, Y′)` with `X` and
+`Y′` abelian schemes and homomorphisms `f : X → X′`, `g : Y′ → Y`, a morphism `(1 × g)^*B → (f × 1)^*C`
+exists exactly when the classes agree, `(1 × g)^*[B] = (f × 1)^*[C]`. The Mumford bundle of A2.3 and
+the Poincaré bundle of A2.2 are biextensions. (2) Row operations: a morphism `(1 × g)^*B ≅ (f × 1)^*C`
+identifies the row extension of `C` at `f x`, an extension of `Y′`, with the pullback along `g` of the
+row extension of `B` at `x`; the Baer sum of the row extensions at `x` and `x′` is the row extension at `x + x′`, through the
+first law; the row extension at `0` is split by the unit of the first law, and when `Hom(Y, 𝔾_m) = 0`
+this is its only splitting. (3) Lifting criterion: a point `y : T → Y` lifts to the row extension at
+`x` exactly when the line bundle `L_(x, y)` on `T` is trivial. The proof of (1): a structure is a
+trivialisation of each additivity bundle, normalised at the origin; units on `X ×_S X ×_S Y` and on
+`X ×_S Y ×_S Y` come from `S` (A0.3 (1), for these abelian schemes), so such a trivialisation is unique,
+and associativity, commutativity and compatibility hold, each being an identity between two
+trivialisations of one line bundle that agree at the origin; an isomorphism of line bundles respecting
+the units at the origin respects the laws for the same reason, and two such differ by a unit of
+`X ×_S Y` equal to `1` at the origin, hence by `1`. The Mumford bundle satisfies the identities of A2.3,
+and the additivity bundles of the Poincaré bundle are trivial by A2.2 and A2.3. (2) and (3) are the
+definitions of extensions, Baer sums and splittings read through the laws, with the torsors of
+SchemeAndStackFoundations §1.15; a second splitting at `0` differs from the first by a homomorphism
+`Y → 𝔾_m`. *Needs:* A0.3, A1.1, A1.2, A2.2, A2.3; SchemeAndStackFoundations §§1.15 and 1.16.
+
+**Checks.**
+
+- The trivial line bundle with the identity laws is a biextension of every `(X, Y)`, whose row
+  extensions are all the split `𝔾_m × Y`.
+- On `E ×_S E`, for an elliptic scheme `π : E → S` with zero section `e`, put `L = O(e)` and
+  let `q : E ×_S E → S` be the structure map. The normalized Mumford bundle
+  `m^*L ⊗ p₁^*L^(−1) ⊗ p₂^*L^(−1) ⊗ q^*e^*L` is the pullback of the Poincaré biextension
+  along `1 × φ_L` (A2.3); on either axis its factors cancel to `O`, whereas omitting the last
+  factor leaves the pullback of `(e^*L)^(−1)` and need not give a trivial bundle.
+- Abelian schemes are needed in (1): for the constant groups `X = Y = ℤ` over `S`, every unit `u` of
+  `Γ(S, O_S)` gives the automorphism `(m, n) ↦ u^(mn)` of the trivial biextension, equal to `1` at the
+  origin, so morphisms are not unique when `S` has units other than `1`.
+- The uniqueness of the splitting needs `Hom(Y, 𝔾_m) = 0`: for `Y = 𝔾_m` over a connected `S` and the
+  trivial biextension, the splittings of the row extension at `0` are `y ↦ (y^a, y)`, one for each `a ∈ ℤ`.
+
 ### Examples
 
 For `E` elliptic with the principal polarization `λ` and every integer `d`:
@@ -2385,6 +2440,65 @@ SchemeAndStackFoundations §4.10 `algebraize_hom`
 polarized surface is not a genus-two Jacobian. *Needs:* A4.7, A4.8, A4.12; SchemeAndStackFoundations Layer 4 §4.10; StableReduction Layer 2
 (relative Gorenstein-curve duality and dualizing bundles); JacobianChallenge Layer D.
 
+### A4.15 The vector extension of a biextension
+
+Let `X`, `Y` be commutative group schemes over a scheme `S`, `Y` smooth, `ω_Y` the dual of `Lie(Y)` and
+`V(ω_Y)` its vector group, and let `B` be a biextension of `(X, Y)` by `𝔾_m` (A2.12). For `T → S` and
+`x ∈ X(T)`, the row extension `1 → 𝔾_m → B_x → Y_T → 0` at `x` is that of A2.12 for the base change of `B`
+to `T`; by A2.12 (2), the Baer sum of the rows at `x` and `x′` is the row at `x + x′`, through the first
+partial law, and a morphism of biextensions identifies the rows with pull-backs of rows.
+
+- (a) *The extension.* For `T → S` and `x ∈ X(T)` the row `B_x` is a `𝔾_m`-torsor over `Y_T`, so its
+  tangent sequence at the origin, `0 → O_T → Lie(B_x) → Lie(Y_T) → 0`, is exact and Zariski-locally
+  split. Define `G_B(T)` as the set of pairs `(x, σ)` with `σ` an `O_T`-linear splitting of that
+  sequence. Prove that the Baer sums of the rows make `G_B` a sheaf of commutative groups, whose fibre
+  over `x = 0` is `Hom(Lie(Y_T), O_T) = Γ(T, ω_Y ⊗ O_T)` by the canonical splitting of the row at `0`;
+  that `G_B` is a commutative extension of `X` by `V(ω_Y)`, a `V(ω_Y)`-torsor over `X` trivial
+  Zariski-locally on `X`, hence a scheme, affine and smooth over `X`; and that its formation commutes
+  with base change in `S`.
+- (b) *Functoriality.* For a biextension `C` of `(X′, Y′)` with `Y′` smooth, a morphism of biextensions
+  `(1 × g)^*B → (f × 1)^*C` over a pair of homomorphisms `(f : X → X′, g : Y′ → Y)` pulls the row of `B` at `x`
+  back along `g` to the row of `C` at `f x`, and induces a homomorphism `G_B → G_C` over `f` whose map on
+  the vector parts is the transpose of `dg : Lie(Y′) → Lie(Y)`.
+- (c) *Factor sets.* Let `V` be a vector group over `S`, `P → X` a Zariski-locally trivial `V`-torsor and
+  `μ` an isomorphism of `V`-torsors from the contracted product of `pr_1^*P` and `pr_2^*P` to `m^*P` over
+  `X ×_S X`, symmetric and associative. Then `P` has exactly one structure of commutative group scheme
+  for which `V → P → X` is an extension whose sum is `μ`.
+- (d) *Groups with a locally free Lie algebra.* The statements of (a) hold, with `ω_Y` the dual of
+  `Lie(Y)`, for every commutative group scheme `Y` over `S`, smooth or not, whose Lie algebra is a finite
+  locally free `O_S`-module with `Lie(Y_T) = Lie(Y) ⊗ O_T` for every `T → S`: for example `α_p` and
+  `μ_p` over an `𝔽_p`-scheme, whose Lie algebra is `O_S`.
+
+Route. (a) A `𝔾_m`-torsor is smooth over its base with fibres `𝔾_m`, whence the exact tangent sequence,
+split Zariski-locally because `Lie(Y)` is locally free. The tangent sequence of the row at `x + x′`, the
+Baer sum of the rows at `x` and `x′` (A2.12 (2)), is the Baer sum of their tangent sequences (Tau Ceti
+`CategoryTheory.ShortComplex.baerSum`, `CategoryTheory.ShortComplex.ShortExact.extClass_baerSum`), so
+splittings add, associativity and commutativity being those of the first partial law of `B`; negatives
+exist because each fibre of `G_B` over `X` is a torsor under the fibre over `0` and splittings exist
+locally on `T`; representability by gluing the trivial torsors over an open cover of `X`
+(SchemeAndStackFoundations §1.15). (b) The morphism of biextensions identifies the row of `C` at `f x`
+with the pull-back along `g` of the row of `B` at `x` (A2.12 (2)), and splittings are pulled back
+through it, with the transpose of `dg` on the vector parts. (c) The sum is `μ`; its zero is the one
+point `e` of `P` over `0` with `μ(e, e) = e`, neutral by associativity; the negative of a point `a` over
+`x` is the one point `b` over `−x` with `μ(a, b) = e`, the fibres being torsors under `V`. (d) The row
+is a Zariski-locally trivial `𝔾_m`-torsor over `Y_T` whatever `Y` is, hence smooth over `Y_T`, so its
+tangent sequence at the origin is exact; it splits Zariski-locally on `T` because `Lie(Y_T)` is locally
+free; and by the hypothesis `Hom(Lie(Y_T), O_T) = Γ(T, ω_Y ⊗ O_T)`, the points over `T` of `V(ω_Y)`,
+compatibly with base change. The rest of the route of (a) uses no smoothness of `Y`. For an abelian
+scheme `X`, its dual `Y` and the Poincaré biextension, `G_B` and the universal vector extension `E(X)` of
+A4.2 are both extensions of `X` by `V(ω_Y)`, and A4.2 gives a homomorphism of extensions `E(X) → G_B`.
+*Needs:* A4.2, A2.12; SchemeAndStackFoundations §§1.15 and 1.16; JetSchemesAndArcSpaces §5.2;
+Tau Ceti `CategoryTheory.ShortComplex.baerSum`, `CategoryTheory.ShortComplex.ShortExact.extClass_baerSum`.
+
+**Checks.**
+
+- `Y = α_p` over `𝔽_p`, `X = 0` and the trivial biextension: the row at `0` is `𝔾_m × α_p`, its tangent
+  sequence is `0 → O → O² → O → 0`, and `G_B = 𝔾_a` by (d), although `α_p` is not smooth.
+- `Y = μ_p` over `ℤ` does not satisfy the hypothesis of (d): its Lie algebra over a ring `R` is
+  `{b ∈ R : pb = 0}`, which is `0` over `ℤ` and `𝔽_p` over `𝔽_p`, so it does not commute with base
+  change.
+- For the trivial biextension of any `(X, Y)`, `G_B = X × V(ω_Y)`, the split extension.
+
 ### Examples
 
 For `E` ordinary over `𝔽̄_p` and `R = W(𝔽̄_p)/p^n`, the deformations of `E` are `q ∈ 1 + pR`, the canonical
@@ -2405,6 +2519,10 @@ A4.4 uses these geometric contracts on proper `A` over algebraically closed `k`,
 invertible `ℓ` and normalized constant coefficients at all finite levels.
 A4.1 uses EtaleCohomologyFoundations §§F.0.1–F.0.3 and §F.4.1 for finite lisse sheaves,
 monodromy, and the Tate module and Tate twist as lisse adic systems.
+A4.15 uses SchemeAndStackFoundations §§1.15 and 1.16 for torsors and contracted products,
+JetSchemesAndArcSpaces §5.2 at truncation level zero for the Lie functor, and Tau Ceti
+`CategoryTheory.ShortComplex.baerSum`, `CategoryTheory.ShortComplex.ShortExact.extClass_baerSum`
+for addition of extension classes.
 
 
 ## Layer A5: Complex uniformization and families
@@ -5294,6 +5412,12 @@ The exterior structure and freeness of abelian cohomology are A4.4 here.
 |---|---|---|
 | Supplied by EtaleCohomologyFoundations §F.2 / `VanishingCycles.etaleKunneth` | Ordinary finite-coefficient étale Künneth with cup-product, pullback and base-change compatibility, used by A4.4 exteriorCohomology | A4.4 uses constant bounded constructible finite-Tor `ℤ/ℓ^r`-coefficients on proper `A` over algebraically closed `k`, with `ℓ` invertible, and passes to `ℤ_ℓ` by EtaleCohomologyFoundations §F.4 / `VanishingCycles.classicalAdicRealization`, `VanishingCycles.adicFiniteness` through all compatible finite levels; a compact-support formula alone does not supply this input. |
 
+### From JetSchemesAndArcSpaces
+
+§5.2 at truncation level zero supplies the Lie functor of a group scheme over an arbitrary base,
+including nonsmooth group schemes, as the kernel of the first-jet evaluation at the identity.
+A4.15 uses this functor for the tangent sequences of its row extensions.
+
 ### From CrystallineCohomology and EnhancedDerivedSheaves
 
 | Supplier | Provides / consumer | Convention or hypothesis |
@@ -5485,3 +5609,6 @@ cyclic-affine and logarithmic-transform constructions remain in ComplexTori.
   (Lemma 29.26.16), 052A (Proposition 29.28.1), 02L2 (Lemma 35.23.17),
   047P (Lemma 39.8.4), 047N (Lemma 39.8.2), 05YF (Proposition 97.11.5), 05YC
   (Lemma 97.11.2), 0D24 (§99.11), 0F14 (Lemma 59.97.2), 0A1H (Lemma 36.30.1).
+- [SGA7VII] A. Grothendieck, *Biextensions de faisceaux de groupes*, Exposé VII of *Groupes de
+  monodromie en géométrie algébrique (SGA 7 I)*, Lecture Notes in Mathematics 288, Springer, 1972;
+  cited by its locator.

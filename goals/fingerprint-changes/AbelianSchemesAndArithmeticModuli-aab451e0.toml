@@ -1,0 +1,151 @@
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.1"
+from_fp = "ebd44e2e55c0"
+to_fp = "34136de0843f"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.10"
+from_fp = "95e34bd9e975"
+to_fp = "ac262d5a21ac"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.11"
+from_fp = "94a7d7104f8a"
+to_fp = "af4460a9d48f"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.12"
+from_fp = "f3fc352edd3b"
+to_fp = "284b23c385e0"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.13"
+from_fp = "08a6d1226a38"
+to_fp = "ad055d2d4bfc"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.14"
+from_fp = "e97e9cd8cbb5"
+to_fp = "831685f678fe"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.2"
+from_fp = "40a34123012f"
+to_fp = "09a6e91ff5c7"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.3"
+from_fp = "5fb2532f7257"
+to_fp = "003dd8165d02"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.4"
+from_fp = "1be873d491c8"
+to_fp = "44a5ccd78dcb"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.5"
+from_fp = "142ba0e45648"
+to_fp = "3d2e7be2ab49"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.5a"
+from_fp = "d4b5e199a2ff"
+to_fp = "14fcd260af39"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.6"
+from_fp = "8222c6149b31"
+to_fp = "0811e3279fc1"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.7"
+from_fp = "9787b7b1a95c"
+to_fp = "a0bda1f5fbdc"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.7a"
+from_fp = "6282685c8cee"
+to_fp = "2ef55a118b85"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.8"
+from_fp = "fce1b2027647"
+to_fp = "1435440a93d0"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.9"
+from_fp = "0cadfb3460b4"
+to_fp = "343c578bfaf8"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.A4.CR.7.2"
+from_fp = "87f5d089ff83"
+to_fp = "fb5de2e232bc"
+fp_rule = 1
+kind = "editorial"
+note = "The section text and Lean statements are unchanged from main. Its fingerprint inherits only the added layer dependency references explicitly scoped to the new A4.15, which add no requirements to this section."
+
+[[section]]
+key = "AbelianSchemesAndArithmeticModuli.LayerA4"
+from_fp = "325003b30979"
+to_fp = "b1b8f3ee348b"
+fp_rule = 1
+kind = "editorial"
+note = "Only the layer dependency summary gains references explicitly scoped to the new, separately tracked A4.15; the existing layer introduction and requirements are unchanged."
+
+[[section]]
+key = "GaussManinAndKatzPCurvature.2.4"
+from_fp = "ae1656722cf9"
+to_fp = "f491d3b70eb8"
+fp_rule = 1
+kind = "editorial"
+note = "The statements, checks and needs of this section are unchanged. The new section 2.5 is added after it at the end of the layer, so the horizontal rule that closes the layer now follows 2.5 and no longer belongs to this section's text."
