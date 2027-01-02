@@ -1,0 +1,15 @@
+[[roadmap]]
+roadmap = "HopfBraidingAndDoubles"
+kind = "editorial"
+fp_rule = 1
+sections = 13
+digest = "0b68249423dcb78f6e1e4e103c4dfd1d56124bcb8a271c87f5f924305d950723"
+note = "the summary adds one sentence naming the new, independent Layer 4; Layers 0-3 require exactly what they did"
+
+[[section]]
+key = "LieHighestWeight.6.1"
+from_fp = "aff508375a23"
+to_fp = "1f782d840b95"
+fp_rule = 1
+kind = "editorial"
+note = "the representation ring now cites the new §6.3 for the symmetric monoidal structure it already used; what §6.1 must prove is unchanged"
