@@ -1,0 +1,55 @@
+[[section]]
+key = "RandomMatrices.2.1"
+from_fp = "cf2d02df599b"
+to_fp = "f4035143d61a"
+fp_rule = 1
+kind = "editorial"
+note = "Section 2.1 and its Lean statements are unchanged from main. The inherited Dependencies block only adds a requirement for the separate new section 2.7, leaving this section's hypotheses, conclusions and inputs unchanged."
+
+[[section]]
+key = "RandomMatrices.2.2"
+from_fp = "ffc4c5387906"
+to_fp = "8ae53e281cf4"
+fp_rule = 1
+kind = "editorial"
+note = "Section 2.2 and its Lean statements are unchanged from main. The inherited Dependencies block only adds a requirement for the separate new section 2.7, leaving this section's hypotheses, conclusions and inputs unchanged."
+
+[[section]]
+key = "RandomMatrices.2.3"
+from_fp = "d6bbec7c733d"
+to_fp = "a2a5a6b1f3f1"
+fp_rule = 1
+kind = "editorial"
+note = "Section 2.3 and its Lean statements are unchanged from main. The inherited Dependencies block only adds a requirement for the separate new section 2.7, leaving this section's hypotheses, conclusions and inputs unchanged."
+
+[[section]]
+key = "RandomMatrices.2.4"
+from_fp = "5958ff85bcb3"
+to_fp = "b9c24f5a881d"
+fp_rule = 1
+kind = "editorial"
+note = "Section 2.4 and its Lean statements are unchanged from main. The inherited Dependencies block only adds a requirement for the separate new section 2.7, leaving this section's hypotheses, conclusions and inputs unchanged."
+
+[[section]]
+key = "RandomMatrices.2.5"
+from_fp = "48ebf62b3748"
+to_fp = "011af2045fb9"
+fp_rule = 1
+kind = "editorial"
+note = "Section 2.5 and its Lean statements are unchanged from main. The inherited Dependencies block only adds a requirement for the separate new section 2.7, leaving this section's hypotheses, conclusions and inputs unchanged."
+
+[[section]]
+key = "RandomMatrices.2.6"
+from_fp = "dc1335dcdf3e"
+to_fp = "c1d86acacbcc"
+fp_rule = 1
+kind = "editorial"
+note = "Section 2.6 and its Lean statements are unchanged from main. The inherited Dependencies block only adds a requirement for the separate new section 2.7, leaving this section's hypotheses, conclusions and inputs unchanged."
+
+[[section]]
+key = "RandomMatrices.Layer2"
+from_fp = "3b240e07beea"
+to_fp = "ce4524b5ca20"
+fp_rule = 1
+kind = "editorial"
+note = "The layer-owned text only adds a dependency scoped to the new section 2.7. Its existing sources, example and proof obligations are unchanged; section 2.7 is a separate new unit."
