@@ -1042,6 +1042,10 @@ representation-theoretic statements keep their stated field hypotheses. §7.5 is
 Layer7.ScalarObstruction: for a simple representation with scalar endomorphisms, the obstruction to
 extending it is a class in `H²`. §§7.6–7.8 are the sublayer Layer7.DivisionCrossedSystem: over an
 arbitrary field the endomorphism division algebra and its outer action replace that class.
+§§7.9–7.10 are over an algebraically closed field in which `|F|` is invertible: for an invariant
+one-dimensional module of the twisted group algebra of a normal subgroup they give the block of
+the induced module, its dimension, the sum of squares of the dimensions of the simple modules
+with that scalar restriction, and the traces of the basis units on it.
 
 <a id="abstract-universal-central-extensions"></a>
 
@@ -1399,6 +1403,124 @@ inverse conventions of §7.7:
   of a representation with multiplicity module `M` is `M ⊗_D V`, a direct sum of
   `dim_D M` copies of `V`.
 
+### 7.9 Invariant projective scalar blocks and their dimensions
+
+Let `k` be algebraically closed with `|F|` invertible in `k` (the cited paper works in
+characteristic zero, which is the main case), `F` a finite group, `E` a normal subgroup, `α` a
+normalized factor set on `F` (§7.2) and `k_α[F]` the twisted group algebra of §7.3, with basis
+`(e_f)` and `e_g e_h = α(g, h) e_{gh}`. Each `e_f` is a unit, with
+`e_f⁻¹ = α(f, f⁻¹)⁻¹ e_{f⁻¹}`, and `e_f e_a e_f⁻¹ ∈ k_α[E]` for `a ∈ E` because `E` is normal.
+Let `ρ : k_α[E] → k` be an algebra homomorphism, that is a one-dimensional `k_α[E]`-module `k_ρ`;
+its values `ρ (e_a)` lie in `kˣ`.
+
+**Invariance.** Call `ρ` invariant when `ρ (e_f e_a e_f⁻¹) = ρ (e_a)` for all `f ∈ F` and `a ∈ E`.
+This is invariance under the actual conjugations by the units of `k_α[F]`, not invariance of the
+function `x ↦ ρ (e_x)` under conjugation in `E`: the two differ by the factor-set scalars, and the
+Check below separates them.
+
+**Targets.** With `e_ρ = |E|⁻¹ ∑_{a ∈ E} ρ (e_a)⁻¹ e_a`, prove:
+
+- `e_ρ` is an idempotent of `k_α[E]`, and `x e_ρ = ρ (x) e_ρ` for `x ∈ k_α[E]`, so `k_ρ` is
+  `k_α[E] e_ρ`;
+- `e_ρ` is central in `k_α[F]` if and only if `ρ` is invariant;
+- for invariant `ρ`, `k_α[F] e_ρ` is a two-sided ideal, the images `e_t e_ρ` of a set of
+  representatives of the left cosets of `E` in `F` are a `k`-basis of it, and its dimension is
+  `[F : E]`;
+- for invariant `ρ`, the projection `x ↦ x e_ρ` is a surjective algebra homomorphism
+  `k_α[F] → k_α[F] e_ρ` with unit
+  `e_ρ`, and a homomorphism of `k_α[F]`-bimodules; it is an algebra homomorphism because `e_ρ` is
+  central;
+- for every `ρ`, induction `Ind_E^F k_ρ = k_α[F] ⊗_{k_α[E]} k_ρ` along the inclusion
+  `k_α[E] → k_α[F]` is
+  isomorphic to `k_α[F] e_ρ` as a left `k_α[F]`-module, by `x ⊗ 1 ↦ x e_ρ`, and is left adjoint to
+  restriction of scalars along that inclusion: `Hom_{k_α[F]}(Ind_E^F k_ρ, W)` is
+  `Hom_{k_α[E]}(k_ρ, Res_E W)`, the projective form of Frobenius reciprocity;
+- `k_α[F]` is split semisimple, by averaging over `F` and algebraic closedness, for every `ρ`;
+  for invariant `ρ`, the block `k_α[F] e_ρ` is a product of matrix algebras;
+- for invariant `ρ`, the simple `k_α[F]`-modules `V` on which `e_a` acts as
+  `ρ (e_a) · id` for every `a ∈ E` are
+  exactly the simple modules of the block, and
+
+      ∑_{V} (dim V)² = [F : E],
+
+  the sum over those simple modules up to isomorphism. The block is nonzero, so at least one such
+  `V` exists; `k_ρ` need not extend to a one-dimensional `k_α[F]`-module, and the `V` may have
+  dimension greater than one.
+
+Here the tensor product over `k_α[E]` is the balanced quotient of the Mathlib tensor product over
+`k`, imposing `x e_a ⊗ v = x ⊗ e_a v` for `a ∈ E`; the algebra `k_α[E]` need not be commutative.
+Restriction of scalars is the module structure pulled back along `k_α[E] → k_α[F]`.
+
+**Ordinary case (remark).** For `α = 1` and invariant `ρ`, `ρ` is an `F`-invariant linear
+character of `E` in the ordinary
+sense, `e_ρ` is its usual central idempotent in `k[E]`, and the identity is the ordinary
+sum-of-squares identity over the simple `k[F]`-modules lying over `ρ` (Layer 5, `FDRep.LiesOver`).
+
+**Gauge.** For `c : F → kˣ` with `c 1 = 1` and `α'(g, h) = α(g, h) c(g) c(h) c(g h)⁻¹`, the map
+`e'_g ↦ c(g) e_g` is the algebra isomorphism `k_{α'}[F] → k_α[F]` of §7.3. Prove that the
+transported character is `ρ'(e'_a) = c(a) ρ (e_a)`, that `ρ'` is invariant exactly when `ρ` is,
+that the isomorphism carries `e_{ρ'}` to `e_ρ` and the corresponding left ideal to the left ideal.
+For invariant `ρ`, prove that it carries the block to the block, and hence that the dimension
+and the sum of squares depend only on the class of `α`.
+
+Source: Naidu--Nikshych--Witherspoon, arXiv:0810.0032v2, Lemma 3.9 (the ordinary case) and
+Lemma 5.8 (the α-projective sum-of-squares identity); the central scalar-idempotent and coset-basis
+proof is spelled out here.
+*Needs:* §§7.2–7.3; SemisimpleAlgebras §§1.1–1.3, 2.1–2.4; Tau Ceti
+`TauCeti.twistedMonoidAlgebra`, `TauCeti.TwistedMonoidAlgebra.basis`,
+`TauCeti.TwistedMonoidAlgebra.of_mul_of`,
+`TauCeti.TwistedMonoidAlgebra.equivOfCoboundary`,
+`TauCeti.TwistedMonoidAlgebra.equivOfCoboundary_of`,
+`TauCeti.TwistedMonoidAlgebra.nonempty_algEquiv_of_cohomologyClass_eq`; Mathlib
+`IsSemisimpleRing`, `IsSemisimpleRing.exists_algEquiv_pi_matrix_of_isAlgClosed`,
+`Subgroup.LeftTransversal`, `TensorProduct.mk`, `Submodule.mkQ` and `Module.compHom`.
+
+**Checks.**
+- `F = C₂ × C₂ = ⟨a, b⟩` with the nontrivial class of §7.2 (`e_b e_a = −e_a e_b`), `E = ⟨a⟩` and
+  `ρ (e_a) = 1`: the function `x ↦ ρ (e_x)` on `E` is constant on the `F`-conjugacy classes, since
+  `F` is abelian, but `ρ (e_b e_a e_b⁻¹) = −1`, so `ρ` is not invariant. Here `e_ρ = (1 + e_a)/2` is not
+  central, the only simple module of `k_α[F] = M₂(k)` restricts to `E` with `e_a` acting by a
+  matrix of trace `0`, and the sum of squares is `0`, not `[F : E] = 2`.
+- `E = F`: `e_ρ` is the central idempotent of the one-dimensional module `k_ρ`, the block is `k`
+  and the sum of squares is `1 = [F : F]`.
+- Over an algebraic closure of `𝔽₃`, with `F = C₂`, `E = 1` and `α = 1`, the algebra is `k × k` and
+  the sum of squares is `1 + 1 = 2 = [F : E]`: only invertibility of `|F|` is used, not
+  characteristic zero.
+
+### 7.10 Invariant projective scalar induction traces
+
+With `F`, `E`, `α`, `ρ` and `e_ρ` as in §7.9 and `ρ` invariant, prove for the induced module
+`Ind_E^F k_ρ` of §7.9:
+
+- `Tr (e_a | Ind_E^F k_ρ) = [F : E] ρ (e_a)` for `a ∈ E`: in the basis `(e_t e_ρ)` of §7.9 each
+  diagonal coefficient is `ρ (e_a)`, by invariance applied to the conjugate `e_t⁻¹ e_a e_t`;
+- `Tr (e_a | Ind_E^F k_ρ) = 0` for `a ∉ E`: the permutation `t E ↦ a t E` of the cosets has no
+  fixed point, since `a t E = t E` would give `t⁻¹ a t ∈ E` and hence `a ∈ E` by normality;
+- the two values do not depend on the chosen coset representatives: `e_{t b} e_ρ` is a scalar
+  multiple of `e_t e_ρ` for `b ∈ E`, so the basis changes by a diagonal matrix;
+- with the decomposition `Ind_E^F k_ρ ≅ ⨁_V V^{dim V}` over the simple modules of the block
+  (§7.9), the exact identity
+
+      ∑_{V} (dim V) χ_V (e_a) = Tr (e_a | Ind_E^F k_ρ)
+
+  over those simple modules, `χ_V` the trace of `e_a` on `V`;
+- under the gauge `α'` of §7.9, `Tr (e'_a | Ind_E^F k_{ρ'}) = c(a) Tr (e_a | Ind_E^F k_ρ)`, so the
+  identity transports along the isomorphism of twisted algebras.
+
+These formulas use one factor set `α` on `F`, its restriction to `E` and the basis element `e_a`;
+they do not put a tensor product on the category of projective representations with a fixed `α`.
+
+Source: Naidu--Nikshych--Witherspoon, arXiv:0810.0032v2, Propositions 4.8 and 6.8, whose Gauss-sum
+proofs use these induced-character values; the block-trace proof is spelled out here.
+*Needs:* §7.9; Mathlib `LinearMap.trace`, `Matrix.trace`, `DirectSum.lof`, `DirectSum.toModule` and
+`Subgroup.LeftTransversal`.
+
+**Checks.**
+- `E = 1`, `α = 1`, `ρ` the unique character: `Ind_1^F k_ρ` is the regular representation, the
+  trace at `1` is `|F|` and at `a ≠ 1` is `0`.
+- `F = C₂ = ⟨b⟩`, `E = 1`: the trace of `e_b` on the two-dimensional induced module is `0`, while
+  `[F : E] ρ (e_1) = 2` is the trace at `1`.
+
 ### Examples
 
 - For `Q₈ ⊃ {±1}` over `ℂ` (§7.5) the two-dimensional simple representation of `Q₈` restricts to
@@ -1412,6 +1534,8 @@ and Tau Ceti's projective representations and factor sets, and are independent o
 §7.5 uses Layer 5's inertia groups and Tau Ceti's compatible projective extensions; §7.6–§7.8 use
 Tau Ceti's Clifford extension and crossed products, and §7.7 uses §7.5 for the scalar case. The
 isotypic-category equivalence of §7.7 is not an input of the Clifford correspondence of §5.3.
+§7.9 uses §§7.2–7.3 and SemisimpleAlgebras §§1.1–1.3 and 2.1–2.4 for the Wedderburn decomposition
+of the twisted algebra, and §7.10 uses §7.9; neither uses §7.4 or §§7.5–7.8.
 
 ## Worked examples
 
@@ -1469,6 +1593,8 @@ isotypic-category equivalence of §7.7 is not an input of the Clifford correspon
   Tau Ceti form.
 - InverseGaloisAndArithmeticFundamentalGroups (IG.3.4) and InductionRestrictionPartII build on the
   representation groups of Layer 7.
+- FiniteGroupDoubleSubcategories uses §§7.9–7.10 for the dimensions and Gauss sums of the
+  subcategories of a twisted double (its §0.3 and §3.3 cite them).
 - StableHomotopyKTheory uses the universal central extensions of §7.1.
 - OddOrderTheorem uses Layers 2 and 5; ClassicalArithmeticCompletion, KTheoryFiniteLocalFields and
   EndoscopicTransferAndUnitaryTraceComparison cite Layer 6 (virtual characters and Brauer
@@ -1495,7 +1621,8 @@ degree zero (§6.2); abstract universal
 central extensions (§7.1); the class of a homomorphism to `PGL` and coordinates on the twisted group
 algebra (§§7.2–7.3); the scalar Clifford obstruction over an arbitrary field (§7.5); and the
 operator presentation and equivalence of division crossed systems, the isotypic-category
-equivalence and its restriction–induction comparisons (§§7.6–7.8).
+equivalence and its restriction–induction comparisons (§§7.6–7.8); and the invariant projective
+scalar blocks, their dimensions and their induction traces (§§7.9–7.10).
 
 FiniteGroupInvariants cites Layers 2.1 and 2.2 by the names
 Gassmann.almostConjugate_iff_permutation_equiv and Gassmann.exists_S16_gassmann_pair, and
@@ -1513,6 +1640,16 @@ For the pair in `S₁₆` no Galois extension or number field is constructed her
 minimal degree is made.
 
 ## Exact supplier contracts
+
+### From SemisimpleAlgebras
+
+§§1.1–1.3 supply Schur's lemma, isotypic components and simple modules as minimal left ideals, and
+§§2.1–2.4 the existence of a Wedderburn presentation of a finite-dimensional semisimple algebra,
+the block dictionary, the intrinsic invariants and the dimension counts. §7.9 uses them for the
+twisted group algebra `k_α[F]` and its block `k_α[F] e_ρ`: the block decomposition, the simple
+modules of a block and the sum of the squares of their dimensions. Semisimplicity of `k_α[F]`
+itself is proved in §7.9 by averaging over `F`, which needs `|F|` invertible in `k`; no statement
+about group algebras is taken from that roadmap.
 
 ### From Mathlib
 
@@ -1638,7 +1775,6 @@ consume the following.
   `TauCeti.CrossedSystem.Algebra.moduleFinite_rightSubgroup`,
   `TauCeti.CliffordExtension.commutantAction`, `FDRep.commutantAction_gauge`,
   `FDRep.factorSetFun_clifford_gauge` (every field, no simplicity or finiteness unless stated).
-
 ## References
 
 - J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977). Part II, §7
@@ -1668,3 +1804,11 @@ consume the following.
   presentation and the universal central extension of a perfect group), for §7.1.
 - Lean Zulip, [Category Rep and restriction of scalars](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Category.20Rep.20and.20restriction.20of.20scalars/with/607304102):
   representation maps are constructed first and categorical wrappers derived from them.
+- D. Naidu, D. Nikshych and S. Witherspoon, *Fusion subcategories of representation categories of
+  twisted quantum doubles of finite groups*, Int. Math. Res. Not. 2009, no. 22, 4183–4219;
+  arXiv:0810.0032v2. Lemma 3.9 and Lemma 5.8 (the
+  invariant scalar blocks and the sum of squares of §7.9) and Propositions 4.8 and 6.8 (the Gauss
+  sums, whose proofs use the induced-character values of §7.10). That paper attributes Lemma 5.8
+  to Naidu–Nikshych and to Clifford theory and Frobenius reciprocity for projective characters in
+  G. Karpilovsky, *Projective Representations of Finite Groups*, Dekker (1985), Theorem 7.8.1 and
+  Proposition 7.4.8.
