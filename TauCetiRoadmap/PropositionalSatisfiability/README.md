@@ -162,6 +162,37 @@ compact space whose finite subfamilies have nonempty intersection has nonempty i
 *Needs:* 1.1; Mathlib `Function.compactSpace`, `continuous_apply`, `isClosed_discrete`,
 `CompactSpace.iInter_nonempty`.
 
+### 1.4 Boundary agreement for restriction
+
+Let `F : CNF V` and `U : Finset V`, with `[DecidableEq V]`. An assigned variable `v ∈ U`
+is on the boundary if some `C ∈ F` has `v ∈ C.vars` and contains a variable outside `U`.
+For an assignment `τ : V → Bool`, let `Mτ` be the clause `U.image (fun v => (v, τ v))`.
+Use `CNF.restrict` from 1.2 for the residual formula.
+
+Prove `CNF.restrict_eq_of_agree_on_boundary`: suppose assignments `τ` and `σ` each satisfy
+every `C ∈ F` with `C.vars ⊆ U`, and they agree on every boundary variable. Then
+`F.restrict Mτ = F.restrict Mσ` as finite sets of clauses. Every clause supported on `U`
+is deleted under both restrictions. In a clause with a variable outside `U`, every
+assigned variable is on the boundary, so the two restrictions delete the same clauses
+and erase the same false literals from surviving clauses. The equality allows two partial
+assignments to share one residual formula in a fixed-order clausal search.
+
+Beame, Impagliazzo, Pitassi and Segerlind describe caching residual formulas during DPLL
+backtracking (2010, §2 and Fig. 3). The membership argument above gives the finite-set equality
+required by this milestone. Ilakkuvaselvi Manoharan checked a list-based version over `ℕ` in
+Lean. [Pinned list-based proof](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/a4b6be7d065ab797dac7c3460eab0f260081fbc7/research/pnp-resolution-replay/SatBoundary.lean#L48)
+
+**Checks.**
+
+- Take `F = {{x, y}, {z, w}}` with positive literals on four distinct variables and
+  `U = {x, z, w}`. The boundary is `{x}`. With `x` false, the assignments `(z,w) = (true,false)`
+  and `(false,true)` both give the residual `{{y}}`.
+- With `x`, `z` and `w` false, the residual is `{{y}, ∅}`. Keeping `z` true and switching `x`
+  from false to true gives the empty formula instead of `{{y}}`. These show the need for
+  both satisfaction of fully assigned clauses and agreement on the boundary.
+
+*Needs:* 1.1, 1.2.
+
 ### Examples
 
 The formula `{{x, y}, {¬x, y}, {x, ¬y}, {¬x, ¬y}}` is unsatisfiable, and each of its four
@@ -953,6 +984,10 @@ core named above.
 - P. Beame, H. Kautz and A. Sabharwal, *Towards understanding and harnessing the potential of
   clause learning*, J. Artificial Intelligence Res. **22** (2004), 319–351; read as
   arXiv:1107.0044.
+- P. Beame, R. Impagliazzo, T. Pitassi and N. Segerlind, *Formula caching in DPLL*,
+  ACM Trans. Comput. Theory **1** (2010), no. 3, Article 9.
+  [DOI](https://doi.org/10.1145/1714450.1714452) ·
+  [Authors' copy, §2 and Fig. 3](https://www.cs.toronto.edu/~toni/Papers/memoization.pdf#page=6).
 - J. C. Blanchette, M. Fleury, P. Lammich and C. Weidenbach, *A verified SAT solver framework
   with learn, forget, restart, and incrementality*, J. Automat. Reason. **61** (2018), 333–365;
   read in the authors' manuscript of the journal version, whose theorem numbers are cited.
