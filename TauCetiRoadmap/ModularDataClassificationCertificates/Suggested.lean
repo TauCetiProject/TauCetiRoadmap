@@ -18,6 +18,15 @@ fusion bound uses the stated spectral carrier and an independently supplied
 finite set. The prime-support bound consumes SubspaceTheorem §8.2 and owned
 number-field adapters. Finite S-matrix fibres use only spectral conditions;
 the twist count and full finite-list equivalence require the full predicate.
+README §3.4 also specifies the conditional decorated-data classification:
+attach actual vector-valued modular functions to the full raw data, retain
+their exact principal/coefficient maps, prove kernel/image and enumeration
+coverage, and classify under the global datum/function transport equivalence.
+This headline additionally needs all-coefficient arithmetic, independently
+proved coefficient reality and the stated nonnegativity certificates. The
+actual-function and coefficient-map carriers are not yet defined here, so
+the decorated conclusion is not statable in this module and is not implied
+by NumericalInput or CoreConditions.
 All `sorry` targets are unproved.
 -/
 

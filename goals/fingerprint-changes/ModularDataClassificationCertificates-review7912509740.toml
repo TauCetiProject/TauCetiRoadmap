@@ -1,0 +1,154 @@
+[[section]]
+key = "ModularDataClassificationCertificates.Layer1"
+from_fp = "9c9f75b999be"
+to_fp = "393dc6e116e8"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.1.1"
+from_fp = "60d1fa1f0cdc"
+to_fp = "f5a4363bc124"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.1.2"
+from_fp = "5473ca2c1232"
+to_fp = "8e460ef904a2"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.1.3"
+from_fp = "4277c00c1f20"
+to_fp = "91fe7f525649"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.Layer2"
+from_fp = "b6db2c8502b5"
+to_fp = "eb374c1a9e2a"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.2.1"
+from_fp = "a2caaf5ec279"
+to_fp = "ba4d6de87537"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.2.2"
+from_fp = "d935988d4856"
+to_fp = "e86856f1f5e0"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.Layer3"
+from_fp = "889ca434ff0b"
+to_fp = "027cba68eff2"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.3.1"
+from_fp = "4192c0c44801"
+to_fp = "54198d8b7890"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.3.2"
+from_fp = "364f0207021e"
+to_fp = "68aca5e8bded"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.3.3"
+from_fp = "1c7184e8afbc"
+to_fp = "5ac2f3e3c97e"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.3.3.1"
+from_fp = "792ddc47d8a3"
+to_fp = "1c6a6bb14663"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.3.3.2"
+from_fp = "71ea09aeedb4"
+to_fp = "7af58dd9de25"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.3.3.3"
+from_fp = "48a62f8dfd21"
+to_fp = "2ec8e044c11a"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.3.3.4"
+from_fp = "90d67d12a751"
+to_fp = "7e9a46ab8b7e"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.3.3.5"
+from_fp = "d924acc6763a"
+to_fp = "9c299b1a1447"
+fp_rule = 1
+kind = "strengthened"
+note = "Owned numerical formal-codegree and ideal-support adapters, complete finiteness inputs and separate effectivity obligations are explicit."
+[[section]]
+key = "ModularDataClassificationCertificates.CRT"
+from_fp = "f807d45642ae"
+to_fp = "d8368a25453e"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.Satz5"
+from_fp = "bf75653140b3"
+to_fp = "1751336f1a82"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.3.3.4.1"
+from_fp = "bfc18a8a0d22"
+to_fp = "b833c9416928"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.3.3.4.2"
+from_fp = "c9026fa4ccf5"
+to_fp = "4c35fb739735"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.3.3.4.3"
+from_fp = "f4fce671cea5"
+to_fp = "7de2fd2c19f7"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
+[[section]]
+key = "ModularDataClassificationCertificates.3.3.4.4"
+from_fp = "22b7e732a3f9"
+to_fp = "840faceca4ef"
+fp_rule = 1
+kind = "editorial"
+note = "Only opening material changed; own statement, layer material and Lean signatures are identical."
