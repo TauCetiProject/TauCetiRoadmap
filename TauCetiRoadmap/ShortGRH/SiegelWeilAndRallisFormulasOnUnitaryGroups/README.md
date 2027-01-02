@@ -31,18 +31,17 @@ translates acts by a partial L-value over a partial Euler product, which gives, 
 of the Rallis inner product formula with its L-value (7.2). A reproducing formula by theta lifts to a large definite
 group. (5) *Singular forms* (5.3), singular in the sense of 5.1 (c). An automorphic function whose partial means are
 invariant under shears has a vanishing Fourier coefficient along the centre of a radical as soon as the coefficients at
-unimodular indices vanish. (6) *Constant terms and the functional equation* (6.8, 6.9). On standard ramified data the
+unimodular indices vanish. (6) *Constant terms* (6.7, 6.8). On standard ramified data the
 constant term along an isotropic line of the theta integral of a split tame character is a constant of size
-`C·L♯(z + 1)` times a theta integral for the pair with one hyperbolic plane removed. The continuation of the partial
-L-function of such a character to a real half-line, with a functional equation in absolute values, is a consequence of
-Hecke's continuation and functional equation for the base change of the character (6.9).
+`C·L♯(z + 1)` times a theta integral for the pair with one hyperbolic plane removed, at a cone integral of the real
+vector; every multiple of a determinant vector is such a cone integral of a multiple of a determinant vector.
 
 The users are these. The second moment of Poincaré series uses Siegel's formula, the density at a finite set of
 places and the ideal zeta bounds (`RemainingAndMainTermsOfSecondMoments`); the norms of theta lifts and the comparison
 operator use the inner product formula for sharp data, the rank-one vacuum sum and the reproducing formula
 (`NormsOfThetaLiftsAndExchangeIdentities`); the lower bound for chains of lifts uses the inner product formula,
 and its exchange identity uses the constancy theorem, the singular forms, the constant terms along a line, the
-products of L-values and the functional equation (`DeterminantsOfThetaLiftChains`); the Galois representations
+products of L-values and the determinant vectors (`DeterminantsOfThetaLiftChains`); the Galois representations
 of eigenforms use the inner product formula for sharp data (`GaloisRepresentationsOfUnitaryEigenforms`); the zero
 terms at the real places along an isotropic line use the line terms (`WeilRepresentationsOnBanachSpacesOfData`).
 
@@ -51,21 +50,21 @@ with a primitive root of unity of order `5040`, so that `E` is unramified over i
 finite place. The hermitian spaces are locally standard (isometric to the identity form at every finite place). The
 standard theory is the reference for the objects of this roadmap: the Weil representation on Schwartz–Bruhat
 functions, Siegel Eisenstein series, the doubling integral and the L-values of the Rallis inner product formula,
-strong approximation, Hecke L-functions and their functional equation, local densities and the mass formula; Layer 7
+strong approximation, Hecke L-functions, local densities and the mass formula; Layer 7
 states the results of the roadmap on these objects. The route of Layers 1–6 is one way to prove them, and its proofs
 are stated on its own objects: the Weil representation acts on the Banach space of data
 (`WeilRepresentationsOnBanachSpacesOfData §3.4`), into which the Schwartz–Bruhat functions of a Lagrangian map with
 dense image (`WeilRepresentationsOnBanachSpacesOfData §10.2 (a)`); in the route, Eisenstein series are written as sums
-of zero terms over Lagrangians, and L-functions as Euler products at real points `x ≥ 1`, with a continuation to a
-real half-line in 6.9. Four statements of Layers 1–6 are consequences of general theorems of other roadmaps, and
+of zero terms over Lagrangians, and L-functions as Euler products at real points `x ≥ 1`.
+Three statements of Layers 1–6 are consequences of general theorems of other roadmaps, and
 are derived from them: the constancy theorem 2.7 (a) (strong approximation), Siegel's formula 3.3 (a) (Siegel's
-main theorem), the mass bounds 3.5 (c), (d) (the exact mass formula) and 6.9 (Hecke's continuation and functional
-equation). Besides `WeilRepresentationsOnBanachSpacesOfData`, the statements cite
+main theorem) and the mass bounds 3.5 (c), (d) (the exact mass formula). Besides
+`WeilRepresentationsOnBanachSpacesOfData`, the statements cite
 `AdelicUnitaryGroupsAndAlgebraicModularForms` (adelic unitary groups, automorphic forms, class sums),
 `IdelicReciprocityCountsAndCyclotomicClassGroups` (characters of `U(1)` and their L-functions),
-`HolomorphicDiscreteSeriesOfUnitaryGroups` (measures at a place, holomorphic coefficients),
+`HolomorphicDiscreteSeriesOfUnitaryGroups` (measures at a place, holomorphic coefficients) and
 `HermitianFormsAndLattices` (Witt's theorem over a field, strong approximation, Siegel's main theorem and the ratios
-of masses) and `AnalyticNumberTheoryPartI` (Hecke L-functions); Layer 7 cites in addition the general roadmaps of the
+of masses); Layer 7 cites in addition the general roadmaps of the
 standard objects, `MetaplecticAutomorphicForms`, `AutomorphicLFunctionsAndLocalFactorsPartII`,
 `ThetaKernelsForUnitaryDualPairs` and `GeometryOfNumbersAndQuadraticArithmetic`.
 
@@ -73,8 +72,8 @@ Layer 1 treats neighbours, the vacuum coefficients and the series of translates.
 the zero terms along Lagrangians and the Siegel–Weil formula in Weil's range, and the constancy theorem.
 Layer 3 treats Siegel's formula for one vector, the masses of the standard lattices, and local densities.
 Layer 4 treats the doubling identity and Rallis' inner product formula. Layer 5 treats singular forms. Layer 6
-treats the constant terms of theta integrals along an isotropic line, Tate's integral and the functional
-equation. Layer 7 compares the objects of the route with the standard theory and states the results in its terms.
+treats the constant terms of theta integrals along an isotropic line and Tate's integral. Layer 7 compares the objects
+of the route with the standard theory and states the results in its terms.
 
 ## Conventions and notation
 
@@ -82,9 +81,10 @@ equation. Layer 7 compares the objects of the route with the standard theory and
 `*Method of the formal proof:*` how [ShortProof] proves it; the sections of Layer 7 are not part of the formal proof
 and give a `*Route:*` in its place. The pointer `[ShortProof]` names the file and
 declarations of the shorter formal proof (under its directory `src/`) where the statement is proved; its
-hypotheses, ranges and constants are recorded in the statement. Where a statement here is wider than the formal
+hypotheses, ranges and constants are recorded in the statement. In 6.7, `[CommunityProof]` in the method line and the
+pointer is the community continuation of that proof (References). Where a statement here is wider than the formal
 proof's, its last sentence says which case the formal proof proves. Where a statement of Layers 1–6 is a consequence
-of a theorem of another roadmap (2.7 (a), 3.3 (a), 3.5 (c), (d), 6.9), its `*Origin:*` names that theorem,
+of a theorem of another roadmap (2.7 (a), 3.3 (a), 3.5 (c), (d)), its `*Origin:*` names that theorem,
 and a `*Proof route:*` paragraph after the method line gives the derivation from it; that derivation is the proof
 this roadmap asks for, and the method line records how [ShortProof] proves the statement. Elsewhere, a section that
 states a modest form of a deep general theorem of another roadmap says in a closing sentence which section also
@@ -1359,7 +1359,10 @@ decomposition).
 (`New.Exchange.centreCoeff_eq_zero_of_unimodular`, `New.Exchange.exists_straightPoint`,
 `New.Exchange.map_conjugate_selfAdjoint`)
 
-## Layer 6: Constant terms along a line, Tate integrals and the functional equation
+## Layer 6: Constant terms along a line and Tate integrals
+
+This layer ends with 6.8. The number 6.9 belonged to a continuation of `L^S(x, ν)` to a real half-line with a functional
+equation, which the route does not use; it is not used again.
 
 ### 6.1 Definitions: the plane set-up, line terms, standard data, cones and products of L-values
 
@@ -1589,36 +1592,50 @@ is a linear functional `Λ` on all functions with `Λ(Ψ) = (𝒟Ψ)_{H,T}(x)` f
 `New.Exchange.IsEquivariantLift.exists_linear_centreCoeff`, `New.Exchange.IsEquivariantLift.centreCoeff_shear`);
 `Lib/SiegelWeil/SingularForms/CentreCoefficients.lean` (`New.Exchange.IsEquivariantLift`)
 
-### 6.7 The real cone integral and the test vector
+### 6.7 The real cone integral and the determinant vectors
 
 *Origin:* adapted from the tower property of theta lifts for constant terms along an isotropic line (Rallis (1984),
 *On the Howe duality conjecture*, Theorem I.1.1; for unitary groups Wu (2013), *Irreducibility of theta lifting for
 unitary groups*, Proposition 3.1), with Tate (1950) for the integrals along the line: here the integral at the real
 places, after Tate, of the real line terms of a Fock vector against a character of `(ℂ^Φ)^×` and over the maximal
-compact subgroup of `G_∞(V′)`, with finite moments of every order, and a test vector for which the integrand is an
-explicit function times the vacuum.
+compact subgroup of `G_∞(V′)`, with finite moments of every order, and the determinant vectors, for which the
+integrand is an explicit positive function times a determinant vector of the smaller pair.
 
 *Method of the formal proof:* (a) the moments of the real line terms are bounded by powers of `|a|` and of
-`1 + log²|a|`, which are integrable for `z > 0` by 6.4 (d). (b) The monomial and the vacuum are eigenvectors of the
-elements that preserve the lines of each sign, and for the weight `1 − m` their two characters are inverse to each
-other. The line term of `t_m` is evaluated in a frame adapted at the point `1`.
+`1 + log²|a|`, which are integrable for `z > 0` by 6.4 (d). (b), (c) follow [CommunityProof]. (b) The determinant
+polynomial and the vacuum are eigenvectors of the block diagonal points, and for the weight `rk W/2 − μ` their two
+characters are inverse to each other; this is where `rk W = 2(k + q)` is used. (c) The slice of a polynomial vector in
+the mixed model of an adapted splitting is the value of the vector at a point of the frame. For the matrices `F′_τ` that
+are `F_τ` between the images of `W` and `V` and minus the identification of the two hyperbolic planes, the `r′ × r′`
+matrix whose principal minors on the two signs are the two determinants becomes, in the frame of `X`, block diagonal
+with the scalar `a_τ` on the plane and the matrix of `F_τ` on `V`. This evaluates the real line term, and (b) removes
+`κ`. The integral of the positive function over `(κ, a)` is a positive number, finite by (a), by which one divides.
 
 In the set-up of 6.1:
 (a) For `z > 0`, either `β` and a Schwartz vector `v`, the integrand of `cone_β(z, v)` is continuous, integrable in
 every moment, and `cone_β(z, v)` is a Schwartz vector.
-(b) Let `m` be a weight (`m_τ ∈ ℕ`), `W′` a hyperbolic plane (`W = 0`) whose signs take each value `±1` once, and
-`t_m` the Fock vector of `∏_τ ∏_i X_{τ,i,i}^{m_τ}` on `Hom(W′, W′)` (a Schwartz vector). It is fixed by the elements of
-`G_∞(W′)` that preserve the lines of each sign, in the real Weil representation with weights `0` and `1 − m`; and for
-`A = X` its cone integrand for `μ = m` at `(κ, a)` is `exp(−Σ_τ |a_τ|²)·|a|^z·∏_τ |a_τ|^{2m_τ}` times the vacuum, for either `β`
-and every real `z`.
+(b) *Determinant vectors.* Let `s`, `t` be the signs of `W`, `V`, let `k ∈ ℕ`, let `m` be a weight with `m_τ ∈ ℕ`, and
+let `F = (F_τ)` be a family of `n × r` complex matrices. For `σ = ±1` let `M_{τ,σ}(F)` be the square matrix, with rows
+and columns indexed by the `i` with `t_i = σ`, whose entry at `(l, i)` is `Σ_{j : s_j = σ} conj((F_τ)_{jl})·X_{τ,i,j}`.
+The *determinant vector* `d_{k,m}(F)` of `(W, V)` is the Fock vector of
+`∏_τ det(M_{τ,+}(F))^{m_τ}·det(M_{τ,−}(F))^{m_τ+2k}` on `Hom(W, V)`. Its multiples are Schwartz vectors, and for `V = 0`
+it is the vacuum. If `rk W = 2(k + q)`, with `q` the number of negative signs of `W`, then for `μ = k + m` it is fixed by
+the points of `G_∞(V)` that are block diagonal for the signs, in the real Weil representation with weight `0` on
+`G_∞(W)` and `rk W/2 − μ` on `G_∞(V)`.
+(c) *Cone integrals of determinant vectors.* Let `rk W′ = 2(k + q′)`, with `q′` the number of negative signs of `W′`, and
+`μ = k + m`. For every `F` as in (b) for `(W, V)` there is `F′` for `(W′, V′)` such that, for either `β` and every real
+`z`, the cone integrand of `d_{k,m}(F′)` at `(κ, a)` is `exp(−Σ_τ |a_τ|²)·|a|^z·∏_τ |a_τ|^{2(k + m_τ)}` times
+`d_{k,m}(F)`. So for `z > 0` and every `c ∈ ℂ` there is `c′ ∈ ℂ` with `cone_β(z, c′·d_{k,m}(F′)) = c·d_{k,m}(F)`.
 
-*Needs:* 6.1, 6.4 (d); `WeilRepresentationsOnBanachSpacesOfData §§2.1, 2.2, 2.3` (Fock model, polynomial vectors,
-moments).
+*Needs:* 6.1, 6.4 (d); `WeilRepresentationsOnBanachSpacesOfData §§2.1, 2.2, 2.3, 5.7, 6.2, 6.10` (Fock model, polynomial
+vectors, moments, real mixed models, the real action on polynomial vectors, slices of an adapted splitting).
 
 [ShortProof], `Lib/SiegelWeil/Tower/RealConeIntegral.lean` (`New.Exchange.continuous_coneIntegrand`,
 `New.Exchange.integrable_coneIntegrand`, `New.Exchange.isSchwartzVector_integral_coneIntegrand`);
-`Lib/SiegelWeil/Tower/TestVector.lean` (`New.Exchange.tateVector`, `New.Exchange.isSchwartzVector_tateVector`,
-`New.Exchange.realPairWeil_tateVector`, `New.Exchange.coneIntegrand_tateVector`)
+[CommunityProof], `Lib/SiegelWeil/Tower/TestVector.lean` (`New.Exchange.slice_polyVector_apply`,
+`New.Exchange.detVector`, `New.Exchange.isSchwartzVector_smul_detVector`, `New.Exchange.detVector_of_isEmpty`,
+`New.Exchange.realPairWeil_detVector`, `New.Exchange.liftFrame`, `New.Exchange.lineTermReal_detVector`,
+`New.Exchange.coneIntegrand_detVector`, `New.Exchange.exists_integral_coneIntegrand_detVector`)
 
 ### 6.8 The constant term on the side of the large space
 
@@ -1690,83 +1707,20 @@ integrals, growth of kernels).
 `New.Exchange.exists_planeConstantTerm_eq_thetaLarge_cone`,
 `New.Exchange.exists_planeConstantTerm_eq_thetaLarge_dualCone`)
 
-### 6.9 Continuation to a real half-line and functional equation in absolute values
-
-*Origin:* a consequence of Hecke's continuation and functional equation for unitary Hecke characters,
-`AnalyticNumberTheoryPartI §2.3a` (Tate (1950), *Fourier analysis in number fields and Hecke's zeta-functions*, §2.5
-and Main Theorem 4.4.1), applied to the base change of a split tame character: here for the partial L-functions of
-split tame characters of `U(1)` of positive weight over a CM field with Weil data, for real arguments only, on a
-half-line bounded by the weight, as an identity of absolute values with an unspecified positive factor, and with
-non-vanishing at the integers.
-
-*Method of the formal proof:* take 6.8 (b) with `W = V = 0`, so that `W′` and `V′` are single hyperbolic planes and
-the theta kernels and theta integrals reduce to constants, and with `v` the test vector of 6.7 (b). Its cone integral
-is then a scalar function of `x`, the archimedean zeta integral `Γ_m(x)` of the test function, positive and real
-analytic for `x > −k`. So for `x ≥ 1` the analytic function `𝒵` of 6.8 (b) is, both at `x` and at `1 − x`, a constant
-of fixed modulus times `|κ_E|^x·∏_{w ∈ S} q_w^{x − 1/2}·L^S(x, ν)·Γ_m(x)`. Dividing `𝒵` by its factors other than
-`L^S` defines `Λ` and gives (a); for (b), the integers `j ≥ 1` are 6.2 (a), and `−k < j ≤ 0` follows from the relation
-of (a) at `z = 1 − j` and 6.2 (a).
-
-*Proof route:* from Hecke's functional equation. Let `𝔠 = (ν, S)` be split tame of weight `μ` and `ν̃(y) = ν(y/ȳ)`.
-*The character.* `ν̃` is a continuous character of `𝔸^×/E^×` of absolute value `1`, a unitary Hecke character of `E`
-(`IdelicReciprocityCountsAndCyclotomicClassGroups §7.1`). At an idele `y` with finite part `1`,
-`ν̃(y) = ∏_τ (y_τ/|y_τ|)^{2μ_τ}` (§8.5 (c) there, with `r = 0`), so its component at the infinite place of `τ` is
-`z ↦ (z/|z|)^{2μ_τ}` in the coordinate given by `τ`. Outside `S ∪ S̄` it is unramified (§7.6 (a) there). For `w ∈ S`
-and a unit `x` at `w`, its value at the idele with component `x` at `w` and `1` elsewhere is `ψ_w(x mod w)` (§7.6 (a),
-as `ψ_w̄ = 1`), a nontrivial character of the units trivial on those `≡ 1 mod w`; for a unit `x` at `w̄`, that idele
-divided by its conjugate is the norm-one point with components `x` at `w̄` and `x̄⁻¹` at `w`, so the value is
-`ψ_w(x̄ mod w)⁻¹`. So `ν̃` has conductor exponent `1` at each place of `S ∪ S̄`, and its conductor has norm
-`∏_{w∈S} q_w²`. *The Euler products.* For real `x > 1`, `L^S(x, ν)` is the finite Euler product
-`L(x, ν̃) = ∏_w L_w(x, ν̃_w)` of `AnalyticNumberTheoryPartI §2.3a`, whose factors at the places of `S ∪ S̄` are `1`
-(`IdelicReciprocityCountsAndCyclotomicClassGroups §§8.1, 8.5`). *The functional equation.* In §2.3a for `ω = ν̃`, the
-conductor scale is `A = |D_E|·∏_{w∈S} q_w²`, the archimedean factor is `∏_τ Γ_ℂ(s + μ_τ)`, and `Λ_H(ν̃, s)` is
-entire, as `ν̃` is not of the form `|·|^{it}` (its infinity type is not trivial, `μ_τ > 0`); since `1/Γ` is entire,
-`L(s, ν̃)`, the quotient of `Λ_H(ν̃, s)` by `A^{s/2}` and the archimedean factor, is entire. As `ν̃⁻¹ = conj ν̃`, the
-Euler products on `Re s > 1` and the uniqueness of continuation give `Λ_H(ν̃⁻¹, s̄) = conj Λ_H(ν̃, s)`, so for real `x`
-the functional equation `Λ_H(ν̃, s) = W(ν̃)Λ_H(ν̃⁻¹, 1 − s)`, `|W(ν̃)| = 1`, gives
-`|Λ_H(ν̃, x)| = |Λ_H(ν̃, 1 − x)|`. For `−min_τ μ_τ < x < 1 + min_τ μ_τ` all the gamma factors are finite and positive,
-and dividing by them and by the powers of `A` gives `|L(1 − x, ν̃)| = C(x)·|L(x, ν̃)|·∏_{w∈S} q_w^{2x−1}` with
-`C(x) = |D_E|^{x−1/2}·∏_τ Γ_ℂ(x + μ_τ)/Γ_ℂ(1 − x + μ_τ)`, which depends only on `E` and `μ`. *(a), (b).* Let `Λ` be the
-restriction of `L(·, ν̃)` to `(−k, ∞)`, real-analytic as the restriction of an entire function; `Λ(x) = L^S(x, ν)` for
-`x > 1` by the Euler products, and at `x = 1` by continuity (6.2 (a)). For `1 ≤ z < k + 1 ≤ 1 + min_τ μ_τ`, the
-functional equation at `x = z` and `L♯(z) = |L^S(z, ν)|·∏_{w∈S} q_w^{z−1/2}` give
-`|Λ(1 − z)|·∏_{w∈S} q_w^{1/2−z} = C(z)·L♯(z)`, with `C(z) > 0`: this is (a). For (b), `Λ(j) = L^S(j, ν) ≠ 0` for `j ≥ 1`
-by 6.2 (a); for `−k < j ≤ 0`, `z = 1 − j` lies in `[1, k + 1)`, and `|Λ(j)|·∏_{w∈S} q_w^{1/2−z} = C(z)·L♯(z) > 0`.
-
-Let `μ` be a weight and `k ∈ ℕ` with `k ≤ μ_τ` for every `τ`.
-(a) There is `C : ℝ → ℝ`, positive on `[1, k + 1)`, such that for every split tame character `𝔠 = (ν, S)` of weight `μ`
-there is a real-analytic function `Λ` on `(−k, ∞)` with `Λ(x) = L^S(x, ν)` for `x ≥ 1` and
-`|Λ(1 − z)|·∏_{w ∈ S} q_w^{1/2 − z} = C(z)·L♯(z)` for `1 ≤ z < k + 1`.
-(b) For every such `𝔠` the function `Λ` of (a) satisfies `Λ(j) ≠ 0` for every integer `j > −k`.
-
-**In standard terms.** By the proof route, `Λ` is the restriction to `(−k, ∞)` of the finite Hecke L-function
-`L(s, ν̃)` of the base change, an entire function of `s`. Here *functional equation* names the identity of absolute
-values in (a), with an unspecified positive factor; in the literature it is the identity of completed L-functions,
-`Λ_H(ν̃, s)` equal to a constant of modulus one times `Λ_H(ν̃⁻¹, 1 − s)` on the whole plane (in the notation of
-`AnalyticNumberTheoryPartI §2.3a`), of which (a) is the consequence at real points (7.4).
-
-*Needs:* 6.2 (a); `IdelicReciprocityCountsAndCyclotomicClassGroups §§7.1, 7.6, 8.1, 8.5` (base change, tame parts,
-Euler products, archimedean components); `AnalyticNumberTheoryPartI §2.3a` (Hecke continuation and functional
-equation).
-
-[ShortProof], `Lib/SiegelWeil/Tower/FunctionalEquation.lean` (`New.Exchange.exists_analyticOnNhd_eq_L_mul_gammaIntegral`,
-`New.Exchange.exists_analytic_extension_functional_equation`, `New.Exchange.exists_analytic_extension_ne_zero`,
-`New.Exchange.gammaIntegral_pos`, `New.Exchange.analyticOnNhd_gammaIntegral`)
-
 ## Layer 7: Comparison with the standard theory
 
 The standard theory is the reference for the objects of this roadmap: the Weil representation on Schwartz–Bruhat
 functions and its theta kernels, Siegel Eisenstein series and the Siegel–Weil formula, the doubling integral and the
-Rallis inner product formula with its L-value, strong approximation, Hecke L-functions and their functional equation,
+Rallis inner product formula with its L-value, strong approximation, Hecke L-functions,
 local densities and the mass formula. This layer states how the objects of the route are related to their standard
 counterparts, and states the results of the route on the standard objects: the Siegel–Weil formula 2.6 as a case of
 Weil's formula for the Siegel Eisenstein series (7.1); the doubling identity, the inner product formulas and the
 series of translates as the doubling integral and, on Hecke eigenforms and for sharp data, an identity of the form of
 the Rallis inner product formula with its L-value (7.2); the constancy theorem 2.7 (a) as a consequence of strong
-approximation (7.3) and the continuation and functional equation of 6.9 as consequences of Hecke's (7.4), with the
-steps of the proof routes of 2.7 and 6.9 as statements; the local densities of Siegel's formula and the exact ratio
-of the masses (7.5). The constant terms of 6.8
-are related to the tower property in 6.8 itself. The route does not use this layer.
+approximation (7.3), with the steps of the proof route of 2.7 as statements; the local densities of Siegel's formula
+and the exact ratio of the masses (7.5). The constant terms of 6.8
+are related to the tower property in 6.8 itself. The route does not use this layer. The number 7.4 belonged to a
+comparison for the former 6.9 and is not used again.
 
 The comparison of the space of data with the Schwartz–Bruhat space is
 `WeilRepresentationsOnBanachSpacesOfData §§10.1, 10.2`, and that of the groups `G(S)`, the automorphic functions and
@@ -2025,34 +1979,6 @@ functions that satisfy its level and torus hypotheses, not the density (a).
 
 *Needs:* 2.7.
 
-### 7.4 Hecke's functional equation and the continuation of 6.9
-
-*Origin:* comparison of 6.9 with the continuation and functional equation of Hecke L-functions (Tate (1950), *Fourier
-analysis in number fields and Hecke's zeta-functions*, Main Theorem 4.4.1): the function `Λ` of 6.9 is the finite
-Hecke L-function of the base change, and 6.9 is the functional equation read in absolute values at real points; not
-part of the formal proof.
-
-*Route:* (a)–(d) are the steps of the proof route of 6.9, in its order.
-
-Let `𝔠 = (ν, S)` be a split tame character of weight `μ`, and `ν̃(y) = ν(y/ȳ)` the base change of `ν`.
-(a) `ν̃` is a unitary Hecke character of `E`, with component `z ↦ (z/|z|)^{2μ_τ}` at the infinite place of `τ ∈ Φ`,
-unramified outside `S ∪ S̄` and of conductor exponent `1` at each place of `S ∪ S̄`, so that its conductor has norm
-`∏_{w∈S} q_w²` (proof route of 6.9).
-(b) For real `x > 1`, `L^S(x, ν) = L(x, ν̃)`, the finite Euler product of `AnalyticNumberTheoryPartI §2.3a` (proof
-route of 6.9).
-(c) `L(s, ν̃)` continues to an entire function of `s`, and for real `x` with `−min_τ μ_τ < x < 1 + min_τ μ_τ`,
-`|L(1 − x, ν̃)| = C(x)·|L(x, ν̃)|·∏_{w∈S} q_w^{2x−1}`, where `C(x) = |D_E|^{x−1/2}·∏_τ Γ_ℂ(x + μ_τ)/Γ_ℂ(1 − x + μ_τ)`
-(proof route of 6.9).
-(d) For `k ∈ ℕ` with `k ≤ μ_τ` for every `τ`, 6.9 (a) holds with `Λ` the restriction of `L(·, ν̃)` to `(−k, ∞)` and
-with the function `C` of (c), which is positive on `[1, k + 1)` and depends only on `E` and `μ`; and 6.9 (b) follows
-from (c) and 6.2 (a) (proof route of 6.9).
-
-[ShortProof] obtains the continuation from the constant terms of 6.8 at the test vector of 6.7 (b), without
-identifying `Λ` with `L(·, ν̃)`. 6.9 records neither the continuation off the real line, nor the root number of `ν̃`
-and the argument of `Λ(1 − z)`, nor the value of `C`.
-
-*Needs:* 6.9.
-
 ### 7.5 The density of Siegel's formula as a product of local densities, and the masses
 
 *Origin:* comparison of the local densities of the proof route of 3.3, which make up the density `δ` of 3.1 (c),
@@ -2107,22 +2033,14 @@ result is there, on other objects:
   genus: `TauCeti.IntegralLattice.IsNeighbor`, `TauCeti.IntegralLattice.neighbor`,
   `TauCeti.IntegralLattice.IsNeighbor.sameGenus` (no hermitian lattices; 1.2 does not follow from them).
 
-On Tau Ceti's main branch, later than the revision pinned here: Hecke's functional equation for the completed partial
-zeta function of an ideal class over any number field, `TauCeti.LFunctions.completedPartialZeta_one_sub` (no
-character); and the L-functions of Hecke characters, `TauCeti.LFunctions.Grossencharacter.lFunctionC`, defined as the
-meromorphic continuation when one exists, whose existence is not proved there in general. A continuation and
-functional equation for Hecke characters in the library would imply 6.9 after identifying the base change of a split
-tame character with a Grössencharacter and its Euler product off `S ∪ S̄` (the proof route of 6.9).
-
 ## Results taken from other roadmaps
 
 Witt's extension theorem over a field with involution, in the matrix form used (left invertible `X`, `Y` with
 `X*JX = Y*JY` satisfy `gX = Y` with `g ∈ U(J)`), is taken from `HermitianFormsAndLattices §1.1 (b)` (in 2.2 and
-6.4), as in `AdelicUnitaryGroupsAndAlgebraicModularForms`. Four statements are derived, in their proof routes, from
+6.4), as in `AdelicUnitaryGroupsAndAlgebraicModularForms`. Three statements are derived, in their proof routes, from
 general theorems of other roadmaps: 2.7 (a) from strong approximation (`HermitianFormsAndLattices §2.5 (d)`); 3.3 (a)
-from Siegel's main theorem (`HermitianFormsAndLattices §6.5 (a)`, with `§§6.1, 6.1b`); 3.5 (c), (d) from the ratios
-of masses (`HermitianFormsAndLattices §6.4 (b)`); and 6.9 from Hecke's continuation and functional equation
-(`AnalyticNumberTheoryPartI §2.3a`). The derivations read `G(S)` as the adelic points of the unitary group over `E⁺`
+from Siegel's main theorem (`HermitianFormsAndLattices §6.5 (a)`, with `§§6.1, 6.1b`); and 3.5 (c), (d) from the ratios
+of masses (`HermitianFormsAndLattices §6.4 (b)`). The derivations read `G(S)` as the adelic points of the unitary group over `E⁺`
 through conjugation by the frame, as in the proof route of `AdelicUnitaryGroupsAndAlgebraicModularForms §4.3 (c)`, and
 the masses as those of `HermitianFormsAndLattices §5.5`, through `AdelicUnitaryGroupsAndAlgebraicModularForms §4.4`.
 No other result of the route (Layers 1–6) is taken whole from another roadmap. The sections that state modest forms
@@ -2149,6 +2067,10 @@ and `§3.1` (unitary doubling identity), and `ThetaKernelsForUnitaryDualPairs §
 
 - `[ShortProof]`: the folder `grh` of <https://github.com/lsernau/grh-lean> at commit
   `72fead102f663d5c7a407964a13dc0cf9d977207`; this roadmap covers `src/Lib/SiegelWeil`.
+- `[CommunityProof]`: the community continuation of `[ShortProof]`,
+  <https://github.com/leanprover-community/riemann-hypothesis> at commit `bc0e48a9c669ade0e5ddea93cbacb03a83c353d5`;
+  paths are relative to its directory `src/`. The determinant vectors of 6.7 come from its commit
+  `0ea5c74d7fb303a3f6680b332b2e13aa5253a457`, by Ashley Holman.
 - S. Böcherer, *Über die Fourier-Jacobi-Entwicklung Siegelscher Eisensteinreihen*, Math. Z. 183 (1983).
 - H. Braun, *Zur Theorie der hermitischen Formen*, Abh. Math. Sem. Hamburg 14 (1941).
 - Eischen, Harris, Li, Skinner.
