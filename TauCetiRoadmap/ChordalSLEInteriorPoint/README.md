@@ -51,7 +51,7 @@ transform at four. Layer 3 turns these facts into statements about paths.
 - Fix the point **before** drawing the sample unless a statement says
   otherwise. In particular a null event depending on $z$ cannot be
   discarded for all $z$. [Suggested.lean](Suggested.lean) gives
-  interfaces. L, RS and S refer to the sources in References.
+  interfaces. RS and S refer to the sources in References.
 
 ## Layer 1: the clocks of a marked point
 
@@ -142,10 +142,14 @@ for $\dot s(t)$, a contradiction. Take countably many $m$.
 On the resulting full event the strict inverse of each capped clock
 at levels through $m$ equals `physicalTime` by strict increase before
 the cap. Thus `physicalTime` at each level is a finite stopping time
-after ambient null augmentation. For the stopping filtration set
-all inverse times to zero on the common exceptional event, keeping
-the family increasing everywhere. No use of the empty-infimum value
-enters the exhaustion argument.
+after ambient null augmentation. Write $\mathcal F$ for the
+right-continuous hull of the augmented driver filtration. Take the
+common full event on which the clock exceeds each positive integer
+at some surviving rational time. Its complement is Borel and null,
+hence belongs to $\mathcal F_0$. Set $\tau_s=t(s)$ on this full event
+and $\tau_s=0$ on its complement for every $s$. These finite stopping
+times are nondecreasing in $s$ on every path. No use of the empty-infimum
+value enters the exhaustion argument.
 
 *Needs:* §1.1, ChordalSchrammLoewnerEvolution §§1.1, 2.2, StochasticCalculus §§0.2–0.4, 1.3, 2.2–2.4, 3.3–3.4, 5.1, 7.1.
 
@@ -154,14 +158,17 @@ enters the exhaustion argument.
 ### 2.1 Scale and passage to the two ends
 
 In height time put $V_s=\operatorname{arsinh}(X_{t(s)}/Y_{t(s)})$
-(`position`). Construct a Brownian motion $\beta$ for the time-changed
-filtration and prove (`diffusion`, L (3.15))
+(`position`). Use the stopped driver filtration
+$\mathcal G_s=\mathcal F_{\tau_s}$ from §1.2. Prove that $V$ is adapted
+to it and construct a Brownian motion $\beta$ whose increments
+$\beta_t-\beta_s$ are independent of $\mathcal G_s$ for $s\le t$.
+Prove (`diffusion`)
 $$
  dV_s=\sqrt\kappa\,d\beta_s+(4-\kappa/2)\tanh V_s\,ds,\qquad
  V_0=\operatorname{arsinh}(x/y).
 $$
 First apply Itô to $v_t=\operatorname{arsinh}(X_t/Y_t)$ in physical
-time on the stopped intervals of §1.2. The ratio has drift
+time on the stopped intervals of §1.2. By S (2) the ratio has drift
 $4(X_t/Y_t)|Z_t|^{-2}$ and noise coefficient $-\sqrt{\kappa}/Y_t$.
 This gives
 $$
@@ -409,29 +416,33 @@ to the global capped clocks of §1.2 here.
 
 ### From Tau Ceti
 
+Use `MeasureTheory.Filtration.ambientNullAugmentation` on the Borel
+driver space before taking the right-continuous hull.
 Apply `TauCeti.rouche_exists_eq_zero_iff` to a disk inside the unit
 disk and `TauCeti.montel` to locally bounded holomorphic functions
 on the half-plane.
 
 ### From Mathlib
 
-Use `Real.arsinh`, the upper-half-plane branch of the complex logarithm,
+Use `MeasureTheory.IsStoppingTime.measurableSpace` for the stopped
+driver history. Use `Real.arsinh`, the upper-half-plane branch of the complex logarithm,
 interval integrals, real powers, the Cauchy estimates, and
 `connectedComponentIn` in the ordinary plane topology. Use Lebesgue
 measure on $\mathbb C$ for area.
 
 ## References
 
-- S. Oded Schramm, [*A percolation formula*, v2](https://arxiv.org/pdf/math/0107096v2#page=3),
+- S. Oded Schramm, [*A percolation formula*, v2](https://arxiv.org/pdf/math/0107096#page=3),
   Theorem 2, Lemma 3 and equations (2)–(5), pp. 3–5.
+  Start from the ratio in physical time in (2), p. 4. Section 2.1 here
+  applies the inverse hyperbolic sine and then changes to height time.
   The integral form avoids hypergeometric continuation.
-- L. Gregory F. Lawler, [*The curve near a point*, online manuscript, §3.2, pp. 163–167](https://www.math.uchicago.edu/~lawler/bookmaster.pdf#page=164),
-  equations (3.11)–(3.15) and Theorem 3.2.4. Convert its unit-noise
-  time to $\kappa t$ and identify its half-radius with $R_t/2$.
 - RS. Steffen Rohde and Oded Schramm, [*Basic properties of SLE*, v4](https://arxiv.org/pdf/math/0106036v4#page=29),
   §6, Theorem 6.4 and Lemma 6.5 for swallowing. The no-pocket
   argument uses a countable dense set as in that proof.
 - For the endpoint trace compare Leonardo Bonanno's
-  [Lean statement at eight](https://github.com/leobon12/lean-formalizations/blob/bd7b80b59a02339db6a885f3b9e4f8a2eed80922/InteractingSLE/Frozen/SLE8/ContinuousTrace.lean#L22).
-  Here the implications from an existing tip use the chordal
-  roadmap's own generating-domain and capacity conventions.
+  [Lean statement at eight](https://github.com/leobon12/lean-formalizations/blob/bd7b80b59a02339db6a885f3b9e4f8a2eed80922/InteractingSLE/Frozen/SLE8/ContinuousTrace.lean#L22-L37).
+  It gives a continuous trace by locally uniform convergence of the
+  inverse maps at $iy$ as $y$ decreases to zero. Here the trace
+  implications at eight assume `IsTip` in the chordal roadmap's own
+  coordinates.

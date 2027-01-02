@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import TauCeti.Probability.Process.Filtration.AmbientNullAugmentation
 public import TauCetiRoadmap.ChordalSchrammLoewnerEvolution.Suggested
 
 /-!
@@ -86,7 +87,7 @@ infimum read as zero. The earlier localization uses extended stopping times. -/
 def physicalTime (W : Driver) (z : ℂ) (s : ℝ≥0) : ℝ≥0 :=
   sInf {t : ℝ≥0 | (t : ℝ≥0∞) < life W z ∧ (s : ℝ) ≤ heightTime W z t}
 
-/-- §1.2. Signed coordinate in the height clock. -/
+/-- §2.1. Signed coordinate in the height clock. -/
 def position (W : Driver) (z : ℂ) (s : ℝ≥0) : ℝ :=
   let Z := imagePoint W z (physicalTime W z s)
   Real.arsinh (Z.re / Z.im)
@@ -98,9 +99,14 @@ theorem clock_exhaustion (κ : ℝ) (hκ : 0 < κ) {z : ℂ} (hz : z ∈ halfPla
       ∀ s : ℝ≥0, (physicalTime W z s : ℝ≥0∞) < life W z ∧
         heightTime W z (physicalTime W z s) = s := by sorry
 
-/-- §2.1. The time-changed diffusion and the Brownian motion share a filtration. -/
+/-- §2.1. Brownian increments are independent of the driver history stopped at
+the inverse clock. The finite stopping times agree with the clock simultaneously. -/
 theorem diffusion (κ : ℝ) (hκ : 0 < κ) {z : ℂ} (hz : z ∈ halfPlane) :
-    ∃ (G : Filtration ℝ≥0 (inferInstance : MeasurableSpace Driver)) (B : ℝ≥0 → Driver → ℝ),
+    let F := (Filtration.ambientNullAugmentation (sle κ) brownianFiltration).rightCont
+    ∃ (G : Filtration ℝ≥0 (inferInstance : MeasurableSpace Driver)) (B : ℝ≥0 → Driver → ℝ)
+      (τ : ℝ≥0 → Driver → ℝ≥0) (hτ : ∀ s, IsStoppingTime F (fun W => (τ s W : WithTop ℝ≥0))),
+      Monotone τ ∧ (∀ᵐ W ∂sle κ, ∀ s, τ s W = physicalTime W z s) ∧
+      (∀ s, G s = (hτ s).measurableSpace) ∧
       IsBrownianReal B (sle κ) ∧ StronglyAdapted G B ∧
       (∀ s t, s ≤ t → Indep (MeasurableSpace.comap (fun W => B t W - B s W)
         (borel ℝ)) (G s) (sle κ)) ∧
