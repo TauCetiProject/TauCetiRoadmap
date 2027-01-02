@@ -66,7 +66,7 @@ take a section by Fubini. For $u$ of finite energy prove local square
 integrability (`local_square`). On $I^2$,
 $|s-t|\le |I|$, so Fubini gives a section $t$ with $u-u(t)\in L^2(I)$.
 
-Write $V_I(u)=\fint_I |u-u_I|^2$. Prove
+For the same finite-energy $u$, write $V_I(u)=\fint_I |u-u_I|^2$. Prove
 $$
  V_I(u)=\frac{1}{2|I|^2}\int_{I^2}|u(s)-u(t)|^2\,ds\,dt
  \le \frac12\int_{I^2}\frac{|u(s)-u(t)|^2}{|s-t|^2}\,ds\,dt .
@@ -84,7 +84,8 @@ and multiplies lengths by $e^c$.
 
 ### 1.2 Arbitrary exponential moments of the oscillation
 
-For every $p>0$ prove `exponential_average`. There exists $C(u,p)<\infty$
+Assume `HasHalfEnergy u`. For every $p>0$ prove `exponential_average`.
+There exists $C(u,p)<\infty$
 such that for every $I$ the integrand is integrable and
 $$
  \fint_I e^{p|u-u_I|}\le C(u,p).
@@ -111,7 +112,8 @@ uniform comparison of their lengths for this measure, in both directions.
 
 ### 1.3 Coordinates and inverses
 
-Construct `coord`, the oriented integral $U(x)=\int_0^x e^{u(t)}\,dt$.
+Assume `HasHalfEnergy u` as in §1.2. Define `coord` by the oriented integral
+$U(x)=\int_0^x e^{u(t)}\,dt$.
 Prove `length_coordinate`. This gives an increasing quasisymmetric
 homeomorphism fixing zero and $U'=e^u$ almost everywhere. Prove local
 absolute continuity in both directions, including
@@ -134,6 +136,12 @@ the derivative. Compare VW Lemma 2.4 for infinite mass on both rays.
 For the step function $\mathbf 1_{(0,\infty)}$, $E$ diverges already on
 $(-1,1)^2$ by integration across the jump, even though its length map is
 bi-Lipschitz.
+
+**Check.** Dropping finite energy can invalidate both §§1.2 and 1.3.
+For $u(x)=x$ the energy integrand is one off the diagonal, so $E(u)=\infty$.
+On $I=[-R,R]$ with $R>0$ we have $u_I=0$. For fixed $p>0$ the average
+of $e^{p|u-u_I|}$ is $(e^{pR}-1)/(pR)$, unbounded as $R$ grows.
+The coordinate $U(x)=e^x-1$ has range $(-1,\infty)$.
 
 ### 1.4 Matching two lengths
 
@@ -240,7 +248,8 @@ line, including pairs on opposite sides of zero.
 
 ### 2.3 Log derivatives and the group law
 
-Prove `matching_log` by combining §§1.4 and 2.2. In particular,
+For $u,v$ of finite energy and their matching $h$ from §1.4, prove
+`matching_log` using §2.2. In particular,
 $$
  E(\log h')\le 2E(u)+2 C_M E(v)
 $$
@@ -288,7 +297,8 @@ The diagonal is null. The constant uses both orders of the pair in $E$.
 
 ### 3.2 Estimating the Beurling–Ahlfors coefficient
 
-For a map $h$ as in §2.3 put $w=\log h'$ and $F=\mathrm{BA}(h)$, the
+Assume `HasFiniteLogDerivative h` as in §2.3. Put $w=\log h'$ and let
+$F=\mathrm{BA}(h)$ be the
 Beurling–Ahlfors extension of PlanarQuasiconformalMaps §7.2. Prove
 `coeff_bound` for `extensionCoeff`. There is one finite $C(w)>0$ with
 $$
@@ -381,7 +391,8 @@ Here are intermediate targets for the construction.
 
 ### 4.2 Welding the prescribed measures
 
-Prove `weld_lengths` by applying §4.1 to the map of §1.4 with the extension
+For $u,v$ of finite energy, prove `weld_lengths` by applying §4.1 to the
+matching of §1.4 with the extension
 bound of §3.3. Give the boundary a measure by pushing the first length
 through $f|_{\mathbb R}$. Prove `weld_measure`. The same measure is obtained by pushing
 the second through $g|_{\mathbb R}$. Prove local finiteness by properness
@@ -462,8 +473,11 @@ plane in both directions.
   Proposition 2.5. We give routes using dyadic averages and truncation for
   the real-line estimates.
 - STW. Yuliang Shen, Shuan Tang and Li Wu, [Weil–Petersson and little
-  Teichmüller spaces on the real line](https://www.math.stonybrook.edu/~bishop/classes/math638.F20/Shen-Tang-Wu-2018.pdf#page=2),
+  Teichmüller spaces on the real line](https://www.acadsci.fi/mathematica/Vol43/ShenTangWu.html),
   Annales Academiæ Scientiarum Fennicæ Mathematica 43 (2018), pp. 935–943,
-  Theorem 1.2 for sufficiency. Their hyperbolic density in equation (2.1)
-  gives one quarter of our area on the half-plane, with the same finiteness
-  condition. Theorem 1.3 gives the converse for context.
+  [p. 936](https://www.acadsci.fi/mathematica/Vol43/vol43pp0935-0943.pdf#page=2).
+  Theorem 1.2 gives sufficiency and Theorem 1.3 gives the converse.
+  Their squared seminorm in (1.1) is $E(u)/(4\pi^2)$. On the upper
+  half-plane, (2.1) gives metric density $1/(2y)$, so their hyperbolic
+  area is one quarter of ours. Both conventions give the same finiteness
+  conditions.

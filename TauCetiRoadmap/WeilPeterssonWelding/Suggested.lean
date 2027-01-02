@@ -55,12 +55,12 @@ def HasFiniteLogDerivative (h : ℝ ≃o ℝ) : Prop :=
 
 variable {u v : ℝ → ℝ} {h : ℝ ≃o ℝ}
 
-/-- Adding a constant leaves the homogeneous energy unchanged. -/
+/-- Sanity check for §1.1. Adding a constant preserves energy. -/
 theorem energy_add_const (u : ℝ → ℝ) (c : ℝ) :
     energy (fun x => u x + c) = energy u := by
   simp [energy, TauCeti.slobodeckijEnergy_def]
 
-/-- A constant log density gives dilation, including on the negative ray. -/
+/-- Sanity check for §1.3. A constant log density gives dilation on both rays. -/
 theorem coord_const (c x : ℝ) : coord (fun _ => c) x = Real.exp c * x := by
   simp [coord, mul_comm]
 
@@ -123,7 +123,7 @@ theorem matching_exists (hu : HasHalfEnergy u) (hv : HasHalfEnergy v) :
     apply V.injective
     rw [ev, hk, match_coord hh]
 
-/-- The identical pair of densities is matched by the identity. -/
+/-- Sanity check for §1.4. The identity matches a density with itself. -/
 theorem match_id (u : ℝ → ℝ) : Matches u u (OrderIso.refl ℝ) :=
   ⟨rfl, fun _ _ _ => rfl⟩
 
@@ -195,7 +195,7 @@ theorem log_coordinate (hh : HasFiniteLogDerivative h) (x : ℝ) :
     (hh.1 0 x).integral_deriv_eq_sub]
   abel
 
-/-- The identity has log derivative zero. -/
+/-- Sanity check for §2.3. The identity has log derivative zero. -/
 theorem log_id : HasFiniteLogDerivative (OrderIso.refl ℝ) := by
   refine ⟨fun a b => LipschitzWith.id.lipschitzOnWith.absolutelyContinuousOnInterval, ?_, ?_⟩
   · simp
