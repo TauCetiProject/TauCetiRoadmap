@@ -1,0 +1,21 @@
+# Changes to TensorGroupActionsAndEquivariantization made in pull request 7101, which adds
+# FusionCategoriesOverArbitraryFields. Review of that pull request settled that §5.1 owns the
+# scalar extension D_L and its universal property, for an arbitrary extension of fields, and that
+# FusionCategoriesOverArbitraryFields §2.1 consumes it; §5.5 gains a cross-reference to the
+# comparison in that roadmap's §§2.2-2.3, written in this section's notation.
+
+[[section]]
+key = "TensorGroupActionsAndEquivariantization.5.1"
+from_fp = "caea1f69c73e"
+to_fp = "920b9c3b557e"
+fp_rule = 1
+kind = "strengthened"
+note = "The construction of D_L, its restriction-of-scalars universal property and the induced monoidal, braided and rigid structures are now required for an arbitrary extension of fields, not only for the finite Galois extension of Layer 5; the section states that it owns them. The semilinear action, semisimplicity and the module comparison keep the finite Galois hypothesis."
+
+[[section]]
+key = "TensorGroupActionsAndEquivariantization.5.5"
+from_fp = "e0a29e4fa26e"
+to_fp = "65a7002ad5a0"
+fp_rule = 1
+kind = "editorial"
+note = "Cites FusionCategoriesOverArbitraryFields §§2.2-2.3 for the comparison with the Wedderburn decomposition of L ⊗_K End(Ŝ), and restates (c)'s own convention that ind(D) = 1 means D commutative rather than S split. Nothing to prove changes."

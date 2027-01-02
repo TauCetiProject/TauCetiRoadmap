@@ -899,25 +899,33 @@ Prove that composites of σ- and τ-semilinear functors are στ-semilinear and 
 a quasi-inverse of a σ-semilinear equivalence is σ⁻¹-semilinear, with the
 monoidal and braided versions.
 
-For a K-linear additive category D, let D_L be the idempotent completion of the category
+The construction in this paragraph is stated for an arbitrary extension of fields L/K, not
+necessarily finite or separable. For a K-linear additive category D, let D_L be the idempotent completion of the category
 with the objects of D and morphisms Hom_D(X,Y) ⊗_K L. Prove its universal
 property: for every idempotent complete L-linear additive category E, restriction along D → D_L is an
 equivalence from the category of L-linear functors D_L → E to the category of K-linear functors D → E, with natural
 transformations as morphisms. The extension of F sends f ⊗ a to aF(f). A monoidal, braided or
 rigid structure on D with K-bilinear tensor product induces one on D_L.
-Letting Γ act on the second factor gives a semilinear action on D_L, with
+
+For the finite Galois extension L/K of this layer, letting Γ act on the second factor gives a semilinear action on D_L, with
 identity comparisons η before idempotent completion. If D is semisimple with finite-dimensional Hom spaces,
 so is D_L, because L/K is separable; if D has finitely many simple classes, so has D_L.
 
-*Proof sketch.* The universal property follows from that of the idempotent completion and from the extension of a K-linear functor F to Hom_D ⊗_K L.
+*Proof sketch.* The universal property follows from that of the idempotent completion and from the extension of a K-linear functor F to Hom_D ⊗_K L;
+neither step uses finiteness or separability of L/K.
 The linear, monoidal and rigid structures of the idempotent completion are in Tau Ceti; the extension of scalars on morphisms and its action of Γ are constructed here.
 
-Comparison with modules. For abelian D let D_(L) be the category of L-modules in D, that is, of pairs (X,α) with α:L → End_D(X) a K-algebra
+Comparison with modules. For the finite Galois extension L/K of this layer and abelian D, let D_(L) be the category of L-modules in D, that is, of pairs (X,α) with α:L → End_D(X) a K-algebra
 homomorphism, as in TannakianCategories §4.1. The functor X ↦ L ⊗_K X extends to an equivalence D_L ≃ D_(L) of L-linear categories, under which T_σ sends (X,α)
 to (X,ασ⁻¹). For D abelian and monoidal with K-bilinear tensor product it is monoidal for the tensor product of L-modules, and braided or symmetric when D is. It is
 fully faithful because Hom_(D_(L))(L ⊗_K X,L ⊗_K Y) ≅ Hom_D(X,Y) ⊗_K L. It is essentially surjective because L/K is
 separable: the separability idempotent splits the action map L ⊗_K X → X by a morphism of L-modules. No condition on End(1) or on lengths is needed. So D_L
 is the scalar extension of TannakianCategories §4.1 when D is a tensor category in the sense of that roadmap.
+
+This section owns D_L and its universal property, for an arbitrary extension of fields as stated above.
+FusionCategoriesOverArbitraryFields §2.1 consumes them for an arbitrary extension k → K, without assuming a split unit,
+and adds its own perfect-field algebra models and Deligne products. The semilinear action, the finite Galois
+hypothesis and everything the rest of this layer derives from them are this roadmap's.
 
 **Checks.**
 
@@ -1081,6 +1089,13 @@ m is the index of the class of c in Br(L/L^H).
 For linear actions §1.2 uses representations of a central extension of the
 stabilizer with scalars acting linearly; here scalars do not commute with u_h, and
 the crossed product replaces the twisted group algebra.
+
+FusionCategoriesOverArbitraryFields §§2.2–2.3 compare the multiplicity m of (c) with the Wedderburn decomposition of
+L ⊗_K End(Ŝ) ≅ L ⊗_K Δ, the scalar extension of the endomorphism algebra of the simple object Ŝ over the base field,
+over a perfect base field and in the other direction along the same Galois extension. In that roadmap's notation, where
+the base field is k and S is the simple object over k, the same algebra is written L ⊗_k End(S). Both indices in
+m=ind(Δ)/ind(D) are taken over the centre of the algebra, so ind(D)=1 says that D is commutative and not that S is
+split; the first Check below is a nonsplit simple with ind(D)=1.
 
 *Proof sketch.* First reduce to H=Γ by a relative induction; §1.1 induces only from the trivial subgroup. For (X,u) over the orbit of S, the
 S-isotypic summand X_S has the restricted action of H, and X=⊕ u_g(T_g(X_S)) over representatives g of the left cosets gH. Conversely, for an
