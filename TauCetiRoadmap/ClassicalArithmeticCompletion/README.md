@@ -11240,6 +11240,60 @@ Changing ε to its inverse or to -ε leaves its norm sign unchanged; the coordin
 
 *Needs:* [Quadratic unit action in additive coordinates](#57-quadratic-unit-action-in-additive-coordinates); [Negative Pell and norm-minus-one units for every squarefree radicand](#521-negative-pell-and-norm-minus-one-units-for-every-squarefree-radicand); Tau Ceti `NumberField.unitsMulEquivTorsionProdMultiplicative`; Tau Ceti `NumberField.ringOfIntegersQuadraticConj`; Tau Ceti `NumberField.mul_ringOfIntegersQuadraticConj_unit_eq_one_or_neg_one`; Mathlib `NumberField.Units.torsion`; Tau Ceti `NumberField.norm_eq_intCast_iff_mul_ringOfIntegersQuadraticConj_eq_intCast`.
 
+### 5.26 Ray class groups and abelian extensions from a certified presentation
+
+Let `K` be a number field and `𝔪 = 𝔪_0𝔪_∞` a modulus: a nonzero ideal `𝔪_0` of `𝓞_K` and a set `𝔪_∞` of real places. Put `U = (𝓞_K/𝔪_0)^× × {±1}^{𝔪_∞}`, and call `α ∈ K^×` prime to `𝔪_0` if it has valuation 0 at every prime dividing `𝔪_0`. Send such an `α` to its residue, formed in the localization of `𝓞_K` at the elements prime to `𝔪_0`, and its signs at `𝔪_∞`. By the Chinese remainder theorem and
+weak approximation this map to `U` is surjective (Tau Ceti `TauCeti.GlobalNumberFields.residueSignHom_surjective`). There is an exact sequence `𝓞_K^× → U → Cl_𝔪(K) → Cl(K) → 1` (Tau Ceti `TauCeti.GlobalNumberFields.mulExact_unitsResidueSignHom_residueSignRayClass` and `TauCeti.GlobalNumberFields.mulExact_residueSignRayClass_rayClassToClassGroup`),
+where `U → Cl_𝔪(K)` sends the image of `α` to the class of the principal ideal `(α)`.
+
+(a) Presentation. The data are: generators `u_1, …, u_s` of `U` with a generating set of their relations; generators `ε_1, …, ε_l` of the full unit group `𝓞_K^×`, including roots of unity; ideals `I_1, …, I_N` prime to `𝔪_0` whose classes generate `Cl(K)`, with a generating set
+`R_1, …, R_t ∈ ℤ^N` of the relation lattice of §5.2; and `α_k ∈ K^×` with `∏ I_i^{R_{k,i}} = (α_k)`, an equality of fractional ideals; `α_k` is then prime to `𝔪_0`. Then `Cl_𝔪(K)` is the abelian group with generators `u_1, …, u_s, I_1, …, I_N` and the following relations: those of `U`; the images of `ε_1, …, ε_l` are trivial; and
+`∏ I_i^{R_{k,i}}` equals the image of `α_k` in `U`, for each `k`. The Smith form of the relation matrix gives its structure and order (§§3.22, 3.24, 3.40).
+
+(b) Enumeration. Inside a fixed algebraic closure of `K`, the abelian extensions `L/K` of degree `d ≥ 1` whose conductor divides `𝔪` are in bijection with the subgroups of `Cl_𝔪(K)` of index `d`: `L` corresponds to the kernel of the Artin map `Cl_𝔪(K) → Gal(L/K)`. By duality of finite abelian groups
+they are also in bijection with the subgroups of order `d` of the group of complex characters of `Cl_𝔪(K)`, a subgroup of characters corresponding to its common kernel. Since the ray class group is finite, both sets in each bijection are finite. The conductor equals `𝔪` exactly when
+the index-`d` subgroup does not contain the kernel of `Cl_𝔪(K) → Cl_𝔫(K)` for any proper divisor `𝔫` of `𝔪`.
+
+The following are verified directly.
+
+- The `u_j` are elements of `U` that generate it, their listed relations hold, and these relations generate all relations between the `u_j`.
+- Each `ε_i` is a unit of `𝓞_K`. Each `I_i` is a nonzero ideal prime to `𝔪_0`. The equalities `∏ I_i^{R_{k,i}} = (α_k)` of fractional ideals hold.
+- The words in the `u_j` that represent the images of the `ε_i` and the `α_k` in the relation matrix evaluate to the residues modulo `𝔪_0` and the signs at the places in `𝔪_∞` of these elements.
+- If a diagonal matrix `D` is used in place of the relation matrix `M` of (a), whose columns are the relations, then `D = PMQ` with given integer matrices `P` and `Q` that are invertible over `ℤ`.
+
+The class-group and unit data also require three completeness checks.
+
+- Generation. The classes of the `I_i` generate `Cl(K)`. This is separate from the statements on relations and units, whose certificates in §§5.11a and 5.22 assume it. By §5.1 it suffices to give, for every prime ideal `𝔭` of norm at most the Minkowski bound, integers `e_i` and an
+element `β ∈ K^×` with `𝔭 ∏ I_i^{e_i} = (β)`; the list of these prime ideals is verified to be complete.
+- Relations. The `R_k` generate the whole relation lattice. The certificates of §§5.11a and 5.22 concern a square relation matrix. Apply one of them, after its hypotheses are verified, to an `N × N` matrix `A` whose columns are integral combinations of the `R_k`: verify `A = RC`, where `R` is the matrix with columns `R_1, …, R_t` and `C` is a given integer matrix.
+For §5.11a verify also `D = PAQ` with `D` diagonal and `P`, `Q` invertible over `ℤ`; the new ideal generators are `∏_i I_i^{(P^{−1})_{ij}}`, given by the columns of `P^{−1}`. If these are not integral, multiply them by principal ideals to clear denominators and adjust the generators of the principal ideals before §5.11a is applied.
+The conclusion is that the columns of `A` generate the lattice, and so the `R_k` do.
+- Units. The `ε_i` generate `𝓞_K^×`. The certificates of §§5.3, 5.3a and 5.22 concern a family of units whose size is the unit rank. Apply them, after their hypotheses are verified, to such a family given by words in the `ε_i`. The conclusion of §5.3 or §5.22 is that this family generates `𝓞_K^×` together with
+the group `μ_K` of roots of unity, so `⟨ε_1, …, ε_l⟩·μ_K = 𝓞_K^×`. Verify also that an element of `⟨ε_1, …, ε_l⟩` generates `μ_K`. The certificate of §5.3a treats one prime at a time: it shows that the prime does not divide the index of the group generated by the family and `μ_K`, and the index of
+`⟨ε_1, …, ε_l⟩·μ_K` divides that index. It proves completeness only if every prime divisor of the index of `⟨ε_1, …, ε_l⟩·μ_K` that is not tested is ruled out. An upper bound for this index is one way to do this, if all primes up to the bound are tested.
+
+A family of units of finite index, or a relation lattice of finite index, does not suffice.
+
+To prove (a), generation follows from exactness at `Cl(K)` and at `Cl_𝔪(K)`. Given a relation between the generators, project it to `Cl(K)`: its exponents on the `I_i` are an integral combination of the `R_k`. Subtract the corresponding relations with the `α_k`. What remains is an element of `U` with trivial class, hence the image of a unit, and a
+consequence of the relations of `U` and the images of the `ε_i`. For (b), ClassFieldTheory §13.1 supplies three inputs: existence of the ray class field of `𝔪`, the Artin isomorphism of its Galois group with `Cl_𝔪(K)`, and the statement that an abelian extension has conductor dividing `𝔪` exactly when it is contained in this field (using Tau Ceti `TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_abelianConductor_dvd`). The bijections follow by Galois theory. If the subgroup contains the kernel for `𝔫`, the extension lies in the ray class field of `𝔫`, and conversely (Tau Ceti `TauCeti.ClassFieldTheory.restrictNormalHom_rayClassArtinEquiv`).
+
+**Checks.**
+
+- For `K = ℚ` and `𝔪 = (5)`, `U` has order 4 and `−1` has image of order 2, so the group has order 2, with field `ℚ(√5)`. For `𝔪 = (5)∞` the group has order 4, with field `ℚ(ζ_5)`: the real places of the modulus matter.
+- For `K = ℚ` and `𝔪 = (8)∞` the group is `C_2 × C_2`. It has three subgroups of index 2, giving `ℚ(i)`, `ℚ(√2)`, `ℚ(√−2)`, and one of index 4, giving `ℚ(ζ_8)`. No single character has order 4, so degree 4 is found by subgroups of characters and not by single characters.
+- Two characters of order `d > 2` that generate the same subgroup define the same extension.
+- For `K = ℚ`, `𝔪 = (5)`, `I_1 = (2)`, `R_1 = (1)` and `ε_1 = −1` the three completeness checks hold. With `α_1 = 1` the equality `(2) = (α_1)` fails, so the equalities of ideals must be verified separately.
+- For `K = ℚ`, `𝔪 = (5)`, `I_1 = (2)`, `R_1 = (2)` and `α_1 = 4`, the matrix `A = (1)` satisfies the certificate of §5.22, but 1 is not a multiple of 2. The relation `R_1` does not generate the lattice `ℤ`, and the check `A = RC` fails.
+- For `K = ℚ`, `𝔪 = (5)`, `I_1 = (5)`, `R_1 = (1)`, `α_1 = 5` and `ε_1 = −1` the completeness checks and the equality `(5) = (α_1)` hold, but `I_1` is not prime to `𝔪_0` and has no class in `Cl_𝔪(ℚ)`.
+- For `K = ℚ`, `𝔪 = (5)`, no ideals, `u` the class of 2 with the relation `u⁴ = 1`, and `ε_1 = −1`, the image of `−1` is `u²`, and the group has order 2. The empty word in place of `u²` would give a cyclic group of order 4, while all checks except that of the words hold.
+- For `K = ℚ(i)` the unit rank is 0, and the empty family of units satisfies the certificate of §5.3. It generates only the trivial group, while `𝓞_K^×` has order 4: the roots of unity must be verified separately. The list `(i)` generates `𝓞_K^×`, but it is not a family of rank size.
+- For `K = ℚ(√−14)` and the empty family of ideals the relation lattice is `0` and complete, while `Cl(K)` has order 4: completeness of the relations does not give generation.
+- For `𝔪 = 1` the presentation is that of `Cl(K)` in §5.2.
+
+(J. Neukirch, *Algebraic Number Theory*, Springer, 1999, Chapter VI, §§1, 6–7.)
+
+*Needs:* [Uniqueness of the Smith normal form of a rectangular integer matrix](#322-uniqueness-of-the-smith-normal-form-of-a-rectangular-integer-matrix); [The cokernel of an integer matrix from its Smith normal form](#324-the-cokernel-of-an-integer-matrix-from-its-smith-normal-form); [Smith normal form of a rectangular integer matrix](#340-smith-normal-form-of-a-rectangular-integer-matrix); [The class-group presentation by a family of ideals and its relation lattice](#52-the-class-group-presentation-by-a-family-of-ideals-and-its-relation-lattice); [A regulator lower bound establishes a fundamental system of units](#53-a-regulator-lower-bound-establishes-a-fundamental-system-of-units); [Discrete-logarithm certificates for p-saturated units](#53a-discrete-logarithm-certificates-for-p-saturated-units); [p-saturation certificates for class-group presentations](#511a-p-saturation-certificates-for-class-group-presentations); [Class-number and regulator completeness from rigorous intervals](#522-class-number-and-regulator-completeness-from-rigorous-intervals); [The class group is generated by the primes of norm at most the Minkowski bound](#51-the-class-group-is-generated-by-the-primes-of-norm-at-most-the-minkowski-bound); [The class group of ℚ(√−14) is cyclic of order 4](#518-the-class-group-of-ℚ14-is-cyclic-of-order-4); GlobalNumberFields Layer 2; ClassFieldTheory §13.1 (`rayClassField`, `isAdmissibleModulus_iff_le_rayClassField`, `gal_rayClassField_equiv_rayClassGroup`); Mathlib `Ideal.quotientInfRingEquivPiQuotient`; Tau Ceti `weakApproximation_denseRange`, `TauCeti.GlobalNumberFields.residueSignHom_surjective`, `TauCeti.GlobalNumberFields.mulExact_unitsResidueSignHom_residueSignRayClass`, `TauCeti.GlobalNumberFields.mulExact_residueSignRayClass_rayClassToClassGroup`, `TauCeti.ClassFieldTheory.restrictNormalHom_rayClassArtinEquiv`, `TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_abelianConductor_dvd`; Mathlib `CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity`.
+
 ### Examples
 
 Quadratic examples distinguish ℤ[√d] from the full integer ring when d≡1 modulo 4. The class groups of ℚ(√−14) and ℚ(√−30) distinguish a cyclic group of order 4 from an elementary group of order 4. Interval endpoints must enclose every determinant entry error. Every computed value and negative control attached to a result above is part of its required interface.
