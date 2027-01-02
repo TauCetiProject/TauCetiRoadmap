@@ -58,8 +58,9 @@ This is one of four roadmaps aimed at the functoriality of type A link
 homology; the link-homology roadmap builds on the 2-categories, duality and
 spanning theorem built here. This roadmap takes from KhovanovHomology the formal
 surface category modulo the sphere, torus and four-tube relations, and compares
-it with the dual-number Bar-Natan theory. GeometricTopology gives the
-Schoenflies and isotopy-extension theorems used for disks with holes.
+it with the dual-number Bar-Natan theory. LinkDiagrams supplies the finite
+planar calculus and the plane geometry of disk diagrams, and GeometricTopology
+gives the Schoenflies and isotopy-extension theorems used for disks with holes.
 
 Layer 0 builds the records and algebraic foundations, and Layers 1 and 2 the
 evaluations and state spaces. Layer 3 develops general semistrict monoidal
@@ -529,7 +530,7 @@ Construct this syntax here, following [Goertz–Marino–Wedrich v1, Definition 
 4.6, pp. 30, 32][gmw]. Its closure and structural quotient are inputs to the higher construction,
 whose tensorator remains a 2-morphism.
 
-*Needs:* Statement: 0.1 and 0.5, signed words and Laurent polynomials. Proof: KhovanovHomology Layer 1
+*Needs:* Statement: 0.1 and 0.5, signed words and Laurent polynomials. Proof: LinkDiagrams §§1.6 and 1.8
 and TemperleyLieb Layer 2 for ordinary planar-presentation infrastructure.
 
 ### 0.10 Coefficient modules, tensor products and ordinary grading shifts
@@ -983,7 +984,7 @@ cyclic-order compatibility.
 *Needs:* Statement: 0.1, effective rotations and native bipartite ribbon graphs.
 Proof: the native permutation-triple/ribbon-graph and Euler-count comparisons and
 spanning-tree contraction;
-the subdivision and component-count adapter constructed here; 0.9 and KhovanovHomology Layer 1
+the subdivision and component-count adapter constructed here; 0.9 and LinkDiagrams §§1.6 and 1.8
 for planar presentations.
 
 ### 2.5 Change of normalization on planar abstract webs
@@ -2462,9 +2463,9 @@ isotopy. For representatives with the same parametrized boundaries, comparison
 maps fix those boundaries pointwise, with all boundary-fixing mapping classes
 allowed. Prove independence under compatible changes of parametrizations and
 collars, and construct the relative-boundary comparisons used in gluing.
-Use KhovanovHomology K1's finite planar
-calculus and G's plane realizations, complement and boundary-orientation
-dictionaries, controlled smoothing and relative extension. Use GeometricTopology
+Use LinkDiagrams §§1.6 and 1.8's finite planar
+calculus and its plane realizations, complement and boundary-orientation
+dictionaries, controlled smoothing and relative extension (LinkDiagrams §§2.1, 2.2 and 2.5). Use GeometricTopology
 2.2's boundary-parametrized Schoenflies theorem and 3.3's relative isotopy
 extension with their collar and regularity hypotheses. Prove the interior-arc,
 boundary-relative disk-with-holes and subdivision statements here, including
@@ -2524,7 +2525,7 @@ structure; [Jones, Definition 2.3.1, p. 6][jones-planar] makes ordinary planar i
 2.10, p. 8][etw] supplies the foam insertion model.
 
 *Needs:* Statement: 7.1, finite planar diagrams with marked boundary collars and the state
-categories of Layer 2. Proof: KhovanovHomology Layer 1 and G, GeometricTopology 2.2 and 3.3,
+categories of Layer 2. Proof: LinkDiagrams §§1.6, 1.8, 2.1, 2.2 and 2.5, GeometricTopology §§2.2 and 3.3,
 plus the interior-arc and boundary-relative extensions, subdivision comparisons
 and contextual local identities proved here.
 
@@ -2579,7 +2580,7 @@ comparisons, and closure-test invariance under insertion.
 
 ### 7.4 KH4. Comparison with Khovanov's formal surface calculus
 
-Let B be KhovanovHomology K2's finite cyclically ordered, based set of unsigned
+Let B be KhovanovHomology §2.5's finite cyclically ordered, based set of unsigned
 boundary ports, with |B|=2r. Consume its integral formal local cobordism
 category, written here as Cob(B), whose relations are S (a sphere is zero),
 T (a torus is twice the empty surface) and 4Tu (the four-tube relation).
@@ -2588,15 +2589,15 @@ J_B : Cob(B) → Can_A(B) to the unoriented nilvalent disk category.
 Identify B with a boundary profile by its basepoint and prove naturality
 under the marking-preserving boundary relabellings of the source calculus.
 
-On objects, compare K1's crossingless planar arc-and-circle models with the
+On objects, compare LinkDiagrams §1.8's crossingless planar arc-and-circle models with the
 nilvalent disk webs, retaining their boundary collars and isolated circles.
 On morphisms, translate the admissible finite abstract surface presentations
 to fillings of the closure of the source and target webs and take their
 universal-construction classes. Retain the component, boundary-incidence and
-attachment data needed by the unoriented carrier. Consume K3's
+attachment data needed by the unoriented carrier. Consume KhovanovHomology §3.7's
 [closed-evaluation construction](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/KhovanovHomology/README.md#k3-signed-cubes-complexes-and-euler-characteristic)
 for the component/genus calculations and Frobenius normal-form gluing laws.
-Prove invariance of the assigned classes under K2's marking-preserving
+Prove invariance of the assigned classes under KhovanovHomology §2.5's marking-preserving
 isomorphisms, relative subdivisions, inverse moves, diagonal flips and collar
 refinements. Prove compatibility with identities, gluing and planar insertion.
 This is a comparison of finite abstract presentations, not embedded foam geometry.
@@ -2608,7 +2609,7 @@ enough. Use the Frobenius neck-cutting identities and the identity involution
 to prove contextual vanishing before descending to Cob(B). These are
 rank-two specialization theorems, not imposed relations for general A or gl(N).
 
-For an undecorated formal surface Σ, prove preservation of K2's degree
+For an undecorated formal surface Σ, prove preservation of KhovanovHomology §2.7's degree
 χ(Σ)-r: c=−1 makes the foam degree χ(Σ) and the closure shift −r.
 Extend J_B to formal shifts and the degree-zero categories and, by the native
 finite-additive-envelope construction, to their finite sums. This extension
@@ -2618,7 +2619,7 @@ the compatible R-linear comparison to Can over DualNumber R.
 
 Prove that the family J_B preserves planar insertion, with the boundary and
 slot identifications explicit. Under every planar closing exterior, KH2
-identifies its action with K3's formal-surface evaluation. On the generating
+identifies its action with KhovanovHomology §3.7's formal-surface evaluation. On the generating
 templates it agrees with KH3. Use this layer's boundary-cut equivalences to
 obtain the comparison with the Bar-Natan monoidal 2-category, coherently under
 changes of cut. No faithfulness, fullness, equivalence, or identification
@@ -2640,7 +2641,7 @@ Use [Bar-Natan v2, Definition 7.1/Proposition 7.2, p. 1470, Definition 8.1, pp. 
 [Goertz–Wedrich v2, Lemma 8/Propositions 10–11, pp. 3–4][gw-cob]. The functor and its compatibility
 with the evaluated foam construction are Foams targets.
 
-*Needs:* Statement: KH1–KH3, 7.2–7.3, KhovanovHomology Layer 2’s formal surface category and K3’s closed
+*Needs:* Statement: KH1–KH3, 7.2–7.3, LinkDiagrams §1.8, KhovanovHomology §§2.5–2.8’s formal surface category and KhovanovHomology §3.7’s closed
 evaluation. Proof: abstract interpretation of its templates, all closing tests and the circle
 dual-basis decomposition.
 
@@ -2655,7 +2656,7 @@ another disk diagram gives the zero map or twice the original map; these identit
 
 Section 7.1 defines the reusable structure, 7.2 constructs its disk action using the stated planar
 suppliers and local boundary extensions, and 7.3 compares it with Layers 4–6. KH4 then consumes
-KH1–KH3 and KhovanovHomology K2/K3’s formal-surface contracts.
+KH1–KH3 and KhovanovHomology §§2.5–2.8 and 3.7’s formal-surface contracts.
 
 ## Downstream consumers
 
@@ -2701,9 +2702,9 @@ The required endpoints include the following constructions and comparisons.
   progressive spanning, and functorial disk insertion with its comparisons.
 
 Use the native chosen rank-two Frobenius algebra and circle tensors.
-KhovanovHomology K2 supplies the formal surface category modulo sphere,
+KhovanovHomology §§2.5–2.8 supplies the formal surface category modulo sphere,
 torus and four-tube relations.
-Its K3 closed-evaluation construction supplies the formal surface evaluation.
+Its §3.7 closed-evaluation construction supplies the formal surface evaluation.
 Foams owns KH1 (grading, 1.4), KH2 (states, 2.13), KH3 (generators, 6.1)
 and KH4 (formal surfaces, 7.4), using these contracts. The general Frobenius
 theory and evaluated nilvalent categories are developed here. The exact
@@ -2845,9 +2846,10 @@ integral graded-freeness and circle-algebra Schur-basis headlines as acceptance 
 
 | Supplier and section | Contract consumed | Foams construction |
 | --- | --- | --- |
-| [KhovanovHomology, K1–K2 and K3 closed evaluation][khovanov] | Finite planar calculus, formal surface category and relations, and closed evaluation | Planar web calculus in 0.9 and 2.4, disk diagrams in 7.2, and the formal-surface comparison KH4 |
+| [KhovanovHomology, Layer 2 and the closed evaluation of §3.7][khovanov] | Formal surface category and relations, and closed evaluation | The formal-surface comparison KH4 |
+| [LinkDiagrams, §§1.6 and 1.8][link-diagrams] | Finite planar calculus | Planar web calculus in 0.9 and 2.4, disk diagrams in 7.2, and the crossingless models of KH4 |
 | [TemperleyLieb, Layer 2][tl] | Ordinary monoidal presentations and their interpretation property | The planar web-presentation infrastructure of 0.9 |
-| [KhovanovHomology, G][khovanov-geometry] | Finite plane realizations, polygonal complement and boundary-orientation dictionaries, controlled smoothing and relative extension | Relative-boundary disk diagrams, collar transport and insertion in Layer 7 |
+| [LinkDiagrams, §§2.1, 2.2 and 2.5][link-diagrams-geometry] | Finite plane realizations, polygonal complement and boundary-orientation dictionaries, controlled smoothing and relative extension | Relative-boundary disk diagrams, collar transport and insertion in Layer 7 |
 | [GeometricTopology, 2.2][geometric-schoenflies] and [3.3][geometric-isotopy] | Boundary-parametrized Schoenflies and relative isotopy extension with their collar and regularity hypotheses | Prove the interior-arc and boundary-relative disk-with-holes comparisons in Layer 7 |
 
 The general constructions in these supplier contracts retain their owners.
@@ -2944,7 +2946,8 @@ extending a cited result are assigned explicitly in the relevant topic.
 [tc-pd-planar]: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/KnotTheory/PDCode/Planar.lean
 [tc-pd-chord]: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/KnotTheory/PDCode/ChordDiagram.lean
 [khovanov]: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/KhovanovHomology/README.md#k2-the-rank-two-frobenius-object-and-circle-tensors
-[khovanov-geometry]: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/KhovanovHomology/README.md#g-plane-geometry-relative-extension-and-smooth-link-comparison
+[link-diagrams]: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/LinkDiagrams/README.md#layer-1-circles-moves-and-the-local-planar-calculus
+[link-diagrams-geometry]: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/LinkDiagrams/README.md#layer-2-plane-geometry-relative-extension-and-smooth-link-comparison
 [geometric-schoenflies]: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GeometricTopology/README.md#22-the-generalized-schoenflies-theorem
 [geometric-isotopy]: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GeometricTopology/README.md#33-isotopy-extension
 [tl]: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/TemperleyLieb/README.md#layer-2-the-diagram-category-and-its-presentation

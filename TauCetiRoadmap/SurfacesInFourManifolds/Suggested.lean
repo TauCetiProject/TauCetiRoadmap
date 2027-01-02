@@ -50,7 +50,7 @@ Headline results of the README not stated here, and the carrier each lacks at th
 - gluing and cutting of pairs (§§6.3–6.4), which need GeometricTopology 1.3's smooth structure on
   a manifold glued along boundary components;
 - every neat surface in `D⁴` as a capped link cobordism (§7.2), which needs the capping of §6.2,
-  built on that gluing, and KhovanovHomology 7.1's link cobordisms.
+  built on that gluing, and LinkDiagrams §3.1's link cobordisms.
 -/
 
 @[expose] public section
