@@ -13,7 +13,8 @@ public import TauCeti.Analysis.Fourier.Wirtinger
 This file states the headlines of `README.md` that carry a Lean name, each with every conclusion
 the README attaches to it, against the pinned Mathlib and Tau Ceti, with `sorry` proofs and the
 definitions they need. These are suggested forms; the README's other headlines are targets of the
-same standing, stated in prose.
+same standing, stated in prose. The headlines of 5.4 are stated and proved in
+`BlockNormEnclosures.lean`.
 
 Conventions (README, Conventions). An interval is a `NonemptyInterval ℝ` with real endpoints
 `X.fst ≤ X.snd`, its set is `Set.Icc X.fst X.snd`, its width is Mathlib's

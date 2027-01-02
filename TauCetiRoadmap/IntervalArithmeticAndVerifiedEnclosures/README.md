@@ -440,6 +440,85 @@ Sources: [R, Theorem 10.6 and (10.14), p. 343; Theorem 10.8, p. 344]; [NPW, Theo
   residual `[−1.2, 0.6]` is not in the interior of `X`, although the solution `0` lies in every
   iterate; the hypothesis is sufficient, not necessary.
 
+### 5.4 Block enclosures of operator norms
+
+The tests of 5.1 and the inverse bounds of 7.1 consume upper bounds for operator norms. For an
+operator on an infinite-dimensional Hilbert space such a bound is obtained from a finite block and
+estimates for the coupling with its complement. In this section `‖M‖` is the `ℓ²` operator norm of
+a matrix (`Matrix.Norms.L2Operator`), and `𝕜` is `ℝ` or `ℂ`.
+
+- **The block bound** (`norm_apply_le_l2_opNorm_mul_norm`). Let `‖x‖² = ∑ᵢ pᵢ(x)²` on `X` and
+  `‖y‖² = ∑ₖ qₖ(y)²` on `Y`, over finite index sets, with `qₖ ≥ 0`, and let `T : X → Y` and a real
+  matrix `M` satisfy `qₖ(T x) ≤ ∑ᵢ Mₖᵢ pᵢ(x)` for all `x` and `k`. Then `‖T x‖ ≤ ‖M‖ ‖x‖`. Neither
+  linearity of `T` nor nonnegativity of `M` is needed. Route: square and sum over `k`.
+- **Finite direct sums** (`norm_le_l2_opNorm_of_piLp`). If `T` is a continuous linear map between
+  finite `ℓ²` direct sums (`PiLp 2`) of normed spaces over `𝕜` and `Mₖᵢ` bounds its block from the
+  `i`-th to the `k`-th summand, then `‖T‖ ≤ ‖M‖`. Route: the block bound and the triangle
+  inequality.
+- **A subspace and its complement** (`norm_apply_le_of_starProjection`). Let `K ⊆ E` and `L ⊆ F` be
+  subspaces of inner product spaces over `𝕜` with orthogonal projections, and let `T : E → F` be
+  linear. If `‖P_L T x‖ ≤ a‖x‖` and `‖P_{L⊥} T x‖ ≤ b‖x‖` for `x ∈ K`, and `‖P_L T x‖ ≤ c‖x‖` and
+  `‖P_{L⊥} T x‖ ≤ d‖x‖` for `x ∈ K⊥`, then `‖T x‖ ≤ ‖[[a, c], [b, d]]‖ ‖x‖` for every `x`.
+  Completeness, continuity of `T` and finite dimension of `K` are not assumed. Route: the block
+  bound with `Submodule.norm_sq_eq_add_norm_sq_starProjection` on both sides.
+- **The exact test** (`l2_opNorm_le_iff_posSemidef`, `l2_opNorm_fin_two_le_iff`). For a matrix `M`
+  over `𝕜` and `u ≥ 0`, `‖M‖ ≤ u` exactly when `u²I − MᴴM` is positive semidefinite. For
+  `M = [[a, c], [b, d]]` over `ℝ` this holds exactly when `a² + b² ≤ u²`, `c² + d² ≤ u²` and
+  `(ac + bd)² ≤ (u² − a² − b²)(u² − c² − d²)`. Route: `u²‖x‖² − ‖Mx‖² = ⟪x, (u²I − MᴴM)x⟫`; in
+  dimension two, `two_mul_le_add_of_sq_le_mul` and `discrim_le_zero`.
+- **Rational data** (`l2_opNorm_fin_two_ratCast_le_iff`). For rational `a, b, c, d` and `u ≥ 0` the
+  three inequalities are decided in `ℚ` and are equivalent to `‖M‖ ≤ u` over `ℝ`. So the test
+  rejects `u` only if `u` is not an upper bound of `‖M‖`.
+- **Two-sided enclosure** (`norm_mem_Icc_of_norm_sub_le`). Let `S, T` be continuous linear maps
+  between normed spaces with `‖S‖ ≤ u`, `‖T − S‖ ≤ ε` and `l‖x‖ ≤ ‖S x‖` for one `x ≠ 0`. Then
+  `‖T‖ ∈ [l − ε, u + ε]`.
+- **Soundness of a rational certificate** (`norm_mem_Icc_of_ratCast_blocks`). Let `a, b, c, d` be
+  rational bounds for the blocks of `S` as above, `u ≥ 0` a rational number that passes the test,
+  and `l`, `ε` rational numbers with `‖T − S‖ ≤ ε` and `l‖x‖ ≤ ‖S x‖` for one `x ≠ 0`. If
+  `u − l + 2ε ≤ w`, then `‖T‖ ∈ [l − ε, u + ε]`, and this interval has width at most `w`. The block
+  bounds, the bound for `‖T − S‖` and the test vector are hypotheses: the arithmetic test does not
+  prove them.
+- **Invertibility** (`isUnit_of_starProjection_blocks`). Let `E` be complete, `T : E →L[𝕜] E`, and
+  let `a, b, c, d` bound the blocks of `I − T` for a subspace `K = L`. If
+  `‖[[a, c], [b, d]]‖ ≤ u < 1`, then `T` is invertible and `(1 − u)‖x‖ ≤ ‖T x‖` for every `x`. This
+  is the infinite-dimensional companion of 5.1, and for `T = RA` it gives the inverse bound
+  `‖v‖ ≤ (‖R‖/(1 − u))‖Av‖` of the kind used in 7.1. Route: `isUnit_one_sub_of_norm_lt_one` and the triangle inequality.
+
+*Needs:* Mathlib `Matrix.Norms.L2Operator`, `Matrix.PosSemidef`, `Submodule.starProjection`,
+`Submodule.norm_sq_eq_add_norm_sq_starProjection`, `PiLp.norm_sq_eq_of_L2`, `discrim_le_zero`,
+`two_mul_le_add_of_sq_le_mul`, `ContinuousLinearMap.opNorm_le_bound`,
+`isUnit_one_sub_of_norm_lt_one`.
+
+Sources: [SNO, Appendix B, Corollary B.1 and its proof, p. 12] bounds the norm of an operator on
+`V_h × V_⊥`, for a finite-dimensional `V_h ⊆ H₀¹(Ω)` and its orthogonal complement, by the norm of
+the `2 × 2` matrix of the norms of its blocks, and applies this to the inverse of a linearized
+elliptic operator; this is the case `K = L = V_h` of the third item for a bounded operator. For
+finite direct sums of Hilbert spaces, `‖T‖ ≤ ‖(‖Tₖᵢ‖)‖` is [Ra, (6), p. 2], where it is attributed
+to Hou and Du. The remaining items are elementary consequences, for which no source is claimed.
+
+**Checks.**
+
+- `M = [[1, 1], [1, 1]]` has norm `2`: the test accepts `u = 2` with equality in the third
+  inequality, and rejects every `u` in `[0, 2)`.
+- `a = 1`, `b = c = 1/10`, `d = 1/2`: `‖M‖ = 1.01926`. The test accepts `u = 1.02` and rejects
+  `u = 1.01`. The largest row sum is `1.1` and the Frobenius norm is `1.1269`.
+- Negative control (couplings): the operator `[[1, 1/2], [1/2, 1]]` on `ℝ²` has diagonal blocks of
+  norm `1` and norm `3/2`.
+- Negative control (the first two inequalities): for `M = 2I` and `u = 1` the third inequality
+  reads `0 ≤ 9`, while `‖M‖ = 2`.
+- Negative control (`u ≥ 0`): the three inequalities depend only on `u²`, so for `M = I` they hold
+  at `u = −1`.
+- The bound is not an equality in general: `[[1, 1], [1, −1]]` has norm `√2`, and its `1 × 1`
+  blocks are majorized by the all-ones matrix, of norm `2`.
+- For the right shift `U` on `ℓ²(ℕ)`, `T = I − U/2` and `K` spanned by the first basis vector, the
+  blocks of `I − T = U/2` have the bounds `a = c = 0` and `b = d = 1/2`, with
+  `‖M‖ = 1/√2 < 1`, so `T` is invertible.
+- Negative control (the complement block): for `T` the orthogonal projection onto a
+  finite-dimensional `K` in an infinite-dimensional space, `I − T` vanishes on `K` and
+  `a = b = c = 0`, but `d = 1`, and `T` is not invertible.
+- Negative control (`x ≠ 0`): for `S = T = 0`, `x = 0` and `l = 1` the inequality `l‖x‖ ≤ ‖S x‖`
+  holds, and `‖T‖ ∉ [1, u]`. A negative `l` is allowed and gives a trivial lower end.
+
 ## Layer 6: nonlinear systems
 
 ### 6.1 The univariate interval Newton test
@@ -674,6 +753,9 @@ Owned here:
 - outward rounding of sets and intervals, rounded evaluation and its width bounds;
 - the spectral, norm and interior-inclusion tests for linear systems, with point and interval
   data;
+- the block bound for operator norms by the `ℓ²` norm of a matrix of block bounds, its exact
+  `2 × 2` test, the two-sided enclosure of an operator norm from an approximation, and the
+  invertibility test from the blocks of `I − T` (5.4);
 - the univariate and multivariate interval Newton tests, the interval mean value theorem and
   Krawczyk's test;
 - compact nonlinear maps, Plum's theorem in its dense-range, compact, uniqueness and remainder
@@ -702,6 +784,9 @@ Not owned (consumed or out of scope):
   NewtonTypeMethodsAndAlgorithmicDifferentiation roadmap, §§1.1 and 2.3;
 - perturbation theory and condition numbers of linear systems in exact arithmetic:
   [ConditioningAndPerturbation](../ConditioningAndPerturbation/README.md) §§1.1–1.2;
+- the entrywise comparison `|Mᵢⱼ| ≤ Bᵢⱼ ⇒ ‖M‖ ≤ ‖B‖` and the Schur test for the `ℓ²` operator norm
+  of a matrix: [MathematicalStatisticsHighDimensional](../MathematicalStatisticsHighDimensional/README.md)
+  §1.4; the first is the case of `1 × 1` blocks of the block bound of 5.4;
 - the abstract Aubin–Nitsche lemma and its finite element form: the
   GalerkinMethodsAndLagrangeFiniteElements roadmap, §§1.4 and 6.3; 7.2 consumes §1.4 for an
   orthogonal projection with an explicit constant and states the one-dimensional instance
@@ -719,7 +804,10 @@ iterative methods and finite element spaces are not.
   `NonemptyInterval.pure` and `NonemptyInterval.length`; `Set.Icc_add_Icc`, `Set.Icc_sub_Icc`,
   `NonemptyInterval.length_add`, `NonemptyInterval.length_sub`; `Set.image2`.
 - **Linear algebra and spectra:** `Matrix.det`, `Matrix.mulVec`, `spectralRadius`,
-  `Matrix.Norms.Operator`, `isUnit_one_sub_of_norm_lt_one`, `Ring.inverse`.
+  `Matrix.Norms.Operator`, `isUnit_one_sub_of_norm_lt_one`, `Ring.inverse`; for 5.4
+  `Matrix.Norms.L2Operator`, `Matrix.PosSemidef`, `PiLp.norm_sq_eq_of_L2`,
+  `Submodule.norm_sq_eq_add_norm_sq_starProjection`, `discrim_le_zero` and
+  `two_mul_le_add_of_sq_le_mul`.
 - **Analysis:** `fderiv`, `HasDerivAt`, `HasFDerivAt`, `DifferentiableOn`, `ContDiffOn`,
   `LipschitzOnWith`, `ContractingWith.fixedPoint`, `IsCompactOperator`, `DenseRange`,
   `Bornology.IsBounded`, `MonotoneOn`, `Metric.closedBall`, `gauge`, the interval integral, and
@@ -788,6 +876,20 @@ Its statements of the endpoint rules, outward rounding, overestimation, the mult
 Newton and Krawczyk tests, the spectral bound of 5.2 and Plum's theorem are not credited. Its
 module is a cited source, not the specification.
 
+`BlockNormEnclosures.lean` proves the headlines of 5.4. The `2 × 2` block bound, its scalar test,
+the enclosure with a global error and the soundness of the rational certificate originate in work
+of Richard J. Reyes, Independent Researcher, Wave Confinement Theory (WCT)
+([ORCID 0009-0005-5975-8718](https://orcid.org/0009-0005-5975-8718),
+[GitHub](https://github.com/rickyjreyes), [website](https://rickyjreyes.github.io)): the file
+[`formal/D4Certificates/BlockEnclosure.lean`](https://github.com/rickyjreyes/wct-pde/blob/36b03a753811f1cc080b6e8c59c523438e2ac5cf/formal/D4Certificates/BlockEnclosure.lean)
+of the access-restricted repository `wct-pde`, revision
+`36b03a753811f1cc080b6e8c59c523438e2ac5cf` (2026, MIT licence), lines 47–76, 79–130 and 224. That
+file also contains a list format for certificates with its parser, which is not a target here. The
+finite block form, the converse of the test, the spaces over `𝕜` and the invertibility test are
+AI-assisted extensions of it, and `BlockNormEnclosures.MIT.txt` is its licence notice. The
+mathematics of 5.4 is elementary operator theory; no numerical data of a particular operator is
+claimed.
+
 Related formalizations:
 - G. Irving's Lean 4 library [interval](https://github.com/girving/interval) (Apache-2.0)
   implements conservative interval arithmetic on a software floating-point type, with the
@@ -812,3 +914,12 @@ The locators refer to these editions; page numbers are printed page numbers.
   (background for Layers 1–3).
 - A. Neumaier, *Interval Methods for Systems of Equations*, Cambridge University Press, 1990
   (background for Layer 3 and the interval Newton and Krawczyk tests, cited through [R] and [M]).
+- [SNO] K. Sekine, M. T. Nakao and S. Oishi, *A new formulation for the numerical proof of the
+  existence of solutions to elliptic problems*, arXiv:1910.00759v1, 2019 (numbering and pages of
+  this version); published as *A new formulation using the Schur complement for the numerical
+  existence proof of solutions to elliptic problems: without direct estimation for an inverse of
+  the linearized operator*, Numerische Mathematik, doi:10.1007/s00211-020-01155-7.
+- [Ra] M. H. M. Rashid, *Improved upper bounds for numerical radius inequalities of operator
+  matrices and their applications*, arXiv:2508.00845v1, 2025. It cites, for the bound used in 5.4,
+  J. C. Hou and H. K. Du, *Norm inequalities of positive operator matrices*, Integral Equations
+  Operator Theory 22 (1995), 281–294, doi:10.1007/BF01378777, which was not consulted.
