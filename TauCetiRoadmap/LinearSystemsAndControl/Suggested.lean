@@ -12,9 +12,10 @@ A linear time-invariant system has state matrix `A : Matrix n n K`, input matrix
 `B : Matrix n m K` and output matrix `C : Matrix p n K`, for finite index types `n`, `m`, `p`,
 any of which may be empty. The algebraic statements (Layers 1 to 3) hold over an arbitrary field
 `K`; the statements about the continuous-time system, the Lyapunov and Stein equations and
-stability (Layers 4 and 5) are over `ℝ`, with eigenvalues taken in `ℂ` and transposes in place of
-adjoints. The matrix exponential is Mathlib's `NormedSpace.exp`, and the closed loop under the
-state feedback `u = F x` is `A + B * F`.
+real stability (Layers 4 and 5.1–5.5) are over `ℝ`, with eigenvalues taken in `ℂ` and transposes
+in place of adjoints; section 5.6 is Schur stability of complex matrices. The matrix exponential
+is Mathlib's `NormedSpace.exp`, and the closed loop under the state feedback `u = F x` is
+`A + B * F`.
 -/
 
 noncomputable section
@@ -253,6 +254,23 @@ theorem exists_isHurwitz_add_mul_iff (A : Matrix n n ℝ) (B : Matrix n m ℝ) :
       ∀ μ : ℂ, 0 ≤ μ.re →
         (fromCols (μ • (1 : Matrix n n ℂ) - A.map (algebraMap ℝ ℂ))
           (B.map (algebraMap ℝ ℂ))).rank = Fintype.card n := by
+  sorry
+
+/-- 5.6 A complex square matrix `A` is Schur stable when every eigenvalue has modulus less than
+one. -/
+def IsSchurStableComplex (A : Matrix n n ℂ) : Prop :=
+  ∀ μ ∈ spectrum ℂ A, ‖μ‖ < 1
+
+/-- 5.6 Sanity check: for a real matrix `A`, `IsSchurStable A` and
+`IsSchurStableComplex (A.map (algebraMap ℝ ℂ))` agree by unfolding. -/
+theorem isSchurStable_iff_isSchurStableComplex_map (A : Matrix n n ℝ) :
+    IsSchurStable A ↔ IsSchurStableComplex (A.map (algebraMap ℝ ℂ)) :=
+  Iff.rfl
+
+/-- 5.6 A complex square matrix is Schur stable if and only if its spectral radius is less than
+one. -/
+theorem isSchurStableComplex_iff_spectralRadius_lt_one (A : Matrix n n ℂ) :
+    IsSchurStableComplex A ↔ spectralRadius ℂ A < 1 := by
   sorry
 
 end TauCetiRoadmap.LinearSystemsAndControl

@@ -6,8 +6,9 @@ continuous-time system `x' = A x + B u`, with state matrix `A` of size `n × n`,
 of size `n × m` and output matrix `C` of size `p × n`. The algebraic part (controllability,
 observability, feedback and the characteristic polynomial) is stated over an arbitrary field, with
 no restriction on the sizes: there may be no states, no inputs or no outputs. The analytic part
-(the continuous-time system, stability and the Lyapunov and Stein equations) is stated for real
-matrices, with eigenvalues taken in the complex numbers. Every target is a theorem about matrices,
+(the continuous-time system, Hurwitz and real Schur stability, and the Lyapunov and Stein
+equations) is stated for real matrices, with eigenvalues taken in the complex numbers; section 5.6
+treats Schur stability of complex matrices. Every target is a theorem about matrices,
 subspaces, polynomials and solutions of differential equations; no design procedure is specified.
 
 The headline theorems are these.
@@ -47,10 +48,10 @@ invariance of controllability under feedback and change of coordinates, the Haut
 Kalman decomposition. Layer 2 defines observability and proves its duality with controllability;
 it depends on Layer 1. Layer 3 proves Ackermann's formula and the pole-shifting theorem; it
 depends on Layer 1. Layer 4 treats the continuous-time system over the reals: the controllability
-Gramian and steering; it depends on Layer 1. Layer 5 treats Hurwitz and Schur stable matrices,
-the Lyapunov and Stein equations and stabilizability; its sections 5.1, 5.2 and 5.4 depend on no
-other layer, 5.3 depends on Layers 1 and 2, and 5.5 on Layers 1 and 3. Within a layer the sections are
-in build order.
+Gramian and steering; it depends on Layer 1. Layer 5 treats Hurwitz and Schur stable matrices
+(real in 5.1–5.5, complex in 5.6), the Lyapunov and Stein equations and stabilizability; its
+sections 5.1, 5.2 and 5.4 depend on no other layer, 5.3 depends on Layers 1 and 2, 5.5 on Layers 1
+and 3, and 5.6 on 5.1. Within a layer the sections are in build order.
 
 ## Conventions
 
@@ -69,8 +70,9 @@ in build order.
   the Checks of 1.5 and 5.1 give real matrices whose behaviour is decided by eigenvalues off the
   real line.
 - **Transposes.** Real matrices use the transpose `Aᵀ`; Mathlib's `Matrix.PosDef` and
-  `Matrix.PosSemidef` include symmetry. Complex systems, whose statements would use the conjugate
-  transpose, are not treated.
+  `Matrix.PosSemidef` include symmetry. Complex systems with conjugate transposes are not treated;
+  5.6 treats Schur stability of complex matrices via the spectrum, not via a conjugate-transpose
+  Lyapunov equation.
 - **Exponentials and integrals.** The matrix exponential is Mathlib's `NormedSpace.exp`, which
   needs only the product topology on matrices. Mathlib puts no global norm on `Matrix n n ℝ`, so
   matrix-valued integrals are written entrywise, `Matrix.of fun i j => ∫ …`. Infinite sums of
@@ -608,16 +610,47 @@ the coordinates of 1.6 makes `A + B F` Hurwitz.
 *Needs:* 1.4, 1.5, 1.6, 3.3, 5.1; Mathlib `Matrix.charpoly_fromBlocks_zero₂₁`,
 `Matrix.mem_spectrum_iff_isRoot_charpoly`. (Proved here, after Sontag.)
 
+### 5.6 Complex Schur-stable matrices
+
+Define `IsSchurStableComplex`: for `A : Matrix n n ℂ`, `IsSchurStableComplex A` means that every
+`μ ∈ spectrum ℂ A` has `‖μ‖ < 1` (Sontag, Definition C.5.2, p. 492, stated there for complex
+matrices).
+
+- `isSchurStableComplex_iff_spectralRadius_lt_one`: a complex square matrix `A` is Schur stable
+  if and only if `spectralRadius ℂ A < 1` (proved here).
+- `isSchurStable_iff_isSchurStableComplex_map`: a sanity check: for `A : Matrix n n ℝ`,
+  `IsSchurStable A ↔ IsSchurStableComplex (A.map (algebraMap ℝ ℂ))` — the two definitions agree by
+  unfolding.
+
+Route: `spectrum ℂ A` is finite by `Matrix.mem_spectrum_iff_isRoot_charpoly` and the finiteness of
+roots of `A.charpoly`, and by `spectralRadius_eq_of_unital` the spectral radius is
+`spectralRadius ℂ A = ⨆ μ ∈ spectrum ℂ A, (‖μ‖₊ : ℝ≥0∞)`, which is strictly less than `1` if and
+only if every `μ ∈ spectrum ℂ A` satisfies `‖μ‖ < 1`.
+
+**Checks.**
+- The one-state complex matrix `[[i / 2]]` has spectrum `{i / 2}`, spectral radius `1/2 < 1`, and
+  is `IsSchurStableComplex`.
+- The one-state complex matrix `[[i]]` has spectrum `{i}`, spectral radius `1`, and is not
+  `IsSchurStableComplex`.
+- With no states every complex matrix has empty spectrum and spectral radius `0 < 1`, so it is
+  `IsSchurStableComplex`.
+- The nilpotent matrix `[[0, 2], [0, 0]]` of 5.1 has complex spectrum `{0}` and is Schur stable in
+  both senses.
+
+*Needs:* 5.1; Mathlib `spectrum`, `spectralRadius`, `spectralRadius_eq_of_unital`,
+`Matrix.mem_spectrum_iff_isRoot_charpoly`.
+
 ### Examples
 
 The matrices `[[0, 1], [−2, −3]]` (Hurwitz, with its Lyapunov solutions for `Q = 1` and for
 `Q = Cᵀ C`), the rotation generator (not Hurwitz, with non-unique solutions), the nilpotent
-`2 × 2` matrix with its finite Stein series, and `diag(−1, 1)` with each input vector.
+`2 × 2` matrix with its finite Stein series, `diag(−1, 1)` with each input vector, and the
+one-state complex matrices `[[i / 2]]` and `[[i]]`.
 
 ### Dependencies
 
 Layers 1 (1.4, 1.5, 1.6), 2 (2.2) and 3 (3.3), as stated in 5.3 and 5.5;
-IterativeMethodsForLinearSystems 1.2; Mathlib `spectrum`,
+IterativeMethodsForLinearSystems 1.2; Mathlib `spectrum`, `spectralRadius`, `spectralRadius_eq_of_unital`,
 `Matrix.mem_spectrum_iff_isRoot_charpoly`, `NormedSpace.exp`, `NormedSpace.exp_eq_tsum`,
 `Matrix.exp_add_of_commute`, `Matrix.exp_transpose`, `hasDerivAt_exp_smul_const`,
 `Module.End.exists_isNilpotent_isSemisimple`, `Module.End.exists_eigenvalue`,
@@ -631,7 +664,7 @@ controllability and the controllability matrix with the Kalman rank condition, t
 discrete-time system, the invariance under feedback and change of coordinates, the Hautus test and
 the Kalman decomposition; the unobservable subspace, observability and duality; Ackermann's
 formula, pole placement with one input and the pole-shifting theorem; the controllability Gramian
-and steering of the continuous-time system; Hurwitz and Schur stable matrices, the Lyapunov and
+and steering of the continuous-time system; Hurwitz and Schur stable matrices (real and complex), the Lyapunov and
 Stein equations and stabilizability.
 
 Already in the libraries and therefore not targets:
@@ -672,8 +705,8 @@ Already in the libraries and therefore not targets:
 
 Left to other roadmaps:
 
-- IterativeMethodsForLinearSystems (an open roadmap, not on main, on which this one depends for
-  one statement) defines in its 4.1 the Krylov subspaces of a matrix and a vector; for one
+- IterativeMethodsForLinearSystems, on which this roadmap depends for one statement, defines in
+  its 4.1 the Krylov subspaces of a matrix and a vector; for one
   input `b` the reachable subspace of 1.1 is their union, the span of all `A ^ k b`. Nothing
   about them is consumed. It owns, in its 1.2, the equivalence between the powers of a real matrix tending to
   zero and the complex spectral radius being less than one. Schur stability is defined in 5.1,
