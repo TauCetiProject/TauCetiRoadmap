@@ -1,0 +1,7 @@
+[[section]]
+key = "SpecialFunctionsLame.1.1"
+from_fp = "007aee303fb2"
+to_fp = "806f78ace903"
+fp_rule = 1
+kind = "strengthened"
+note = "The item on singular points gains the hypothesis nu(nu + 1) different from 0, and the statement that for nu = 0 and nu = -1 the equation has no singular points; the earlier text asserted singular points for every nu."
