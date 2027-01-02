@@ -420,15 +420,22 @@ theorem exists_semiregularCut {M : Type} [Countable M] [PRALang.Structure M] (hM
     ∃ I : Set M, PRALang.IsSemiregularCut I ∧ b ∈ I ∧ c ∉ I := by
   sorry
 
-/-- Kirby–Paris separation at `n = 1`: there exists a model of `PRA` whose `arith`-reduct satisfies
-`basicAxioms`, `IΣ⁰₀`, and `BΣ⁰₁`, yet fails `IΣ⁰₁`. -/
+section PRAReduct
+
+local instance instArithStructureOfPRALang {M : Type*} [PRALang.Structure M] :
+    arith.Structure M :=
+  PRALang.toArithStructure
+
+/-- Kirby–Paris separation at `n = 1`: there exists a model of `PRA` whose `arith`-reduct
+satisfies `basicAxioms`, `IΣ⁰₀`, and `BΣ⁰₁`, yet fails `IΣ⁰₁`. -/
 theorem exists_model_PRA_sigma01Bound_not_sigma01Ind :
     ∃ (M : Type) (_ : PRALang.Structure M),
       M ⊨ PRA ∧
-      letI : arith.Structure M := PRALang.toArithStructure
       M ⊨ (basicAxioms ∪ sigma0kInd 0 ∪ sigma0kBound 1) ∧
       ¬ (M ⊨ sigma0kInd 1) := by
   sorry
+
+end PRAReduct
 
 end Arithmetic
 
@@ -438,6 +445,19 @@ end Arithmetic
 theorem models_sigma0kInd_of_models_sigma0kBound_succ {N : Type w} [L2.Structure N]
     {M : TauCeti.SecondOrder.Model N} (hB : M ⊨ basicAxioms) (hI0 : M ⊨ sigma0kInd 0) {k : ℕ}
     (hBound : M ⊨ sigma0kBound (k + 1)) : M ⊨ sigma0kInd k := by
+  sorry
+
+/-- Over `basicAxioms` and `IΣ⁰₀`, `IΣ⁰ₖ` implies `BΣ⁰ₖ` for all `k ≥ 1` [DM, Thm. 6.1.3(2)]. -/
+theorem models_sigma0kBound_of_models_sigma0kInd {N : Type w} [L2.Structure N]
+    {M : TauCeti.SecondOrder.Model N} (hB : M ⊨ basicAxioms) (hI0 : M ⊨ sigma0kInd 0)
+    {k : ℕ} (hk : 1 ≤ k) (hInd : M ⊨ sigma0kInd k) : M ⊨ sigma0kBound k := by
+  sorry
+
+/-- Over `basicAxioms` and `IΣ⁰₀`, `Σ⁰ₖ` induction and `Π⁰ₖ` induction are equivalent
+[DM, Prop. 6.1.5]. -/
+theorem models_sigma0kInd_iff_models_pi0kInd {N : Type w} [L2.Structure N]
+    {M : TauCeti.SecondOrder.Model N} (hB : M ⊨ basicAxioms) (hI0 : M ⊨ sigma0kInd 0)
+    {k : ℕ} : M ⊨ sigma0kInd k ↔ M ⊨ pi0kInd k := by
   sorry
 
 /-- `Σ⁰ₖ` overspill across a proper cut in a model of `basicAxioms ∪ IΣ⁰ₖ` [DM, Prop. 6.2.2(1)]. -/
@@ -475,47 +495,47 @@ def IsPi11Conservative (T₂ T₁ : TauCeti.SecondOrder.Theory L2) : Prop :=
 /-- Conservativity is antitone in the sentence class `Γ`. -/
 theorem IsConservative.anti {Γ₁ Γ₂ : Set (TauCeti.SecondOrder.Sentence L2)}
     {T₂ T₁ : TauCeti.SecondOrder.Theory L2} (hΓ : Γ₁ ⊆ Γ₂) (h : IsConservative Γ₂ T₂ T₁) :
-    IsConservative Γ₁ T₂ T₁ := by
-  sorry
+    IsConservative Γ₁ T₂ T₁ :=
+  fun φ hφ => h φ (hΓ hφ)
 
 /-- Conservativity for a fixed sentence class `Γ` is transitive. -/
 theorem IsConservative.trans {Γ : Set (TauCeti.SecondOrder.Sentence L2)}
     {T₃ T₂ T₁ : TauCeti.SecondOrder.Theory L2} (h₃₂ : IsConservative Γ T₃ T₂)
-    (h₂₁ : IsConservative Γ T₂ T₁) : IsConservative Γ T₃ T₁ := by
-  sorry
+    (h₂₁ : IsConservative Γ T₂ T₁) : IsConservative Γ T₃ T₁ :=
+  fun φ hφ hT₃ => h₂₁ φ hφ (h₃₂ φ hφ hT₃)
 
 /-- `Π⁰_{k+1}`-conservativity implies `Σ⁰ₖ`-conservativity. -/
 theorem IsConservative.sigma0k_of_pi0k_succ {k : ℕ} {T₂ T₁ : TauCeti.SecondOrder.Theory L2}
     (h : IsConservative {φ | φ.IsPi0 (k + 1)} T₂ T₁) :
-    IsConservative {φ | φ.IsSigma0 k} T₂ T₁ := by
-  sorry
+    IsConservative {φ | φ.IsSigma0 k} T₂ T₁ :=
+  fun φ hφ => h φ (TauCeti.SecondOrder.BoundedFormula.IsArithLevel.lift (b := false) hφ)
 
 /-- `Π⁰_{k+1}`-conservativity implies `Π⁰ₖ`-conservativity. -/
 theorem IsConservative.pi0k_of_pi0k_succ {k : ℕ} {T₂ T₁ : TauCeti.SecondOrder.Theory L2}
     (h : IsConservative {φ | φ.IsPi0 (k + 1)} T₂ T₁) :
-    IsConservative {φ | φ.IsPi0 k} T₂ T₁ := by
-  sorry
+    IsConservative {φ | φ.IsPi0 k} T₂ T₁ :=
+  fun φ hφ => h φ hφ.lift_same
 
 /-- `Σ⁰_{k+1}`-conservativity implies `Σ⁰ₖ`-conservativity. -/
 theorem IsConservative.sigma0k_of_sigma0k_succ {k : ℕ} {T₂ T₁ : TauCeti.SecondOrder.Theory L2}
     (h : IsConservative {φ | φ.IsSigma0 (k + 1)} T₂ T₁) :
-    IsConservative {φ | φ.IsSigma0 k} T₂ T₁ := by
-  sorry
+    IsConservative {φ | φ.IsSigma0 k} T₂ T₁ :=
+  fun φ hφ => h φ hφ.lift_same
 
 /-- `Σ⁰_{k+1}`-conservativity implies `Π⁰ₖ`-conservativity. -/
 theorem IsConservative.pi0k_of_sigma0k_succ {k : ℕ} {T₂ T₁ : TauCeti.SecondOrder.Theory L2}
     (h : IsConservative {φ | φ.IsSigma0 (k + 1)} T₂ T₁) :
-    IsConservative {φ | φ.IsPi0 k} T₂ T₁ := by
-  sorry
+    IsConservative {φ | φ.IsPi0 k} T₂ T₁ :=
+  fun φ hφ => h φ (TauCeti.SecondOrder.BoundedFormula.IsArithLevel.lift (b := true) hφ)
 
 section StandardModel
 
 open scoped L2
 
-/-- Every extension of `basicAxioms` satisfied by the standard model `(ℕ, {∅})` is automatically
-`Σ⁰₁`-conservative over any `T₁ ⊇ basicAxioms`, by `Σ⁰₁`-completeness of `basicAxioms`. -/
+/-- Every theory satisfied by the standard model `(ℕ, {∅})` is automatically `Σ⁰₁`-conservative
+over any `T₁ ⊇ basicAxioms ∪ sigma0kInd 0`, by `Σ⁰₁`-completeness of `basicAxioms ∪ IΣ⁰₀`. -/
 theorem isSigma01Conservative_of_standardModel
-    {T₂ T₁ : TauCeti.SecondOrder.Theory L2} (hB : basicAxioms ⊆ T₁)
+    {T₂ T₁ : TauCeti.SecondOrder.Theory L2} (hB : basicAxioms ∪ sigma0kInd 0 ⊆ T₁)
     (hStd :
       ({ nonempty_carrier := ⟨0⟩
          sets := {∅}
@@ -614,6 +634,12 @@ theorem ACA0_firstOrderPart (φ : arith.Sentence) :
     ACA0.Entails φ.toSecondOrder ↔ Arithmetic.PA ⊨ᵇ φ := by
   sorry
 
+/-- `ACA₀` is `Π¹₁`-conservative over `basicAxioms` plus full arithmetical induction
+(expressed via prenex `Σ⁰ₖ` induction schemes) [S, Lemma IX.1.3; DM, Thm. 5.10.5]. -/
+theorem ACA0_isPi11Conservative_over_arithInd :
+    IsPi11Conservative ACA0 (basicAxioms ∪ ⋃ k, sigma0kInd k) := by
+  sorry
+
 /-- Every countable model of `RCA₀` ω-extends to a countable model of `WKL₀` (stated here via
 the equivalent theory `RCA0 ∪ sigma01Sep`) [S, Thm. IX.2.1]. -/
 theorem exists_omegaExtension_WKL0 {N : Type} [Countable N] [L2.Structure N]
@@ -629,8 +655,9 @@ theorem WKL0_isPi11Conservative_over_RCA0 :
   sorry
 
 /-- `WKL₀` (stated via `RCA0 ∪ sigma01Sep`) is not `Σ¹₁`-conservative over `RCA₀`, witnessed by
-a parameter-free `Σ⁰₁`-separation instance for the halting trace (`SecondOrderArithmetic §3.1,
-§3.4`) refuted in `REC` via computable inseparability (`ComputabilityTheory §5.1`). -/
+a parameter-free `Σ⁰₁`-separation instance for the computably inseparable diagonal fibers
+(`ComputabilityTheory §5.1`, via `SecondOrderArithmetic §3.1`'s empty-oracle halting-domain bridge
+and `§3.4`) refuted in `REC`. -/
 theorem not_WKL0_isSigma11Conservative_over_RCA0 :
     ¬ IsConservative {φ | IsSigma11 φ} (RCA0 ∪ sigma01Sep) RCA0 := by
   sorry
@@ -650,14 +677,33 @@ theorem WKL0_sigma0kBound_isPi11Conservative {n : ℕ} (hn : 2 ≤ n) :
 /-- Special case of Hájek's theorem: `WKL₀ + BΣ⁰₂` (stated via `RCA0 ∪ sigma01Sep`) is
 `Π¹₁`-conservative over `RCA₀ + BΣ⁰₂` [H, 1993]. -/
 theorem WKL0_sigma02Bound_isPi11Conservative :
-    IsPi11Conservative (RCA0 ∪ sigma01Sep ∪ sigma0kBound 2) (RCA0 ∪ sigma0kBound 2) := by
-  sorry
+    IsPi11Conservative (RCA0 ∪ sigma01Sep ∪ sigma0kBound 2) (RCA0 ∪ sigma0kBound 2) :=
+  WKL0_sigma0kBound_isPi11Conservative (n := 2) (by decide)
 
 /-- Hájek's theorem: for every `n ≥ 1`, `WKL₀ + IΣ⁰ₙ` (stated via `RCA0 ∪ sigma01Sep`) is
 `Π¹₁`-conservative over `RCA₀ + IΣ⁰ₙ` [H, 1993; DM, Thms. 7.7.5–7.7.6]. -/
 theorem WKL0_sigma0kInd_isPi11Conservative {n : ℕ} (hn : 1 ≤ n) :
     IsPi11Conservative (RCA0 ∪ sigma01Sep ∪ sigma0kInd n) (RCA0 ∪ sigma0kInd n) := by
   sorry
+
+section SemiregularCutModel
+
+local instance instArithStructureOfPRALang' {M : Type*} [Arithmetic.PRALang.Structure M] :
+    arith.Structure M :=
+  Arithmetic.PRALang.toArithStructure
+
+/-- If `I` is a semiregular cut in `M ⊨ PRA`, then `(I, Coded_M(I))` (with the restricted
+`arith`-reduct of `M`) is a model of `WKL₀` (stated via `RCA0 ∪ sigma01Sep`)
+[S, Lemma IX.3.11]. -/
+theorem exists_WKL0_model_of_isSemiregularCut {M : Type} [Arithmetic.PRALang.Structure M]
+    (hM : M ⊨ Arithmetic.PRA) {I : Set M} (hI : Arithmetic.PRALang.IsSemiregularCut I) :
+    ∃ S : arith.Substructure M, (S : Set M) = I ∧
+      ∃ A : TauCeti.SecondOrder.Model S,
+        (∀ X : Set S, X ∈ A.sets ↔ ∃ Y : Set M, Arithmetic.PRALang.IsMFinite Y ∧
+          X = Subtype.val ⁻¹' Y) ∧ A ⊨ (RCA0 ∪ sigma01Sep) := by
+  sorry
+
+end SemiregularCutModel
 
 /-- Friedman's (Parsons–Friedman) conservation theorem: every `Π⁰₂` sentence of `arith` entailed
 by `WKL₀` (stated via `RCA0 ∪ sigma01Sep`) is entailed by `PRA` under the canonical interpretation
