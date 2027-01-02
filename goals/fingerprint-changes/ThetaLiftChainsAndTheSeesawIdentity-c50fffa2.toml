@@ -1,0 +1,23 @@
+[[section]]
+key = "ThetaLiftChainsAndTheSeesawIdentity.2.11"
+from_fp = "3277a1ff2cfa"
+to_fp = "2129ea76a611"
+fp_rule = 1
+kind = "strengthened"
+note = "The level character is now defined with the self-dual character of the Weil data, psi_0(z) = psi(j alpha alpha-bar z), in place of the standard additive character; the mirror datum, char_y and Up are built from it, so they change with it."
+
+[[section]]
+key = "ThetaLiftChainsAndTheSeesawIdentity.2.13"
+from_fp = "723aa40a253f"
+to_fp = "defd08677c96"
+fp_rule = 1
+kind = "strengthened"
+note = "Own text unchanged. The section identifies the gluing of 2.12 in the Schroedinger model with the glued datum of 2.11, whose level character changed from the standard additive character to the self-dual one."
+
+[[roadmap]]
+roadmap = "ThetaLiftChainsAndTheSeesawIdentity"
+kind = "editorial"
+fp_rule = 1
+sections = 51
+digest = "e8e51c6cec70634e8cf5d808254377a36951a5d1f40da9404bf4e6fdab8dfcc9"
+note = "Opening material only: the row of the level character in the table of symbols follows the corrected definition of 2.11. None of these sections uses the level character or an object built from it, so what they ask to be proved is unchanged."

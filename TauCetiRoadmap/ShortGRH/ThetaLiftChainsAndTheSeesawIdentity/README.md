@@ -240,7 +240,7 @@ lift.
 | `m, r, k, t, n_j, ϱ` | number of lifts, ranks `k = r + 1 − m`, `t = 5r`, `n_j = k + j(t + 1)`, `ϱ = m/2 − 1` | OneSidedPrimeSumBoundsAndAdmissibleData §3.2; Conventions |
 | `κ, Δ, κ_j, a, x, x₁, b` | weight, gap `2r⁸`, `κ + (j + ½)Δ`, order `xb`, scales | OneSidedPrimeSumBoundsAndAdmissibleData §3.2 |
 | `p₀, p₁, M, π_M, ϖ_M, J_M` | level primes, `M = p₀p₁`, `π_Mπ̄_M = M`, its idele, the chosen level | Conventions |
-| `N, π_N, P_N, ψ_N` | the level prime, `π_Nπ̄_N = N`, its prime divisors, `ψ_N(c) = ψ(−c/N)` | Conventions, 2.11 |
+| `N, π_N, P_N, ψ_N` | the level prime, `π_Nπ̄_N = N`, its prime divisors, `ψ_N(c) = ψ₀(−c/N)` for the self-dual character `ψ₀(z) = ψ(ȷαᾱz)` | Conventions, 2.11 |
 | `υ, ȷ, α, ψ, ν_n` | Weil data, rank twist `ν·υ^{⌊|n|/2⌋}` | Conventions |
 | `ϱ_f` | finite Heisenberg translate | Conventions |
 | `[d], 2[d]` | block and doubled block; "has the gap `h`" | Conventions (the block rule) |
@@ -906,7 +906,9 @@ induction on the number `p` of glued double lifts.
 
 Let `P` hold one place of each conjugate pair above a rational prime `N` that splits completely in `E`, `F_P = ∏_{w∈P} E_w`,
 `𝒪_P` its integers, and reduction `𝒪_P → (ℤ/N)^P`. For index sets `n ⊔ {last}` let `D := diag(1, …, 1, N^{−1})` at `P`,
-`ψ_N(c) := ψ(−c/N)` for `c ∈ (ℤ/N)^P` (`c/N` the adele `c_w/N` at `w ∈ P`, `0` elsewhere), and for a vector `y` modulo
+`ψ_N(c) := ψ₀(−c/N)` for `c ∈ (ℤ/N)^P`, where `ψ₀(z) := ψ(ȷαᾱz)` is the self-dual character of the Weil data
+(Conventions; WeilRepresentationsOnBanachSpacesOfData §3.1) and `c/N` is the adele `c_w/N` at `w ∈ P`, `0` elsewhere;
+`ψ_N` is well defined and additive on residues because `ψ₀` is trivial on `Ô`. For a vector `y` modulo
 `N` with unit last entry let `g_y` be an integral matrix whose last column and last row are `y` modulo `N`. On matrices over
 `F_P`: the *direct datum* is the indicator of the integral matrices whose last column is `(0, …, 0, 1)` modulo `N`; the
 *mirror datum* is `ψ_N` of the corner entry on integral matrices and `0` elsewhere; `lastCol_y`, `char_y` are the
