@@ -1,0 +1,28 @@
+# Cumulative editorial changes against the pull request's main-line base.
+[[section]]
+key = "VertexOperatorAlgebrasAndTensorCategories.Layer0"
+from_fp = "9ff89349877f"
+to_fp = "f0d156f5bc54"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "VertexOperatorAlgebrasAndTensorCategories.Layer1"
+from_fp = "cbb238ac119a"
+to_fp = "28f534367ad5"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "VertexOperatorAlgebrasAndTensorCategories.Layer2"
+from_fp = "f1eba4b71960"
+to_fp = "e622fe96c0b6"
+fp_rule = 1
+kind = "editorial"
+
+[[section]]
+key = "VertexOperatorAlgebrasAndTensorCategories.Layer3"
+from_fp = "cb90c94c32ad"
+to_fp = "653ea29500c7"
+fp_rule = 1
+kind = "editorial"
