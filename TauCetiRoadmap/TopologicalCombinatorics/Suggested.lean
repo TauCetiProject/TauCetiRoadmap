@@ -14,7 +14,9 @@ with nonnegative coordinates summing to `N`; its cells are Kuhn's cells, indexed
 and a permutation of `Fin n`. Signed sets on `Fin n` are sign vectors `Fin n → SignType`. Kneser
 graphs live on subtypes of `Finset α`, two sets adjacent when they are distinct and disjoint.
 Spheres are Mathlib's `Metric.sphere (0 : E) r` with its antipodal negation; half-spaces are
-written with `inner ℝ`.
+written with `inner ℝ`. The `d`-dimensional Hex board is the set of integer points of a box
+with sides `n 0, …, n (d − 1)`, two points adjacent when their difference, in one order or the
+other, has all coordinates `0` or `1`.
 -/
 
 noncomputable section
@@ -163,6 +165,26 @@ theorem ham_sandwich {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E
     (μ : Fin (Module.finrank ℝ E) → Measure E) [∀ i, IsFiniteMeasure (μ i)]
     (hμ : ∀ i (a : E), a ≠ 0 → ∀ b : ℝ, μ i {x | inner ℝ a x = b} = 0) :
     ∃ a : E, a ≠ 0 ∧ ∃ b : ℝ, ∀ i, μ i {x | inner ℝ a x < b} = μ i {x | b < inner ℝ a x} := by
+  sorry
+
+/-! ## Layer 6: the Hex theorem -/
+
+/-- 6.1 The `d`-dimensional Hex board with sides `n j`: the integer points `x` with
+`0 ≤ x j ≤ n j` for every `j`. -/
+def hexBoard {d : ℕ} (n : Fin d → ℕ) : Finset (Fin d → ℤ) :=
+  Fintype.piFinset fun j => Finset.Icc (0 : ℤ) (n j)
+
+/-- 6.1 Adjacency on the Hex board: `w - u` or `u - w` has all coordinates `0` or `1`. -/
+def HexAdj {d : ℕ} (u w : Fin d → ℤ) : Prop :=
+  (∀ j, u j ≤ w j ∧ w j ≤ u j + 1) ∨ (∀ j, w j ≤ u j ∧ u j ≤ w j + 1)
+
+/-- 6.2 The `d`-dimensional Hex theorem: for every colouring of the board `hexBoard n` with the
+`d` colours `Fin d`, some colour `i` has a chain of adjacent points of the board, all of colour
+`i`, from a point with `i`-th coordinate `0` to a point with `i`-th coordinate `n i`. -/
+theorem hex_theorem {d : ℕ} (n : Fin d → ℕ) (c : (Fin d → ℤ) → Fin d) :
+    ∃ i : Fin d, ∃ m : ℕ, ∃ p : ℕ → Fin d → ℤ,
+      (∀ k ≤ m, p k ∈ hexBoard n ∧ c (p k) = i) ∧ p 0 i = 0 ∧ p m i = n i ∧
+        ∀ k < m, HexAdj (p k) (p (k + 1)) := by
   sorry
 
 end TauCetiRoadmap.TopologicalCombinatorics
