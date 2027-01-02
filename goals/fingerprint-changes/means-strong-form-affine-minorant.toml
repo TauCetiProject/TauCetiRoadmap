@@ -1,0 +1,7 @@
+[[section]]
+key = "MeansMajorizationAndDiscreteInequalities.6.1"
+from_fp = "74dc2316e479"
+to_fp = "1785c29f574c"
+fp_rule = 1
+kind = "editorial"
+note = "The proof route of the strong form defines the affine minorant it uses; the targets are unchanged."
