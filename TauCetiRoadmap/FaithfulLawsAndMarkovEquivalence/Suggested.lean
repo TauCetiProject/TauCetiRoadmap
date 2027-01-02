@@ -3,7 +3,7 @@ module
 import Mathlib
 import TauCeti.Probability.GraphicalModel.ChainRule
 import TauCeti.Probability.GraphicalModel.Intersection
-import TauCeti.Combinatorics.SimpleGraph.Chordal.EliminationOrder
+import TauCeti.Combinatorics.SimpleGraph.Chordal.Elimination.Order
 
 /-!
 # Faithful laws and Markov equivalence: suggested target signatures
