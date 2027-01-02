@@ -1,0 +1,207 @@
+[[section]]
+key = "FreeGroupsAndLimitGroups.2.4"
+from_fp = "ebe9341960a0"
+to_fp = "88570646ffe9"
+fp_rule = 1
+kind = "strengthened"
+note = "The existence statement for a finite folded quotient now says that it is reached by a finite sequence of folds and no longer asserts equality of the accepted subgroups, which moves to 2.5."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.2.5"
+from_fp = "ed54f31cfbb6"
+to_fp = "edf68379a6e7"
+fp_rule = 1
+kind = "strengthened"
+note = "Statement (1) gains the conclusion that the folded quotient of 2.4 accepts the same subgroup at the image of the base vertex, formerly part of 2.4."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.4.1"
+from_fp = "c7eb3b81646b"
+to_fp = "7645d1571c1e"
+fp_rule = 1
+kind = "strengthened"
+note = "The check on non-injective boundary maps is corrected: the vertex groups can fail to embed but need not. An example of each kind and the pushout formula for boundary maps with the same kernel are given."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.4.11"
+from_fp = "c9e07b03bb8d"
+to_fp = "a908eecfa811"
+fp_rule = 1
+kind = "strengthened"
+note = "The rank formula for a free product of two finitely generated groups drops the hypothesis that the factors are nontrivial, in the text and in rank_coprod. The free part of the decomposition in (3) is given by explicit elements inducing a bijective map from the free product."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.6.5"
+from_fp = "73bcacfe7202"
+to_fp = "16878d533e53"
+fp_rule = 1
+kind = "strengthened"
+note = "A standard quadratic equation in the variables X now uses every variable of X. The roadmap's own atom lists and predicate for non-commutative solutions are replaced by the library type of standard equations, with vars = univ assumed where needed."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.6.7"
+from_fp = "208137009da7"
+to_fp = "919b12097178"
+fp_rule = 1
+kind = "strengthened"
+note = "Regularity is now the library predicate on standard quadratic equations at the identity coefficient map, with kappa counting the variables that occur; the roadmap's two definitions, one per orientation type, are removed. One source locator is widened."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.7.1"
+from_fp = "8c69a1a436b3"
+to_fp = "61a19d12b74d"
+fp_rule = 1
+kind = "strengthened"
+note = "The duality may send a base to itself: no condition excludes self-dual bases. The remark that nonempty items encode inequations is corrected: 7.2 encodes them by a fresh variable whose words are sides of basic equations."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.7.2"
+from_fp = "3fe0dc52281a"
+to_fp = "feab54fc3004"
+fp_rule = 1
+kind = "strengthened"
+note = "The cancellation family is redefined: an inequation t != 1 is encoded by t z^-1 = 1 together with the unreduced word z z^-1, each variable adds the word x x^-1, alphabet constraints become labels on items, and the bounds are restated in the total length."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.7.3"
+from_fp = "314d9047a9ff"
+to_fp = "752b93ce59a8"
+fp_rule = 1
+kind = "strengthened"
+note = "For systems with alphabet constraints, (2) and (3) are required with constrained solutions on both sides, with a characterisation of constrained solutions. Inequations are handled by fresh variables whose words are sides of basic equations."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.7.4"
+from_fp = "f5ca6032f463"
+to_fp = "6297ca5aa398"
+fp_rule = 1
+kind = "strengthened"
+note = "A hypothesis is added: the relations ET1, ET4 and D4 apply only to a base that differs from its dual."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.7.8"
+from_fp = "0f30d50e1670"
+to_fp = "4a8836912621"
+fp_rule = 1
+kind = "strengthened"
+note = "Gains headline statements and two target signatures: the codes of the existential, respectively universal, sentences with constants for the basis that hold in the free group on Fin n form a computable set."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.7.10"
+from_fp = "6e0215a51851"
+to_fp = "711412be5953"
+fp_rule = 1
+kind = "strengthened"
+note = "The theorem covers a free group on any set with two distinct letters (finite rank dropped) and gains a conclusion: the formal solution agrees with given witness functions at some tuple. The roadmap's finite-rank signature is replaced by library theorems, and the proof sketch is corrected."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.7.11"
+from_fp = "3f43ad3f962d"
+to_fp = "2b9ebd80da96"
+fp_rule = 1
+kind = "strengthened"
+note = "The equivalence of truth of the sentence with existence of a formal solution is required for every equation, not for some equivalent equation. Gains a headline statement and target signature: the codes of the true positive sentences of the free group on Fin n, n >= 2, form a computable set."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.10.2"
+from_fp = "7b2ca8853ce6"
+to_fp = "e0edc6e39237"
+fp_rule = 1
+kind = "strengthened"
+note = "Gains a headline statement and target signature for (2): existence of an abelian JSJ tree whose flexible vertices with nonabelian stabilizer are quadratically hanging, for finitely generated torsion-free CSA groups freely indecomposable relative to a family of subgroups."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.10.9"
+from_fp = "bb3cdc81d28f"
+to_fp = "4bb9b72c0aae"
+fp_rule = 1
+kind = "strengthened"
+note = "The proof of the diagram with the stated leaves and specializations, and of the constrained factorization, was referred to cited sources and is now part of this target: the listed sources state them without proof. A published proof of decidability by another route is cited."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.11.1"
+from_fp = "e208811c4f8c"
+to_fp = "d07f6395cf6c"
+fp_rule = 1
+kind = "strengthened"
+note = "The roadmap's own definitions of compatibility, lift and complete lift are removed; the section points to the library predicates for compatibility and complete lifts, which take a coefficient map. No separate Lean predicate for an ordinary lift is named."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.11.4"
+from_fp = "e47709eb4a89"
+to_fp = "4613daa1691c"
+fp_rule = 1
+kind = "strengthened"
+note = "Gains the route through the basic tower and names what the proof must supply: nondegeneracy of the tower, injectivity of the map from the coordinate group, and discrimination by every subset unbounded in every coordinate, which does not follow from the tower argument."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.IFTLemmas42657.27.3"
+from_fp = "d87d78fcde0d"
+to_fp = "fd62d0771a8d"
+fp_rule = 1
+kind = "strengthened"
+note = "This proof step gains the route through the basic tower: library lemmas give the retraction step and the evaluation identity, and nondegeneracy of the tower and injectivity of the map from the coordinate group are left to the proof."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.11.5"
+from_fp = "7ba5307f7d29"
+to_fp = "74b09b16c8d4"
+fp_rule = 1
+kind = "strengthened"
+note = "The two headline statements, one per orientation type, become one statement on library standard quadratic equations, with the new hypothesis that every variable occurs. Regularity, compatibility and complete lifts are library predicates at the identity coefficient map."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.11.6"
+from_fp = "c1a8fe886f95"
+to_fp = "4ec0df34f501"
+fp_rule = 1
+kind = "strengthened"
+note = "Extended from one equation to finite systems of equations. Gains a headline statement and target signature over a free group on any set with two distinct letters, on library NTQ systems, and adds 7.9 to its needs."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.5.12"
+from_fp = "b4630a27de3c"
+to_fp = "da47e5c06357"
+fp_rule = 1
+kind = "editorial"
+note = "The isomorphism criterion (4) is unchanged. The roadmap's copy of its Lean statement is removed in favour of the library theorem coordGroup_iso_iff_wordMap_iso, which has the same statement; one source locator is widened."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.9.1"
+from_fp = "463a75364ccb"
+to_fp = "b35096c8745d"
+fp_rule = 1
+kind = "editorial"
+note = "The definition is unchanged. The roadmap's own structure for length functions is replaced by the library structure TauCeti.LyndonLength with the same axioms L1 to L3; nonnegativity is not a field there, since it follows from them. The library predicates for freeness and regularity are listed."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.9.5"
+from_fp = "baea50318be8"
+to_fp = "96dca8f29fc1"
+fp_rule = 1
+kind = "editorial"
+note = "Statement (2) is unchanged. exists_free_lyndonLength is stated on the library's length functions and freeness predicate where it used the roadmap's own structure. One source section number changed."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.commit9a422c5"
+from_fp = "cd753805d051"
+to_fp = "2cafbb2cb239"
+fp_rule = 1
+kind = "editorial"
+note = "The list of Mathlib suppliers gains an entry: the structure interpreting the constants of a language by a map, used in 7.8 and 7.11."
+
+[[section]]
+key = "FreeGroupsAndLimitGroups.commitf98bd9c"
+from_fp = "7b5c0440f643"
+to_fp = "e646d35b2593"
+fp_rule = 1
+kind = "editorial"
+note = "The list of library suppliers gains the declarations that the revised sections name: the language of groups and codes of formulas, G-trees with JSJ and QH predicates, lifts, standard quadratic equations with regularity, NTQ systems, generalised equations, cancellation families, twist-tower lemmas and length functions."
+
+[[roadmap]]
+roadmap = "FreeGroupsAndLimitGroups"
+kind = "editorial"
+fp_rule = 1
+sections = 113
+digest = "efd76d8939ceffe04da96ad390dd927878d52ab6fde397f482773a5de0dda637"
+note = "The Summary is rewritten as an overview of the same results, and the conventions name library terms where they named the roadmap's own Lean helpers for the commutator and for a variable of G[X]; the commutator formula and the coefficient conventions are unchanged. Apart from the sections with entries of their own, the sections change only in source locators, in the wording of where suppliers are listed, in labels on library declarations already cited, and in a universe declaration in the context of two signatures."
