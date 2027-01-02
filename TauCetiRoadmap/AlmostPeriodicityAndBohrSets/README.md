@@ -832,7 +832,7 @@ Proof:
    `#A/k` points, and averaging over `λ` gives one for which the composite is also injective on
    `k • A' − k • A'`.
 
-This is Ruzsa (2009), Theorem 3.5, as quoted in Sanders (2012), Lemma 11.2.
+This is Ruzsa (2009), Theorem 2.3.5 (p. 127), quoted as Theorem 3.5 in Sanders (2012), Lemma 11.2.
 
 **Theorem (vector spaces over `𝔽_p`).** Let `p` be prime, `G` a `ZMod p`-module, `A ⊆ G` finite
 and nonempty, and `s ≥ 1`. Then there are a finite `ZMod p`-module `G'` with
@@ -1530,7 +1530,7 @@ in Layer 7. Neither source is prescriptive; Layers 4 and 8–11 have no formal p
   Soc. 75 (2007) 163–175 (coset progressions; models in `𝔽₂ⁿ`, Proposition 6.1; the absence of
   dense models in general, Proposition 6.4).
 - I. Z. Ruzsa, *Sumsets and structure*, in *Combinatorial Number Theory and Additive Group
-  Theory*, Adv. Courses Math. CRM Barcelona, Birkhäuser 2009, 87–210 (Theorem 3.5: modelling in
+  Theory*, Adv. Courses Math. CRM Barcelona, Birkhäuser 2009, 87–210 (Theorem 2.3.5: modelling in
   torsion-free groups).
 - T. Tao and V. Vu, *Additive Combinatorics*, Cambridge University Press 2006, Ch. 2 (Ruzsa
   calculus, Balog–Szemerédi–Gowers), Ch. 3 (geometry of numbers), Ch. 4 (Bohr sets and

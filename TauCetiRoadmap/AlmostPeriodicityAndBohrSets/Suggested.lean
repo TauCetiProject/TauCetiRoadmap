@@ -247,7 +247,7 @@ def IsProper (P : CosetProgression G) : Prop :=
 
 end CosetProgression
 
-/-- **Ruzsa modelling in torsion-free groups** (Layer 7.3; Ruzsa 2009, Theorem 3.5): for
+/-- **Ruzsa modelling in torsion-free groups** (Layer 7.3; Ruzsa 2009, Theorem 2.3.5): for
 `q ≥ #(k • A - k • A)`, a subset `A' ⊆ A` with `#A ≤ k #A'` is Freiman `k`-isomorphic to a subset
 of `ZMod q`. -/
 theorem exists_isAddFreimanIso_zmod {G : Type*} [AddCommGroup G] [IsAddTorsionFree G]
