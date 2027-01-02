@@ -9,8 +9,14 @@ The README is authoritative. These are suggested forms, not an exhaustive checkl
 `sorry` marks mathematical targets, not completed proofs.
 
 The coherence and interval bounds use the full common scale. Both headline chains
-are stated for nonempty countable time sets. The closed-interval reduction is
-given separately. No headline result requires an unavailable library interface.
+are stated for nonempty countable time sets. The closed-interval chains follow
+under pathwise right continuity. For each time t in [a, b], apply the countable
+chains to the rational times in [a, b] together with b and t. By §4.2 the
+component and system interval events are unchanged, so the outer bounds and
+interval probabilities are unchanged too. Each probability is therefore bounded
+above by the singleton upper bound at t. Take the infimum over all t in [a, b].
+The final inequality follows since the infimum over the full interval is at
+most the infimum over the original countable set.
 -/
 
 @[expose] public section
@@ -183,7 +189,7 @@ def IsMinimalCutVector {ι β : Type*} {S : ι → Type*}
     (φ : ((i : ι) → S i) → β) (level : β) (x : (i : ι) → S i) : Prop :=
   φ x < level ∧ ∀ y, x < y → level ≤ φ y
 
-/-- Every successful finite configuration dominates a minimal path. -/
+/-- Check that every successful finite configuration dominates a minimal path. -/
 theorem exists_minimalPathVector_le {ι β : Type*} {S : ι → Type*}
     [Fintype ι] [∀ i, Fintype (S i)] [∀ i, PartialOrder (S i)] [LinearOrder β]
     (φ : ((i : ι) → S i) → β) (level : β) (x : (i : ι) → S i)
@@ -191,7 +197,7 @@ theorem exists_minimalPathVector_le {ι β : Type*} {S : ι → Type*}
     ∃ y ≤ x, IsMinimalPathVector φ level y := by
   sorry
 
-/-- Every unsuccessful finite configuration lies below a minimal cut. -/
+/-- Check that every unsuccessful finite configuration lies below a minimal cut. -/
 theorem exists_minimalCutVector_ge {ι β : Type*} {S : ι → Type*}
     [Fintype ι] [∀ i, Fintype (S i)] [∀ i, PartialOrder (S i)] [LinearOrder β]
     (φ : ((i : ι) → S i) → β) (level : β) (x : (i : ι) → S i)
@@ -200,6 +206,8 @@ theorem exists_minimalCutVector_ge {ι β : Type*} {S : ι → Type*}
   sorry
 
 /-! ## Layer 3: static reliability diagrams and minimal cuts -/
+
+variable {ι : Type*}
 
 /-- A finite formula over basic failures with Boolean gates. -/
 inductive FaultTree (ι : Type*) where
@@ -440,7 +448,7 @@ theorem measurable_prefixEvent {Path Consequence : Type*}
     MeasurableSet (tree.prefixEvent path length) := by
   sorry
 
-/-- Each consequence denotes a measurable event. -/
+/-- Check that each consequence denotes a measurable event. -/
 theorem measurable_consequenceEvent {Path Consequence : Type*}
     (tree : EventTree (Ω := Ω) Path Consequence) (consequence : Consequence) :
     MeasurableSet (tree.consequenceEvent consequence) := by
@@ -535,7 +543,7 @@ def IsCutSetFamily (fails : FailurePredicate ι) (cuts : CutFamily ι) : Prop :=
 def IsMinimalCutSetFamily (fails : FailurePredicate ι) (cuts : CutFamily ι) : Prop :=
   IsCutSetFamily fails cuts ∧ ∀ cut ∈ cuts, IsMinimalCutSet fails cut
 
-/-- For monotone failure it suffices to test the cut itself. -/
+/-- Check that for monotone failure it suffices to test the cut itself. -/
 theorem isCutSet_iff {fails : FailurePredicate ι} (monotone : Monotone fails)
     (cut : Cut ι) : IsCutSet fails cut ↔ fails (cut : Set ι) := by
   sorry
@@ -547,7 +555,7 @@ theorem exists_minimalCutSet_subset {ι : Type*} [Fintype ι] [DecidableEq ι]
     ∃ cut, IsMinimalCutSet fails cut ∧ cut.satisfies failed := by
   sorry
 
-/-- Distinct minimal cuts are incomparable under inclusion. -/
+/-- Check that distinct minimal cuts are incomparable under inclusion. -/
 theorem minimalCutSetFamily_antichain
     {fails : FailurePredicate ι} {cuts : CutFamily ι}
     (minimal : IsMinimalCutSetFamily fails cuts) :
@@ -558,7 +566,7 @@ theorem minimalCutSetFamily_antichain
 def FaultTree.failurePredicate (tree : FaultTree ι) : FailurePredicate ι :=
   fun failed => failed ∈ tree.failureAssignments
 
-/-- A positive tree induces monotone failure. -/
+/-- Check that a positive tree induces monotone failure. -/
 theorem FaultTree.monotone_failurePredicate (tree : FaultTree ι) (positive : tree.IsPositive) :
     Monotone tree.failurePredicate := by
   sorry
@@ -721,7 +729,7 @@ theorem independent_intervalUpEvents {Time Component : Type*} {State : Component
 
 /-! ### 4.2 Real intervals and right-continuous finite-state paths -/
 
-/-- A finite discrete structure preserves pathwise right continuity. -/
+/-- Check that a finite discrete structure preserves pathwise right continuity. -/
 theorem structureFunction_rightContinuous {ι β : Type*} {S : ι → Type*}
     [Fintype ι] [∀ i, TopologicalSpace (S i)] [∀ i, DiscreteTopology (S i)]
     [TopologicalSpace β] (φ : ((i : ι) → S i) → β) (X : ℝ → (i : ι) → S i)
