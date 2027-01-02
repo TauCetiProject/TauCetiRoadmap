@@ -1,0 +1,7 @@
+[[roadmap]]
+roadmap = "JacobianChallenge"
+kind = "editorial"
+fp_rule = 1
+sections = 8
+digest = "f5dfe8e3a6ed35902bd8cb073ee9e37796340a1ca6ef688f8515dccb1aba9a0f"
+note = "Layer E gains the new section E.8 (abelian varieties in Jacobians of curves), and the Dependencies of the layer gain one sentence naming the suppliers of E.8. The text of the existing sections E.1 to E.7 and what they require are unchanged."

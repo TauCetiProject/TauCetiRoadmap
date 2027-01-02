@@ -7226,6 +7226,92 @@ hence zero in a vector bundle on an integral scheme.
   inequality `1 ≤ 0` fails; `χ(O) − χ(O(−2)) = 1 − (−1) = 2 = h⁰` of the cokernel.
 - On `ℙ¹`, `O → O(1)` given by a linear form and `r = 1` gives `h⁰(O) = 1 ≤ h⁰(O(1)) = 2`.
 
+### 2.31 Universe invariance of sheaf cohomology
+
+Let `C` be a site whose morphism sets lie in universe `u` and whose topology has a dense subsite
+that is essentially `u`-small, as for the small étale site of a scheme `X : Scheme.{u}`, whose
+affine étale schemes form such a subsite (Mathlib `AlgebraicGeometry.Scheme.AffineEtale`), so that
+its categories of abelian sheaves with values in the universes `u` and `u + 1` are Grothendieck
+abelian (Mathlib `CategoryTheory.IsGrothendieckAbelian`) and carry Mathlib's sheaf cohomology
+`CategoryTheory.Sheaf.H`. For a sheaf `G` of abelian groups on `C` with values in universe `u`, let
+`G↑` be its lift to universe `u + 1`, the image of `G` under Mathlib's `CategoryTheory.sheafCompose`
+with `AddCommGrpCat.uliftFunctor`. The lift induces isomorphisms `Hⁱ(C, G) ≅ Hⁱ(C, G↑)` for every
+`i ≥ 0`: Tau Ceti's `CategoryTheory.Sheaf.H.uliftEquiv`, which sends a class of `Extⁱ(ℤ, G)` to its
+image under the lift, preceded by the identification of the constant sheaf `ℤ` with values in
+`u + 1` with the lift of the one with values in `u` (`CategoryTheory.Sheaf.H.uliftEquiv_apply`). It
+applies on such a site because the lift preserves injective sheaves
+(`TauCeti.CategoryTheory.preservesInjectiveObjects_sheafCompose_addCommGrpCat_uliftFunctor`, with
+the instance
+`AlgebraicGeometry.Scheme.preservesInjectiveObjects_sheafCompose_smallEtaleTopology_addCommGrpCat_uliftFunctor`
+for the small étale site); so, for a scheme `X`, the étale cohomology of a sheaf of abelian groups
+on the small étale site of `X` does not depend on the universe in which its values are taken.
+Prove *H_uliftEquiv_compat*: these isomorphisms are natural in `G`, compatible with the connecting
+maps of short exact sequences of sheaves, and compatible with pullback along a morphism of sites
+`f : C → C'`, whose target `C'` also satisfies the hypothesis and whose inverse images `f⁻¹` in
+both universes are exact, in the following sense. For a sheaf `G` on `C'` with values in `u`, the
+map `f⁻¹(G↑) → (f⁻¹G)↑` adjoint to the lift of the unit `G → f_* f⁻¹ G` is an isomorphism, natural
+in `G`; constant sheaves being identified with their lifts, it carries the map of constant sheaves
+with which Tau Ceti's `CategoryTheory.Sheaf.H.pullback` (§2.1) is taken for values in `u + 1` to
+the lift of the one for values in `u`. The pullback `Hⁱ(C', G↑) → Hⁱ(C, f⁻¹(G↑))` of §2.1,
+followed by the map that this isomorphism induces on `Hⁱ(C, −)`, is the pullback
+`Hⁱ(C', G) → Hⁱ(C, f⁻¹G)` carried across by the isomorphisms `CategoryTheory.Sheaf.H.uliftEquiv`
+on `C'` and on `C`.
+
+Route: the lift is exact and fully faithful and commutes with sheafification (for the small étale
+site, Tau Ceti `AlgebraicGeometry.Scheme.preservesSheafification_smallEtaleTopology_addCommGrpCat_uliftFunctor`)
+and with constant sheaves, so `CategoryTheory.Sheaf.H.uliftEquiv` applies. Mathlib's map
+`CategoryTheory.Sheaf.H.map` of a morphism of sheaves is composition with its class in degree zero,
+and the connecting map `CategoryTheory.Sheaf.H.δ` of a short exact sequence is composition with its
+extension class; so naturality in `G` is Mathlib's `CategoryTheory.Abelian.Ext.mapExactFunctor_comp`
+with `CategoryTheory.Abelian.Ext.mapExactFunctor_mk₀`, and compatibility with connecting maps is
+the same composition lemma with `CategoryTheory.Abelian.Ext.mapExactFunctor_extClass`, the lift of
+a short exact sequence being short exact. The lift commutes with inverse images because `f⁻¹` and
+the lift both preserve colimits of `u`-small diagrams and the comparison map is an isomorphism on
+the free abelian sheaves of the objects of the dense subsite of `C'`, which generate. The
+compatibility with pullback is a computation in `Ext`. By Tau Ceti's
+`CategoryTheory.Sheaf.H.pullback_apply` the pullback of a class `x` is the image of `x` under `f⁻¹`
+preceded by the class in degree zero of the map of constant sheaves, and by
+`CategoryTheory.Sheaf.H.uliftEquiv_apply` the isomorphism has the same shape with the lift in place
+of `f⁻¹`. By `CategoryTheory.Abelian.Ext.mapExactFunctor_comp`,
+`CategoryTheory.Abelian.Ext.mapExactFunctor_mk₀` and Mathlib's
+`CategoryTheory.Abelian.Ext.comp_mapExactFunctor` (the map of a composite of exact functors), the
+composite through `Hⁱ(C', G↑)` sends `x` to its image under the exact functor `G ↦ f⁻¹(G↑)`,
+preceded by the class of a map of constant sheaves and followed by that of `f⁻¹(G↑) ≅ (f⁻¹G)↑`;
+the composite through `Hⁱ(C, f⁻¹G)` sends it to its image under `G ↦ (f⁻¹G)↑`, preceded by the
+class of a map of constant sheaves. Mathlib's
+`CategoryTheory.Abelian.Ext.mapExactFunctor_comp_mk₀_natTransApp`, applied to this natural
+isomorphism between the two exact functors, moves its class from the end of the first composite to
+the front, at the constant sheaf, with the second functor in place of the first; the two maps of
+constant sheaves then agree by the compatibility of the maps of constant sheaves stated above.
+
+*Needs:* §2.1; Mathlib `CategoryTheory.Sheaf.H`,
+`CategoryTheory.sheafCompose`, `AddCommGrpCat.uliftFunctor`, `CategoryTheory.IsGrothendieckAbelian`,
+`CategoryTheory.Sheaf.isGrothendieckAbelian_of_essentiallySmall`,
+`AlgebraicGeometry.Scheme.AffineEtale`, `CategoryTheory.Abelian.Ext.mapExactFunctor_comp`,
+`CategoryTheory.Abelian.Ext.mapExactFunctor_mk₀`,
+`CategoryTheory.Abelian.Ext.mapExactFunctor_extClass`,
+`CategoryTheory.Abelian.Ext.comp_mapExactFunctor`,
+`CategoryTheory.Abelian.Ext.mapExactFunctor_comp_mk₀_natTransApp`; Tau Ceti
+`CategoryTheory.Sheaf.H.uliftEquiv`, `CategoryTheory.Sheaf.H.uliftEquiv_apply`,
+`TauCeti.CategoryTheory.preservesInjectiveObjects_sheafCompose_addCommGrpCat_uliftFunctor`,
+`AlgebraicGeometry.Scheme.preservesInjectiveObjects_sheafCompose_smallEtaleTopology_addCommGrpCat_uliftFunctor`,
+`CategoryTheory.Sheaf.H.pullback`, `CategoryTheory.Sheaf.H.pullback_apply`,
+`AlgebraicGeometry.Scheme.preservesSheafification_smallEtaleTopology_addCommGrpCat_uliftFunctor`.
+
+The second Check uses the Kummer sequence of §2.11; the statement and its route do not.
+
+**Checks.**
+- In degree zero the isomorphism identifies the global sections of `G↑` with the lifts of the
+  global sections of `G`; a comparison that forgot the lift, the zero map say, fails already for
+  the constant sheaf `ℤ` on a point.
+- On the small étale site of `Spec ℝ`, where `μ_2 = ℤ/2`, both sides are `ℤ/2` in degree `1`, and
+  the connecting map of the Kummer sequence `1 → μ_2 → 𝔾_m → 𝔾_m → 1` (squaring, exact on the étale
+  site as `2` is invertible, §2.11) sends `−1 ∈ ℝ^×` to the nonzero class, `−1` having no real
+  square root. Compatibility with connecting maps makes the connecting map of the lifted sequence,
+  exact because the lift is, send the lift of `−1` to the nonzero class of `H¹(Spec ℝ, μ_2↑)`; the
+  family that is the lift in degree zero and zero in positive degrees is natural in `G` and fails
+  this.
+
 ### Examples
 
 The standing computations: `H¹(ℙ¹, 𝔾_m) = ℤ`, `H¹(Spec ℝ, μ_2) = ℤ/2`, `Br(ℝ) = ℤ/2` with the
