@@ -1,0 +1,23 @@
+[[section]]
+key = "SymbolicMethodAndCombinatorialClasses.2.4"
+from_fp = "f5b900de6dc5"
+to_fp = "a6fd2aef92e9"
+fp_rule = 1
+kind = "strengthened"
+note = "The Lean statements now take the value of a rational series as an argument r whose Laurent expansion is f, and the chosen-quotient definitions ratFunc and frac are gone: equivalent taken together, but ratFunc_eq and frac_eq have new hypotheses and conclusions."
+
+[[section]]
+key = "SymbolicMethodAndCombinatorialClasses.2.7"
+from_fp = "a5c695a1081a"
+to_fp = "79cf60f4421e"
+fp_rule = 1
+kind = "strengthened"
+note = "Prose unchanged, but ratFunc_negSeries now concludes that -invX r expands as F-bar for every r expanding as F, not an equation between chosen values; equivalent only through the uniqueness in 2.4, so the Lean conclusion changed."
+
+[[section]]
+key = "SymbolicMethodAndCombinatorialClasses.4.4"
+from_fp = "0495eb8a6df5"
+to_fp = "173637d0945e"
+fp_rule = 1
+kind = "editorial"
+note = "Only the Mathlib name PowerSeries.coeff_subst' is now written as coeff_subst' of PowerSeries, on the Needs line and in the route; it is the same lemma, and nothing to prove changes."
