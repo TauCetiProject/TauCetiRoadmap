@@ -442,6 +442,7 @@ body:
         - FinancialMathematics
         - FiniteAffineBoundTightening
         - FiniteDifferenceStabilityAndMethodOfLines
+        - FiniteElementExteriorCalculus
         - FiniteFlatGroupsAndIntegralPadicHodgeTheory
         - FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII
         - FiniteGelfandPairsAndZonalPolynomials
