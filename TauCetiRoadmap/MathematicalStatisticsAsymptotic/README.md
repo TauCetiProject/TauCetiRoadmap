@@ -2220,8 +2220,9 @@ integration by parts gives `∫ ψ' dG₀ = ∫ ψ ψₖ dG₀`; then the Cauchy
 - **Asymptotic linearity** (`regression_mEstimator_asymptotically_linear`): in the linear model
   `yᵢ = xᵢᵀβ + εᵢ` with fixed design rows, `n⁻¹ ∑ xᵢ xᵢᵀ → Q` positive definite and
   `maxᵢ ‖xᵢ‖/√n → 0`, and i.i.d. errors with law `F`, let `ρ` be convex with right derivative `ψ`,
-  `E ψ(ε) = 0`, `E ψ(ε)² < ∞`, `E(ψ(ε - t) - ψ(ε))² → 0` as `t → 0`, and `t ↦ E ψ(ε - t)` with
-  derivative `-γ < 0` at `0`. Then every sequence of minimizers satisfies
+  `E ψ(ε) = 0`, `E ψ(ε)² < ∞`, `E(ψ(ε - t) - ψ(ε))² → 0` as `t → 0`, where the expectation is taken
+  in `[0, ∞]`, and `t ↦ E ψ(ε - t)` with derivative `-γ < 0` at `0`. Then every sequence of
+  minimizers satisfies
   `√n(β̂ₙ - β) = (Q⁻¹/(γ√n)) ∑ᵢ xᵢ ψ(εᵢ) + o_P(1) → N(0, (E ψ(ε)²/γ²) Q⁻¹)` (Jurečková–Sen, §5.5,
   p. 215, Thm 5.5.1, p. 218; Hjort–Pollard 1993, Thm 2.2, p. 4, applied to least squares and least
   absolute deviations in §3D, pp. 7–9: least squares, p. 8; least absolute deviations, p. 9).

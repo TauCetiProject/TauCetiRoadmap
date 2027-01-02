@@ -1,0 +1,7 @@
+[[section]]
+key = "MathematicalStatisticsAsymptotic.9.6"
+from_fp = "45fc149b6bf1"
+to_fp = "579f6003fd59"
+fp_rule = 1
+kind = "editorial"
+note = "The L2-continuity hypothesis is stated with the lower integral, as the README means it; this is a stronger hypothesis than the Bochner form, so nothing more is required."

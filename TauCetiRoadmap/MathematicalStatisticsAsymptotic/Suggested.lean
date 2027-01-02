@@ -1641,7 +1641,7 @@ theorem regression_mEstimator_asymptotically_linear {p : ℕ}
     (F : Measure ℝ) [IsProbabilityMeasure F] (ρ : ℝ → ℝ) (hρ : ConvexOn ℝ univ ρ)
     (ψ : ℝ → ℝ) (hψ : ∀ u, HasDerivWithinAt ρ (ψ u) (Set.Ici u) u) (hψmeas : Measurable ψ)
     (hψ0 : ∫ e, ψ e ∂F = 0) (hψ2 : MemLp ψ 2 F)
-    (hψcont : Tendsto (fun t ↦ ∫ e, (ψ (e - t) - ψ e) ^ 2 ∂F) (𝓝 0) (𝓝 0))
+    (hψcont : Tendsto (fun t ↦ ∫⁻ e, ENNReal.ofReal ((ψ (e - t) - ψ e) ^ 2) ∂F) (𝓝 0) (𝓝 0))
     (γ : ℝ) (hγ : 0 < γ) (hγd : HasDerivAt (fun t ↦ ∫ e, ψ (e - t) ∂F) (-γ) 0)
     (β : EuclideanSpace ℝ (Fin p)) (βhat : ∀ n, (Fin n → ℝ) → EuclideanSpace ℝ (Fin p))
     (hmin : ∀ (n : ℕ) (e : Fin n → ℝ) (t : EuclideanSpace ℝ (Fin p)),
