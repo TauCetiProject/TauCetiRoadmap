@@ -20,9 +20,11 @@ Stated below:
   orbit space, for Mathlib's `MulAction.orbitRel` of the linear action (§3.2); its image is
   semialgebraic by Tau Ceti's `TauCeti.IsSemialgebraic.image_eval` applied to `Set.univ`, which
   needs no new statement;
-* Schwarz's theorem on smooth invariants (§3.4);
-* the orbit space of a proper action as a locally closed subcartesian space, locally diffeomorphic
-  to semialgebraic sets (§3.5);
+* Schwarz's theorem on smooth invariants, on `ℝⁿ` and on invariant open sets (§3.4);
+* the orbit space of a proper smooth action as a locally closed subcartesian space, locally
+  diffeomorphic to semialgebraic sets (§3.5);
+* the singular reduced space as a locally closed subcartesian space whose smooth functions are Tau
+  Ceti's reduced algebra (§4.1);
 * Casimirs of a singular reduced space are locally constant (§4.5), for Tau Ceti's reduced algebra
   and bracket.
 
@@ -203,6 +205,24 @@ theorem exists_contDiff_eq_comp_hilbertMap
     ∃ F : (Fin k → ℝ) → ℝ, ContDiff ℝ ∞ F ∧ ∀ x, f x = F (hilbertMap σ x) := by
   sorry
 
+/-- **Schwarz's theorem on invariant open sets** (§3.4; Field, *Dynamics and Symmetry*, Theorem
+6.6.1, p. 217): a smooth invariant function on an invariant open set `U` is a smooth function of
+`σ` on an open neighbourhood of `σ(U)`. The lift need not extend to all of `ℝᵏ`: for the sign
+action on `ℝ ∖ {0}`, `1/x²` is `1/t` on `t > 0`. -/
+theorem exists_contDiffOn_eq_comp_hilbertMap
+    {K : Type*} [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [CompactSpace K]
+    {n k : ℕ} (ρ : K →* GL (Fin n) ℝ)
+    (hρ : Continuous fun g ↦ (ρ g : Matrix (Fin n) (Fin n) ℝ))
+    (σ : Fin k → MvPolynomial (Fin n) ℝ) (hσ : ∀ i, IsInvariantPoly ρ (σ i))
+    (hgen : ∀ q, IsInvariantPoly ρ q → q ∈ Algebra.adjoin ℝ (Set.range σ))
+    {U : Set (Fin n → ℝ)} (hU : IsOpen U)
+    (hUK : ∀ g, ∀ x ∈ U, (ρ g : Matrix (Fin n) (Fin n) ℝ) *ᵥ x ∈ U)
+    (f : (Fin n → ℝ) → ℝ) (hf : ContDiffOn ℝ ∞ f U)
+    (hfK : ∀ g, ∀ x ∈ U, f ((ρ g : Matrix (Fin n) (Fin n) ℝ) *ᵥ x) = f x) :
+    ∃ (W : Set (Fin k → ℝ)) (F : (Fin k → ℝ) → ℝ), IsOpen W ∧ hilbertMap σ '' U ⊆ W ∧
+      ContDiffOn ℝ ∞ F W ∧ ∀ x ∈ U, f x = F (hilbertMap σ x) := by
+  sorry
+
 /-! ## Layer 3: the orbit space of a proper action -/
 
 section OrbitSpace
@@ -215,13 +235,17 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold I' ∞ M] [T2Space M]
-  [SecondCountableTopology M] [MulAction G M] [ContMDiffSMul I I' ∞ G M] [ProperSMul G M]
+  [SecondCountableTopology M] [MulAction G M] [smoothAction : ContMDiffSMul I I' ∞ G M]
+  [ProperSMul G M]
 
-/-- **The orbit space of a proper action is a locally closed subcartesian space, locally
+include smoothAction in
+/-- **The orbit space of a proper smooth action is a locally closed subcartesian space, locally
 diffeomorphic to semialgebraic sets** (§3.5; Śniatycki, Proposition 4.3.1, p. 68, and Theorem
 4.3.4, pp. 72–73): the functions whose pullbacks to `M` are smooth form a differential structure on
 `M/G` for its quotient topology, which is Hausdorff and second countable, and every orbit has a
-neighbourhood with a chart onto a locally closed semialgebraic subset of some `ℝⁿ`. -/
+neighbourhood with a chart onto a locally closed semialgebraic subset of some `ℝⁿ`. The action
+must be smooth, which the conclusion does not mention: for the continuous proper involution
+`(x, y) ↦ (x, |x| − y)` of `ℝ²`, the smooth invariant functions do not separate orbits. -/
 theorem exists_sikorskiSpace_orbitRel_quotient :
     ∃ D : SikorskiSpace (MulAction.orbitRel.Quotient G M),
       T2Space (MulAction.orbitRel.Quotient G M) ∧
@@ -243,7 +267,7 @@ open TauCeti
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
@@ -251,6 +275,23 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [BoundarylessManifold I' M] [T2Space M] [SecondCountableTopology M] [MulAction G M]
   [ContMDiffSMul I I' ∞ G M] [ProperSMul G M] {σ : SmoothTwoForm I' M}
   {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
+
+/-- **The singular reduced space is a locally closed subcartesian space whose smooth functions
+are the reduced algebra** (§4.1; Arms–Cushman–Gotay, Proposition 2, pp. 39–40): for a proper
+action with equivariant momentum map, `M₀ = μ⁻¹(0)/G` carries a differential structure whose
+smooth functions are Tau Ceti's `reducedSmoothFunctions 0`, and are exactly the functions that are
+near each point induced by a smooth invariant function on `M`; `M₀` is Hausdorff and second
+countable and has charts onto locally closed subsets of some `ℝⁿ`. -/
+theorem exists_sikorskiSpace_reducedSmoothFunctions (h : σ.IsEquivariantMomentMap μ) :
+    let Q := MulAction.orbitRel.Quotient G (h.orbitPreimageSubMulAction 0)
+    ∃ D : SikorskiSpace Q, D.smooth = (h.reducedSmoothFunctions 0 : Set (Q → ℝ)) ∧
+      (∀ f : Q → ℝ, f ∈ D.smooth ↔ ∀ q : Q, ∃ g : M → ℝ, ContMDiff I' 𝓘(ℝ) ∞ g ∧
+        (∀ (a : G) x, g (a • x) = g x) ∧ ∀ᶠ r in 𝓝 q,
+          ∀ z : h.orbitPreimageSubMulAction 0, Quotient.mk _ z = r → f r = g z) ∧
+      T2Space Q ∧ SecondCountableTopology Q ∧
+      ∀ x : Q, ∃ U, IsOpen U ∧ x ∈ U ∧ ∃ (n : ℕ) (e : U → Fin n → ℝ),
+        SikorskiSpace.IsChart U e ∧ IsLocallyClosed (Set.range e) := by
+  sorry
 
 /-- **Casimirs of a singular reduced space are locally constant** (§4.5; Arms–Cushman–Gotay,
 Theorem 2, p. 41): for a proper Hamiltonian action, a smooth function on `M₀ = μ⁻¹(0)/G` whose
