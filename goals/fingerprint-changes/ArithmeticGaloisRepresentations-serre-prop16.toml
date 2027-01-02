@@ -1,0 +1,7 @@
+[[section]]
+key = "ArithmeticGaloisRepresentations.4.5"
+from_fp = "2adbd10967e9"
+to_fp = "3b8c852eabab"
+fp_rule = 1
+kind = "editorial"
+note = "Only change from main: the citation for the prime-to-l case says that Serre's Proposition 16 (p. 281) gives the list of projective images and that the Cartan and Cartan-normaliser descriptions are in section 2.6 (p. 282); nothing to be proved changes."

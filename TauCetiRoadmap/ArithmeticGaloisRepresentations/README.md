@@ -3167,7 +3167,8 @@ contained in no torus normaliser (Clozel–Thorne 2017, Lemma 7.5, p. 48); and t
 **Serre's propositions.** Let `V` be a plane over `F_ℓ` and `G ⊂ GL(V)`. Prove: if `ℓ | #G`, then
 `G ⊇ SL(V)` or `G` lies in a Borel subgroup (Serre 1972, Prop. 15, p. 280); if `ℓ ∤ #G`, then `π(G)` is
 cyclic (`G` in a Cartan), dihedral (`G` in a Cartan normaliser), `A_4`, `S_4` or `A_5` (the last only for
-`ℓ ≡ ±1 mod 5`), only the first two occurring for `ℓ = 2, 3` (Serre 1972, Prop. 16, p. 281); a
+`ℓ ≡ ±1 mod 5`), only the first two occurring for `ℓ = 2, 3` (Serre 1972, Prop. 16, p. 281, for the
+list of images; the Cartan and Cartan-normaliser descriptions are §2.6, p. 282); a
 semisimple `G` contains `SL(V)`, or lies in a Cartan subgroup or its normaliser, or has `π(G)` among
 `A_4, S_4, A_5`, and a reducible semisimple `G` lies in a split Cartan; `G` containing a Cartan or a
 split half-Cartan, with `ℓ ≠ 5` in the split cases, is `GL(V)` or lies in a Borel or a Cartan
